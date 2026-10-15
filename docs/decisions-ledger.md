@@ -2,8 +2,8 @@
 
 The rationale ledger: what we tried, killed, and kept, with the measurement
 behind each verdict. Read it before proposing a feature or re-opening an old
-decision. Where it conflicts with `claude-progress.txt`, this file wins on
-rationale; the progress file wins on current run state. Add an entry when an
+decision. Use the latest dated decision, not an older plan's authority claims;
+`claude-progress.txt` tracks current run state. Add an entry when an
 idea is killed, refined, or a methodology trap is found — not for routine
 progress.
 
@@ -13,7 +13,31 @@ entries above it already state the corrected facts.
 
 ---
 
-## 0. The current pipeline (context for every entry)
+## 2026-10-14 — Reset research/design to the cleaned-data starting point
+
+- **What:** owner requested a research/design reset after the data cleanup.
+- **Verdict:** keep the implementation, original demos, parsed archives,
+  provenance repairs and historical results. Park the world-model → language
+  bridge → GRPO plan, its runbook and the unexecuted rendering proposal.
+- **Evidence:** [cleanup record](parsed-archive.md#data-cleanup-completion-2026-10-03).
+  Source-path repairs and the small staged integration sample support data
+  handling, not model quality, full-corpus certification or player perception.
+- **Next decision:** specify one useful question, allowed inputs, observable
+  target, simple baseline and success criterion; inspect real examples before
+  selecting features or a model. [Current work](execution-checklist.md#current-work--researchdesign-reset-2026-10-14)
+  is the active checklist.
+- **Research integrity:** preserve failed runs, limitations and pre-registered
+  criteria. Past results apply to the experiments actually tested; they do not
+  prove that all language approaches fail or that a world model understands CS2.
+  A new study gets a new dated specification, not retroactive edits to old gates.
+
+## Historical decisions — retained as recorded
+
+The sections below explain the earlier plan and its experiments. Their
+"current", "non-negotiable" and "stays dead" wording is historical, not a mandate
+for the reset. No unfinished stage becomes complete because of this decision.
+
+## 0. The earlier pipeline (context for the historical entries)
 
 ```
 HLTV demos ─► tick state (687-d/frame) ─► world model ─► language bridge ─► GRPO

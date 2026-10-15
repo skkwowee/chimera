@@ -1,8 +1,23 @@
 # Chimera — Session Progress
 
+# 2026-10-14: RESEARCH / DESIGN RESET — start from the cleaned data.
+# Current task: docs/execution-checklist.md, "Current work" only.
+# Keep code, raw/parsed data, provenance repairs and historical results.
+# No architecture, feature set, model or training run is selected for the next study.
+# World-model / bridge / GRPO recipes and the July runbook below are PARKED.
+# Next: define one concrete CS2 question, allowed inputs, inspectable examples,
+# a simple baseline and a success criterion before building more.
+# Data checkpoint: docs/parsed-archive.md, "Data-cleanup completion (2026-10-03)".
+# The 41 fresh + 14 historical staged rounds are a development sample, not a
+# validated full corpus. P2 remains incomplete; no split or schema is promoted.
+# Renderer installation/game launch is declined/parked, not awaiting approval.
+# No POV footage was generated; player perception remains unverified.
+# Guardrails still apply: no old 3-10GB train-blob loads; val only, one at a time,
+# torch.load(mmap=True); preserve original artifacts; no unapproved paid compute.
+
 # 2026-10-05: Cleanup PR stacks merged (Chimera #7-9 / pipeline #1-3), main CI green.
-# Player-view capture recipe in docs/parsed-archive.md; no render yet. Local CS2
-# patch differs from pilot demo; recorder installation/game launch awaits approval.
+# The unexecuted player-view recipe is preserved in commit a83914e; rendering
+# was subsequently declined on cost/time grounds. No recorder was installed.
 
 # 2026-10-03: Fresh-data readiness is a SEPARATE, noncanonical v2.3 lane.
 # See docs/parsed-archive.md for the source inventory, pause-gap audit, verified
@@ -16,9 +31,9 @@
 # >>> tracks WHY. Add killed/refined ideas there, not here.
 
 # ============================================================================
-# 2026-07-18: METHODOLOGY RESET v2 — adversarial review + locked recipe.
-# READ THIS SECTION FIRST. The ORDERED RUNBOOK below is the source of truth for
-# what to do next in ANY session. Do steps IN ORDER; each has a done-check.
+# HISTORICAL: 2026-07-18 METHODOLOGY RESET v2 — parked on 2026-10-14.
+# The runbook below records the earlier plan and its unfinished work.
+# Do not resume it automatically; use the current section at the top.
 # ============================================================================
 #
 # Context: two ultracode workflows ran 2026-07-18:
@@ -39,7 +54,7 @@
 # short provenance cite per step (preflight §5 / deep-sweep-r2 §7 / knobs4-7
 # §R2-ERRATA / bridge-design §Amendments-R2). The full amendment texts remain
 # recoverable via git history + those frozen audit registers.
-# docs/execution-checklist.md is the single merged live execution order.
+# The historical section of docs/execution-checklist.md preserves that order.
 # Dated history lives in docs/progress-history.md (pointer at bottom).
 #
 # REPO STATE (2026-07-26): VLM-era stack archived (preflight B12 + B7

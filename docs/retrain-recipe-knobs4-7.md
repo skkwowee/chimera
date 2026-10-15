@@ -1,5 +1,10 @@
 # Chimera R1 — Locked Recipe: Knobs 4–7
 
+> **Historical protocol — parked by the 2026-10-14 research/design reset.**
+> Retained for interpreting or explicitly replicating the original experiments,
+> not as the next training plan. Do not rewrite its criteria around new results.
+> See [current work](execution-checklist.md); a new study needs a new dated protocol.
+
 The full specification of Knobs 4–6 and the Knob-7 keystone protocol, companion to
 `retrain-recipe.md` (Knobs 1–3). Read it before launching any R1 run and when
 adjudicating a gate. Git-committing this document plus the keystone subset manifests

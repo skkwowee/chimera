@@ -26,6 +26,7 @@ nominal, not certified wall-clock durations. No autoregressive rollout, 64 Hz
 truth, confidence intervals, fitted stochastic baseline or canonical gate passes
 are claimed. Use trusted checkpoints and one validation blob at a time.
 
-Trainer changes, AUC fixes and the larger evaluation framework are out of scope.
-Next substantive work remains resolving rollout cadence before long-horizon
-evaluation; the locked Phase 4 controls remain incomplete.
+**2026-10-14 reset:** this remains an available diagnostic, not the selected
+evaluation for the next study. Choose the research question and allowed inputs
+first; see [current work](execution-checklist.md). Earlier long-horizon plans
+are parked and their unfinished controls have not passed.

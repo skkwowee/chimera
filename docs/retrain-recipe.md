@@ -1,5 +1,10 @@
 # Canonical Next-State Model — Retrain Recipe (R0)
 
+> **Historical protocol — parked by the 2026-10-14 research/design reset.**
+> Retained for interpreting or explicitly replicating the original experiments,
+> not as the next training plan. Do not rewrite its criteria around new results.
+> See [current work](execution-checklist.md); a new study needs a new dated protocol.
+
 This is the pre-registered training contract for the one world model we defend.
 Read it before any retrain, ablation, or eval run; no knob unlocks without
 evidence hitting a written switch trigger. Existing wm_3map* checkpoints are

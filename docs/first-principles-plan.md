@@ -1,5 +1,9 @@
 # Chimera — First-Principles Plan
 
+> **Historical design — parked by the 2026-10-14 research/design reset.**
+> This records the earlier rationale, not an established result or required
+> architecture. See [current work](execution-checklist.md) for the reset.
+
 This is the why-document: the causal chain from domain facts to every pipeline stage, a per-step card deck, and a ranked register of weak links with their cheapest repairs. Read it when you need to know *why* a stage exists or before touching a design parameter; the [retrain recipe](retrain-recipe.md) holds the training decisions themselves. One rule is enforced throughout: no step is justified by "that's what we built" — path-dependence, where found, is marked ⚠ and named. Synthesized 2026-07-18 from the Anthropic-lineage brief, ten interrogated and red-teamed commitments, and the Methodology Reset v2 runbook; its amendments A–G are applied (§4).
 
 ---

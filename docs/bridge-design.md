@@ -1,5 +1,10 @@
 # Language Bridge & Grounded GRPO (Phases 2–3)
 
+> **Historical design — parked by the 2026-10-14 research/design reset.**
+> The bridge, model choice and GRPO stages below are not active commitments.
+> Original hypotheses, results and criteria are retained without endorsement.
+> See [current work](execution-checklist.md).
+
 The design for everything bridge-side: connecting the frozen world-model
 latent to Qwen3.6-35B-A3B (Phase 2), the NLA faithfulness gate that certifies
 the generated text, and the grounded GRPO reward (Phase 3). Read it before

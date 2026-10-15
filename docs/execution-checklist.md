@@ -1,13 +1,33 @@
-# Chimera — Unified Execution Checklist (LIVING)
+# Chimera — Current work and historical checklist
 
-**Created 2026-07-26.** **THIS FILE IS THE LIVE EXECUTION ORDER.** The audit
-reports — preflight-report.md (§5), deep-sweep-r2.md (§7), corpus-audit,
-corpus-implementation-audit — are **frozen registers**; their checklists are
-historical *inputs* to this file, already merged below (r2 §7 amendments merged
-IN PLACE, not appended). Update status HERE (tick + date); never edit the
-frozen registers to track status. Done-checks are verbatim from source — do not
-weaken them. Numbers/thresholds/gate criteria are owned by the LOCKED recipe
-docs + their dated errata; this file only sequences them.
+## Current work — research/design reset, 2026-10-14
+
+Start from the [2026-10-03 data-cleanup checkpoint](parsed-archive.md#data-cleanup-completion-2026-10-03),
+merged on October 5. Keep the data and working tools; reconsider the research
+question without inheriting a world model, language bridge or GRPO requirement.
+Cleanup merge commits: Chimera `81b49da`, demo pipeline `a7e73b2`.
+
+- [x] Reset the active instructions; retain old code, data and research history.
+- [ ] Write one short, dated study proposal: a concrete CS2 question, whose
+  perspective it uses, information available at prediction time, expected
+  output, a simple baseline and a measurable success/failure criterion.
+- [ ] Check a handful of real examples from the cleaned archive: can we obtain
+  the allowed inputs and checkable targets without leaking future or otherwise
+  disallowed information into the inputs? Mark unavailable evidence as unknown.
+- [ ] Review those examples and the proposal with the owner before choosing
+  features, architecture, dataset scale or a training run.
+
+This is the entire active backlog. Rendering, full-corpus rebuilding and the
+old training stages are parked. The 55 staged rounds are development examples,
+not a held-out benchmark; P2 remains incomplete. Preserve the existing split
+and artifacts. Any new study needs its own dated protocol before results.
+
+## Historical checklist — July 2026, parked on 2026-10-14
+
+Everything below records the earlier plan, not instructions to execute now.
+Unchecked items remain unfinished, not waived or passed. Old recipes and audit
+registers retain their original criteria for interpreting or explicitly
+replicating those experiments; they do not select the next research direction.
 
 Legend: `[x]` done (date) · `[ ]` open · **[OD-n]** = blocked on an owner
 decision (see final section). Source refs: "pf" = preflight-report, "r2" =

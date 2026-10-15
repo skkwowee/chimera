@@ -1,5 +1,10 @@
 # Corpus Strategy (2026-07-19)
 
+> **Historical plan — parked by the 2026-10-14 research/design reset.**
+> Do not launch its scrape, patch or rebuild sequence automatically. Recorded
+> defects and provenance still matter; see the [cleanup record](parsed-archive.md)
+> and [current work](execution-checklist.md) before changing data.
+
 This is the canonical home for the corpus's future: what happens to it now, what waits behind armed triggers, and what has been rejected. Read it before any scrape, bake, storage, or split decision. It synthesizes six red-teamed dimensions (source, cadence-representation, schema, scale, storage-provenance, split-ood) and the owner's decisions of 2026-07-19.
 
 ---
