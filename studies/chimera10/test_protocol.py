@@ -1,0 +1,38 @@
+from collections import Counter
+
+import numpy as np
+import pandas as pd
+from evaluate import report
+from extract import windows
+
+
+def test_weights():
+    d = pd.DataFrame(
+        dict(event=["a", "a", "a", "b"], series=[1, 1, 2, 3], incumbent=[1.0, 1.0, 0.0, 0.0], candidate=[0.0] * 4)
+    )
+    assert report(d)["gain"] == 0.25
+
+
+def test_last_live():
+    p = np.zeros((71, 5, 3), dtype=np.float32)
+    p[:, :2, 2] = 1
+    p[12, 1, 0] = 101
+    p[13:, 1, 2] = 0
+    counts = Counter()
+    rows = list(windows(p, 0, 64 * 35, counts))
+    assert rows[0][:4] == (4, 1, True, 2)
+    assert rows[1][:4] == (6, 0, True, 2)
+    assert counts["too_few"] == 12
+
+
+def test_end_and_threshold():
+    p = np.zeros((71, 5, 3), dtype=np.float32)
+    p[:, :2, 2] = 1
+    p[10, 1, 0] = 100
+    p[11:, 1, 0] = 999
+    rows = list(windows(p, 0, 64 * 5, Counter()))
+    assert len(rows) == 1 and rows[0][:4] == (4, 0, False, 2)
+    p[10, 1, 0] = np.nan
+    counts = Counter()
+    assert not list(windows(p, 0, 64 * 5, counts))
+    assert counts["missing_future"] == 1

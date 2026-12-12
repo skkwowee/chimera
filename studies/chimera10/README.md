@@ -10,3 +10,17 @@ Verify all files against SHA-256 and CS2 header before use. Exclude and document
 
 - Locked eight series and both predictors before scoring. Acquisition and extraction use local outputs/chimera10 only.
 
+
+## Replay
+
+From the repository root with Python, demoparser2 0.41.4, NumPy 2.4.4 and pandas 3.0.1, run the following. The acquisition script retrieves approximately 11 GB. The checked-in series file is sufficient. Rebuilding the selection with select_series.py also requires the original local study manifests.
+
+    mkdir -p outputs/chimera10
+    python -m pytest -q studies/chimera10/test_protocol.py
+    python studies/chimera10/acquire.py
+    python studies/chimera10/extract.py
+    python studies/chimera10/evaluate.py
+
+For concurrent acquisition, session.py waits for each file to appear, checks timing and round scores, then runs extraction and scoring once all files are present. A failed map stops the full comparison for review. Local logs are run.log, err.log, session.log and session.err. Generated outputs include audit.json, windows.csv, history.npy, predictions.csv and metrics.json. The gain is neural Brier minus blend Brier.
+
+Some replays index end events one higher than start events. Match using ordered time intervals and require sequential numbering with a constant offset. Check that the final round is the first round with a winning score, accounting for halftime and overtime.

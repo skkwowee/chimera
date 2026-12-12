@@ -30,11 +30,11 @@ owner = collections.Counter(f for x in m for f in x["demo_files"])
 ids = set()
 hashes = set()
 for s in ["010", "011"]:
-    for r in json.load(open("../experiments/chimera-action-" + s + "/sampling.json"))["samples"]:
+    for r in json.loads(Path("../experiments/chimera-action-" + s + "/sampling.json").read_text())["samples"]:
         ids.add(str(r["match_id"]))
         hashes.add(r["sha256"])
 for p in ["outputs/chimera07/prior/c2/split.json", "data/processed/tick_sequences/split_manifest_v2.json"]:
-    ids.update(json.load(open(p))["matches"])
+    ids.update(json.loads(Path(p).read_text())["matches"])
 prior = Path("outputs/chimera07/prior")
 for r in json.loads((prior / "c3/outputs/scores.json").read_text())["source_info"] + json.loads(
     (prior / "stage2/ancient/manifest.json").read_text()
