@@ -48,3 +48,15 @@ The [sensitivity checks](sensitivity.json) show why the improvement remains prel
 The planned 4/14/24-second schedule won five of eight events, with a descriptive interval of [−0.000338, +0.000614]. Dropping one event could turn its gain negative. In an exploratory check, shifting that schedule two seconds later produced −0.000521. Four of the five possible schedules favored the blend. Offsets have different base rates and overlapping windows are dependent. Keep the full schedule for interpretation and avoid picking offsets from this comparison.
 
 Next investigate the source of the variation by second and side, including calibration and sample composition. Preserve the original primary result and keep any follow-up descriptive.
+
+### Where the gain occurs · 15:44 Pacific
+
+The exploratory [clock and side breakdown](timing.csv) helps explain why sparse schedules differed. The two largest gains occurred at seconds 10 and 12. Neither is in the planned sparse schedule. Together they gave +0.007216 across 1,812 windows, positive in seven events. The other 10,787 windows gave just +0.000101, positive in four events. We identified these seconds after seeing the results. Do not select a new schedule on that basis.
+
+At second 10 the CT gain was +0.01493 and T gain was +0.00426. The average predicted probability exceeded observed expansion by 3.87 percentage points for the incumbent and 2.89 for the blend. Of the +0.009592 combined gain, +0.002111 came from reducing squared tournament mean errors and +0.007481 from reducing variance of the errors within tournaments. Mean error summarizes calibration in the aggregate only.
+
+As a composition check, 254 rounds had both sides with five active players at every forecast and all horizons available. Across those same rounds the 10/12-second gain remained positive (+0.005715), while the other offsets averaged −0.000258. Selection uses future information. These results describe timing within this sample and do not establish a deployable rule.
+
+Run python studies/chimera10/clock_effects.py to regenerate timing.csv. Each row weights tournaments equally. Error is probability minus outcome. The two gain components sum to the Brier gain within each row. The balanced rows use the 254 common rounds.
+
+Next check how the individual frozen linear and neural predictors contribute to the blend, including the benefit of averaging and where they disagree. Keep the protocol and coefficients fixed.

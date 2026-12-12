@@ -36,3 +36,22 @@ def test_end_and_threshold():
     counts = Counter()
     assert not list(windows(p, 0, 64 * 5, counts))
     assert counts["missing_future"] == 1
+
+
+def test_timing_bias_and_centered_error():
+    from clock_effects import breakdown
+
+    d = pd.DataFrame(
+        dict(
+            event=["a", "a", "b"],
+            expanded=[0, 1, 1],
+            neural=[1.0, 0.0, 0.0],
+            blend=[0.5, 0.5, 1.0],
+            alive=[5, 5, 5],
+            full=[True] * 3,
+        )
+    )
+    r = breakdown(d)
+    assert r["bias_gain"] == 0.5
+    assert r["centered_gain"] == 0.375
+    assert r["gain"] == 0.875
