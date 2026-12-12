@@ -38,3 +38,13 @@ The benefit was concentrated at 4–16 seconds (+0.002323). At 18–30 seconds t
 Run python studies/chimera10/verify.py after evaluation. Reversing roster order and changing batch size moved probabilities by at most 1.20e-7. A second calculation reproduced the event effects and bootstrap bounds to 1e-12 after saving probabilities with 17 significant digits. Default CSV rounding initially failed that precision check. The aggregate scores were unchanged.
 
 Next checks include independent label reconstruction from raw replays, analysis of the small sparse gain and sensitivity to team overlap. Keep all predictors frozen and distinguish follow-up diagnostics from primary results.
+
+### Raw replay and sensitivity audit · 15:24 Pacific
+
+Run replay.py and sensitivity.py from the same directory as the earlier commands, using their studies/chimera10/ paths. The [raw replay audit](replay.json) used the same decoder and accepted window IDs, with a separate full-tick extraction and double-precision distance calculation. It confirmed all 12,599 labels and living histories. Using the last available living tick at 64 Hz changed five labels and retained a +0.001101 gain. Restricting to 11,391 windows with uninterrupted live tracks through five seconds gave +0.001100, positive in all eight events. This subset depends on future information and is diagnostic only.
+
+The [sensitivity checks](sensitivity.json) show why the improvement remains preliminary. The full result stayed positive after dropping any single event. At most three events had mutually distinct teams. The two possible three-event groups yielded gains of +0.000374 and +0.000576. They overlap and do not constitute two independent replications.
+
+The planned 4/14/24-second schedule won five of eight events, with a descriptive interval of [−0.000338, +0.000614]. Dropping one event could turn its gain negative. In an exploratory check, shifting that schedule two seconds later produced −0.000521. Four of the five possible schedules favored the blend. Offsets have different base rates and overlapping windows are dependent. Keep the full schedule for interpretation and avoid picking offsets from this comparison.
+
+Next investigate the source of the variation by second and side, including calibration and sample composition. Preserve the original primary result and keep any follow-up descriptive.
