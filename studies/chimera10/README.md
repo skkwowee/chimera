@@ -28,3 +28,13 @@ Some replays index end events one higher than start events. Match using ordered 
 ### Round audit before scoring
 
 The first pass stopped on two resets. On 2389279 Mirage the scoreboard showed zero completed rounds at freeze ticks 2007 and 19002. On 2378459 Ancient it showed 12 at 98692 and 104569. In each case the later freeze corresponds to the replayed round. The extractor now uses the last freeze at each consecutive completed-round count, verifies its matching start and single end, then checks the winning score. This supersedes the constant end-counter assumption. Both maps passed with 19 and 42 rounds respectively. All 19 files passed SHA-256 and timing checks. No series excluded or replaced.
+
+### First locked comparison · 15:04 Pacific
+
+The blend improved Brier from 0.159807 to 0.158680 across eight equally weighted tournaments, winning seven. The mean gain was 0.001127 with a descriptive paired tournament bootstrap interval of [0.000443, 0.001914]. Sparse offsets improved by just 0.000136. Both numerical criteria passed. Evidence is preliminary because the sample has one series per event and repeated teams. Removing all Vitality series reduced the gain to 0.000380.
+
+The benefit was concentrated at 4–16 seconds (+0.002323). At 18–30 seconds the average was slightly worse (−0.000089). No time-dependent adjustment was fitted. See [all effects and diagnostics](metrics.json) and [map-level counts](audit.json). Across 454 rounds, 12,599 forecasts included 34 truncated horizons. The extractor excluded 44 slots after round end, 45 with too few active teammates, 14 with incomplete histories and 10 with missing future data.
+
+Run python studies/chimera10/verify.py after evaluation. Reversing roster order and changing batch size moved probabilities by at most 1.20e-7. A second calculation reproduced the event effects and bootstrap bounds to 1e-12 after saving probabilities with 17 significant digits. Default CSV rounding initially failed that precision check. The aggregate scores were unchanged.
+
+Next checks include independent label reconstruction from raw replays, analysis of the small sparse gain and sensitivity to team overlap. Keep all predictors frozen and distinguish follow-up diagnostics from primary results.

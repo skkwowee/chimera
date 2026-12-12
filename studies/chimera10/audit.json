@@ -1,0 +1,106 @@
+{
+  "demos/2389664/vitality-vs-mouz-m1-nuke.dem": {
+    "rounds": 20,
+    "full": 554,
+    "truncated": 4,
+    "after_end": 2
+  },
+  "demos/2389664/vitality-vs-mouz-m2-dust2.dem": {
+    "rounds": 19,
+    "full": 524,
+    "truncated": 6,
+    "after_end": 2
+  },
+  "demos/2389279/vitality-vs-falcons-m1-inferno.dem": {
+    "rounds": 23,
+    "full": 640,
+    "truncated": 3,
+    "too_few": 1
+  },
+  "demos/2389279/vitality-vs-falcons-m2-anubis.dem": {
+    "rounds": 17,
+    "full": 476
+  },
+  "demos/2389279/vitality-vs-falcons-m3-mirage.dem": {
+    "rounds": 19,
+    "full": 532
+  },
+  "demos/2385966/furia-vs-vitality-m1-overpass.dem": {
+    "rounds": 22,
+    "full": 614,
+    "truncated": 2
+  },
+  "demos/2385966/furia-vs-vitality-m2-inferno.dem": {
+    "rounds": 20,
+    "full": 560
+  },
+  "demos/2385966/furia-vs-vitality-m3-nuke.dem": {
+    "rounds": 20,
+    "full": 554,
+    "too_few": 6
+  },
+  "demos/2382614/spirit-vs-mouz-m1-mirage.dem": {
+    "rounds": 46,
+    "full": 1280,
+    "too_few": 6,
+    "truncated": 2
+  },
+  "demos/2382614/spirit-vs-mouz-m2-dust2.dem": {
+    "rounds": 22,
+    "full": 616
+  },
+  "demos/2382614/spirit-vs-mouz-m3-nuke.dem": {
+    "rounds": 23,
+    "full": 628,
+    "too_few": 10,
+    "after_end": 4,
+    "truncated": 2
+  },
+  "demos/2382689/mouz-vs-falcons-m1-dust2.dem": {
+    "rounds": 17,
+    "full": 465,
+    "too_few": 3,
+    "after_end": 6,
+    "truncated": 2
+  },
+  "demos/2382689/mouz-vs-falcons-m2-mirage.dem": {
+    "rounds": 28,
+    "full": 781,
+    "too_few": 3
+  },
+  "demos/2381917/vitality-vs-spirit-m1-mirage.dem": {
+    "rounds": 21,
+    "full": 572,
+    "missing_future": 6,
+    "missing_history": 10
+  },
+  "demos/2381917/vitality-vs-spirit-m2-nuke.dem": {
+    "rounds": 22,
+    "full": 579,
+    "truncated": 6,
+    "after_end": 20,
+    "missing_future": 4,
+    "missing_history": 4,
+    "too_few": 3
+  },
+  "demos/2378916/natus-vincere-vs-spirit-m1-mirage.dem": {
+    "rounds": 21,
+    "full": 588
+  },
+  "demos/2378916/natus-vincere-vs-spirit-m2-dust2.dem": {
+    "rounds": 30,
+    "full": 840
+  },
+  "demos/2378459/natus-vincere-vs-spirit-m1-dust2.dem": {
+    "rounds": 22,
+    "full": 614,
+    "truncated": 2
+  },
+  "demos/2378459/natus-vincere-vs-spirit-m2-ancient.dem": {
+    "rounds": 42,
+    "full": 1148,
+    "too_few": 13,
+    "truncated": 5,
+    "after_end": 10
+  }
+}

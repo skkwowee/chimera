@@ -66,7 +66,7 @@ def main():
     d["incumbent"] = (n - d.expanded) ** 2
     d["candidate"] = (c - d.expanded) ** 2
     result = summarize(d)
-    d.to_csv(root / "predictions.csv", index=False)
+    d.to_csv(root / "predictions.csv", index=False, float_format="%.17g")
     (root / "metrics.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     print(report(d), result["interval"], result["wins"])
 

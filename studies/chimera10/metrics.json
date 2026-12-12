@@ -1,0 +1,165 @@
+{
+  "events": 8,
+  "windows": 12599,
+  "incumbent": 0.15980650832668403,
+  "candidate": 0.15867954377255875,
+  "gain": 0.0011269645541252815,
+  "interval": [
+    0.0004429908802964142,
+    0.001913586141893804
+  ],
+  "wins": 7,
+  "by_event": {
+    "BLAST Bounty 2025 Season 1 Finals": {
+      "events": 1,
+      "windows": 1769,
+      "incumbent": 0.13699400162621794,
+      "candidate": 0.1364414675088224,
+      "gain": 0.0005525341173955312
+    },
+    "BLAST Bounty 2026 Season 1 Finals": {
+      "events": 1,
+      "windows": 1651,
+      "incumbent": 0.1732670028877544,
+      "candidate": 0.17160244138322395,
+      "gain": 0.001664561504530454
+    },
+    "BLAST Rivals 2025 Season 1": {
+      "events": 1,
+      "windows": 1157,
+      "incumbent": 0.18112974663621212,
+      "candidate": 0.17777661475805923,
+      "gain": 0.003353131878152893
+    },
+    "BLAST.tv Austin Major 2025": {
+      "events": 1,
+      "windows": 2528,
+      "incumbent": 0.15362456980568567,
+      "candidate": 0.15339866402299385,
+      "gain": 0.00022590578269182648
+    },
+    "ESL Pro League Season 22": {
+      "events": 1,
+      "windows": 1730,
+      "incumbent": 0.17380315975105456,
+      "candidate": 0.17341967437649042,
+      "gain": 0.00038348537456414644
+    },
+    "IEM Dallas 2025": {
+      "events": 1,
+      "windows": 1248,
+      "incumbent": 0.15339326818480203,
+      "candidate": 0.15260107325488353,
+      "gain": 0.0007921949299184994
+    },
+    "IEM Katowice 2025": {
+      "events": 1,
+      "windows": 1428,
+      "incumbent": 0.13577911358817185,
+      "candidate": 0.13583138912922904,
+      "gain": -5.227554105718957e-05
+    },
+    "IEM Krak\u00f3w 2026": {
+      "events": 1,
+      "windows": 1088,
+      "incumbent": 0.17046120413357366,
+      "candidate": 0.16836502574676757,
+      "gain": 0.0020961783868060913
+    }
+  },
+  "diagnostics": {
+    "early": {
+      "events": 8,
+      "windows": 6340,
+      "incumbent": 0.15880803923000492,
+      "candidate": 0.15648478748359335,
+      "gain": 0.0023232517464115594
+    },
+    "late": {
+      "events": 8,
+      "windows": 6259,
+      "incumbent": 0.1608069522407199,
+      "candidate": 0.16089560587937413,
+      "gain": -8.865363865421735e-05
+    },
+    "sparse": {
+      "events": 8,
+      "windows": 2707,
+      "incumbent": 0.1326704925540422,
+      "candidate": 0.13253495393729006,
+      "gain": 0.00013553861675214864
+    },
+    "familiar": {
+      "events": 8,
+      "windows": 9180,
+      "incumbent": 0.1584126069609536,
+      "candidate": 0.15753196337843106,
+      "gain": 0.0008806435825225202
+    },
+    "shared": {
+      "events": 5,
+      "windows": 3419,
+      "incumbent": 0.17041245591929866,
+      "candidate": 0.16856994640458473,
+      "gain": 0.0018425095147139524
+    },
+    "five": {
+      "events": 8,
+      "windows": 11125,
+      "incumbent": 0.15597724513651715,
+      "candidate": 0.15489966546426304,
+      "gain": 0.0010775796722541503
+    },
+    "full": {
+      "events": 8,
+      "windows": 12565,
+      "incumbent": 0.15980518202587296,
+      "candidate": 0.15864017676422745,
+      "gain": 0.001165005261645518
+    },
+    "truncated": {
+      "events": 7,
+      "windows": 34,
+      "incumbent": 0.17985291244093374,
+      "candidate": 0.1880521404997639,
+      "gain": -0.00819922805883013
+    }
+  },
+  "omit_team": {
+    "falcons": {
+      "events": 6,
+      "windows": 9700,
+      "incumbent": 0.15863196592348597,
+      "candidate": 0.1575388059237271,
+      "gain": 0.0010931599997588831
+    },
+    "mouz": {
+      "events": 5,
+      "windows": 7735,
+      "incumbent": 0.16019460489788218,
+      "candidate": 0.15901431743116504,
+      "gain": 0.001180287466717167
+    },
+    "natus-vincere": {
+      "events": 6,
+      "windows": 9402,
+      "incumbent": 0.1676131585665137,
+      "candidate": 0.1661939155904031,
+      "gain": 0.0014192429761106518
+    },
+    "spirit": {
+      "events": 4,
+      "windows": 5717,
+      "incumbent": 0.16773115873929617,
+      "candidate": 0.16649705369034137,
+      "gain": 0.0012341050489547978
+    },
+    "vitality": {
+      "events": 4,
+      "windows": 6973,
+      "incumbent": 0.14494773830121938,
+      "candidate": 0.1445681484789822,
+      "gain": 0.00037958982223716686
+    }
+  }
+}
