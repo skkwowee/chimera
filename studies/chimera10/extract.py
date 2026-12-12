@@ -16,26 +16,35 @@ def rounds(d):
     freezes = d.parse_event("round_freeze_end").tick.to_numpy()
     ends = d.parse_event("round_end")
     ends = ends[ends.winner.isin(["T", "CT"])]
-    if len(ends) < 13 or list(ends["round"] - ends["round"].iloc[0] + 1) != list(range(1, len(ends) + 1)):
-        raise ValueError("incomplete or restarted rounds")
+    # Demo event counters can include void rounds. Use the actual scoreboard.
+    board = d.parse_ticks(["total_rounds_played", "is_warmup_period"], ticks=freezes.tolist())
+    board = board[~board.is_warmup_period][["tick", "total_rounds_played"]].drop_duplicates().sort_values("tick")
+    if not board.tick.is_unique or not board.total_rounds_played.is_monotonic_increasing:
+        raise ValueError("ambiguous scoreboard")
+    final = board.drop_duplicates("total_rounds_played", keep="last")
+    if len(final) < 13 or list(final.total_rounds_played) != list(range(len(final))):
+        raise ValueError("incomplete scoreboard")
     pairs = []
-    prev = -1
-    for n, end in enumerate(ends.tick, 1):
-        s = starts[(starts["round"] == n) & (starts.tick >= prev) & (starts.tick < end)]
-        if s.empty:
-            raise ValueError("no start")
-        f = freezes[(freezes > s.tick.max()) & (freezes < end)]
-        if len(f) != 1:
-            raise ValueError("ambiguous freeze")
-        pairs.append((int(f[0]), int(end)))
-        prev = end
+    winners = []
+    for n, f in enumerate(final.tick, 1):
+        s = starts[starts.tick < f]
+        if s.empty or s.iloc[-1]["round"] != n:
+            raise ValueError("no matching start")
+        next_start = starts.tick[starts.tick > f]
+        e = ends[ends.tick > f]
+        if len(next_start):
+            e = e[e.tick <= next_start.min()]
+        if len(e) != 1:
+            raise ValueError("ambiguous end")
+        pairs.append((int(f), int(e.tick.iloc[0])))
+        winners.append(e.winner.iloc[0])
     # MR12 regulation, then MR3 halves. Track the team starting on T.
     score = [0, 0]
-    for k, winner in enumerate(ends.winner):
+    for k, winner in enumerate(winners):
         swap = k >= 12 if k < 24 else ((k - 24) // 3) % 2 == 0
         score[int((winner == "CT") ^ swap)] += 1
         target = 13 if k < 24 else 16 + 3 * ((k - 24) // 6)
-        if (max(score) == target) != (k == len(ends) - 1):
+        if (max(score) == target) != (k == len(winners) - 1):
             raise ValueError(f"unexpected score at round {k + 1}: {score}")
     return pairs
 

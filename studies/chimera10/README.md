@@ -24,3 +24,7 @@ From the repository root with Python, demoparser2 0.41.4, NumPy 2.4.4 and pandas
 For concurrent acquisition, session.py waits for each file to appear, checks timing and round scores, then runs extraction and scoring once all files are present. A failed map stops the full comparison for review. Local logs are run.log, err.log, session.log and session.err. Generated outputs include audit.json, windows.csv, history.npy, predictions.csv and metrics.json. The gain is neural Brier minus blend Brier.
 
 Some replays index end events one higher than start events. Match using ordered time intervals and require sequential numbering with a constant offset. Check that the final round is the first round with a winning score, accounting for halftime and overtime.
+
+### Round audit before scoring
+
+The first pass stopped on two resets. On 2389279 Mirage the scoreboard showed zero completed rounds at freeze ticks 2007 and 19002. On 2378459 Ancient it showed 12 at 98692 and 104569. In each case the later freeze corresponds to the replayed round. The extractor now uses the last freeze at each consecutive completed-round count, verifies its matching start and single end, then checks the winning score. This supersedes the constant end-counter assumption. Both maps passed with 19 and 42 rounds respectively. All 19 files passed SHA-256 and timing checks. No series excluded or replaced.
