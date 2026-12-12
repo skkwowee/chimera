@@ -1,0 +1,167 @@
+{
+  "revision": "94405b3cb7107293555141bce9b02a3f7b988809",
+  "cohort": [
+    {
+      "event": "IEM Kraków 2026",
+      "series": 2389664,
+      "maps": [
+        {
+          "path": "demos/2389664/vitality-vs-mouz-m1-nuke.dem",
+          "sha256": "061cb84a8f2848158a763fef2d82ceaa2c2dd0613c372c50a288a71b67778c5e",
+          "size": 529591655,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2389664/vitality-vs-mouz-m2-dust2.dem",
+          "sha256": "c33d48b9dbb8f0797e471f98bf0242b6ac781e7be70d0cbc76d21f7324ecbfa1",
+          "size": 500335815,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "BLAST Bounty 2026 Season 1 Finals",
+      "series": 2389279,
+      "maps": [
+        {
+          "path": "demos/2389279/vitality-vs-falcons-m1-inferno.dem",
+          "sha256": "166c682d7acb7ae5191f1beb616c0526fa8a9f6a4ea1f6f2fb2374e3db101315",
+          "size": 558381022,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2389279/vitality-vs-falcons-m2-anubis.dem",
+          "sha256": "5ee94d7f475a7723f214636e438bf33acccd8c30a85bdb192dfd1a26772b966d",
+          "size": 404813477,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2389279/vitality-vs-falcons-m3-mirage.dem",
+          "sha256": "dda452a6ecf1692d581daf7403d70ab77c2fb434f84c68f576b94ff79a182935",
+          "size": 445819044,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "ESL Pro League Season 22",
+      "series": 2385966,
+      "maps": [
+        {
+          "path": "demos/2385966/furia-vs-vitality-m1-overpass.dem",
+          "sha256": "c87fe886ce5a4336363ab879d02dd0371c791884ecaa391b9dfbf95bf585330e",
+          "size": 638242358,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2385966/furia-vs-vitality-m2-inferno.dem",
+          "sha256": "6954e123d6a44e4682754fedcf258b1c1a890a0a71abd4d55c8273b3e23d14bc",
+          "size": 559877826,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2385966/furia-vs-vitality-m3-nuke.dem",
+          "sha256": "c4eccdb2153eac66f53bf075ca9062e67d9dd223e4fc31d82f09afae695de617",
+          "size": 477311965,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "BLAST.tv Austin Major 2025",
+      "series": 2382614,
+      "maps": [
+        {
+          "path": "demos/2382614/spirit-vs-mouz-m1-mirage.dem",
+          "sha256": "14d1a0cb370491dd916d1f0a295dabe33eace6c3cde6f4e14344baadeb096c67",
+          "size": 1151355027,
+          "pointerSize": 135
+        },
+        {
+          "path": "demos/2382614/spirit-vs-mouz-m2-dust2.dem",
+          "sha256": "8da933f436d7a33382ddefa37b612f8f495ec69c69462fe7876ac12e583c2f3b",
+          "size": 572222981,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2382614/spirit-vs-mouz-m3-nuke.dem",
+          "sha256": "5b0b5571b81aeec983e2473c85fd3cdb21cd6d6afd0fbc6bf333263fec6cb936",
+          "size": 548565169,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "IEM Dallas 2025",
+      "series": 2382689,
+      "maps": [
+        {
+          "path": "demos/2382689/mouz-vs-falcons-m1-dust2.dem",
+          "sha256": "9188ecf2d166f39c120d05a7c4bfa8c828945d1e0d590c30fe7bd6d8e9130990",
+          "size": 428271472,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2382689/mouz-vs-falcons-m2-mirage.dem",
+          "sha256": "ac98e9b4bd03c09b4c4b9f18a192b305d798bc55ed1d81a7ca25dbaea4f7989a",
+          "size": 695742602,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "BLAST Rivals 2025 Season 1",
+      "series": 2381917,
+      "maps": [
+        {
+          "path": "demos/2381917/vitality-vs-spirit-m1-mirage.dem",
+          "sha256": "5596dc5a6956992c9b29907fb1a44a777807f895becace6e59d4a7b881add3b3",
+          "size": 495441925,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2381917/vitality-vs-spirit-m2-nuke.dem",
+          "sha256": "d433bd9b5c5a9e81fc9cc9e9dc31d46e8593dae89adfa4ac69b3cfd6bea280d1",
+          "size": 524343754,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "IEM Katowice 2025",
+      "series": 2378916,
+      "maps": [
+        {
+          "path": "demos/2378916/natus-vincere-vs-spirit-m1-mirage.dem",
+          "sha256": "a4e69281dfacf9f2b6a6f5836e0937ecdaa7d9189c5172e4ad65c06a12cd5c58",
+          "size": 590059224,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2378916/natus-vincere-vs-spirit-m2-dust2.dem",
+          "sha256": "077731a93eebecf68085894ba5660255ad7e89cff0235e5613fb832ccd0f9af3",
+          "size": 897124939,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "BLAST Bounty 2025 Season 1 Finals",
+      "series": 2378459,
+      "maps": [
+        {
+          "path": "demos/2378459/natus-vincere-vs-spirit-m1-dust2.dem",
+          "sha256": "4a8683a6b6711de006c12581d3a617edeb3ac7b4e582b458fa0a22fab45d5e63",
+          "size": 561489546,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2378459/natus-vincere-vs-spirit-m2-ancient.dem",
+          "sha256": "66a5ba8e5d4b299f7adc4ef6d7238d088afe2ab8f9a868cbf6a959af099f77b6",
+          "size": 930047114,
+          "pointerSize": 134
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Chimera 09 — Team movement forecasting
 
-Read [the findings](morning.md), [offline usage](portable_readme.md) and [the next test protocol](protocol.md). Run  from the repository root with NumPy. The checked-in model and the experimental challenger need no training data. The training and audit scripts use local caches described in [the reproduction guide](reproduce.md). Raw replays and generated run directories are excluded from Git.
+Read [the findings](morning.md), [offline usage](portable_readme.md) and [the next test protocol](protocol.md). Run `python studies/chimera09/portable.py studies/chimera09/example.npz` from the repository root with NumPy. The checked-in model and the experimental challenger need no training data. The training and audit scripts use local caches described in [the reproduction guide](reproduce.md). Raw replays and generated run directories are excluded from Git.
 
 ## Research log
 
