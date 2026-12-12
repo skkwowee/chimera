@@ -1,0 +1,5 @@
+# Time encoding comparison, 06:43 Pacific
+
+The linear model uses indicators for each elapsed time and their interaction with side. Its stronger penalty nearly tied the movement network on ordinary event holdout. The neural model has so far received only continuous elapsed time. Test whether the explicit time indicators improve transfer, especially for predictable opening movements.
+
+Use the frozen development protocol and the same training batches, seeds and 960 updates as motion.py. Give each neural variant 28 extra context slots. In the width-matched control those slots are zero. The other arms add 14 two-second indicators or those indicators and their interaction with side. All retain the continuous time, side and live count. The primary comparison is full clock interactions versus zero padding using equal-event Brier. Also report the simultaneous event and map exclusion test and the sparse sampling check. Do not access the replication matches or the reserved validation partition. Do not promote a new model on these diagnostics.

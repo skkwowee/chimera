@@ -1,0 +1,5 @@
+# Connectivity test, December 12, 04:42 Pacific
+
+Can the model recover useful information from which teammate pairs share a player? Keep the 49 movement inputs and map-aware heads. Add a residual update to each pair using its own representation and the mean representation of valid neighboring pairs. Compare against an identical layer receiving the average of all other valid pairs and against the earlier unmodified motion predictor. With no other valid pair, the context is zero. Test a second local variant giving separate endpoint summaries through their absolute difference. All variants have the same parameter count, batches and initialization.
+
+Primary comparison uses the local mean versus the global mean at 960 steps with simultaneous event and map exclusion. Report equal-event Brier and paired gains. Ordinary event holdout, Budapest, StarSeries, endpoint contrast and earlier checkpoints are diagnostics. Preserve the 23-series replication set and all reserved partitions. Do not use this development experiment to replace the replicated motion model without independent validation.

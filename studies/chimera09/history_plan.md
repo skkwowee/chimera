@@ -1,0 +1,5 @@
+# History-length study, 05:44 Pacific
+
+Measure whether four seconds of motion add transferable information or whether elapsed time and a short history suffice. Compare the previously scored full motion forecast to independently trained variants using 0, 1 or 2 seconds of the same history. Hold input width and present positions fixed by repeating the first retained pair distance and setting earlier changes and speeds to zero. Add an elapsed-time ablation and a context-only control with all pair features zero. Keep side, active player count, common and map-specific heads, masks, optimizer, batches and seeds identical. No new data.
+
+The primary comparison is full versus one-second history under simultaneous event and map exclusion at 960 steps. Check event-only transfer, early versus late windows, familiar versus unknown maps, and both earlier development cohorts. Use paired series-then-event Brier and the same five blocks. These are diagnostic comparisons. Keep the 23-series replication cohort and reserved historical validation partitions out of testing and training.
