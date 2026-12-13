@@ -1,0 +1,94 @@
+{
+  "demos/2376881/mouz-vs-vitality-m1-dust2.dem": {
+    "rounds": 19,
+    "full": 508,
+    "truncated": 9,
+    "too_few": 5,
+    "after_end": 10
+  },
+  "demos/2376881/mouz-vs-vitality-m2-mirage.dem": {
+    "rounds": 19,
+    "full": 523,
+    "truncated": 5,
+    "too_few": 4
+  },
+  "demos/2375770/natus-vincere-vs-g2-m1-dust2.dem": {
+    "rounds": 22,
+    "full": 616
+  },
+  "demos/2375770/natus-vincere-vs-g2-m2-ancient.dem": {
+    "rounds": 22,
+    "full": 605,
+    "truncated": 4,
+    "too_few": 7
+  },
+  "demos/2374309/g2-vs-spirit-m1-nuke.dem": {
+    "rounds": 16,
+    "full": 433,
+    "truncated": 5,
+    "too_few": 8,
+    "after_end": 2
+  },
+  "demos/2374309/g2-vs-spirit-m2-mirage.dem": {
+    "rounds": 14,
+    "full": 387,
+    "too_few": 3,
+    "truncated": 2
+  },
+  "demos/2372330/g2-vs-vitality-m1-dust2.dem": {
+    "rounds": 19,
+    "full": 519,
+    "truncated": 3,
+    "too_few": 2,
+    "after_end": 8
+  },
+  "demos/2372330/g2-vs-vitality-m2-anubis.dem": {
+    "rounds": 18,
+    "full": 502,
+    "truncated": 2
+  },
+  "demos/2371545/natus-vincere-vs-faze-m1-nuke.dem": {
+    "rounds": 18,
+    "full": 494,
+    "truncated": 5,
+    "after_end": 4,
+    "too_few": 1
+  },
+  "demos/2371545/natus-vincere-vs-faze-m2-mirage.dem": {
+    "rounds": 30,
+    "full": 832,
+    "too_few": 8
+  },
+  "demos/2370931/mouz-vs-faze-m1-overpass.dem": {
+    "rounds": 23,
+    "full": 644
+  },
+  "demos/2370931/mouz-vs-faze-m2-nuke.dem": {
+    "rounds": 19,
+    "full": 532
+  },
+  "demos/2370724/mouz-vs-g2-m1-inferno.dem": {
+    "rounds": 22,
+    "full": 616
+  },
+  "demos/2370724/mouz-vs-g2-m2-vertigo.dem": {
+    "rounds": 19,
+    "full": 504,
+    "missing_future": 12,
+    "missing_history": 16
+  },
+  "demos/2369505/mouz-vs-faze-m1-nuke.dem": {
+    "rounds": 16,
+    "full": 426,
+    "too_few": 4,
+    "truncated": 6,
+    "after_end": 12
+  },
+  "demos/2369505/mouz-vs-faze-m2-ancient.dem": {
+    "rounds": 24,
+    "full": 631,
+    "too_few": 14,
+    "truncated": 11,
+    "after_end": 16
+  }
+}
