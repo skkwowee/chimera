@@ -58,3 +58,36 @@ def test_fold_exclusion():
     d = pd.DataFrame(dict(fold=[0, 1, -1, -1], pair=["a", "b", "a", "c"], series=[1, 2, 3, 4], event=[1, 2, 3, 4]))
     tr, te = split(d, 0)
     assert list(tr) == [1, 3] and list(te) == [0]
+
+
+def test_swing_exclusions_and_sign():
+    from next_balance import targets
+
+    d = pd.DataFrame(dict(series=[1] * 6, demo=["a"] * 6, seconds=[10, 15, 20, 30, 10, 15]))
+    d["round"] = [1, 1, 1, 1, 2, 2]
+    active = np.ones((6, 10), dtype=bool)
+    active[1, 7] = False
+    active[2, [7, 0]] = False
+    np.testing.assert_array_equal(targets(d, active), [2, 0, -1, -1, 1, -1])
+
+
+def test_forecast_change():
+    from advantage import transitions
+
+    d = pd.DataFrame(
+        dict(
+            series=[1] * 3,
+            demo=["a"] * 3,
+            seconds=[10, 15, 25],
+            win=[1] * 3,
+            state=[0.5, 0.6, 0.9],
+            relational=[0.4, 0.8, 0.9],
+        )
+    )
+    d["round"] = 1
+    h = np.zeros((3, 17, 10, 14))
+    h[..., 5] = 100
+    h[1, -1, :6, 0] = 250
+    x = transitions(d, h)
+    assert len(x) == 1 and x.quiet.iloc[0] and x.move.iloc[0] == 6
+    assert np.isclose(x.relational_delta.iloc[0], 0.4)

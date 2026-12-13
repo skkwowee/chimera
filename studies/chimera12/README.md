@@ -55,3 +55,22 @@ All five paired descriptive intervals favored the recurrent model over logistic 
 Run verify_folds.py to check all 216 fits, including test row assignments, training label frequencies, disjoint pairs, score consistency and a second weighted Brier calculation. Expanded CSV probabilities now use 17 significant digits, resolving a 3.6e-11 rounding discrepancy without changing any aggregate scores.
 
 Next investigate five-second probability changes, especially windows with no change in team size or objective status. Check if behavior predicts measurable changes in advantage beyond the state control. Preserve out-of-fold separation. Package the state and behavior models separately for offline replay.
+
+### Five-second advantage updates · 08:32 Pacific
+
+Run advantage.py after expand.py. It checks exact alignment of overlapping histories. Four gaps were skipped, leaving 11,618 adjacent forecast pairs. [Detailed results](expanded/advantage.json) use equal weighting over windows per round, rounds per series and series. An update gain compares the model at the beginning of the interval with the same model five seconds later, both scored against the final outcome. These paired windows must have observations at both times, which excludes rounds ending in that interval.
+
+| Observed over five seconds | Pairs | Mean absolute relational shift | Relational update gain | State update gain |
+| --- | ---: | ---: | ---: | ---: |
+| All intervals | 11,618 | 6.68 pp | 0.014055 | 0.013533 |
+| Same living rosters and objective status | 8,615 | 2.65 pp | 0.001234 | 0.000396 |
+| Also unchanged health | 7,389 | 2.51 pp | 0.000850 | −0.000037 |
+| Living roster changed | 2,749 | 17.12 pp | 0.052568 | 0.052949 |
+
+With stable rosters and objective, the relational update improved on its own earlier forecast in 13 of 16 series, with a descriptive gain interval of [0.000577, 0.002067]. Comparing the two models at the same endpoint gave −0.000129 [−0.001726, 0.001463] for state loss minus relational loss. With unchanged health as well, the relational update interval crossed zero. Movement of the predicted probability is not itself evidence of better forecasts. The ten-bin weighted absolute calibration gaps were 2.62 percentage points for state and 2.35 for relational. These are retrospective summaries of overlapping intervals.
+
+### Next observable advantage test
+
+The separate next_balance.py experiment predicts whether T minus CT living player count will decrease, stay equal or increase over the following five seconds. This narrower target may reveal short-term predictive information hidden by noisy eventual wins. Evaluate held-out three-class summed Brier, any net swing versus no net swing, and conditional direction when a swing was observed. No win labels or future player counts enter the features. Use the same filtered expanded folds and three seeds. Only consecutive observed forecasts qualify, so this analysis excludes terminal intervals. It is exploratory. Model names follow expand.py, but the multi architecture here is trained solely on the three-class objective.
+
+Session handoff: check outputs/chimera12/next_balance.log and next_balance.err, verify the 96 fits in balance/ and report results. Then package offline state and behavior models and test replay equivalence.
