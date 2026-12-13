@@ -3,6 +3,8 @@
 import numpy as np
 import pandas as pd
 from features14 import OUT, ROOT
+from history14 import RECIPES as PAST
+from history14 import STAGES as PAST_STAGES
 from joint14 import KINDS, SEEDS, STAGES
 from search14 import TASKS, scoring, target
 from social14 import RECIPES as SOCIAL
@@ -54,6 +56,7 @@ def main():
     rows += neural(d, y, idx, "joint", KINDS, STAGES)
     rows += neural(d, y, idx, "tune", RECIPES, TUNE_STAGES)
     rows += neural(d, y, idx, "social", SOCIAL, SOCIAL_STAGES)
+    rows += neural(d, y, idx, "past", PAST, PAST_STAGES)
     results = pd.DataFrame(rows)
     for file in ["trees.csv", "group_trees.csv"]:
         if not (OUT / file).exists():

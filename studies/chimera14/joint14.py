@@ -32,10 +32,12 @@ def scale(c, tr):
 
 
 class Joint(nn.Module):
-    def __init__(self, kind, width=35):
+    def __init__(self, kind, width=35, context_size=39):
         super().__init__()
         self.kind = kind
-        self.context = nn.Sequential(nn.Linear(39, 64), nn.SiLU(), nn.Dropout(0.15), nn.Linear(64, 32), nn.SiLU())
+        self.context = nn.Sequential(
+            nn.Linear(context_size, 64), nn.SiLU(), nn.Dropout(0.15), nn.Linear(64, 32), nn.SiLU()
+        )
         self.state_logits = nn.Linear(32, 6)
         if kind == "state":
             return
@@ -98,7 +100,7 @@ def fit(
     mean, sd = scale(c, tr)
     c = ((c - mean) / sd).clamp(-6, 6)
     torch.manual_seed(seed)
-    model = Joint(kind, x.shape[-1]).to(c.device)
+    model = Joint(kind, x.shape[-1], c.shape[-1]).to(c.device)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=decay)
     vals = []
     for epoch in range(1, max(stages) + 1):

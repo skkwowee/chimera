@@ -51,3 +51,17 @@ All 168 tuning fits finished. The [second pass](development/round2.csv) improved
 To investigate group movement, run social14.py and group_trees14.py before rank14.py and blend14.py. For each player and each frame, social14.py summarizes nearby teammates and opponents separately using exponentially decreasing weights with 3D distance. It tracks speed, separation changes, movement and heading agreement, health changes and posture. These statistics omit occlusion. The recurrent tests include a single frame, five frames, all 17 frames, extra direction supervision and removal of the auxiliary behavior loss. Even a single frame contains velocity and health changes from the preceding sample. Run check_social14.py to test temporal ordering, inactive-player masking and within-team permutation symmetry.
 
 The tree sweep pools the group features over active players using team means, differences and maxima. It tests the current summaries, trailing five-frame means and eight-second changes together. A W suffix means inverse round length weights computed from the number of sampled windows in each training round and normalized over eligible training rows. No round length enters prediction.
+
+### Probability calibration and longer context
+
+Run calibrate14.py --round 2 to reproduce the [pooling grid](development/calibration2.csv) and [selected recipes](development/pool2.json). Omit the argument for the latest development rankings. Keep one epoch per neural recipe and one tree per feature set. Average the leading 1, 3 or 5 neural recipes and the leading 1 or 3 trees separately. Combine with a neural share of 25%, 50% or 75%, raise probabilities to a common power from 0.8 to 1.3 in steps of 0.1 and renormalize.
+
+| Forecast | Best grid Brier | Same mixture without scaling | Omit one fold from grid choice |
+|---|---:|---:|---:|
+| Round win | 0.149610 | 0.149610 | 0.150368 |
+| Five-second outcome | 0.350300 | 0.350713 | 0.350487 |
+| Conditional direction | 0.205260 | 0.206323 | 0.205975 |
+
+The last column scores each omitted fold with grid settings chosen from the other seven. The component ranking still uses all development folds. This sensitivity check cannot independently validate the selected models. The win gain over the previous pair is small relative to this variation.
+
+Run history14.py to add context from earlier observations of the same round to the group network. It tracks objective duration, the timing and magnitude of changes in team size and health, and cumulative 3D movement per side. It starts with the earliest observed history, skips overlapping intervals and resets at missing intervals or round boundaries. Event ages default to elapsed observation time when no event was seen. The duration estimate has half-second resolution. Run check_history14.py to verify that future rows cannot change earlier features in the synthetic test, including gaps and reordered rows.
