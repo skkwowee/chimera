@@ -9,6 +9,8 @@ from features14 import HERE, OUT
 from joint14 import SEEDS, STAGES
 from search14 import STAGES as TREE_STAGES
 from search14 import TASKS, scoring, target
+from social14 import RECIPES as SOCIAL
+from social14 import STAGES as SOCIAL_STAGES
 from tune14 import RECIPES
 from tune14 import STAGES as TUNE_STAGES
 
@@ -27,12 +29,15 @@ def project(p, task):
 def read(d, idx, name, task):
     if name.startswith("tree-"):
         _, kind, leaves, stage = name.split("-")
-        with np.load(OUT / "trees" / f"{task}-{kind}-{leaves}.npz") as z:
+        folder = "group_trees" if kind.endswith("W") or kind in ("group", "compact") else "trees"
+        with np.load(OUT / folder / f"{task}-{kind}-{leaves}.npz") as z:
             np.testing.assert_array_equal(z["idx"], idx)
             return z["p"][TREE_STAGES.index(int(stage))]
     kind, epoch, n = name.split("-")
     assert n == "n3"
     folder, stages = ("tune", TUNE_STAGES) if kind in RECIPES else ("joint", STAGES)
+    if kind in SOCIAL:
+        folder, stages = "social", SOCIAL_STAGES
     pred = np.full((len(SEEDS), len(idx), 6), np.nan, dtype=np.float32)
     for i, seed in enumerate(SEEDS):
         for fold in range(8):

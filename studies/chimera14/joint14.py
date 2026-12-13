@@ -32,14 +32,14 @@ def scale(c, tr):
 
 
 class Joint(nn.Module):
-    def __init__(self, kind):
+    def __init__(self, kind, width=35):
         super().__init__()
         self.kind = kind
         self.context = nn.Sequential(nn.Linear(39, 64), nn.SiLU(), nn.Dropout(0.15), nn.Linear(64, 32), nn.SiLU())
         self.state_logits = nn.Linear(32, 6)
         if kind == "state":
             return
-        self.embed = nn.Sequential(nn.Linear(35, 48), nn.SiLU(), nn.Linear(48, 32))
+        self.embed = nn.Sequential(nn.Linear(width, 48), nn.SiLU(), nn.Linear(48, 32))
         if kind != "snapshot":
             self.memory = nn.GRU(32, 32, batch_first=True)
         self.cross = nn.MultiheadAttention(32, 4, dropout=0.1, batch_first=True)
@@ -57,7 +57,7 @@ class Joint(nn.Module):
             last[:, :, 15:19] = 0
             z = self.embed(last)
         else:
-            seq = self.embed(x).transpose(1, 2).reshape(-1, 17, 32)
+            seq = self.embed(x).transpose(1, 2).reshape(-1, x.shape[1], 32)
             z = self.memory(seq)[1][-1].reshape(-1, 10, 32)
         inter = self.cross(z, z, z, key_padding_mask=~alive, need_weights=False)[0]
         z = self.norm(z + inter)
@@ -84,8 +84,12 @@ def fit(
     win_weight=1.0,
     lr=0.0015,
     decay=0.03,
+    frames=None,
+    aux_weight=0.35,
 ):
     c, x, alive = features
+    if frames is not None:
+        x = x[:, -frames:]
     win, y, actions, weights = targets
     if exponent is None:
         exponent = 1.0 if kind == "weighted" else 0.0
@@ -94,7 +98,7 @@ def fit(
     mean, sd = scale(c, tr)
     c = ((c - mean) / sd).clamp(-6, 6)
     torch.manual_seed(seed)
-    model = Joint(kind).to(c.device)
+    model = Joint(kind, x.shape[-1]).to(c.device)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=decay)
     vals = []
     for epoch in range(1, max(stages) + 1):
@@ -111,7 +115,7 @@ def fit(
                 lab = actions[ix]
                 valid = lab >= 0
                 act = F.binary_cross_entropy_with_logits(aux, lab.clamp_min(0), reduction="none")
-                loss = loss + 0.35 * (act * valid).sum() / valid.sum().clamp_min(1)
+                loss = loss + aux_weight * (act * valid).sum() / valid.sum().clamp_min(1)
             if direction_weight:
                 mask = (y[ix] == 0) | (y[ix] == 2)
                 direction = F.binary_cross_entropy_with_logits(
@@ -143,7 +147,7 @@ def training_targets(d, y, a, device):
     )
 
 
-def main(recipes=None, folder="joint", stages=STAGES):
+def main(recipes=None, folder="joint", stages=STAGES, builder=inputs):
     if recipes is None:
         recipes = {k: dict(kind=k) for k in KINDS}
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -151,7 +155,7 @@ def main(recipes=None, folder="joint", stages=STAGES):
     torch.set_float32_matmul_precision("high")
     d, h, r, y = development()
     a = np.concatenate([np.load(p / "behavior.npy") for p in [ROOT, ROOT / "extra"]])
-    feat = inputs(d, h, r, device)
+    feat = builder(d, h, r, device)
     targets = training_targets(d, y, a, device)
     dest = OUT / folder
     dest.mkdir(exist_ok=True)

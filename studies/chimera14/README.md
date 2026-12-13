@@ -43,3 +43,11 @@ All three [first-pass mixture searches](development/blends1.csv) favored equal w
 ### Confirmation preparation
 
 Run acquire_holdout.py then prepare14.py. Preparation rechecks replay digests and scoreboard continuity, requires coverage of every round, checks endpoint counts against observed histories and verifies navigation hashes against Chimera 13. Integrity checks passed for all 17 maps with 354 rounds and 5,465 windows. The six team-pair exclusions leave 70 development maps and 24,466 training windows for refitting. No confirmation scores were computed during preparation.
+
+### Second development pass and group dynamics
+
+All 168 tuning fits finished. The [second pass](development/round2.csv) improved individual round-win and conditional-direction forecasts. The best [two-model combinations](development/blends2.csv) reached 0.149631 for round win (75% snapFull epoch 2 and 25% space tree with 7 leaves at 100 iterations) and 0.206050 for conditional direction (equal parts snapHalf epoch 22 and motion tree with 15 leaves at 100 iterations). The leading five-second forecast stayed at 0.350713. The two new leading mixtures both used a snapshot network. This limits what these scores tell us about how much history matters.
+
+To investigate group movement, run social14.py and group_trees14.py before rank14.py and blend14.py. For each player and each frame, social14.py summarizes nearby teammates and opponents separately using exponentially decreasing weights with 3D distance. It tracks speed, separation changes, movement and heading agreement, health changes and posture. These statistics omit occlusion. The recurrent tests include a single frame, five frames, all 17 frames, extra direction supervision and removal of the auxiliary behavior loss. Even a single frame contains velocity and health changes from the preceding sample. Run check_social14.py to test temporal ordering, inactive-player masking and within-team permutation symmetry.
+
+The tree sweep pools the group features over active players using team means, differences and maxima. It tests the current summaries, trailing five-frame means and eight-second changes together. A W suffix means inverse round length weights computed from the number of sampled windows in each training round and normalized over eligible training rows. No round length enters prediction.

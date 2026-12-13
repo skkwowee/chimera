@@ -5,6 +5,8 @@ import pandas as pd
 from features14 import OUT, ROOT
 from joint14 import KINDS, SEEDS, STAGES
 from search14 import TASKS, scoring, target
+from social14 import RECIPES as SOCIAL
+from social14 import STAGES as SOCIAL_STAGES
 from tune14 import RECIPES
 from tune14 import STAGES as TUNE_STAGES
 
@@ -51,9 +53,12 @@ def main():
         rows += evaluate(d, y, idx, "reference", base.state.values, z["endpoint"])
     rows += neural(d, y, idx, "joint", KINDS, STAGES)
     rows += neural(d, y, idx, "tune", RECIPES, TUNE_STAGES)
+    rows += neural(d, y, idx, "social", SOCIAL, SOCIAL_STAGES)
     results = pd.DataFrame(rows)
-    if (OUT / "trees.csv").exists():
-        tree = pd.read_csv(OUT / "trees.csv")
+    for file in ["trees.csv", "group_trees.csv"]:
+        if not (OUT / file).exists():
+            continue
+        tree = pd.read_csv(OUT / file)
         tree["name"] = "tree-" + tree.features + "-" + tree.leaves.astype(str) + "-" + tree.iterations.astype(str)
         results = pd.concat([results, tree[["task", "name", "brier"]]], ignore_index=True)
     results = results.sort_values(["task", "brier"])

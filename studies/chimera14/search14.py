@@ -25,6 +25,15 @@ TASKS = ["win", "endpoint", "direction"]
 STAGES = [25, 50, 100, 180]
 
 
+MORE = {"group": [*SETS["all"], "social"], "compact": [*SETS["space"], "social"]}
+SETS.update(MORE)
+SETS.update({k + "W": SETS[k] for k in ["all", "group", "compact"]})
+
+
+def round_weights(d):
+    return 16 / d.groupby(["series", "demo", "round"]).series.transform("size").to_numpy()
+
+
 def design(blocks, kind):
     return np.column_stack([blocks[kind_] for kind_ in SETS[kind]])
 
@@ -39,7 +48,7 @@ def target(d, y, task):
     raise ValueError(task)
 
 
-def fit(x, y, tr, te, leaves, stages):
+def fit(x, y, tr, te, leaves, stages, weights=None):
     tr = tr[y[tr] >= 0]
     model = HistGradientBoostingClassifier(
         max_leaf_nodes=leaves,
@@ -51,7 +60,8 @@ def fit(x, y, tr, te, leaves, stages):
         random_state=1414,
         max_bins=96,
     )
-    model.fit(x[tr], y[tr])
+    w = None if weights is None else weights[tr] / weights[tr].mean()
+    model.fit(x[tr], y[tr], sample_weight=w)
     return np.stack([v for i, v in enumerate(model.staged_predict_proba(x[te]), 1) if i in stages])
 
 
@@ -64,17 +74,18 @@ def scoring(d, y, idx, v):
     return summarize(frame[truth >= 0], ["loss"]).loss
 
 
-def run():
+def run(kinds=("space", "context", "state", "motion", "all"), folder="trees", source="features.npz"):
     d = pd.read_csv(OUT / "rows.csv")
     y = np.load(OUT / "labels.npy")
     idx = np.flatnonzero(d.fold >= 0)
     assert np.array_equal(idx, np.arange(len(idx)))
     result = []
-    dest = OUT / "trees"
+    dest = OUT / folder
     dest.mkdir(exist_ok=True)
-    with np.load(OUT / "features.npz") as blocks:
+    with np.load(OUT / source) as blocks:
         for leaves in [7, 15, 4]:
-            for kind in ["space", "context", "state", "motion", "all"]:
+            for kind in kinds:
+                weights = round_weights(d) if kind.endswith("W") else None
                 x = design(blocks, kind)
                 for task in TASKS:
                     path = dest / f"{task}-{kind}-{leaves}.npz"
@@ -85,7 +96,7 @@ def run():
                             if time.time() > float(os.getenv("CHIMERA_DEADLINE", "inf")):
                                 raise SystemExit("cutoff")
                             tr, te = split(d, fold)
-                            probs[:, te] = fit(x, truth, tr, te, leaves, STAGES)
+                            probs[:, te] = fit(x, truth, tr, te, leaves, STAGES, weights)
                         np.savez_compressed(path.with_suffix(".tmp.npz"), p=probs, idx=idx)
                         path.with_suffix(".tmp.npz").replace(path)
                     with np.load(path) as z:
@@ -103,7 +114,7 @@ def run():
                             )
                     best = min(result[-len(STAGES) :], key=lambda r: r["brier"])
                     print(json.dumps(best), flush=True)
-                    pd.DataFrame(result).to_csv(OUT / "trees.csv", index=False)
+                    pd.DataFrame(result).to_csv(OUT / f"{folder}.csv", index=False)
 
 
 if __name__ == "__main__":
