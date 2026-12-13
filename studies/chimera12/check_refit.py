@@ -18,6 +18,13 @@ def main():
     assert np.isnan(p["behavior"]).all(-1).tolist() == (h[:, -1, :, 5] <= 0).tolist()
     assert np.isfinite(p["win"]).all() and np.isfinite(p["balance"]).all()
     np.testing.assert_allclose(q[keep], reference[keep], atol=2e-6, rtol=0)
+    with np.load(ROOT / "refit/endpoint_check.npz") as z:
+        idx = z["idx"]
+        sample = pd.read_csv(ROOT / "rows.csv").iloc[idx]
+        inputs = np.load(ROOT / "history.npy", mmap_mode="r")[idx]
+        forecast = predict(inputs, sample.seconds.values, sample["map"].values)["endpoint"]
+        np.testing.assert_allclose(forecast, z["p"], atol=2e-6, rtol=0)
+        print("endpoint maximum absolute difference", abs(forecast - z["p"]).max())
     print("max absolute difference", abs(q[keep] - reference[keep]).max())
 
 

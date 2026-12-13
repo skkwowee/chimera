@@ -1,5 +1,16 @@
 # Chimera 12 · Reading a round from ten player histories
 
+**The ten-player model forecasts near-term changes in team advantage better than the game-state control.** Across all 12,396 held-out forecasts, including round endings, its five-second loss fell 13.0%. Most of that improvement came from the current spatial layout. There is still no reliable improvement in eventual round-win prediction.
+
+| Question | Evidence | Offline output |
+| --- | --- | --- |
+| Which side wins the round? | Game state remains the strongest reference | win |
+| What will individual players do? | Relational histories beat logistic controls for five behaviors among continuing players | behavior |
+| How does team-size balance change in five seconds? | 16 of 16 series improved over game state with round endings included | endpoint |
+| What if the interval continues? | Conditional three-way model, with a separate eligibility rule | balance |
+
+Read the [five-outcome results](endpoint/results.json), [behavior comparison](expanded/behavior.json), [win analysis](expanded/metrics.json) or [offline replay guide](#offline-replay-interface). The outcome studies are exploratory follow-ups to the frozen round-win experiment.
+
 ## Locked first experiment
 
 Predict the probability of a T-side round win from recorded spectator state. A change in that probability describes how the forecast evolved. It does not identify the causal effect of the last action. Only one outcome is observed per round. These inputs include both teams' private state and are for retrospective analysis.
@@ -32,7 +43,6 @@ Add the 50 locally cached training replays in extra.json, previously used for de
 
 Run extra.py (requires the matching public dataset blobs in the local Hugging Face cache), then expand.py. The expansion uses 120 fits. Each training fold filters every map with the held-out unordered team pairing, including reversed names. The relational variant provides each player with counts, closest and average 3D distances, and relative centroid coordinates for teammates and the opposing team separately. All distances are straight-line and ignore occlusion. The static relational control receives the same behavior supervision and only the current frame. Use CHIMERA_DEADLINE as a Unix timestamp to bound training. For changed specifications use a separate output folder because existing fit files are reused.
 
-Session handoff: primary results are committed. Check outputs/chimera12/extra.log, extra.err, expand.log and expand.err, then expanded/metrics.json. After the expanded comparison, prioritize strong behavior baselines from current and past observations, held-out calibration and reliability of five-second advantage changes, phase-specific errors, leakage checks and a reproducible model for offline use. Do not select a model by a tiny in-sample margin or treat the same holdouts as a fresh test. Reuse of these folds for diagnostics is exploratory.
 
 The [training audit](extra_audit.json) accepted 48 extra maps with 1,037 rounds. Two Spirit–G2 Ancient segments lacked a complete scoreboard and were excluded. This gives 1,811 rounds in 61 series before per-fold filtering. The first expansion run logged a PyTorch warning about read-only indices. Those tensors are used only for indexing. The script now copies indices explicitly.
 
@@ -54,7 +64,6 @@ All five paired descriptive intervals favored the recurrent model over logistic 
 
 Run verify_folds.py to check all 216 fits, including test row assignments, training label frequencies, disjoint pairs, score consistency and a second weighted Brier calculation. Expanded CSV probabilities now use 17 significant digits, resolving a 3.6e-11 rounding discrepancy without changing any aggregate scores.
 
-Next investigate five-second probability changes, especially windows with no change in team size or objective status. Check if behavior predicts measurable changes in advantage beyond the state control. Preserve out-of-fold separation. Package the state and behavior models separately for offline replay.
 
 ### Five-second advantage updates · 08:32 Pacific
 
@@ -73,7 +82,6 @@ With stable rosters and objective, the relational update improved on its own ear
 
 The separate next_balance.py experiment predicts whether T minus CT living player count will decrease, stay equal or increase over the following five seconds. This narrower target may reveal short-term predictive information hidden by noisy eventual wins. Evaluate held-out three-class summed Brier, any net swing versus no net swing, and conditional direction when a swing was observed. No win labels or future player counts enter the features. Use the same filtered expanded folds and three seeds. Only consecutive observed forecasts qualify, so this analysis excludes terminal intervals. It is exploratory. Model names follow expand.py, but the multi architecture here is trained solely on the three-class objective.
 
-Session handoff: check outputs/chimera12/next_balance.log and next_balance.err, verify the 96 fits in balance/ and report results. Then package offline state and behavior models and test replay equivalence.
 
 ### Short-term balance results · 08:50 Pacific
 
@@ -91,7 +99,7 @@ Of 11,618 observable intervals, 1,265 moved against T, 9,259 had no net change, 
 
 ### Offline replay interface
 
-The nine [refitted models](weights) were trained after evaluation using the combined pool of 1,811 rounds. No reported held-out scores were computed from these final weights. Run refit.py to generate local weights and check_refit.py to compare the packaged CPU model against the corresponding original GPU reference. On 64 recorded histories the largest difference was 0.00000141. These are equivalence checks only.
+The twelve [refitted models](weights) were trained after evaluation using the combined pool of 1,811 rounds. No reported held-out scores were computed from these final weights. Run refit.py and refit_endpoint.py to generate local weights and check_refit.py to compare the packaged CPU model against the corresponding original GPU reference. On 64 recorded histories the largest difference was 0.00000141. These are equivalence checks only.
 
 With studies/chimera12 on the Python path, use the following on recorded spectator histories.
 
@@ -102,9 +110,9 @@ Use finite arrays shaped [N, 17, 10, 14], sampled every half second oldest first
 
 - win gives T round-win probability from the state model.
 - behavior gives five conditional probabilities per living player in order of displacement, turn, area change, crouch and walk. Dead slots are NaN.
+- endpoint gives five probabilities in order of ongoing with T balance down, unchanged or up, then round concluded with CT or T winning. Use this when round continuation is unknown.
 - balance gives conditional probabilities in order of decrease, unchanged and increase in T minus CT living counts.
 
-Next stress-test the short-term result against simple proximity baselines and round-end selection. Keep terminal outcomes distinguishable from observed changes in team size. Prepare final handoff and reproducibility bundle after robustness checks.
 
 ### Proximity control · 09:09 Pacific
 
@@ -118,4 +126,27 @@ Run endpoint.py to recover five-second outcomes from the raw files, including in
 
 The first endpoint consistency check stopped before fitting because two extra training replays had more than five tracked entries on a side. Filtering to the five living players at freeze end, as in build.py, recovered the same living counts as every input window. All 11,618 overlapping labels agreed with the original experiment. The new target covers all 12,396 evaluation windows, including 342 CT and 274 T round conclusions.
 
-Session handoff at 09:10 Pacific: check terminal.log and terminal.err for 72 fits and endpoint_check.log and endpoint_check.err for an independent complete reparse via endpoint.py --audit. Compare endpoint_check/labels.csv against endpoint/labels.csv before accepting results. Verify and publish the five-class aggregate, then finalize the package and report. The original 3-class offline model remains conditional on continuation.
+### Round-end results · 09:26 Pacific
+
+A reparse of all 83 maps reproduced the 29,258 endpoint rows byte for byte. The 72 additional fits used the same eight folds, with no missing evaluation windows. All row assignments, labels, probability sums and weighted loss calculations passed verify_terminal.py. [Aggregate results](endpoint/results.json) and [phase checks](endpoint/checks.json).
+
+| Five-second forecast | State | Spatial snapshot | Spatial history |
+| --- | ---: | ---: | ---: |
+| Five outcomes, summed Brier | 0.444024 | 0.389012 | 0.386176 |
+| Round ends, binary Brier | 0.050610 | 0.042901 | 0.043021 |
+
+The five-outcome gain over state was 0.057849 [0.054712, 0.060999], positive in all 16 series. History added 0.002836 [0.000085, 0.005748] over a spatial snapshot, positive in 12 series. This smaller gain varied by phase. The snapshot was slightly stronger in the middle phase and on the binary round-end task. Neither the five-class loss nor the earlier three-class loss measures the effect of choosing a different action.
+
+The initial endpoint CPU check differed from GPU reference by up to 0.000050. A double-precision CPU check and a GPU run with cuDNN TF32 disabled isolated reduced precision as the source. Refitting the final endpoint ensemble with that mode disabled brought the maximum discrepancy below 0.00000042 on 128 example histories. Evaluation models and metrics were unchanged.
+
+### Reproduction order
+
+The study used Python 3.12, NumPy, pandas, PyTorch, SciPy, demoparser2 and pytest. Use the repository root as working directory. Inference requires NumPy, pandas and PyTorch. Run the tests with python -m pytest -q studies/chimera12. For full research reproduction, obtain the two prior replay caches and the 48 accepted training maps and two screened exclusions listed in extra.json. SHA-256 checks precede extraction. Use a fresh outputs/chimera12 directory because completed fit files are reused. Run the scripts under studies/chimera12 in the order below.
+
+1. build.py, extra.py, train.py, score.py, expand.py and verify_folds.py
+2. behavior_audit.py and advantage.py
+3. next_balance.py, balance_audit.py and proximity.py
+4. endpoint.py, endpoint.py --audit, terminal.py and verify_terminal.py
+5. refit.py and refit_endpoint.py for optional full-data weights under outputs/chimera12/refit
+
+The final weights are for offline analysis on new replays. Reusing them on training replays cannot reproduce held-out performance. All reported comparisons use out-of-fold predictions. The 384 evaluation fits share 16 series. Repeated experiments on these series are not independent confirmations.

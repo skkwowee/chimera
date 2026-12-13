@@ -108,7 +108,9 @@ def test_offline_replay():
     order = [4, 3, 2, 1, 0, 7, 6, 5, 9, 8]
     q = predict(h[:, :, order], [10, 50], ["ancient", "mirage"])
     np.testing.assert_allclose(q["behavior"], p["behavior"][:, order], atol=1e-6)
-    for key in ["win", "balance"]:
+    assert p["endpoint"].shape == (2, 5)
+    np.testing.assert_allclose(p["endpoint"].sum(1), 1, atol=1e-6)
+    for key in ["win", "balance", "endpoint"]:
         np.testing.assert_allclose(p[key], q[key], atol=1e-6)
 
 
