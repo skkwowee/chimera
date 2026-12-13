@@ -13,3 +13,17 @@ Compare a game-state network using time, map, score, economy, objective status, 
 ## Session log
 
 Started December 13 at 07:54 Pacific. Local WSL and RTX 4090. The two source manifests are studies/chimera10/series.json and studies/chimera11/series.json. Run .venv/bin/python studies/chimera12/build.py from the repository root with the cached demos. Logs and derived data stay under outputs/chimera12. No raw replay or individual tracks in Git.
+
+### Primary results
+
+All 96 fits completed across 774 rounds and 12,396 windows. The state control achieved 0.156300 Brier. Snapshot scored 0.157510, history 0.156627 and multitask history 0.157448. Lower is better. The primary model lost to state by 0.001148, with a paired gain interval of [−0.004673, +0.001528]. These are round-win losses. Chimera 11 measured a different outcome.
+
+All five auxiliary heads improved over a training-only constant rate on each of 16 series. For example, five-second displacement Brier fell from 0.24357 to 0.19441. These scores are conditional on a complete live horizon. They do not establish how well a model predicts outcomes for all players, nor whether behavior beats a stronger persistence baseline.
+
+[Scores and intervals](metrics.json) · [Per-series results](series.csv) · [Coverage](audit.json)
+
+Run train.py then score.py with the same Python interpreter as build.py. Local predictions are under outputs/chimera12. Each fit trains only on other folds, then computes predictions on that fold. Feature inputs include absolute XYZ, orientation, walking, crouch fraction, airborne status, health, armor, economy, time, side, score and objective status. Height on Vertigo is recentered by a fixed 11,700 units. Cross-player attention operates on recurrent player embeddings. This is spectator analysis without explicit map geometry or observed intent.
+
+### Follow-up plan
+
+Add the 50 locally cached training replays in extra.json, previously used for development in Chimera 07. Each is present in both historical training partitions. Two other training files were unavailable locally. Extra maps supply training rows only. Exclude any matching unordered team pairing from training within each fold. Keep the original test windows. Compare expanded state, history, and explicit 3D player relationships. Follow-up comparisons on these folds are exploratory.

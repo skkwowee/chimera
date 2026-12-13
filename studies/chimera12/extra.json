@@ -1,0 +1,352 @@
+[
+  {
+    "series": 2394156,
+    "event": "PGL Astana 2026",
+    "path": "demos/2394156/spirit-vs-falcons-m2-mirage.dem",
+    "sha256": "5aca999e7f4d631af0f4998cef2c51ddd730701396de7be1e35514a4714d0569",
+    "size": 426899950
+  },
+  {
+    "series": 2394155,
+    "event": "PGL Astana 2026",
+    "path": "demos/mouz-vs-magic-m1-mirage.dem",
+    "sha256": "4bb16dfd14b7ccd3ee2fb3954ac1e28f100e5966d53b75356eb5326b14f47cab",
+    "size": 342607447
+  },
+  {
+    "series": 2394152,
+    "event": "PGL Astana 2026",
+    "path": "demos/furia-vs-falcons-m1-mirage.dem",
+    "sha256": "6218e81e3959d049371c0d55ed7131476433c7f02457fa16fe442c05a23ec167",
+    "size": 485193449
+  },
+  {
+    "series": 2394142,
+    "event": "PGL Astana 2026",
+    "path": "demos/the-mongolz-vs-falcons-m3-mirage.dem",
+    "sha256": "a51700b915d9a6672725c2e258fbd2e51afcc85d350e9f76b263f62b8d83d4ec",
+    "size": 581910361
+  },
+  {
+    "series": 2394138,
+    "event": "PGL Astana 2026",
+    "path": "demos/furia-vs-spirit-m3-mirage.dem",
+    "sha256": "887a049a7b60fe202f031880c802425bf3ae120deed6dc313361f848b38ce113",
+    "size": 491205412
+  },
+  {
+    "series": 2393333,
+    "event": "BLAST Rivals 2026 Season 1",
+    "path": "demos/fut-vs-astralis-m1-mirage.dem",
+    "sha256": "d80db7b22a7a18f87034a95b2c8b867699bcdc112ec48ff567b2a4676b06c2b0",
+    "size": 360345285
+  },
+  {
+    "series": 2393319,
+    "event": "BLAST Rivals 2026 Season 1",
+    "path": "demos/vitality-vs-fut-m1-mirage.dem",
+    "sha256": "555f486b19daad0b1e3b4f7796b03d8afd99ca6771333950f07f9340866ec8e3",
+    "size": 329657586
+  },
+  {
+    "series": 2393245,
+    "event": "IEM Rio 2026",
+    "path": "demos/spirit-vs-vitality-m1-mirage.dem",
+    "sha256": "8078db247589264b6b987eaade4d260fd50f8eda19b92749c329799e9b4005df",
+    "size": 654215756
+  },
+  {
+    "series": 2393244,
+    "event": "IEM Rio 2026",
+    "path": "demos/falcons-vs-furia-m2-mirage.dem",
+    "sha256": "da6e9103c69e54aa2760ab1524a330ca7cee7d12490fe299500cbf60b30c5e4a",
+    "size": 562248182
+  },
+  {
+    "series": 2393242,
+    "event": "IEM Rio 2026",
+    "path": "demos/falcons-vs-spirit-m2-mirage.dem",
+    "sha256": "ac1e6e2db058801158bcac922552811d15b88eb9cdcf183e2ce74e2b3e2e5b14",
+    "size": 403194394
+  },
+  {
+    "series": 2393240,
+    "event": "IEM Rio 2026",
+    "path": "demos/spirit-vs-mouz-m2-mirage.dem",
+    "sha256": "7e37b7b21bda9371770f6c2d14c7bbf4410122789a9aa35f7d29674aaf3d7b44",
+    "size": 485468181
+  },
+  {
+    "series": 2393238,
+    "event": "IEM Rio 2026",
+    "path": "demos/furia-vs-mouz-m1-mirage.dem",
+    "sha256": "e6fc453acf6d65f87051422ab0cdd66b8502d9b885edf8afaa6f7806cbbb2705",
+    "size": 469028240
+  },
+  {
+    "series": 2393239,
+    "event": "IEM Rio 2026",
+    "path": "demos/natus-vincere-vs-aurora-m2-mirage.dem",
+    "sha256": "c7e637b64762223570025b224f3e2e4266c2fd54f72ac7099be652700ec79dfb",
+    "size": 543254349
+  },
+  {
+    "series": 2393236,
+    "event": "IEM Rio 2026",
+    "path": "demos/vitality-vs-falcons-m1-mirage.dem",
+    "sha256": "48b723bfccb58e469a2d5cb7940fe6d6fb1125e3d59f7bf182f15e3d47940388",
+    "size": 504107083
+  },
+  {
+    "series": 2393230,
+    "event": "IEM Rio 2026",
+    "path": "demos/mouz-vs-aurora-m2-mirage.dem",
+    "sha256": "ae3591f4c56d2f78d82d88aa4920409fc936277785097163029ea303354adfc6",
+    "size": 489370641
+  },
+  {
+    "series": 2393228,
+    "event": "IEM Rio 2026",
+    "path": "demos/natus-vincere-vs-furia-m1-mirage.dem",
+    "sha256": "1bfb43118089c78331bd7b517e849fe12941a0ce9f1619b34b7b1c91c47dfa6d",
+    "size": 364333863
+  },
+  {
+    "series": 2391774,
+    "event": "BLAST Open Rotterdam 2026",
+    "path": "demos/natus-vincere-vs-parivision-m3-mirage.dem",
+    "sha256": "3c1be5e5d911a304aeef31f39393f0646ba5e93f6ac1cb7fcc2a418ba5dbea63",
+    "size": 456817185
+  },
+  {
+    "series": 2391772,
+    "event": "BLAST Open Rotterdam 2026",
+    "path": "demos/parivision-vs-falcons-m1-mirage.dem",
+    "sha256": "06643c8b5c2e32e692018da641655e23baac5529e8fe1317b424b68ee30e8c1f",
+    "size": 596689689
+  },
+  {
+    "series": 2391771,
+    "event": "BLAST Open Rotterdam 2026",
+    "path": "demos/aurora-vs-the-mongolz-m2-mirage.dem",
+    "sha256": "a87e895a49c4514db535e85db20f53270f9d585a6c702b55d1a7776b70e9b585",
+    "size": 457382121
+  },
+  {
+    "series": 2391769,
+    "event": "BLAST Open Rotterdam 2026",
+    "path": "demos/parivision-vs-vitality-m1-mirage.dem",
+    "sha256": "9953a19d5b02a4eabadefcc794dca4fde5e896381caeea016f41fab481f1e68c",
+    "size": 499935249
+  },
+  {
+    "series": 2391768,
+    "event": "BLAST Open Rotterdam 2026",
+    "path": "demos/falcons-vs-furia-m1-mirage.dem",
+    "sha256": "7a9a6292fe6f35a127333015aea7a9026e2bf1e510c509e1765eade241de733a",
+    "size": 591073022
+  },
+  {
+    "series": 2391762,
+    "event": "BLAST Open Rotterdam 2026",
+    "path": "demos/the-mongolz-vs-vitality-m1-mirage.dem",
+    "sha256": "544bb8e90183ef063a188fc6d7f5f40d233509b5dcf0207c5cc6d7269de1163e",
+    "size": 370481554
+  },
+  {
+    "series": 2391775,
+    "event": "BLAST Open Rotterdam 2026",
+    "path": "demos/vitality-vs-natus-vincere-m1-inferno.dem",
+    "sha256": "3de65c08708bb07f983bf57874f08f8e4b10c410f30b9e16f4add9e96d03b2c8",
+    "size": 611289740
+  },
+  {
+    "series": 2391774,
+    "event": "BLAST Open Rotterdam 2026",
+    "path": "demos/natus-vincere-vs-parivision-m2-inferno.dem",
+    "sha256": "07f66eda36955248366a8bce2f1468f640c1eb529df6f816383f16c63c3acba1",
+    "size": 567565149
+  },
+  {
+    "series": 2391771,
+    "event": "BLAST Open Rotterdam 2026",
+    "path": "demos/aurora-vs-the-mongolz-m1-inferno.dem",
+    "sha256": "bf9540e695dc37d45f3b7f1230bc54ce5507b93f09140c46656343d8c13a3cf6",
+    "size": 499517894
+  },
+  {
+    "series": 2391769,
+    "event": "BLAST Open Rotterdam 2026",
+    "path": "demos/parivision-vs-vitality-m2-inferno.dem",
+    "sha256": "7e47be7a94bfab3c47121690c3fa74f206c70a93728b5961fc1a3a1ea7a0f159",
+    "size": 767290087
+  },
+  {
+    "series": 2391758,
+    "event": "BLAST Open Rotterdam 2026",
+    "path": "demos/aurora-vs-furia-m2-inferno.dem",
+    "sha256": "922dbb2129d901ae65b7ab877634319a72a7dab0bcfb1fd81ec1ae2093858ce9",
+    "size": 483755254
+  },
+  {
+    "series": 2391757,
+    "event": "BLAST Open Rotterdam 2026",
+    "path": "demos/falcons-vs-natus-vincere-m2-inferno.dem",
+    "sha256": "1a9a7248c6a867b9138301c947ae4ab3f59b8c2db3a86a91158cd11e98df2d26",
+    "size": 589973473
+  },
+  {
+    "series": 2394154,
+    "event": "PGL Astana 2026",
+    "path": "demos/magic-vs-falcons-m2-dust2.dem",
+    "sha256": "7b9376993b3be4484e5612b361464d1c3a56de3297937f9ade602d02c36722d5",
+    "size": 401903744
+  },
+  {
+    "series": 2394174,
+    "event": "IEM Atlanta 2026",
+    "path": "demos/natus-vincere-vs-vitality-m1-dust2.dem",
+    "sha256": "68d6cd2c892bee741d8af37998b74c91cb8d249049dfbf739bb672dc88cf2246",
+    "size": 484790842
+  },
+  {
+    "series": 2394132,
+    "event": "PGL Astana 2026",
+    "path": "demos/parivision-vs-aurora-m2-dust2.dem",
+    "sha256": "689f437815a74276cc4f0c176d0004ce7f66b03771808ba99bb64b8f0bf0a297",
+    "size": 725304900
+  },
+  {
+    "series": 2394126,
+    "event": "PGL Astana 2026",
+    "path": "demos/the-mongolz-vs-spirit-m1-dust2.dem",
+    "sha256": "4b4b6f988a435db381f23c345a02932e38e6b84da43a9e66440732c570044bd1",
+    "size": 572811510
+  },
+  {
+    "series": 2393042,
+    "event": "PGL Bucharest 2026",
+    "path": "demos/2393042/the-mongolz-vs-parivision-m1-dust2.dem",
+    "sha256": "6f0150e2d18e24a179f3afc879b4e70b437671f084ea1332ae99c92a925e7102",
+    "size": 505951743
+  },
+  {
+    "series": 2394895,
+    "event": "IEM Cologne Major 2026 Stage 2",
+    "path": "demos/monte-vs-pain-m2-dust2.dem",
+    "sha256": "e38b7243257c88a1ec42d08d8c4547b0edd43c3e3f79f89533c03a9fb1d53b77",
+    "size": 529336413
+  },
+  {
+    "series": 2394894,
+    "event": "IEM Cologne Major 2026 Stage 2",
+    "path": "demos/m80-vs-legacy-m1-dust2.dem",
+    "sha256": "9c3c052604980584670949e9657a9ce1006a43f1e33ee60f4273b51ab985ba8a",
+    "size": 516909713
+  },
+  {
+    "series": 2394225,
+    "event": "CS Asia Championships 2026",
+    "path": "demos/falcons-vs-mouz-m2-dust2.dem",
+    "sha256": "8908bfa6c5066544b1ad93ea46445a9e3d0e5b555ef5158da819f27f4d9e755c",
+    "size": 431349674
+  },
+  {
+    "series": 2391109,
+    "event": "ESL Pro League Season 23 Stage 2",
+    "path": "demos/the-mongolz-vs-aurora-m1-dust2.dem",
+    "sha256": "a19ccddabae20a2af1b629950778da19df85f7bb2a853035efd22f7826618e2e",
+    "size": 612385465
+  },
+  {
+    "series": 2389985,
+    "event": "PGL Cluj-Napoca 2026",
+    "path": "demos/vitality-vs-the-mongolz-m2-dust2.dem",
+    "sha256": "e7dbb6e0289f96f013088aebddb0670e549d0994bce2f1112982e248c475b48c",
+    "size": 422874054
+  },
+  {
+    "series": 2389984,
+    "event": "PGL Cluj-Napoca 2026",
+    "path": "demos/parivision-vs-mouz-m1-dust2.dem",
+    "sha256": "e849d0448bf95ad56e5d28a2ea1dc1ce7dd5e3e3710556fce8f236835be6b783",
+    "size": 667958391
+  },
+  {
+    "series": 2389983,
+    "event": "PGL Cluj-Napoca 2026",
+    "path": "demos/furia-vs-the-mongolz-m2-dust2.dem",
+    "sha256": "0938092e5ca5695c6bed29b5a155b12aba0cf4587ee70f412b5ef20fea3dd0f1",
+    "size": 630995404
+  },
+  {
+    "series": 2389980,
+    "event": "PGL Cluj-Napoca 2026",
+    "path": "demos/falcons-vs-parivision-m1-dust2.dem",
+    "sha256": "2d5ba475eca6c823893b61bbd8ee9df9a17d30834ce47bd68330c022bde77383",
+    "size": 791625805
+  },
+  {
+    "series": 2389979,
+    "event": "PGL Cluj-Napoca 2026",
+    "path": "demos/natus-vincere-vs-g2-m1-dust2.dem",
+    "sha256": "8537de329bafd0c015cf4176bd07a86f54dc882fe2bb149d375433aac8c31eb6",
+    "size": 565024118
+  },
+  {
+    "series": 2391121,
+    "event": "ESL Pro League Season 23 Stage 2",
+    "path": "demos/mouz-vs-the-mongolz-m1-ancient.dem",
+    "sha256": "374da336158ea25fd3f80cf70c7da1b775f78c3df2d4935872fdab67e4bc3dfd",
+    "size": 367077443
+  },
+  {
+    "series": 2391123,
+    "event": "ESL Pro League Season 23 Stage 2",
+    "path": "demos/spirit-vs-g2-m1-ancient.dem",
+    "sha256": "4cb271d1c81c168e1058970528eea5296254dabf16b9089176827f7b4e5e0b32",
+    "size": 148901375
+  },
+  {
+    "series": 2391123,
+    "event": "ESL Pro League Season 23 Stage 2",
+    "path": "demos/spirit-vs-g2-m2-ancient.dem",
+    "sha256": "a9be3ed48af8e2de98c65a38f98b9280bbc694c01c06e42af8d9c074b72bdf92",
+    "size": 634636700
+  },
+  {
+    "series": 2391134,
+    "event": "ESL Pro League Season 23 Finals",
+    "path": "demos/the-mongolz-vs-natus-vincere-m1-ancient.dem",
+    "sha256": "21351a60746307807935e6e2ce799d51fe366daaf92c7538195daaf72561fec1",
+    "size": 587427612
+  },
+  {
+    "series": 2391761,
+    "event": "BLAST Open Rotterdam 2026",
+    "path": "demos/parivision-vs-spirit-m2-ancient.dem",
+    "sha256": "46cc7e0b0db50232c44293b0540c32f0c8bbd941466ce490458be8489536d06e",
+    "size": 518966558
+  },
+  {
+    "series": 2393023,
+    "event": "PGL Bucharest 2026",
+    "path": "demos/astralis-vs-the-mongolz-m2-ancient.dem",
+    "sha256": "8c8b34893d8bd0f2f8954a15a0824e5932612a7f83c41763de25b8cbcd99f151",
+    "size": 488477007
+  },
+  {
+    "series": 2393243,
+    "event": "IEM Rio 2026",
+    "path": "demos/furia-vs-vitality-m3-ancient.dem",
+    "sha256": "a423d8fa9bcd7724118cccdde81bc99dac9b0de37ec3692822bc4427d638a2ae",
+    "size": 511363016
+  },
+  {
+    "series": 2394890,
+    "event": "IEM Cologne Major 2026 Stage 2",
+    "path": "demos/mibr-vs-b8-m3-ancient.dem",
+    "sha256": "b41e50fa1f76ca8cc8296d8ecd8c874e2c166817943109648ddd944df0e234eb",
+    "size": 389743889
+  }
+]

@@ -1,0 +1,177 @@
+{
+  "demos/2389664/vitality-vs-mouz-m1-nuke.dem": {
+    "rounds": 20,
+    "windows": 349,
+    "empty_side": 4
+  },
+  "demos/2389664/vitality-vs-mouz-m2-dust2.dem": {
+    "rounds": 19,
+    "windows": 314,
+    "empty_side": 2
+  },
+  "demos/2389279/vitality-vs-falcons-m1-inferno.dem": {
+    "rounds": 23,
+    "windows": 383,
+    "empty_side": 3
+  },
+  "demos/2389279/vitality-vs-falcons-m2-anubis.dem": {
+    "rounds": 17,
+    "windows": 287,
+    "empty_side": 7
+  },
+  "demos/2389279/vitality-vs-falcons-m3-mirage.dem": {
+    "rounds": 19,
+    "windows": 296,
+    "empty_side": 7
+  },
+  "demos/2385966/furia-vs-vitality-m1-overpass.dem": {
+    "rounds": 22,
+    "windows": 400
+  },
+  "demos/2385966/furia-vs-vitality-m2-inferno.dem": {
+    "rounds": 20,
+    "windows": 335,
+    "empty_side": 4
+  },
+  "demos/2385966/furia-vs-vitality-m3-nuke.dem": {
+    "rounds": 20,
+    "windows": 302,
+    "empty_side": 5
+  },
+  "demos/2382614/spirit-vs-mouz-m1-mirage.dem": {
+    "rounds": 46,
+    "windows": 800,
+    "empty_side": 17
+  },
+  "demos/2382614/spirit-vs-mouz-m2-dust2.dem": {
+    "rounds": 22,
+    "windows": 377,
+    "empty_side": 5
+  },
+  "demos/2382614/spirit-vs-mouz-m3-nuke.dem": {
+    "rounds": 23,
+    "windows": 354,
+    "empty_side": 9
+  },
+  "demos/2382689/mouz-vs-falcons-m1-dust2.dem": {
+    "rounds": 17,
+    "windows": 240,
+    "empty_side": 10
+  },
+  "demos/2382689/mouz-vs-falcons-m2-mirage.dem": {
+    "rounds": 28,
+    "windows": 430,
+    "empty_side": 5
+  },
+  "demos/2381917/vitality-vs-spirit-m1-mirage.dem": {
+    "rounds": 21,
+    "windows": 335,
+    "empty_side": 8,
+    "missing_history": 7
+  },
+  "demos/2381917/vitality-vs-spirit-m2-nuke.dem": {
+    "rounds": 22,
+    "windows": 351,
+    "empty_side": 10,
+    "missing_history": 1
+  },
+  "demos/2378916/natus-vincere-vs-spirit-m1-mirage.dem": {
+    "rounds": 21,
+    "windows": 362,
+    "empty_side": 7
+  },
+  "demos/2378916/natus-vincere-vs-spirit-m2-dust2.dem": {
+    "rounds": 30,
+    "windows": 560,
+    "empty_side": 5
+  },
+  "demos/2378459/natus-vincere-vs-spirit-m1-dust2.dem": {
+    "rounds": 22,
+    "windows": 378,
+    "empty_side": 1
+  },
+  "demos/2378459/natus-vincere-vs-spirit-m2-ancient.dem": {
+    "rounds": 42,
+    "windows": 621,
+    "empty_side": 6
+  },
+  "demos/2376881/mouz-vs-vitality-m1-dust2.dem": {
+    "rounds": 19,
+    "windows": 252
+  },
+  "demos/2376881/mouz-vs-vitality-m2-mirage.dem": {
+    "rounds": 19,
+    "windows": 265,
+    "empty_side": 3
+  },
+  "demos/2375770/natus-vincere-vs-g2-m1-dust2.dem": {
+    "rounds": 22,
+    "windows": 361
+  },
+  "demos/2375770/natus-vincere-vs-g2-m2-ancient.dem": {
+    "rounds": 22,
+    "windows": 356,
+    "empty_side": 5
+  },
+  "demos/2374309/g2-vs-spirit-m1-nuke.dem": {
+    "rounds": 16,
+    "windows": 241,
+    "empty_side": 3
+  },
+  "demos/2374309/g2-vs-spirit-m2-mirage.dem": {
+    "rounds": 14,
+    "windows": 216,
+    "empty_side": 2
+  },
+  "demos/2372330/g2-vs-vitality-m1-dust2.dem": {
+    "rounds": 19,
+    "windows": 305,
+    "empty_side": 3
+  },
+  "demos/2372330/g2-vs-vitality-m2-anubis.dem": {
+    "rounds": 18,
+    "windows": 284,
+    "empty_side": 3
+  },
+  "demos/2371545/natus-vincere-vs-faze-m1-nuke.dem": {
+    "rounds": 18,
+    "windows": 274,
+    "empty_side": 4
+  },
+  "demos/2371545/natus-vincere-vs-faze-m2-mirage.dem": {
+    "rounds": 30,
+    "windows": 400,
+    "empty_side": 14
+  },
+  "demos/2370931/mouz-vs-faze-m1-overpass.dem": {
+    "rounds": 23,
+    "windows": 418,
+    "empty_side": 8
+  },
+  "demos/2370931/mouz-vs-faze-m2-nuke.dem": {
+    "rounds": 19,
+    "windows": 327,
+    "empty_side": 5
+  },
+  "demos/2370724/mouz-vs-g2-m1-inferno.dem": {
+    "rounds": 22,
+    "windows": 364,
+    "empty_side": 9
+  },
+  "demos/2370724/mouz-vs-g2-m2-vertigo.dem": {
+    "rounds": 19,
+    "windows": 291,
+    "missing_history": 8,
+    "empty_side": 2
+  },
+  "demos/2369505/mouz-vs-faze-m1-nuke.dem": {
+    "rounds": 16,
+    "windows": 249,
+    "empty_side": 2
+  },
+  "demos/2369505/mouz-vs-faze-m2-ancient.dem": {
+    "rounds": 24,
+    "windows": 319,
+    "empty_side": 3
+  }
+}
