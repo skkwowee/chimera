@@ -1,0 +1,182 @@
+{
+  "move": {
+    "players": 90042,
+    "brier": {
+      "constant": 0.24354313593180227,
+      "logistic": 0.1935059185179339,
+      "static_rel": 0.22258196263396923,
+      "multi": 0.19207097402324214,
+      "relational": 0.19056000538741194
+    },
+    "contrasts": {
+      "static_rel_minus_relational": {
+        "gain": 0.032021957246557264,
+        "series_wins": 16,
+        "interval": [
+          0.030143602885636372,
+          0.03407447528529571
+        ]
+      },
+      "logistic_minus_relational": {
+        "gain": 0.0029459131305219575,
+        "series_wins": 14,
+        "interval": [
+          0.0016059880784901892,
+          0.004187865755345526
+        ]
+      },
+      "multi_minus_relational": {
+        "gain": 0.001510968635830173,
+        "series_wins": 15,
+        "interval": [
+          0.0009125049479663024,
+          0.002087974763184758
+        ]
+      }
+    }
+  },
+  "turn": {
+    "players": 90042,
+    "brier": {
+      "constant": 0.24256317223910687,
+      "logistic": 0.22274769102805808,
+      "static_rel": 0.22279039969937808,
+      "multi": 0.2219986982301215,
+      "relational": 0.21984548115111338
+    },
+    "contrasts": {
+      "static_rel_minus_relational": {
+        "gain": 0.0029449185482646988,
+        "series_wins": 14,
+        "interval": [
+          0.001691675708998126,
+          0.0041718506652852
+        ]
+      },
+      "logistic_minus_relational": {
+        "gain": 0.0029022098769446777,
+        "series_wins": 14,
+        "interval": [
+          0.0015240937706721015,
+          0.004025148269542565
+        ]
+      },
+      "multi_minus_relational": {
+        "gain": 0.0021532170790081167,
+        "series_wins": 16,
+        "interval": [
+          0.001564746895276788,
+          0.0027852494726976814
+        ]
+      }
+    }
+  },
+  "area": {
+    "players": 90042,
+    "brier": {
+      "constant": 0.22641233839467606,
+      "logistic": 0.20108691926405042,
+      "static_rel": 0.21007269084280084,
+      "multi": 0.19755697929294158,
+      "relational": 0.19609220981503253
+    },
+    "contrasts": {
+      "static_rel_minus_relational": {
+        "gain": 0.013980481027768311,
+        "series_wins": 16,
+        "interval": [
+          0.013015176334896652,
+          0.015024496427663233
+        ]
+      },
+      "logistic_minus_relational": {
+        "gain": 0.0049947094490178975,
+        "series_wins": 16,
+        "interval": [
+          0.00356327735420779,
+          0.006495603946079741
+        ]
+      },
+      "multi_minus_relational": {
+        "gain": 0.0014647694779090573,
+        "series_wins": 13,
+        "interval": [
+          0.0006297320698025081,
+          0.0024151057398199317
+        ]
+      }
+    }
+  },
+  "crouch": {
+    "players": 90042,
+    "brier": {
+      "constant": 0.23700366951228868,
+      "logistic": 0.20611202346707597,
+      "static_rel": 0.20811135269553974,
+      "multi": 0.2024819115393905,
+      "relational": 0.20230205716583827
+    },
+    "contrasts": {
+      "static_rel_minus_relational": {
+        "gain": 0.005809295529701462,
+        "series_wins": 16,
+        "interval": [
+          0.004530279379026142,
+          0.007023272442406139
+        ]
+      },
+      "logistic_minus_relational": {
+        "gain": 0.003809966301237684,
+        "series_wins": 15,
+        "interval": [
+          0.0025171924219223128,
+          0.004924858747083304
+        ]
+      },
+      "multi_minus_relational": {
+        "gain": 0.0001798543735522344,
+        "series_wins": 10,
+        "interval": [
+          -0.000717014106665843,
+          0.0010001940807486866
+        ]
+      }
+    }
+  },
+  "walk": {
+    "players": 90042,
+    "brier": {
+      "constant": 0.22122835549385267,
+      "logistic": 0.16809460561798795,
+      "static_rel": 0.17183150372087966,
+      "multi": 0.1617070998656002,
+      "relational": 0.16082562808153494
+    },
+    "contrasts": {
+      "static_rel_minus_relational": {
+        "gain": 0.01100587563934471,
+        "series_wins": 16,
+        "interval": [
+          0.009589144745914848,
+          0.012259270597863657
+        ]
+      },
+      "logistic_minus_relational": {
+        "gain": 0.00726897753645298,
+        "series_wins": 16,
+        "interval": [
+          0.005982229203085963,
+          0.008450649397180689
+        ]
+      },
+      "multi_minus_relational": {
+        "gain": 0.000881471784065252,
+        "series_wins": 13,
+        "interval": [
+          0.00034718672892394484,
+          0.0013036312972555901
+        ]
+      }
+    }
+  }
+}

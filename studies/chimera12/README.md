@@ -35,3 +35,23 @@ Run extra.py (requires the matching public dataset blobs in the local Hugging Fa
 Session handoff: primary results are committed. Check outputs/chimera12/extra.log, extra.err, expand.log and expand.err, then expanded/metrics.json. After the expanded comparison, prioritize strong behavior baselines from current and past observations, held-out calibration and reliability of five-second advantage changes, phase-specific errors, leakage checks and a reproducible model for offline use. Do not select a model by a tiny in-sample margin or treat the same holdouts as a fresh test. Reuse of these folds for diagnostics is exploratory.
 
 The [training audit](extra_audit.json) accepted 48 extra maps with 1,037 rounds. Two Spirit–G2 Ancient segments lacked a complete scoreboard and were excluded. This gives 1,811 rounds in 61 series before per-fold filtering. The first expansion run logged a PyTorch warning about read-only indices. Those tensors are used only for indexing. The script now copies indices explicitly.
+
+### Expanded comparison and behavior audit · 08:14 Pacific
+
+All 120 additional fits completed. The expanded state control reached 0.153349 Brier on the same 16 held-out series. The relational history model scored 0.154280, worse by 0.000931. Its gain over the static relational model was +0.000929 with a descriptive interval spanning zero. Keep the state control as the reference for predicting who wins. [Expanded results](expanded/metrics.json) and [series scores](expanded/series.csv).
+
+The recurrent relational model predicted all five individual behaviors better than a stronger logistic baseline that knows map, elapsed time, side, living counts, posture and recent motion over 0.5, 2 and 5 seconds. Each forecast uses the current and previous observations only. As before, eligibility for these labels depends on future observation and survival. The two approaches use the same training and evaluation partitions.
+
+| Five-second outcome | Logistic Brier | Relational Brier | Series improved |
+| --- | ---: | ---: | ---: |
+| Move over 200 units | 0.19351 | 0.19056 | 14/16 |
+| Turn over 45 degrees | 0.22275 | 0.21985 | 14/16 |
+| Change area | 0.20109 | 0.19609 | 16/16 |
+| Crouch | 0.20611 | 0.20230 | 15/16 |
+| Walk | 0.16809 | 0.16083 | 16/16 |
+
+All five paired descriptive intervals favored the recurrent model over logistic regression. [Behavior scores and intervals](expanded/behavior.json). Run behavior_audit.py with SciPy and OPENBLAS_NUM_THREADS=2 after expand.py. The logistic model uses a fixed squared coefficient penalty and no tuning. It lacks explicit spatial relationships, so this comparison captures several differences in the inputs and architecture.
+
+Run verify_folds.py to check all 216 fits, including test row assignments, training label frequencies, disjoint pairs, score consistency and a second weighted Brier calculation. Expanded CSV probabilities now use 17 significant digits, resolving a 3.6e-11 rounding discrepancy without changing any aggregate scores.
+
+Next investigate five-second probability changes, especially windows with no change in team size or objective status. Check if behavior predicts measurable changes in advantage beyond the state control. Preserve out-of-fold separation. Package the state and behavior models separately for offline replay.

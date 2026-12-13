@@ -84,7 +84,7 @@ def report(d):
                     preds.append(z["win"])
             d.loc[d.fold == fold, kind] = np.mean(preds, axis=0)
     assert d[KINDS].notna().all().all()
-    d.to_csv(DEST / "predictions.csv", index=False)
+    d.to_csv(DEST / "predictions.csv", index=False, float_format="%.17g")
     d[KINDS] = d[KINDS].sub(d.win, axis=0) ** 2
     t = summarize(d, KINDS)
     t.to_csv(DEST / "series.csv")
