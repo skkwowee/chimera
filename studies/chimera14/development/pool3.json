@@ -1,0 +1,53 @@
+{
+  "win": {
+    "neural": [
+      "snapHalf-e2-n3",
+      "swingHalf-e2-n3",
+      "snapFull-e2-n3"
+    ],
+    "trees": [
+      "tree-groupW-4-180",
+      "tree-group-7-100",
+      "tree-all-7-50"
+    ],
+    "share": 0.5,
+    "power": 1.0,
+    "brier": 0.1495845238812678,
+    "omit_fold_brier": 0.1503344812911631,
+    "unscaled": 0.1495845238812678
+  },
+  "endpoint": {
+    "neural": [
+      "group-e16-n3",
+      "groupSolo-e12-n3",
+      "groupNow-e12-n3"
+    ],
+    "trees": [
+      "tree-groupW-7-180"
+    ],
+    "share": 0.5,
+    "power": 1.0,
+    "brier": 0.34710744230172585,
+    "omit_fold_brier": 0.34805641738872045,
+    "unscaled": 0.34710744230172585
+  },
+  "direction": {
+    "neural": [
+      "groupSwing-e8-n3",
+      "swingHigh-e10-n3",
+      "swingHalf-e10-n3",
+      "groupNow-e20-n3",
+      "swingFull-e10-n3"
+    ],
+    "trees": [
+      "tree-compactW-7-180",
+      "tree-group-7-180",
+      "tree-compact-7-180"
+    ],
+    "share": 0.5,
+    "power": 1.2,
+    "brier": 0.20380064413774512,
+    "omit_fold_brier": 0.20490042068123882,
+    "unscaled": 0.20440651975506344
+  }
+}

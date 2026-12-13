@@ -30,6 +30,10 @@ SETS.update(MORE)
 SETS.update({k + "W": SETS[k] for k in ["all", "group", "compact"]})
 
 
+HISTORY = {"priorW": "group", "prior": "group", "briefW": "compact", "basicW": "all"}
+SETS.update({key: [*SETS[base], "prior"] for key, base in HISTORY.items()})
+
+
 def round_weights(d):
     return 16 / d.groupby(["series", "demo", "round"]).series.transform("size").to_numpy()
 
