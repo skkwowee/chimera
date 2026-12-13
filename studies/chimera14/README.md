@@ -109,3 +109,21 @@ Per-player activity summaries had a smaller, separate effect. At epoch 12, activ
 ### Separating round endings from changes in team size
 
 Run factor14.py with the activity inputs. The network estimates the probability the round ends in five seconds, the winner given an ending, a swing given continuation and its direction given a swing. It combines these into the same five mutually exclusive outcomes for training and scoring. The coherent variants also combine the immediate winner with the eventual winner given continuation to obtain a round-win estimate. This identity holds inside each coherent model. Selecting different mixtures for each task can break it. Run check_factor14.py for probability identities and finite gradients at extreme logits.
+
+### Fifth development pass
+
+The [fifth ranking](development/round5.csv) adds the activity networks and activity trees, before conditioning and factorization. Use calibrate14.py --round 5 to reproduce the [grid](development/calibration5.csv) and [chosen combinations](development/pool5.json). Run check_report14.py --round 5 to verify the scoring.
+
+| Task | Reference Brier | Fifth pass | Series improved out of 16 |
+|---|---:|---:|---:|
+| Round win | 0.153349 | 0.149109 | 12 |
+| Five-second outcome | 0.364079 | 0.340182 | 16 |
+| Direction given a swing | 0.213477 | 0.202263 | 14 |
+
+These rankings reuse the same development matches. The direction score covers 2,450 eligible windows. The other scores cover 12,396. The activityNow network uses one recurrent step but receives summaries of earlier behavior, so its performance cannot demonstrate that a snapshot alone suffices.
+
+### Direct player behavior checks
+
+Run behavior14.py to test how well the development inputs forecast each player's next five seconds. The study compares the training prevalence with three standardized logistic regressions on current player and game state, then personal activity, then additional group and round context. Each uses the same eight development splits. A player must remain alive and observable through the horizon for a label. Area changes also require known locations. This selection limits the results to observable survivors. These diagnostic models do not feed the main forecasts.
+
+The labels cover displacement over 200 game units, absolute net horizontal turn over 45 degrees, change of named area, any crouching above the 0.5 threshold and any walking. Score eligible players equally within a window, windows equally within a round and rounds equally within a series. Run check_behavior14.py to test input separation and weighting with missing labels.
