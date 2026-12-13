@@ -25,7 +25,7 @@ def targets(d, alive):
     return labels
 
 
-def fit(kind, seed, tr, te, features, target):
+def fit(kind, seed, tr, te, features, target, export=None):
     torch.manual_seed(seed)
     m = make_net(kind)
     m.head[-1] = nn.Linear(48, 3)
@@ -42,6 +42,8 @@ def fit(kind, seed, tr, te, features, target):
             nn.utils.clip_grad_norm_(m.parameters(), 1.0)
             opt.step()
     m.eval()
+    if export is not None:
+        export(m)
     with torch.no_grad():
         z, _ = m(*(v[te] for v in features))
         return z.softmax(1).cpu().numpy()

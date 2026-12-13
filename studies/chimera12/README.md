@@ -74,3 +74,33 @@ With stable rosters and objective, the relational update improved on its own ear
 The separate next_balance.py experiment predicts whether T minus CT living player count will decrease, stay equal or increase over the following five seconds. This narrower target may reveal short-term predictive information hidden by noisy eventual wins. Evaluate held-out three-class summed Brier, any net swing versus no net swing, and conditional direction when a swing was observed. No win labels or future player counts enter the features. Use the same filtered expanded folds and three seeds. Only consecutive observed forecasts qualify, so this analysis excludes terminal intervals. It is exploratory. Model names follow expand.py, but the multi architecture here is trained solely on the three-class objective.
 
 Session handoff: check outputs/chimera12/next_balance.log and next_balance.err, verify the 96 fits in balance/ and report results. Then package offline state and behavior models and test replay equivalence.
+
+### Short-term balance results · 08:50 Pacific
+
+The biggest observed gain is predicting **whether the team-size balance will change** over the next five seconds. The relational model reduced three-class summed Brier from 0.39175 to 0.33893 versus game state (13.5% relative), improving all 16 held-out series. [Scores and intervals](balance/results.json) and [subgroup audit](balance/audit.json).
+
+| Forecast | Game state | Current 3D relationships | Recurrent 3D relationships |
+| --- | ---: | ---: | ---: |
+| Decrease, unchanged or increase | 0.39175 | 0.34096 | 0.33893 |
+| Any net change | 0.18300 | 0.15135 | 0.15007 |
+| Direction given a change | 0.22171 | 0.21263 | 0.21307 |
+
+The relational network improved over the equivalent recurrent network without explicit relationships by 0.02165 on three-class Brier. Its gain over a current-frame relational model was only 0.00203 [−0.00030, +0.00445]. Most of the improvement is already available in the snapshot. The history advantage remains uncertain. These losses measure a different target from eventual round victory.
+
+Of 11,618 observable intervals, 1,265 moved against T, 9,259 had no net change, and 1,094 favored T. Unchanged includes equal losses on both sides. Intervals ending the round or losing an entire side are excluded. The forecasts therefore describe intervals that continue and can be observed. They cannot estimate the unconditional probability of an advantage. Run balance_audit.py after next_balance.py to verify all 96 test assignments and reconstruct the targets by round and time. Independently weighted scores agreed within 1e-12.
+
+### Offline replay interface
+
+The nine [refitted models](weights) were trained after evaluation using the combined pool of 1,811 rounds. No reported held-out scores were computed from these final weights. Run refit.py to generate local weights and check_refit.py to compare the packaged CPU model against the corresponding original GPU reference. On 64 recorded histories the largest difference was 0.00000141. These are equivalence checks only.
+
+With studies/chimera12 on the Python path, use the following on recorded spectator histories.
+
+
+
+Use finite arrays shaped [N, 17, 10, 14], sampled every half second oldest first. Keep a consistent player order with five T players followed by five CT players. Channels follow FIELDS in build.py. Use raw positions and angles, original game-state values and 0/1 flags. Pass elapsed seconds from freeze end on the 10 to 120 second grid in steps of five, and lowercase map names without the de_ prefix from model.MAPS. Each side must have a living player.
+
+- win gives T round-win probability from the state model.
+- behavior gives five conditional probabilities per living player in order of displacement, turn, area change, crouch and walk. Dead slots are NaN.
+- balance gives conditional probabilities in order of decrease, unchanged and increase in T minus CT living counts.
+
+Next stress-test the short-term result against simple proximity baselines and round-end selection. Keep terminal outcomes distinguishable from observed changes in team size. Prepare final handoff and reproducibility bundle after robustness checks.

@@ -91,3 +91,22 @@ def test_forecast_change():
     x = transitions(d, h)
     assert len(x) == 1 and x.quiet.iloc[0] and x.move.iloc[0] == 6
     assert np.isclose(x.relational_delta.iloc[0], 0.4)
+
+
+def test_offline_replay():
+    from offline import predict
+
+    h = np.zeros((2, 17, 10, 14), dtype=np.float32)
+    h[..., 5] = 100
+    h[0, :, 1, 5] = 0
+    h[1, :, :, 0] = np.arange(10) * 100
+    p = predict(h, [10, 50], ["ancient", "mirage"])
+    assert p["behavior"].shape == (2, 10, 5)
+    assert np.isnan(p["behavior"][0, 1]).all()
+    assert np.isfinite(p["behavior"][1]).all()
+    np.testing.assert_allclose(p["balance"].sum(1), 1, atol=1e-6)
+    order = [4, 3, 2, 1, 0, 7, 6, 5, 9, 8]
+    q = predict(h[:, :, order], [10, 50], ["ancient", "mirage"])
+    np.testing.assert_allclose(q["behavior"], p["behavior"][:, order], atol=1e-6)
+    for key in ["win", "balance"]:
+        np.testing.assert_allclose(p[key], q[key], atol=1e-6)

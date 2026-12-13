@@ -15,7 +15,7 @@ SEEDS = [12, 42, 112]
 KINDS = ["state", "snapshot", "history", "multi"]
 
 
-def fit(kind, seed, train, test, inputs, y, actions, factory=TeamModel):
+def fit(kind, seed, train, test, inputs, y, actions, factory=TeamModel, export=None):
     torch.manual_seed(seed)
     net = factory(kind).to(y.device)
     opt = torch.optim.AdamW(net.parameters(), lr=0.002, weight_decay=0.01)
@@ -34,6 +34,8 @@ def fit(kind, seed, train, test, inputs, y, actions, factory=TeamModel):
             torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
             opt.step()
     net.eval()
+    if export is not None:
+        export(net)
     with torch.no_grad():
         logits, aux = net(*(z[test] for z in inputs))
         result = dict(index=test.cpu().numpy(), win=logits.sigmoid().cpu().numpy(), rate=float(y[train].mean()))
