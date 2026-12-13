@@ -1,6 +1,7 @@
 """Extract anonymous ten-player trajectories from cached spectator replays."""
 
 import json
+import os
 import sys
 import time
 from collections import Counter
@@ -122,7 +123,7 @@ def main():
             k = r["series"]
             fold = next(i for i, g in enumerate(FOLDS) if k in g)
             for f in r["maps"]:
-                if time.time() > 1797184320:
+                if time.time() > float(os.getenv("CHIMERA_DEADLINE", "inf")):
                     raise SystemExit("deadline")
                 p = Path("outputs/chimera" + batch) / f["path"]
                 assert valid(p, f)

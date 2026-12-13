@@ -27,3 +27,9 @@ Run train.py then score.py with the same Python interpreter as build.py. Local p
 ### Follow-up plan
 
 Add the 50 locally cached training replays in extra.json, previously used for development in Chimera 07. Each is present in both historical training partitions. Two other training files were unavailable locally. Extra maps supply training rows only. Exclude any matching unordered team pairing from training within each fold. Keep the original test windows. Compare expanded state, history, and explicit 3D player relationships. Follow-up comparisons on these folds are exploratory.
+
+### Expanded experiment
+
+Run extra.py (requires the matching public dataset blobs in the local Hugging Face cache), then expand.py. The expansion uses 120 fits. Each training fold filters every map with the held-out unordered team pairing, including reversed names. The relational variant provides each player with counts, closest and average 3D distances, and relative centroid coordinates for teammates and the opposing team separately. All distances are straight-line and ignore occlusion. The static relational control receives the same behavior supervision and only the current frame. Use CHIMERA_DEADLINE as a Unix timestamp to bound training. For changed specifications use a separate output folder because existing fit files are reused.
+
+Session handoff: primary results are committed. Check outputs/chimera12/extra.log, extra.err, expand.log and expand.err, then expanded/metrics.json. After the expanded comparison, prioritize strong behavior baselines from current and past observations, held-out calibration and reliability of five-second advantage changes, phase-specific errors, leakage checks and a reproducible model for offline use. Do not select a model by a tiny in-sample margin or treat the same holdouts as a fresh test. Reuse of these folds for diagnostics is exploratory.

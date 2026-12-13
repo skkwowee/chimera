@@ -1,5 +1,6 @@
 """Fixed eight-fold tournament study. One output per seed, model and fold."""
 
+import os
 import time
 from pathlib import Path
 
@@ -14,18 +15,18 @@ SEEDS = [12, 42, 112]
 KINDS = ["state", "snapshot", "history", "multi"]
 
 
-def fit(kind, seed, train, test, inputs, y, actions):
+def fit(kind, seed, train, test, inputs, y, actions, factory=TeamModel):
     torch.manual_seed(seed)
-    net = TeamModel(kind).to(y.device)
+    net = factory(kind).to(y.device)
     opt = torch.optim.AdamW(net.parameters(), lr=0.002, weight_decay=0.01)
     known = actions >= 0
     for _ in range(8):
-        if time.time() > 1797184320:
+        if time.time() > float(os.getenv("CHIMERA_DEADLINE", "inf")):
             raise SystemExit("deadline")
         for ix in train[torch.randperm(len(train), device=y.device)].split(256):
             pred, aux = net(*(z[ix] for z in inputs))
             loss = F.binary_cross_entropy_with_logits(pred, y[ix])
-            if kind == "multi":
+            if kind in ("multi", "relational", "static_rel"):
                 act = F.binary_cross_entropy_with_logits(aux, actions[ix].clamp_min(0), reduction="none")
                 loss = loss + 0.5 * (act * known[ix]).sum() / known[ix].sum().clamp_min(1)
             opt.zero_grad(set_to_none=True)
@@ -36,7 +37,7 @@ def fit(kind, seed, train, test, inputs, y, actions):
     with torch.no_grad():
         logits, aux = net(*(z[test] for z in inputs))
         result = dict(index=test.cpu().numpy(), win=logits.sigmoid().cpu().numpy(), rate=float(y[train].mean()))
-        if kind == "multi":
+        if kind in ("multi", "relational", "static_rel"):
             lab = actions[train]
             result["behavior"] = aux.sigmoid().cpu().numpy()
             result["base"] = (lab.clamp_min(0).sum((0, 1)) / (lab >= 0).sum((0, 1)).clamp_min(1)).cpu().numpy()
