@@ -73,3 +73,7 @@ The [third ranking](development/round3.csv) adds all 120 group-network fits and 
 Run ablate14.py to reproduce [paired comparisons](development/ablation3.csv). Adding group features to the round-weighted recurrent model at epoch 16 lowered direction Brier by 0.003400 on average and improved 11 of 16 series. Adding the same group information to round-weighted trees with 7 leaves and 180 iterations improved 11 of 16 series by 0.003311 on average across all 16. The neural round-win difference was negligible. Auxiliary behavior supervision slightly improved five-second outcomes but slightly worsened direction at this checkpoint. These comparisons use the development folds and cannot establish causation.
 
 Run history_trees14.py to compare accumulated context with and without the group summaries. The prior and priorW trees use the full group features, briefW uses the compact group features and basicW uses the original all-feature set. Each adds the same 16 accumulated context features from history14.py.
+
+### Refit check
+
+Run check_refit14.py to replay development fold zero with only training labels provided to refit14.predict. It fits both historical controls and three example mixtures spanning the original, group and longer-context networks. Across 1,180 development windows all three candidate probability arrays matched the cached mixtures exactly. The maximum absolute difference for the controls was below 0.00000008. This checks the refitting procedure independently of final model selection.
