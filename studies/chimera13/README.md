@@ -1,0 +1,9 @@
+# Chimera 13 · Does navigable distance help?
+
+## Protocol recorded before training
+
+Reuse the [Chimera 12](../chimera12/README.md) expanded eight-fold split, keeping tournament series and unordered team pairings disjoint. Score the same 12,396 held-out windows from 774 rounds and 16 series, with 48 extra training maps filtered by pairing. These are exploratory comparisons on familiar data. Do not mix the full-data refits into held-out predictions.
+
+Change only four player features. Replace nearest and mean straight-line teammate and opponent distances with approximate path distances at every frame. Keep player coordinates, centroid offsets, counts, model size, seed order (12, 42, 112), eight training epochs and loss functions fixed. Compare two tasks against archived state and straight-line predictions. The primary outcome is T-side round-win Brier. The secondary outcome is five-second summed Brier over balance down, unchanged, up, CT round win and T round win. Also check the five conditional player behaviors. Average within round, then series, then equally across series. Resample the eight paired folds 20,000 times with seed 1212. Report all effects. Require a positive lower bound versus both controls before recommending a replacement on that task.
+
+The local AWPy navigation files are fingerprinted in geometry.json. Use nearest 3D area centers and undirected shortest paths weighted by center distance. Floor path length at straight-line distance. Fall back to straight-line distance when either player is 180 or more units from the nearest center or when no path connects the areas. Mesh versions may differ from replay geometry. Center paths are approximate and do not encode visibility, traversal time, directional drops or intent. Coverage counts overlapping pairs at 2 Hz and should not be read as independent observations.

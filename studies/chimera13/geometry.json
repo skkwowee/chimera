@@ -1,0 +1,58 @@
+{
+  "ancient": {
+    "sha256": "716ae7fffebe077bd4d51c8fc91b68d8d54dc0e1430ded86287cc61ad1fd1bd3",
+    "areas": 1988,
+    "pairs": 1525121,
+    "usable": 1525067,
+    "longer_by_100": 1415035
+  },
+  "anubis": {
+    "sha256": "3b97eb16535a69975e007b94539222739f2ab9cd09f07366ca51c2f82fae3afa",
+    "areas": 2588,
+    "pairs": 283161,
+    "usable": 283161,
+    "longer_by_100": 268352
+  },
+  "dust2": {
+    "sha256": "6b8bdd2a7da741ae4a95fb4eb5f029702b2866c721642cfde519f1004259b7d6",
+    "areas": 2248,
+    "pairs": 4548158,
+    "usable": 4546131,
+    "longer_by_100": 4289684
+  },
+  "inferno": {
+    "sha256": "244c8be8c39eac8a3ad454cb278bec7e0e6ffcd06188497431b4988872a6496b",
+    "areas": 3060,
+    "pairs": 1838179,
+    "usable": 1836092,
+    "longer_by_100": 1708263
+  },
+  "mirage": {
+    "sha256": "2a0f4a298598b312897d93d43627bc696a22793804a95b66388feea132bf7157",
+    "areas": 2519,
+    "pairs": 5610042,
+    "usable": 5609568,
+    "longer_by_100": 5380783
+  },
+  "nuke": {
+    "sha256": "9b4e89e6158a0f78d5f8dae695e5ea0a39624e3402dc456fd4153e4efe86ab19",
+    "areas": 3064,
+    "pairs": 1283982,
+    "usable": 1268068,
+    "longer_by_100": 1206221
+  },
+  "overpass": {
+    "sha256": "fd25e7a846fa667412180c7fed923deaa492607a57743aa4cea5e90278952d07",
+    "areas": 3913,
+    "pairs": 454617,
+    "usable": 454617,
+    "longer_by_100": 435612
+  },
+  "vertigo": {
+    "sha256": "1d06b068df9615552734f0653cbfae54db574a4c853f37de88dc069bf6ccdc08",
+    "areas": 2104,
+    "pairs": 142684,
+    "usable": 142628,
+    "longer_by_100": 135249
+  }
+}
