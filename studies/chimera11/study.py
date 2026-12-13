@@ -12,8 +12,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "chimera10"))
 import acquire
 
-root = acquire.root = Path("outputs/chimera11")
-lock = acquire.lock = json.loads((HERE / "series.json").read_text())
+root = Path("outputs/chimera11")
+lock = json.loads((HERE / "series.json").read_text())
 
 
 def fetch(f):
@@ -50,11 +50,19 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["fetch"]:
         with ThreadPoolExecutor(4) as pool:
             list(pool.map(fetch, [f for r in lock["cohort"] for f in r["maps"]]))
-    else:
+    elif not sys.argv[1:]:
+        # Bind the reused CLI modules only in this fresh interpreter.
+        acquire.lock, acquire.root = lock, root
+        import contrasts
         import evaluate
         import extract
+        import replay
         import verify
 
         extract.build()
         evaluate.main()
         verify.main()
+        contrasts.run()
+        replay.main()
+    else:
+        raise SystemExit("usage: study.py [fetch]")
