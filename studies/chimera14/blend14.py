@@ -5,6 +5,8 @@ from itertools import combinations
 
 import numpy as np
 import pandas as pd
+from activity14 import RECIPES as ACTIVITY
+from activity14 import STAGES as ACTIVITY_STAGES
 from features14 import HERE, OUT
 from history14 import RECIPES as PAST
 from history14 import STAGES as PAST_STAGES
@@ -44,6 +46,8 @@ def read(d, idx, name, task):
         folder, stages = "social", SOCIAL_STAGES
     if kind in PAST:
         folder, stages = "past", PAST_STAGES
+    if kind in ACTIVITY:
+        folder, stages = "activity", ACTIVITY_STAGES
     pred = np.full((len(SEEDS), len(idx), 6), np.nan, dtype=np.float32)
     for i, seed in enumerate(SEEDS):
         for fold in range(8):

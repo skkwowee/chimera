@@ -77,3 +77,11 @@ Run history_trees14.py to compare accumulated context with and without the group
 ### Refit check
 
 Run check_refit14.py to replay development fold zero with only training labels provided to refit14.predict. It fits both historical controls and three example mixtures spanning the original, group and longer-context networks. Across 1,180 development windows all three candidate probability arrays matched the cached mixtures exactly. The maximum absolute difference for the controls was below 0.00000008. This checks the refitting procedure independently of final model selection.
+
+### Player activity and scoring checks
+
+The activity14.py sweep adds per-player summaries over the last two and eight seconds. These measure movement speed, change in horizontal orientation, walking, crouching, airborne and stationary time, net displacement, path efficiency, and changes in health and route distances. The short histories at the beginning of the input use only available intervals. Path efficiency is approximate because the speed input is clipped. Run check_activity14.py for synthetic prefix, masking and distance checks.
+
+The scoring function in report14.py consumes fixed forecasts and returns aggregate tables. It measures Brier, accuracy and log loss with the same round and series weighting. Only Brier determines the replacement decision. A positive gain means the candidate lowered Brier. The paired bootstrap samples entire series, one per event, with replacement. Leave-one-series and leave-one-team summaries check sensitivity to individual participants. The latter omit every series featuring the named team. These checks do not make recurring teams independent.
+
+Run check_report14.py on development data to compare the scorer with the archived third-pass results and verify that identical predictions yield zero gain and no recommendation. Against the development references, the third-pass pools improved round wins on 12 of 16 series, five-second outcomes on 16 and conditional direction on 15. Direction was evaluated on 2,450 of 12,396 windows. Selection used these folds, so these counts describe development performance only.

@@ -4,6 +4,7 @@ import os
 import sys
 import time
 
+import activity14
 import history14
 import joint14
 import numpy as np
@@ -28,6 +29,7 @@ def recipe(name):
     kind, epoch, seeds = name.split("-")
     assert seeds == "n3"
     for module, factory in [
+        (activity14, activity14.activity_inputs),
         (history14, history14.past_inputs),
         (social14, social14.social_inputs),
         (tune14, joint14.inputs),
@@ -80,7 +82,7 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
     base = controls(d, h, r, device, train_idx, test_idx, targets)
     models = sorted({name for spec in specs.values() for name in spec["neural"]})
     neural = {}
-    for builder in [joint14.inputs, social14.social_inputs, history14.past_inputs]:
+    for builder in [joint14.inputs, social14.social_inputs, history14.past_inputs, activity14.activity_inputs]:
         names = [name for name in models if recipe(name)[0] is builder]
         if not names:
             continue
