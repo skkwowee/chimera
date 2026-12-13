@@ -19,3 +19,17 @@ Use the Chimera 12 and 13 derived caches with the repository Python environment.
 - acquire_holdout.py uses the frozen series manifest and resumed hash-verified downloads. All confirmation files remain separate under outputs/chimera14/confirmation.
 
 Use a fresh results directory for changed specifications. The workers resume existing fit files. No raw replay or individual-level predictions are committed.
+
+### First development pass
+
+[All first-pass scores](development/round1.csv) cover 180 tree settings and 20 three-seed neural checkpoints on the same eight folds. Lower Brier is better.
+
+| Forecast | Reference | Best development score | Candidate |
+|---|---:|---:|---|
+| Round win | 0.153349 | 0.150784 | Snapshot, epoch 3 |
+| Five-second outcome | 0.364079 | 0.355753 | Round-weighted recurrent, epoch 16 |
+| Direction given a swing | 0.213477 | 0.209697 | Direction-supervised recurrent, epoch 10 |
+
+The best snapshot scored 0.365157 on the five-second outcome. Adding recurrence with the same unweighted objective reached 0.358109. For eventual wins, training the snapshot longer hurt performance at every later checkpoint. These comparisons motivate separate stopping times and do not isolate the causal value of movement.
+
+Run tune14.py after the first pass to vary the influence of short rounds, round-win loss and direction supervision. The seven recipes include two snapshot variants and five recurrent variants. Run rank14.py again to include completed seeds. Compare full three-seed averages for selection.

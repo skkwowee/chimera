@@ -5,6 +5,8 @@ import pandas as pd
 from features14 import OUT, ROOT
 from joint14 import KINDS, SEEDS, STAGES
 from search14 import TASKS, scoring, target
+from tune14 import RECIPES
+from tune14 import STAGES as TUNE_STAGES
 
 
 def evaluate(d, y, idx, name, win, p):
@@ -18,20 +20,14 @@ def evaluate(d, y, idx, name, win, p):
     return rows
 
 
-def main():
-    d = pd.read_csv(OUT / "rows.csv")
-    y = np.load(OUT / "labels.npy")
-    idx = np.flatnonzero(d.fold >= 0)
+def neural(d, y, idx, folder, kinds, stages):
     rows = []
-    base = pd.read_csv(ROOT / "expanded/predictions.csv")
-    with np.load("outputs/chimera13/held.npz") as z:
-        rows += evaluate(d, y, idx, "reference", base.state.values, z["endpoint"])
-    for kind in KINDS:
+    for kind in kinds:
         stack = []
         for seed in SEEDS:
-            pred = np.full((len(STAGES), len(idx), 6), np.nan)
+            pred = np.full((len(stages), len(idx), 6), np.nan)
             for fold in range(8):
-                path = OUT / "joint" / f"{kind}-{seed}-{fold}.npz"
+                path = OUT / folder / f"{kind}-{seed}-{fold}.npz"
                 if not path.exists():
                     break
                 with np.load(path) as z:
@@ -40,8 +36,21 @@ def main():
             if np.isfinite(pred).all():
                 stack.append(pred)
         if stack:
-            for epoch, v in zip(STAGES, np.mean(stack, axis=0), strict=True):
+            for epoch, v in zip(stages, np.mean(stack, axis=0), strict=True):
                 rows += evaluate(d, y, idx, f"{kind}-e{epoch}-n{len(stack)}", v[:, 0], v[:, 1:])
+    return rows
+
+
+def main():
+    d = pd.read_csv(OUT / "rows.csv")
+    y = np.load(OUT / "labels.npy")
+    idx = np.flatnonzero(d.fold >= 0)
+    rows = []
+    base = pd.read_csv(ROOT / "expanded/predictions.csv")
+    with np.load("outputs/chimera13/held.npz") as z:
+        rows += evaluate(d, y, idx, "reference", base.state.values, z["endpoint"])
+    rows += neural(d, y, idx, "joint", KINDS, STAGES)
+    rows += neural(d, y, idx, "tune", RECIPES, TUNE_STAGES)
     results = pd.DataFrame(rows)
     if (OUT / "trees.csv").exists():
         tree = pd.read_csv(OUT / "trees.csv")

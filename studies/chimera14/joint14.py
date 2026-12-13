@@ -70,14 +70,32 @@ class Joint(nn.Module):
         return score + ref, player
 
 
-def fit(kind, seed, tr, te, features, targets, stages=STAGES):
+def fit(
+    kind,
+    seed,
+    tr,
+    te,
+    features,
+    targets,
+    stages=STAGES,
+    *,
+    exponent=None,
+    direction_weight=None,
+    win_weight=1.0,
+    lr=0.0015,
+    decay=0.03,
+):
     c, x, alive = features
     win, y, actions, weights = targets
+    if exponent is None:
+        exponent = 1.0 if kind == "weighted" else 0.0
+    if direction_weight is None:
+        direction_weight = 0.35 if kind == "direction" else 0.0
     mean, sd = scale(c, tr)
     c = ((c - mean) / sd).clamp(-6, 6)
     torch.manual_seed(seed)
     model = Joint(kind).to(c.device)
-    opt = torch.optim.AdamW(model.parameters(), lr=0.0015, weight_decay=0.03)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=decay)
     vals = []
     for epoch in range(1, max(stages) + 1):
         if time.time() > float(os.getenv("CHIMERA_DEADLINE", "inf")):
@@ -85,21 +103,21 @@ def fit(kind, seed, tr, te, features, targets, stages=STAGES):
         model.train()
         for ix in tr[torch.randperm(len(tr), device=c.device)].split(256):
             logits, aux = model(c[ix], x[ix], alive[ix])
-            w = weights[ix] if kind == "weighted" else 1.0
+            w = weights[ix].pow(exponent) if exponent else 1.0
             loss = F.binary_cross_entropy_with_logits(logits[:, 0], win[ix], reduction="none")
             ce = F.cross_entropy(logits[:, 1:], y[ix], reduction="none")
-            loss = ((loss + ce) * w).mean()
+            loss = ((win_weight * loss + ce) * w).mean()
             if aux is not None:
                 lab = actions[ix]
                 valid = lab >= 0
                 act = F.binary_cross_entropy_with_logits(aux, lab.clamp_min(0), reduction="none")
                 loss = loss + 0.35 * (act * valid).sum() / valid.sum().clamp_min(1)
-            if kind == "direction":
+            if direction_weight:
                 mask = (y[ix] == 0) | (y[ix] == 2)
                 direction = F.binary_cross_entropy_with_logits(
                     logits[:, 3] - logits[:, 1], (y[ix] == 2).float(), reduction="none"
                 )
-                loss = loss + 0.35 * (mask * direction).sum() / mask.sum().clamp_min(1)
+                loss = loss + direction_weight * (mask * direction).sum() / mask.sum().clamp_min(1)
             opt.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -125,7 +143,9 @@ def training_targets(d, y, a, device):
     )
 
 
-def main():
+def main(recipes=None, folder="joint", stages=STAGES):
+    if recipes is None:
+        recipes = {k: dict(kind=k) for k in KINDS}
     device = "cuda" if torch.cuda.is_available() else "cpu"
     torch.set_num_threads(3)
     torch.set_float32_matmul_precision("high")
@@ -133,18 +153,18 @@ def main():
     a = np.concatenate([np.load(p / "behavior.npy") for p in [ROOT, ROOT / "extra"]])
     feat = inputs(d, h, r, device)
     targets = training_targets(d, y, a, device)
-    dest = OUT / "joint"
+    dest = OUT / folder
     dest.mkdir(exist_ok=True)
     print(device, len(d), flush=True)
     for seed in SEEDS:
-        for kind in KINDS:
+        for kind, config in recipes.items():
             for fold in range(8):
                 path = dest / f"{kind}-{seed}-{fold}.npz"
                 if path.exists():
                     continue
                 tr, te = [torch.tensor(v, device=device) for v in split(d, fold)]
                 start = time.time()
-                p = fit(kind, seed, tr, te, feat, targets)
+                p = fit(seed=seed, tr=tr, te=te, features=feat, targets=targets, stages=stages, **config)
                 assert np.isfinite(p).all()
                 np.savez(path.with_suffix(".tmp.npz"), p=p, idx=te.cpu().numpy())
                 path.with_suffix(".tmp.npz").replace(path)
