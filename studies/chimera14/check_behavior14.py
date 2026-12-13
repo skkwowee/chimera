@@ -3,6 +3,7 @@
 import numpy as np
 import pandas as pd
 from behavior14 import designs, summarize
+from within_team14 import concordance
 
 
 def main():
@@ -23,6 +24,14 @@ def main():
     table = summarize(d, np.arange(48), labels, pred)
     np.testing.assert_allclose(table.group, 0.275)
     assert (table.players == 16 * 21).all()
+    # No comparisons across teams or with unlabeled players. Ties get half credit.
+    y = np.array([[1, 0, -1, -1, -1, 1, 1, 1, 1, 1]] * 3)
+    p = np.zeros_like(y, dtype=float)
+    p[0, 0] = 1
+    p[1, 1] = 1
+    n, v = concordance(p, y)
+    np.testing.assert_array_equal(n, [1, 1, 1])
+    np.testing.assert_array_equal(v, [1.0, 0.0, 0.5])
     print("Feature separation and masked player, window, round and series aggregation passed")
 
 

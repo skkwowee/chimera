@@ -145,3 +145,19 @@ The [behavior probes](development/behavior.csv) used 90,042 eligible player obse
 Personal activity improved every behavior on all 16 series. Group and round features added smaller gains in 15 or 16 series per behavior. These logistic models test what the inputs can predict. To inspect what the selected neural components actually learned, run audit_actions14.py. It refits their three seeds across eight development folds, verifies the main predictions against their original cache, and scores the auxiliary player predictions separately.
 
 Run intent14.py to feed each side's mean and variance of predicted behavior into the team forecast. Only current active players contribute. The control removes the auxiliary supervision while keeping identical architecture. Without this supervision the intermediate values have no fixed behavioral meaning. Even with supervision, they cannot establish the player's intention or the causal effect of an action.
+
+### Distinguishing teammates in the same situation
+
+All 72 development refits of the sixth-pass neural components reproduced their original team forecasts within the audit tolerance. The [auxiliary Brier scores](development/audit_actions6.csv) measure behavior among players who remain observable and alive for five seconds. A separate [within-team comparison](development/within_team6.csv) asks whether the model can identify which teammate performs an action when only one of the two does. Run within_team14.py after audit_actions14.py.
+
+| Behavior | Five-second network Brier | Correctly ranked teammate pairs |
+|---|---:|---:|
+| Displacement | 0.1869 | 74.5% |
+| Turn | 0.2208 | 64.5% |
+| Area change | 0.1960 | 67.7% |
+| Crouch | 0.2032 | 68.6% |
+| Walk | 0.1602 | 79.0% |
+
+The table uses poolShort at epoch 12. Each comparison holds the observation time and side fixed. Ties receive half credit. Eligible pairs are averaged within each window, then windows within rounds and rounds within series. A model giving all teammates identical predictions would score 50%. All three neural components exceeded 50% for each behavior in every development series. The observations overlap and depend on continued survival. The results show player-specific predictive information but do not establish that predicting an action explains its effect on winning.
+
+Run unseen14.py to stress-test the fixed sixth-pass combinations and historical controls on the same development folds. It drops training series containing either team name from any held series in that fold, leaving 9,730 to 21,038 training windows. Team names are proxies for rosters. The smaller training sets and repeated use of these development folds limit interpretation.

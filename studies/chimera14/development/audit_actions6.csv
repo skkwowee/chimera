@@ -1,0 +1,16 @@
+task,name,action,observations,brier
+win,activityNow-e2-n3,move,90042,0.19436999710108002
+win,activityNow-e2-n3,turn,90042,0.22610770302102573
+win,activityNow-e2-n3,area,90042,0.201099377861533
+win,activityNow-e2-n3,crouch,90042,0.21952369214857248
+win,activityNow-e2-n3,walk,90042,0.16751552190033175
+endpoint,poolShort-e12-n3,move,90042,0.1869241025280257
+endpoint,poolShort-e12-n3,turn,90042,0.22076402180587176
+endpoint,poolShort-e12-n3,area,90042,0.19596539568821975
+endpoint,poolShort-e12-n3,crouch,90042,0.20322369648324123
+endpoint,poolShort-e12-n3,walk,90042,0.16021874668759037
+direction,activityStrong-e8-n3,move,90042,0.1925223474167823
+direction,activityStrong-e8-n3,turn,90042,0.22452303902196896
+direction,activityStrong-e8-n3,area,90042,0.19974025275344157
+direction,activityStrong-e8-n3,crouch,90042,0.2089618663699571
+direction,activityStrong-e8-n3,walk,90042,0.16730329057418603
