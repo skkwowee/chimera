@@ -1,4 +1,4 @@
-# Chimera 14 · Five-hour forecast search
+# Chimera 14 · Extended forecast search
 
 ## Confirmation protocol · December 13, 2026
 
@@ -94,4 +94,8 @@ The [fourth ranking](development/round4.csv) includes the accumulated-context ne
 
 Run activity_trees14.py for the activity summary tree sweep. The activeW model adds per-team means, maxima and differences of mean player activity to priorW. The active model adds these summaries to compact. To separate objective timing from other longer context, clockW adds just duration, its square and its interaction with team-size difference to groupW. The paceW variant instead adds the remaining 13 accumulated features. All four retain the original short-window phase features.
 
-Run confirm14.py check --pool studies/chimera14/development/pool4.json from the repository root to check a proposed specification and the metadata partition. This example does not select the final model. After the selection window closes, use freeze with the selected pool, commit and push final_lock.json, then run confirm14.py run. The lock records recipes, controls, source hashes and bootstrap settings. The runner requires a committed lock and unchanged sources. It creates a new private results directory, excludes matching pairs from training, stores forecasts locally before loading confirmation outcomes and writes aggregate tables. Only publish the aggregate CSVs and run metadata. The session deadline defaults to 16:55 Pacific on December 13. A later independent reproduction requires a fresh output directory and a new CHIMERA_DEADLINE Unix timestamp.
+Run confirm14.py check --pool studies/chimera14/development/pool4.json from the repository root to check a proposed specification and the metadata partition. This example does not select the final model. After the selection window closes, use freeze with the selected pool, commit and push final_lock.json, then run confirm14.py run. The lock records recipes, controls, source hashes and bootstrap settings. The runner requires a committed lock and unchanged sources. It creates a new private results directory, excludes matching pairs from training, stores forecasts locally before loading confirmation outcomes and writes aggregate tables. Only publish the aggregate CSVs and run metadata. The extended session freezes models from 22:30 Pacific on December 13 and stops training by 23:55 Pacific. A later independent reproduction requires a fresh output directory and a new CHIMERA_DEADLINE Unix timestamp.
+
+### Conditioning player interactions on round context
+
+Run condition14.py after the activity sweep. The condition variants use the round state to adjust the scale and offset of each player's recurrent features before cross-player attention. The pool variants also learn a normalized weight for each active player within a side. The maximum summary stays unchanged. Compare condition against activity, then pool against condition, at matching epochs and loss weights. These weights describe a prediction model and cannot establish individual contributions to a round result. The roster symmetry checks in check_social14.py cover all three architectures.

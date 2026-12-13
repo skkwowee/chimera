@@ -22,12 +22,13 @@ def main():
     z = torch.cat([x, g], -1)
     c = torch.randn(5, 39)
     live = x[:, -1, :, 14].bool()
-    net = Joint("joint", z.shape[-1]).eval()
-    for n in [1, 5, 17]:
-        a, p = net(c, z[:, -n:], live)
-        b, q = net(c, z[:, -n:, order], live[:, order])
-        torch.testing.assert_close(a, b)
-        torch.testing.assert_close(p[:, order], q)
+    for kind in ("joint", "condition", "pool"):
+        net = Joint(kind, z.shape[-1]).eval()
+        for n in [1, 5, 17]:
+            a, p = net(c, z[:, -n:], live)
+            b, q = net(c, z[:, -n:, order], live[:, order])
+            torch.testing.assert_close(a, b)
+            torch.testing.assert_close(p[:, order], q)
     print("Causality, masking and within-team permutation checks passed")
 
 

@@ -49,6 +49,11 @@ class Joint(nn.Module):
         self.player = nn.Sequential(nn.Linear(64, 32), nn.SiLU(), nn.Linear(32, 5))
         self.out = nn.Sequential(nn.Linear(160, 64), nn.SiLU(), nn.Dropout(0.25), nn.Linear(64, 6))
 
+        if kind in ("condition", "pool"):
+            self.condition = nn.Linear(32, 64)
+        if kind == "pool":
+            self.importance = nn.Linear(32, 1)
+
     def forward(self, c, x, alive):
         state = self.context(c)
         score = self.state_logits(state)
@@ -61,6 +66,9 @@ class Joint(nn.Module):
         else:
             seq = self.embed(x).transpose(1, 2).reshape(-1, x.shape[1], 32)
             z = self.memory(seq)[1][-1].reshape(-1, 10, 32)
+        if self.kind in ("condition", "pool"):
+            gain, bias = self.condition(state).chunk(2, -1)
+            z = z * (1 + gain[:, None].tanh()) + bias[:, None]
         inter = self.cross(z, z, z, key_padding_mask=~alive, need_weights=False)[0]
         z = self.norm(z + inter)
         player = self.player(torch.cat([z, state[:, None].expand(-1, 10, -1)], -1))
@@ -68,6 +76,9 @@ class Joint(nn.Module):
             2, keepdim=True
         ).clamp_min(1)
         maximum = z.masked_fill(~alive[..., None], -1e4).reshape(-1, 2, 5, 32).amax(2)
+        if self.kind == "pool":
+            weight = self.importance(z).squeeze(-1).masked_fill(~alive, -torch.inf).reshape(-1, 2, 5).softmax(-1)
+            avg = (weight[..., None] * z.reshape(-1, 2, 5, 32)).sum(2)
         ref = self.out(torch.cat([state, avg.flatten(1), maximum.flatten(1)], 1))
         return score + ref, player
 

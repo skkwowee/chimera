@@ -18,8 +18,8 @@ from search14 import SETS, STAGES, TASKS
 LOCK = HERE / "final_lock.json"
 CACHE = OUT / "confirmation/cache"
 RESULT = OUT / "confirmation/final"
-START = 1797204600
-DEFAULT_END = 1797209700
+START = 1797229800
+DEFAULT_END = 1797234900
 
 
 def digest(path):
