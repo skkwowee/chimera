@@ -43,6 +43,15 @@ def factor_logits(raw, coherent=False):
     return torch.stack([win, change + no[:, 4], ongoing + no[:, 3], change + yes[:, 4], end_ct, end_t], 1)
 
 
+def behavior_summary(player, alive):
+    # Only predicted behavior reaches the team head. Never use future availability.
+    p = player.sigmoid().reshape(-1, 2, 5, 5)
+    mask = alive.reshape(-1, 2, 5, 1)
+    mean = (p * mask).sum(2) / mask.sum(2).clamp_min(1)
+    spread = ((p - mean.unsqueeze(2)).square() * mask).sum(2) / mask.sum(2).clamp_min(1)
+    return torch.cat([mean.flatten(1), spread.flatten(1)], 1)
+
+
 class Joint(nn.Module):
     def __init__(self, kind, width=35, context_size=39):
         super().__init__()
@@ -60,11 +69,16 @@ class Joint(nn.Module):
         self.cross = nn.MultiheadAttention(32, 4, dropout=0.1, batch_first=True)
         self.norm = nn.LayerNorm(32)
         self.player = nn.Sequential(nn.Linear(64, 32), nn.SiLU(), nn.Linear(32, 5))
-        self.out = nn.Sequential(nn.Linear(160, 64), nn.SiLU(), nn.Dropout(0.25), nn.Linear(64, outputs))
+        self.out = nn.Sequential(
+            nn.Linear(180 if kind in ("intent", "intentPool") else 160, 64),
+            nn.SiLU(),
+            nn.Dropout(0.25),
+            nn.Linear(64, outputs),
+        )
 
-        if kind in ("condition", "pool"):
+        if kind in ("condition", "pool", "intentPool"):
             self.condition = nn.Linear(32, 64)
-        if kind == "pool":
+        if kind in ("pool", "intentPool"):
             self.importance = nn.Linear(32, 1)
 
     def forward(self, c, x, alive):
@@ -79,7 +93,7 @@ class Joint(nn.Module):
         else:
             seq = self.embed(x).transpose(1, 2).reshape(-1, x.shape[1], 32)
             z = self.memory(seq)[1][-1].reshape(-1, 10, 32)
-        if self.kind in ("condition", "pool"):
+        if self.kind in ("condition", "pool", "intentPool"):
             gain, bias = self.condition(state).chunk(2, -1)
             z = z * (1 + gain[:, None].tanh()) + bias[:, None]
         inter = self.cross(z, z, z, key_padding_mask=~alive, need_weights=False)[0]
@@ -89,10 +103,13 @@ class Joint(nn.Module):
             2, keepdim=True
         ).clamp_min(1)
         maximum = z.masked_fill(~alive[..., None], -1e4).reshape(-1, 2, 5, 32).amax(2)
-        if self.kind == "pool":
+        if self.kind in ("pool", "intentPool"):
             weight = self.importance(z).squeeze(-1).masked_fill(~alive, -torch.inf).reshape(-1, 2, 5).softmax(-1)
             avg = (weight[..., None] * z.reshape(-1, 2, 5, 32)).sum(2)
-        ref = self.out(torch.cat([state, avg.flatten(1), maximum.flatten(1)], 1))
+        parts = [state, avg.flatten(1), maximum.flatten(1)]
+        if self.kind in ("intent", "intentPool"):
+            parts.append(behavior_summary(player, alive))
+        ref = self.out(torch.cat(parts, 1))
         if self.kind in ("factor", "coherent"):
             return factor_logits(score + ref, self.kind == "coherent"), player
         return score + ref, player
@@ -114,6 +131,7 @@ def fit(
     decay=0.03,
     frames=None,
     aux_weight=0.35,
+    action_output=None,
 ):
     c, x, alive = features
     if frames is not None:
@@ -159,7 +177,9 @@ def fit(
             with torch.no_grad():
                 res = []
                 for ix in te.split(512):
-                    z, _ = model(c[ix], x[ix], alive[ix])
+                    z, behavior = model(c[ix], x[ix], alive[ix])
+                    if action_output is not None and epoch == max(stages):
+                        action_output.append(behavior.sigmoid().cpu().numpy())
                     res.append(torch.cat([z[:, :1].sigmoid(), z[:, 1:].softmax(1)], 1))
                 vals.append(torch.cat(res).cpu().numpy())
     return np.stack(vals)

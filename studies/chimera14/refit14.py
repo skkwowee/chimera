@@ -8,6 +8,7 @@ import activity14
 import condition14
 import factor14
 import history14
+import intent14
 import joint14
 import numpy as np
 import pandas as pd
@@ -32,6 +33,7 @@ def recipe(name):
     kind, epoch, seeds = name.split("-")
     assert seeds == "n3"
     for module, factory in [
+        (intent14, activity14.activity_inputs),
         (factor14, activity14.activity_inputs),
         (condition14, activity14.activity_inputs),
         (activity14, activity14.activity_inputs),

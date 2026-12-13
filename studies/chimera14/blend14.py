@@ -14,6 +14,8 @@ from factor14 import STAGES as FACTOR_STAGES
 from features14 import HERE, OUT
 from history14 import RECIPES as PAST
 from history14 import STAGES as PAST_STAGES
+from intent14 import RECIPES as INTENT
+from intent14 import STAGES as INTENT_STAGES
 from joint14 import SEEDS, STAGES
 from search14 import ACTIVITY_TREES, HISTORY, TASKS, scoring, target
 from search14 import STAGES as TREE_STAGES
@@ -58,6 +60,8 @@ def read(d, idx, name, task):
         folder, stages = "condition", CONDITION_STAGES
     if kind in FACTOR:
         folder, stages = "factor", FACTOR_STAGES
+    if kind in INTENT:
+        folder, stages = "intent", INTENT_STAGES
     pred = np.full((len(SEEDS), len(idx), 6), np.nan, dtype=np.float32)
     for i, seed in enumerate(SEEDS):
         for fold in range(8):

@@ -127,3 +127,21 @@ These rankings reuse the same development matches. The direction score covers 2,
 Run behavior14.py to test how well the development inputs forecast each player's next five seconds. The study compares the training prevalence with three standardized logistic regressions on current player and game state, then personal activity, then additional group and round context. Each uses the same eight development splits. A player must remain alive and observable through the horizon for a label. Area changes also require known locations. This selection limits the results to observable survivors. These diagnostic models do not feed the main forecasts.
 
 The labels cover displacement over 200 game units, absolute net horizontal turn over 45 degrees, change of named area, any crouching above the 0.5 threshold and any walking. Score eligible players equally within a window, windows equally within a round and rounds equally within a series. Run check_behavior14.py to test input separation and weighting with missing labels.
+
+### Sixth development pass and direct behavior results
+
+The [sixth ranking](development/round6.csv) adds the context-conditioned, learned pooling and factorized heads. Run calibrate14.py --round 6 to reproduce the [grid](development/calibration6.csv) and [selected combinations](development/pool6.json). The five-second score improved from 0.340182 to 0.339382 with poolShort and three trees. Round win and direction retained the fifth-pass combinations. None of the factorized heads entered these selections. The three tasks can therefore give mutually inconsistent estimates.
+
+The [behavior probes](development/behavior.csv) used 90,042 eligible player observations across 774 development rounds. These are repeated measurements of players, conditional on remaining observable and alive. Each column reports Brier, with lower values indicating better forecasts.
+
+| Five-second behavior | Training rate | Snapshot | Personal activity | With group and round context |
+|---|---:|---:|---:|---:|
+| Displacement | 0.2435 | 0.2323 | 0.1920 | 0.1884 |
+| Turn | 0.2426 | 0.2363 | 0.2240 | 0.2192 |
+| Area change | 0.2264 | 0.2184 | 0.2007 | 0.1984 |
+| Crouch | 0.2370 | 0.2111 | 0.2049 | 0.2037 |
+| Walk | 0.2212 | 0.1768 | 0.1659 | 0.1625 |
+
+Personal activity improved every behavior on all 16 series. Group and round features added smaller gains in 15 or 16 series per behavior. These logistic models test what the inputs can predict. To inspect what the selected neural components actually learned, run audit_actions14.py. It refits their three seeds across eight development folds, verifies the main predictions against their original cache, and scores the auxiliary player predictions separately.
+
+Run intent14.py to feed each side's mean and variance of predicted behavior into the team forecast. Only current active players contribute. The control removes the auxiliary supervision while keeping identical architecture. Without this supervision the intermediate values have no fixed behavioral meaning. Even with supervision, they cannot establish the player's intention or the causal effect of an action.

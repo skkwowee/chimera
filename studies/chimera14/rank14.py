@@ -11,6 +11,8 @@ from factor14 import STAGES as FACTOR_STAGES
 from features14 import OUT, ROOT
 from history14 import RECIPES as PAST
 from history14 import STAGES as PAST_STAGES
+from intent14 import RECIPES as INTENT
+from intent14 import STAGES as INTENT_STAGES
 from joint14 import KINDS, SEEDS, STAGES
 from search14 import TASKS, scoring, target
 from social14 import RECIPES as SOCIAL
@@ -66,6 +68,7 @@ def main():
     rows += neural(d, y, idx, "activity", ACTIVITY, ACTIVITY_STAGES)
     rows += neural(d, y, idx, "condition", CONDITION, CONDITION_STAGES)
     rows += neural(d, y, idx, "factor", FACTOR, FACTOR_STAGES)
+    rows += neural(d, y, idx, "intent", INTENT, INTENT_STAGES)
     results = pd.DataFrame(rows)
     for file in ["trees.csv", "group_trees.csv", "history_trees.csv", "activity_trees.csv"]:
         if not (OUT / file).exists():
