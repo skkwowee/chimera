@@ -1,0 +1,57 @@
+"""Development scores for complete prediction sets only. Never open the confirmation folder."""
+
+import numpy as np
+import pandas as pd
+from features14 import OUT, ROOT
+from joint14 import KINDS, SEEDS, STAGES
+from search14 import TASKS, scoring, target
+
+
+def evaluate(d, y, idx, name, win, p):
+    assert win.shape == (len(idx),) and p.shape == (len(idx), 5)
+    assert np.isfinite(win).all() and np.allclose(p.sum(1), 1, atol=1e-6)
+    direction = p[:, [0, 2]] / p[:, [0, 2]].sum(1, keepdims=True)
+    rows = []
+    for task, prob in zip(TASKS, [np.column_stack([1 - win, win]), p, direction], strict=True):
+        series = scoring(d, target(d, y, task), idx, prob)
+        rows.append(dict(task=task, name=name, brier=series.mean()))
+    return rows
+
+
+def main():
+    d = pd.read_csv(OUT / "rows.csv")
+    y = np.load(OUT / "labels.npy")
+    idx = np.flatnonzero(d.fold >= 0)
+    rows = []
+    base = pd.read_csv(ROOT / "expanded/predictions.csv")
+    with np.load("outputs/chimera13/held.npz") as z:
+        rows += evaluate(d, y, idx, "reference", base.state.values, z["endpoint"])
+    for kind in KINDS:
+        stack = []
+        for seed in SEEDS:
+            pred = np.full((len(STAGES), len(idx), 6), np.nan)
+            for fold in range(8):
+                path = OUT / "joint" / f"{kind}-{seed}-{fold}.npz"
+                if not path.exists():
+                    break
+                with np.load(path) as z:
+                    np.testing.assert_array_equal(z["idx"], np.flatnonzero(d.fold == fold))
+                    pred[:, z["idx"], :] = z["p"]
+            if np.isfinite(pred).all():
+                stack.append(pred)
+        if stack:
+            for epoch, v in zip(STAGES, np.mean(stack, axis=0), strict=True):
+                rows += evaluate(d, y, idx, f"{kind}-e{epoch}-n{len(stack)}", v[:, 0], v[:, 1:])
+    results = pd.DataFrame(rows)
+    if (OUT / "trees.csv").exists():
+        tree = pd.read_csv(OUT / "trees.csv")
+        tree["name"] = "tree-" + tree.features + "-" + tree.leaves.astype(str) + "-" + tree.iterations.astype(str)
+        results = pd.concat([results, tree[["task", "name", "brier"]]], ignore_index=True)
+    results = results.sort_values(["task", "brier"])
+    results.to_csv(OUT / "development.csv", index=False)
+    print(results[results.name == "reference"].to_string(index=False))
+    print(results.groupby("task").head(4).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

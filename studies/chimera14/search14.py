@@ -1,0 +1,110 @@
+"""Development-only staged tree search, preserving per-fold predictions."""
+
+import json
+import os
+import sys
+import time
+
+import numpy as np
+import pandas as pd
+from features14 import OUT
+
+sys.path.insert(0, str(OUT / "deps"))
+from expand import split
+from score import summarize
+from sklearn.ensemble import HistGradientBoostingClassifier
+
+SETS = {
+    "state": ["state"],
+    "context": ["state", "phase", "economy"],
+    "space": ["state", "phase", "economy", "route"],
+    "motion": ["state", "phase", "economy", "route", "motion"],
+    "all": ["state", "phase", "economy", "route", "motion", "pose"],
+}
+TASKS = ["win", "endpoint", "direction"]
+STAGES = [25, 50, 100, 180]
+
+
+def design(blocks, kind):
+    return np.column_stack([blocks[kind_] for kind_ in SETS[kind]])
+
+
+def target(d, y, task):
+    if task == "win":
+        return d.win.to_numpy()
+    if task == "endpoint":
+        return y
+    if task == "direction":
+        return np.where(np.isin(y, [0, 2]), (y == 2).astype(int), -1)
+    raise ValueError(task)
+
+
+def fit(x, y, tr, te, leaves, stages):
+    tr = tr[y[tr] >= 0]
+    model = HistGradientBoostingClassifier(
+        max_leaf_nodes=leaves,
+        learning_rate=0.065,
+        l2_regularization=8,
+        max_iter=max(stages),
+        min_samples_leaf=60,
+        early_stopping=False,
+        random_state=1414,
+        max_bins=96,
+    )
+    model.fit(x[tr], y[tr])
+    return np.stack([v for i, v in enumerate(model.staged_predict_proba(x[te]), 1) if i in stages])
+
+
+def scoring(d, y, idx, v):
+    assert np.allclose(v.sum(-1), 1) and np.isfinite(v).all()
+    truth = y[idx]
+    loss = ((v - np.eye(v.shape[-1])[truth]) ** 2).sum(1) / (2 if v.shape[-1] == 2 else 1)
+    frame = d.iloc[idx].copy()
+    frame["loss"] = loss
+    return summarize(frame[truth >= 0], ["loss"]).loss
+
+
+def run():
+    d = pd.read_csv(OUT / "rows.csv")
+    y = np.load(OUT / "labels.npy")
+    idx = np.flatnonzero(d.fold >= 0)
+    assert np.array_equal(idx, np.arange(len(idx)))
+    result = []
+    dest = OUT / "trees"
+    dest.mkdir(exist_ok=True)
+    with np.load(OUT / "features.npz") as blocks:
+        for leaves in [7, 15, 4]:
+            for kind in ["space", "context", "state", "motion", "all"]:
+                x = design(blocks, kind)
+                for task in TASKS:
+                    path = dest / f"{task}-{kind}-{leaves}.npz"
+                    truth = target(d, y, task)
+                    if not path.exists():
+                        probs = np.full((len(STAGES), len(idx), 5 if task == "endpoint" else 2), np.nan)
+                        for fold in range(8):
+                            if time.time() > float(os.getenv("CHIMERA_DEADLINE", "inf")):
+                                raise SystemExit("cutoff")
+                            tr, te = split(d, fold)
+                            probs[:, te] = fit(x, truth, tr, te, leaves, STAGES)
+                        np.savez_compressed(path.with_suffix(".tmp.npz"), p=probs, idx=idx)
+                        path.with_suffix(".tmp.npz").replace(path)
+                    with np.load(path) as z:
+                        np.testing.assert_array_equal(z["idx"], idx)
+                        for stage, p in zip(STAGES, z["p"], strict=True):
+                            series = scoring(d, truth, idx, p)
+                            result.append(
+                                dict(
+                                    task=task,
+                                    features=kind,
+                                    leaves=leaves,
+                                    iterations=stage,
+                                    brier=float(series.mean()),
+                                )
+                            )
+                    best = min(result[-len(STAGES) :], key=lambda r: r["brier"])
+                    print(json.dumps(best), flush=True)
+                    pd.DataFrame(result).to_csv(OUT / "trees.csv", index=False)
+
+
+if __name__ == "__main__":
+    run()

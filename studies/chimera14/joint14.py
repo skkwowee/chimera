@@ -1,0 +1,157 @@
+"""Joint round, near-term and player forecasts with staged training and fold-local normalization."""
+
+import json
+import os
+import time
+
+import numpy as np
+import torch
+from features14 import OUT, ROOT, development, make_blocks
+from torch import nn
+from torch.nn import functional as F
+
+from expand import relations, split  # isort: skip
+from model import tensors  # isort: skip
+
+STAGES = (3, 6, 10, 16)
+SEEDS = (14, 114, 214)
+KINDS = ("joint", "snapshot", "state", "weighted", "direction")
+
+
+def inputs(d, h, r, device):
+    c, x, delta, alive = tensors(d, h, device)
+    rel = torch.cat([relations(chunk) for chunk in np.array_split(h, 64)]).to(device)
+    route = torch.as_tensor(r, device=device)
+    seq = torch.cat([x, delta, rel, route], -1)
+    context = make_blocks(d, h, r)["phase"]
+    return torch.cat([c, torch.tensor(context, device=device)], 1), seq, alive
+
+
+def scale(c, tr):
+    return c[tr].mean(0), c[tr].std(0).clamp_min(0.05)
+
+
+class Joint(nn.Module):
+    def __init__(self, kind):
+        super().__init__()
+        self.kind = kind
+        self.context = nn.Sequential(nn.Linear(39, 64), nn.SiLU(), nn.Dropout(0.15), nn.Linear(64, 32), nn.SiLU())
+        self.state_logits = nn.Linear(32, 6)
+        if kind == "state":
+            return
+        self.embed = nn.Sequential(nn.Linear(35, 48), nn.SiLU(), nn.Linear(48, 32))
+        if kind != "snapshot":
+            self.memory = nn.GRU(32, 32, batch_first=True)
+        self.cross = nn.MultiheadAttention(32, 4, dropout=0.1, batch_first=True)
+        self.norm = nn.LayerNorm(32)
+        self.player = nn.Sequential(nn.Linear(64, 32), nn.SiLU(), nn.Linear(32, 5))
+        self.out = nn.Sequential(nn.Linear(160, 64), nn.SiLU(), nn.Dropout(0.25), nn.Linear(64, 6))
+
+    def forward(self, c, x, alive):
+        state = self.context(c)
+        score = self.state_logits(state)
+        if self.kind == "state":
+            return score, None
+        if self.kind == "snapshot":
+            last = x[:, -1].clone()
+            last[:, :, 15:19] = 0
+            z = self.embed(last)
+        else:
+            seq = self.embed(x).transpose(1, 2).reshape(-1, 17, 32)
+            z = self.memory(seq)[1][-1].reshape(-1, 10, 32)
+        inter = self.cross(z, z, z, key_padding_mask=~alive, need_weights=False)[0]
+        z = self.norm(z + inter)
+        player = self.player(torch.cat([z, state[:, None].expand(-1, 10, -1)], -1))
+        avg = (z * alive[..., None]).reshape(-1, 2, 5, 32).sum(2) / alive.reshape(-1, 2, 5).sum(
+            2, keepdim=True
+        ).clamp_min(1)
+        maximum = z.masked_fill(~alive[..., None], -1e4).reshape(-1, 2, 5, 32).amax(2)
+        ref = self.out(torch.cat([state, avg.flatten(1), maximum.flatten(1)], 1))
+        return score + ref, player
+
+
+def fit(kind, seed, tr, te, features, targets, stages=STAGES):
+    c, x, alive = features
+    win, y, actions, weights = targets
+    mean, sd = scale(c, tr)
+    c = ((c - mean) / sd).clamp(-6, 6)
+    torch.manual_seed(seed)
+    model = Joint(kind).to(c.device)
+    opt = torch.optim.AdamW(model.parameters(), lr=0.0015, weight_decay=0.03)
+    vals = []
+    for epoch in range(1, max(stages) + 1):
+        if time.time() > float(os.getenv("CHIMERA_DEADLINE", "inf")):
+            raise SystemExit("cutoff")
+        model.train()
+        for ix in tr[torch.randperm(len(tr), device=c.device)].split(256):
+            logits, aux = model(c[ix], x[ix], alive[ix])
+            w = weights[ix] if kind == "weighted" else 1.0
+            loss = F.binary_cross_entropy_with_logits(logits[:, 0], win[ix], reduction="none")
+            ce = F.cross_entropy(logits[:, 1:], y[ix], reduction="none")
+            loss = ((loss + ce) * w).mean()
+            if aux is not None:
+                lab = actions[ix]
+                valid = lab >= 0
+                act = F.binary_cross_entropy_with_logits(aux, lab.clamp_min(0), reduction="none")
+                loss = loss + 0.35 * (act * valid).sum() / valid.sum().clamp_min(1)
+            if kind == "direction":
+                mask = (y[ix] == 0) | (y[ix] == 2)
+                direction = F.binary_cross_entropy_with_logits(
+                    logits[:, 3] - logits[:, 1], (y[ix] == 2).float(), reduction="none"
+                )
+                loss = loss + 0.35 * (mask * direction).sum() / mask.sum().clamp_min(1)
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            opt.step()
+        if epoch in stages:
+            model.eval()
+            with torch.no_grad():
+                res = []
+                for ix in te.split(512):
+                    z, _ = model(c[ix], x[ix], alive[ix])
+                    res.append(torch.cat([z[:, :1].sigmoid(), z[:, 1:].softmax(1)], 1))
+                vals.append(torch.cat(res).cpu().numpy())
+    return np.stack(vals)
+
+
+def training_targets(d, y, a, device):
+    n = d.groupby(["series", "demo", "round"]).series.transform("size").to_numpy()
+    return (
+        torch.tensor(d.win.values, device=device, dtype=torch.float32),
+        torch.tensor(y, device=device),
+        torch.tensor(a, device=device, dtype=torch.float32),
+        torch.tensor(16 / n, device=device, dtype=torch.float32),
+    )
+
+
+def main():
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    torch.set_num_threads(3)
+    torch.set_float32_matmul_precision("high")
+    d, h, r, y = development()
+    a = np.concatenate([np.load(p / "behavior.npy") for p in [ROOT, ROOT / "extra"]])
+    feat = inputs(d, h, r, device)
+    targets = training_targets(d, y, a, device)
+    dest = OUT / "joint"
+    dest.mkdir(exist_ok=True)
+    print(device, len(d), flush=True)
+    for seed in SEEDS:
+        for kind in KINDS:
+            for fold in range(8):
+                path = dest / f"{kind}-{seed}-{fold}.npz"
+                if path.exists():
+                    continue
+                tr, te = [torch.tensor(v, device=device) for v in split(d, fold)]
+                start = time.time()
+                p = fit(kind, seed, tr, te, feat, targets)
+                assert np.isfinite(p).all()
+                np.savez(path.with_suffix(".tmp.npz"), p=p, idx=te.cpu().numpy())
+                path.with_suffix(".tmp.npz").replace(path)
+                print(
+                    json.dumps(dict(kind=kind, seed=seed, fold=fold, elapsed=round(time.time() - start, 2))), flush=True
+                )
+
+
+if __name__ == "__main__":
+    main()
