@@ -110,3 +110,30 @@ def test_offline_replay():
     np.testing.assert_allclose(q["behavior"], p["behavior"][:, order], atol=1e-6)
     for key in ["win", "balance"]:
         np.testing.assert_allclose(p[key], q[key], atol=1e-6)
+
+
+def test_endpoint_categories():
+    from terminal import labels
+
+    d = pd.DataFrame(dict(series=[1] * 6, demo=["a"] * 6, seconds=[10] * 6, win=[0, 1, 1, 0, 1, 0]))
+    d["round"] = np.arange(6)
+    a = pd.DataFrame(
+        dict(
+            idx=d.index,
+            remaining=[321, 321, 321, 320, 1, 322],
+            ended=[False] * 3 + [True, True, False],
+            now2=[5] * 6,
+            now3=[5] * 6,
+            next2=[4, 4, 5, None, None, None],
+            next3=[5, 4, 4, None, None, 5],
+        )
+    )
+    np.testing.assert_array_equal(labels(d, a, np.ones((6, 10), dtype=bool)), [0, 1, 2, 3, 4, -1])
+
+
+def test_proximity_symmetry():
+    from proximity import geometry
+
+    rng = np.random.default_rng(91)
+    x = rng.normal(size=(8, 10, 14))
+    np.testing.assert_allclose(geometry(x), geometry(x[:, [3, 2, 0, 4, 1, 8, 9, 6, 7, 5]]), atol=1e-9)

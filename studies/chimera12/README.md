@@ -105,3 +105,13 @@ Use finite arrays shaped [N, 17, 10, 14], sampled every half second oldest first
 - balance gives conditional probabilities in order of decrease, unchanged and increase in T minus CT living counts.
 
 Next stress-test the short-term result against simple proximity baselines and round-end selection. Keep terminal outcomes distinguishable from observed changes in team size. Prepare final handoff and reproducibility bundle after robustness checks.
+
+### Proximity control · 09:09 Pacific
+
+A [multinomial logistic control](balance/proximity.json) added current 3D distances within each team and between sides to game state. It uses minimum and mean separation and smooth summaries of nearby pairs at three scales. It had no movement history. Three-class summed Brier improved from 0.39392 for state-only logistic regression to 0.36004 with proximity. The recurrent relational model scored 0.33893, a further 5.86% reduction, and improved on this control in all 16 series.
+
+Most of the gain concerns **whether** the balance shifts. Given that a shift occurred, the simple proximity model scored 0.21226 versus 0.21307 for recurrent relationships, a difference with an interval spanning zero. The richer model has not established which side benefits more accurately than this control. Run proximity.py with OPENBLAS_NUM_THREADS=2 and OMP_NUM_THREADS=2 to reproduce the comparison.
+
+### Round-end sensitivity design
+
+Run endpoint.py to recover five-second outcomes from the raw files, including intervals ending a round or leaving a side with no living players. Then run terminal.py using the original expanded folds and three seeds. For rounds still ongoing at five seconds use decrease, unchanged or increase in T minus CT living counts. If the round has ended, assign one of two separate outcomes according to the recorded winning side. Compare state, static relational and recurrent relational models by five-class summed Brier. Audit round-end probability separately. This is a distinct exploratory target. Keep its scores separate from the three-class experiment. No future endpoint or winner is a feature.

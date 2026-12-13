@@ -25,10 +25,10 @@ def targets(d, alive):
     return labels
 
 
-def fit(kind, seed, tr, te, features, target, export=None):
+def fit(kind, seed, tr, te, features, target, export=None, classes=3):
     torch.manual_seed(seed)
     m = make_net(kind)
-    m.head[-1] = nn.Linear(48, 3)
+    m.head[-1] = nn.Linear(48, classes)
     m.to(target.device)
     opt = torch.optim.AdamW(m.parameters(), lr=0.002, weight_decay=0.01)
     for _ in range(8):
