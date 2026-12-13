@@ -1,0 +1,149 @@
+{
+  "revision": "94405b3cb7107293555141bce9b02a3f7b988809",
+  "cohort": [
+    {
+      "event": "BLAST Premier World Final 2024",
+      "series": 2376881,
+      "maps": [
+        {
+          "path": "demos/2376881/mouz-vs-vitality-m1-dust2.dem",
+          "sha256": "d8fed283d01351f9d5bd88d87572bbcffe349169376ef1ef5a1f9cb82b9617ce",
+          "size": 491699815,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2376881/mouz-vs-vitality-m2-mirage.dem",
+          "sha256": "d026ccba7e228ab07daf39b7c84fe064cba79d19e02b8274705f126238b65677",
+          "size": 496163989,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "BLAST Premier Fall Final 2024",
+      "series": 2375770,
+      "maps": [
+        {
+          "path": "demos/2375770/natus-vincere-vs-g2-m1-dust2.dem",
+          "sha256": "aeffee2c53e09cb62d85694f9196a36cc72e45b860d433ec894bcb1748b287c0",
+          "size": 268103125,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2375770/natus-vincere-vs-g2-m2-ancient.dem",
+          "sha256": "ffa01af55f82a1bed65abda846d8f18c3aa09469264287ffb66ec26c199c03b3",
+          "size": 242590856,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "IEM Cologne 2024",
+      "series": 2374309,
+      "maps": [
+        {
+          "path": "demos/2374309/g2-vs-spirit-m1-nuke.dem",
+          "sha256": "816d97b507456134a0a9378dd1c6606e8bd326d0cb532253e469099e8f51a1e9",
+          "size": 418193825,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2374309/g2-vs-spirit-m2-mirage.dem",
+          "sha256": "b120a38d7f4dffc3880aa87ebfc76294c69b8c64863cbffbd92cf947a0312fcf",
+          "size": 373152829,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "IEM Dallas 2024",
+      "series": 2372330,
+      "maps": [
+        {
+          "path": "demos/2372330/g2-vs-vitality-m1-dust2.dem",
+          "sha256": "bd243851a109512ba1486f44f95ed7d12e3c1fb216f79fa5303e6abef4d334d6",
+          "size": 220947542,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2372330/g2-vs-vitality-m2-anubis.dem",
+          "sha256": "ed7e57643c6022e6b63e50478bf5280af9f4ec1e30bc4950a404b7789c815ef9",
+          "size": 194966674,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "ESL Pro League Season 19",
+      "series": 2371545,
+      "maps": [
+        {
+          "path": "demos/2371545/natus-vincere-vs-faze-m1-nuke.dem",
+          "sha256": "e1e666c95b89fc4b4c2d1edae35de41928693a50ab0e2803567ca00426ab2616",
+          "size": 239748605,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2371545/natus-vincere-vs-faze-m2-mirage.dem",
+          "sha256": "45ca94f97fcc202fca42ab95b444a670601548a08b7f64cc6125471643d2c8ae",
+          "size": 361014441,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "IEM Chengdu 2024",
+      "series": 2370931,
+      "maps": [
+        {
+          "path": "demos/2370931/mouz-vs-faze-m1-overpass.dem",
+          "sha256": "d9f8ca59b78f91002c1ea271201a815b3b185ea06289cf7c4cb4483a6251f9cc",
+          "size": 365781972,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2370931/mouz-vs-faze-m2-nuke.dem",
+          "sha256": "e534ce64974a6a2b93a3503f358621f8aa79ba2462528075214bdb10b1938bec",
+          "size": 265481909,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "PGL CS2 Major Copenhagen 2024",
+      "series": 2370724,
+      "maps": [
+        {
+          "path": "demos/2370724/mouz-vs-g2-m1-inferno.dem",
+          "sha256": "f1c3efde8a25cfe325d9049f5d72235969f1f396f40254f84f1b3b52eec5121d",
+          "size": 346692050,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2370724/mouz-vs-g2-m2-vertigo.dem",
+          "sha256": "67e4f52ef0e8bd62d57976c8a69052f6342fe16a560e4b912223662011e5a7ae",
+          "size": 310319839,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "IEM Katowice 2024",
+      "series": 2369505,
+      "maps": [
+        {
+          "path": "demos/2369505/mouz-vs-faze-m1-nuke.dem",
+          "sha256": "8ceb9b2730523c30506be57371415db72fa2482d70b3885ac14f82063b85821c",
+          "size": 197419594,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2369505/mouz-vs-faze-m2-ancient.dem",
+          "sha256": "1e6048cfa03ed6e7f29c4c6d705007849bf24876b0d48bd0b4fc2f9c45cd73ce",
+          "size": 260455294,
+          "pointerSize": 134
+        }
+      ]
+    }
+  ]
+}

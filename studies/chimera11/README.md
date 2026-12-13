@@ -1,0 +1,9 @@
+# Chimera 11 · Does the timing effect repeat?
+
+## Protocol locked before scoring
+
+Use the 2024 matches in [series.json](series.json), drawn from the eligible pool produced by [the previous selector](../chimera10/select_series.py). One two-map series each from eight other tournaments, selected for date, modest transfer size and availability. The 16 distinct replay sizes and hashes were screened against local raw files and parser metadata. Verify source hashes, scoreboard and round timing with the existing code. If any map cannot pass, exclude the whole series without replacement and report the reason. Preserve the original validation sets. This is a retrospective convenience sample of sweeps with repeated teams, including two MOUZ vs FaZe series. Keep it separate from Chimera 10.
+
+Use the same forecast labels, history, equal event weights and Brier loss as [the original protocol](../chimera09/protocol.md). Lock all weights. The primary contrast is neural loss minus equal blend loss **excluding seconds 10 and 12**. A positive lower bound for the descriptive paired event bootstrap (20,000 draws, seed 913, percentile 95%) supports a broader advantage. Report all offsets, the two selected offsets, 4/14/24 seconds, and the paired difference in gains between the two selected offsets and the rest. Check leave-one-event-out ranges and a single series per team pairing.
+
+One secondary candidate is fixed from Chimera 10 before seeing these scores. Use the linear model at seconds 10 and 12, the neural model elsewhere. Compare with both the incumbent and the equal blend on the full schedule. Require both lower bounds above zero before recommending a switch. Report the standalone linear comparison too. No calibration, training, selection of new offsets or pooling with the discovery sample. All intervals are descriptive because teams recur and windows overlap.
