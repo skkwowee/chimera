@@ -1,6 +1,7 @@
 """Recover five-second endpoints including round conclusions from the original replays."""
 
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -19,7 +20,8 @@ def sources():
 
 
 def main():
-    dest = OUT / "endpoint"
+    audit = sys.argv[1:] == ["--audit"]
+    dest = OUT / ("endpoint_check" if audit else "endpoint")
     dest.mkdir(exist_ok=True)
     d = pd.concat([pd.read_csv(p / "rows.csv") for p in [OUT, OUT / "extra"]], ignore_index=True)
     seen = set()
@@ -31,7 +33,7 @@ def main():
         file = dest / f"{series}-{name}.csv"
         assert file not in seen
         seen.add(file)
-        if file.exists():
+        if file.exists() and not pd.read_csv(file)[["now2", "now3"]].isna().any().any():
             continue
         assert valid(p, f)
         parser = DemoParser(str(p))
@@ -40,9 +42,16 @@ def main():
         now = stamps[:, 0] + sub.seconds.values * 64
         future = now + 320
         terminal = future >= stamps[:, 1]
-        ticks = np.unique(np.concatenate([now, future[~terminal]]))
+        ticks = np.unique(np.concatenate([stamps[:, 0], now, future[~terminal]]))
         raw = parser.parse_ticks(["team_num", "health"], ticks=ticks.tolist())
         raw = raw[raw.team_num.isin([2, 3])]
+        # Use the five live players at freeze end, matching the history parser.
+        starts = np.unique(stamps[:, 0])
+        raw = raw.copy()
+        raw["start"] = starts[np.searchsorted(starts, raw.tick, side="right") - 1]
+        ids = raw.loc[(raw.tick == raw.start) & (raw.health > 0), ["start", "team_num", "steamid"]]
+        assert ids.groupby(["start", "team_num"]).size().eq(5).all()
+        raw = raw.merge(ids, on=["start", "team_num", "steamid"], validate="many_to_one")
         groups = raw.groupby(["tick", "team_num"])
         health = groups.health.agg(lambda h: (h > 0).sum()).unstack()
         counts = groups.steamid.nunique().unstack()
@@ -57,6 +66,8 @@ def main():
     joined = pd.concat([pd.read_csv(p) for p in sorted(seen)]).sort_values("idx")
     np.testing.assert_array_equal(joined.idx, d.index)
     joined.to_csv(dest / "labels.csv", index=False)
+    if audit:
+        pd.testing.assert_frame_equal(pd.read_csv(OUT / "endpoint/labels.csv"), pd.read_csv(dest / "labels.csv"))
     print("complete", len(joined), len(seen))
 
 
