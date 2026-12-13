@@ -1,0 +1,238 @@
+{
+  "demos/2394156/spirit-vs-falcons-m2-mirage.dem": {
+    "rounds": 20,
+    "windows": 328,
+    "empty_side": 7
+  },
+  "demos/mouz-vs-magic-m1-mirage.dem": {
+    "rounds": 15,
+    "windows": 255,
+    "empty_side": 2
+  },
+  "demos/furia-vs-falcons-m1-mirage.dem": {
+    "rounds": 22,
+    "windows": 358
+  },
+  "demos/the-mongolz-vs-falcons-m3-mirage.dem": {
+    "rounds": 28,
+    "windows": 415,
+    "empty_side": 9
+  },
+  "demos/furia-vs-spirit-m3-mirage.dem": {
+    "rounds": 24,
+    "windows": 355,
+    "empty_side": 11
+  },
+  "demos/fut-vs-astralis-m1-mirage.dem": {
+    "rounds": 18,
+    "windows": 294,
+    "empty_side": 3
+  },
+  "demos/vitality-vs-fut-m1-mirage.dem": {
+    "rounds": 19,
+    "windows": 258,
+    "empty_side": 7
+  },
+  "demos/spirit-vs-vitality-m1-mirage.dem": {
+    "rounds": 29,
+    "windows": 467,
+    "empty_side": 2
+  },
+  "demos/falcons-vs-furia-m2-mirage.dem": {
+    "rounds": 24,
+    "windows": 382
+  },
+  "demos/falcons-vs-spirit-m2-mirage.dem": {
+    "rounds": 17,
+    "windows": 276,
+    "empty_side": 3
+  },
+  "demos/spirit-vs-mouz-m2-mirage.dem": {
+    "rounds": 21,
+    "windows": 323,
+    "empty_side": 9
+  },
+  "demos/furia-vs-mouz-m1-mirage.dem": {
+    "rounds": 18,
+    "windows": 328,
+    "empty_side": 1
+  },
+  "demos/natus-vincere-vs-aurora-m2-mirage.dem": {
+    "rounds": 24,
+    "windows": 366,
+    "empty_side": 3
+  },
+  "demos/vitality-vs-falcons-m1-mirage.dem": {
+    "rounds": 23,
+    "windows": 342,
+    "empty_side": 10
+  },
+  "demos/mouz-vs-aurora-m2-mirage.dem": {
+    "rounds": 21,
+    "windows": 334,
+    "empty_side": 9
+  },
+  "demos/natus-vincere-vs-furia-m1-mirage.dem": {
+    "rounds": 16,
+    "windows": 239
+  },
+  "demos/natus-vincere-vs-parivision-m3-mirage.dem": {
+    "rounds": 20,
+    "windows": 281,
+    "empty_side": 10
+  },
+  "demos/parivision-vs-falcons-m1-mirage.dem": {
+    "rounds": 24,
+    "windows": 408,
+    "empty_side": 11
+  },
+  "demos/aurora-vs-the-mongolz-m2-mirage.dem": {
+    "rounds": 22,
+    "windows": 325,
+    "empty_side": 2
+  },
+  "demos/parivision-vs-vitality-m1-mirage.dem": {
+    "rounds": 22,
+    "windows": 342
+  },
+  "demos/falcons-vs-furia-m1-mirage.dem": {
+    "rounds": 24,
+    "windows": 439,
+    "empty_side": 5
+  },
+  "demos/the-mongolz-vs-vitality-m1-mirage.dem": {
+    "rounds": 17,
+    "windows": 250,
+    "empty_side": 6
+  },
+  "demos/vitality-vs-natus-vincere-m1-inferno.dem": {
+    "rounds": 20,
+    "windows": 390,
+    "empty_side": 8
+  },
+  "demos/natus-vincere-vs-parivision-m2-inferno.dem": {
+    "rounds": 21,
+    "windows": 355
+  },
+  "demos/aurora-vs-the-mongolz-m1-inferno.dem": {
+    "rounds": 19,
+    "windows": 318,
+    "empty_side": 8
+  },
+  "demos/parivision-vs-vitality-m2-inferno.dem": {
+    "rounds": 28,
+    "windows": 536,
+    "empty_side": 2
+  },
+  "demos/aurora-vs-furia-m2-inferno.dem": {
+    "rounds": 19,
+    "windows": 324,
+    "empty_side": 1
+  },
+  "demos/falcons-vs-natus-vincere-m2-inferno.dem": {
+    "rounds": 22,
+    "windows": 393,
+    "empty_side": 6
+  },
+  "demos/magic-vs-falcons-m2-dust2.dem": {
+    "rounds": 18,
+    "windows": 309,
+    "empty_side": 4
+  },
+  "demos/natus-vincere-vs-vitality-m1-dust2.dem": {
+    "rounds": 24,
+    "windows": 362,
+    "empty_side": 6
+  },
+  "demos/parivision-vs-aurora-m2-dust2.dem": {
+    "rounds": 30,
+    "windows": 515,
+    "empty_side": 10
+  },
+  "demos/the-mongolz-vs-spirit-m1-dust2.dem": {
+    "rounds": 24,
+    "windows": 428
+  },
+  "demos/2393042/the-mongolz-vs-parivision-m1-dust2.dem": {
+    "rounds": 19,
+    "windows": 326
+  },
+  "demos/monte-vs-pain-m2-dust2.dem": {
+    "rounds": 24,
+    "windows": 419,
+    "empty_side": 2
+  },
+  "demos/m80-vs-legacy-m1-dust2.dem": {
+    "rounds": 21,
+    "windows": 418
+  },
+  "demos/falcons-vs-mouz-m2-dust2.dem": {
+    "rounds": 20,
+    "windows": 358,
+    "empty_side": 6
+  },
+  "demos/the-mongolz-vs-aurora-m1-dust2.dem": {
+    "rounds": 22,
+    "windows": 375,
+    "empty_side": 2
+  },
+  "demos/vitality-vs-the-mongolz-m2-dust2.dem": {
+    "rounds": 16,
+    "windows": 236,
+    "empty_side": 6
+  },
+  "demos/parivision-vs-mouz-m1-dust2.dem": {
+    "rounds": 24,
+    "windows": 434,
+    "empty_side": 6
+  },
+  "demos/furia-vs-the-mongolz-m2-dust2.dem": {
+    "rounds": 23,
+    "windows": 354,
+    "empty_side": 8
+  },
+  "demos/falcons-vs-parivision-m1-dust2.dem": {
+    "rounds": 30,
+    "windows": 488,
+    "empty_side": 6
+  },
+  "demos/natus-vincere-vs-g2-m1-dust2.dem": {
+    "rounds": 20,
+    "windows": 367
+  },
+  "demos/mouz-vs-the-mongolz-m1-ancient.dem": {
+    "rounds": 14,
+    "windows": 165,
+    "empty_side": 7
+  },
+  "demos/spirit-vs-g2-m1-ancient.dem": {
+    "excluded": "incomplete scoreboard"
+  },
+  "demos/spirit-vs-g2-m2-ancient.dem": {
+    "excluded": "incomplete scoreboard"
+  },
+  "demos/the-mongolz-vs-natus-vincere-m1-ancient.dem": {
+    "rounds": 24,
+    "windows": 371,
+    "empty_side": 2
+  },
+  "demos/parivision-vs-spirit-m2-ancient.dem": {
+    "rounds": 21,
+    "windows": 345,
+    "empty_side": 11
+  },
+  "demos/astralis-vs-the-mongolz-m2-ancient.dem": {
+    "rounds": 22,
+    "windows": 289,
+    "empty_side": 5
+  },
+  "demos/furia-vs-vitality-m3-ancient.dem": {
+    "rounds": 23,
+    "windows": 327
+  },
+  "demos/mibr-vs-b8-m3-ancient.dem": {
+    "rounds": 21,
+    "windows": 295,
+    "empty_side": 2
+  }
+}

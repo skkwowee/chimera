@@ -115,7 +115,7 @@ def main():
     for seed in SEEDS:
         for fold in range(8):
             tr, te = split(d, fold)
-            train, test = [torch.as_tensor(v, device=device) for v in (tr, te)]
+            train, test = [torch.tensor(v, device=device) for v in (tr, te)]
             for kind in KINDS:
                 if time.time() > float(os.getenv("CHIMERA_DEADLINE", "inf")):
                     raise SystemExit("deadline")
