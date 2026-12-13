@@ -1,0 +1,55 @@
+{
+  "win": {
+    "neural": [
+      "snapHalf-e2-n3",
+      "swingHalf-e2-n3",
+      "snapFull-e2-n3",
+      "pastSwing-e2-n3",
+      "groupSwing-e2-n3"
+    ],
+    "trees": [
+      "tree-basicW-4-180",
+      "tree-prior-7-100",
+      "tree-groupW-4-180"
+    ],
+    "share": 0.75,
+    "power": 1.0,
+    "brier": 0.1495415168971045,
+    "omit_fold_brier": 0.15025286947904276,
+    "unscaled": 0.1495415168971045
+  },
+  "endpoint": {
+    "neural": [
+      "past-e12-n3",
+      "pastNow-e12-n3",
+      "pastShort-e12-n3"
+    ],
+    "trees": [
+      "tree-priorW-15-100"
+    ],
+    "share": 0.5,
+    "power": 1.0,
+    "brier": 0.340940924376873,
+    "omit_fold_brier": 0.3418997394193073,
+    "unscaled": 0.340940924376873
+  },
+  "direction": {
+    "neural": [
+      "pastSwing-e8-n3",
+      "groupSwing-e8-n3",
+      "swingHigh-e10-n3",
+      "swingHalf-e10-n3",
+      "groupNow-e20-n3"
+    ],
+    "trees": [
+      "tree-compactW-7-180",
+      "tree-group-7-180",
+      "tree-compact-7-180"
+    ],
+    "share": 0.5,
+    "power": 1.2,
+    "brier": 0.20357876102160619,
+    "omit_fold_brier": 0.2046170780763722,
+    "unscaled": 0.2042212322811356
+  }
+}
