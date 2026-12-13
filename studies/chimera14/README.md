@@ -33,3 +33,13 @@ Use a fresh results directory for changed specifications. The workers resume exi
 The best snapshot scored 0.365157 on the five-second outcome. Adding recurrence with the same unweighted objective reached 0.358109. For eventual wins, training the snapshot longer hurt performance at every later checkpoint. These comparisons motivate separate stopping times and do not isolate the causal value of movement.
 
 Run tune14.py after the first pass to vary the influence of short rounds, round-win loss and direction supervision. The seven recipes include two snapshot variants and five recurrent variants. Run rank14.py again to include completed seeds. Compare full three-seed averages for selection.
+
+### Combining forecasts
+
+Run blend14.py --first after creating the first-pass prediction caches. For each task it keeps the best checkpoint of each complete three-seed recipe and the three highest-ranked tree configurations. It averages probabilities in pairs with weights 25%, 50% and 75%. Direction is conditioned within each model before averaging. Omit --first to use the current development.csv.
+
+All three [first-pass mixture searches](development/blends1.csv) favored equal weights. The snapshot plus all-feature tree (7 leaves, 50 iterations) reached 0.149954 for wins. The round-weighted recurrent model plus all-feature tree (7 leaves, 180 iterations) reached 0.350713 for five-second outcomes. Direction supervision plus the motion tree (15 leaves, 100 iterations) reached 0.206757 for conditional direction. These are exploratory estimates selected from 84 mixtures per task on the development folds.
+
+### Confirmation preparation
+
+Run acquire_holdout.py then prepare14.py. Preparation rechecks replay digests and scoreboard continuity, requires coverage of every round, checks endpoint counts against observed histories and verifies navigation hashes against Chimera 13. Integrity checks passed for all 17 maps with 354 rounds and 5,465 windows. The six team-pair exclusions leave 70 development maps and 24,466 training windows for refitting. No confirmation scores were computed during preparation.

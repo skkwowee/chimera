@@ -1,0 +1,80 @@
+"""Compare convex mixtures on complete development predictions only."""
+
+import argparse
+from itertools import combinations
+
+import numpy as np
+import pandas as pd
+from features14 import HERE, OUT
+from joint14 import SEEDS, STAGES
+from search14 import STAGES as TREE_STAGES
+from search14 import TASKS, scoring, target
+from tune14 import RECIPES
+from tune14 import STAGES as TUNE_STAGES
+
+
+def project(p, task):
+    if task == "win":
+        return np.column_stack((1 - p[:, 0], p[:, 0]))
+    if task == "endpoint":
+        return p[:, 1:]
+    if task != "direction":
+        raise ValueError(task)
+    q = p[:, [1, 3]]
+    return q / q.sum(1, keepdims=True)
+
+
+def read(d, idx, name, task):
+    if name.startswith("tree-"):
+        _, kind, leaves, stage = name.split("-")
+        with np.load(OUT / "trees" / f"{task}-{kind}-{leaves}.npz") as z:
+            np.testing.assert_array_equal(z["idx"], idx)
+            return z["p"][TREE_STAGES.index(int(stage))]
+    kind, epoch, n = name.split("-")
+    assert n == "n3"
+    folder, stages = ("tune", TUNE_STAGES) if kind in RECIPES else ("joint", STAGES)
+    pred = np.full((len(SEEDS), len(idx), 6), np.nan, dtype=np.float32)
+    for i, seed in enumerate(SEEDS):
+        for fold in range(8):
+            with np.load(OUT / folder / f"{kind}-{seed}-{fold}.npz") as z:
+                np.testing.assert_array_equal(z["idx"], np.flatnonzero(d.fold == fold))
+                pred[i, z["idx"]] = z["p"][stages.index(int(epoch[1:]))]
+    assert np.isfinite(pred).all()
+    return project(pred.mean(0), task)
+
+
+def main():
+    d = pd.read_csv(OUT / "rows.csv")
+    y = np.load(OUT / "labels.npy")
+    idx = np.flatnonzero(d.fold >= 0)
+    np.testing.assert_array_equal(idx, np.arange(len(idx)))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--first", action="store_true")
+    args = parser.parse_args()
+    ranks = pd.read_csv(HERE / "development/round1.csv" if args.first else OUT / "development.csv")
+    results = []
+    for task in TASKS:
+        truth = target(d, y, task)
+        sub = ranks[ranks.task == task]
+        neural = sub[sub.name.str.endswith("-n3")]
+        # Keep one epoch per neural recipe and three leading tree configurations.
+        pool = pd.concat(
+            [neural.loc[~neural.name.str.split("-").str[0].duplicated()], sub[sub.name.str.startswith("tree-")].head(3)]
+        )
+        pred = {}
+        for row in pool.itertuples():
+            v = read(d, idx, row.name, task)
+            np.testing.assert_allclose(scoring(d, truth, idx, v).mean(), row.brier, atol=1e-8)
+            pred[row.name] = v.astype(float)
+        for a, b in combinations(pred, 2):
+            for w in [0.25, 0.5, 0.75]:
+                p = w * pred[a] + (1 - w) * pred[b]
+                scores = scoring(d, truth, idx, p)
+                results.append(dict(task=task, a=a, b=b, weight_a=w, brier=scores.mean()))
+    result = pd.DataFrame(results).sort_values(["task", "brier"])
+    result.to_csv(OUT / "blends.csv", index=False)
+    print(result.groupby("task").head(2).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
