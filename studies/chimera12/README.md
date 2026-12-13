@@ -95,7 +95,8 @@ The nine [refitted models](weights) were trained after evaluation using the comb
 
 With studies/chimera12 on the Python path, use the following on recorded spectator histories.
 
-
+    from offline import predict
+    result = predict(history, seconds, map_names)
 
 Use finite arrays shaped [N, 17, 10, 14], sampled every half second oldest first. Keep a consistent player order with five T players followed by five CT players. Channels follow FIELDS in build.py. Use raw positions and angles, original game-state values and 0/1 flags. Pass elapsed seconds from freeze end on the 10 to 120 second grid in steps of five, and lowercase map names without the de_ prefix from model.MAPS. Each side must have a living player.
 
