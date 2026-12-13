@@ -17,10 +17,12 @@ from history14 import STAGES as PAST_STAGES
 from intent14 import RECIPES as INTENT
 from intent14 import STAGES as INTENT_STAGES
 from joint14 import SEEDS, STAGES
-from search14 import ACTIVITY_TREES, HISTORY, TASKS, scoring, target
+from search14 import ACTIVITY_TREES, HISTORY, SYNC_TREES, TASKS, scoring, target
 from search14 import STAGES as TREE_STAGES
 from social14 import RECIPES as SOCIAL
 from social14 import STAGES as SOCIAL_STAGES
+from teammate14 import RECIPES as TEAMMATE
+from teammate14 import STAGES as TEAMMATE_STAGES
 from tune14 import RECIPES
 from tune14 import STAGES as TUNE_STAGES
 
@@ -44,6 +46,8 @@ def read(d, idx, name, task):
             folder = "history_trees"
         if kind in ACTIVITY_TREES:
             folder = "activity_trees"
+        if kind in SYNC_TREES:
+            folder = "sync_trees"
         with np.load(OUT / folder / f"{task}-{kind}-{leaves}.npz") as z:
             np.testing.assert_array_equal(z["idx"], idx)
             return z["p"][TREE_STAGES.index(int(stage))]
@@ -62,6 +66,8 @@ def read(d, idx, name, task):
         folder, stages = "factor", FACTOR_STAGES
     if kind in INTENT:
         folder, stages = "intent", INTENT_STAGES
+    if kind in TEAMMATE:
+        folder, stages = "teammate", TEAMMATE_STAGES
     pred = np.full((len(SEEDS), len(idx), 6), np.nan, dtype=np.float32)
     for i, seed in enumerate(SEEDS):
         for fold in range(8):

@@ -52,6 +52,17 @@ def behavior_summary(player, alive):
     return torch.cat([mean.flatten(1), spread.flatten(1)], 1)
 
 
+def teammate_loss(logits, labels):
+    # Compare each positive action with known negatives on the same side and tick.
+    p = logits.reshape(-1, 2, 5, 5)
+    y = labels.reshape_as(p)
+    pairs = (y.unsqueeze(3) == 1) & (y.unsqueeze(2) == 0)
+    count = pairs.sum((1, 2, 3))
+    penalty = F.softplus(p.unsqueeze(2) - p.unsqueeze(3))
+    losses = (penalty * pairs).sum((1, 2, 3)) / count.clamp_min(1)
+    return losses.sum() / (count > 0).sum().clamp_min(1)
+
+
 class Joint(nn.Module):
     def __init__(self, kind, width=35, context_size=39):
         super().__init__()
@@ -131,6 +142,7 @@ def fit(
     decay=0.03,
     frames=None,
     aux_weight=0.35,
+    rank_weight=0.0,
     action_output=None,
 ):
     c, x, alive = features
@@ -162,6 +174,8 @@ def fit(
                 valid = lab >= 0
                 act = F.binary_cross_entropy_with_logits(aux, lab.clamp_min(0), reduction="none")
                 loss = loss + aux_weight * (act * valid).sum() / valid.sum().clamp_min(1)
+                if rank_weight:
+                    loss = loss + rank_weight * teammate_loss(aux, lab)
             if direction_weight:
                 mask = (y[ix] == 0) | (y[ix] == 2)
                 direction = F.binary_cross_entropy_with_logits(

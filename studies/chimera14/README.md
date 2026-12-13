@@ -161,3 +161,23 @@ All 72 development refits of the sixth-pass neural components reproduced their o
 The table uses poolShort at epoch 12. Each comparison holds the observation time and side fixed. Ties receive half credit. Eligible pairs are averaged within each window, then windows within rounds and rounds within series. A model giving all teammates identical predictions would score 50%. All three neural components exceeded 50% for each behavior in every development series. The observations overlap and depend on continued survival. The results show player-specific predictive information but do not establish that predicting an action explains its effect on winning.
 
 Run unseen14.py to stress-test the fixed sixth-pass combinations and historical controls on the same development folds. It drops training series containing either team name from any held series in that fold, leaving 9,730 to 21,038 training windows. Team names are proxies for rosters. The smaller training sets and repeated use of these development folds limit interpretation.
+
+### Team exclusions and seventh pass
+
+With all held team names removed from training, the [sixth-pass stress test](development/unseen6.csv) improved Brier relative to the equally restricted historical controls. See [training support by fold](development/support6.csv).
+
+| Task | Control | Sixth pass | Series improved out of 16 |
+|---|---:|---:|---:|
+| Round win | 0.156910 | 0.152862 | 13 |
+| Five-second outcome | 0.372974 | 0.349107 | 16 |
+| Conditional direction | 0.221212 | 0.211312 | 15 |
+
+Scores worsened for both sides of the comparison relative to ordinary development folds. Team exclusions also reduced training volume, so the change does not isolate familiarity with teams. These are still development results.
+
+The [seventh ranking](development/round7.csv) adds five models with pooled behavior predictions. Run calibrate14.py --round 7 and check_report14.py --round 7 to verify the [grid](development/calibration7.csv) and [combinations](development/pool7.json). Win and direction selections stayed unchanged. Five-second Brier improved by only 0.000026 to 0.339356. The expanded mixture added an unsupervised behavior head. At epoch 12 the supervised intentPool model scored 0.346358 versus 0.346119 without behavior supervision. This comparison provides no clear evidence that explicitly feeding behavior predictions to the team forecast helps.
+
+### Teammate ranking and movement synchrony
+
+Run teammate14.py to add a pairwise logistic loss comparing players on the same side at the same time. It compares known positives against known negatives separately for each behavior, averaging over pairs within each window and behavior. Run check_teammate14.py to check gradient direction and exclusion of unlabeled players, unmatched teams and empty batches.
+
+Run sync_trees14.py after activity_trees14.py to measure whether teammates change speed, orientation or posture at the same times. For players active now, compute pairwise temporal covariance, within-side dispersion, variability of team means and net changes over two and eight seconds. A lone player has zero pair covariance by convention. These summaries describe shared timing and cannot identify deliberate coordination.

@@ -17,6 +17,8 @@ from joint14 import KINDS, SEEDS, STAGES
 from search14 import TASKS, scoring, target
 from social14 import RECIPES as SOCIAL
 from social14 import STAGES as SOCIAL_STAGES
+from teammate14 import RECIPES as TEAMMATE
+from teammate14 import STAGES as TEAMMATE_STAGES
 from tune14 import RECIPES
 from tune14 import STAGES as TUNE_STAGES
 
@@ -69,8 +71,9 @@ def main():
     rows += neural(d, y, idx, "condition", CONDITION, CONDITION_STAGES)
     rows += neural(d, y, idx, "factor", FACTOR, FACTOR_STAGES)
     rows += neural(d, y, idx, "intent", INTENT, INTENT_STAGES)
+    rows += neural(d, y, idx, "teammate", TEAMMATE, TEAMMATE_STAGES)
     results = pd.DataFrame(rows)
-    for file in ["trees.csv", "group_trees.csv", "history_trees.csv", "activity_trees.csv"]:
+    for file in ["trees.csv", "group_trees.csv", "history_trees.csv", "activity_trees.csv", "sync_trees.csv"]:
         if not (OUT / file).exists():
             continue
         tree = pd.read_csv(OUT / file)

@@ -41,6 +41,12 @@ ACTIVITY_TREES = {
     "paceW": [*SETS["group"], "pace"],
 }
 SETS.update(ACTIVITY_TREES)
+SYNC_TREES = {
+    "syncW": [*SETS["activeW"], "sync"],
+    "sync": [*SETS["active"], "sync"],
+    "tempoW": [*SETS["space"], "clock", "activity", "sync"],
+}
+SETS.update(SYNC_TREES)
 
 
 def round_weights(d):

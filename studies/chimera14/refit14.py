@@ -14,6 +14,8 @@ import numpy as np
 import pandas as pd
 import search14
 import social14
+import sync_trees14
+import teammate14
 import torch
 import tune14
 from activity_trees14 import extend
@@ -33,6 +35,7 @@ def recipe(name):
     kind, epoch, seeds = name.split("-")
     assert seeds == "n3"
     for module, factory in [
+        (teammate14, activity14.activity_inputs),
         (intent14, activity14.activity_inputs),
         (factor14, activity14.activity_inputs),
         (condition14, activity14.activity_inputs),
@@ -109,8 +112,14 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
     blocks = make_blocks(d, h, r)
     blocks["social"] = social_block(d, h)
     blocks["prior"] = history14.prior(d, h)
-    if any(name.split("-")[1] in search14.ACTIVITY_TREES for spec in specs.values() for name in spec["trees"]):
+    if any(
+        name.split("-")[1] in (search14.ACTIVITY_TREES | search14.SYNC_TREES)
+        for spec in specs.values()
+        for name in spec["trees"]
+    ):
         extend(blocks, d, h, r)
+    if any(name.split("-")[1] in search14.SYNC_TREES for spec in specs.values() for name in spec["trees"]):
+        blocks["sync"] = sync_trees14.synchrony(h)
     candidate = {}
     for task, spec in specs.items():
         truth = search14.target(d, y, task)
