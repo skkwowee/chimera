@@ -1,0 +1,143 @@
+{
+  "revision": "94405b3cb7107293555141bce9b02a3f7b988809",
+  "cohort": [
+    {
+      "event": "BLAST Open London 2025 Finals",
+      "series": 2384854,
+      "maps": [
+        {
+          "path": "demos/2384854/vitality-vs-mouz-m1-mirage.dem",
+          "sha256": "d97eb07a1dd396968ec8e70927b5e9c734939e48a32eb357aac39a127a78a4fc",
+          "size": 461212653,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2384854/vitality-vs-mouz-m2-inferno.dem",
+          "sha256": "3113867fca8d5e6cc12f34b4404d6c91c6c353a4dfff309f0308f3833168aea1",
+          "size": 531042234,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "Perfect World Shanghai Major 2024",
+      "series": 2377733,
+      "maps": [
+        {
+          "path": "demos/2377733/mouz-vs-spirit-m1-nuke.dem",
+          "sha256": "47bf309db85a265b13cbec864cb0f4032eff106a58cbd49092072d65e0a7334b",
+          "size": 529259263,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2377733/mouz-vs-spirit-m2-ancient.dem",
+          "sha256": "c8cfa948c0680eb4cd3ccb00844cbcbaa1930337d637752fea31e031df50ad21",
+          "size": 402418809,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2377733/mouz-vs-spirit-m3-mirage.dem",
+          "sha256": "46869bb5bc7ca6b86d6b67a48cfe3dcfb1cd73f9802387a40fd4b5f589ca7c86",
+          "size": 450429996,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "IEM Rio 2024",
+      "series": 2376509,
+      "maps": [
+        {
+          "path": "demos/2376509/natus-vincere-vs-mouz-m1-inferno.dem",
+          "sha256": "b710c7643d13b0b3ffb6308d2be77214de3b7a77cb29d2601ff244397e67e84e",
+          "size": 752106462,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2376509/natus-vincere-vs-mouz-m2-dust2.dem",
+          "sha256": "aad60ebce4a606e04e11d8e8540743bf428a01595c2c1ef3fb7ba0c45d70cf4b",
+          "size": 432190298,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2376509/natus-vincere-vs-mouz-m3-mirage.dem",
+          "sha256": "33a7cea6aae72f02b1a7f294cc98a4a0c315d17b93d3390e22d71b168ea76f15",
+          "size": 502424700,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2376509/natus-vincere-vs-mouz-m4-ancient.dem",
+          "sha256": "b8184a9352a39850d0e02e1042f02ee09b36e653e5ff180494cc3c8efa0dc288",
+          "size": 709422149,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "ESL Pro League Season 20",
+      "series": 2375427,
+      "maps": [
+        {
+          "path": "demos/2375427/natus-vincere-vs-g2-m1-inferno.dem",
+          "sha256": "519dc270f0cfb3268b4e240b70d421729e2c29bb46c0db39700f5739fa599fc3",
+          "size": 298414982,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2375427/natus-vincere-vs-g2-m2-nuke.dem",
+          "sha256": "e093f9c948c395a6942d430d290ca6da9904560c5d24eba14ab3260e84828162",
+          "size": 271120466,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2375427/natus-vincere-vs-g2-m3-ancient.dem",
+          "sha256": "3999e9a7807df5287c722d742a9860c9838df5f5f3052f3cccd2766cdef8cef8",
+          "size": 220987276,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "Esports World Cup 2024",
+      "series": 2373283,
+      "maps": [
+        {
+          "path": "demos/2373283/natus-vincere-vs-faze-m1-mirage.dem",
+          "sha256": "bce1aa97d9fe2dc631b29c743c820cc618ebea143d23af7b457a36bd93f68bee",
+          "size": 559878114,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2373283/natus-vincere-vs-faze-m2-nuke.dem",
+          "sha256": "ad94f2ca8c03609ec2db0752be1ae0f400074b1348fe425a3e46d5763511b45e",
+          "size": 654604654,
+          "pointerSize": 134
+        }
+      ]
+    },
+    {
+      "event": "BLAST Premier Spring Final 2024",
+      "series": 2372742,
+      "maps": [
+        {
+          "path": "demos/2372742/faze-vs-vitality-m1-inferno.dem",
+          "sha256": "19be9dbe315eb19ff60037459abbb50b534ebac907dde5040bc568935254e298",
+          "size": 476480329,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2372742/faze-vs-vitality-m2-dust2.dem",
+          "sha256": "0d5a5f00301ea55780f30184b9e257b9d0e742fb5d3e6b4c70878340be6eb7d4",
+          "size": 598102502,
+          "pointerSize": 134
+        },
+        {
+          "path": "demos/2372742/faze-vs-vitality-m3-mirage.dem",
+          "sha256": "4f20e7c3581291b5dde93492e4f8aa9b0e77f20621714179cc8771294cc71b05",
+          "size": 457445233,
+          "pointerSize": 134
+        }
+      ]
+    }
+  ]
+}
