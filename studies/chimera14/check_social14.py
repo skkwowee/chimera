@@ -22,7 +22,7 @@ def main():
     z = torch.cat([x, g], -1)
     c = torch.randn(5, 39)
     live = x[:, -1, :, 14].bool()
-    for kind in ("joint", "condition", "pool", "intent", "intentPool"):
+    for kind in ("joint", "condition", "pool", "intent", "intentPool", "early", "earlyPool"):
         net = Joint(kind, z.shape[-1]).eval()
         for n in [1, 5, 17]:
             a, p = net(c, z[:, -n:], live)

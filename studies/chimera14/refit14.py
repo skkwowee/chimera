@@ -6,6 +6,7 @@ import time
 
 import activity14
 import condition14
+import early14
 import factor14
 import history14
 import intent14
@@ -35,6 +36,7 @@ def recipe(name):
     kind, epoch, seeds = name.split("-")
     assert seeds == "n3"
     for module, factory in [
+        (early14, activity14.activity_inputs),
         (teammate14, activity14.activity_inputs),
         (intent14, activity14.activity_inputs),
         (factor14, activity14.activity_inputs),

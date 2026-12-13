@@ -87,10 +87,14 @@ class Joint(nn.Module):
             nn.Linear(64, outputs),
         )
 
-        if kind in ("condition", "pool", "intentPool"):
+        if kind in ("condition", "pool", "intentPool", "earlyPool"):
             self.condition = nn.Linear(32, 64)
-        if kind in ("pool", "intentPool"):
+        if kind in ("pool", "intentPool", "earlyPool"):
             self.importance = nn.Linear(32, 1)
+
+        if kind in ("early", "earlyPool"):
+            self.frame_attention = nn.MultiheadAttention(32, 4, dropout=0.1, batch_first=True)
+            self.frame_norm = nn.LayerNorm(32)
 
     def forward(self, c, x, alive):
         state = self.context(c)
@@ -102,9 +106,15 @@ class Joint(nn.Module):
             last[:, :, 15:19] = 0
             z = self.embed(last)
         else:
-            seq = self.embed(x).transpose(1, 2).reshape(-1, x.shape[1], 32)
+            embeddings = self.embed(x)
+            if self.kind in ("early", "earlyPool"):
+                frame = embeddings.reshape(-1, 10, 32)
+                invalid = x[..., 14].reshape(-1, 10) == 0
+                update = self.frame_attention(frame, frame, frame, key_padding_mask=invalid, need_weights=False)[0]
+                embeddings = self.frame_norm(frame + update).masked_fill(invalid[..., None], 0.0).reshape_as(embeddings)
+            seq = embeddings.transpose(1, 2).reshape(-1, x.shape[1], 32)
             z = self.memory(seq)[1][-1].reshape(-1, 10, 32)
-        if self.kind in ("condition", "pool", "intentPool"):
+        if self.kind in ("condition", "pool", "intentPool", "earlyPool"):
             gain, bias = self.condition(state).chunk(2, -1)
             z = z * (1 + gain[:, None].tanh()) + bias[:, None]
         inter = self.cross(z, z, z, key_padding_mask=~alive, need_weights=False)[0]
@@ -114,7 +124,7 @@ class Joint(nn.Module):
             2, keepdim=True
         ).clamp_min(1)
         maximum = z.masked_fill(~alive[..., None], -1e4).reshape(-1, 2, 5, 32).amax(2)
-        if self.kind in ("pool", "intentPool"):
+        if self.kind in ("pool", "intentPool", "earlyPool"):
             weight = self.importance(z).squeeze(-1).masked_fill(~alive, -torch.inf).reshape(-1, 2, 5).softmax(-1)
             avg = (weight[..., None] * z.reshape(-1, 2, 5, 32)).sum(2)
         parts = [state, avg.flatten(1), maximum.flatten(1)]

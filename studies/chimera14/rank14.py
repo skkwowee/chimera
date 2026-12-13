@@ -6,6 +6,8 @@ from activity14 import RECIPES as ACTIVITY
 from activity14 import STAGES as ACTIVITY_STAGES
 from condition14 import RECIPES as CONDITION
 from condition14 import STAGES as CONDITION_STAGES
+from early14 import RECIPES as EARLY
+from early14 import STAGES as EARLY_STAGES
 from factor14 import RECIPES as FACTOR
 from factor14 import STAGES as FACTOR_STAGES
 from features14 import OUT, ROOT
@@ -72,6 +74,7 @@ def main():
     rows += neural(d, y, idx, "factor", FACTOR, FACTOR_STAGES)
     rows += neural(d, y, idx, "intent", INTENT, INTENT_STAGES)
     rows += neural(d, y, idx, "teammate", TEAMMATE, TEAMMATE_STAGES)
+    rows += neural(d, y, idx, "early", EARLY, EARLY_STAGES)
     results = pd.DataFrame(rows)
     for file in [
         "trees.csv",

@@ -187,3 +187,19 @@ Run sync_trees14.py after activity_trees14.py to measure whether teammates chang
 Run reconcile14.py after unseen14.py to reproduce the [sixth-pass sensitivity analysis](development/reconcile6.csv). Keep the predicted probability of any swing fixed and change only the split between its two directions. Moving halfway toward the specialist's direction estimate lowered five-second Brier by 0.000494 on ordinary development folds and 0.000162 on folds excluding held team names. Using the specialist alone lowered Brier by 0.000613 on ordinary folds but raised it by 0.000142 with team exclusions. This analysis does not change the prediction pipeline.
 
 Run branch_trees14.py after sync_trees14.py to fit four binary models for ending, winner given ending, swing given continuation and direction given swing. The branchW, branchClockW, branchPriorW and branchSyncW models use the same inputs as activeW, clockW, priorW and syncW respectively. Each model conditions training on eligible rows but predicts every held row. The four probabilities combine into one five-outcome forecast. Run check_branch14.py to test label eligibility, outcome order, normalization and independence from held labels.
+
+### Eighth development pass and sensitivity to selection
+
+The [eighth ranking](development/round8.csv) includes teammate ranking, synchrony and conditional trees. Run calibrate14.py --round 8 and check_report14.py --round 8 to reproduce the [grid](development/calibration8.csv) and [recipes](development/pool8.json). Run stability14.py --round 8 to [rerank and select mixtures separately](development/stability8.csv) after removing each development fold from the selection scores.
+
+| Task | All folds used for selection | Omit each fold from selection | Historical reference |
+|---|---:|---:|---:|
+| Win | 0.149104 | 0.150530 | 0.153349 |
+| Five-second outcome | 0.339328 | 0.340190 | 0.364079 |
+| Conditional direction | 0.202263 | 0.203774 | 0.213477 |
+
+The second column of scores averages predictions evaluated on the fold omitted from both component ranking and grid selection. The underlying training folds overlap, and architecture choices used development results. This diagnostic does not provide independent validation. Its changes are much larger than the apparent gains since the seventh pass. Ranking teammates slightly improved the individual poolShort network's five-second Brier from 0.345550 to 0.345424 at epoch 12. The best conditional tree scored 0.346857, behind the best direct tree at 0.345739.
+
+### Interactions before recurrence
+
+Run early14.py to allow each player to attend to all active players at every recorded time step before recurrent processing. This adds a learned interaction to the existing geometric summaries and keeps the final cross-player attention. The historical mask follows the roster at each sample, allowing players who later leave play to influence earlier observations. The short models process the last five frames and the full ones process all 17. Both retain past activity summaries.

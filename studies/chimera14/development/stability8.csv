@@ -1,0 +1,25 @@
+task,omitted_fold,neural,trees,share,power,selection_brier,omitted_brier,fixed_brier
+win,0,poolSwing-e5-n3 conditionSwing-e5-n3 activityNow-e2-n3,tree-prior-7-100 tree-syncW-4-180 tree-basicW-4-180,0.75,1.0,0.14756744108763012,0.15901949333898063,0.15675868922293915
+win,1,activityNow-e2-n3,tree-syncW-4-180 tree-prior-7-50 tree-all-7-50,0.75,1.0,0.14755775015034936,0.1603764241725644,0.1593621399692057
+win,2,activityNow-e2-n3 activity-e2-n3 rankNow-e2-n3 poolSwing-e5-n3 conditionSwing-e5-n3,tree-prior-7-100 tree-group-7-100 tree-syncW-4-180,0.75,0.9,0.1480324451170943,0.15576299136948626,0.1552005747674838
+win,3,activityNow-e2-n3,tree-briefW-7-100 tree-group-7-100 tree-state-7-100,0.5,1.0,0.1481314833375281,0.15724903602656823,0.15520282801573992
+win,4,activityNow-e2-n3 rankNow-e2-n3 activity-e2-n3 conditionSwing-e5-n3 poolSwing-e5-n3,tree-syncW-4-180,0.75,0.9,0.1505088870160043,0.1381102527464275,0.13752592145390716
+win,5,activityNow-e2-n3,tree-syncW-4-180 tree-basicW-4-180 tree-groupW-4-180,0.5,1.0,0.14892947724996525,0.152756236978514,0.15023383486645656
+win,6,activityNow-e2-n3,tree-prior-7-50 tree-all-7-50 tree-group-4-180,0.75,0.9,0.15291567323061953,0.12330428625527498,0.12270242711012973
+win,7,activityNow-e2-n3 rankNow-e2-n3 snapHalf-e3-n3,tree-syncW-4-180,0.75,1.0,0.14796810180691783,0.15766280954950518,0.15584462615635736
+endpoint,0,rankPool-e12-n3,tree-activeW-7-180 tree-priorW-15-100 tree-clockW-7-180,0.5,1.0,0.3401516370185675,0.3335599980378901,0.3335599980378901
+endpoint,1,rankPool-e12-n3,tree-activeW-7-100 tree-priorW-15-100 tree-clockW-7-180,0.5,1.0,0.34601481492894653,0.29384400735230254,0.2934728291597544
+endpoint,2,poolShort-e12-n3 rankPool-e12-n3 pool-e12-n3 intentControl-e12-n3 intentPool-e12-n3,tree-activeW-7-180 tree-priorW-15-100 tree-clockW-7-180,0.5,1.0,0.33813916760993884,0.34826331282357526,0.3472052484459482
+endpoint,3,rankPool-e12-n3,tree-activeW-7-180 tree-priorW-15-100 tree-clockW-15-100,0.5,1.0,0.3413336618714539,0.3249017553418473,0.32384787224571776
+endpoint,4,rankPool-e12-n3 poolShort-e12-n3 activity-e20-n3 condition-e20-n3 coherent-e12-n3,tree-activeW-7-180 tree-priorW-15-100 tree-clockW-7-180,0.5,1.0,0.3362944016699344,0.35726453437067796,0.35530344094299504
+endpoint,5,rankPool-e12-n3 poolShort-e12-n3 activityNow-e12-n3,tree-activeW-7-100 tree-priorW-15-100 tree-clockW-7-180,0.5,1.0,0.34082163156703277,0.3308280197361068,0.3294548514731344
+endpoint,6,rankPool-e12-n3,tree-priorW-15-100 tree-activeW-7-180 tree-clockW-7-180,0.5,1.0,0.3347994383124177,0.3710253889809388,0.3710253889809388
+endpoint,7,poolShort-e12-n3,tree-activeW-7-180 tree-priorW-15-100 tree-clockW-7-180,0.5,1.0,0.3361751029112976,0.36183261185190424,0.36075182788148386
+direction,0,activityStrong-e8-n3,tree-compactW-7-180 tree-active-15-100 tree-compact-15-100,0.5,1.2,0.20270807833920304,0.20011177655554346,0.19940395285036638
+direction,1,activityStrong-e8-n3,tree-compactW-7-180 tree-active-15-100 tree-compact-7-180,0.5,1.2,0.2025638532919569,0.20112575302706215,0.20005736895999476
+direction,2,activityStrong-e8-n3,tree-group-7-180 tree-active-15-100 tree-prior-7-180,0.5,1.2,0.2020229283079162,0.20550024478521406,0.2041990629518623
+direction,3,activityStrong-e8-n3,tree-compactW-7-180 tree-active-15-100 tree-compact-15-100,0.5,1.1,0.20387482355514255,0.19253407769856165,0.1900268080175796
+direction,4,activityStrong-e8-n3,tree-group-7-180 tree-compactW-7-180 tree-prior-7-180,0.5,1.2,0.20255909521529916,0.20188929251911486,0.2008804649708718
+direction,5,activityStrong-e8-n3,tree-compactW-7-180 tree-group-7-180 tree-active-15-100,0.5,1.2,0.19975798500649383,0.2197998020208893,0.2197998020208893
+direction,6,activityStrong-e8-n3,tree-group-7-180 tree-prior-7-180 tree-compact-7-180,0.5,1.2,0.20289712461076984,0.20083894884167935,0.19914301210883759
+direction,7,activityStrong-e8-n3,tree-clockW-7-180 tree-syncW-7-180 tree-paceW-7-180,0.5,1.2,0.2021219858615182,0.20839005962122026,0.2045952251859445

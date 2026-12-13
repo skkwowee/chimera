@@ -9,6 +9,8 @@ from activity14 import RECIPES as ACTIVITY
 from activity14 import STAGES as ACTIVITY_STAGES
 from condition14 import RECIPES as CONDITION
 from condition14 import STAGES as CONDITION_STAGES
+from early14 import RECIPES as EARLY
+from early14 import STAGES as EARLY_STAGES
 from factor14 import RECIPES as FACTOR
 from factor14 import STAGES as FACTOR_STAGES
 from features14 import HERE, OUT
@@ -70,6 +72,8 @@ def read(d, idx, name, task):
         folder, stages = "intent", INTENT_STAGES
     if kind in TEAMMATE:
         folder, stages = "teammate", TEAMMATE_STAGES
+    if kind in EARLY:
+        folder, stages = "early", EARLY_STAGES
     pred = np.full((len(SEEDS), len(idx), 6), np.nan, dtype=np.float32)
     for i, seed in enumerate(SEEDS):
         for fold in range(8):
