@@ -47,6 +47,8 @@ SYNC_TREES = {
     "tempoW": [*SETS["space"], "clock", "activity", "sync"],
 }
 SETS.update(SYNC_TREES)
+BRANCH_TREES = {"branchW": "activeW", "branchClockW": "clockW", "branchPriorW": "priorW", "branchSyncW": "syncW"}
+SETS.update({key: SETS[source] for key, source in BRANCH_TREES.items()})
 
 
 def round_weights(d):
@@ -84,6 +86,34 @@ def fit(x, y, tr, te, leaves, stages, weights=None):
     return np.stack([v for i, v in enumerate(model.staged_predict_proba(x[te]), 1) if i in stages])
 
 
+def branches(y):
+    return (
+        np.where(y >= 0, (y >= 3).astype(int), -1),
+        np.where(y >= 3, y - 3, -1),
+        np.where((y >= 0) & (y < 3), (y != 1).astype(int), -1),
+        np.where(np.isin(y, [0, 2]), (y == 2).astype(int), -1),
+    )
+
+
+def compose(end, winner, swing, up):
+    change = (1 - end) * swing
+    return np.stack(
+        [change * (1 - up), (1 - end) * (1 - swing), change * up, end * (1 - winner), end * winner], axis=-1
+    )
+
+
+def tree_fit(kind, task, x, y, tr, te, leaves, stages, weights):
+    if kind not in BRANCH_TREES:
+        return fit(x, y, tr, te, leaves, stages, weights)
+    assert task == "endpoint"
+    predictions = []
+    for label in branches(y):
+        if time.time() > float(os.getenv("CHIMERA_DEADLINE", "inf")):
+            raise SystemExit("cutoff")
+        predictions.append(fit(x, label, tr, te, leaves, stages, weights)[..., 1])
+    return compose(*predictions)
+
+
 def scoring(d, y, idx, v):
     assert np.allclose(v.sum(-1), 1) and np.isfinite(v).all()
     truth = y[idx]
@@ -93,7 +123,7 @@ def scoring(d, y, idx, v):
     return summarize(frame[truth >= 0], ["loss"]).loss
 
 
-def run(kinds=("space", "context", "state", "motion", "all"), folder="trees", source="features.npz"):
+def run(kinds=("space", "context", "state", "motion", "all"), folder="trees", source="features.npz", tasks=TASKS):
     d = pd.read_csv(OUT / "rows.csv")
     y = np.load(OUT / "labels.npy")
     idx = np.flatnonzero(d.fold >= 0)
@@ -106,7 +136,7 @@ def run(kinds=("space", "context", "state", "motion", "all"), folder="trees", so
             for kind in kinds:
                 weights = round_weights(d) if kind.endswith("W") else None
                 x = design(blocks, kind)
-                for task in TASKS:
+                for task in tasks:
                     path = dest / f"{task}-{kind}-{leaves}.npz"
                     truth = target(d, y, task)
                     if not path.exists():
@@ -115,7 +145,7 @@ def run(kinds=("space", "context", "state", "motion", "all"), folder="trees", so
                             if time.time() > float(os.getenv("CHIMERA_DEADLINE", "inf")):
                                 raise SystemExit("cutoff")
                             tr, te = split(d, fold)
-                            probs[:, te] = fit(x, truth, tr, te, leaves, STAGES, weights)
+                            probs[:, te] = tree_fit(kind, task, x, truth, tr, te, leaves, STAGES, weights)
                         np.savez_compressed(path.with_suffix(".tmp.npz"), p=probs, idx=idx)
                         path.with_suffix(".tmp.npz").replace(path)
                     with np.load(path) as z:

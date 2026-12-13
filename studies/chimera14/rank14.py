@@ -73,7 +73,14 @@ def main():
     rows += neural(d, y, idx, "intent", INTENT, INTENT_STAGES)
     rows += neural(d, y, idx, "teammate", TEAMMATE, TEAMMATE_STAGES)
     results = pd.DataFrame(rows)
-    for file in ["trees.csv", "group_trees.csv", "history_trees.csv", "activity_trees.csv", "sync_trees.csv"]:
+    for file in [
+        "trees.csv",
+        "group_trees.csv",
+        "history_trees.csv",
+        "activity_trees.csv",
+        "sync_trees.csv",
+        "branch_trees.csv",
+    ]:
         if not (OUT / file).exists():
             continue
         tree = pd.read_csv(OUT / file)

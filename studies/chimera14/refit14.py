@@ -112,13 +112,11 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
     blocks = make_blocks(d, h, r)
     blocks["social"] = social_block(d, h)
     blocks["prior"] = history14.prior(d, h)
-    if any(
-        name.split("-")[1] in (search14.ACTIVITY_TREES | search14.SYNC_TREES)
-        for spec in specs.values()
-        for name in spec["trees"]
-    ):
+    kinds = {name.split("-")[1] for spec in specs.values() for name in spec["trees"]}
+    required = {block for kind in kinds for block in search14.SETS[kind]}
+    if required.intersection({"activity", "clock", "pace"}):
         extend(blocks, d, h, r)
-    if any(name.split("-")[1] in search14.SYNC_TREES for spec in specs.values() for name in spec["trees"]):
+    if "sync" in required:
         blocks["sync"] = sync_trees14.synchrony(h)
     candidate = {}
     for task, spec in specs.items():
@@ -130,7 +128,7 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
             _, kind, leaves, stage = name.split("-")
             x = search14.design(blocks, kind)
             weights = search14.round_weights(d) if kind.endswith("W") else None
-            pred[name] = search14.fit(x, truth, tr, te, int(leaves), [int(stage)], weights)[0]
+            pred[name] = search14.tree_fit(kind, task, x, truth, tr, te, int(leaves), [int(stage)], weights)[0]
             print(task, name, flush=True)
         candidate[task] = combine(pred, **{key: spec[key] for key in ["neural", "trees", "share", "power"]})
         for p in [candidate[task], base[task]]:
