@@ -139,3 +139,19 @@ def test_proximity_symmetry():
     rng = np.random.default_rng(91)
     x = rng.normal(size=(8, 10, 14))
     np.testing.assert_allclose(geometry(x), geometry(x[:, [3, 2, 0, 4, 1, 8, 9, 6, 7, 5]]), atol=1e-9)
+
+
+def test_disjoint_matchups():
+    from stability import disjoint
+
+    assert disjoint({1: {"a", "b"}, 2: {"a", "c"}, 3: {"c", "d"}}) == [(1, 3)]
+
+
+def test_no_signal_leaves_forecast_unchanged():
+    from link import estimate
+
+    d = pd.DataFrame(dict(series=[1, 2], fold=[0, 1], demo=["a", "b"], state=[0.25, 0.75], win=[0, 1]))
+    d["round"] = 1
+    result = estimate(d, np.zeros(2))
+    assert result["adjusted"] == result["base"] == 0.0625
+    assert result["gain"]["gain"] == 0.0

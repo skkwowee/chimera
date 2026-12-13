@@ -150,3 +150,13 @@ The study used Python 3.12, NumPy, pandas, PyTorch, SciPy, demoparser2 and pytes
 5. refit.py and refit_endpoint.py for optional full-data weights under outputs/chimera12/refit
 
 The final weights are for offline analysis on new replays. Reusing them on training replays cannot reproduce held-out performance. All reported comparisons use out-of-fold predictions. The 384 evaluation fits share 16 series. Repeated experiments on these series are not independent confirmations.
+
+### Stability and connection to eventual wins · 09:43 Pacific
+
+Run stability.py and link.py after terminal.py. These checks reuse held-out forecasts without retraining or selecting new model weights.
+
+[Removing one team, map, fold or series](endpoint/stability.csv) from scoring never reversed the five-outcome improvement over game state. Across team omissions the gain ranged from 0.05623 to 0.05984. The smaller gain over a static snapshot also stayed positive in these checks. There was [only one group of four series](endpoint/disjoint.json) with eight distinct teams. On that subset the gain over state was 0.05875, but history trailed the snapshot by 0.00051. This tests the evaluation mix only. It does not hold those teams out of training altogether.
+
+**Keep near-term and round-win predictions separate.** An [exploratory check](endpoint/link.json) tested a simple way of using the short-term forecast to update the game-state win probability. For each held-out window we subtracted the chance of a T-side balance decrease from the chance of an increase. We took the difference between this signal from spatial history and from game state. We then added 0.15 times the difference to the original state-only win forecast, clipping to [0, 1]. The illustrative factor is close to the observed 17-point mean forecast shift on roster changes. It is not an estimated causal effect.
+
+This adjustment worsened round-win Brier by 0.000309 and improved only five of 16 series. Including the respective probabilities of a round ending in a T or CT victory worsened Brier by 0.000368. No correction is applied in the packaged predictor. Forecasting a balance change more accurately does not establish which move caused a win.

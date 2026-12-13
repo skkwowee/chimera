@@ -1,0 +1,120 @@
+{
+  "ongoing": {
+    "relational_minus_state": {
+      "windows": 12396,
+      "alignment": -0.0008342820371889868,
+      "positive_series": 6,
+      "alignment_interval": [
+        -0.0020997756833199266,
+        9.429214108063656e-05
+      ],
+      "base": 0.1533492750382435,
+      "adjusted": 0.15365827451830144,
+      "gain": {
+        "gain": -0.0003089994800579438,
+        "series_wins": 5,
+        "interval": [
+          -0.0006965302469358267,
+          -2.4757576912634235e-05
+        ]
+      }
+    },
+    "static_rel_minus_state": {
+      "windows": 12396,
+      "alignment": -0.0007032416541539237,
+      "positive_series": 5,
+      "alignment_interval": [
+        -0.0016746911882032658,
+        4.2158349150152304e-05
+      ],
+      "base": 0.1533492750382435,
+      "adjusted": 0.15361503002388824,
+      "gain": {
+        "gain": -0.0002657549856447273,
+        "series_wins": 5,
+        "interval": [
+          -0.0005621818050709354,
+          -3.695900452494599e-05
+        ]
+      }
+    },
+    "relational_minus_static_rel": {
+      "windows": 12396,
+      "alignment": -0.00013104038303506332,
+      "positive_series": 6,
+      "alignment_interval": [
+        -0.00046566473071413044,
+        0.00010206754935896772
+      ],
+      "base": 0.1533492750382435,
+      "adjusted": 0.15340530348240405,
+      "gain": {
+        "gain": -5.6028444160563e-05,
+        "series_wins": 6,
+        "interval": [
+          -0.00015649335560435473,
+          1.3172604390532944e-05
+        ]
+      }
+    }
+  },
+  "including_end": {
+    "relational_minus_state": {
+      "windows": 12396,
+      "alignment": -0.0009363562158050291,
+      "positive_series": 5,
+      "alignment_interval": [
+        -0.002179054183072714,
+        0.00016550495270342642
+      ],
+      "base": 0.1533492750382435,
+      "adjusted": 0.15371773308026937,
+      "gain": {
+        "gain": -0.00036845804202584233,
+        "series_wins": 5,
+        "interval": [
+          -0.0007504351477012609,
+          -3.098843288805789e-05
+        ]
+      }
+    },
+    "static_rel_minus_state": {
+      "windows": 12396,
+      "alignment": -0.0007567647346489285,
+      "positive_series": 6,
+      "alignment_interval": [
+        -0.0017837360637463773,
+        0.00028493955407809385
+      ],
+      "base": 0.1533492750382435,
+      "adjusted": 0.15366423306636495,
+      "gain": {
+        "gain": -0.000314958028121432,
+        "series_wins": 4,
+        "interval": [
+          -0.0006287814007611961,
+          3.0123490329207747e-06
+        ]
+      }
+    },
+    "relational_minus_static_rel": {
+      "windows": 12396,
+      "alignment": -0.00017959148115610055,
+      "positive_series": 5,
+      "alignment_interval": [
+        -0.0005333276830450122,
+        0.00010460535775369667
+      ],
+      "base": 0.1533492750382435,
+      "adjusted": 0.1534313839336934,
+      "gain": {
+        "gain": -8.21088954498974e-05,
+        "series_wins": 4,
+        "interval": [
+          -0.00018757707395360146,
+          1.9731461080273183e-06
+        ]
+      }
+    }
+  }
+}
