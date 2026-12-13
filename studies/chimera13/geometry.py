@@ -68,6 +68,9 @@ def main():
         )
         print(name, counts, flush=True)
     assert np.isfinite(output).all()
+    reference = json.loads(Path(__file__).with_name("geometry.json").read_text())
+    if audit != reference:
+        raise ValueError("Navigation files or replay coverage differ from locked geometry.json")
     np.save(OUT / "routes.npy", output)
     (OUT / "geometry.json").write_text(json.dumps(audit, indent=2) + "\n")
 

@@ -54,6 +54,18 @@ def main():
         np.testing.assert_array_equal(z["idx"], d.index)
         probs = dict(state=z["p"][:, 0], straight=z["p"][:, 2], route=endpoint)
         score("endpoint", {k: ((p - np.eye(5)[z["y"]]) ** 2).sum(1) for k, p in probs.items()})
+        outcome = z["y"]
+        score("ending", {k: (p[:, 3:].sum(1) - (outcome >= 3)) ** 2 for k, p in probs.items()})
+        score(
+            "swing_continuing",
+            {k: (p[:, 1] / p[:, :3].sum(1) - (outcome == 1)) ** 2 for k, p in probs.items()},
+            outcome < 3,
+        )
+        score(
+            "direction",
+            {k: (p[:, 2] / (p[:, 0] + p[:, 2]) - (outcome == 2)) ** 2 for k, p in probs.items()},
+            np.isin(outcome, [0, 2]),
+        )
     y = np.load(ROOT / "behavior.npy")
     with np.load(ROOT / "expanded/behavior.npz") as z:
         for j, name in enumerate(ACTIONS):
