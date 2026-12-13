@@ -55,3 +55,14 @@ def test_timing_bias_and_centered_error():
     assert r["bias_gain"] == 0.5
     assert r["centered_gain"] == 0.375
     assert r["gain"] == 0.875
+
+
+def test_blend_components():
+    from components import per_window
+
+    data = pd.DataFrame(dict(neural=[0.0, 1.0, 0.5], blend=[0.5, 0.5, 0.5], expanded=[1, 1, 0]))
+    m = per_window(data)
+    np.testing.assert_allclose(m.linear, [0.0, 1.0, 0.25])
+    np.testing.assert_allclose(m.averaging, [0.25, 0.25, 0.0])
+    np.testing.assert_allclose(m.component, [0.5, -0.5, 0.0])
+    np.testing.assert_allclose(m.gain, [0.75, -0.25, 0.0])

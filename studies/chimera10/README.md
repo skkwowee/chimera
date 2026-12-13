@@ -60,3 +60,15 @@ As a composition check, 254 rounds had both sides with five active players at ev
 Run python studies/chimera10/clock_effects.py to regenerate timing.csv. Each row weights tournaments equally. Error is probability minus outcome. The two gain components sum to the Brier gain within each row. The balanced rows use the 254 common rounds.
 
 Next check how the individual frozen linear and neural predictors contribute to the blend, including the benefit of averaging and where they disagree. Keep the protocol and coefficients fixed.
+
+### How averaging helps · 16:04 Pacific
+
+The [component audit](components.csv) recovered the frozen linear probability as twice the blend minus the neural probability. Average Brier was 0.159388 for the linear predictor, 0.159807 for the neural predictor and 0.158680 for the blend. The blend beat both individual predictors in five of eight tournaments. At seconds 10 and 12, the linear predictor alone was strongest. At all other offsets combined the blend narrowly beat the neural predictor and beat the linear predictor in every event.
+
+For equal weights, the blend's Brier equals the average of the individual Brier scores minus one quarter of the squared probability gap. The +0.001127 gain over the neural predictor therefore splits into +0.000209 from half the linear predictor's advantage and +0.000918 from averaging. This arithmetic identity does not guarantee a gain over the better predictor.
+
+Only 451 windows had both a gap of at least 10 percentage points and an offset of 10 or 12 seconds. Those windows contributed +0.000811, about 72% of the total gain. This concentration is exploratory. The windows overlap, and the thresholds and offsets were examined after scoring. No gating or weight changes were made.
+
+Run python studies/chimera10/components.py to regenerate the table. The contribution column retains each window's original tournament weight. Other means weight each tournament equally within a subset. The four cross rows partition the sample by the two offsets (peak) versus all others and a gap of at least 10 points (large) versus smaller gaps.
+
+Before handoff, rerun the verified pipeline against the cached files and check saved aggregates, branch and remote revision. The original session.err is from the superseded preflight on the two reset maps.
