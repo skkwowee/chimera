@@ -1,5 +1,17 @@
 # Chimera 10 · Independent replay comparison
 
+**The equal blend is the leading candidate for offline replay research.** It improved Brier by 0.001127 (0.71%) and beat the neural model in seven of eight series. Both prespecified checks passed. The gain depends heavily on forecast timing, and each tournament contributed just one series. Keep the blend fixed for a broader replication with more distinct teams.
+
+| Frozen predictor | Mean Brier ↓ |
+| --- | ---: |
+| Neural ensemble | 0.159807 |
+| Linear model | 0.159388 |
+| Equal probability blend | **0.158680** |
+
+The [primary results](metrics.json) and [sensitivity checks](sensitivity.json) use equal tournament weights. The linear model alone is a follow-up diagnostic. No historical validation data entered this comparison.
+
+## Design
+
 Follow [the locked comparison](../chimera09/protocol.md) at 8222e9d. No training or recalibration. The convenience sample in series.json covers eight distinct 2025–26 tournaments, one complete series apiece, 19 maps. We selected by availability, date, download size and team variety before scoring. This is a retrospective test, with repeated teams and a repeated pairing. It cannot estimate performance on entirely new teams or all matches at each event.
 
 The selection script checks series membership, prior events, file ownership, map counts against the series score, byte totals and prior study hashes. A separate local check found zero matching sizes among raw demos under data and zero matching hashes in the parser metadata there. The two reserved historical partitions and the earlier replication stay untouched. The source is the public skkwowee/chimera-cs2 dataset at the revision recorded in series.json.
@@ -10,16 +22,19 @@ Verify all files against SHA-256 and CS2 header before use. Exclude and document
 
 - Locked eight series and both predictors before scoring. Acquisition and extraction use local outputs/chimera10 only.
 
-
 ## Replay
 
-From the repository root with Python, demoparser2 0.41.4, NumPy 2.4.4 and pandas 3.0.1, run the following. The acquisition script retrieves approximately 11 GB. The checked-in series file is sufficient. Rebuilding the selection with select_series.py also requires the original local study manifests.
+From the repository root with Python 3.12.3, demoparser2 0.41.4, NumPy 2.4.4 and pandas 3.0.1, run the following. The acquisition script retrieves approximately 11 GB. The checked-in series file is sufficient. Rebuilding the selection with select_series.py also requires the original local study manifests.
 
     mkdir -p outputs/chimera10
     python -m pytest -q studies/chimera10/test_protocol.py
     python studies/chimera10/acquire.py
     python studies/chimera10/extract.py
     python studies/chimera10/evaluate.py
+
+For a complete offline check after acquisition, run the following in Ubuntu. It rebuilds all outputs in a temporary directory, verifies probabilities and compares six aggregate files against the repository. It uses a symbolic link to the cached demos.
+
+    python studies/chimera10/reproduce.py
 
 For concurrent acquisition, session.py waits for each file to appear, checks timing and round scores, then runs extraction and scoring once all files are present. A failed map stops the full comparison for review. Local logs are run.log, err.log, session.log and session.err. Generated outputs include audit.json, windows.csv, history.npy, predictions.csv and metrics.json. The gain is neural Brier minus blend Brier.
 
@@ -37,8 +52,6 @@ The benefit was concentrated at 4–16 seconds (+0.002323). At 18–30 seconds t
 
 Run python studies/chimera10/verify.py after evaluation. Reversing roster order and changing batch size moved probabilities by at most 1.20e-7. A second calculation reproduced the event effects and bootstrap bounds to 1e-12 after saving probabilities with 17 significant digits. Default CSV rounding initially failed that precision check. The aggregate scores were unchanged.
 
-Next checks include independent label reconstruction from raw replays, analysis of the small sparse gain and sensitivity to team overlap. Keep all predictors frozen and distinguish follow-up diagnostics from primary results.
-
 ### Raw replay and sensitivity audit · 15:24 Pacific
 
 Run replay.py and sensitivity.py from the same directory as the earlier commands, using their studies/chimera10/ paths. The [raw replay audit](replay.json) used the same decoder and accepted window IDs, with a separate full-tick extraction and double-precision distance calculation. It confirmed all 12,599 labels and living histories. Using the last available living tick at 64 Hz changed five labels and retained a +0.001101 gain. Restricting to 11,391 windows with uninterrupted live tracks through five seconds gave +0.001100, positive in all eight events. This subset depends on future information and is diagnostic only.
@@ -46,8 +59,6 @@ Run replay.py and sensitivity.py from the same directory as the earlier commands
 The [sensitivity checks](sensitivity.json) show why the improvement remains preliminary. The full result stayed positive after dropping any single event. At most three events had mutually distinct teams. The two possible three-event groups yielded gains of +0.000374 and +0.000576. They overlap and do not constitute two independent replications.
 
 The planned 4/14/24-second schedule won five of eight events, with a descriptive interval of [−0.000338, +0.000614]. Dropping one event could turn its gain negative. In an exploratory check, shifting that schedule two seconds later produced −0.000521. Four of the five possible schedules favored the blend. Offsets have different base rates and overlapping windows are dependent. Keep the full schedule for interpretation and avoid picking offsets from this comparison.
-
-Next investigate the source of the variation by second and side, including calibration and sample composition. Preserve the original primary result and keep any follow-up descriptive.
 
 ### Where the gain occurs · 15:44 Pacific
 
@@ -59,8 +70,6 @@ As a composition check, 254 rounds had both sides with five active players at ev
 
 Run python studies/chimera10/clock_effects.py to regenerate timing.csv. Each row weights tournaments equally. Error is probability minus outcome. The two gain components sum to the Brier gain within each row. The balanced rows use the 254 common rounds.
 
-Next check how the individual frozen linear and neural predictors contribute to the blend, including the benefit of averaging and where they disagree. Keep the protocol and coefficients fixed.
-
 ### How averaging helps · 16:04 Pacific
 
 The [component audit](components.csv) recovered the frozen linear probability as twice the blend minus the neural probability. Average Brier was 0.159388 for the linear predictor, 0.159807 for the neural predictor and 0.158680 for the blend. The blend beat both individual predictors in five of eight tournaments. At seconds 10 and 12, the linear predictor alone was strongest. At all other offsets combined the blend narrowly beat the neural predictor and beat the linear predictor in every event.
@@ -71,4 +80,6 @@ Only 451 windows had both a gap of at least 10 percentage points and an offset o
 
 Run python studies/chimera10/components.py to regenerate the table. The contribution column retains each window's original tournament weight. Other means weight each tournament equally within a subset. The four cross rows partition the sample by the two offsets (peak) versus all others and a gap of at least 10 points (large) versus smaller gaps.
 
-Before handoff, rerun the verified pipeline against the cached files and check saved aggregates, branch and remote revision. The original session.err is from the superseded preflight on the two reset maps.
+### Final reproduction · 16:24 Pacific
+
+The isolated rerun from all 19 cached demos reproduced audit.json, metrics.json, replay.json, sensitivity.json, timing.csv and components.csv byte for byte. All five protocol tests and lint passed. Both models and the protocol are unchanged from 8222e9d. The selected series and hashes are unchanged from 65468c8. The original preflight error was resolved before scoring, and no series were dropped.
