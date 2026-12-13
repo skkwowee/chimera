@@ -11,7 +11,7 @@ from features14 import HERE, OUT
 from history14 import RECIPES as PAST
 from history14 import STAGES as PAST_STAGES
 from joint14 import SEEDS, STAGES
-from search14 import HISTORY, TASKS, scoring, target
+from search14 import ACTIVITY_TREES, HISTORY, TASKS, scoring, target
 from search14 import STAGES as TREE_STAGES
 from social14 import RECIPES as SOCIAL
 from social14 import STAGES as SOCIAL_STAGES
@@ -36,6 +36,8 @@ def read(d, idx, name, task):
         folder = "group_trees" if kind.endswith("W") or kind in ("group", "compact") else "trees"
         if kind in HISTORY:
             folder = "history_trees"
+        if kind in ACTIVITY_TREES:
+            folder = "activity_trees"
         with np.load(OUT / folder / f"{task}-{kind}-{leaves}.npz") as z:
             np.testing.assert_array_equal(z["idx"], idx)
             return z["p"][TREE_STAGES.index(int(stage))]

@@ -13,6 +13,7 @@ import search14
 import social14
 import torch
 import tune14
+from activity_trees14 import extend
 from blend14 import project
 from calibrate14 import combine
 from features14 import HERE, make_blocks, tensors
@@ -102,6 +103,8 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
     blocks = make_blocks(d, h, r)
     blocks["social"] = social_block(d, h)
     blocks["prior"] = history14.prior(d, h)
+    if any(name.split("-")[1] in search14.ACTIVITY_TREES for spec in specs.values() for name in spec["trees"]):
+        extend(blocks, d, h, r)
     candidate = {}
     for task, spec in specs.items():
         truth = search14.target(d, y, task)

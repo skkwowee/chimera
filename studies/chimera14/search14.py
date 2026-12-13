@@ -34,6 +34,15 @@ HISTORY = {"priorW": "group", "prior": "group", "briefW": "compact", "basicW": "
 SETS.update({key: [*SETS[base], "prior"] for key, base in HISTORY.items()})
 
 
+ACTIVITY_TREES = {
+    "activeW": [*SETS["priorW"], "activity"],
+    "active": [*SETS["compact"], "activity"],
+    "clockW": [*SETS["group"], "clock"],
+    "paceW": [*SETS["group"], "pace"],
+}
+SETS.update(ACTIVITY_TREES)
+
+
 def round_weights(d):
     return 16 / d.groupby(["series", "demo", "round"]).series.transform("size").to_numpy()
 
