@@ -99,3 +99,13 @@ Run confirm14.py check --pool studies/chimera14/development/pool4.json from the 
 ### Conditioning player interactions on round context
 
 Run condition14.py after the activity sweep. The condition variants use the round state to adjust the scale and offset of each player's recurrent features before cross-player attention. The pool variants also learn a normalized weight for each active player within a side. The maximum summary stays unchanged. Compare condition against activity, then pool against condition, at matching epochs and loss weights. These weights describe a prediction model and cannot establish individual contributions to a round result. The roster symmetry checks in check_social14.py cover all three architectures.
+
+### Where earlier context helps
+
+Run phase14.py for the [matched development comparisons](development/phase5.csv). With 7 leaves and 180 iterations, adding the longer objective clock to groupW lowered five-second Brier by 0.006071 across 16 series. Adding only the remaining accumulated features lowered it by 0.000031. The clock gain reached 0.035285 in the 1,162 windows where the objective had already been active for over eight seconds. Each subgroup reweights its eligible rounds within series, so its mean need not combine linearly with the others.
+
+Per-player activity summaries had a smaller, separate effect. At epoch 12, activity improved on past by 0.001386 for the five-second outcome (12 of 16 series) and by 0.002119 for conditional direction (11 of 16). Round-win Brier worsened by 0.000135. These exploratory comparisons support testing changes to the short-horizon model without assuming they will help eventual round wins.
+
+### Separating round endings from changes in team size
+
+Run factor14.py with the activity inputs. The network estimates the probability the round ends in five seconds, the winner given an ending, a swing given continuation and its direction given a swing. It combines these into the same five mutually exclusive outcomes for training and scoring. The coherent variants also combine the immediate winner with the eventual winner given continuation to obtain a round-win estimate. This identity holds inside each coherent model. Selecting different mixtures for each task can break it. Run check_factor14.py for probability identities and finite gradients at extreme logits.

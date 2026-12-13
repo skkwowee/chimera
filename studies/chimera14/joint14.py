@@ -31,6 +31,18 @@ def scale(c, tr):
     return c[tr].mean(0), c[tr].std(0).clamp_min(0.05)
 
 
+def factor_logits(raw, coherent=False):
+    # Win, ending, winner at end, swing if ongoing, direction given swing.
+    win = raw[:, 0]
+    yes = F.logsigmoid(raw)
+    no = F.logsigmoid(-raw)
+    ongoing, change = no[:, 1], no[:, 1] + yes[:, 3]
+    end_ct, end_t = yes[:, 1] + no[:, 2], yes[:, 1] + yes[:, 2]
+    if coherent:
+        win = torch.logaddexp(end_t, ongoing + yes[:, 0]) - torch.logaddexp(end_ct, ongoing + no[:, 0])
+    return torch.stack([win, change + no[:, 4], ongoing + no[:, 3], change + yes[:, 4], end_ct, end_t], 1)
+
+
 class Joint(nn.Module):
     def __init__(self, kind, width=35, context_size=39):
         super().__init__()
@@ -38,7 +50,8 @@ class Joint(nn.Module):
         self.context = nn.Sequential(
             nn.Linear(context_size, 64), nn.SiLU(), nn.Dropout(0.15), nn.Linear(64, 32), nn.SiLU()
         )
-        self.state_logits = nn.Linear(32, 6)
+        outputs = 5 if kind in ("factor", "coherent") else 6
+        self.state_logits = nn.Linear(32, outputs)
         if kind == "state":
             return
         self.embed = nn.Sequential(nn.Linear(width, 48), nn.SiLU(), nn.Linear(48, 32))
@@ -47,7 +60,7 @@ class Joint(nn.Module):
         self.cross = nn.MultiheadAttention(32, 4, dropout=0.1, batch_first=True)
         self.norm = nn.LayerNorm(32)
         self.player = nn.Sequential(nn.Linear(64, 32), nn.SiLU(), nn.Linear(32, 5))
-        self.out = nn.Sequential(nn.Linear(160, 64), nn.SiLU(), nn.Dropout(0.25), nn.Linear(64, 6))
+        self.out = nn.Sequential(nn.Linear(160, 64), nn.SiLU(), nn.Dropout(0.25), nn.Linear(64, outputs))
 
         if kind in ("condition", "pool"):
             self.condition = nn.Linear(32, 64)
@@ -80,6 +93,8 @@ class Joint(nn.Module):
             weight = self.importance(z).squeeze(-1).masked_fill(~alive, -torch.inf).reshape(-1, 2, 5).softmax(-1)
             avg = (weight[..., None] * z.reshape(-1, 2, 5, 32)).sum(2)
         ref = self.out(torch.cat([state, avg.flatten(1), maximum.flatten(1)], 1))
+        if self.kind in ("factor", "coherent"):
+            return factor_logits(score + ref, self.kind == "coherent"), player
         return score + ref, player
 
 
