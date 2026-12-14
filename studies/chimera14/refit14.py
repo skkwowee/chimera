@@ -14,6 +14,8 @@ import intent14
 import joint14
 import numpy as np
 import pandas as pd
+import rhythm14
+import rhythm_trees14
 import search14
 import social14
 import sync_trees14
@@ -37,6 +39,7 @@ def recipe(name):
     kind, epoch, seeds = name.split("-")
     assert seeds == "n3"
     for module, factory in [
+        (rhythm14, rhythm14.rhythm_inputs),
         (horizon14, activity14.activity_inputs),
         (early14, activity14.activity_inputs),
         (teammate14, activity14.activity_inputs),
@@ -99,7 +102,13 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
     extra = None
     if any(recipe(name)[1].get("horizon_weight") for name in models):
         extra = torch.tensor(horizon14.labels(d, h, tr), device=device, dtype=torch.float32)
-    for builder in [joint14.inputs, social14.social_inputs, history14.past_inputs, activity14.activity_inputs]:
+    for builder in [
+        joint14.inputs,
+        social14.social_inputs,
+        history14.past_inputs,
+        activity14.activity_inputs,
+        rhythm14.rhythm_inputs,
+    ]:
         names = [name for name in models if recipe(name)[0] is builder]
         if not names:
             continue
@@ -132,6 +141,8 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
         extend(blocks, d, h, r)
     if "sync" in required:
         blocks["sync"] = sync_trees14.synchrony(h)
+    if "rhythm" in required:
+        blocks.update(rhythm_trees14.blocks(d, h))
     candidate = {}
     for task, spec in specs.items():
         truth = search14.target(d, y, task)

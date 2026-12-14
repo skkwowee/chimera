@@ -211,3 +211,11 @@ Run slices14.py to reproduce the [eighth-pass development slices](development/sl
 ### Player forecasts at multiple horizons
 
 Run horizon14.py to add six auxiliary training labels per active player. At one, two and five seconds the model predicts whether health declined and whether net displacement exceeded 40 game units per elapsed second. Movement requires the player to remain active. The label builder matches the next sampled window exactly five seconds later in the same round, verifies the overlapping player states and masks missing successors. This excludes some early endings even for the shorter targets. Only training indices enter the auxiliary loss. Run check_horizon14.py to verify the masks and agreement with 212,869 overlapping development movement labels at five seconds.
+
+### Ninth development pass
+
+The [ninth ranking](development/round9.csv) adds early cross-player attention and auxiliary player forecasts at three horizons. Run calibrate14.py --round 9 and check_report14.py --round 9 to reproduce the [grid](development/calibration9.csv) and [selected combinations](development/pool9.json). The earlyFull network joined the round-win mixture. Mean win Brier improved from 0.149104 to 0.149055, but the number of series outperforming the reference fell from 12 to 11. The gain is small relative to selection sensitivity. Both five-second choices stayed unchanged, and none of the new auxiliary horizon models entered a selected combination.
+
+### Activity transitions during quieter play
+
+Run rhythm14.py for neural models and rhythm_trees14.py after sync_trees14.py for trees. Each player receives the duration and switching rate of movement, turning, walking, crouching and airborne states. Duration is positive while the state is active and negative otherwise. The first sample has no earlier movement interval. Orientation dispersion and speed variability summarize the observed prefix. Each feature also has a version centered on current active teammates including the player. The trees can separately summarize players whose net 3D displacement is at most 200 units over eight seconds. Low displacement can also mean a player returned to the starting position. Run check_rhythm14.py for time ordering, roster permutations, threshold behavior and empty subgroups.

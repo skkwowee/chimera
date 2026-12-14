@@ -47,6 +47,12 @@ SYNC_TREES = {
     "tempoW": [*SETS["space"], "clock", "activity", "sync"],
 }
 SETS.update(SYNC_TREES)
+RHYTHM_TREES = {
+    "rhythmW": [*SETS["activeW"], "rhythm"],
+    "quietW": [*SETS["activeW"], "rhythm", "quiet"],
+    "quiet": [*SETS["compact"], "rhythm", "quiet"],
+}
+SETS.update(RHYTHM_TREES)
 BRANCH_TREES = {"branchW": "activeW", "branchClockW": "clockW", "branchPriorW": "priorW", "branchSyncW": "syncW"}
 SETS.update({key: SETS[source] for key, source in BRANCH_TREES.items()})
 

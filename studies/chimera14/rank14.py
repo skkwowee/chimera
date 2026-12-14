@@ -18,6 +18,8 @@ from horizon14 import STAGES as HORIZON_STAGES
 from intent14 import RECIPES as INTENT
 from intent14 import STAGES as INTENT_STAGES
 from joint14 import KINDS, SEEDS, STAGES
+from rhythm14 import RECIPES as RHYTHM
+from rhythm14 import STAGES as RHYTHM_STAGES
 from search14 import TASKS, scoring, target
 from social14 import RECIPES as SOCIAL
 from social14 import STAGES as SOCIAL_STAGES
@@ -78,6 +80,7 @@ def main():
     rows += neural(d, y, idx, "teammate", TEAMMATE, TEAMMATE_STAGES)
     rows += neural(d, y, idx, "early", EARLY, EARLY_STAGES)
     rows += neural(d, y, idx, "horizon", HORIZON, HORIZON_STAGES)
+    rows += neural(d, y, idx, "rhythm", RHYTHM, RHYTHM_STAGES)
     results = pd.DataFrame(rows)
     for file in [
         "trees.csv",
@@ -85,6 +88,7 @@ def main():
         "history_trees.csv",
         "activity_trees.csv",
         "sync_trees.csv",
+        "rhythm_trees.csv",
         "branch_trees.csv",
     ]:
         if not (OUT / file).exists():
