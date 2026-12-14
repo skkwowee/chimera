@@ -16,6 +16,8 @@ from factor14 import STAGES as FACTOR_STAGES
 from features14 import HERE, OUT
 from history14 import RECIPES as PAST
 from history14 import STAGES as PAST_STAGES
+from horizon14 import RECIPES as HORIZON
+from horizon14 import STAGES as HORIZON_STAGES
 from intent14 import RECIPES as INTENT
 from intent14 import STAGES as INTENT_STAGES
 from joint14 import SEEDS, STAGES
@@ -74,6 +76,8 @@ def read(d, idx, name, task):
         folder, stages = "teammate", TEAMMATE_STAGES
     if kind in EARLY:
         folder, stages = "early", EARLY_STAGES
+    if kind in HORIZON:
+        folder, stages = "horizon", HORIZON_STAGES
     pred = np.full((len(SEEDS), len(idx), 6), np.nan, dtype=np.float32)
     for i, seed in enumerate(SEEDS):
         for fold in range(8):

@@ -9,6 +9,7 @@ import condition14
 import early14
 import factor14
 import history14
+import horizon14
 import intent14
 import joint14
 import numpy as np
@@ -36,6 +37,7 @@ def recipe(name):
     kind, epoch, seeds = name.split("-")
     assert seeds == "n3"
     for module, factory in [
+        (horizon14, activity14.activity_inputs),
         (early14, activity14.activity_inputs),
         (teammate14, activity14.activity_inputs),
         (intent14, activity14.activity_inputs),
@@ -94,6 +96,9 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
     base = controls(d, h, r, device, train_idx, test_idx, targets)
     models = sorted({name for spec in specs.values() for name in spec["neural"]})
     neural = {}
+    extra = None
+    if any(recipe(name)[1].get("horizon_weight") for name in models):
+        extra = torch.tensor(horizon14.labels(d, h, tr), device=device, dtype=torch.float32)
     for builder in [joint14.inputs, social14.social_inputs, history14.past_inputs, activity14.activity_inputs]:
         names = [name for name in models if recipe(name)[0] is builder]
         if not names:
@@ -103,7 +108,14 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
             _, config, stages = recipe(name)
             pred = [
                 joint14.fit(
-                    seed=seed, tr=train_idx, te=test_idx, features=features, targets=targets, stages=stages, **config
+                    seed=seed,
+                    tr=train_idx,
+                    te=test_idx,
+                    features=features,
+                    targets=targets,
+                    stages=stages,
+                    horizon_labels=extra,
+                    **config,
                 )[-1]
                 for seed in joint14.SEEDS
             ]

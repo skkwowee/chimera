@@ -203,3 +203,11 @@ The second column of scores averages predictions evaluated on the fold omitted f
 ### Interactions before recurrence
 
 Run early14.py to allow each player to attend to all active players at every recorded time step before recurrent processing. This adds a learned interaction to the existing geometric summaries and keeps the final cross-player attention. The historical mask follows the roster at each sample, allowing players who later leave play to influence earlier observations. The short models process the last five frames and the full ones process all 17. Both retain past activity summaries.
+
+### Movement and roster diagnostics
+
+Run slices14.py to reproduce the [eighth-pass development slices](development/slices8.csv). In the 1,955 eligible direction windows where a majority of currently active players had moved more than 200 game units in net 3D displacement over eight seconds, the mixture lowered Brier by 0.013802 versus the historical control. In the remaining 495 it lowered Brier by just 0.000430 and improved only eight of 16 series. Direction gains were also smaller with all ten players still active (0.003375) than after a roster change in the preceding eight seconds (0.016298). These groups overlap. Each slice independently weights rounds and series. They describe differences in predictive performance and do not establish whether movement caused a change in advantage.
+
+### Player forecasts at multiple horizons
+
+Run horizon14.py to add six auxiliary training labels per active player. At one, two and five seconds the model predicts whether health declined and whether net displacement exceeded 40 game units per elapsed second. Movement requires the player to remain active. The label builder matches the next sampled window exactly five seconds later in the same round, verifies the overlapping player states and masks missing successors. This excludes some early endings even for the shorter targets. Only training indices enter the auxiliary loss. Run check_horizon14.py to verify the masks and agreement with 212,869 overlapping development movement labels at five seconds.

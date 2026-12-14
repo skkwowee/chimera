@@ -13,6 +13,8 @@ from factor14 import STAGES as FACTOR_STAGES
 from features14 import OUT, ROOT
 from history14 import RECIPES as PAST
 from history14 import STAGES as PAST_STAGES
+from horizon14 import RECIPES as HORIZON
+from horizon14 import STAGES as HORIZON_STAGES
 from intent14 import RECIPES as INTENT
 from intent14 import STAGES as INTENT_STAGES
 from joint14 import KINDS, SEEDS, STAGES
@@ -75,6 +77,7 @@ def main():
     rows += neural(d, y, idx, "intent", INTENT, INTENT_STAGES)
     rows += neural(d, y, idx, "teammate", TEAMMATE, TEAMMATE_STAGES)
     rows += neural(d, y, idx, "early", EARLY, EARLY_STAGES)
+    rows += neural(d, y, idx, "horizon", HORIZON, HORIZON_STAGES)
     results = pd.DataFrame(rows)
     for file in [
         "trees.csv",

@@ -64,7 +64,7 @@ def teammate_loss(logits, labels):
 
 
 class Joint(nn.Module):
-    def __init__(self, kind, width=35, context_size=39):
+    def __init__(self, kind, width=35, context_size=39, horizons=False):
         super().__init__()
         self.kind = kind
         self.context = nn.Sequential(
@@ -79,7 +79,7 @@ class Joint(nn.Module):
             self.memory = nn.GRU(32, 32, batch_first=True)
         self.cross = nn.MultiheadAttention(32, 4, dropout=0.1, batch_first=True)
         self.norm = nn.LayerNorm(32)
-        self.player = nn.Sequential(nn.Linear(64, 32), nn.SiLU(), nn.Linear(32, 5))
+        self.player = nn.Sequential(nn.Linear(64, 32), nn.SiLU(), nn.Linear(32, 11 if horizons else 5))
         self.out = nn.Sequential(
             nn.Linear(180 if kind in ("intent", "intentPool") else 160, 64),
             nn.SiLU(),
@@ -136,6 +136,12 @@ class Joint(nn.Module):
         return score + ref, player
 
 
+def masked_loss(logits, labels):
+    valid = labels >= 0
+    scores = F.binary_cross_entropy_with_logits(logits, labels.clamp_min(0), reduction="none")
+    return (scores * valid).sum() / valid.sum().clamp_min(1)
+
+
 def fit(
     kind,
     seed,
@@ -154,6 +160,8 @@ def fit(
     aux_weight=0.35,
     rank_weight=0.0,
     action_output=None,
+    horizon_weight=0.0,
+    horizon_labels=None,
 ):
     c, x, alive = features
     if frames is not None:
@@ -166,7 +174,7 @@ def fit(
     mean, sd = scale(c, tr)
     c = ((c - mean) / sd).clamp(-6, 6)
     torch.manual_seed(seed)
-    model = Joint(kind, x.shape[-1], c.shape[-1]).to(c.device)
+    model = Joint(kind, x.shape[-1], c.shape[-1], horizons=bool(horizon_weight)).to(c.device)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=decay)
     vals = []
     for epoch in range(1, max(stages) + 1):
@@ -180,6 +188,10 @@ def fit(
             ce = F.cross_entropy(logits[:, 1:], y[ix], reduction="none")
             loss = ((win_weight * loss + ce) * w).mean()
             if aux is not None:
+                if horizon_weight:
+                    extra = horizon_labels[ix]
+                    loss = loss + horizon_weight * masked_loss(aux[..., 5:], extra)
+                    aux = aux[..., :5]
                 lab = actions[ix]
                 valid = lab >= 0
                 act = F.binary_cross_entropy_with_logits(aux, lab.clamp_min(0), reduction="none")
@@ -219,7 +231,7 @@ def training_targets(d, y, a, device):
     )
 
 
-def main(recipes=None, folder="joint", stages=STAGES, builder=inputs):
+def main(recipes=None, folder="joint", stages=STAGES, builder=inputs, extra_labels=None):
     if recipes is None:
         recipes = {k: dict(kind=k) for k in KINDS}
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -229,6 +241,11 @@ def main(recipes=None, folder="joint", stages=STAGES, builder=inputs):
     a = np.concatenate([np.load(p / "behavior.npy") for p in [ROOT, ROOT / "extra"]])
     feat = builder(d, h, r, device)
     targets = training_targets(d, y, a, device)
+    extra = (
+        None
+        if extra_labels is None
+        else torch.tensor(extra_labels(d, h, np.arange(len(d))), device=device, dtype=torch.float32)
+    )
     dest = OUT / folder
     dest.mkdir(exist_ok=True)
     print(device, len(d), flush=True)
@@ -240,7 +257,16 @@ def main(recipes=None, folder="joint", stages=STAGES, builder=inputs):
                     continue
                 tr, te = [torch.tensor(v, device=device) for v in split(d, fold)]
                 start = time.time()
-                p = fit(seed=seed, tr=tr, te=te, features=feat, targets=targets, stages=stages, **config)
+                p = fit(
+                    seed=seed,
+                    tr=tr,
+                    te=te,
+                    features=feat,
+                    targets=targets,
+                    stages=stages,
+                    horizon_labels=extra,
+                    **config,
+                )
                 assert np.isfinite(p).all()
                 np.savez(path.with_suffix(".tmp.npz"), p=p, idx=te.cpu().numpy())
                 path.with_suffix(".tmp.npz").replace(path)
