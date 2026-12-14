@@ -66,3 +66,7 @@ Compare training with the joint likelihood of all observed player states against
 ## Model disagreement on new maps
 
 [Ovadia et al., Can You Trust Your Model's Uncertainty?](https://arxiv.org/pdf/1906.02530) examine the quality of predictive probabilities under distribution shifts, including deep ensembles. Compare Brier loss, calibration and standard deviation across training seeds separately. A high disagreement signal might distinguish difficult replay windows even if it fails to flag an unfamiliar map. As an exploratory check, group windows by predicted probability in tenths and compare the upper versus lower halves of disagreement within each bin. The groups can still differ in event frequency and map composition. This is a retrospective diagnostic and does not validate a confidence cutoff.
+
+## Transfer from scene outcomes to the direction task
+
+[Kumar et al., Fine-Tuning can Distort Pretrained Features and Underperform Out-of-Distribution](https://arxiv.org/pdf/2202.10054) examine fitting a linear predictor before fine-tuning the encoder. A smaller direction sample may make a similar staged schedule useful. Our direction model has a nonlinear team comparison head. Train it on frozen scene embeddings for four epochs, then unfreeze for four. Compare against immediate adaptation, a tenfold smaller encoder learning rate, permanently frozen features, and training from scratch. Each pretraining run must exclude the same teams as its downstream evaluation. Test gain on the final blended probabilities separately from standalone direction loss.

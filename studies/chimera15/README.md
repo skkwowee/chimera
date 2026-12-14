@@ -420,3 +420,13 @@ Run localscene15.py then checklocalscene15.py for the three alternatives to ordi
 ### Results from the shared direction head
 
 Run checkdual15.py to measure [gradient alignment](development/dual_angles.csv) and the separate effects of changing [direction](development/dual_direction.csv) or [change probability](development/dual_change.csv). In ordinary joint training, 22.61% of batches had opposing gradients on the shared parameters. Neither projection improved on ordinary joint training for five-outcome Brier. Every direction blend increased loss versus the leading direction forecast. Stopping the direction gradient reduced [five-outcome loss](development/dual_endpoint.csv) by 0.000319 versus the original three-seed scene update for change, with an interval spanning zero. The additional head also changes dropout draws and shared gradient clipping. Keep the six-seed forecast.
+
+The [team-excluded scene grid](development/localscene.csv) favored long history for [change Brier](development/localscene_change.csv). Removing absolute XYZ from long histories reduced [five-outcome loss](development/localscene_endpoint.csv) by only 0.000020, improving seven series. No [equal-size allocation](development/localscene_equal.csv) replacing half of the ordinary long histories with ordinary short histories improved on all long histories. Keep the existing full inputs.
+
+### Sensitivity to change calibration
+
+Run scenetemp15.py for fixed shifts of ±0.05 and ±0.10 on the change log odds and temperatures 0.9 and 1.1. The +0.10 shift raised [recall](development/scenetemp_change.csv) from 46.23% to 49.68% at 0.5 and reduced precision from 65.56% to 64.64%. All transforms preserved average precision. The largest reduction in [five-outcome loss](development/scenetemp_endpoint.csv) was 0.000128 at +0.05 with eight improved series. Keep the current forecast. These are sensitivity checks on previously explored games.
+
+### Direction transfer within training folds
+
+Run adapt15.py and checkadapt15.py after the compact refits. Pretrain the scene encoder only on the corresponding training fold and transfer the embedding, recurrent layer and attention into the direction scorer. Each schedule uses eight epochs on changed windows and the same six head seeds. Compare scratch training, frozen features, immediate full fine-tuning, four frozen epochs followed by four trainable epochs, and a smaller encoder learning rate. Hold the direction blend weight at 25% with pool18 and the log-odds shift at +0.15.

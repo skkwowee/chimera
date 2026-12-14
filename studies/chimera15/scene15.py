@@ -75,7 +75,14 @@ def check():
 
 
 def main(
-    prefix="scene", modes=MODES, seeds=SEEDS, extra=None, save_players=False, map_transform=None, exclude_maps=True
+    prefix="scene",
+    modes=MODES,
+    seeds=SEEDS,
+    extra=None,
+    save_players=False,
+    map_transform=None,
+    exclude_maps=True,
+    after_fit=None,
 ):
     from coordinate14 import no_map
     from features14 import development
@@ -143,6 +150,8 @@ def main(
                             .cpu()
                             .numpy()
                         )
+                if after_fit is not None:
+                    after_fit(model, inputs, d, y, train, test, i)
             print(mode, fold, held_map, flush=True)
         np.testing.assert_allclose(pred.sum(-1), 1, atol=1e-5)
         assert (pred >= 0).all()
