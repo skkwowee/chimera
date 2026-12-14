@@ -23,7 +23,7 @@ def metrics(frame, y, p):
     )
 
 
-def main():
+def main(grid=GRID, prefix="", factories=None):
     from coordinate14 import no_map
     from features14 import development
     from search14 import target
@@ -43,9 +43,10 @@ def main():
         base = models["candidate"][task][idx, 1].astype(float)
         rows.append(dict(task=task, recipe="pool18", epoch=0, share=0, **metrics(frame, truth[idx], base)))
         t = torch.tensor(truth, device="cuda", dtype=torch.float32)
-        for frames, kind in GRID:
-            current = inputs if kind == "ordinary" else transform(inputs, kind)
-            name = f"{task}-{frames}-{kind}"
+        for frames, kind in grid:
+            current = inputs if kind == "ordinary" or factories is not None else transform(inputs, kind)
+            name = f"{prefix}{task}-{frames}-{kind}"
+            kwargs = {} if factories is None else dict(factory=factories[kind])
             pred = np.full((len(SEEDS), len(EPOCHS), len(dev)), np.nan)
             for fold in range(8):
                 tr, te = partition(d, fold)
@@ -54,7 +55,7 @@ def main():
                 wt = round_weights(d.iloc[tr])
                 w[torch.tensor(tr, device="cuda")] = torch.tensor(wt / wt.mean(), device="cuda", dtype=torch.float32)
                 for i, seed in enumerate(SEEDS):
-                    pred[i][:, te] = train(current, t, w, tr, te, frames, True, seed)
+                    pred[i][:, te] = train(current, t, w, tr, te, frames, True, seed, **kwargs)
                 print(name, fold, flush=True)
             assert np.isfinite(pred).all()
             np.save(DEST / f"{name}.npy", pred)
@@ -70,8 +71,8 @@ def main():
                         )
                     )
             table = pd.DataFrame(rows)
-            table.to_csv(DEST / "sides.tmp", index=False)
-            (DEST / "sides.tmp").replace(DEST / "sides.csv")
+            table.to_csv(DEST / f"{prefix}sides.tmp", index=False)
+            (DEST / f"{prefix}sides.tmp").replace(DEST / f"{prefix}sides.csv")
             print(table[table.task == task].sort_values("brier").head(2).to_string(index=False), flush=True)
 
 
