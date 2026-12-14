@@ -87,3 +87,15 @@ Run sixblend15.py after seeds15.py. For each of four change weights and three lo
 ### Which histories should attention use?
 
 Run exchange15.py to restrict the late attention layer to all other players, the same team including self, teammates excluding self, or opponents. Two additional variants average or subtract separately normalized same-team and opposing-team messages. All retain the original player state and precomputed context. An empty group contributes zero. Synthetic checks cover missing groups, finite gradients, within-team ordering and agreement with unrestricted attention. Compare at epoch 12 against rep-17-1-1.
+
+Run context15.compare("exchange", 6) after exchange15.py. At epoch 12 the [balanced and opposing-only variants](development/exchange_groups.csv) changed overall Brier by about 0.000001 each. Subtracting opposing messages increased Brier by 0.002263. Restricting attention to the same team improved some subgroups but increased aggregate loss by 0.000220. The [grid](development/exchange.csv) does not establish that any player group is dispensable because the inputs already contain relational features.
+
+### Calibration and subgroup weighting
+
+Run calibration15.py after sixblend15.py. The [six-seed shifted blend](development/calibration.csv) lowered change log loss from 0.41227 to 0.40719 and the weighted absolute gap across [ten probability bins](development/calibration_bins.csv) from 2.57 to 0.98 percentage points. Shifting pool18 alone lowered log loss to 0.40971.
+
+For ten active players, keeping the original evaluation weights and renormalizing within this subset gives an 18.55% mean blend forecast against 18.49% observed. Recomputing equal-round weights within the subset gives 20.90% against 31.03%. The latter gives more influence to windows from rounds that spend little time with all ten active. A change can itself end that period. The two summaries answer different questions. Use fixed weights to assess calibration under the original scoring distribution. The fixed_mean and fixed_actual columns preserve those relative weights. The remaining subgroup metrics use the earlier equal-round convention.
+
+### Player action supervision
+
+Run actions15.py to add five masked per-player training targets for movement, turning, area change, crouching and walking. Compare a zero auxiliary weight with 0.25, 1 and 3, plus separate movement and posture groups at weight 1. Normalize each observation by its number of known action labels. Only continuing training windows contribute. No future behavior or availability indicators enter model inputs. Compare epoch 12 to the matched zero-weight model before exploring checkpoints.
