@@ -27,26 +27,26 @@ def extra(inputs, h, r, mode):
     return apply
 
 
-def run():
+def run(prefix="equal", seeds=SEEDS, start=0):
     dev, _, _ = load_forecasts()
     for mode in MODES:
-        pred = np.full((len(SEEDS), len(dev)), np.nan)
+        pred = np.full((len(seeds), len(dev)), np.nan)
 
         @torch.no_grad()
         def save(model, inputs, d, y, train, test, i, pred=pred):
-            for b in torch.as_tensor(test, device="cuda").split(512):
+            for b in torch.tensor(test, device="cuda").split(512):
                 outputs = model(*(x[b] for x in inputs))
                 none = none_prob(outputs, inputs[2][b])
                 assert (none <= outputs[0][:, 1] + 1e-6).all()
                 pred[i, b.cpu().numpy()] = none.cpu().numpy()
 
-        main(f"equal-{mode}", (mode,), SEEDS, extra=extra, after_fit=save)
+        main(f"{prefix}-{mode}", (mode,), seeds, extra=extra, after_fit=save)
         assert np.isfinite(pred).all()
-        np.save(DEST / f"equal-none-{mode}.npy", pred)
+        np.save(DEST / f"{prefix}-none-{mode}.npy", pred)
         if mode == "control":
             np.testing.assert_allclose(
-                np.load(DEST / "equal-control-control.npy"),
-                np.load(DEST / "refitscene-marginal.npy")[: len(SEEDS)],
+                np.load(DEST / f"{prefix}-control-control.npy"),
+                np.load(DEST / "refitscene-marginal.npy")[start : start + len(seeds)],
                 atol=1e-6,
                 rtol=0,
             )

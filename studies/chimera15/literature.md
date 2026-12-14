@@ -74,3 +74,7 @@ Compare training with the joint likelihood of all observed player states against
 ## Connecting short windows to round value
 
 [Liu and Schulte, Deep Reinforcement Learning in Ice Hockey for Context-Aware Player Evaluation](https://ijcai.org/proceedings/2018/0478.pdf) estimate team scoring probabilities from play histories and study how those estimates move between successive states. For replays, track changes in the estimated probability of winning the round. Compare training against the round result alone with targets partly supplied by a frozen model at a later state of that same training round. A same-state teacher controls for smoothing. Equal player losses can leave the count difference unchanged while estimated round value moves. Split that label and measure both fine and coarse outcomes. These observational forecasts cannot isolate the causal contribution of any player.
+
+## Distinguishing activity on both sides
+
+[Decroos et al., VAEP](https://ijcai.org/proceedings/2020/0648.pdf) model short-term scoring and conceding separately and use their difference to value a soccer state. In a replay window, events on both sides may cancel in the net count. Compare increasingly detailed labels. First distinguish equal losses from no losses, then split each outcome according to whether both teams lost players, then predict the exact pair of counts. Marginalize the fine categories back to the original three outcomes for a matched comparison. This tests whether modeling both sides helps predict the net change.
