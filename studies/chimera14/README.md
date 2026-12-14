@@ -289,3 +289,5 @@ The [twelfth ranking](development/round12.csv) contains 2,424 task and model com
 | Conditional direction | 0.213477 | 0.202249 | 14/16 |
 
 All three scores improved slightly from the previous pass. For conditional direction the gain over pass 11 was just 0.000014. Omitting each development fold from the calibration search raised pass 12 direction Brier to 0.202768, with component rankings still fixed. The development rankings reuse the same series and cannot establish a reliable difference between these mixtures.
+
+See [twenty proposed experiments](directions.md) for the action-onset and forecast consistency results and follow-up designs. Replaying pass 12 on development fold zero reproduced all three candidate forecasts exactly on 1,180 windows.
