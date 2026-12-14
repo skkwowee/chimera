@@ -215,3 +215,11 @@ Run robust15.py after candidate15.py. [Removing any one team, map, fold or serie
 ### Earlier team context
 
 Run memory15.py to extend the eight-second input with team summaries from the oldest available frame in preceding windows. The five and fifteen variants look back 13 and 23 seconds from the current observation. Average pools available snapshots 13 to 28 seconds back. Start uses the first observed window's oldest frame. Missing snapshots contribute zero when no requested history exists. Compare against equal-width zero features and a summary from the current window's oldest frame at epoch 12. The input test checks round boundaries and whether later observations affect earlier inputs.
+
+Run checkmemory15.py after memory15.py. The [23-second summary](development/memory_paired.csv) improved change Brier by 0.000482 versus the equal-width zero control across nine improved series. Restricting evaluation to the 9,464 eligible observations where this history existed reduced the gain to 0.000185 with eight series improving. Both intervals spanned zero. See the [training grid](development/memory.csv) and [subgroup comparisons](development/memory_groups.csv). Evidence for the extra history remains weak.
+
+The same script breaks down the [endpoint improvement over the offsets reference](development/map_contribution.csv) using the original evaluation weights. Nuke contributed 0.001513 of the 0.001761 net improvement, about 86%, on 21% of the weight. Mirage and Ancient regressed. The remaining maps contributed a small positive amount under these fixed weights. The earlier omission test recomputes round weights within each remaining series, explaining the different result when leaving Nuke out.
+
+### Coordinate augmentation
+
+Run augment15.py to change the horizontal coordinate system independently for each training observation, consistently across players and time. Rotate or reflect positions, view directions, velocity and team-relative vectors together. Translate active positions only. The rigid variant combines the three changes. The drop control masks absolute XYZ for half the training observations in expectation. All models use the original coordinates at evaluation. Compare against the identity training control at epoch 12. Synthetic tests check distances, vector norms and unchanged route features.
