@@ -263,3 +263,15 @@ Across [174 excluded-map fits](development/excluded_map.csv), player-relative in
 Run coordinate14.py to separate the role of explicit map indicators from that of global coordinates. Compare noMapNow, noMapPool and noMapStrong to activityNow, rankPool and activityStrong, respectively. Compare localMapNow, localMapPool and localMapStrong to relativeNow, relativePool and relativeStrong. Each comparison uses the same training settings and changes only the eight map indicator columns. The route features still encode geometry.
 
 Run local_trees14.py after activity_trees14.py for the corresponding tree experiments. The neutralW tree removes the explicit map indicators and absolute positions from activeW. The localW tree adds pooled player-relative turn, posture, motion and centroid features. The local variant uses a smaller feature set. Run check_local14.py to verify that local inputs with fixed route distances are invariant to coordinate translation, horizontal rotation, map indicator and within-side roster order.
+
+### What individual player histories contribute
+
+In [192 matched development refits](development/identity.csv), the intact five-second model scored 0.345424 Brier. Repeating the current player state scored 0.351733 and replacing individuals with side averages scored 0.352756. Intact inputs won 14 and 15 of 16 series respectively. These controls change several features together, including how much information is available for player-level supervision.
+
+Shuffling earlier teammate assignments had a smaller effect overall (0.000490 gain for intact inputs, 9 of 16 series). In the exploratory subset of 4,735 windows with all ten players active, keeping assignments consistent helped in 14 of 16 series (0.003528 gain). Each shuffled observation still carries its own trailing summaries. On the 2,450 windows scored for conditional direction, shuffling slightly improved Brier by 0.000141. The evidence for individual histories is strongest for predicting what happens next. It does not establish that any movement caused an advantage.
+
+### Beyond two-dimensional movement
+
+Run check_dimensions14.py, dimensions14.py and score_dimensions14.py. These 240 development fits keep the architecture, supervision, three seeds and eight folds fixed within each task. The five-second model uses five input frames and epoch 12. The direction model uses 17 frames and epoch 8. All variants retain side, availability and shared round context including team resources and prior damage. All remove four shared features derived from three-dimensional travel.
+
+Start with horizontal tracks, add height, then add orientation and posture, then individual health, armor and resources. The full variant also includes velocities, geometry, routes, interactions and trailing activity. Scores compare each step to the preceding step and to horizontal tracks with context. The order matters because these inputs overlap. These diagnostics stay outside model selection.

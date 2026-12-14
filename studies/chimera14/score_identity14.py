@@ -16,11 +16,11 @@ FIXED = {
 }
 
 
-def predictions(d, idx, mode, kind, epoch, task):
+def predictions(d, idx, mode, kind, epoch, task, prefix="identity"):
     pred = np.full((len(SEEDS), len(idx), 6), np.nan, dtype=np.float32)
     for i, seed in enumerate(SEEDS):
         for fold in range(8):
-            file = OUT / f"identity_{mode}" / f"{kind}-{seed}-{fold}.npz"
+            file = OUT / f"{prefix}_{mode}" / f"{kind}-{seed}-{fold}.npz"
             with np.load(file) as z:
                 np.testing.assert_array_equal(z["idx"], np.flatnonzero(d.fold == fold))
                 pred[i, z["idx"]] = z["p"][STAGES.index(epoch)]
