@@ -294,3 +294,9 @@ Across the [20 equal-size allocations](development/masked_equal.csv) that mix sh
 ### What transfers in a single frame?
 
 Run mapfeatures15.py after transfer15.py and mapshort15.py. Keep the first three map-transfer seeds and remove absolute XYZ throughout. Separately zero trailing summaries, social features, relational inputs, all derived player channels or the final 16 context channels. Use the one-frame XYZ-removed control for feature comparisons. The default full reference in the training log has 17 frames and includes XYZ.
+
+Run checkfeatures15.py to verify the [training summary](development/mapfeatures.csv) and compare each removal to the [same one-frame model](development/mapfeatures_paired.csv) at 0.142254 Brier. Removing relative geometry and current route distances increased Brier by 0.009870 and hurt 15 of 16 series. Removing social summaries raised it by 0.002659 and hurt 13 series. Both increases persisted [across all three seeds and outside Nuke](development/mapfeatures_detail.csv). Removing trailing player summaries raised Brier by just 0.000150, with a paired gain interval spanning zero. Motion signals remain elsewhere in the input. Removing channels 19–75 together increased loss by 0.036763 across all 16 series. These changes measure what a model can recover after retraining with other features still present.
+
+### Which interactions carry over?
+
+Run maproles15.py with the same seeds and exclusions. Compare removing teammate versus opponent geometry and proximity-weighted activity, removing both groups' geometry, removing route distances and their trailing changes, removing velocity and derived movement summaries, and removing orientation and turning. Masks overlap. Other context, including earlier team travel and player availability, remains visible. Use checkfeatures15.compare("maproles") for the matched comparison.
