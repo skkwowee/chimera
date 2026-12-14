@@ -67,3 +67,13 @@ Run checkpairs15.py after pairs15.py. It checks invariance to within-team orderi
 ### Timing of player interactions
 
 Run temporal15.py to change how player histories enter attention. Recent and mean average the last hidden state with the mean over five or all 17 states. Trend adds half the difference from four steps earlier. Early exchanges information among active players at each timestamp before recurrence. Shared applies the same attention weights again after recurrence. All five use the original parameter count and fresh-seed replicate settings. The script verifies that its late-only implementation reproduces the original model on synthetic inputs, including a timestamp with nobody present, and checks within-team permutation invariance. Compare epoch 12 to rep-17-1-1 first.
+
+Run context15.compare("time", 5) after temporal15.py. In the [fixed comparison](development/time_groups.csv), attention before the recurrent encoder increased Brier by 0.002104 relative to late attention and lost in all 16 series. Sharing attention before and after increased loss by 0.001197. None of the [five variants](development/time.csv) beat the reference at epoch 12 or within the ten-active and walking subgroups at that checkpoint.
+
+### Seed and checkpoint sensitivity
+
+Run seeds15.py after sequence15.py and replicate15.py. All [63 nonempty subsets](development/seeds.csv) of the six 17-frame training runs at epoch 12 improved on pool18 when blended equally with it. The mean Brier across single-run blends was 0.134241, compared with 0.132858 using all six. The [six-run blend](development/seed_models.csv) improved in 13 series, with a paired gain of 0.001918 and a descriptive interval of 0.000671 to 0.003320. Averaging epochs 8, 12 and 16 increased loss slightly but reached 43.53% recall at two-thirds precision on the retrospective curve. The overlapping seed subsets quantify training variation on the same data. They are not independent validation.
+
+### Loss functions
+
+Run objective15.py to compare cross-entropy against scaled Brier, their equal mixture, spherical loss, exponential loss on half logits and two strengths of pairwise ranking added to cross-entropy. Ranking uses positive-negative pairs within the training batch, weighted by the product of observation weights. Compare the 17-frame epoch 12 blends with rep-17-1-1 before exploring checkpoints. Synthetic tests check gradients for constant logits and batches containing only one class.

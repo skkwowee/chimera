@@ -37,7 +37,18 @@ class Change(nn.Module):
         return self.out(torch.cat([c, mean.flatten(1), peak.flatten(1)], 1)).flatten()
 
 
-def train(inputs, target, w, tr, te, frames, interact, seed, factory=Change):
+def train(
+    inputs,
+    target,
+    w,
+    tr,
+    te,
+    frames,
+    interact,
+    seed,
+    factory=Change,
+    objective=nn.functional.binary_cross_entropy_with_logits,
+):
     torch.manual_seed(seed)
     model = factory(inputs[1].size(-1), inputs[0].size(-1), frames, interact).cuda()
     opt = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=0.03)
@@ -51,7 +62,7 @@ def train(inputs, target, w, tr, te, frames, interact, seed, factory=Change):
     for epoch in range(1, max(EPOCHS) + 1):
         model.train()
         for idx in train_idx[torch.randperm(len(tr), device="cuda")].split(384):
-            loss = nn.functional.binary_cross_entropy_with_logits(logits(idx), target[idx], weight=w[idx])
+            loss = objective(logits(idx), target[idx], weight=w[idx])
             opt.zero_grad(set_to_none=True)
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -73,7 +84,16 @@ GRID = [
 ]
 
 
-def run(grid=GRID, seeds=SEEDS, prefix="seq", table="sequence", transform=None, reweight=None, factories=None):
+def run(
+    grid=GRID,
+    seeds=SEEDS,
+    prefix="seq",
+    table="sequence",
+    transform=None,
+    reweight=None,
+    factories=None,
+    objectives=None,
+):
     from coordinate14 import no_map
     from features14 import development
 
@@ -117,6 +137,7 @@ def run(grid=GRID, seeds=SEEDS, prefix="seq", table="sequence", transform=None, 
                     interact,
                     seed,
                     Change if factories is None else factories[variant[0]],
+                    nn.functional.binary_cross_entropy_with_logits if objectives is None else objectives[variant[0]],
                 )
             print(name, fold, flush=True)
         assert np.isfinite(preds).all()
