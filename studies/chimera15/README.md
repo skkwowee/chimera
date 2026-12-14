@@ -6,6 +6,23 @@ Distinguishing equal losses from no losses during training lowered [five-outcome
 
 Use half weight on the finer conditional loss and average six runs. Blend that change forecast at 25% as before. Both seed blocks improved and the gain survived [each single omission](development/fine_omit.csv) of a map, team, series or fold. The result reuses the same development games. The finer forecast of equal losses specifically among stable windows remains uncertain. Run reproduce15.py then refitfine15.py with local development caches to check both scores.
 
+### What changed across the 16 development series?
+
+The [compact refit](development/scorecard.csv) reproduced all six sets of scene probabilities exactly. The following scores compare the leading forecast against Chimera 14 pool18. Lower Brier loss is better. The final column counts series with lower loss.
+
+| Target | Windows | Chimera 14 | Chimera 15 | Improved |
+| --- | ---: | ---: | ---: | ---: |
+| Five outcomes | 12,396 | 0.347158 | 0.342211 | 14 |
+| Count difference changes given continuation | 11,780 | 0.134775 | 0.131529 | 13 |
+| Direction given change | 2,450 | 0.209419 | 0.206964 | 11 |
+| Round winner | 12,396 | 0.152640 | 0.152640 | 0 |
+
+At a threshold of 0.5, [recall rose from 39.95% to 47.31%](development/scorecard_change.csv) and precision fell from 66.65% to 65.69%. The model still misses more than half of changes. The intervals in the scorecard resample series 20,000 times. They describe these reused games and do not account for model selection. Previous validation and confirmation sets stayed closed.
+
+The [separate player forecast](development/reconcile_roster.csv) predicts which of five states each active player will occupy after five seconds. In full-roster windows it got 5.20 of ten right on average, falling to 4.52 when advantage changed. The [shuffled-label comparison](development/fineplayer_players.csv) suggests the network learns player-specific behavior. The data do not establish which movements caused a team to gain an advantage.
+
+Run scorecard15.py after the two compact refits above. It reads only the local development inputs and refit predictions, and checks the leading losses against committed aggregates. The additional player model requires the separate training runs described below.
+
 ## Previous shared-scene result
 
 Combining the earlier forecast with a model of all ten players' possible next states lowered [five-outcome Brier loss](development/sixscene_endpoint.csv) from 0.347158 in Chimera 14 to **0.342659**, a 1.30% reduction. Accuracy rose from 74.51% to 75.25%. The model assigns probabilities to four possible situations. In each situation it predicts a state for every active player and computes how likely the surviving player count difference is to change. Give this estimate 25% of the weight for change only. Keep the earlier direction and round-ending predictions.
@@ -512,3 +529,9 @@ Under joint map and team exclusions, removing absolute XYZ channels from the ful
 Under team exclusions alone, omitting XYZ from full histories reduced [five-outcome Brier](development/localfine_endpoint.csv) by 0.000035 and [change Brier](development/localfine_change.csv) by 0.000038. Both intervals span zero. In [every equal-size mixture](development/localfine_equal.csv) replacing three full histories with the last frame while retaining XYZ increased five-outcome Brier. [Player forecasts](development/localfine_roster.csv) averaged between 5.15 and 5.17 correct of ten. Retain the full input for the main forecast.
 
 Run distance15.py then checkdistance15.py after the assignment controls. Three matched seeds predict displacement below 300, from 300 to below 600, or at least 600 game units with loss weight 0.25. Score only players still active after five seconds with displacement at least 100. Compare supervision restricted to residual movements, supervision within each movement class, and one shared classifier. Future labels only enter the training loss.
+
+### Final movement comparison
+
+With three matched seeds, displacement supervision within each movement class lowered [five-state player Brier](development/distance_player.csv) from 0.622308 to 0.619721. Fifteen series improved. Residual movement recall rose from 3.28% to 3.98%. [Team loss](development/distance_endpoint.csv) rose slightly from 0.342359 to 0.342477. See the [full-roster diagnostic](development/distance_roster.csv).
+
+Run verifyplayers15.py after the distance, assignment, reconciliation and compact refit runs. It checks the six refitted scene predictions against both original blocks and holds team probabilities fixed across the player forecasts. Replacing three of the six assignment models with distance models increased [adjusted player loss](development/verifyplayers_loss.csv) from 0.616123 to 0.616286, with five series improving. [Correct states per full roster](development/verifyplayers_roster.csv) fell from 5.20 to 5.19. Retain the six assignment models for player forecasts.

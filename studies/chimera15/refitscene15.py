@@ -45,6 +45,7 @@ def verify(fine=None):
         expected = df.iloc[0]["candidate" if name == "endpoint" else "brier"]
         print(name, value, expected, flush=True)
         np.testing.assert_allclose(value, expected, atol=1e-7, rtol=0)
+    return out
 
 
 if __name__ == "__main__":
