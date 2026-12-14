@@ -51,3 +51,13 @@ In the [five-outcome development comparison](development/compose.csv), the fresh
 ### Context weighting
 
 Run focus15.py after replicate15.py. Increase the training weight twofold or fourfold when ten players are active, when at least three are walking, or for the intersection or union of those groups. Preserve total training weight within each fold. Compare epoch 12 against the unweighted-by-context 17-frame replicate using the same seeds.
+
+Run context15.py after focus15.py. At epoch 12 all eight [weighting variants](development/focus_groups.csv) increased overall Brier against the matched 17-frame blend. For windows with ten active players and at least three walking, the reference caught only 16.07% of changes at 64.75% precision. No weighting variant lowered Brier in that subgroup. The [broader grid](development/focus.csv) contains promising later checkpoints but choosing them after inspecting this comparison introduces additional selection.
+
+### Combining forecasts of change and direction
+
+Run combine15.py after compose15.py. For each of three change weights, mix the conditional direction from the pool18 direction specialist into the two change classes while preserving the total change probability, stability and ending probabilities. In the [15 combinations](development/combine.csv), equal mixing for both specialists improved five-outcome Brier by 0.002170 against pool18 in aggregate, with 13 of 16 series improving. Using 25% change weight and 50% direction weight improved 15 series with a mean gain of 0.001976. Most of that came from the change estimate alone (0.001799).
+
+### Changes in spacing
+
+Run pairs15.py to add per-player summaries of spacing within and between teams over 0.5, 2 or 4 seconds. Use a 16-channel zero control to match parameter count and initialization. Compare both groups with separate team-only and opposing-team-only variants at two seconds. The static variant retains current proximity only. Historical comparisons require both players present at the earlier and current observation. Check epoch 12 against the zero control before exploring the other checkpoints.
