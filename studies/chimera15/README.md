@@ -314,3 +314,9 @@ Run roledirection15.py after rate15.py, then checkroles15.py. At [matched checkp
 ### Learned pair trajectories
 
 Run trajectory15.py. The shared player encoder sees 17 timestamps. At five of these times each ordered pair contributes relative geometry, projected motion, orientation and velocity agreement to a small neural network that adjusts the four attention heads before team pooling. Compare zero input, current snapshot, motion and orientation history without distance or team features, and complete trajectory. The zero-initialized final layer starts from ordinary attention. Synthetic checks cover within-team permutation, baseline agreement, partial rosters and gradient flow. Compare epoch 12 against the matched zero control and the original replicate, with 50% pool18 weight.
+
+### Player transitions and team advantage
+
+See [research papers and experimental rationale](literature.md). Run transitions15.py on the existing caches to fit the 17-frame model at epoch 12 with three seeds. Compare no auxiliary supervision, teammate-shuffled labels, future active status, full player transitions and feedback of predicted transition probabilities. Match the 50% pool18 blend and examine performance outside Nuke. Retain the main change loss for every continuing window even if the next observation cannot be linked.
+
+Run checktransitions15.py to compare team outcomes and test attribution of player states. Among active teammates with distinct observed future classes, compare the sum of the two correct log probabilities against the sum after exchanging their labels. Score ties as half. Average pairs per window, then weight eligible windows by round and series. Evaluate future activity status separately from movement among those still active. This comparison tests assignment accuracy conditional on the observed classes. It cannot establish an individual player's causal effect on team advantage.

@@ -30,9 +30,9 @@ def git(*args):
 
 def include(name):
     p = PurePosixPath(name)
-    return (str(p.parent) == "studies/chimera15" and (p.name == "README.md" or p.name.endswith("15.py"))) or (
-        str(p.parent) == "studies/chimera15/development" and p.suffix == ".csv"
-    )
+    return (
+        str(p.parent) == "studies/chimera15" and (p.name in {"README.md", "literature.md"} or p.name.endswith("15.py"))
+    ) or (str(p.parent) == "studies/chimera15/development" and p.suffix == ".csv")
 
 
 def main():
