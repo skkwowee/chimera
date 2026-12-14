@@ -241,3 +241,17 @@ The [standard](development/pool10.json), [four-component](development/diverse10_
 ### Player-relative coordinates
 
 Run relative14.py to test whether the neural model benefits from removing absolute coordinates and explicit map indicators. The model receives horizontal displacement and relative team offsets in each player's orientation frame, with changes in orientation replacing absolute yaw. Route distances can still encode map-specific patterns. Run check_relative14.py for rotation, translation and prefix tests on the transformed tensors.
+
+### Eleventh development pass
+
+The [eleventh ranking](development/round11.csv) adds alternative loss functions and player-relative movement. Reproduce the [grid](development/calibration11.csv) and [selected recipes](development/pool11.json) with calibrate14.py --round 11 and check_report14.py --round 11. Player-relative inputs improved five-second Brier for the leading mixture from 0.339295 to 0.338828. The win and direction recipes stayed unchanged. None of the alternative losses entered the selected mixtures.
+
+### How much do individual trajectories matter?
+
+Run identity14.py, check_identity14.py and then score_identity14.py. These development controls use fixed architectures, seeds and stopping epochs for the three tasks. They share the original round context, including summaries of earlier play.
+
+- The static control repeats current player features, removing velocity, recent activity and change features. It retains current geometry and posture.
+- The average control gives every active player their side's mean feature vector at each frame. The player supervision remains in place, so individual prediction is harder.
+- The shuffle control independently permutes earlier observations among currently active teammates. It preserves every frame's set of observations, each absence mask and the final player assignments. Activity summaries still contain some individual history. This test is skipped for the single-frame model.
+
+Run maps14.py to compare activityNow and relativeNow at epoch 12 on development windows after excluding the entire evaluated map from each training fold. The comparison keeps the usual pairing and event exclusions. It measures the combined effect of removing map indicators and absolute coordinates and transforming orientation and motion. An unseen map indicator in the original model has no positive training examples. Navigation features still use map geometry in both models.
