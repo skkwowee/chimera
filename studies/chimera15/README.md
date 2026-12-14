@@ -77,3 +77,13 @@ Run seeds15.py after sequence15.py and replicate15.py. All [63 nonempty subsets]
 ### Loss functions
 
 Run objective15.py to compare cross-entropy against scaled Brier, their equal mixture, spherical loss, exponential loss on half logits and two strengths of pairwise ranking added to cross-entropy. Ranking uses positive-negative pairs within the training batch, weighted by the product of observation weights. Compare the 17-frame epoch 12 blends with rep-17-1-1 before exploring checkpoints. Synthetic tests check gradients for constant logits and batches containing only one class.
+
+Run context15.compare("loss", 6) after objective15.py. At epoch 12, [adding ranking with coefficient 0.25](development/loss_groups.csv) lowered conditional Brier by 0.000179 against cross-entropy in eight of 16 series. The descriptive interval spanned −0.000316 to 0.000701. Directly optimizing Brier increased the evaluation loss by 0.001696. Retain cross-entropy as the reference for the next comparisons. See the [checkpoint grid](development/loss.csv).
+
+### Six-seed composition
+
+Run sixblend15.py after seeds15.py. For each of four change weights and three log-odds shifts, score [conditional change](development/six_change.csv) and [five outcomes](development/six_endpoint.csv), with and without equal mixing of direction estimates. At 50% change weight, +0.1 shift and 50% direction weight, five-outcome Brier fell from 0.347158 to 0.343931, improving 12 series. Change Brier fell from 0.134775 to 0.132384. At the fixed 0.5 threshold, recall rose from 39.95% to 46.72% while precision fell from 66.65% to 64.92%. At a common precision floor of two thirds, the retrospective recall comparison was 39.95% versus 42.41%. Shifting odds alone cannot improve ranking. The best combination was selected on these development folds.
+
+### Which histories should attention use?
+
+Run exchange15.py to restrict the late attention layer to all other players, the same team including self, teammates excluding self, or opponents. Two additional variants average or subtract separately normalized same-team and opposing-team messages. All retain the original player state and precomputed context. An empty group contributes zero. Synthetic checks cover missing groups, finite gradients, within-team ordering and agreement with unrestricted attention. Compare at epoch 12 against rep-17-1-1.
