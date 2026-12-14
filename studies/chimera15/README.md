@@ -408,3 +408,11 @@ The [scene model](development/mapscene.csv) reduced standalone change Brier acro
 ### Sharing movement history with a separate direction head
 
 Run dual15.py to compare four ways of combining training gradients. A common player encoder supports the scene count forecast and a separate team score difference. Only changed windows contribute to the direction loss. Normalize its context and inverse round counts using changed training examples within each fold. Weight the loss to compensate for its smaller sample. The count component uses all continuing training windows. Compare the direction head alone and at 25% with the leading direction forecast. Also compare the 25% change-only update against the original scene model. All variants use 12 epochs and seeds 315, 415 and 515.
+
+### Repeating transfer and checking disagreement
+
+The [second training block](development/mapsceneagain.csv) reduced change Brier with the full 25% mixture from 0.142711 to 0.140469. The improvement held in [15 series](development/mapsceneagain_paired.csv). All [equal-size allocations](development/mapsceneagain_equal.csv) again beat their direct controls. See [map results](development/mapsceneagain_detail.csv).
+
+Run shift15.py after both map transfer blocks. Across six seeds, full-history standalone scene Brier was [0.139576 on excluded maps](development/shift_metrics.csv), compared with 0.133865 on team exclusions alone. Mean standard deviation across seeds was slightly lower on excluded maps (0.0558 versus 0.0567). Three of six seed identities and the quantity of training data also changed. The [25% blend](development/shift_paired.csv) improved on direct forecasting in at least 15 of 16 series for each input setting. The [higher disagreement half](development/shift_spread.csv) within forecast bins scored 0.15593 on excluded maps versus 0.12266 for lower disagreement with the full scene model. This association cannot determine whether a new map is unfamiliar.
+
+Run localscene15.py then checklocalscene15.py for the three alternatives to ordinary long histories in the team-excluded scene component. Compare all six seeds at 25% change-only weight, then hold ensemble size fixed by replacing three of the six full-history networks in every possible allocation.

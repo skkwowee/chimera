@@ -62,3 +62,7 @@ Compare training with the joint likelihood of all observed player states against
 ## When do team and player objectives disagree?
 
 [Yu et al., Gradient Surgery for Multi-Task Learning](https://arxiv.org/pdf/2001.06782) measure gradient conflict by a negative inner product and remove the component of each conflicting task gradient along the other. In dual15.py the shared parameters are the player embedding, recurrent encoder and attention layer. Compare ordinary joint updates to symmetric projection, one-sided protection of the three-outcome forecast, and stopping the direction gradient at the shared representation. Record gradient cosine before projection. A negative cosine measures local disagreement during optimization. It does not imply worse forecasts without an evaluation on excluded teams.
+
+## Model disagreement on new maps
+
+[Ovadia et al., Can You Trust Your Model's Uncertainty?](https://arxiv.org/pdf/1906.02530) examine the quality of predictive probabilities under distribution shifts, including deep ensembles. Compare Brier loss, calibration and standard deviation across training seeds separately. A high disagreement signal might distinguish difficult replay windows even if it fails to flag an unfamiliar map. As an exploratory check, group windows by predicted probability in tenths and compare the upper versus lower halves of disagreement within each bin. The groups can still differ in event frequency and map composition. This is a retrospective diagnostic and does not validate a confidence cutoff.

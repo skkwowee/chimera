@@ -74,7 +74,9 @@ def check():
     print("Scene checks passed", flush=True)
 
 
-def main(prefix="scene", modes=MODES, seeds=SEEDS, extra=None, save_players=False, map_transform=None):
+def main(
+    prefix="scene", modes=MODES, seeds=SEEDS, extra=None, save_players=False, map_transform=None, exclude_maps=True
+):
     from coordinate14 import no_map
     from features14 import development
 
@@ -86,7 +88,7 @@ def main(prefix="scene", modes=MODES, seeds=SEEDS, extra=None, save_players=Fals
     np.testing.assert_array_equal(labels, y[: len(dev)])
     a, idx = targets(d, h, r)
     original = no_map(d, h, r, "cuda")
-    if map_transform is None:
+    if map_transform is None or not exclude_maps:
         splits = [(i, None, *partition(d, i)) for i in range(8)]
     else:
         from transfer15 import partitions
