@@ -1,5 +1,23 @@
 # Chimera 14 · Extended forecast search
 
+## Confirmation results · December 13, 2026
+
+**Adopt Chimera 14 for all three offline probability forecasts under the prespecified rule.** The largest improvement was predicting which side gained a player advantage when the difference in surviving players changed over five seconds and the round continued. Accuracy rose from 60.37% to 68.44% across 1,069 eligible observations in 350 rounds. Identifying when a change would happen remains difficult.
+
+| Forecast | Control Brier | Chimera 14 Brier | Relative reduction | Absolute gain and descriptive 95% interval | Accuracy, control → Chimera 14 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Round winner | 0.138299 | 0.133373 | 3.56% | 0.004926 [0.003193, 0.006706] | 79.06% → 79.00% |
+| Five outcomes at five seconds | 0.356894 | 0.335460 | 6.01% | 0.021434 [0.017359, 0.026083] | 73.77% → 75.27% |
+| Direction given a change | 0.224160 | 0.201814 | 9.97% | 0.022346 [0.016147, 0.027318] | 60.37% → 68.44% |
+
+The [summary](confirmation/summary.csv) weights series equally and rounds equally within each series. Lower Brier and log loss are better. Both fell on every task, though round winner accuracy dipped 0.06 percentage points. The five outcomes are a continuing round with advantage moving either way or holding steady, or a round ending in a win for either side.
+
+**What the direction result leaves out.** In 5,189 observations where play continued, the five-outcome model assigned a conditional probability above 50% to a change with 62.28% precision and 41.86% recall. The control achieved 61.59% and 42.69%. The candidate still missed most changes. On the separate direction task, its mean probability of a T-favorable change was 43.78% against 47.65% observed. See [threshold diagnostics](confirmation/reliability.csv) and [probability bins](confirmation/bins.csv).
+
+**Robustness and limits.** Brier improved in [all six series](confirmation/series.csv) on every task. Removing any one series or [all series involving any one team](confirmation/omit_team.csv) left positive mean gains. The smallest gains after omitting a team were 0.004295 for win, 0.019493 for the five outcomes and 0.018712 for direction. Only six historical events contribute to the intervals. Teams recur, observations overlap and the three comparisons have no multiplicity adjustment. The forecasts use spectator information about all ten players. They cannot establish that a particular movement caused a change or what a player knew.
+
+**Provenance.** The [model and control lock](final_lock.json) was pushed at commit  before the [single scoring run](confirmation/run.json). All 17 maps, 354 rounds and 5,465 observations were retained. The models and refitted Chimera 12 and 13 controls trained on 24,466 observations across 70 maps after excluding confirmation pairings. No post-confirmation tuning took place. The development results below document selection and exploratory analyses. Only the tables above and linked confirmation files report the independent comparison.
+
 ## Confirmation protocol · December 13, 2026
 
 Use Chimera 12–13 as development data. Tests during selection reuse the existing eight grouped folds. Rank candidates by equal-series Brier, with each round weighted equally within its series. Track separate winners for round win, the five-outcome five-second forecast, and T-favorable direction conditional on an ongoing round with a net change in team size. A direction probability conditions on the outcome being down or up. It does not estimate how likely a change is. Use only recorded spectator inputs available by the observation tick. No player identity, team identity, future observations or label availability as input.
