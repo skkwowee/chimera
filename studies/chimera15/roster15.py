@@ -39,7 +39,7 @@ def check():
     np.testing.assert_allclose(assign(np.eye(5)[t], t)[:, 1], 1)
 
 
-def main(keys):
+def evaluate(models):
     from features14 import development
 
     d, y, _ = load_forecasts()
@@ -48,8 +48,7 @@ def main(keys):
     states, _ = targets(frame, h, r)
     active = states[: len(y), :, 1]
     rows = []
-    for key in keys:
-        prob = np.load(DEST / f"fineplayer-players-{key}.npy")
+    for key, prob in models.items():
         assert prob.shape == (len(y), 10, 5)
         np.testing.assert_allclose(prob.sum(2), 1, atol=1e-6)
         for task, mask in [("all", (active >= 0).all(1)), ("movement", (active > 0).all(1))]:
@@ -84,7 +83,11 @@ def main(keys):
                         above_chance=(series > 0).sum(),
                     )
                 )
-    result = pd.DataFrame(rows)
+    return pd.DataFrame(rows)
+
+
+def main(keys):
+    result = evaluate({k: np.load(DEST / f"fineplayer-players-{k}.npy") for k in keys})
     result.to_csv(DEST / "roster.csv", index=False)
     print(result.round(5).to_string(index=False))
 

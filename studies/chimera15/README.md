@@ -474,3 +474,15 @@ Run motiongain15.py after fineplayer15.py. On [11,618 linked windows](developmen
 The [paired objective](development/coupled_players.csv) changed teammate assignment from 74.07% to 74.14% against the independent control. Neither the [change mixture](development/coupled_change.csv) nor the [five-outcome forecast](development/coupled_endpoint.csv) improved consistently. Keep the earlier model.
 
 Run mapfine15.py and checkmapfine15.py after both map transfer blocks for six matched seeds with the evaluation map and teams omitted. Run permutation15.py for exact assignment training with weights 0.1 and 0.4 on all known states, and 0.4 on movements among continuing players. The loss normalizes over all 120 assignments per team, accounting for duplicate labels and unavailable slots. The ordinary count and movement targets stay in place.
+
+### Testing the finer forecast on unseen maps
+
+With the map and both teams omitted from fitting, the [six-seed change mixture](development/mapfine_paired.csv) improved over a matched direct forecast in all 16 series and [all eight maps](development/mapfine_maps.csv), from 0.142384 to 0.140318. Against the preceding scene mixture, the additional gain was just 0.000145 and its interval includes zero. These are development comparisons.
+
+Run mapmix15.py after both map scene blocks and mapfine15.py. On those same exclusions the [average of twelve fits](development/mapmix_paired.csv) across two models achieved 0.137987. One used only the last frame with absolute coordinates removed (0.138651), the other full histories and the finer count label (0.138892). Keeping the total at six fits, [all twenty equal splits](development/mapmix.csv) improved on the last-frame baseline. These splits share models. They are a sensitivity check, not independent trials. Input history, coordinate availability and the training loss all vary together.
+
+### Whole-team assignment and intermediate states
+
+Run repeatpermutation15.py after permutation15.py, then checkpermutation15.py. The latter verifies both the control predictions and mean player probabilities. The team comparisons show both seed blocks and their combination. Roster and teammate comparisons use the combined six seeds. Passing first to the checker limits it to the first three seeds.
+
+Run midstate15.py then checkpermutation15.py midstate for a matched three-seed comparison adding a two-second state prediction for each active player with weight 0.25. Compare the control with shuffled labels, actual labels and a conditional likelihood sharing the same situation across both horizons. Five-second labels enter the conditional loss only during training. The checker verifies that the unused head reproduces the earlier five-second control.

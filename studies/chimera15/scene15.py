@@ -83,6 +83,7 @@ def main(
     map_transform=None,
     exclude_maps=True,
     after_fit=None,
+    factory=Scene,
 ):
     from coordinate14 import no_map
     from features14 import development
@@ -125,7 +126,7 @@ def main(
             te = torch.tensor(test, device="cuda")
             for i, seed in enumerate(seeds):
                 torch.manual_seed(seed)
-                model = Scene(mode).cuda()
+                model = factory(mode).cuda()
                 opt = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=0.03)
                 for _ in range(12):
                     for batch in tr[torch.randperm(len(tr), device="cuda")].split(384):
