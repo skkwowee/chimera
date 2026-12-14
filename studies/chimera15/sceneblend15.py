@@ -16,7 +16,7 @@ def main(prefix="scene"):
     change = p[:, [0, 2]].sum(1) / p[:, :3].sum(1)
     valid = y < 3
     table = pd.read_csv(DEST / f"{prefix}.csv").set_index("recipe")
-    assert table.index.is_unique and len(table) == (4 if prefix == "scene" else 6)
+    assert table.index.is_unique and len(table) == (6 if prefix == "repeatscene" else 4)
     models = {"selected": change[valid]}
     rows = []
     without = d["map"].ne("nuke").to_numpy()

@@ -1,6 +1,14 @@
 # Chimera 15 · Forecasting changes in advantage
 
-## Selected development forecast
+## Leading development result
+
+Combining the earlier forecast with a model of all ten players' possible next states lowered [five-outcome Brier loss](development/sixscene_endpoint.csv) from 0.347158 in Chimera 14 to **0.342659**, a 1.30% reduction. Accuracy rose from 74.51% to 75.25%. The model assigns probabilities to four possible situations. In each situation it predicts a state for every active player and computes how likely the surviving player count difference is to change. Give this estimate 25% of the weight for change only. Keep the earlier direction and round-ending predictions.
+
+[Change Brier](development/sixscene_change.csv) fell from 0.134775 to 0.131858. Recall rose from 39.95% to 46.23% at a threshold of 0.5, while precision fell from 66.65% to 65.56%. At a retrospective precision floor of two thirds, recall reached 44.00%. Direction Brier remains 0.206964 and round-winner Brier 0.152640. These exploratory estimates reuse 16 development series. A gain over shuffled teammate labels remains uncertain.
+
+Run reproduce15.py and then refitscene15.py for the compact refit with local development caches. The second script checks both Brier scores against the committed tables. The earlier reference below appears as selected in the comparisons, and the updated model appears as six.
+
+## Earlier selected development forecast
 
 The selected model reads eight seconds of history for each of ten players, exchanges information across players through attention and combines those forecasts with Chimera 14. On 16 development series, [five-outcome Brier loss](development/candidate.csv) fell by 1.05% and accuracy rose from 74.51% to 75.11%. At a 0.5 threshold it detected 46.72% of changes versus 39.95%, with precision falling from 66.65% to 64.92%. Most changes still went undetected.
 
@@ -342,3 +350,13 @@ The [player assignment test](development/transitions_players.csv) distinguished 
 The [four-component model](development/scene.csv) with marginal supervision improved [three-class Brier](development/scene_three.csv) at 25% weight but [direction loss rose](development/scene_paired.csv). Run sceneblend15.py to keep direction and round ending unchanged and mix only the probability of change. This exploratory adjustment improved [change Brier](development/scene_change.csv) from 0.132384 to 0.131959 and [five-outcome Brier](development/scene_endpoint.csv) from 0.343500 to 0.342741. Thirteen of 16 series improved on the latter, with a gain of 0.000699 outside Nuke. Recall at a retrospective two-thirds precision floor rose from 42.41% to 44.38%. This comparison was selected on the development series.
 
 Run repeatscene15.py then sceneblend15.main("repeatscene") to check fresh seeds 2515, 2615 and 2715. Hold the 25% change-only weight fixed. Compare marginal player supervision against shuffled teammate labels, status-only targets, no auxiliary loss, joint supervision and one component. The earlier selected forecast remains the reference during replication.
+
+### Replicating the scene model
+
+The [second seed block](development/repeatscene.csv) produced [change Brier](development/repeatscene_change.csv) of 0.131889 and [five-outcome Brier](development/repeatscene_endpoint.csv) of 0.342762 with the fixed update. The initial block scored 0.342741. Both improved 13 series. Run sixscene15.py for the pooled estimate and [all 63 seed subsets](development/sixscene_seeds.csv). Every subset improved on the earlier 0.343500 reference. These comparisons share training data and evaluation games.
+
+The six-seed update improved five-outcome loss by 0.000841 versus the earlier forecast, including 0.000755 outside Nuke. With fresh seeds, marginal supervision beat no auxiliary loss by 0.000527. The advantage over shuffled labels was 0.000285, with a descriptive interval of −0.000173 to 0.000747. Stronger player assignment and better team loss do not establish that assigning labels to the right player explains the improvement.
+
+### Predicting the masked end of a player history
+
+Run prefix15.py followed by sceneblend15.main("prefix"). Predict the final five seconds from the first seven observations of each history using the same scene model. The second forward pass uses no shared context and derives player availability at the earlier cutoff. Compare a duplicated ordinary batch against reduced or equal weight on the earlier task and shuffled teammates. Use the original three seeds and 12 epochs. Keep inference unchanged.

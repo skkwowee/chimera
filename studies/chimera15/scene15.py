@@ -74,7 +74,7 @@ def check():
     print("Scene checks passed", flush=True)
 
 
-def main(prefix="scene", modes=MODES, seeds=SEEDS):
+def main(prefix="scene", modes=MODES, seeds=SEEDS, extra=None):
     from coordinate14 import no_map
     from features14 import development
 
@@ -92,6 +92,8 @@ def main(prefix="scene", modes=MODES, seeds=SEEDS):
     valid = labels < 3
     rows = []
     for mode in modes:
+        objective = mode if extra is None else "marginal"
+        additional = None if extra is None else extra(inputs, h, r, mode)
         states = torch.tensor((shuffled(a) if mode == "shuffle" else a)[:, :, 1], device="cuda")
         pred = np.full((len(seeds), len(dev), 3), np.nan)
         for fold in range(8):
@@ -107,7 +109,10 @@ def main(prefix="scene", modes=MODES, seeds=SEEDS):
                 for _ in range(12):
                     for batch in tr[torch.randperm(len(tr), device="cuda")].split(384):
                         outputs = model(*(a[batch] for a in inputs))
-                        cost = (loss(outputs, t[batch], states[batch], mode) * w[batch]).mean()
+                        cost = loss(outputs, t[batch], states[batch], objective)
+                        if additional is not None:
+                            cost = additional(model, batch, cost, t, states)
+                        cost = (cost * w[batch]).mean()
                         opt.zero_grad(set_to_none=True)
                         cost.backward()
                         nn.utils.clip_grad_norm_(model.parameters(), 1)
