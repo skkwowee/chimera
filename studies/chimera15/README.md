@@ -430,3 +430,13 @@ Run scenetemp15.py for fixed shifts of ±0.05 and ±0.10 on the change log odds 
 ### Direction transfer within training folds
 
 Run adapt15.py and checkadapt15.py after the compact refits. Pretrain the scene encoder only on the corresponding training fold and transfer the embedding, recurrent layer and attention into the direction scorer. Each schedule uses eight epochs on changed windows and the same six head seeds. Compare scratch training, frozen features, immediate full fine-tuning, four frozen epochs followed by four trainable epochs, and a smaller encoder learning rate. Hold the direction blend weight at 25% with pool18 and the log-odds shift at +0.15.
+
+The scratch model and pretrained scene outputs reproduced the earlier fits. Scratch [direction Brier](development/adapt_direction.csv) was 0.206964. Frozen, immediate, delayed and slow adaptation scored 0.208639, 0.211238, 0.209688 and 0.209294 respectively. Each increased [five-outcome loss](development/adapt_endpoint.csv).
+
+### When a stable count masks a change in round value
+
+Run valuepath15.py after the scene comparison. Across 11,618 [linked development windows](development/valuepath.csv), the mean absolute five-second movement of the pool18 T win estimate was 7.27 percentage points with equal nonzero losses (390 windows) and 1.64 with no losses (8,869). With a T or CT count gain, mean signed movement was +19.78 or −16.05 points respectively. These are model revisions conditional on a continuing round and a linked next state. The forecast groups use change probability cutoffs of 0.25, 0.50 and 0.75. No subsequent forecast enters the inputs.
+
+Run value15.py and checkvalue15.py after earlywin15.py. Use the observed round winner in epoch one. From epoch two, mix the outcome with the previous epoch's win probability five seconds later at 50% or 80%, or ten seconds later at 50%. Use only linked rows within each training fold. Keep the observed target elsewhere. The self control uses the current prediction on the same eligible rows as the five-second treatment. Compare six seeds at epoch five with a 25% weight against pool18.
+
+Run equal15.py to compare three matched seeds with zero, half or full weight on the conditional log loss of whether stable counts involve equal nonzero losses. Compute the probability of no losses from all active players within each shared situation before averaging. Apply the added objective only to stable training windows with a linked next state.
