@@ -181,6 +181,7 @@ def fit(
     quadratic=0.0,
     equal_direction=False,
     swing_weights=None,
+    model_factory=Joint,
 ):
     c, x, alive = features
     if frames is not None:
@@ -193,7 +194,7 @@ def fit(
     mean, sd = scale(c, tr)
     c = ((c - mean) / sd).clamp(-6, 6)
     torch.manual_seed(seed)
-    model = Joint(kind, x.shape[-1], c.shape[-1], horizons=bool(horizon_weight)).to(c.device)
+    model = model_factory(kind, x.shape[-1], c.shape[-1], horizons=bool(horizon_weight)).to(c.device)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=decay)
     vals = []
     for epoch in range(1, max(stages) + 1):
