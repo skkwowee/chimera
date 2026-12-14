@@ -205,3 +205,13 @@ Brier fell from 0.347158 for the original pool18 five-outcome forecast to 0.3452
 ### Early round winner checkpoints
 
 Run earlywin15.py with six fresh seeds. Cross one and 17 frames with full standardization or signed log scaling of accumulated history and learning rates 0.002 or 0.0005. Compare a quarter share at epoch five first, then check sensitivity across the first 12 epochs.
+
+Run checksides15.compare("early", 8, {"win": 5}, stages=STEPS, seeds=6, tasks=("win",)) with STEPS from earlywin15.py. All eight [epoch five blends](development/earlysides_paired.csv) increased Brier. The [best exploratory result](development/earlysides.csv) at epoch four scored 0.152360 versus 0.152640 for pool18. Keep the pool18 round winner.
+
+### Sensitivity of the combined forecast
+
+Run robust15.py after candidate15.py. [Removing any one team, map, fold or series](development/robust.csv) from evaluation left positive mean gains against pool18 on change, conditional direction and the five outcomes. The endpoint gain fell from 0.003658 with equal series weighting to 0.000637 with equal observation weighting. Relative to the offsets reference, removing Nuke reversed the endpoint gain from +0.001761 to −0.000152. The estimates reuse the same forecasts, so these are evaluation sensitivity checks, distinct from retraining without a map.
+
+### Earlier team context
+
+Run memory15.py to extend the eight-second input with team summaries from the oldest available frame in preceding windows. The five and fifteen variants look back 13 and 23 seconds from the current observation. Average pools available snapshots 13 to 28 seconds back. Start uses the first observed window's oldest frame. Missing snapshots contribute zero when no requested history exists. Compare against equal-width zero features and a summary from the current window's oldest frame at epoch 12. The input test checks round boundaries and whether later observations affect earlier inputs.

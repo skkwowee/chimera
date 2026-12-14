@@ -6,18 +6,18 @@ from sequence15 import EPOCHS
 from swing15 import DEST, load_forecasts
 
 
-def compare(prefix="", settings=5, epochs=None, suffix="paired", stages=EPOCHS, seeds=3):
+def compare(prefix="", settings=5, epochs=None, suffix="paired", stages=EPOCHS, seeds=3, tasks=("direction", "win")):
     from report14 import report
 
     d, y, m = load_forecasts()
     ref = m["candidate"]
     table = pd.read_csv(DEST / f"{prefix}sides.csv")
     assert (
-        len(table) == 2 + 2 * settings * len(stages) * 3
+        len(table) == len(tasks) * (1 + settings * len(stages) * 3)
         and not table.duplicated(["task", "recipe", "epoch", "share"]).any()
     )
     rows = []
-    for task in ["direction", "win"]:
+    for task in tasks:
         epoch = 12 if epochs is None else epochs[task]
         candidates = table.query("task==@task and epoch==@epoch and share==0.25")
         assert len(candidates) == settings
