@@ -158,6 +158,15 @@ def quadratic_loss(logits, win, y):
     return binary, multi
 
 
+def occurrence_loss(logits, y):
+    # Conditional probability of a net balance change if the round continues.
+    log_odds = torch.logaddexp(logits[:, 1], logits[:, 3]) - logits[:, 2]
+    valid = (y >= 0) & (y < 3)
+    change = ((y == 0) | (y == 2)).float()
+    loss = F.binary_cross_entropy_with_logits(log_odds, change, reduction="none")
+    return (loss * valid).sum() / valid.sum().clamp_min(1)
+
+
 def fit(
     kind,
     seed,
@@ -182,6 +191,7 @@ def fit(
     equal_direction=False,
     swing_weights=None,
     model_factory=Joint,
+    occurrence_weight=0.0,
 ):
     c, x, alive = features
     if frames is not None:
@@ -222,6 +232,8 @@ def fit(
                 loss = loss + aux_weight * (act * valid).sum() / valid.sum().clamp_min(1)
                 if rank_weight:
                     loss = loss + rank_weight * teammate_loss(aux, lab)
+            if occurrence_weight:
+                loss = loss + occurrence_weight * occurrence_loss(logits, y[ix])
             if direction_weight:
                 mask = (y[ix] == 0) | (y[ix] == 2)
                 direction = F.binary_cross_entropy_with_logits(

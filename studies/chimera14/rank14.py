@@ -20,6 +20,9 @@ from horizon14 import STAGES as HORIZON_STAGES
 from intent14 import RECIPES as INTENT
 from intent14 import STAGES as INTENT_STAGES
 from joint14 import KINDS, SEEDS, STAGES
+from occurrence14 import RECIPES as OCCURRENCE
+from pairnet14 import RECIPES as PAIRNET
+from pairnet14 import STAGES as PAIR_STAGES
 from proper14 import RECIPES as PROPER
 from proper14 import STAGES as PROPER_STAGES
 from relative14 import RECIPES as RELATIVE
@@ -90,6 +93,8 @@ def main():
     rows += neural(d, y, idx, "proper", PROPER, PROPER_STAGES)
     rows += neural(d, y, idx, "relative", RELATIVE, RELATIVE_STAGES)
     rows += neural(d, y, idx, "coordinate", COORDINATE, COORDINATE_STAGES)
+    rows += neural(d, y, idx, "pairnet", PAIRNET, PAIR_STAGES)
+    rows += neural(d, y, idx, "occurrence", OCCURRENCE, PAIR_STAGES)
     results = pd.DataFrame(rows)
     for file in [
         "trees.csv",

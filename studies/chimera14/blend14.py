@@ -23,6 +23,9 @@ from horizon14 import STAGES as HORIZON_STAGES
 from intent14 import RECIPES as INTENT
 from intent14 import STAGES as INTENT_STAGES
 from joint14 import SEEDS, STAGES
+from occurrence14 import RECIPES as OCCURRENCE
+from pairnet14 import RECIPES as PAIRNET
+from pairnet14 import STAGES as PAIR_STAGES
 from proper14 import RECIPES as PROPER
 from proper14 import STAGES as PROPER_STAGES
 from relative14 import RECIPES as RELATIVE
@@ -106,6 +109,10 @@ def read(d, idx, name, task):
         folder, stages = "proper", PROPER_STAGES
     if kind in RELATIVE:
         folder, stages = "relative", RELATIVE_STAGES
+    if kind in PAIRNET:
+        folder, stages = "pairnet", PAIR_STAGES
+    if kind in OCCURRENCE:
+        folder, stages = "occurrence", PAIR_STAGES
     if kind in COORDINATE:
         folder, stages = "coordinate", COORDINATE_STAGES
     pred = np.full((len(SEEDS), len(idx), 6), np.nan, dtype=np.float32)

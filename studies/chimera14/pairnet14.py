@@ -12,8 +12,18 @@ WIDTH = 10
 
 
 def pair_inputs(d, h, r, device):
+    return assemble(d, h, r, device, np.load(OUT / "edges.npy"))
+
+
+def fresh_inputs(d, h, r, device):
+    from edges14 import distances
+
+    return assemble(d, h, r, device, distances(d, h, r))
+
+
+def assemble(d, h, r, device, edges):
     c, x, alive = no_map(d, h, r, device)
-    nav = torch.as_tensor(np.load(OUT / "edges.npy"), device=device)
+    nav = torch.as_tensor(edges, device=device)
     assert nav.shape == (len(d), 5, 5, 5)
     both = torch.cat([nav, nav.transpose(2, 3)], 2)
     return c, torch.cat([x[:, -5:], both], -1), alive
