@@ -2,6 +2,12 @@
 
 ## Leading development result
 
+Distinguishing equal losses from no losses during training lowered [five-outcome Brier loss](development/equal_endpoint.csv) from 0.342659 to **0.342211**. The total reduction from Chimera 14's 0.347158 is 1.43%. Accuracy was 75.24%, essentially unchanged from the prior scene model. [Change Brier](development/equal_binary.csv) fell from 0.131858 to **0.131529**. At 0.5, recall reached 47.31% with 65.69% precision. Direction and winner forecasts are unchanged.
+
+Use half weight on the finer conditional loss and average six runs. Blend that change forecast at 25% as before. Both seed blocks improved and the gain survived [each single omission](development/fine_omit.csv) of a map, team, series or fold. The result reuses the same development games. The finer forecast of equal losses specifically among stable windows remains uncertain. Run reproduce15.py then refitfine15.py with local development caches to check both scores.
+
+## Previous shared-scene result
+
 Combining the earlier forecast with a model of all ten players' possible next states lowered [five-outcome Brier loss](development/sixscene_endpoint.csv) from 0.347158 in Chimera 14 to **0.342659**, a 1.30% reduction. Accuracy rose from 74.51% to 75.25%. The model assigns probabilities to four possible situations. In each situation it predicts a state for every active player and computes how likely the surviving player count difference is to change. Give this estimate 25% of the weight for change only. Keep the earlier direction and round-ending predictions.
 
 [Change Brier](development/sixscene_change.csv) fell from 0.134775 to 0.131858. Recall rose from 39.95% to 46.23% at a threshold of 0.5, while precision fell from 66.65% to 65.56%. At a retrospective precision floor of two thirds, recall reached 44.00%. Direction Brier remains 0.206964 and round-winner Brier 0.152640. These exploratory estimates reuse 16 development series. A gain over shuffled teammate labels remains uncertain.
@@ -446,3 +452,9 @@ The [round-win experiment](development/value.csv) reproduced the observed contro
 Run repeatequal15.py and checkequal15.py to repeat the stable-label test and pool the seed blocks. For just the first block, call checkequal15.main(False). Full weight reduced first-block [four-outcome Brier](development/equal_fine.csv) from 0.341646 to 0.337040 on linked windows. [Standalone change Brier](development/equal_binary.csv) fell from 0.135341 to 0.133300 across continuing windows. With a fixed 25% change mixture, [five-outcome Brier](development/equal_endpoint.csv) fell from 0.342741 to 0.342241 in the first block, improving 13 series. The paired interval for this last gain includes zero. These comparisons use three matched seeds per model on reused development games.
 
 Run jointcount15.py to additionally distinguish losses on both teams within each direction, or the exact pair of team losses at half or full conditional weight. The model derives all 36 count probabilities from the ten player forecasts in each situation. The script verifies that summing over count pairs recovers the three coarse outcomes.
+
+### Testing dependence between players
+
+Run checkfine15.py jointcount after both stable-label blocks and jointcount15.py. Across three matched seeds, marking reductions on both teams achieved [standalone change Brier](development/jointcount_change.csv) of 0.132865 compared with 0.133427 for the half-weight stable split. The [combined gain](development/jointcount_endpoint.csv) of 0.000153 had a series bootstrap interval spanning zero. Keep the six-seed stable split for now.
+
+Run fineplayer15.py then checkfine15.py fineplayer to test the same half-weight count objective with movement, shuffled movement, status only and no auxiliary labels. Shuffling preserves team loss counts. Run coupled15.py then checkfine15.py coupled for a second test. The independent control adds the mean negative log probability of each player in a pair. The joint version computes the probability of both observed states in the same shared situation before averaging over situations. Divide by two to give comparable weight per player. No future player state is supplied at inference. For player comparisons, reference_wins counts series favoring the reference.

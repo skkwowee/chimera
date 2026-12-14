@@ -78,3 +78,9 @@ Compare training with the joint likelihood of all observed player states against
 ## Distinguishing activity on both sides
 
 [Decroos et al., VAEP](https://ijcai.org/proceedings/2020/0648.pdf) model short-term scoring and conceding separately and use their difference to value a soccer state. In a replay window, events on both sides may cancel in the net count. Compare increasingly detailed labels. First distinguish equal losses from no losses, then split each outcome according to whether both teams lost players, then predict the exact pair of counts. Marginalize the fine categories back to the original three outcomes for a matched comparison. This tests whether modeling both sides helps predict the net change.
+
+## Testing whether the scene captures coordination
+
+[Sun et al., M2I](https://arxiv.org/pdf/2202.11884) factor an interacting pair's future into a marginal forecast and a conditional response. In a replay we do not know who initiates a movement. Use a symmetric comparison. For each observed pair, compare the product of marginal state probabilities with a joint prediction that averages products over the same four shared situations. Both models see the same histories, player labels and conditional count objective. Equalize the pair loss per player. A gain would support modeling dependence, without identifying a causal direction. Restrict the pairs to teammates or opposing players in separate exploratory runs.
+
+[Alcorn and Nguyen, baller2vec](https://arxiv.org/pdf/2102.03291) use attention over multiple entities through time and discuss permutation equivariance. To distinguish player-specific learning from recognizing a team pattern, retain each team's set of observed player outcomes but permute their assignments among active teammates in training. Evaluate assignment against swaps of teammates with comparable recent movement and route distance. Separately measure the impact on team forecasts.
