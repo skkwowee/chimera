@@ -137,3 +137,11 @@ Across [577 groups with route matching](development/association.csv), changes we
 ### Local representations on team exclusions
 
 Run local15.py to train six seeds with either absolute XYZ removed or player-relative features, using one or 17 frames. Compare the equal mixture of one-frame relative and 17-frame XYZ-removed forecasts with the corresponding ordinary mixture at epoch 12.
+
+Run checklocal15.py after local15.py. The [standalone local mixture](development/local_matched.csv) improved Brier by 0.000682 versus the ordinary mixture on team exclusions, with 11 improved series and a descriptive interval spanning zero. At equal weight with pool18, that gap fell to 0.000115. The local mixture with pool18 scored 0.133143, slightly worse than the ordinary 17-frame blend at 0.132858. Keep the latter as the reference on these folds. The [local grid](development/local.csv) averages six seeds for each setting.
+
+### Direction and round winner
+
+Run sidebias15.py to inspect [fixed log-odds offsets](development/sidebias.csv) on the pool18 T-side probabilities. The baseline underestimated T-favorable direction by 3.53 percentage points on average. Adding 0.15 to the log odds lowered Brier by 0.001129, with 11 series improving and an interval spanning zero. For round winner, a 0.10 shift nearly eliminated mean bias but improved Brier in only six series. A fixed shift cannot improve ranking.
+
+Run sides15.py to train independent models for both targets using identical team exclusions. Direction uses only training observations where the round continues and advantage changes. Weight eligible observations equally within each round and normalize weights on training data. Compare epoch 12 first, with 25% weight on the new forecast and 75% on pool18. Track mean bias, accuracy, log loss and Brier.
