@@ -98,3 +98,7 @@ Compare training with the joint likelihood of all observed player states against
 ## Connecting short and longer player transitions
 
 [Capellera et al., TranSPORTmer](https://arxiv.org/pdf/2410.17785) combine trajectory tasks and state classification using a shared representation of the agents over time. Test whether a second state forecast at two seconds helps explain the five-second outcome. Compare an extra head with no loss, a within-team shuffled target, the actual shorter state, and the shorter state scored conditionally under the same latent situation as the longer state. The conditional term uses the training label to compute the joint likelihood. All test forecasts use history alone.
+
+## Keeping player and team estimates consistent
+
+[Efficient probabilistic reconciliation of forecasts for real-valued and count time series](https://arxiv.org/pdf/2210.02286) uses conditioning to reconcile related forecasts with aggregation constraints. Our ten binary activity indicators permit exact enumeration of 1,024 patterns. Start with independent player probabilities and rescale the patterns in each change direction to sum to that direction's forecast probability. Preserve the relative movement probabilities for each player given continued activity. This lets a separate assignment model specialize in individual forecasts without changing the selected advantage probabilities. Only model estimates supply the constraints.
