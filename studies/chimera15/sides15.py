@@ -23,7 +23,7 @@ def metrics(frame, y, p):
     )
 
 
-def main(grid=GRID, prefix="", factories=None):
+def main(grid=GRID, prefix="", factories=None, seeds=SEEDS, checkpoints=EPOCHS):
     from coordinate14 import no_map
     from features14 import development
     from search14 import target
@@ -47,19 +47,19 @@ def main(grid=GRID, prefix="", factories=None):
             current = inputs if kind == "ordinary" or factories is not None else transform(inputs, kind)
             name = f"{prefix}{task}-{frames}-{kind}"
             kwargs = {} if factories is None else dict(factory=factories[kind])
-            pred = np.full((len(SEEDS), len(EPOCHS), len(dev)), np.nan)
+            pred = np.full((len(seeds), len(checkpoints), len(dev)), np.nan)
             for fold in range(8):
                 tr, te = partition(d, fold)
                 tr = tr[truth[tr] >= 0]
                 w = torch.zeros(len(d), device="cuda")
                 wt = round_weights(d.iloc[tr])
                 w[torch.tensor(tr, device="cuda")] = torch.tensor(wt / wt.mean(), device="cuda", dtype=torch.float32)
-                for i, seed in enumerate(SEEDS):
-                    pred[i][:, te] = train(current, t, w, tr, te, frames, True, seed, **kwargs)
+                for i, seed in enumerate(seeds):
+                    pred[i][:, te] = train(current, t, w, tr, te, frames, True, seed, checkpoints=checkpoints, **kwargs)
                 print(name, fold, flush=True)
             assert np.isfinite(pred).all()
             np.save(DEST / f"{name}.npy", pred)
-            for epoch, p in zip(EPOCHS, pred.mean(0)[:, idx], strict=True):
+            for epoch, p in zip(checkpoints, pred.mean(0)[:, idx], strict=True):
                 for share in [0.25, 0.5, 1]:
                     rows.append(
                         dict(
