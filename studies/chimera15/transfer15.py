@@ -3,7 +3,7 @@
 import numpy as np
 import torch
 from compare15 import evaluate
-from sequence15 import train
+from sequence15 import Change, train
 from swing15 import DEST, partition, round_weights
 
 SETTINGS = {"full": (17, True), "short": (1, True), "independent": (17, False)}
@@ -24,7 +24,7 @@ def partitions(d, y):
     np.testing.assert_array_equal(sorted(covered), np.flatnonzero(d.fold >= 0))
 
 
-def main(settings=SETTINGS, prefix="transfer", transform=None):
+def main(settings=SETTINGS, prefix="transfer", transform=None, factories=None):
     from coordinate14 import no_map
     from features14 import development
 
@@ -44,7 +44,18 @@ def main(settings=SETTINGS, prefix="transfer", transform=None):
         pred = np.full((len(SEEDS), len(idx)), np.nan)
         for fold, mapname, tr, te in splits:
             for i, seed in enumerate(SEEDS):
-                pred[i, te] = train(current, target, w, tr, te, frames, attention, seed, checkpoints=(12,))[0]
+                pred[i, te] = train(
+                    current,
+                    target,
+                    w,
+                    tr,
+                    te,
+                    frames,
+                    attention,
+                    seed,
+                    factory=Change if factories is None else factories[name],
+                    checkpoints=(12,),
+                )[0]
             print(name, fold, mapname, len(tr), len(te), flush=True)
         assert np.isfinite(pred).all()
         np.save(DEST / f"{prefix}-{name}.npy", pred)

@@ -243,3 +243,9 @@ Run sideactivity15.py after candidate15.py. Of 2,450 windows with changing advan
 ### All-ten-active specialists
 
 Run opening15.py to train a separate change forecast only when all ten are active and the round continues. At inference switch on the current active count alone. Keep the earlier 17-frame forecast elsewhere. Compare uniform weights, original inverse round length and inverse eligible window count per round. Compare ordinary, relative and XYZ-removed features at epoch 12 with equal mixing against pool18. For the ten-active comparison retain original evaluation weights restricted to the subgroup.
+
+Run checkopening15.py to reproduce [the fixed comparison](development/opening_paired.csv) and verify against [all six checkpoints](development/opening.csv). Across 4,734 eligible windows, the general model scored 0.107983 Brier. The nine specialists scored 0.109317 to 0.113592. All nine also lost ground outside Nuke. Keep the shared model. The paired gain and series counts use all continuing windows, with unchanged predictions elsewhere. Each ten-active column restricts and renormalizes the original weights.
+
+### Coordinate augmentation on unseen maps
+
+Run mapaug15.py after transfer15.py. Fit four 17-frame variants with the same team and map exclusions and seeds as the unaugmented model. Compare standalone forecasts at epoch 12 to avoid introducing map examples through the pool18 blend.
