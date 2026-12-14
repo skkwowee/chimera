@@ -233,3 +233,13 @@ The [fixed-weight breakdown](development/geometry.csv) compares the combined fiv
 ### Relative elevation
 
 Run vertical15.py to compare proximity at two horizontal scales (250 and 1,000 units), separating teammates and opponents. Test decaying weights for similar elevation at a 100-unit scale, complementary weights for different elevations, and separate summaries for higher and lower players. Compare at epoch 12 against the equal-width zero control and horizontal-only proximity. Synthetic checks cover unavailable players, player ordering and invariance to a uniform vertical shift.
+
+Run geometry15.paired("vertical", "zero", 6) and geometry15.paired("vertical", "planar", 6, "planar"). The [horizontal proximity control](development/vertical_paired.csv) improved Brier by 0.000297 versus zero padding, with an interval spanning zero. No elevation variant improved on [horizontal proximity](development/vertical_planar.csv) at epoch 12. The models already receive height, movement and route information. See the [full grid](development/vertical.csv) and [subgroups](development/vertical_groups.csv).
+
+### Team activity and direction
+
+Run sideactivity15.py after candidate15.py. Of 2,450 windows with changing advantage, 812 fell into 123 groups with at least four observations sharing a replay, surviving counts, objective state and 30-second time bin. Compare the T-minus-CT difference in mean forecast activity above versus at or below each group's median. Average groups within series and then across series. [Higher relative predicted displacement](development/sideactivity.csv) coincided with 7.67 percentage points fewer T-favorable changes on average, or 4.59 points fewer excluding Nuke. The association varied by series. The probabilities come from a model trained on observable survivors and the analysis conditions on future changes. These comparisons cannot identify which actions caused the outcome.
+
+### All-ten-active specialists
+
+Run opening15.py to train a separate change forecast only when all ten are active and the round continues. At inference switch on the current active count alone. Keep the earlier 17-frame forecast elsewhere. Compare uniform weights, original inverse round length and inverse eligible window count per round. Compare ordinary, relative and XYZ-removed features at epoch 12 with equal mixing against pool18. For the ten-active comparison retain original evaluation weights restricted to the subgroup.

@@ -10,7 +10,7 @@ from robust15 import outcomes
 from swing15 import DEST, load_forecasts, weights
 
 
-def paired(prefix, control, n):
+def paired(prefix, control, n, suffix="paired"):
     compare(prefix, n)
     frame, y, base, valid = data()
     models = {
@@ -18,7 +18,7 @@ def paired(prefix, control, n):
     }
     ref = models.pop(control)
     result = evaluate(frame, y, ref, models)
-    result.to_csv(DEST / f"{prefix}_paired.csv", index=False)
+    result.to_csv(DEST / f"{prefix}_{suffix}.csv", index=False)
     print(result[["recipe", "gain", "lower", "upper", "improved"]].round(6).to_string(index=False))
 
 
