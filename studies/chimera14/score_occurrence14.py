@@ -1,5 +1,7 @@
 """Fixed-epoch development comparison of conditional swing and direction supervision."""
 
+import argparse
+
 import numpy as np
 import pandas as pd
 from blend14 import read
@@ -9,17 +11,23 @@ from search14 import branches, scoring
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--shared", action="store_true")
+    shared = parser.parse_args().shared
     d = pd.read_csv(OUT / "rows.csv")
     idx = np.flatnonzero(d.fold >= 0)
     np.testing.assert_array_equal(idx, np.arange(len(idx)))
     y = np.load(OUT / "labels.npy")
     change, direction = branches(y)[2:]
     rows = []
-    for control, trial in [
+    pairs = [
         ("pairCurrent", "changeCurrent"),
         ("pairSequence", "changeSequence"),
         ("pairCurrent", "changeBoth"),
-    ]:
+    ]
+    if shared:
+        pairs = [("unlinked", "shared"), ("pairCurrent", "shared"), ("changeBoth", "sharedBoth")]
+    for control, trial in pairs:
         base = {}
         for name in [control, trial]:
             p = read(d, idx, name + "-e12-n3", "endpoint").astype(float)
@@ -53,7 +61,7 @@ def main():
                     )
                 )
     table = pd.DataFrame(rows).drop_duplicates()
-    table.to_csv(OUT / "occurrence.csv", index=False)
+    table.to_csv(OUT / ("shared.csv" if shared else "occurrence.csv"), index=False)
     print(table.to_string(index=False))
 
 

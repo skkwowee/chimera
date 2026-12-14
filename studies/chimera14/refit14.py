@@ -23,6 +23,7 @@ import relative14
 import rhythm14
 import rhythm_trees14
 import search14
+import shared14
 import social14
 import sync_trees14
 import teammate14
@@ -45,6 +46,7 @@ def recipe(name):
     kind, epoch, seeds = name.split("-")
     assert seeds == "n3"
     for module, factory in [
+        (shared14, pairnet14.fresh_inputs),
         (pairnet14, pairnet14.fresh_inputs),
         (occurrence14, pairnet14.fresh_inputs),
         (relative14, relative14.relative_inputs),

@@ -65,6 +65,10 @@ class PairNet(Joint):
         encoded = self.partner(z.permute(0, 2, 3, 4, 1, 5).reshape(batch, 2, 5, 5, -1))
         valid = alive.reshape(batch, 2, 5)
         mask = valid.flip(1)[:, :, None, :, None]
+        return self.aggregate(encoded, valid, mask)
+
+    def aggregate(self, encoded, valid, mask):
+        batch = len(encoded)
         mean = (encoded * mask).sum(3) / mask.sum(3).clamp_min(1)
         peak = encoded.masked_fill(~mask, -torch.inf).amax(3)
         return (torch.cat([mean, peak], -1) * valid[..., None]).reshape(batch, 10, 24)

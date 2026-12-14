@@ -44,6 +44,7 @@ from search14 import (
     target,
 )
 from search14 import STAGES as TREE_STAGES
+from shared14 import RECIPES as SHARED
 from social14 import RECIPES as SOCIAL
 from social14 import STAGES as SOCIAL_STAGES
 from teammate14 import RECIPES as TEAMMATE
@@ -109,6 +110,8 @@ def read(d, idx, name, task):
         folder, stages = "proper", PROPER_STAGES
     if kind in RELATIVE:
         folder, stages = "relative", RELATIVE_STAGES
+    if kind in SHARED:
+        folder, stages = "shared", PAIR_STAGES
     if kind in PAIRNET:
         folder, stages = "pairnet", PAIR_STAGES
     if kind in OCCURRENCE:

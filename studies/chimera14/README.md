@@ -345,3 +345,15 @@ The [72 additional fits](development/occurrence.csv) gave mixed results. Adding 
 Run rank14.py after the pair and occurrence sweeps to reproduce the [2,484 scores](development/round13.csv). Run calibrate14.py --round 13 for the [grid](development/calibration13.csv) and [selected mixtures](development/pool13.json), then check_report14.py --round 13 and loss_parts14.py --round 13 for the [breakdown](development/loss_parts13.csv). The five-second mixture now uses pairCurrent with three trees. Its Brier improved from 0.338803 to 0.338125, with a smaller gain when choosing calibration parameters without the evaluated fold (0.338768). Conditional swing recall reached 43.8% at 69.0% precision. Direction stayed at 0.202249. Round-win Brier worsened from 0.148862 to 0.148917, leaving the earlier win mixture competitive.
 
 Run check_refit14.py --round 13 to verify development fold zero. Run unseen14.py --round 13 to exclude every training series involving either evaluated team, then reconcile14.py --round 13 to check the split of swing probability on both sets of forecasts. The unqualified commands still reproduce pass six.
+
+### How well pass 13 transfers
+
+The pass-13 refit reproduced all three candidate forecasts exactly on 1,180 windows from fold zero. The [team-excluded development test](development/unseen13.csv) retained [9,730 to 21,038 training windows per fold](development/support13.csv). Five-second Brier improved over the refitted control from 0.372974 to 0.347515 in aggregate, with gains in all 16 series. The specialist's conditional direction Brier improved from 0.221212 to 0.211354. Its accuracy was 65.6%. These forecasts still use development series that informed recipe selection.
+
+The [reallocation check](development/reconcile13.csv) showed a reversal. Using the specialist for the entire split of swing probability lowered five-second Brier by 0.000458 on ordinary folds but raised it by 0.000323 when teams were excluded. Keep the original five-second probabilities intact for this comparison.
+
+Run stability14.py --round 13 to omit each fold in turn from both model ranking and calibration. The [omitted-fold scores](development/stability13.csv) were 0.151004 for wins, 0.339495 for five-second outcomes and 0.204358 for direction. These estimate sensitivity to model selection. The training data used to create the cached forecasts overlap across folds.
+
+### Relating teammates through a shared opponent
+
+Run check_shared14.py and shared14.py after edges14.py. At each current opposing pair, the shared model combines its embedding with the other active teammates' average embedding for that same opponent. The unlinked control averages the other teammates' information over all active opponents. Both use learned pooling weights and the same number of parameters. A third variant adds the two conditional losses. Run score_occurrence14.py --shared to compare the models at epoch 12. The primary comparison is shared against unlinked on five-second Brier.

@@ -30,6 +30,7 @@ from relative14 import STAGES as RELATIVE_STAGES
 from rhythm14 import RECIPES as RHYTHM
 from rhythm14 import STAGES as RHYTHM_STAGES
 from search14 import TASKS, scoring, target
+from shared14 import RECIPES as SHARED
 from social14 import RECIPES as SOCIAL
 from social14 import STAGES as SOCIAL_STAGES
 from teammate14 import RECIPES as TEAMMATE
@@ -95,6 +96,7 @@ def main():
     rows += neural(d, y, idx, "coordinate", COORDINATE, COORDINATE_STAGES)
     rows += neural(d, y, idx, "pairnet", PAIRNET, PAIR_STAGES)
     rows += neural(d, y, idx, "occurrence", OCCURRENCE, PAIR_STAGES)
+    rows += neural(d, y, idx, "shared", SHARED, PAIR_STAGES)
     results = pd.DataFrame(rows)
     for file in [
         "trees.csv",

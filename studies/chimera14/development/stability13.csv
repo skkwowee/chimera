@@ -1,0 +1,25 @@
+task,omitted_fold,neural,trees,share,power,selection_brier,omitted_brier,fixed_brier
+win,0,poolSwing-e5-n3 conditionSwing-e5-n3 noMapPool-e5-n3 pairCurrent-e5-n3 earlyStrong-e3-n3,tree-prior-7-100 tree-syncW-4-180 tree-quietW-4-180,0.75,1.0,0.14744810574486802,0.15864919183837073,0.1564914298628961
+win,1,noMapPool-e5-n3 pairCurrent-e5-n3 pairSequence-e5-n3 activityNow-e2-n3 changeBoth-e5-n3,tree-syncW-4-180 tree-prior-7-50 tree-all-7-50,0.75,1.0,0.14735988064650313,0.159842099860141,0.1591076723936989
+win,2,pairCurrent-e5-n3 pairSequence-e5-n3 earlyFull-e2-n3,tree-prior-7-100,0.75,0.9,0.14782765721503877,0.1566827919153435,0.155536766604686
+win,3,changeBoth-e5-n3 noMapStrong-e2-n3 earlyFull-e2-n3,tree-briefW-7-100 tree-group-7-100 tree-state-7-100,0.75,1.0,0.1478213461828159,0.1565085803172983,0.15422807945683212
+win,4,pairCurrent-e5-n3,tree-syncW-4-180,0.75,0.9,0.1504638551475672,0.13967819236786558,0.13899349292719348
+win,5,changeBoth-e5-n3,tree-syncW-4-180 tree-basicW-4-180 tree-quietW-4-180,0.75,0.9,0.14864842782905757,0.1524514464658772,0.1512511642060547
+win,6,changeBoth-e8-n3 noMapPool-e8-n3 pairCurrent-e8-n3,tree-prior-7-50 tree-all-7-50 tree-group-4-180,0.75,0.9,0.1523470858305022,0.12723488373613784,0.12062832228524797
+win,7,earlyFull-e3-n3 earlyRank-e2-n3 activityNow-e2-n3 pairSequence-e5-n3 pairCurrent-e5-n3,tree-syncW-4-180,0.75,1.0,0.14781170513187566,0.15698084023432285,0.15509593359535262
+endpoint,0,pairCurrent-e12-n3 relativePool-e12-n3 changeBoth-e12-n3,tree-activeW-7-180 tree-priorW-15-100 tree-clockW-7-180,0.5,1.0,0.3387685020498779,0.3335657981308391,0.3316571074485847
+endpoint,1,pairCurrent-e12-n3 pairSequence-e12-n3 changeSequence-e12-n3 changeCurrent-e12-n3 changeBoth-e12-n3,tree-activeW-7-100 tree-neutralW-7-100 tree-priorW-15-100,0.5,0.9,0.3450042968223972,0.29644294206621036,0.2919224055148792
+endpoint,2,pairCurrent-e12-n3,tree-activeW-7-180 tree-priorW-15-100 tree-clockW-7-180,0.5,1.0,0.3367058879668018,0.34886579749218377,0.348408569794575
+endpoint,3,pairCurrent-e12-n3 changeBoth-e12-n3 changeCurrent-e12-n3 relativePool-e12-n3 relativeNow-e12-n3,tree-neutralW-7-180 tree-activeW-7-180 tree-priorW-15-100,0.5,1.0,0.3404620719391989,0.3213467846648557,0.3201215763453748
+endpoint,4,changeBoth-e12-n3 pairCurrent-e12-n3 changeSequence-e12-n3,tree-activeW-7-180 tree-priorW-15-100 tree-clockW-7-180,0.5,1.0,0.33573674687886507,0.35566616210955865,0.3545552429000809
+endpoint,5,pairCurrent-e12-n3,tree-neutralW-7-100 tree-activeW-7-100 tree-priorW-15-100,0.5,1.0,0.33960249287775823,0.3309246117296557,0.32989657337105727
+endpoint,6,pairCurrent-e12-n3,tree-priorW-15-100 tree-activeW-7-180 tree-neutralW-7-180,0.5,1.0,0.3335913870881216,0.36985858094120627,0.36985858094120627
+endpoint,7,pairCurrent-e12-n3,tree-activeW-7-180 tree-priorW-15-100 tree-clockW-7-180,0.5,1.0,0.33521629581404555,0.35929294256147715,0.35857823424229934
+direction,0,noMapStrong-e8-n3 relativeStrong-e12-n3 activityStrong-e8-n3,tree-compactW-7-180 tree-active-15-100 tree-compact-15-100,0.5,1.2,0.20204614604677448,0.2024273179896724,0.19973118087467706
+direction,1,noMapStrong-e8-n3 activityStrong-e8-n3 properStrong-e8-n3 changeBoth-e12-n3 properEqual-e8-n3,tree-compactW-7-180 tree-neutralW-7-180 tree-active-15-100,0.5,1.2,0.20217353339806032,0.20085596639293457,0.20128887930193168
+direction,2,activityStrong-e8-n3 properStrong-e8-n3 noMapStrong-e8-n3 properEqual-e8-n3 properBoth-e8-n3,tree-group-7-180 tree-active-15-100 tree-prior-7-180,0.5,1.2,0.2019495315260156,0.2054272630274764,0.20271254668711108
+direction,3,noMapStrong-e8-n3 changeBoth-e12-n3 activityStrong-e8-n3,tree-compactW-7-180 tree-neutralW-7-180 tree-active-15-100,0.5,1.1,0.2032115773031419,0.19339606355749633,0.19186973393620738
+direction,4,activityStrong-e8-n3 noMapStrong-e12-n3 changeBoth-e12-n3,tree-group-7-180 tree-compactW-7-180 tree-prior-7-180,0.5,1.2,0.20185730323530704,0.2020711413235289,0.1991924528518697
+direction,5,noMapStrong-e8-n3 activityStrong-e8-n3 properStrong-e8-n3,tree-neutralW-7-180 tree-compactW-7-180 tree-group-7-180,0.5,1.2,0.1997637987507183,0.22036528180071183,0.22001532850538022
+direction,6,noMapStrong-e8-n3 activityStrong-e8-n3 properStrong-e8-n3,tree-group-7-180 tree-neutralW-7-180 tree-prior-7-180,0.5,1.2,0.20268748398049358,0.20083128441277168,0.1990006225902078
+direction,7,noMapStrong-e8-n3 properEqual-e8-n3 activityStrong-e8-n3,tree-clockW-7-180,0.75,1.1,0.20195622216363998,0.20948785137974102,0.20417931799653896
