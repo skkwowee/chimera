@@ -125,3 +125,15 @@ The [equal-weight mixture](development/matched_maps.csv) of a one-frame player-r
 ### Feeding action forecasts into the change model
 
 Run binding15.py after actions15.py. Project each player's five centered predicted action probabilities into that player's representation before team pooling. Compare direct feedback, detached probabilities that block gradients from the change loss through the action head, and feedback averaged over active teammates. The off control trains the action head but omits feedback. The latent control uses the same projection without behavior labels. These controls share initialization and architecture. Compare epoch 12 first. Synthetic checks cover player order, masking and the gradient path. Only training windows supply action labels.
+
+Run checkbinding15.py after binding15.py. At epoch 12, [direct feedback](development/feedback.csv) increased change Brier by 0.000449 against the matched off control and helped in five of 16 series. Team averaging increased loss by 0.000642. Blocking gradients through the probabilities did not rescue the result. [Player-level scores](development/feedback_players.csv) still improved for some action settings. See the [checkpoint grid](development/binding.csv) and [subgroups](development/binding_groups.csv).
+
+### How forecast activity relates to changes
+
+Run association15.py after actions15.py. Within each replay, group continuing observations by surviving counts on both sides, objective state and 20-second clock bin. Optionally include a 250-unit bin for the shortest opposing route. Require four observations per group. Split each group above versus at or below its median predicted action probability averaged over active players. Use the equal-weight auxiliary model's out-of-fold forecasts. Average differences equally across groups within each series, then across series.
+
+Across [577 groups with route matching](development/association.csv), changes were 10.45 percentage points more frequent with higher predicted displacement and 9.37 points less frequent with higher predicted walking. Both patterns held in all 16 series. Walking is a distinct replay flag, whereas displacement measures a position change over 200 units. The differences in actual change minus pool18 probability were +3.84 and −4.26 points respectively. These residual differences shrank without route matching. The samples differ, the observations overlap and activity forecasts share a model with the change forecast. These associations cannot identify the effect of an action or prove an additional predictive gain.
+
+### Local representations on team exclusions
+
+Run local15.py to train six seeds with either absolute XYZ removed or player-relative features, using one or 17 frames. Compare the equal mixture of one-frame relative and 17-frame XYZ-removed forecasts with the corresponding ordinary mixture at epoch 12.
