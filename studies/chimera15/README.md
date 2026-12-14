@@ -185,3 +185,11 @@ Run checkrate15.py for [comparisons with matching log-odds shifts](development/r
 ### Five-outcome probability models
 
 Run factor15.py to compare a direct five-class softmax with four conditional probabilities for ending, winning side given ending, change given continuation, and direction given change. The conditional model's masked binary losses sum to the five-class negative log likelihood. A third variant doubles the two change-related terms. Test both raw and standardized context. The script checks probability sums, likelihood equality and gradient masking. Compare epoch 12 at a quarter share against pool18 before inspecting other checkpoints.
+
+Run integrate15.py after factor15.py, rate15.py and sixblend15.py. At the [fixed checkpoint](development/factor_paired.csv), the standardized softmax model gave the largest gain of 0.000608, with a descriptive interval spanning zero. Neither conditional formulation clearly improved the forecast. The [complete grid](development/factor.csv) includes all six checkpoints.
+
+The [specialist comparison](development/integrated.csv) preserves the pool18 ending probabilities. The six-seed change blend uses a +0.10 log-odds shift. Combine the direction forecast from pool18 with 25% of the six-seed shared scorer at epoch eight, add +0.15 to the blended log odds, then average with the original five-class model's direction given change. Five-class Brier fell from 0.347158 to 0.343797. This improved only 0.000134 over the earlier six-seed composition, with an interval from −0.000130 to 0.000414. Using the new direction probability directly gave a slightly higher Brier of 0.344070 but improved 14 of 16 series against pool18. Only the full-share rows reproduce the separate direction probability exactly.
+
+### Predicting round endings
+
+Run ending15.py to estimate the probability of a round ending in the next five seconds from every observation. Compare one and 17 frames with raw, standardized and log-transformed context. At epoch 12, use a quarter share of each specialist and three quarters of the pool18 ending probability. Preserve the original ratio between the two ending classes and the relative probabilities among continuing outcomes. Check both termination and five-outcome Brier before considering other weights or checkpoints.
