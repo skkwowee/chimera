@@ -27,6 +27,9 @@ class Change(nn.Module):
         z = self.history(h)[1][0].reshape(len(c), 10, 64)
         if self.exchange is not None:
             z = z + self.exchange(z, z, z, key_padding_mask=~valid, need_weights=False)[0]
+        return self.readout(c, z, valid)
+
+    def readout(self, c, z, valid):
         z = z.reshape(len(c), 2, 5, 64)
         mask = valid.reshape(len(c), 2, 5, 1)
         mean = (z * mask).sum(2) / mask.sum(2).clamp_min(1)
@@ -34,9 +37,9 @@ class Change(nn.Module):
         return self.out(torch.cat([c, mean.flatten(1), peak.flatten(1)], 1)).flatten()
 
 
-def train(inputs, target, w, tr, te, frames, interact, seed):
+def train(inputs, target, w, tr, te, frames, interact, seed, factory=Change):
     torch.manual_seed(seed)
-    model = Change(inputs[1].size(-1), inputs[0].size(-1), frames, interact).cuda()
+    model = factory(inputs[1].size(-1), inputs[0].size(-1), frames, interact).cuda()
     opt = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=0.03)
     train_idx = torch.tensor(tr, device="cuda")
     test_idx = torch.tensor(te, device="cuda")
@@ -70,7 +73,7 @@ GRID = [
 ]
 
 
-def run(grid=GRID, seeds=SEEDS, prefix="seq", table="sequence", transform=None, reweight=None):
+def run(grid=GRID, seeds=SEEDS, prefix="seq", table="sequence", transform=None, reweight=None, factories=None):
     from coordinate14 import no_map
     from features14 import development
 
@@ -104,7 +107,17 @@ def run(grid=GRID, seeds=SEEDS, prefix="seq", table="sequence", transform=None, 
             tr = tr[y[tr] < 3]
             wt = w if reweight is None else reweight(w, tr, h, variant[0])
             for i, seed in enumerate(seeds):
-                preds[i][:, te] = train(current, target, wt, tr, te, frames, interact, seed)
+                preds[i][:, te] = train(
+                    current,
+                    target,
+                    wt,
+                    tr,
+                    te,
+                    frames,
+                    interact,
+                    seed,
+                    Change if factories is None else factories[variant[0]],
+                )
             print(name, fold, flush=True)
         assert np.isfinite(preds).all()
         np.save(DEST / f"{name}.npy", preds)
