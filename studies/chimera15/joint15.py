@@ -31,7 +31,7 @@ def loss(z, y, win, w, coeff):
     return ((primary + aux) * w).mean()
 
 
-def train(inputs, y, win, w, tr, te, seed, coeff):
+def train(inputs, y, win, w, tr, te, seed, coeff, objective=loss, decode=None):
     torch.manual_seed(seed)
     model = Change(inputs[1].size(-1), inputs[0].size(-1), 17, True)
     model.out[-1] = nn.Linear(96, 8)
@@ -47,7 +47,7 @@ def train(inputs, y, win, w, tr, te, seed, coeff):
     for epoch in range(1, max(EPOCHS) + 1):
         model.train()
         for idx in train_idx[torch.randperm(len(tr), device="cuda")].split(384):
-            value = loss(logits(idx), y[idx], win[idx], w[idx], coeff)
+            value = objective(logits(idx), y[idx], None if win is None else win[idx], w[idx], coeff)
             opt.zero_grad(set_to_none=True)
             value.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 1)
@@ -56,7 +56,8 @@ def train(inputs, y, win, w, tr, te, seed, coeff):
             model.eval()
             with torch.no_grad():
                 z = torch.cat([logits(idx) for idx in test_idx.split(512)])
-                result.append(torch.cat([z[:, :3].sigmoid(), z[:, 3:].softmax(1)], 1).cpu().numpy())
+                pred = torch.cat([z[:, :3].sigmoid(), z[:, 3:].softmax(1)], 1) if decode is None else decode(z, coeff)
+                result.append(pred.cpu().numpy())
     return np.stack(result)
 
 
