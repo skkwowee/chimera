@@ -39,3 +39,15 @@ The [subgroup report](development/slices.csv) recomputes round and series weight
 ## Auxiliary training
 
 Run joint15.py for a matched comparison using the same 17-frame encoder, seeds and batches across six loss settings. Compare epoch 12 first. Every setting estimates conditional change. Additional losses predict direction given change, round winner and the five outcomes, separately or together. All training windows enter the batches. Mask change loss when the round ends and direction loss unless a change occurs. Only evaluate heads trained with positive loss weights.
+
+### Joint losses and recombining forecasts
+
+Run checkjoint15.py after joint15.py. The script checks loss masks and reproduces the epoch 12 scores from the [training grid](development/joint.csv). In the [matched conditional change comparison](development/auxiliary.csv), adding direction helped by only 0.000089 Brier in eight of 16 series. Adding all three targets together increased Brier by 0.001412. Averaging the [auxiliary predictions](development/heads.csv) with pool18 worsened each of the nine comparisons against the original pool18 forecast. These results favor keeping separate specialists for this architecture.
+
+Run compose15.py after sequence15.py and replicate15.py. Preserve both ending probabilities and the ratio between the two directions of change in pool18. Reallocate continuing probability between stability and change using a weighted average of the pool18 conditional change probability and the direct GRU. This uses forecasts alone on every window, including those where the round subsequently ends. The script checks normalization, preserved probabilities and exact recovery of the input at zero weight.
+
+In the [five-outcome development comparison](development/compose.csv), the fresh-seed 17-frame GRU at 25% weight lowered Brier by 0.001799 in aggregate and improved 15 of 16 series. At 50% it lowered Brier by 0.002010 and improved 12 series. Full replacement increased Brier by 0.002329. These weights were compared on reused development folds.
+
+### Context weighting
+
+Run focus15.py after replicate15.py. Increase the training weight twofold or fourfold when ten players are active, when at least three are walking, or for the intersection or union of those groups. Preserve total training weight within each fold. Compare epoch 12 against the unweighted-by-context 17-frame replicate using the same seeds.

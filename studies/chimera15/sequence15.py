@@ -70,7 +70,7 @@ GRID = [
 ]
 
 
-def run(grid=GRID, seeds=SEEDS, prefix="seq", table="sequence", transform=None):
+def run(grid=GRID, seeds=SEEDS, prefix="seq", table="sequence", transform=None, reweight=None):
     from coordinate14 import no_map
     from features14 import development
 
@@ -95,14 +95,16 @@ def run(grid=GRID, seeds=SEEDS, prefix="seq", table="sequence", transform=None):
         current = inputs
         if variant:
             name += "-" + variant[0]
-            current = transform(inputs, variant[0])
+            if transform is not None:
+                current = transform(inputs, variant[0])
         w = torch.tensor(round_weights(d) ** exponent, device="cuda", dtype=torch.float32)
         preds = np.full((len(seeds), len(EPOCHS), len(dev)), np.nan)
         for fold in range(8):
             tr, te = partition(d, fold)
             tr = tr[y[tr] < 3]
+            wt = w if reweight is None else reweight(w, tr, h, variant[0])
             for i, seed in enumerate(seeds):
-                preds[i][:, te] = train(current, target, w, tr, te, frames, interact, seed)
+                preds[i][:, te] = train(current, target, wt, tr, te, frames, interact, seed)
             print(name, fold, flush=True)
         assert np.isfinite(preds).all()
         np.save(DEST / f"{name}.npy", preds)
