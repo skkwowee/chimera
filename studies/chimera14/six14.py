@@ -11,7 +11,7 @@ from search14 import TASKS
 from unseen14 import partition
 
 
-def main():
+def load_forecasts():
     d = pd.read_csv(OUT / "rows.csv")
     idx = np.flatnonzero(d.fold >= 0)
     np.testing.assert_array_equal(idx, np.arange(len(idx)))
@@ -30,7 +30,13 @@ def main():
             for model, forecasts in predictions.items():
                 for task, p in forecasts.items():
                     p[te] = z[f"{model}_{task}"]
-    full = report(d.iloc[idx], y, **predictions)
+    return d.iloc[idx], y, predictions
+
+
+def main():
+    d, y, predictions = load_forecasts()
+    idx = np.arange(len(d))
+    full = report(d, y, **predictions)
     gains = full["series"].pivot(index="series", columns="task", values="gain")[TASKS]
     np.testing.assert_allclose(
         gains.mean(), pd.read_csv(HERE / "development/unseen18.csv").set_index("task").loc[TASKS, "gain"]

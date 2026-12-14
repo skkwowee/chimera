@@ -435,3 +435,11 @@ The [261 map-exclusion fits](development/roster_maps.csv) yielded direction Brie
 ### Six-series development sensitivity
 
 Run six14.py after unseen14.py --round 18. For each task, calculate paired mean gains for [all 8,008 subsets of six series](development/six.csv) from the 16 team-excluded development series. The script also checks a six-series call to the reporting code against direct averaging. The smallest win gain was 0.000025. The smallest five-second and conditional direction gains were 0.014444 and 0.004460. These overlapping subsets reuse development outcomes and are not independent trials or estimates of success probability on new series. Positive subset means do not imply a positive lower confidence bound.
+
+### Unfamiliar maps and teams
+
+The [261 fits excluding both the map and teams](development/roster_maps_teams.csv) weaken the case for linking player availability. Direction Brier improved only 0.000203 against rosterSeparate and improved in seven of 16 series. It trailed noMapStrong by 0.000906. Five-second Brier worsened by 0.000306 against rosterSeparate. These are specialist ablations. The selected pool stays unchanged.
+
+### When the forecasts improve
+
+Run clock14.py after unseen14.py --round 18. The [team-excluded development breakdown](development/clock.csv) reproduces the overall scores and compares equal-series, equal-round and equal-window gains. All three measures favor the candidate across all four time ranges for each task. The largest five-second gain comes at 90 seconds and later (0.544107 to 0.457813, all 16 series). Before 30 seconds the gain is 0.013631 and the round winner improves in only nine series. Early direction remains difficult at 0.222572 across 505 eligible observations. Later windows contain a different mix of rounds because only longer rounds reach them. These descriptive comparisons cannot isolate the effect of accumulating context.
