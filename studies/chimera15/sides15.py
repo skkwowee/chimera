@@ -23,7 +23,7 @@ def metrics(frame, y, p):
     )
 
 
-def main(grid=GRID, prefix="", factories=None, seeds=SEEDS, checkpoints=EPOCHS):
+def main(grid=GRID, prefix="", factories=None, seeds=SEEDS, checkpoints=EPOCHS, prepare=None):
     from coordinate14 import no_map
     from features14 import development
     from search14 import target
@@ -51,11 +51,12 @@ def main(grid=GRID, prefix="", factories=None, seeds=SEEDS, checkpoints=EPOCHS):
             for fold in range(8):
                 tr, te = partition(d, fold)
                 tr = tr[truth[tr] >= 0]
+                fitted = current if prepare is None else prepare(current, tr, kind)
                 w = torch.zeros(len(d), device="cuda")
                 wt = round_weights(d.iloc[tr])
                 w[torch.tensor(tr, device="cuda")] = torch.tensor(wt / wt.mean(), device="cuda", dtype=torch.float32)
                 for i, seed in enumerate(seeds):
-                    pred[i][:, te] = train(current, t, w, tr, te, frames, True, seed, checkpoints=checkpoints, **kwargs)
+                    pred[i][:, te] = train(fitted, t, w, tr, te, frames, True, seed, checkpoints=checkpoints, **kwargs)
                 print(name, fold, flush=True)
             assert np.isfinite(pred).all()
             np.save(DEST / f"{name}.npy", pred)

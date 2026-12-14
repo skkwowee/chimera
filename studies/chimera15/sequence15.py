@@ -94,6 +94,7 @@ def run(
     reweight=None,
     factories=None,
     objectives=None,
+    prepare=None,
 ):
     from coordinate14 import no_map
     from features14 import development
@@ -126,10 +127,11 @@ def run(
         for fold in range(8):
             tr, te = partition(d, fold)
             tr = tr[y[tr] < 3]
+            fitted = current if prepare is None else prepare(current, tr, variant[0])
             wt = w if reweight is None else reweight(w, tr, h, variant[0])
             for i, seed in enumerate(seeds):
                 preds[i][:, te] = train(
-                    current,
+                    fitted,
                     target,
                     wt,
                     tr,
