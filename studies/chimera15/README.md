@@ -21,3 +21,11 @@ None of the [168 tree options](development/swing.csv) beat pool18 on Brier. The 
 Run compare15.py after both searches. The [calibration comparison](development/compare.csv) adds fixed offsets to log odds. The blend improved average precision from 0.6025 to 0.6113. At the highest observed recall with at least two-thirds precision, recall rose from 39.95% to 42.03%. This is a retrospective precision-recall curve comparison. It does not provide a threshold for future data. A +0.1 offset on the blend lowered Brier to 0.13253 with unchanged rankings. At 0.5 it caught 47.17% of changes at 64.93% precision. A +0.2 offset on pool18 alone lowered Brier to 0.13370, so calibration accounts for part of the opportunity.
 
 Run replicate15.py to repeat the comparison on the same development data with fresh seeds 315, 415 and 515. Cross 1, 5, 9 and 17 frames with attention enabled or disabled. Compare at epoch 12 before exploring other checkpoints.
+
+## How much does attention help?
+
+Run history15.py after replicate15.py. Across the [fresh-seed grid](development/replicate.csv), the 17-frame attention blend again ranked first on Brier. At [epoch 12](development/history.csv), Brier was 0.13323 versus 0.13673 without attention. The attention variant improved in 14 of 16 series with a [paired gain](development/paired.csv) of 0.00350 (descriptive interval 0.00195 to 0.00540). It also beat the one-frame attention model in 14 series, by 0.00107 on average. The attention layer adds parameters and the same development series were reused. This is evidence for the architecture on these folds, with no direct attribution to individual players.
+
+With fresh seeds, the 17-frame blend caught 43.56% of changes at 66.47% precision above 0.5. At a minimum two-thirds precision on the observed curve, the five-frame blend reached 42.62% recall against 41.21% for 17 frames. The Brier ranking does not maximize recall at that precision.
+
+Run ablate15.py to retrain the 17-frame model with the same three seeds. Compare shuffling the first 16 timestamps jointly across players while keeping the last fixed, switching to player-relative coordinates, and removing specific feature groups by zeroing channels. Keep the full input dimension. These tests retain context in other channels, including summaries that can encode past movement.
