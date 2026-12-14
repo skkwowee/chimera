@@ -48,6 +48,7 @@ def train(
     seed,
     factory=Change,
     objective=nn.functional.binary_cross_entropy_with_logits,
+    checkpoints=EPOCHS,
 ):
     torch.manual_seed(seed)
     model = factory(inputs[1].size(-1), inputs[0].size(-1), frames, interact).cuda()
@@ -59,7 +60,7 @@ def train(
     def logits(idx):
         return model(*(a[idx] for a in inputs))
 
-    for epoch in range(1, max(EPOCHS) + 1):
+    for epoch in range(1, max(checkpoints) + 1):
         model.train()
         for idx in train_idx[torch.randperm(len(tr), device="cuda")].split(384):
             loss = objective(logits(idx), target[idx], weight=w[idx])
@@ -67,7 +68,7 @@ def train(
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
-        if epoch in EPOCHS:
+        if epoch in checkpoints:
             model.eval()
             with torch.no_grad():
                 pred.append(torch.cat([logits(idx).sigmoid() for idx in test_idx.split(512)]).cpu().numpy())

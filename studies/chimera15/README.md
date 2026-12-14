@@ -99,3 +99,11 @@ For ten active players, keeping the original evaluation weights and renormalizin
 ### Player action supervision
 
 Run actions15.py to add five masked per-player training targets for movement, turning, area change, crouching and walking. Compare a zero auxiliary weight with 0.25, 1 and 3, plus separate movement and posture groups at weight 1. Normalize each observation by its number of known action labels. Only continuing training windows contribute. No future behavior or availability indicators enter model inputs. Compare epoch 12 to the matched zero-weight model before exploring checkpoints.
+
+Run checkactions15.py after actions15.py. On 90,042 labeled player observations from 11,776 continuing windows, the [equal-weight action model](development/players.csv) improved on a constant training-fold frequency for all five behaviors in all 16 development series. Walking Brier fell from 0.22290 to 0.15806 and movement from 0.24277 to 0.18442. Each window averages known player labels before round and series weighting. Missing behavior labels are excluded. This comparison includes predictable persistence and does not isolate action starts.
+
+Better behavior forecasts did not reliably improve the forecast of advantage. Against the [matched zero-weight model](development/actions_matched.csv), light supervision lowered change Brier by 0.000361 in aggregate, with eight improved series and an interval spanning zero. Strong supervision increased Brier by 0.001363. See [subgroups](development/actions_groups.csv) and [all checkpoints](development/actions.csv). Four standalone models made no positive calls at epoch three. Their undefined precision is blank, verified against local predictions.
+
+### Generalization to unseen maps and teams
+
+Run transfer15.py to exclude the evaluated map from the training observations in each team-excluded fold. Across 29 fold and map combinations, compare standalone 17-frame attention against one frame and against a 17-frame encoder without attention. Use three seeds and epoch 12, with no pool18 mixing because those earlier fits did not exclude maps. The map geometry is still available to the input feature pipeline.

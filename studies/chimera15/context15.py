@@ -15,7 +15,19 @@ def compare(prefix, expected):
     d, h, _, _ = development()
     pd.testing.assert_frame_equal(frame, d.loc[frame.index, frame.columns], check_dtype=False)
     reference = pd.read_csv(DEST / f"{prefix}.csv").set_index("recipe")
-    assert len(reference) == 1 + 12 * expected and reference.index.is_unique and np.isfinite(reference.to_numpy()).all()
+    assert (
+        len(reference) == 1 + 12 * expected
+        and reference.index.is_unique
+        and np.isfinite(reference.drop(columns="precision").to_numpy()).all()
+    )
+    for key in reference.index[reference.precision.isna()]:
+        from sequence15 import EPOCHS
+
+        name, epoch, fraction = key.rsplit("-", 2)
+        assert float(fraction) == 1 and reference.loc[key, "recall"] == 0
+        raw = np.load(DEST / f"{name}.npy")[:, EPOCHS.index(int(epoch)), valid].mean(0)
+        assert np.isfinite(raw).all() and raw.max() <= 0.5
+    assert reference.precision.dropna().between(0, 1).all()
     control = blend("rep-17-1-1", valid, base)
     models = {"reference": control}
     for path in sorted(DEST.glob(f"{prefix}-17-1-1-*.npy")):
