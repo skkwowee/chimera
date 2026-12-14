@@ -275,3 +275,17 @@ Shuffling earlier teammate assignments had a smaller effect overall (0.000490 ga
 Run check_dimensions14.py, dimensions14.py and score_dimensions14.py. These 240 development fits keep the architecture, supervision, three seeds and eight folds fixed within each task. The five-second model uses five input frames and epoch 12. The direction model uses 17 frames and epoch 8. All variants retain side, availability and shared round context including team resources and prior damage. All remove four shared features derived from three-dimensional travel.
 
 Start with horizontal tracks, add height, then add orientation and posture, then individual health, armor and resources. The full variant also includes velocities, geometry, routes, interactions and trailing activity. Scores compare each step to the preceding step and to horizontal tracks with context. The order matters because these inputs overlap. These diagnostics stay outside model selection.
+
+### Map indicators and coordinate frames
+
+Run score_coordinate14.py after coordinate14.py and local_trees14.py. The [matched development comparisons](development/coordinate.csv) separate changes to the neural network's map inputs from changes to its coordinate frame. Across three architectures and both frames, removing explicit map indicators reduced mean five-second Brier by 0.000574 to 0.001735. Changing to player-relative coordinates had mixed effects. For the direction-focused model without indicators, that change improved five-second Brier by 0.001608 but worsened conditional direction Brier by 0.001312. Both models retain map-dependent route information. The tree comparisons also change the available position summaries.
+
+The [twelfth ranking](development/round12.csv) contains 2,424 task and model combinations. Run rank14.py, calibrate14.py --round 12 and check_report14.py --round 12 to reproduce the [grid](development/calibration12.csv) and [mixtures](development/pool12.json). Run check_refit14.py --round 12 to replay the selected mixtures on development fold zero using only training labels.
+
+| Development forecast | Control Brier | Mixture Brier | Series improved |
+| --- | ---: | ---: | ---: |
+| Round win | 0.153349 | 0.148862 | 11/16 |
+| Five-second outcome | 0.364079 | 0.338803 | 16/16 |
+| Conditional direction | 0.213477 | 0.202249 | 14/16 |
+
+All three scores improved slightly from the previous pass. For conditional direction the gain over pass 11 was just 0.000014. Omitting each development fold from the calibration search raised pass 12 direction Brier to 0.202768, with component rankings still fixed. The development rankings reuse the same series and cannot establish a reliable difference between these mixtures.
