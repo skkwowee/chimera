@@ -67,6 +67,10 @@ from pathlib import Path
 src=Path(sys.argv[1])
 sys.path.insert(0,str(src))
 from reproduce15 import load_forecasts
+from refitfine15 import verify
+from reconcile15 import reconcile
+from checkdistance15 import main as distance_check
+from checklocalfine15 import main as history_check
 from coordinate14 import no_map
 from search14 import target
 from features14 import development

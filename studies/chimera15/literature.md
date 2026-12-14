@@ -106,3 +106,7 @@ Compare training with the joint likelihood of all observed player states against
 ## Confidence by predicted movement
 
 [Gupta and Ramdas, Top-label calibration and multiclass-to-binary reductions](https://arxiv.org/pdf/2107.08353) distinguish overall confidence calibration from calibration conditional on the predicted class. A model could predict common player movements with reliable confidence and have poor calibration for infrequent predictions. Compare the weighted absolute calibration gap across confidence bins before and after splitting by predicted state. Report class frequency, recall and average precision alongside these gaps. Vary the temperature of the conditional movement distribution while keeping each inactivity probability fixed so the team model is unaffected.
+
+## Splitting ambiguous movement labels
+
+[Yan et al., HD-CNN](https://arxiv.org/pdf/1410.0736) use separate levels of classification to distinguish broad groups and fine categories. A replay movement label can combine small and large displacements with little change in route distance. Test an auxiliary classification loss for three-dimensional displacement within that residual class. Compare against a separate classifier per movement class and a single shared classifier. This borrows the idea of a category hierarchy. The auxiliary classifier is discarded at inference.
