@@ -7,7 +7,7 @@ from swing15 import DEST, weights
 from transitions15 import targets
 
 
-def main():
+def compare(models):
     from features14 import development
 
     frame, _, _, valid = data()
@@ -23,10 +23,7 @@ def main():
     a, b = a[same], b[same]
     close = np.abs(route[:, a] - route[:, b]) <= 150
     speed = np.abs(distance[:, a] - distance[:, b]) <= 50
-    models = {}
-    for key in ["transition", "shuffle"]:
-        with np.load(DEST / f"transitions-{key}.npz") as z:
-            models[key] = z["players"][valid, :, 1]
+    first, second = models
     output = []
     for task in ["status", "movement"]:
         t = labels.clip(max=1) if task == "status" else np.where(labels > 0, labels, -1)
@@ -45,7 +42,7 @@ def main():
                 swap = logp[i, u, t[i, v]] + logp[i, v, t[i, u]]
                 hit = (observed > swap) + 0.5 * (observed == swap)
                 scores[name] = np.bincount(i, weights=hit, minlength=len(frame))[keep] / count[keep]
-            gain = (scores["transition"] - scores["shuffle"]) * w
+            gain = (scores[first] - scores[second]) * w
             group = pd.Series(gain).groupby(frame.series.to_numpy()[keep]).sum()
             output.append(
                 dict(
@@ -59,11 +56,23 @@ def main():
                 )
             )
     result = pd.DataFrame(output)
+    return result
+
+
+def main():
+    _, _, _, valid = data()
+    models = {}
+    for key in ["transition", "shuffle"]:
+        with np.load(DEST / f"transitions-{key}.npz") as z:
+            models[key] = z["players"][valid, :, 1]
+    result = compare(models)
     ref = pd.read_csv(DEST / "transitions_players.csv").query("seconds==5")
     for row in result.query("subset=='all'").itertuples():
         task = "active" if row.task == "status" else row.task
         for model in models:
-            np.testing.assert_allclose(getattr(row, model), ref.query("task==@task and recipe==@model").accuracy.item())
+            np.testing.assert_allclose(
+                getattr(row, model), ref[(ref.task == task) & (ref.recipe == model)].accuracy.item()
+            )
     result.to_csv(DEST / "matchedplayers.csv", index=False)
     print(result.round(6).to_string(index=False))
 

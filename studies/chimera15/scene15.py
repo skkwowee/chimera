@@ -74,7 +74,7 @@ def check():
     print("Scene checks passed", flush=True)
 
 
-def main(prefix="scene", modes=MODES, seeds=SEEDS, extra=None):
+def main(prefix="scene", modes=MODES, seeds=SEEDS, extra=None, save_players=False):
     from coordinate14 import no_map
     from features14 import development
 
@@ -96,6 +96,8 @@ def main(prefix="scene", modes=MODES, seeds=SEEDS, extra=None):
         additional = None if extra is None else extra(inputs, h, r, mode)
         states = torch.tensor((shuffled(a) if mode == "shuffle" else a)[:, :, 1], device="cuda")
         pred = np.full((len(seeds), len(dev), 3), np.nan)
+        if save_players:
+            people = np.full((len(seeds), len(dev), 10, 5), np.nan, dtype=np.float32)
         for fold in range(8):
             train, test = partition(d, fold)
             linked = idx[train]
@@ -119,11 +121,23 @@ def main(prefix="scene", modes=MODES, seeds=SEEDS, extra=None):
                         opt.step()
                 model.eval()
                 with torch.no_grad():
-                    pred[i, test] = torch.cat([model(*(a[b] for a in inputs))[0] for b in te.split(512)]).cpu().numpy()
+                    batches = [model(*(a[b] for a in inputs)) for b in te.split(512)]
+                    pred[i, test] = torch.cat([out[0] for out in batches]).cpu().numpy()
+                    if save_players:
+                        people[i, test] = (
+                            torch.cat(
+                                [(prior[:, :, None, None] + logp).logsumexp(1).exp() for _, prior, logp in batches]
+                            )
+                            .cpu()
+                            .numpy()
+                        )
             print(mode, fold, flush=True)
         np.testing.assert_allclose(pred.sum(-1), 1, atol=1e-5)
         assert (pred >= 0).all()
         np.save(DEST / f"{prefix}-{mode}.npy", pred)
+        if save_players:
+            np.testing.assert_allclose(people.sum(-1), 1, atol=1e-6)
+            np.save(DEST / f"{prefix}-players-{mode}.npy", people.mean(0))
         q = pred.mean(0)[valid]
         rows.append(dict(recipe=mode, **score(dev[valid], (labels[valid] != 1).astype(int), q[:, 0] + q[:, 2])))
         pd.DataFrame(rows).to_csv(DEST / f"{prefix}.csv", index=False)

@@ -46,3 +46,7 @@ Compare training with the joint likelihood of all observed player states against
 ## Separating individual movement from relative position
 
 [Graph Neural Networks to Predict Sports Outcomes](https://arxiv.org/pdf/2207.14124) discusses distances to anchor objects and graph representations of relationships between players. In the replay, a strong assignment result could come from proximity alone. Use the shortest current route to any opponent as a matching variable. Then match recent displacement as well. Check whether the model can still assign the two different observed outcomes to their respective players. The matched population is smaller and has different difficulty, so the difference in assignment rates cannot be interpreted as a causal effect of position.
+
+## Ranking the right teammate
+
+[Burges et al., Learning to Rank using Gradient Descent](https://www.cse.iitb.ac.in/~soumen/readings/papers/BurgesSRLDHH2005RankNet.pdf) use a logistic preference model on score differences. We apply the same loss to two assignments of future states to teammates. Sum the two log marginal probabilities under each assignment, then encourage the observed assignment to score higher. Players in a pair share the same score, clock and team context. A separate status-only arm checks whether the movement distinction adds value. The team outcome remains supervised for windows without eligible pairs. Assess both team loss and assignment accuracy because one can improve while the other worsens.
