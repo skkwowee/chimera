@@ -193,3 +193,15 @@ The [specialist comparison](development/integrated.csv) preserves the pool18 end
 ### Predicting round endings
 
 Run ending15.py to estimate the probability of a round ending in the next five seconds from every observation. Compare one and 17 frames with raw, standardized and log-transformed context. At epoch 12, use a quarter share of each specialist and three quarters of the pool18 ending probability. Preserve the original ratio between the two ending classes and the relative probabilities among continuing outcomes. Check both termination and five-outcome Brier before considering other weights or checkpoints.
+
+Run checkend15.py after ending15.py. All six [ending specialists](development/ending.csv) increased [termination loss](development/end_paired.csv) at the fixed comparison. Pool18 underestimated endings by 0.96 percentage points on average. Shifting the ending log odds by +0.2 lowered termination Brier from 0.034759 to 0.034397. The same shift lowered [five-outcome Brier](development/end_impact.csv) from 0.344070 to 0.343500 for the full-share integrated forecast. The +0.3 shift gave a slightly larger mean gain but improved only eight series versus 11 for +0.2.
+
+### Separating calibration from new models
+
+Run candidate15.py after checkend15.py. The [comparison](development/candidate.csv) uses the separate pool18 direction forecast throughout its adjusted variants. The offsets reference shifts ending and change log odds by +0.2 and direction by +0.15. The learned change variant averages the six-seed forecast with the original change probability and shifts by +0.1. The learned direction variant uses the 25% team blend at epoch eight and retains the direction shift.
+
+Brier fell from 0.347158 for the original pool18 five-outcome forecast to 0.345261 using its existing forecasts and offsets. Adding both new models lowered it to 0.343500. Against the offsets reference, 12 series improved and the gain was 0.001761 [0.000344, 0.003186]. The new change model alone accounted for 0.001726 of that gain. All shifts and recipes were explored on development data. The small added value of the direction model for five-outcome Brier is distinct from its performance conditional on a change.
+
+### Early round winner checkpoints
+
+Run earlywin15.py with six fresh seeds. Cross one and 17 frames with full standardization or signed log scaling of accumulated history and learning rates 0.002 or 0.0005. Compare a quarter share at epoch five first, then check sensitivity across the first 12 epochs.

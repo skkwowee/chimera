@@ -23,7 +23,16 @@ def metrics(frame, y, p):
     )
 
 
-def main(grid=GRID, prefix="", factories=None, seeds=SEEDS, checkpoints=EPOCHS, prepare=None, rates=None):
+def main(
+    grid=GRID,
+    prefix="",
+    factories=None,
+    seeds=SEEDS,
+    checkpoints=EPOCHS,
+    prepare=None,
+    rates=None,
+    tasks=("direction", "win"),
+):
     from coordinate14 import no_map
     from features14 import development
     from search14 import target
@@ -36,7 +45,7 @@ def main(grid=GRID, prefix="", factories=None, seeds=SEEDS, checkpoints=EPOCHS, 
     np.testing.assert_array_equal(labels, y[: len(dev)])
     inputs = no_map(d, h, r, "cuda")
     rows = []
-    for task in ["direction", "win"]:
+    for task in tasks:
         truth = target(d, y, task)
         idx = np.flatnonzero(truth[: len(dev)] >= 0)
         frame = dev.iloc[idx]
