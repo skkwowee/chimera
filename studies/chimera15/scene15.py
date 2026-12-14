@@ -111,7 +111,7 @@ def main(prefix="scene", modes=MODES, seeds=SEEDS, extra=None):
                         outputs = model(*(a[batch] for a in inputs))
                         cost = loss(outputs, t[batch], states[batch], objective)
                         if additional is not None:
-                            cost = additional(model, batch, cost, t, states)
+                            cost = additional(model, batch, cost, t, states, outputs)
                         cost = (cost * w[batch]).mean()
                         opt.zero_grad(set_to_none=True)
                         cost.backward()

@@ -23,14 +23,25 @@ def main():
     p = construct(ref)
     models = {k: outcomes(v, y) for k, v in p.items()}
     models["pool18"] = outcomes(ref["endpoint"], y, ref)
+    table = omit(d, y, models)
+    expected = pd.read_csv(DEST / "candidate.csv").query("recipe=='both'").set_index("reference")
+    for name in expected.index:
+        np.testing.assert_allclose(
+            table.query("task=='endpoint' and reference==@name").series_gain, expected.loc[name, "gain"]
+        )
+    table.to_csv(DEST / "robust.csv", index=False)
+    print(table.query("omit=='team' or minimum<=0").round(6).to_string(index=False))
+
+
+def omit(d, y, models, candidate="both", references=("pool18", "offsets")):
     rows = []
     for task, valid in [("endpoint", np.ones(len(y), bool)), ("direction", np.isin(y, [0, 2])), ("change", y < 3)]:
         frame = d[valid].copy()
         teams = frame.pair.str.split("|", regex=False)
         subsets = {k: [(frame[k] != v).to_numpy() for v in frame[k].unique()] for k in ["series", "map", "fold"]}
         subsets["team"] = [teams.map(lambda pair, t=t: t not in pair).to_numpy() for t in sorted(set(teams.explode()))]
-        for name in ["pool18", "offsets"]:
-            gain = (models[name][task] - models["both"][task])[valid]
+        for name in references:
+            gain = (models[name][task] - models[candidate][task])[valid]
             rounds = frame.assign(gain=gain).groupby(["series", "demo", "round"]).gain.mean()
             series = rounds.groupby(level=0).mean()
             np.testing.assert_allclose(weights(frame) @ gain, series.mean())
@@ -53,13 +64,7 @@ def main():
                     )
                 )
     table = pd.DataFrame(rows)
-    expected = pd.read_csv(DEST / "candidate.csv").query("recipe=='both'").set_index("reference")
-    for name in expected.index:
-        np.testing.assert_allclose(
-            table.query("task=='endpoint' and reference==@name").series_gain, expected.loc[name, "gain"]
-        )
-    table.to_csv(DEST / "robust.csv", index=False)
-    print(table.query("omit=='team' or minimum<=0").round(6).to_string(index=False))
+    return table
 
 
 if __name__ == "__main__":

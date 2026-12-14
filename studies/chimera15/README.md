@@ -360,3 +360,15 @@ The six-seed update improved five-outcome loss by 0.000841 versus the earlier fo
 ### Predicting the masked end of a player history
 
 Run prefix15.py followed by sceneblend15.main("prefix"). Predict the final five seconds from the first seven observations of each history using the same scene model. The second forward pass uses no shared context and derives player availability at the earlier cutoff. Compare a duplicated ordinary batch against reduced or equal weight on the earlier task and shuffled teammates. Use the original three seeds and 12 epochs. Keep inference unchanged.
+
+Run checkextra15.py to compare the [prefix models](development/prefix.csv) to both matched controls. The duplicated ordinary batch scored 0.342535 [five-outcome Brier](development/prefix_endpoint.csv). Light prefix supervision scored 0.342562, while equal weight scored 0.343045. All [paired intervals](development/prefix_matched.csv) included zero. See also [change loss](development/prefix_change.csv) and [matched change comparisons](development/prefix_matched_change.csv). These results do not establish a benefit from masked history.
+
+### Refit and sensitivity
+
+Run auditscene15.py after refitscene15.py and both scene grids. The six refitted networks exactly reproduced all 223,128 development class probabilities. Both five-outcome and change Brier improved over pool18, calibration-only offsets and the earlier selected forecast under [every single series, team, map or fold omission](development/sixscene_omit.csv). These checks remove observations from scoring without retraining. They reuse the same folds.
+
+The six-seed model [underpredicted change](development/sixscene_calibration.csv) by 1.00 percentage point on average. Its weighted absolute gap over [ten probability bins](development/sixscene_bins.csv) was 1.19 points, up from 0.98 for the earlier selected forecast. Subgroups retain the original weights renormalized within the subset.
+
+### Agreement between dropout samples
+
+Run consistency15.py and then sceneblend15.main("consistency") and checkextra15.main("consistency"). Use the second block of seeds and the same duplicated batch for every model. Compare no additional loss against unit-weight symmetric KL on three count outcomes, average player state distributions over active players, or both. Keep the fixed 25% change-only update.

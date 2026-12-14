@@ -32,7 +32,7 @@ def extra(inputs, h, r, mode):
     state = torch.tensor(state, device=device, dtype=torch.long)
     target = torch.tensor(target, device=device, dtype=torch.long)
 
-    def compute(model, batch, original, t, states):
+    def compute(model, batch, original, t, states, outputs):
         if mode == "duplicate":
             out = model(*(a[batch] for a in inputs))
             aux = loss(out, t[batch], states[batch], "marginal")
