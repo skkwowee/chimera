@@ -115,3 +115,13 @@ Run mapcontext15.py after transfer15.py to check whether removing absolute posit
 ### Distinguishing action starts from persistence
 
 The [within-team comparison](development/onset.csv) pairs teammates in the same observation who start in the same action state but have different outcomes over five seconds. For teammates initially not walking, the equal-weight model ranked the future walker higher 70.1% of the time. For initially non-crouching pairs the equivalent figure was 62.0%. Both rankings exceeded chance in all 16 series. A tied prediction earns half credit. Scores average eligible comparisons per observation, then by round and series. Only players alive and observable throughout the horizon have these labels. Walking and crouching count if seen at any of the next ten half-second samples.
+
+### Coordinates and generalization
+
+Run checkmap15.py after mapcontext15.py. Under map and team exclusions, [zeroing absolute XYZ](development/mapcontext.csv) lowered the standalone 17-frame Brier from 0.144878 to 0.142939. Thirteen of 16 series improved. With one frame, switching to player-relative features helped nine series and the paired interval included zero.
+
+The [equal-weight mixture](development/matched_maps.csv) of a one-frame player-relative model and a 17-frame model without XYZ scored 0.141326. The corresponding mixture using ordinary coordinates scored 0.143017, a descriptive gain of 0.001691 [0.000378, 0.002941]. Eleven series and [seven of eight maps](development/map_detail.csv) improved, with a regression on Anubis. These combinations were explored after viewing single-model results. Relative inputs still encode geometry and prior context.
+
+### Feeding action forecasts into the change model
+
+Run binding15.py after actions15.py. Project each player's five centered predicted action probabilities into that player's representation before team pooling. Compare direct feedback, detached probabilities that block gradients from the change loss through the action head, and feedback averaged over active teammates. The off control trains the action head but omits feedback. The latent control uses the same projection without behavior labels. These controls share initialization and architecture. Compare epoch 12 first. Synthetic checks cover player order, masking and the gradient path. Only training windows supply action labels.

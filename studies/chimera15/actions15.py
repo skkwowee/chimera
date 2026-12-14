@@ -35,9 +35,9 @@ def action_loss(z, y, start, end):
     return (values * mask).sum((1, 2)) / mask.sum((1, 2)).clamp_min(1)
 
 
-def train(inputs, y, actions, w, tr, te, seed, setting):
+def train(inputs, y, actions, w, tr, te, seed, setting, factory=Actions):
     torch.manual_seed(seed)
-    model = Actions().cuda()
+    model = factory().cuda()
     opt = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=0.03)
     scale, start, end = setting
     tr = torch.tensor(tr, device="cuda")
@@ -67,7 +67,7 @@ def train(inputs, y, actions, w, tr, te, seed, setting):
     return np.stack(pred), player
 
 
-def main():
+def main(grid=GRID, prefix="actions", factories=None):
     from coordinate14 import no_map
     from features14 import ROOT, development
 
@@ -86,20 +86,23 @@ def main():
     p = models["candidate"]["endpoint"][valid].astype(float)
     base = p[:, [0, 2]].sum(1) / p[:, :3].sum(1)
     rows = [dict(recipe="pool18", **score(dev[valid], (labels[valid] != 1).astype(int), base))]
-    for name, setting in GRID.items():
+    player_prefix = "players" if prefix == "actions" else prefix + "players"
+    for name, setting in grid.items():
         pred = np.full((3, len(EPOCHS), len(dev)), np.nan)
         player = np.full((3, len(dev), 10, 5), np.nan, dtype=np.float32)
         for fold in range(8):
             tr, te = partition(d, fold)
             tr = tr[y[tr] < 3]
             for i, seed in enumerate(SEEDS):
-                pred[i][:, te], player[i, te] = train(inputs, *args, tr, te, seed, setting)
+                pred[i][:, te], player[i, te] = train(
+                    inputs, *args, tr, te, seed, setting, Actions if factories is None else factories[name]
+                )
             print(name, fold, flush=True)
         assert np.isfinite(pred).all() and np.isfinite(player).all()
-        key = "actions-17-1-1-" + name
+        key = prefix + "-17-1-1-" + name
         np.save(DEST / f"{key}.npy", pred)
         if setting[0]:
-            np.save(DEST / f"players-{name}.npy", player.mean(0))
+            np.save(DEST / f"{player_prefix}-{name}.npy", player.mean(0))
         for epoch, q in zip(EPOCHS, pred.mean(0)[:, valid], strict=True):
             for f in (1, 0.5):
                 rows.append(
@@ -108,8 +111,8 @@ def main():
                         **score(dev[valid], (labels[valid] != 1).astype(int), f * q + (1 - f) * base),
                     )
                 )
-        pd.DataFrame(rows).to_csv(DEST / "actions.tmp", index=False)
-        (DEST / "actions.tmp").replace(DEST / "actions.csv")
+        pd.DataFrame(rows).to_csv(DEST / f"{prefix}.tmp", index=False)
+        (DEST / f"{prefix}.tmp").replace(DEST / f"{prefix}.csv")
 
 
 if __name__ == "__main__":
