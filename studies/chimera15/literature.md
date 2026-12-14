@@ -54,3 +54,7 @@ Compare training with the joint likelihood of all observed player states against
 ## Direction as a conditional probability
 
 [Ma et al., Entire Space Multi-Task Model](https://arxiv.org/pdf/1804.07931) estimate a conditional event through probabilities of the first event and the joint event, supervised on a wider sample. The analogous replay question is which side benefits, conditional on a change. Both directional event probabilities are defined on every continuing window. Compare extra log loss on changed windows with two binary event losses on all continuing windows. The base three-class likelihood already includes stable windows. This is a test of loss weighting, and the externally observed team outcomes remain available when player labels are missing.
+
+## How much depends on familiar maps?
+
+[Huang et al., Towards Single Source Domain Generalisation in Trajectory Prediction](https://proceedings.mlr.press/v232/huang23a/huang23a.pdf) use a motion prior and learn corrections from scene and social context. The relevant question here is whether local movement and relative context transfer better than absolute coordinates when a map disappears from training. Our experiment keeps relational features and approximate map routes while removing XYZ, then compares a direct change forecast to one derived from ten player states. It does not implement the paper's trajectory prior. Excluding a map also reduces training volume.

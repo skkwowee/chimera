@@ -74,7 +74,7 @@ def check():
     print("Scene checks passed", flush=True)
 
 
-def main(prefix="scene", modes=MODES, seeds=SEEDS, extra=None, save_players=False):
+def main(prefix="scene", modes=MODES, seeds=SEEDS, extra=None, save_players=False, map_transform=None):
     from coordinate14 import no_map
     from features14 import development
 
@@ -85,23 +85,33 @@ def main(prefix="scene", modes=MODES, seeds=SEEDS, extra=None, save_players=Fals
     pd.testing.assert_frame_equal(dev, d.iloc[: len(dev)][dev.columns], check_dtype=False)
     np.testing.assert_array_equal(labels, y[: len(dev)])
     a, idx = targets(d, h, r)
-    inputs = no_map(d, h, r, "cuda")
+    original = no_map(d, h, r, "cuda")
+    if map_transform is None:
+        splits = [(i, None, *partition(d, i)) for i in range(8)]
+    else:
+        from transfer15 import partitions
+
+        splits = list(partitions(d, y))
+    np.testing.assert_array_equal(np.sort(np.concatenate([test for _, _, _, test in splits])), np.arange(len(dev)))
     w = torch.tensor(round_weights(d), device="cuda", dtype=torch.float32)
     t = torch.tensor(y, device="cuda", dtype=torch.long)
 
     valid = labels < 3
     rows = []
     for mode in modes:
-        objective = mode if extra is None else "marginal"
+        inputs = original if map_transform is None else map_transform(original, mode)
+        objective = mode if extra is None and map_transform is None else "marginal"
         additional = None if extra is None else extra(inputs, h, r, mode)
         states = torch.tensor((shuffled(a) if mode == "shuffle" else a)[:, :, 1], device="cuda")
         pred = np.full((len(seeds), len(dev), 3), np.nan)
         if save_players:
             people = np.full((len(seeds), len(dev), 10, 5), np.nan, dtype=np.float32)
-        for fold in range(8):
-            train, test = partition(d, fold)
+        for fold, held_map, train, test in splits:
             linked = idx[train]
-            assert np.isin(linked[linked >= 0], train).all()
+            linked = linked[linked >= 0]
+            assert np.isin(linked, partition(d, fold)[0]).all()
+            if held_map is not None:
+                assert not d.iloc[linked]["map"].eq(held_map).any()
             tr = torch.tensor(train[y[train] < 3], device="cuda")
             te = torch.tensor(test, device="cuda")
             for i, seed in enumerate(seeds):
@@ -131,7 +141,7 @@ def main(prefix="scene", modes=MODES, seeds=SEEDS, extra=None, save_players=Fals
                             .cpu()
                             .numpy()
                         )
-            print(mode, fold, flush=True)
+            print(mode, fold, held_map, flush=True)
         np.testing.assert_allclose(pred.sum(-1), 1, atol=1e-5)
         assert (pred >= 0).all()
         np.save(DEST / f"{prefix}-{mode}.npy", pred)
