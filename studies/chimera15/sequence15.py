@@ -49,10 +49,11 @@ def train(
     factory=Change,
     objective=nn.functional.binary_cross_entropy_with_logits,
     checkpoints=EPOCHS,
+    learning_rate=0.002,
 ):
     torch.manual_seed(seed)
     model = factory(inputs[1].size(-1), inputs[0].size(-1), frames, interact).cuda()
-    opt = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=0.03)
+    opt = torch.optim.AdamW(model.parameters(), lr=learning_rate, weight_decay=0.03)
     train_idx = torch.tensor(tr, device="cuda")
     test_idx = torch.tensor(te, device="cuda")
     pred = []

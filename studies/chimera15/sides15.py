@@ -23,7 +23,7 @@ def metrics(frame, y, p):
     )
 
 
-def main(grid=GRID, prefix="", factories=None, seeds=SEEDS, checkpoints=EPOCHS, prepare=None):
+def main(grid=GRID, prefix="", factories=None, seeds=SEEDS, checkpoints=EPOCHS, prepare=None, rates=None):
     from coordinate14 import no_map
     from features14 import development
     from search14 import target
@@ -47,6 +47,8 @@ def main(grid=GRID, prefix="", factories=None, seeds=SEEDS, checkpoints=EPOCHS, 
             current = inputs if kind == "ordinary" or factories is not None else transform(inputs, kind)
             name = f"{prefix}{task}-{frames}-{kind}"
             kwargs = {} if factories is None else dict(factory=factories[kind])
+            if rates is not None:
+                kwargs["learning_rate"] = rates[kind]
             pred = np.full((len(seeds), len(checkpoints), len(dev)), np.nan)
             for fold in range(8):
                 tr, te = partition(d, fold)
