@@ -300,3 +300,11 @@ Run checkfeatures15.py to verify the [training summary](development/mapfeatures.
 ### Which interactions carry over?
 
 Run maproles15.py with the same seeds and exclusions. Compare removing teammate versus opponent geometry and proximity-weighted activity, removing both groups' geometry, removing route distances and their trailing changes, removing velocity and derived movement summaries, and removing orientation and turning. Masks overlap. Other context, including earlier team travel and player availability, remains visible. Use checkfeatures15.compare("maproles") for the matched comparison.
+
+The [matched comparison](development/maproles_paired.csv) isolates a strong route signal. Removing route distances and their changes increased Brier by 0.010431 across all 16 series. Removing geometry alone increased it by only 0.000230, with an interval spanning zero. Movement removal raised loss by 0.003958 and opponent feature removal by 0.001875, each hurting 14 series. The increase from removing teammate features was 0.000407, with an interval spanning zero. The masks leave redundant information elsewhere, so these results cannot rank the importance of individual players. See [map and seed sensitivity](development/maproles_detail.csv) and [training metrics](development/maproles.csv).
+
+Run roles15.py and then context15.compare("roles", 6) to repeat these removals in the 17-frame model with absolute coordinates under team exclusions. Compare at epoch 12 with the same three seeds and half weight on pool18.
+
+### Local source archive
+
+Run .venv/bin/python studies/chimera15/bundle15.py from the repository root after committing. It writes a revision-specific ZIP in outputs/chimera15 containing the study sources, README, development tables, selected refit dependencies and a SHA-256 manifest. The script verifies the archive and imports the extracted refit in an isolated Python process with local development forecasts. Replays, feature caches, trained parameters and individual forecasts stay outside the archive. Reproduction requires those local development inputs and the existing environment.
