@@ -223,3 +223,13 @@ The same script breaks down the [endpoint improvement over the offsets reference
 ### Coordinate augmentation
 
 Run augment15.py to change the horizontal coordinate system independently for each training observation, consistently across players and time. Rotate or reflect positions, view directions, velocity and team-relative vectors together. Translate active positions only. The rigid variant combines the three changes. The drop control masks absolute XYZ for half the training observations in expectation. All models use the original coordinates at evaluation. Compare against the identity training control at epoch 12. Synthetic tests check distances, vector norms and unchanged route features.
+
+Run geometry15.py after augment15.py. At epoch 12, the identity control reproduced the ordinary model and all five [coordinate changes](development/aug_paired.csv) increased change loss. Combining translation, rotation and reflection increased Brier by 0.001137 with only two improved series. See [all checkpoints](development/aug.csv) and [subgroups](development/aug_groups.csv).
+
+### Where the Nuke improvement occurs
+
+The [fixed-weight breakdown](development/geometry.csv) compares the combined five-outcome model to the offsets reference. Of the 0.001513 net gain contributed by Nuke, 0.000944 came before 30 seconds, 0.001143 with all ten players active and 0.001210 where the shortest opposing route exceeded straight-line distance by less than 500 units. These are overlapping groups and cannot be added. Both height groups improved. Height uses the absolute vertical difference of the closest opposing pair in three dimensions, split at 100 units. Route and straight-line minima can come from different pairs. Clock groups start at 0, 30, 60 and 90 seconds. The breakdown cannot identify which feature caused the gain.
+
+### Relative elevation
+
+Run vertical15.py to compare proximity at two horizontal scales (250 and 1,000 units), separating teammates and opponents. Test decaying weights for similar elevation at a 100-unit scale, complementary weights for different elevations, and separate summaries for higher and lower players. Compare at epoch 12 against the equal-width zero control and horizontal-only proximity. Synthetic checks cover unavailable players, player ordering and invariance to a uniform vertical shift.
