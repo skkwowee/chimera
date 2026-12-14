@@ -1,0 +1,126 @@
+"""Learn shared scene probabilities and derive advantage changes from player states."""
+
+import numpy as np
+import pandas as pd
+import torch
+from counts15 import outcomes
+from sequence15 import Change
+from swing15 import DEST, load_forecasts, partition, round_weights, score
+from torch import nn
+from transitions15 import SEEDS, targets
+
+MODES = ("independent", "marginal", "joint", "jointstatus")
+
+
+class Scene(Change):
+    def __init__(self, mode):
+        super().__init__(76, 55, 17, True)
+        self.mode = mode
+        self.out[-1] = nn.Linear(96, 4)
+        self.states = nn.Sequential(nn.Linear(64, 32), nn.SiLU(), nn.Linear(32, 20))
+        with torch.no_grad():
+            self.states[-1].bias.view(4, 5)[:, 0] -= 1.5
+
+    def readout(self, c, z, valid):
+        mixture = super().readout(c, z, valid).view(-1, 4)
+        logits = self.states(z).reshape(-1, 10, 4, 5).transpose(1, 2)
+        if self.mode == "independent":
+            mixture = mixture[:, :1]
+            logits = logits[:, :1]
+        prior = mixture.log_softmax(1)
+        logp = logits.log_softmax(-1)
+        inactive = logp[..., 0].exp() * valid[:, None, :]
+        q = (prior.exp().unsqueeze(-1) * outcomes(inactive)).sum(1)
+        return q, prior, logp
+
+
+def loss(outputs, y, states, mode):
+    q, prior, logp = outputs
+    primary = -q.gather(1, y[:, None]).flatten().clamp_min(1e-8).log()
+    if mode == "jointstatus":
+        logp = torch.stack((logp[..., 0], logp[..., 1:].logsumexp(-1)), -1)
+        states = states.clamp_max(1)
+    known = states >= 0
+    selected = logp.gather(-1, states.clamp_min(0)[:, None, :, None].expand(-1, prior.size(1), -1, 1)).squeeze(-1)
+    if mode == "marginal":
+        aux = ((prior[:, :, None] + selected).logsumexp(1) * known).sum(-1)
+    else:
+        aux = (prior + (selected * known[:, None, :]).sum(-1)).logsumexp(1)
+    return primary - 0.5 * aux * known.any(1) / known.sum(1).clamp_min(1)
+
+
+def check():
+    torch.manual_seed(15)
+    x = torch.randn(5, 17, 10, 76)
+    c = torch.randn(5, 55)
+    v = torch.rand(5, 10) > 0.3
+    v[:, 0] = True
+    t = torch.randint(0, 5, (5, 10)).masked_fill(~v, -1)
+    t[0] = -1
+    y = torch.arange(5) % 3
+    order = [2, 3, 4, 0, 1, 8, 9, 5, 6, 7]
+    for mode in MODES:
+        model = Scene(mode).eval()
+        out = model(c, x, v)
+        a = loss(out, y, t, mode)
+        b = loss(model(c, x[:, :, order], v[:, order]), y, t[:, order], mode)
+        torch.testing.assert_close(a, b)
+        torch.testing.assert_close(out[0].sum(1), torch.ones(5))
+        torch.testing.assert_close(a[0], -out[0][0, 0].log())
+        a.mean().backward()
+        assert all(torch.isfinite(p.grad).all() for p in model.parameters())
+    print("Scene checks passed", flush=True)
+
+
+def main():
+    from coordinate14 import no_map
+    from features14 import development
+
+    torch.set_num_threads(2)
+    torch.set_float32_matmul_precision("high")
+    d, h, r, y = development()
+    dev, labels, _ = load_forecasts()
+    pd.testing.assert_frame_equal(dev, d.iloc[: len(dev)][dev.columns], check_dtype=False)
+    np.testing.assert_array_equal(labels, y[: len(dev)])
+    a, idx = targets(d, h, r)
+    inputs = no_map(d, h, r, "cuda")
+    w = torch.tensor(round_weights(d), device="cuda", dtype=torch.float32)
+    t = torch.tensor(y, device="cuda", dtype=torch.long)
+    states = torch.tensor(a[:, :, 1], device="cuda")
+    valid = labels < 3
+    rows = []
+    for mode in MODES:
+        pred = np.full((3, len(dev), 3), np.nan)
+        for fold in range(8):
+            train, test = partition(d, fold)
+            linked = idx[train]
+            assert np.isin(linked[linked >= 0], train).all()
+            tr = torch.tensor(train[y[train] < 3], device="cuda")
+            te = torch.tensor(test, device="cuda")
+            for i, seed in enumerate(SEEDS):
+                torch.manual_seed(seed)
+                model = Scene(mode).cuda()
+                opt = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=0.03)
+                for _ in range(12):
+                    for batch in tr[torch.randperm(len(tr), device="cuda")].split(384):
+                        outputs = model(*(a[batch] for a in inputs))
+                        cost = (loss(outputs, t[batch], states[batch], mode) * w[batch]).mean()
+                        opt.zero_grad(set_to_none=True)
+                        cost.backward()
+                        nn.utils.clip_grad_norm_(model.parameters(), 1)
+                        opt.step()
+                model.eval()
+                with torch.no_grad():
+                    pred[i, test] = torch.cat([model(*(a[b] for a in inputs))[0] for b in te.split(512)]).cpu().numpy()
+            print(mode, fold, flush=True)
+        np.testing.assert_allclose(pred.sum(-1), 1, atol=1e-5)
+        assert (pred >= 0).all()
+        np.save(DEST / f"scene-{mode}.npy", pred)
+        q = pred.mean(0)[valid]
+        rows.append(dict(recipe=mode, **score(dev[valid], (labels[valid] != 1).astype(int), q[:, 0] + q[:, 2])))
+        pd.DataFrame(rows).to_csv(DEST / "scene.csv", index=False)
+
+
+if __name__ == "__main__":
+    check()
+    main()
