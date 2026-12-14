@@ -7,7 +7,7 @@ from counts15 import outcomes
 from sequence15 import Change
 from swing15 import DEST, load_forecasts, partition, round_weights, score
 from torch import nn
-from transitions15 import SEEDS, targets
+from transitions15 import SEEDS, shuffled, targets
 
 MODES = ("independent", "marginal", "joint", "jointstatus")
 
@@ -37,12 +37,14 @@ class Scene(Change):
 def loss(outputs, y, states, mode):
     q, prior, logp = outputs
     primary = -q.gather(1, y[:, None]).flatten().clamp_min(1e-8).log()
-    if mode == "jointstatus":
+    if mode == "noaux":
+        return primary
+    if mode in ("jointstatus", "marginalstatus"):
         logp = torch.stack((logp[..., 0], logp[..., 1:].logsumexp(-1)), -1)
         states = states.clamp_max(1)
     known = states >= 0
     selected = logp.gather(-1, states.clamp_min(0)[:, None, :, None].expand(-1, prior.size(1), -1, 1)).squeeze(-1)
-    if mode == "marginal":
+    if mode in ("marginal", "marginalstatus", "shuffle"):
         aux = ((prior[:, :, None] + selected).logsumexp(1) * known).sum(-1)
     else:
         aux = (prior + (selected * known[:, None, :]).sum(-1)).logsumexp(1)
@@ -72,7 +74,7 @@ def check():
     print("Scene checks passed", flush=True)
 
 
-def main():
+def main(prefix="scene", modes=MODES, seeds=SEEDS):
     from coordinate14 import no_map
     from features14 import development
 
@@ -86,18 +88,19 @@ def main():
     inputs = no_map(d, h, r, "cuda")
     w = torch.tensor(round_weights(d), device="cuda", dtype=torch.float32)
     t = torch.tensor(y, device="cuda", dtype=torch.long)
-    states = torch.tensor(a[:, :, 1], device="cuda")
+
     valid = labels < 3
     rows = []
-    for mode in MODES:
-        pred = np.full((3, len(dev), 3), np.nan)
+    for mode in modes:
+        states = torch.tensor((shuffled(a) if mode == "shuffle" else a)[:, :, 1], device="cuda")
+        pred = np.full((len(seeds), len(dev), 3), np.nan)
         for fold in range(8):
             train, test = partition(d, fold)
             linked = idx[train]
             assert np.isin(linked[linked >= 0], train).all()
             tr = torch.tensor(train[y[train] < 3], device="cuda")
             te = torch.tensor(test, device="cuda")
-            for i, seed in enumerate(SEEDS):
+            for i, seed in enumerate(seeds):
                 torch.manual_seed(seed)
                 model = Scene(mode).cuda()
                 opt = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=0.03)
@@ -115,10 +118,10 @@ def main():
             print(mode, fold, flush=True)
         np.testing.assert_allclose(pred.sum(-1), 1, atol=1e-5)
         assert (pred >= 0).all()
-        np.save(DEST / f"scene-{mode}.npy", pred)
+        np.save(DEST / f"{prefix}-{mode}.npy", pred)
         q = pred.mean(0)[valid]
         rows.append(dict(recipe=mode, **score(dev[valid], (labels[valid] != 1).astype(int), q[:, 0] + q[:, 2])))
-        pd.DataFrame(rows).to_csv(DEST / "scene.csv", index=False)
+        pd.DataFrame(rows).to_csv(DEST / f"{prefix}.csv", index=False)
 
 
 if __name__ == "__main__":
