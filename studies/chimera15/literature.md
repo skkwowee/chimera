@@ -58,3 +58,7 @@ Compare training with the joint likelihood of all observed player states against
 ## How much depends on familiar maps?
 
 [Huang et al., Towards Single Source Domain Generalisation in Trajectory Prediction](https://proceedings.mlr.press/v232/huang23a/huang23a.pdf) use a motion prior and learn corrections from scene and social context. The relevant question here is whether local movement and relative context transfer better than absolute coordinates when a map disappears from training. Our experiment keeps relational features and approximate map routes while removing XYZ, then compares a direct change forecast to one derived from ten player states. It does not implement the paper's trajectory prior. Excluding a map also reduces training volume.
+
+## When do team and player objectives disagree?
+
+[Yu et al., Gradient Surgery for Multi-Task Learning](https://arxiv.org/pdf/2001.06782) measure gradient conflict by a negative inner product and remove the component of each conflicting task gradient along the other. In dual15.py the shared parameters are the player embedding, recurrent encoder and attention layer. Compare ordinary joint updates to symmetric projection, one-sided protection of the three-outcome forecast, and stopping the direction gradient at the shared representation. Record gradient cosine before projection. A negative cosine measures local disagreement during optimization. It does not imply worse forecasts without an evaluation on excluded teams.
