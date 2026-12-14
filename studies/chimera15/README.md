@@ -261,3 +261,9 @@ Run geometry15.paired("stage", "shared", 5) to verify the [grid](development/sta
 ### Repeating map transfer
 
 Run maprepeat15.py to compare short and long histories with and without XYZ at epoch 12 using fresh seeds 2215, 2315 and 2415. Recheck the equal mix of ordinary short history and long history without XYZ against each constituent, with the same map and team exclusions. Changing the seeds tests optimization stability on the same development games.
+
+Run checkrepeat15.py after maprepeat15.py, transfer15.py and mapcontext15.py. With the [fresh seeds](development/maprepeat.csv), the mix scored 0.141143 versus 0.142711 for ordinary long history, improving [12 of 16 series](development/maprepeat_paired.csv). Each paired interval against an individual constituent still included zero. The [seed comparison](development/maprepeat_seeds.csv) averages two networks per mixed prediction and one per control.
+
+To control ensemble size, assign three of the six seeds to ordinary short history and the remaining three to XYZ-removed long history. [All 20 allocations](development/maprepeat_equal.csv) scored better than either six-seed constituent, averaging 0.141061 versus 0.141720 and 0.141400. Excluding Nuke, only 7 of 20 beat long history without XYZ. These allocations reuse networks and games. They are a sensitivity check, with no independent replications. The short input still includes derived historical features.
+
+Run mapshort15.py after transfer15.py to complete the missing short-history XYZ ablation with the original seeds. Compare both masked history lengths and their average at equal ensemble size.
