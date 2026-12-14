@@ -1,5 +1,22 @@
 # Chimera 15 · Forecasting changes in advantage
 
+## Selected development forecast
+
+The selected model reads eight seconds of history for each of ten players, exchanges information across players through attention and combines those forecasts with Chimera 14. On 16 development series, [five-outcome Brier loss](development/candidate.csv) fell by 1.05% and accuracy rose from 74.51% to 75.11%. At a 0.5 threshold it detected 46.72% of changes versus 39.95%, with precision falling from 66.65% to 64.92%. Most changes still went undetected.
+
+| Target | Windows | Chimera 14 Brier | Selected Brier |
+| --- | ---: | ---: | ---: |
+| Five outcomes after five seconds | 12,396 | 0.347158 | 0.343500 |
+| Advantage changes given the round continues | 11,780 | 0.134775 | 0.132384 |
+| Direction given a change | 2,450 | 0.209419 | 0.206964 |
+| Round winner, unchanged | 12,396 | 0.152640 | 0.152640 |
+
+Lower loss is better within each row. Calibration alone accounts for roughly half the five-outcome gain. Nuke contributed [most of the remainder](development/map_contribution.csv). The results reflect repeated selection on these games. Independent performance and causal explanations of player decisions remain open questions.
+
+### Reproduce the selected forecast
+
+From the repository root with the existing development features and team-excluded pool18 predictions, create outputs/chimera15 and run .venv/bin/python studies/chimera15/reproduce15.py on CUDA. This refits the two new components across eight folds without running the search grids. Compare outputs/chimera15/refit.csv with [selected.csv](development/selected.csv). The round-winner prediction remains unchanged. With the original grid predictions available, run checkrefit15.py to compare all individual probabilities. The local refit exactly reproduced all 148,752 change and direction probabilities. This verifies computation on the same games.
+
 ## Overnight development protocol
 
 The first target is a change in the difference between surviving player counts over five seconds, conditional on the round continuing. Equal losses on both sides count as stable. Compare against the frozen Chimera 14 pool18 endpoint model after normalizing its three continuing outcomes. This is distinct from predicting which side benefits given a change. Retain the five-outcome, direction and win comparisons when testing joint models. Use spectator observations through the forecast tick only. Association does not establish causality.
