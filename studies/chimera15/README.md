@@ -165,3 +165,9 @@ Run smooth15.py to [average nearby checkpoints](development/smooth.csv) before b
 ### Scaling round context
 
 Run normalize15.py to compare standardizing the final 16 accumulated round features, standardizing all 55 context features, and applying a signed log transform before standardizing the final 16. Statistics use only eligible training observations within each fold. Set constant columns to zero and clip standardized values at six standard deviations. Check epoch 12 first with a half share for change and a quarter share for the two side forecasts. The script tests that perturbing held rows leaves scaled training inputs unchanged.
+
+Run context15.compare("norm", 3), checksides15.compare("norm", 3) and variance15.py. At epoch 12 every scaling variant worsened [change Brier](development/norm_groups.csv) versus the matched unscaled blend. Standardizing all features improved [direction Brier](development/normsides_paired.csv) against pool18 by 0.000625 in ten series with an interval spanning zero. All three round winner blends trailed pool18. See the [change grid](development/norm.csv) and [side grid](development/normsides.csv).
+
+The [seed analysis](development/variance.csv) checks the exact identity between mean individual Brier and ensemble Brier plus the weighted variance of seed predictions. Scaling all features increased the mean standard deviation of direction probabilities across three seeds from 0.0514 to 0.0815. Individual models still improved on average from 0.237923 to 0.231361 Brier. The additional benefit from averaging increased from 0.004192 to 0.009996. This is a gain in the ensemble score despite greater variation across runs.
+
+Run scaledteam15.py to apply the same three scaling variants to the shared team score model with identical seeds and folds. Compare at epoch 12 using checksides15.compare("scaled", 3) and variance15.audit(True).
