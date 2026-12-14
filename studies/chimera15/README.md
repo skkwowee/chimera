@@ -29,3 +29,13 @@ Run history15.py after replicate15.py. Across the [fresh-seed grid](development/
 With fresh seeds, the 17-frame blend caught 43.56% of changes at 66.47% precision above 0.5. At a minimum two-thirds precision on the observed curve, the five-frame blend reached 42.62% recall against 41.21% for 17 frames. The Brier ranking does not maximize recall at that precision.
 
 Run ablate15.py to retrain the 17-frame model with the same three seeds. Compare shuffling the first 16 timestamps jointly across players while keeping the last fixed, switching to player-relative coordinates, and removing specific feature groups by zeroing channels. Keep the full input dimension. These tests retain context in other channels, including summaries that can encode past movement.
+
+## Which inputs matter?
+
+Run slices15.py after ablate15.py. In the [epoch 12 comparisons](development/removal.csv), positive gain favors the modified model over the original 17-frame attention blend. Removing absolute XYZ from the GRU changed Brier by only 0.000019. Removing relational channels increased Brier by 0.00254 and removing social summaries increased it by 0.00155. Removing all engineered player channels after the first 19 increased loss by 0.01189 across all 16 series. The unchanged pool18 component and other context still carry position information. Shuffling earlier timestamps increased loss by 0.00065, but the paired interval included zero. The [checkpoint grid](development/ablate.csv) includes the standalone versions.
+
+The [subgroup report](development/slices.csv) recomputes round and series weights within each slice. Clock bins start at 0, 30, 60 and 90 seconds. Surviving player bins start at 0, 5, 8 and 10. Walking counts cap at three. With all ten players still active, the blend caught only 25.88% of changes at 73.66% precision, up from 21.74% recall for pool18. With three or more walking, recall was 23.93%. Gains were uneven, with slightly higher loss than pool18 at 90 seconds and later and with fewer than five players remaining. Map support ranges from one to eight series. These overlapping slices describe errors and do not identify causes.
+
+## Auxiliary training
+
+Run joint15.py for a matched comparison using the same 17-frame encoder, seeds and batches across six loss settings. Compare epoch 12 first. Every setting estimates conditional change. Additional losses predict direction given change, round winner and the five outcomes, separately or together. All training windows enter the batches. Mask change loss when the round ends and direction loss unless a change occurs. Only evaluate heads trained with positive loss weights.
