@@ -284,3 +284,13 @@ Run checkrepeat15.py after maprepeat15.py, transfer15.py and mapcontext15.py. Wi
 To control ensemble size, assign three of the six seeds to ordinary short history and the remaining three to XYZ-removed long history. [All 20 allocations](development/maprepeat_equal.csv) scored better than either six-seed constituent, averaging 0.141061 versus 0.141720 and 0.141400. Excluding Nuke, only 7 of 20 beat long history without XYZ. These allocations reuse networks and games. They are a sensitivity check, with no independent replications. The short input still includes derived historical features.
 
 Run mapshort15.py after transfer15.py to complete the missing short-history XYZ ablation with the original seeds. Compare both masked history lengths and their average at equal ensemble size.
+
+### When does a longer history help?
+
+Run masked15.py after the map transfer and local experiments. It verifies the [first short-history block](development/mapshort.csv) and compares [six-seed standalone models](development/masked_paired.csv). With both teams and maps excluded, one frame without absolute XYZ scored 0.140785 versus 0.142384 for ordinary 17-frame history. The series interval for the gain spans zero. With just teams excluded, the ordering reversed (0.136107 versus 0.135039). Training set sizes and three of six seeds also differ between protocols.
+
+Across the [20 equal-size allocations](development/masked_equal.csv) that mix short and long histories with XYZ removed, 11 beat the short model under map and team exclusions. All 20 beat it outside Nuke, and none did on Nuke. With team exclusions alone, none of these mixes beat the selected ordinary long history when each was averaged with pool18 and shifted by +0.1 log odds. Keep the selected forecast. The map exclusion experiments never blend with pool18.
+
+### What transfers in a single frame?
+
+Run mapfeatures15.py after transfer15.py and mapshort15.py. Keep the first three map-transfer seeds and remove absolute XYZ throughout. Separately zero trailing summaries, social features, relational inputs, all derived player channels or the final 16 context channels. Use the one-frame XYZ-removed control for feature comparisons. The default full reference in the training log has 17 frames and includes XYZ.
