@@ -107,3 +107,11 @@ Better behavior forecasts did not reliably improve the forecast of advantage. Ag
 ### Generalization to unseen maps and teams
 
 Run transfer15.py to exclude the evaluated map from the training observations in each team-excluded fold. Across 29 fold and map combinations, compare standalone 17-frame attention against one frame and against a 17-frame encoder without attention. Use three seeds and epoch 12, with no pool18 mixing because those earlier fits did not exclude maps. The map geometry is still available to the input feature pipeline.
+
+Run diagnose15.py after transfer15.py and actions15.py. In [the map exclusion test](development/transfer.csv) the single-frame model scored 0.143156 versus 0.144878 for 17 frames. The shorter model improved 11 of 16 series but the paired gain interval of −0.000236 to 0.003738 included zero. The history advantage seen with team exclusions alone did not carry over. [Removing map examples](development/transfer_gap.csv) increased long-history loss by 0.008672, including a 0.013858 increase on Nuke. This test reduces training volume as well as map coverage. One frame still includes historical summaries.
+
+Run mapcontext15.py after transfer15.py to check whether removing absolute positions or using player-relative coordinates improves transfer for the same fold and map combinations.
+
+### Distinguishing action starts from persistence
+
+The [within-team comparison](development/onset.csv) pairs teammates in the same observation who start in the same action state but have different outcomes over five seconds. For teammates initially not walking, the equal-weight model ranked the future walker higher 70.1% of the time. For initially non-crouching pairs the equivalent figure was 62.0%. Both rankings exceeded chance in all 16 series. A tied prediction earns half credit. Scores average eligible comparisons per observation, then by round and series. Only players alive and observable throughout the horizon have these labels. Walking and crouching count if seen at any of the next ten half-second samples.

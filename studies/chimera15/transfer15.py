@@ -24,7 +24,7 @@ def partitions(d, y):
     np.testing.assert_array_equal(sorted(covered), np.flatnonzero(d.fold >= 0))
 
 
-def main():
+def main(settings=SETTINGS, prefix="transfer", transform=None):
     from coordinate14 import no_map
     from features14 import development
 
@@ -39,17 +39,20 @@ def main():
     w = torch.tensor(round_weights(d), dtype=torch.float32, device="cuda")
     splits = list(partitions(d, y))
     forecasts = {}
-    for name, (frames, attention) in SETTINGS.items():
+    for name, (frames, attention) in settings.items():
+        current = inputs if transform is None else transform(inputs, name)
         pred = np.full((len(SEEDS), len(idx)), np.nan)
         for fold, mapname, tr, te in splits:
             for i, seed in enumerate(SEEDS):
-                pred[i, te] = train(inputs, target, w, tr, te, frames, attention, seed, checkpoints=(12,))[0]
+                pred[i, te] = train(current, target, w, tr, te, frames, attention, seed, checkpoints=(12,))[0]
             print(name, fold, mapname, len(tr), len(te), flush=True)
         assert np.isfinite(pred).all()
-        np.save(DEST / f"transfer-{name}.npy", pred)
+        np.save(DEST / f"{prefix}-{name}.npy", pred)
         forecasts[name] = pred.mean(0)[valid]
+    if "full" not in forecasts:
+        forecasts["full"] = np.load(DEST / "transfer-full.npy").mean(0)[valid]
     result = evaluate(d.iloc[valid], (y[valid] != 1).astype(int), forecasts["full"], forecasts)
-    result.to_csv(DEST / "transfer.csv", index=False)
+    result.to_csv(DEST / f"{prefix}.csv", index=False)
     print(result.to_string(index=False))
 
 
