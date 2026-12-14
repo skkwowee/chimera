@@ -1,5 +1,6 @@
 """Development stress test. Drop all training series involving either held team name."""
 
+import argparse
 import hashlib
 import json
 
@@ -27,9 +28,12 @@ def partition(d, fold):
 
 
 def main():
-    dest = OUT / "unseen6"
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--round", type=int, default=6)
+    stage = parser.parse_args().round
+    dest = OUT / f"unseen{stage}"
     dest.mkdir(exist_ok=True)
-    source = (HERE / "development/pool6.json").read_bytes()
+    source = (HERE / f"development/pool{stage}.json").read_bytes()
     key = hashlib.sha256(source).hexdigest()
     specs = json.loads(source)
     d, h, r, y = development()

@@ -1,5 +1,6 @@
 """Decompose five-way development Brier by orthogonal contrasts and score conditional tasks."""
 
+import argparse
 import json
 
 import numpy as np
@@ -27,11 +28,16 @@ def average(d, values):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--round", type=int, default=12)
+    stage = parser.parse_args().round
+    pool = f"pool{stage}"
+    output = "loss_parts.csv" if stage == 12 else f"loss_parts{stage}.csv"
     d = pd.read_csv(OUT / "rows.csv")
     idx = np.flatnonzero(d.fold >= 0)
     np.testing.assert_array_equal(idx, np.arange(len(idx)))
     y = np.load(OUT / "labels.npy")
-    specs = json.loads((HERE / "development/pool12.json").read_text())
+    specs = json.loads((HERE / f"development/{pool}.json").read_text())
     estimates = {}
     for task in ("endpoint", "direction"):
         s = specs[task]
@@ -47,7 +53,7 @@ def main():
     y = y[idx]
     rows = []
     names = ["end", "winner", "swing", "direction"]
-    for name, p in [("frequency", prior), ("route", route), ("pool12", estimates["endpoint"])]:
+    for name, p in [("frequency", prior), ("route", route), (pool, estimates["endpoint"])]:
         np.testing.assert_allclose(p.sum(1), 1, atol=1e-6)
         terms = average(frame, parts(p, y))
         (accuracy,) = average(frame, p.argmax(1) == y)
@@ -67,7 +73,7 @@ def main():
         for k, label, prob in zip(names, branches(y), probs, strict=True):
             take = label >= 0
             for model, v in [(name, prob)] + (
-                [("specialist", estimates["direction"][:, 1])] if k == "direction" and name == "pool12" else []
+                [("specialist", estimates["direction"][:, 1])] if k == "direction" and name == pool else []
             ):
                 brier, acc = average(frame[take], np.column_stack([(v - label) ** 2, (v > 0.5) == label])[take])
                 extra = {}
@@ -80,12 +86,12 @@ def main():
                     )
                 rows.append(dict(model=model, task=k, windows=take.sum(), brier=brier, accuracy=acc, **extra))
     table = pd.DataFrame(rows)
-    for task, model, sub in [("endpoint", "pool12", "five_way"), ("direction", "specialist", "direction")]:
+    for task, model, sub in [("endpoint", pool, "five_way"), ("direction", "specialist", "direction")]:
         np.testing.assert_allclose(
             table.loc[(table.model == model) & (table.task == sub), "brier"].item(), specs[task]["brier"]
         )
     print(table.to_string(index=False))
-    table.to_csv(OUT / "loss_parts.csv", index=False)
+    table.to_csv(OUT / output, index=False)
 
 
 if __name__ == "__main__":

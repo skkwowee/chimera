@@ -1,5 +1,7 @@
 """Evaluate how reallocating swing mass changes the five-way development forecast."""
 
+import argparse
+import hashlib
 import json
 
 import numpy as np
@@ -20,8 +22,8 @@ def redistribute(p, direction, weight):
     return result
 
 
-def original(d, idx):
-    selected = json.loads((HERE / "development/pool6.json").read_text())
+def original(d, idx, stage=6):
+    selected = json.loads((HERE / f"development/pool{stage}.json").read_text())
     result = {}
     for task in ["endpoint", "direction"]:
         spec = selected[task]
@@ -30,10 +32,11 @@ def original(d, idx):
     return result
 
 
-def unseen(d, idx):
+def unseen(d, idx, stage=6):
     result = {task: np.full((len(idx), n), np.nan) for task, n in [("endpoint", 5), ("direction", 2)]}
     for fold in range(8):
-        with np.load(OUT / f"unseen6/fold{fold}.npz") as z:
+        with np.load(OUT / f"unseen{stage}/fold{fold}.npz") as z:
+            assert z["key"].item() == hashlib.sha256((HERE / f"development/pool{stage}.json").read_bytes()).hexdigest()
             np.testing.assert_array_equal(z["te"], np.flatnonzero(d.fold == fold))
             for task in result:
                 result[task][z["te"]] = z["candidate_" + task]
@@ -41,11 +44,14 @@ def unseen(d, idx):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--round", type=int, default=6)
+    stage = parser.parse_args().round
     d = pd.read_csv(OUT / "rows.csv")
     idx = np.flatnonzero(d.fold >= 0)
     y = np.load(OUT / "labels.npy")
     rows = []
-    for sample, forecast in [("ordinary", original(d, idx)), ("exclude_teams", unseen(d, idx))]:
+    for sample, forecast in [("ordinary", original(d, idx, stage)), ("exclude_teams", unseen(d, idx, stage))]:
         for w in [0, 0.25, 0.5, 0.75, 1]:
             p = redistribute(forecast["endpoint"], forecast["direction"], w)
             q = p[:, [0, 2]] / p[:, [0, 2]].sum(1, keepdims=True)
@@ -53,7 +59,12 @@ def main():
             conditional = scoring(d, target(d, y, "direction"), idx, q)
             if w == 0:
                 baseline = full
-                expected = 0.33938229152887345 if sample == "ordinary" else 0.34910687963556963
+                if sample == "ordinary":
+                    expected = json.loads((HERE / f"development/pool{stage}.json").read_text())["endpoint"]["brier"]
+                else:
+                    expected = (
+                        pd.read_csv(OUT / f"unseen{stage}/summary.csv").set_index("task").loc["endpoint", "candidate"]
+                    )
                 np.testing.assert_allclose(baseline.mean(), expected)
             if w == 1:
                 np.testing.assert_allclose(q, forecast["direction"], atol=1e-8)
@@ -69,7 +80,7 @@ def main():
                 )
             )
     table = pd.DataFrame(rows)
-    table.to_csv(OUT / "reconcile6.csv", index=False)
+    table.to_csv(OUT / f"reconcile{stage}.csv", index=False)
     print(table.to_string(index=False))
 
 
