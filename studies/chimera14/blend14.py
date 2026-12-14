@@ -16,6 +16,7 @@ from early14 import STAGES as EARLY_STAGES
 from factor14 import RECIPES as FACTOR
 from factor14 import STAGES as FACTOR_STAGES
 from features14 import HERE, OUT
+from hazard14 import RECIPES as HAZARD
 from history14 import RECIPES as PAST
 from history14 import STAGES as PAST_STAGES
 from horizon14 import RECIPES as HORIZON
@@ -114,6 +115,8 @@ def read(d, idx, name, task):
         folder, stages = "relative", RELATIVE_STAGES
     if kind in TOPOLOGY:
         folder, stages = "topology", PAIR_STAGES
+    if kind in HAZARD:
+        folder, stages = "hazard", PAIR_STAGES
     if kind in ROSTER:
         folder, stages = "roster", PAIR_STAGES
     if kind in SHARED:

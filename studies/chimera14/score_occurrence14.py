@@ -16,7 +16,9 @@ def main():
     group.add_argument("--shared", action="store_true")
     group.add_argument("--topology", action="store_true")
     group.add_argument("--roster", action="store_true")
+    group.add_argument("--hazard", action="store_true")
     args = parser.parse_args()
+    epoch = 8 if args.hazard else 12
     shared = args.shared
     d = pd.read_csv(OUT / "rows.csv")
     idx = np.flatnonzero(d.fold >= 0)
@@ -35,10 +37,12 @@ def main():
         pairs = [("shapeZero", "shape"), ("shared", "shape"), ("sharedBoth", "shapeBoth")]
     if args.roster:
         pairs = [("shared", "rosterAux"), ("rosterAux", "rosterMix"), ("sharedBoth", "rosterBoth")]
+    if args.hazard:
+        pairs = [("rosterSeparate", "rosterBoth"), ("rosterBoth", "rosterSplit"), ("rosterBoth", "rosterHazard")]
     for control, trial in pairs:
         base = {}
         for name in [control, trial]:
-            p = read(d, idx, name + "-e12-n3", "endpoint").astype(float)
+            p = read(d, idx, f"{name}-e{epoch}-n3", "endpoint").astype(float)
             for task, truth in [("endpoint", y), ("swing", change), ("direction", direction)]:
                 take = idx[truth[idx] >= 0]
                 q = p[take]
@@ -69,19 +73,8 @@ def main():
                     )
                 )
     table = pd.DataFrame(rows).drop_duplicates()
-    table.to_csv(
-        OUT
-        / (
-            "roster.csv"
-            if args.roster
-            else "topology.csv"
-            if args.topology
-            else "shared.csv"
-            if shared
-            else "occurrence.csv"
-        ),
-        index=False,
-    )
+    filename = next((k for k, v in vars(args).items() if v), "occurrence")
+    table.to_csv(OUT / f"{filename}.csv", index=False)
     print(table.to_string(index=False))
 
 

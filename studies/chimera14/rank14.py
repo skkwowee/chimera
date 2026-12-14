@@ -13,6 +13,7 @@ from early14 import STAGES as EARLY_STAGES
 from factor14 import RECIPES as FACTOR
 from factor14 import STAGES as FACTOR_STAGES
 from features14 import OUT, ROOT
+from hazard14 import RECIPES as HAZARD
 from history14 import RECIPES as PAST
 from history14 import STAGES as PAST_STAGES
 from horizon14 import RECIPES as HORIZON
@@ -101,6 +102,7 @@ def main():
     rows += neural(d, y, idx, "shared", SHARED, PAIR_STAGES)
     rows += neural(d, y, idx, "topology", TOPOLOGY, PAIR_STAGES)
     rows += neural(d, y, idx, "roster", ROSTER, PAIR_STAGES)
+    rows += neural(d, y, idx, "hazard", HAZARD, PAIR_STAGES)
     results = pd.DataFrame(rows)
     for file in [
         "trees.csv",

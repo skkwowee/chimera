@@ -9,6 +9,7 @@ import condition14
 import coordinate14
 import early14
 import factor14
+import hazard14
 import history14
 import horizon14
 import intent14
@@ -49,6 +50,7 @@ def recipe(name):
     assert seeds == "n3"
     for module, factory in [
         (topology14, topology14.fresh_zero if kind == "shapeZero" else topology14.fresh_inputs),
+        (hazard14, pairnet14.fresh_inputs),
         (roster14, pairnet14.fresh_inputs),
         (shared14, pairnet14.fresh_inputs),
         (pairnet14, pairnet14.fresh_inputs),
@@ -121,7 +123,7 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
     for name in models:
         kind = name.split("-")[0]
         if recipe(name)[1].get("horizon_weight"):
-            builder = roster14.labels if kind in roster14.RECIPES else horizon14.labels
+            builder = roster14.labels if kind in roster14.RECIPES or kind in hazard14.RECIPES else horizon14.labels
             extra[kind] = torch.tensor(builder(d, h, tr), device=device, dtype=torch.float32)
     for builder in [
         joint14.inputs,

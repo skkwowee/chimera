@@ -67,7 +67,9 @@ def context(d, h):
 
 def build(d, h, r, device, *, fresh=False, zero=False):
     path = OUT / "topology.npy"
-    if fresh:
+    if zero:
+        shape = np.zeros((len(d), 5, 10, 24), np.float32)
+    elif fresh:
         shape = context(d, h)
     elif path.exists():
         shape = np.load(path)
@@ -79,8 +81,6 @@ def build(d, h, r, device, *, fresh=False, zero=False):
     edges = distances(d, h, r) if fresh else np.load(OUT / "edges.npy")
     c, x, alive = assemble(d, h, r, device, edges)
     z = torch.as_tensor(shape, device=device)
-    if zero:
-        z = torch.zeros_like(z)
     return c, torch.cat([x[..., :76], z, x[..., 76:]], -1), alive
 
 
