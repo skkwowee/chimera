@@ -386,3 +386,11 @@ In the [matched rank comparison](development/rank_paired.csv), hiding the neares
 ### Assignment supervision
 
 Run assignment15.py then checkassignment15.py after scene15.py. At five seconds, apply an extra pairwise logistic loss with weight 0.25 to the scene model. Compare movement among players remaining active, active status only, all distinct states, and no extra loss. Average eligible teammate pairs within windows. Windows with no such pairs receive zero ranking loss. Keep the original three seeds and 25% change-only update. Compare the control to the earlier marginal scene model before analyzing correct assignments on all eligible pairs and the route and displacement subsets.
+
+[Ranking movement assignments](development/assignment_players.csv) raised five-second movement assignment accuracy from 73.88% to 74.32%, with gains in 14 series. Ranking availability raised correct status assignment from 79.68% to 80.97%. None of the three variants beat the unmodified scene model on [five-outcome Brier](development/assignment_matched.csv). Keep the unmodified model. See [training results](development/assignment.csv), [change](development/assignment_change.csv), [endpoint](development/assignment_endpoint.csv) and [matched change comparisons](development/assignment_matched_change.csv).
+
+### Missing follow-up and change direction
+
+Run linkage15.py. Of 2,450 observed changes, 91 lacked a linked player observation five seconds later. The weighted T-favorable fraction was 14.47% in this subset versus 45.81% among linked changes. The [direction loss breakdown](development/linkage.csv) shows the standalone scene model trails the leading forecast by 0.01405 overall. Only about 0.00127 of that gap comes from the unlinked subset. Missing follow-up is informative, but most of the loss gap arises on linked examples. This is a retrospective analysis only.
+
+Run conditional15.py and then checkconditional15.py. Starting from the first three-seed marginal scene model, add conditional direction log loss at unit or triple weight, binary log losses for both directional events, or the equal average of the two unit-weight objectives. Compare conditional direction alone and mixed at 25% with the leading direction forecast, holding change and ending probabilities fixed. The separate change-only comparison keeps the earlier 25% update protocol.

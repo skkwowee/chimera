@@ -50,3 +50,7 @@ Compare training with the joint likelihood of all observed player states against
 ## Ranking the right teammate
 
 [Burges et al., Learning to Rank using Gradient Descent](https://www.cse.iitb.ac.in/~soumen/readings/papers/BurgesSRLDHH2005RankNet.pdf) use a logistic preference model on score differences. We apply the same loss to two assignments of future states to teammates. Sum the two log marginal probabilities under each assignment, then encourage the observed assignment to score higher. Players in a pair share the same score, clock and team context. A separate status-only arm checks whether the movement distinction adds value. The team outcome remains supervised for windows without eligible pairs. Assess both team loss and assignment accuracy because one can improve while the other worsens.
+
+## Direction as a conditional probability
+
+[Ma et al., Entire Space Multi-Task Model](https://arxiv.org/pdf/1804.07931) estimate a conditional event through probabilities of the first event and the joint event, supervised on a wider sample. The analogous replay question is which side benefits, conditional on a change. Both directional event probabilities are defined on every continuing window. Compare extra log loss on changed windows with two binary event losses on all continuing windows. The base three-class likelihood already includes stable windows. This is a test of loss weighting, and the externally observed team outcomes remain available when player labels are missing.
