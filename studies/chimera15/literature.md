@@ -102,3 +102,7 @@ Compare training with the joint likelihood of all observed player states against
 ## Keeping player and team estimates consistent
 
 [Efficient probabilistic reconciliation of forecasts for real-valued and count time series](https://arxiv.org/pdf/2210.02286) uses conditioning to reconcile related forecasts with aggregation constraints. Our ten binary activity indicators permit exact enumeration of 1,024 patterns. Start with independent player probabilities and rescale the patterns in each change direction to sum to that direction's forecast probability. Preserve the relative movement probabilities for each player given continued activity. This lets a separate assignment model specialize in individual forecasts without changing the selected advantage probabilities. Only model estimates supply the constraints.
+
+## Confidence by predicted movement
+
+[Gupta and Ramdas, Top-label calibration and multiclass-to-binary reductions](https://arxiv.org/pdf/2107.08353) distinguish overall confidence calibration from calibration conditional on the predicted class. A model could predict common player movements with reliable confidence and have poor calibration for infrequent predictions. Compare the weighted absolute calibration gap across confidence bins before and after splitting by predicted state. Report class frequency, recall and average precision alongside these gaps. Vary the temperature of the conditional movement distribution while keeping each inactivity probability fixed so the team model is unaffected.
