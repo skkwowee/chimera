@@ -22,6 +22,7 @@ import proper14
 import relative14
 import rhythm14
 import rhythm_trees14
+import roster14
 import search14
 import shared14
 import social14
@@ -48,6 +49,7 @@ def recipe(name):
     assert seeds == "n3"
     for module, factory in [
         (topology14, topology14.fresh_zero if kind == "shapeZero" else topology14.fresh_inputs),
+        (roster14, pairnet14.fresh_inputs),
         (shared14, pairnet14.fresh_inputs),
         (pairnet14, pairnet14.fresh_inputs),
         (occurrence14, pairnet14.fresh_inputs),
@@ -115,9 +117,12 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
     models = sorted({name for spec in specs.values() for name in spec["neural"]})
     neural = {}
     swing = joint14.direction_weights(d, y, device)
-    extra = None
-    if any(recipe(name)[1].get("horizon_weight") for name in models):
-        extra = torch.tensor(horizon14.labels(d, h, tr), device=device, dtype=torch.float32)
+    extra = {}
+    for name in models:
+        kind = name.split("-")[0]
+        if recipe(name)[1].get("horizon_weight"):
+            builder = roster14.labels if kind in roster14.RECIPES else horizon14.labels
+            extra[kind] = torch.tensor(builder(d, h, tr), device=device, dtype=torch.float32)
     for builder in [
         joint14.inputs,
         social14.social_inputs,
@@ -145,7 +150,7 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
                     features=features,
                     targets=targets,
                     stages=stages,
-                    horizon_labels=extra,
+                    horizon_labels=extra.get(name.split("-")[0]),
                     swing_weights=swing,
                     **config,
                 )[-1]

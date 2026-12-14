@@ -32,6 +32,7 @@ from relative14 import RECIPES as RELATIVE
 from relative14 import STAGES as RELATIVE_STAGES
 from rhythm14 import RECIPES as RHYTHM
 from rhythm14 import STAGES as RHYTHM_STAGES
+from roster14 import RECIPES as ROSTER
 from search14 import (
     ACTIVITY_TREES,
     BRANCH_TREES,
@@ -113,6 +114,8 @@ def read(d, idx, name, task):
         folder, stages = "relative", RELATIVE_STAGES
     if kind in TOPOLOGY:
         folder, stages = "topology", PAIR_STAGES
+    if kind in ROSTER:
+        folder, stages = "roster", PAIR_STAGES
     if kind in SHARED:
         folder, stages = "shared", PAIR_STAGES
     if kind in PAIRNET:

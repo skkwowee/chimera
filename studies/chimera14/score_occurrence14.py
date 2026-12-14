@@ -15,6 +15,7 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--shared", action="store_true")
     group.add_argument("--topology", action="store_true")
+    group.add_argument("--roster", action="store_true")
     args = parser.parse_args()
     shared = args.shared
     d = pd.read_csv(OUT / "rows.csv")
@@ -32,6 +33,8 @@ def main():
         pairs = [("unlinked", "shared"), ("pairCurrent", "shared"), ("changeBoth", "sharedBoth")]
     if args.topology:
         pairs = [("shapeZero", "shape"), ("shared", "shape"), ("sharedBoth", "shapeBoth")]
+    if args.roster:
+        pairs = [("shared", "rosterAux"), ("rosterAux", "rosterMix"), ("sharedBoth", "rosterBoth")]
     for control, trial in pairs:
         base = {}
         for name in [control, trial]:
@@ -66,7 +69,19 @@ def main():
                     )
                 )
     table = pd.DataFrame(rows).drop_duplicates()
-    table.to_csv(OUT / ("topology.csv" if args.topology else "shared.csv" if shared else "occurrence.csv"), index=False)
+    table.to_csv(
+        OUT
+        / (
+            "roster.csv"
+            if args.roster
+            else "topology.csv"
+            if args.topology
+            else "shared.csv"
+            if shared
+            else "occurrence.csv"
+        ),
+        index=False,
+    )
     print(table.to_string(index=False))
 
 
