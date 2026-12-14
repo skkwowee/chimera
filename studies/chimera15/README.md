@@ -255,3 +255,9 @@ Run checkmapaug15.py to verify the [four training variants](development/mapaug.c
 ### Shared training with roster-specific adjustments
 
 Run stage15.py. All windows from continuing rounds contribute to a shared history encoder and change forecast. Add a zero-initialized linear adjustment to the logit based on the current roster. Compare all ten active versus fewer, 1–4 versus 5–7 versus 8–10 active, equal versus unequal sides, and the latter two combined. Use the shared-only control at epoch 12 with a 50% pool18 blend.
+
+Run geometry15.paired("stage", "shared", 5) to verify the [grid](development/stage.csv) and generate [paired results](development/stage_paired.csv) and [subgroups](development/stage_groups.csv). Shared-only forecasts exactly reproduced the previous three-seed control across all six checkpoints. All four adjustments raised Brier, by 0.000129 to 0.000469 overall. Joint adjustments by count and balance had the largest loss increase.
+
+### Repeating map transfer
+
+Run maprepeat15.py to compare short and long histories with and without XYZ at epoch 12 using fresh seeds 2215, 2315 and 2415. Recheck the equal mix of ordinary short history and long history without XYZ against each constituent, with the same map and team exclusions. Changing the seeds tests optimization stability on the same development games.

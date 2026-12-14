@@ -24,7 +24,7 @@ def partitions(d, y):
     np.testing.assert_array_equal(sorted(covered), np.flatnonzero(d.fold >= 0))
 
 
-def main(settings=SETTINGS, prefix="transfer", transform=None, factories=None):
+def main(settings=SETTINGS, prefix="transfer", transform=None, factories=None, seeds=SEEDS):
     from coordinate14 import no_map
     from features14 import development
 
@@ -41,9 +41,9 @@ def main(settings=SETTINGS, prefix="transfer", transform=None, factories=None):
     forecasts = {}
     for name, (frames, attention) in settings.items():
         current = inputs if transform is None else transform(inputs, name)
-        pred = np.full((len(SEEDS), len(idx)), np.nan)
+        pred = np.full((len(seeds), len(idx)), np.nan)
         for fold, mapname, tr, te in splits:
-            for i, seed in enumerate(SEEDS):
+            for i, seed in enumerate(seeds):
                 pred[i, te] = train(
                     current,
                     target,
