@@ -27,6 +27,7 @@ import shared14
 import social14
 import sync_trees14
 import teammate14
+import topology14
 import torch
 import tune14
 from activity_trees14 import extend
@@ -46,6 +47,7 @@ def recipe(name):
     kind, epoch, seeds = name.split("-")
     assert seeds == "n3"
     for module, factory in [
+        (topology14, topology14.fresh_zero if kind == "shapeZero" else topology14.fresh_inputs),
         (shared14, pairnet14.fresh_inputs),
         (pairnet14, pairnet14.fresh_inputs),
         (occurrence14, pairnet14.fresh_inputs),
@@ -125,6 +127,8 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
         relative14.relative_inputs,
         coordinate14.no_map,
         coordinate14.local_map,
+        topology14.fresh_inputs,
+        topology14.fresh_zero,
         pairnet14.fresh_inputs,
     ]:
         names = [name for name in models if recipe(name)[0] is builder]

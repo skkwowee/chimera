@@ -31,7 +31,7 @@ def assemble(d, h, r, device, edges):
 
 class PairNet(Joint):
     def __init__(self, kind, width, context_size, horizons=False, *, current=False):
-        assert width == 81
+        assert width >= 81
         super().__init__(kind, width - 5 + 24, context_size, horizons)
         self.current = current
         self.partner = nn.Sequential(nn.Linear(5 * WIDTH, 32), nn.SiLU(), nn.Linear(32, 12), nn.SiLU())
@@ -44,7 +44,7 @@ class PairNet(Joint):
         delta = (other[..., :3] - self_view[..., :3]) * x.new_tensor([2.0, 2.0, 0.6])
         dist = delta.norm(dim=-1)
         bearing = delta / dist[..., None].clamp_min(0.01)
-        route = x[..., 76:].reshape(batch, 5, 2, 5, 5).clamp_max(3)
+        route = x[..., -5:].reshape(batch, 5, 2, 5, 5).clamp_max(3)
         z = torch.stack(
             [
                 route,
@@ -77,7 +77,7 @@ class PairNet(Joint):
         msg = self.messages(x, alive)
         # Inject at the last recurrent step only.
         padded = torch.nn.functional.pad(msg[:, None], (0, 0, 0, 0, 4, 0))
-        return super().forward(c, torch.cat([x[..., :76], padded], -1), alive)
+        return super().forward(c, torch.cat([x[..., :-5], padded], -1), alive)
 
 
 def snapshot(*args, **kwargs):

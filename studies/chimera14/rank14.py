@@ -35,6 +35,7 @@ from social14 import RECIPES as SOCIAL
 from social14 import STAGES as SOCIAL_STAGES
 from teammate14 import RECIPES as TEAMMATE
 from teammate14 import STAGES as TEAMMATE_STAGES
+from topology14 import RECIPES as TOPOLOGY
 from tune14 import RECIPES
 from tune14 import STAGES as TUNE_STAGES
 
@@ -97,6 +98,7 @@ def main():
     rows += neural(d, y, idx, "pairnet", PAIRNET, PAIR_STAGES)
     rows += neural(d, y, idx, "occurrence", OCCURRENCE, PAIR_STAGES)
     rows += neural(d, y, idx, "shared", SHARED, PAIR_STAGES)
+    rows += neural(d, y, idx, "topology", TOPOLOGY, PAIR_STAGES)
     results = pd.DataFrame(rows)
     for file in [
         "trees.csv",

@@ -357,3 +357,15 @@ Run stability14.py --round 13 to omit each fold in turn from both model ranking 
 ### Relating teammates through a shared opponent
 
 Run check_shared14.py and shared14.py after edges14.py. At each current opposing pair, the shared model combines its embedding with the other active teammates' average embedding for that same opponent. The unlinked control averages the other teammates' information over all active opponents. Both use learned pooling weights and the same number of parameters. A third variant adds the two conditional losses. Run score_occurrence14.py --shared to compare the models at epoch 12. The primary comparison is shared against unlinked on five-second Brier.
+
+### Fourteenth development pass
+
+The [72 shared-opponent fits](development/shared.csv) gave five-second Brier of 0.342855 for the aligned network and 0.342975 for the unlinked control. Only seven of 16 series improved. Both beat the earlier pairCurrent network on average, so the specific role of sharing information about the same opponent remains unclear.
+
+Run rank14.py after shared14.py to reproduce the [2,520 scores](development/round14.csv). Run calibrate14.py --round 14 for the [grid](development/calibration14.csv) and [mixtures](development/pool14.json), then check_report14.py --round 14 and loss_parts14.py --round 14 for the [breakdown](development/loss_parts14.csv). The five-second mixture improved to 0.337824. Conditional swing Brier fell to 0.130653, with 44.1% recall and 68.9% precision at 0.5. The win mixture scored 0.148948 and the direction specialist remained unchanged.
+
+### Local map shape
+
+Run check_topology14.py and topology14.py after edges14.py. For each player's recent positions, describe nearby navigation-area centers within 250, 600 and 1,200 map units. The 24 features measure the number and fraction of nearby centers reachable within the same path budget, relative centroid offsets, vertical variation, horizontal spread along two principal axes and average excess route length. Mask inactive slots and positions at least 180 units from the nearest center. The features are invariant to horizontal rotation and translation. Center density depends on mesh resolution and does not directly measure available space or visibility.
+
+Run score_occurrence14.py --topology. Compare shape against shapeZero at epoch 12 for the primary five-second test. Both share the expanded architecture and initialization, with the new features zeroed in the control. Also compare against the original shared networks with and without extra conditional losses.

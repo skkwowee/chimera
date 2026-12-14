@@ -49,6 +49,7 @@ from social14 import RECIPES as SOCIAL
 from social14 import STAGES as SOCIAL_STAGES
 from teammate14 import RECIPES as TEAMMATE
 from teammate14 import STAGES as TEAMMATE_STAGES
+from topology14 import RECIPES as TOPOLOGY
 from tune14 import RECIPES
 from tune14 import STAGES as TUNE_STAGES
 
@@ -110,6 +111,8 @@ def read(d, idx, name, task):
         folder, stages = "proper", PROPER_STAGES
     if kind in RELATIVE:
         folder, stages = "relative", RELATIVE_STAGES
+    if kind in TOPOLOGY:
+        folder, stages = "topology", PAIR_STAGES
     if kind in SHARED:
         folder, stages = "shared", PAIR_STAGES
     if kind in PAIRNET:

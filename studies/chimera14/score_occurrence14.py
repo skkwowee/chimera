@@ -12,8 +12,11 @@ from search14 import branches, scoring
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--shared", action="store_true")
-    shared = parser.parse_args().shared
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--shared", action="store_true")
+    group.add_argument("--topology", action="store_true")
+    args = parser.parse_args()
+    shared = args.shared
     d = pd.read_csv(OUT / "rows.csv")
     idx = np.flatnonzero(d.fold >= 0)
     np.testing.assert_array_equal(idx, np.arange(len(idx)))
@@ -27,6 +30,8 @@ def main():
     ]
     if shared:
         pairs = [("unlinked", "shared"), ("pairCurrent", "shared"), ("changeBoth", "sharedBoth")]
+    if args.topology:
+        pairs = [("shapeZero", "shape"), ("shared", "shape"), ("sharedBoth", "shapeBoth")]
     for control, trial in pairs:
         base = {}
         for name in [control, trial]:
@@ -61,7 +66,7 @@ def main():
                     )
                 )
     table = pd.DataFrame(rows).drop_duplicates()
-    table.to_csv(OUT / ("shared.csv" if shared else "occurrence.csv"), index=False)
+    table.to_csv(OUT / ("topology.csv" if args.topology else "shared.csv" if shared else "occurrence.csv"), index=False)
     print(table.to_string(index=False))
 
 
