@@ -142,6 +142,22 @@ def masked_loss(logits, labels):
     return (scores * valid).sum() / valid.sum().clamp_min(1)
 
 
+def direction_weights(d, y, device):
+    # Each eligible round gets unit mass across its ongoing swing windows.
+    keys = ["series", "demo", "round"]
+    mask = np.isin(y, [0, 2])
+    counts = d.loc[mask].groupby(keys).series.transform("size")
+    w = np.zeros(len(y), dtype=np.float32)
+    w[mask] = 1 / counts.to_numpy()
+    return torch.tensor(w, device=device)
+
+
+def quadratic_loss(logits, win, y):
+    binary = (logits[:, 0].sigmoid() - win).square()
+    multi = (logits[:, 1:].softmax(1) - F.one_hot(y, 5)).square().sum(1)
+    return binary, multi
+
+
 def fit(
     kind,
     seed,
@@ -162,6 +178,9 @@ def fit(
     action_output=None,
     horizon_weight=0.0,
     horizon_labels=None,
+    quadratic=0.0,
+    equal_direction=False,
+    swing_weights=None,
 ):
     c, x, alive = features
     if frames is not None:
@@ -186,6 +205,10 @@ def fit(
             w = weights[ix].pow(exponent) if exponent else 1.0
             loss = F.binary_cross_entropy_with_logits(logits[:, 0], win[ix], reduction="none")
             ce = F.cross_entropy(logits[:, 1:], y[ix], reduction="none")
+            if quadratic:
+                bw, be = quadratic_loss(logits, win[ix], y[ix])
+                loss = torch.lerp(loss, 2 * bw, quadratic)
+                ce = torch.lerp(ce, 2 * be, quadratic)
             loss = ((win_weight * loss + ce) * w).mean()
             if aux is not None:
                 if horizon_weight:
@@ -203,7 +226,14 @@ def fit(
                 direction = F.binary_cross_entropy_with_logits(
                     logits[:, 3] - logits[:, 1], (y[ix] == 2).float(), reduction="none"
                 )
-                loss = loss + direction_weight * (mask * direction).sum() / mask.sum().clamp_min(1)
+                if quadratic:
+                    b = ((logits[:, 3] - logits[:, 1]).sigmoid() - (y[ix] == 2).float()).square()
+                    direction = torch.lerp(direction, 2 * b, quadratic)
+                if equal_direction:
+                    sw = swing_weights[ix]
+                    loss = loss + direction_weight * (sw * direction).sum() / sw.sum().clamp_min(1e-6)
+                else:
+                    loss = loss + direction_weight * (mask * direction).sum() / mask.sum().clamp_min(1)
             opt.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -246,6 +276,7 @@ def main(recipes=None, folder="joint", stages=STAGES, builder=inputs, extra_labe
         if extra_labels is None
         else torch.tensor(extra_labels(d, h, np.arange(len(d))), device=device, dtype=torch.float32)
     )
+    swing = direction_weights(d, y, device) if any(cfg.get("equal_direction") for cfg in recipes.values()) else None
     dest = OUT / folder
     dest.mkdir(exist_ok=True)
     print(device, len(d), flush=True)
@@ -265,6 +296,7 @@ def main(recipes=None, folder="joint", stages=STAGES, builder=inputs, extra_labe
                     targets=targets,
                     stages=stages,
                     horizon_labels=extra,
+                    swing_weights=swing,
                     **config,
                 )
                 assert np.isfinite(p).all()

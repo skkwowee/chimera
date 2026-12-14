@@ -14,6 +14,7 @@ import intent14
 import joint14
 import numpy as np
 import pandas as pd
+import proper14
 import rhythm14
 import rhythm_trees14
 import search14
@@ -39,6 +40,7 @@ def recipe(name):
     kind, epoch, seeds = name.split("-")
     assert seeds == "n3"
     for module, factory in [
+        (proper14, activity14.activity_inputs),
         (rhythm14, rhythm14.rhythm_inputs),
         (horizon14, activity14.activity_inputs),
         (early14, activity14.activity_inputs),
@@ -99,6 +101,7 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
     base = controls(d, h, r, device, train_idx, test_idx, targets)
     models = sorted({name for spec in specs.values() for name in spec["neural"]})
     neural = {}
+    swing = joint14.direction_weights(d, y, device)
     extra = None
     if any(recipe(name)[1].get("horizon_weight") for name in models):
         extra = torch.tensor(horizon14.labels(d, h, tr), device=device, dtype=torch.float32)
@@ -124,6 +127,7 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
                     targets=targets,
                     stages=stages,
                     horizon_labels=extra,
+                    swing_weights=swing,
                     **config,
                 )[-1]
                 for seed in joint14.SEEDS

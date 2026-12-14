@@ -21,6 +21,8 @@ from horizon14 import STAGES as HORIZON_STAGES
 from intent14 import RECIPES as INTENT
 from intent14 import STAGES as INTENT_STAGES
 from joint14 import SEEDS, STAGES
+from proper14 import RECIPES as PROPER
+from proper14 import STAGES as PROPER_STAGES
 from rhythm14 import RECIPES as RHYTHM
 from rhythm14 import STAGES as RHYTHM_STAGES
 from search14 import ACTIVITY_TREES, BRANCH_TREES, HISTORY, RHYTHM_TREES, SYNC_TREES, TASKS, scoring, target
@@ -84,6 +86,8 @@ def read(d, idx, name, task):
         folder, stages = "horizon", HORIZON_STAGES
     if kind in RHYTHM:
         folder, stages = "rhythm", RHYTHM_STAGES
+    if kind in PROPER:
+        folder, stages = "proper", PROPER_STAGES
     pred = np.full((len(SEEDS), len(idx), 6), np.nan, dtype=np.float32)
     for i, seed in enumerate(SEEDS):
         for fold in range(8):
