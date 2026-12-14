@@ -249,3 +249,9 @@ Run checkopening15.py to reproduce [the fixed comparison](development/opening_pa
 ### Coordinate augmentation on unseen maps
 
 Run mapaug15.py after transfer15.py. Fit four 17-frame variants with the same team and map exclusions and seeds as the unaugmented model. Compare standalone forecasts at epoch 12 to avoid introducing map examples through the pool18 blend.
+
+Run checkmapaug15.py to verify the [four training variants](development/mapaug.csv) and compute [paired comparisons](development/mapaug_paired.csv). None individually beat removing absolute XYZ (0.142939). Their equal average scored 0.142508, with the paired gain interval spanning zero. Averaging the ordinary one-frame and XYZ-removed 17-frame models scored 0.141996. That ordering reversed [outside Nuke](development/mapaug_detail.csv), where the augmentation average scored 0.139528 versus 0.139867. Subsets retain the original weights renormalized within each subset. Ensemble sizes differ, and these are exploratory comparisons on development games.
+
+### Shared training with roster-specific adjustments
+
+Run stage15.py. All windows from continuing rounds contribute to a shared history encoder and change forecast. Add a zero-initialized linear adjustment to the logit based on the current roster. Compare all ten active versus fewer, 1–4 versus 5–7 versus 8–10 active, equal versus unequal sides, and the latter two combined. Use the shared-only control at epoch 12 with a 50% pool18 blend.
