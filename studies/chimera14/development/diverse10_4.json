@@ -1,0 +1,41 @@
+{
+  "win": {
+    "neural": [
+      "activityNow-e2-n3",
+      "poolSwing-e5-n3",
+      "earlyFull-e2-n3"
+    ],
+    "trees": [
+      "tree-group-7-100"
+    ],
+    "share": 0.75,
+    "power": 1.0,
+    "brier": 0.14892590625551708
+  },
+  "endpoint": {
+    "neural": [
+      "rankPool-e12-n3",
+      "condition-e20-n3"
+    ],
+    "trees": [
+      "tree-priorW-15-100",
+      "tree-branchSyncW-15-180"
+    ],
+    "share": 0.5,
+    "power": 1.0,
+    "brier": 0.33869082963656816
+  },
+  "direction": {
+    "neural": [
+      "activityStrong-e8-n3",
+      "activityStrong-e12-n3"
+    ],
+    "trees": [
+      "tree-compactW-7-180",
+      "tree-active-15-180"
+    ],
+    "share": 0.5,
+    "power": 1.1,
+    "brier": 0.20207687847620512
+  }
+}

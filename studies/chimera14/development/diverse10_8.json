@@ -1,0 +1,53 @@
+{
+  "win": {
+    "neural": [
+      "activityNow-e2-n3",
+      "poolSwing-e5-n3",
+      "earlyFull-e2-n3",
+      "earlyFull-e8-n3",
+      "near-e2-n3"
+    ],
+    "trees": [
+      "tree-group-7-100",
+      "tree-state-7-180",
+      "tree-syncW-4-180"
+    ],
+    "share": 0.625,
+    "power": 1.0,
+    "brier": 0.1487994614592693
+  },
+  "endpoint": {
+    "neural": [
+      "rankPool-e12-n3",
+      "condition-e20-n3",
+      "earlyFull-e16-n3",
+      "intentControl-e20-n3"
+    ],
+    "trees": [
+      "tree-priorW-15-100",
+      "tree-branchSyncW-15-180",
+      "tree-activeW-7-180",
+      "tree-activeW-15-180"
+    ],
+    "share": 0.5,
+    "power": 0.9,
+    "brier": 0.33835321930699364
+  },
+  "direction": {
+    "neural": [
+      "activityStrong-e8-n3",
+      "activityStrong-e12-n3",
+      "snapHalf-e22-n3",
+      "earlyStrong-e12-n3"
+    ],
+    "trees": [
+      "tree-compactW-7-180",
+      "tree-active-15-180",
+      "tree-paceW-15-180",
+      "tree-active-15-180"
+    ],
+    "share": 0.5,
+    "power": 1.1,
+    "brier": 0.20178952857747995
+  }
+}

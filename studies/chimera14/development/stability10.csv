@@ -1,0 +1,25 @@
+task,omitted_fold,neural,trees,share,power,selection_brier,omitted_brier,fixed_brier
+win,0,poolSwing-e5-n3,tree-prior-7-100 tree-syncW-4-180 tree-quietW-4-180,0.5,1.0,0.14760194745278482,0.16002025495530686,0.15620784120762846
+win,1,activityNow-e2-n3 earlyFull-e2-n3 rankNow-e2-n3,tree-syncW-4-180 tree-prior-7-50 tree-all-7-50,0.75,1.0,0.14752093336391842,0.16010059904196608,0.15934212069109813
+win,2,earlyFull-e2-n3 earlyStrong-e3-n3 activityNow-e2-n3,tree-prior-7-100 tree-group-7-100 tree-syncW-4-180,0.75,0.9,0.14802400536341379,0.15650610671801482,0.1554227428666752
+win,3,earlyFull-e2-n3,tree-briefW-7-100 tree-group-7-100 tree-state-7-100,0.5,1.0,0.14804121621011462,0.157680968886336,0.15524569908259891
+win,4,activityNow-e2-n3 earlyRank-e2-n3 earlyFull-e2-n3,tree-syncW-4-180,0.75,0.9,0.1506552853099059,0.13781983872883358,0.13765826272343104
+win,5,earlyFull-e2-n3 earlyRank-e2-n3 earlyStrong-e2-n3,tree-syncW-4-180 tree-basicW-4-180 tree-quietW-4-180,0.75,1.0,0.14874800297444127,0.1524131341546584,0.1504191219222213
+win,6,activityNow-e2-n3 rankNow-e2-n3 earlyFull-e2-n3,tree-prior-7-50 tree-all-7-50 tree-group-4-180,0.75,0.9,0.1529069240433544,0.12299370155648202,0.12225669326290897
+win,7,earlyFull-e3-n3 earlyRank-e2-n3 activityNow-e2-n3,tree-syncW-4-180,0.75,1.0,0.14788185294256945,0.15770388052622905,0.1559134401629632
+endpoint,0,rankPool-e12-n3,tree-activeW-7-180 tree-priorW-15-100 tree-clockW-7-180,0.5,1.0,0.3401516370185675,0.3335599980378901,0.3327854435356812
+endpoint,1,rankPool-e12-n3 poolShort-e12-n3 rhythmPool-e12-n3,tree-activeW-7-100 tree-priorW-15-100 tree-rhythmW-7-100,0.5,1.0,0.3461173383486739,0.2944401175035989,0.2934744046035903
+endpoint,2,poolShort-e12-n3 rankPool-e12-n3 pool-e12-n3 intentControl-e12-n3 horizonHeavy-e12-n3,tree-activeW-7-180 tree-priorW-15-100 tree-clockW-7-180,0.5,1.0,0.33811573840906,0.348187562417746,0.34758792537683486
+endpoint,3,rankPool-e12-n3,tree-activeW-7-180 tree-priorW-15-100 tree-clockW-15-100,0.5,1.0,0.3413336618714539,0.3249017553418473,0.3231354425616557
+endpoint,4,rankPool-e12-n3 poolShort-e12-n3 rhythmPool-e12-n3 activity-e20-n3 horizonHeavy-e12-n3,tree-activeW-7-180 tree-priorW-15-100 tree-clockW-7-180,0.5,1.0,0.33658755521671896,0.3568380574446192,0.3553860246963408
+endpoint,5,rankPool-e12-n3 poolShort-e12-n3 activityNow-e12-n3 rhythmPool-e12-n3 pool-e12-n3,tree-activeW-7-100 tree-priorW-15-100 tree-rhythmW-7-100,0.5,1.0,0.34088293681469767,0.33148502302293253,0.3297884681115457
+endpoint,6,rankPool-e12-n3 poolShort-e12-n3 pool-e12-n3 intentControl-e12-n3 rhythmPool-e12-n3,tree-priorW-15-100 tree-activeW-7-180 tree-clockW-7-180,0.5,1.0,0.3347493561855247,0.3711149382757883,0.3711149382757883
+endpoint,7,poolShort-e12-n3,tree-activeW-7-180 tree-priorW-15-100 tree-clockW-7-180,0.5,1.0,0.3361751029112976,0.36183261185190424,0.36108778441302436
+direction,0,activityStrong-e8-n3,tree-compactW-7-180 tree-active-15-100 tree-compact-15-100,0.5,1.2,0.20270807833920304,0.20011177655554346,0.19940395285036638
+direction,1,activityStrong-e8-n3,tree-compactW-7-180 tree-active-15-100 tree-compact-7-180,0.5,1.2,0.2025638532919569,0.20112575302706215,0.20005736895999476
+direction,2,activityStrong-e8-n3,tree-group-7-180 tree-active-15-100 tree-prior-7-180,0.5,1.2,0.2020229283079162,0.20550024478521406,0.2041990629518623
+direction,3,activityStrong-e8-n3,tree-compactW-7-180 tree-active-15-100 tree-compact-15-100,0.5,1.1,0.20387482355514255,0.19253407769856165,0.1900268080175796
+direction,4,activityStrong-e8-n3,tree-group-7-180 tree-compactW-7-180 tree-prior-7-180,0.5,1.2,0.20255909521529916,0.20188929251911486,0.2008804649708718
+direction,5,activityStrong-e8-n3,tree-compactW-7-180 tree-group-7-180 tree-active-15-100,0.5,1.2,0.19975798500649383,0.2197998020208893,0.2197998020208893
+direction,6,activityStrong-e8-n3,tree-group-7-180 tree-prior-7-180 tree-compact-7-180,0.5,1.2,0.20289712461076984,0.20083894884167935,0.19914301210883759
+direction,7,activityStrong-e8-n3,tree-clockW-7-180 tree-syncW-7-180 tree-paceW-7-180,0.5,1.2,0.2021219858615182,0.20839005962122026,0.2045952251859445

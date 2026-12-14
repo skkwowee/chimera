@@ -20,6 +20,8 @@ from intent14 import STAGES as INTENT_STAGES
 from joint14 import KINDS, SEEDS, STAGES
 from proper14 import RECIPES as PROPER
 from proper14 import STAGES as PROPER_STAGES
+from relative14 import RECIPES as RELATIVE
+from relative14 import STAGES as RELATIVE_STAGES
 from rhythm14 import RECIPES as RHYTHM
 from rhythm14 import STAGES as RHYTHM_STAGES
 from search14 import TASKS, scoring, target
@@ -84,6 +86,7 @@ def main():
     rows += neural(d, y, idx, "horizon", HORIZON, HORIZON_STAGES)
     rows += neural(d, y, idx, "rhythm", RHYTHM, RHYTHM_STAGES)
     rows += neural(d, y, idx, "proper", PROPER, PROPER_STAGES)
+    rows += neural(d, y, idx, "relative", RELATIVE, RELATIVE_STAGES)
     results = pd.DataFrame(rows)
     for file in [
         "trees.csv",

@@ -15,6 +15,7 @@ import joint14
 import numpy as np
 import pandas as pd
 import proper14
+import relative14
 import rhythm14
 import rhythm_trees14
 import search14
@@ -40,6 +41,7 @@ def recipe(name):
     kind, epoch, seeds = name.split("-")
     assert seeds == "n3"
     for module, factory in [
+        (relative14, relative14.relative_inputs),
         (proper14, activity14.activity_inputs),
         (rhythm14, rhythm14.rhythm_inputs),
         (horizon14, activity14.activity_inputs),
@@ -111,6 +113,7 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
         history14.past_inputs,
         activity14.activity_inputs,
         rhythm14.rhythm_inputs,
+        relative14.relative_inputs,
     ]:
         names = [name for name in models if recipe(name)[0] is builder]
         if not names:

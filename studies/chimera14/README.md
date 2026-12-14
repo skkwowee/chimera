@@ -225,3 +225,19 @@ Run rhythm14.py for neural models and rhythm_trees14.py after sync_trees14.py fo
 Run quiet14.py to reproduce the [movement comparisons](development/quiet10.csv) after the three-seed neural predictions and seven-leaf trees are ready. None of the six matched changes improved overall mean Brier on either five-second task. In the 495 lower-movement direction windows, adding transition summaries to activeW worsened Brier by 0.006201. Summarizing the quieter players separately recovered 0.003928, leaving the model behind the original activeW. Adding transitions to activityStrong worsened direction Brier by 0.002384 in this subset. The available results give little reason to favor these features for quieter play.
 
 Run proper14.py to compare the original cross-entropy objective with an even mixture of cross-entropy and twice the corresponding Brier loss. Two variants also give each eligible round equal total weight in the training direction loss. The per-window weight is the reciprocal of the number of eligible direction windows in its round, normalized within each minibatch. This count is used only for loss weighting and never enters model inputs. Run check_proper14.py to check eligibility, weights, scoring conventions and gradients.
+
+### Tenth pass and complementary mixtures
+
+The [tenth ranking](development/round10.csv) includes activity transition features. Run calibrate14.py, stability14.py and diverse14.py each with --round 10 to compare the [standard grid](development/calibration10.csv) with [greedy selection](development/diverse10.csv). The greedy method adds one component at a time to minimize the Brier score of the running average. It can select the same component more than once. After combining, it chooses the probability scaling power on the selection folds. Run check_diverse14.py to compare the residual calculation to exhaustive single-step scoring.
+
+| Forecast | Standard mixture | Greedy eight | Standard with fold omitted | Greedy eight with fold omitted |
+|---|---:|---:|---:|---:|
+| Round win | 0.149058 | 0.148799 | 0.150655 | 0.150932 |
+| Five-second outcome | 0.339295 | 0.338353 | 0.340295 | 0.340170 |
+| Conditional direction | 0.202263 | 0.201790 | 0.203774 | 0.205409 |
+
+The [standard](development/pool10.json), [four-component](development/diverse10_4.json) and [eight-component](development/diverse10_8.json) recipes all use development folds. Greedy selection improved all three apparent scores, but only the five-second outcome retained a small advantage when omitting a fold from selection. The [fold comparisons](development/stability10.csv) still share underlying training data. They favor caution about the extra complexity.
+
+### Player-relative coordinates
+
+Run relative14.py to test whether the neural model benefits from removing absolute coordinates and explicit map indicators. The model receives horizontal displacement and relative team offsets in each player's orientation frame, with changes in orientation replacing absolute yaw. Route distances can still encode map-specific patterns. Run check_relative14.py for rotation, translation and prefix tests on the transformed tensors.
