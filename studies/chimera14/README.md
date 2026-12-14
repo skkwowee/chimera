@@ -421,3 +421,11 @@ The [direct comparison to pass 13](development/transfer_excluded.csv) showed a d
 ### Availability forecasts on unfamiliar maps
 
 Run roster_maps14.py after edges14.py. Within each development fold, remove all training examples on the evaluated map, retaining the event and pairing exclusions. For each of 29 map and fold combinations and three seeds, compare rosterBoth to rosterSeparate and noMapStrong at epoch 8. Condition direction scoring on actual swings. The primary comparison is the effect of linking availability predictions to team balance, holding the other training losses fixed. Only training rows supply successor labels. Map navigation geometry remains available at evaluation.
+
+### Calibration and swing detection
+
+Before confirmation, fix two descriptive diagnostics. For ongoing rounds, evaluate the probability of a net balance change conditional on continuation. For ongoing rounds with an observed swing, evaluate the conditional probability of a T-favorable change. Use a strict threshold above 0.5 for a positive call. Weight observations equally within each eligible round, rounds equally within series and series equally. Compute precision and recall from these weighted counts. A missing denominator yields a blank. If the forecast assigns exactly zero probability to continuation, use 0.5 for conditional swing probability.
+
+Report five equal-width probability bins, including the lower edge of each bin and placing 1 in the last bin. The calibration gap averages the absolute differences between predicted and observed rates, weighted by bin mass. The bins and threshold are fixed for both models. Neither diagnostic affects the replacement decision, which uses the three original Brier comparisons.
+
+Run check_reliability14.py to reproduce the [pass-18 diagnostics](development/reliability18.csv). On team-excluded development folds, swing recall rose from 29.9% to 40.0% and precision from 64.5% to 66.6%. The swing calibration gap fell from 4.1 to 2.6 percentage points. Direction accuracy improved, but its calibration gap increased from 2.1 to 3.5 points. The candidate underpredicted T-favorable changes on average. Bin estimates are sensitive to sample size and the distribution of forecasts.

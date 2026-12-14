@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 from features14 import HERE, OUT, ROOT, development, pair
 from refit14 import predict, recipe
+from reliability14 import reliability
 from report14 import report
 from search14 import SETS, STAGES, TASKS
 
@@ -114,7 +115,9 @@ def run():
         },
     )
     held["win"] = pd.read_csv(CACHE / "rows.csv", usecols=["win"]).win
-    tables = report(held, np.load(CACHE / "labels.npy"), control, candidate)
+    outcomes = np.load(CACHE / "labels.npy")
+    tables = report(held, outcomes, control, candidate)
+    tables.update(reliability(held, outcomes, control, candidate))
     for name, table in tables.items():
         table.to_csv(RESULT / f"{name}.csv", index=False)
     print(tables["summary"].to_string(index=False))

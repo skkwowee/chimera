@@ -29,7 +29,7 @@ def include(name):
     if str(p.parent) == "studies/chimera14/development":
         return p.suffix in {".csv", ".json"}
     if str(p.parent) == "studies/chimera14/confirmation":
-        return p.name in {"summary.csv", "series.csv", "omit_team.csv", "run.json"}
+        return p.name in {"summary.csv", "series.csv", "omit_team.csv", "run.json", "bins.csv", "reliability.csv"}
     return False
 
 
