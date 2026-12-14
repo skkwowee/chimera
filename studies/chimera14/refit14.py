@@ -6,12 +6,14 @@ import time
 
 import activity14
 import condition14
+import coordinate14
 import early14
 import factor14
 import history14
 import horizon14
 import intent14
 import joint14
+import local_trees14
 import numpy as np
 import pandas as pd
 import proper14
@@ -42,6 +44,7 @@ def recipe(name):
     assert seeds == "n3"
     for module, factory in [
         (relative14, relative14.relative_inputs),
+        (coordinate14, None),
         (proper14, activity14.activity_inputs),
         (rhythm14, rhythm14.rhythm_inputs),
         (horizon14, activity14.activity_inputs),
@@ -56,7 +59,7 @@ def recipe(name):
         (tune14, joint14.inputs),
     ]:
         if kind in module.RECIPES:
-            builder = factory
+            builder = coordinate14.factory(kind) if module is coordinate14 else factory
             config = module.RECIPES[kind]
             break
     else:
@@ -114,6 +117,8 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
         activity14.activity_inputs,
         rhythm14.rhythm_inputs,
         relative14.relative_inputs,
+        coordinate14.no_map,
+        coordinate14.local_map,
     ]:
         names = [name for name in models if recipe(name)[0] is builder]
         if not names:
@@ -150,6 +155,8 @@ def predict(d, h, r, tr, te, train_win, train_endpoint, train_actions, specs):
         blocks["sync"] = sync_trees14.synchrony(h)
     if "rhythm" in required:
         blocks.update(rhythm_trees14.blocks(d, h))
+    if "neutral" in required:
+        local_trees14.extend_local(blocks, d, h, r)
     candidate = {}
     for task, spec in specs.items():
         truth = search14.target(d, y, task)

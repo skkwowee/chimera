@@ -9,6 +9,8 @@ from activity14 import RECIPES as ACTIVITY
 from activity14 import STAGES as ACTIVITY_STAGES
 from condition14 import RECIPES as CONDITION
 from condition14 import STAGES as CONDITION_STAGES
+from coordinate14 import RECIPES as COORDINATE
+from coordinate14 import STAGES as COORDINATE_STAGES
 from early14 import RECIPES as EARLY
 from early14 import STAGES as EARLY_STAGES
 from factor14 import RECIPES as FACTOR
@@ -27,7 +29,17 @@ from relative14 import RECIPES as RELATIVE
 from relative14 import STAGES as RELATIVE_STAGES
 from rhythm14 import RECIPES as RHYTHM
 from rhythm14 import STAGES as RHYTHM_STAGES
-from search14 import ACTIVITY_TREES, BRANCH_TREES, HISTORY, RHYTHM_TREES, SYNC_TREES, TASKS, scoring, target
+from search14 import (
+    ACTIVITY_TREES,
+    BRANCH_TREES,
+    HISTORY,
+    LOCAL_TREES,
+    RHYTHM_TREES,
+    SYNC_TREES,
+    TASKS,
+    scoring,
+    target,
+)
 from search14 import STAGES as TREE_STAGES
 from social14 import RECIPES as SOCIAL
 from social14 import STAGES as SOCIAL_STAGES
@@ -62,6 +74,8 @@ def read(d, idx, name, task):
             folder = "branch_trees"
         if kind in RHYTHM_TREES:
             folder = "rhythm_trees"
+        if kind in LOCAL_TREES:
+            folder = "local_trees"
         with np.load(OUT / folder / f"{task}-{kind}-{leaves}.npz") as z:
             np.testing.assert_array_equal(z["idx"], idx)
             return z["p"][TREE_STAGES.index(int(stage))]
@@ -92,6 +106,8 @@ def read(d, idx, name, task):
         folder, stages = "proper", PROPER_STAGES
     if kind in RELATIVE:
         folder, stages = "relative", RELATIVE_STAGES
+    if kind in COORDINATE:
+        folder, stages = "coordinate", COORDINATE_STAGES
     pred = np.full((len(SEEDS), len(idx), 6), np.nan, dtype=np.float32)
     for i, seed in enumerate(SEEDS):
         for fold in range(8):

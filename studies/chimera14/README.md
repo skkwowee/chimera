@@ -255,3 +255,11 @@ Run identity14.py, check_identity14.py and then score_identity14.py. These devel
 - The shuffle control independently permutes earlier observations among currently active teammates. It preserves every frame's set of observations, each absence mask and the final player assignments. Activity summaries still contain some individual history. This test is skipped for the single-frame model.
 
 Run maps14.py to compare activityNow and relativeNow at epoch 12 on development windows after excluding the entire evaluated map from each training fold. The comparison keeps the usual pairing and event exclusions. It measures the combined effect of removing map indicators and absolute coordinates and transforming orientation and motion. An unseen map indicator in the original model has no positive training examples. Navigation features still use map geometry in both models.
+
+### Generalization across maps
+
+Across [174 excluded-map fits](development/excluded_map.csv), player-relative inputs lowered five-second Brier from 0.352299 to 0.351776. Only eight of 16 development series improved. The direction of the gain differed by map, with one to eight series per map. This small mean difference does not demonstrate a consistent advantage on unseen maps.
+
+Run coordinate14.py to separate the role of explicit map indicators from that of global coordinates. Compare noMapNow, noMapPool and noMapStrong to activityNow, rankPool and activityStrong, respectively. Compare localMapNow, localMapPool and localMapStrong to relativeNow, relativePool and relativeStrong. Each comparison uses the same training settings and changes only the eight map indicator columns. The route features still encode geometry.
+
+Run local_trees14.py after activity_trees14.py for the corresponding tree experiments. The neutralW tree removes the explicit map indicators and absolute positions from activeW. The localW tree adds pooled player-relative turn, posture, motion and centroid features. The local variant uses a smaller feature set. Run check_local14.py to verify that local inputs with fixed route distances are invariant to coordinate translation, horizontal rotation, map indicator and within-side roster order.

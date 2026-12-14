@@ -6,6 +6,8 @@ from activity14 import RECIPES as ACTIVITY
 from activity14 import STAGES as ACTIVITY_STAGES
 from condition14 import RECIPES as CONDITION
 from condition14 import STAGES as CONDITION_STAGES
+from coordinate14 import RECIPES as COORDINATE
+from coordinate14 import STAGES as COORDINATE_STAGES
 from early14 import RECIPES as EARLY
 from early14 import STAGES as EARLY_STAGES
 from factor14 import RECIPES as FACTOR
@@ -87,6 +89,7 @@ def main():
     rows += neural(d, y, idx, "rhythm", RHYTHM, RHYTHM_STAGES)
     rows += neural(d, y, idx, "proper", PROPER, PROPER_STAGES)
     rows += neural(d, y, idx, "relative", RELATIVE, RELATIVE_STAGES)
+    rows += neural(d, y, idx, "coordinate", COORDINATE, COORDINATE_STAGES)
     results = pd.DataFrame(rows)
     for file in [
         "trees.csv",
@@ -94,6 +97,7 @@ def main():
         "history_trees.csv",
         "activity_trees.csv",
         "sync_trees.csv",
+        "local_trees.csv",
         "rhythm_trees.csv",
         "branch_trees.csv",
     ]:

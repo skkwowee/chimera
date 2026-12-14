@@ -53,6 +53,13 @@ RHYTHM_TREES = {
     "quiet": [*SETS["compact"], "rhythm", "quiet"],
 }
 SETS.update(RHYTHM_TREES)
+NO_MAP = ["neutral", "phase", "economy", "route", "motion", "posture", "social", "prior", "activity"]
+LOCAL_TREES = {
+    "neutralW": NO_MAP,
+    "localW": [*NO_MAP, "relative"],
+    "local": ["neutral", "phase", "economy", "route", "social", "relative"],
+}
+SETS.update(LOCAL_TREES)
 BRANCH_TREES = {"branchW": "activeW", "branchClockW": "clockW", "branchPriorW": "priorW", "branchSyncW": "syncW"}
 SETS.update({key: SETS[source] for key, source in BRANCH_TREES.items()})
 
