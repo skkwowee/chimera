@@ -60,7 +60,17 @@ def train(inputs, target, w, tr, te, frames, interact, seed):
     return np.stack(pred)
 
 
-def main():
+GRID = [
+    (5, True, 1),
+    (5, False, 1),
+    (1, True, 1),
+    (17, True, 1),
+    (5, True, 0),
+    (17, True, 0.5),
+]
+
+
+def run(grid=GRID, seeds=SEEDS, prefix="seq", table="sequence"):
     from coordinate14 import no_map
     from features14 import development
 
@@ -80,21 +90,14 @@ def main():
     p = models["candidate"]["endpoint"][valid].astype(float)
     base = p[:, [0, 2]].sum(1) / p[:, :3].sum(1)
     rows = [dict(recipe="pool18", **score(frame, truth, base))]
-    for frames, interact, exponent in [
-        (5, True, 1),
-        (5, False, 1),
-        (1, True, 1),
-        (17, True, 1),
-        (5, True, 0),
-        (17, True, 0.5),
-    ]:
-        name = f"seq-{frames}-{int(interact)}-{exponent}"
+    for frames, interact, exponent in grid:
+        name = f"{prefix}-{frames}-{int(interact)}-{exponent}"
         w = torch.tensor(round_weights(d) ** exponent, device="cuda", dtype=torch.float32)
-        preds = np.full((len(SEEDS), len(EPOCHS), len(dev)), np.nan)
+        preds = np.full((len(seeds), len(EPOCHS), len(dev)), np.nan)
         for fold in range(8):
             tr, te = partition(d, fold)
             tr = tr[y[tr] < 3]
-            for i, seed in enumerate(SEEDS):
+            for i, seed in enumerate(seeds):
                 preds[i][:, te] = train(inputs, target, w, tr, te, frames, interact, seed)
             print(name, fold, flush=True)
         assert np.isfinite(preds).all()
@@ -103,10 +106,10 @@ def main():
             for frac in (1, 0.5):
                 rows.append(dict(recipe=f"{name}-{epoch}-{frac}", **score(frame, truth, frac * q + (1 - frac) * base)))
         result = pd.DataFrame(rows).sort_values("brier")
-        result.to_csv(DEST / "sequence.tmp", index=False)
-        (DEST / "sequence.tmp").replace(DEST / "sequence.csv")
+        result.to_csv(DEST / f"{table}.tmp", index=False)
+        (DEST / f"{table}.tmp").replace(DEST / f"{table}.csv")
         print(result.head(2).to_string(index=False), flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    run()

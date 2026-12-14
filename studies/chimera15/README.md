@@ -13,3 +13,11 @@ Run from the repository root with the existing Python environment and Chimera 14
 * swing15.py fits direct binary trees on seven feature sets with three leaf limits and four checkpoints. It evaluates each alone and averaged with pool18.
 * sequence15.py uses a shared GRU per player with optional cross-player attention, then pools by team. Compare one, five and seventeen input frames, three seeds, six checkpoints and different round weights. Even one frame includes trailing summaries. Removing attention preserves interaction features from preprocessing.
 * The team-excluded pool18 reference has Brier 0.134775, average precision 0.602538, precision 66.65% and recall 39.95%. Its mean forecast is 22.01% against 24.58% observed. Check whether improving calibration alone explains apparent gains.
+
+## First development results
+
+None of the [168 tree options](development/swing.csv) beat pool18 on Brier. The best of [72 sequence options](development/sequence.csv) averaged pool18 with the 17-frame attention GRU at epoch 12. Brier fell from 0.134775 to 0.132978 with improvements in 12 of 16 series. The paired series bootstrap interval for the gain was 0.00026 to 0.00348 (20,000 draws, seed 1515). Selection on these same folds makes the interval descriptive. The GRU alone scored 0.13584.
+
+Run compare15.py after both searches. The [calibration comparison](development/compare.csv) adds fixed offsets to log odds. The blend improved average precision from 0.6025 to 0.6113. At the highest observed recall with at least two-thirds precision, recall rose from 39.95% to 42.03%. This is a retrospective precision-recall curve comparison. It does not provide a threshold for future data. A +0.1 offset on the blend lowered Brier to 0.13253 with unchanged rankings. At 0.5 it caught 47.17% of changes at 64.93% precision. A +0.2 offset on pool18 alone lowered Brier to 0.13370, so calibration accounts for part of the opportunity.
+
+Run replicate15.py to repeat the comparison on the same development data with fresh seeds 315, 415 and 515. Cross 1, 5, 9 and 17 frames with attention enabled or disabled. Compare at epoch 12 before exploring other checkpoints.
