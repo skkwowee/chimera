@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from features14 import HERE, OUT, ROOT, development, pair
-from refit14 import predict, recipe
+from refit14 import joint14, predict, recipe, train
 from reliability14 import reliability
 from report14 import report
 from search14 import SETS, STAGES, TASKS
@@ -39,16 +39,17 @@ def manifest(specs):
             prefix, kind, leaves, stage = name.split("-")
             assert prefix == "tree" and kind in SETS and int(leaves) in [4, 7, 15] and int(stage) in STAGES
         selected[task] = {k: spec[k] for k in ["neural", "trees", "share", "power"]}
-    sources = [HERE / "confirmation.json"]
+    sources = [HERE / "confirmation.json", HERE.parent / "chimera13" / "geometry.json"]
     for study in ("chimera12", "chimera13", "chimera14"):
         sources.extend(sorted((HERE.parent / study).glob("*.py")))
     return dict(
         specs=selected,
+        candidate_seeds=list(joint14.SEEDS),
         controls={
             "win": "chimera12 state",
             "endpoint": "chimera13 route",
             "direction": "chimera13 route conditioned on swing",
-            "seeds": [12, 42, 112],
+            "seeds": list(train.SEEDS),
         },
         bootstrap=dict(draws=20000, seed=1414),
         sources={str(p.relative_to(HERE.parent)): digest(p) for p in sources},

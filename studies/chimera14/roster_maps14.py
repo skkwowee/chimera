@@ -1,5 +1,7 @@
 """Test whether player availability helps generalize to an excluded development map."""
 
+import argparse
+
 import numpy as np
 import pandas as pd
 import torch
@@ -11,9 +13,14 @@ from pairnet14 import pair_inputs
 from refit14 import recipe
 from roster14 import labels
 from search14 import scoring, target
+from unseen14 import partition
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--exclude-teams", action="store_true")
+    exclude = parser.parse_args().exclude_teams
+    run = "roster_maps_teams" if exclude else "roster_maps"
     torch.set_num_threads(3)
     torch.set_float32_matmul_precision("high")
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -24,12 +31,12 @@ def main():
     targets = training_targets(d, y, a, device)
     features = pair_inputs(d, h, r, device)
     ordinary = no_map(d, h, r, device)
-    dest = OUT / "roster_maps"
+    dest = OUT / run
     dest.mkdir(exist_ok=True)
     kinds = ["rosterSeparate", "rosterBoth", "noMapStrong"]
     pred = {k: np.full((len(SEEDS), len(idx), 6), np.nan, dtype=np.float32) for k in kinds}
     for fold in range(8):
-        train, test = split(d, fold)
+        train, test = partition(d, fold) if exclude else split(d, fold)
         for name in sorted(d.iloc[test]["map"].unique()):
             tr = train[d.iloc[train]["map"].values != name]
             te = test[d.iloc[test]["map"].values == name]
@@ -85,7 +92,7 @@ def main():
                     )
                 )
     table = pd.DataFrame(rows)
-    table.to_csv(OUT / "roster_maps.csv", index=False)
+    table.to_csv(OUT / f"{run}.csv", index=False)
     print(table[table["map"] == "all"].to_string(index=False))
 
 
