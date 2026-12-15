@@ -19,7 +19,7 @@ def curve(y, p, w, limit):
     return np.interp(limit, x, t), area
 
 
-def main(repeat, pairs=False):
+def data(repeat, pairs=False):
     from features14 import development
 
     d, y, m = load_forecasts()
@@ -45,6 +45,11 @@ def main(repeat, pairs=False):
         models = {
             k: change(update(base, v[:, :, [0, 2]].sum(2)))[linked] for k, v in load("latepair", LATE, "equal").items()
         }
+    return d[linked], changed, late, w, models
+
+
+def main(repeat, pairs=False):
+    _, changed, late, w, models = data(repeat, pairs)
     limit = np.average(models["control"][~changed] > 0.5, weights=w[~changed])
     rows = []
     for name, p in models.items():

@@ -130,3 +130,7 @@ Compare training with the joint likelihood of all observed player states against
 ## Late changes at comparable false-positive rates
 
 [Large-scale Optimization of Partial AUC in a Range of False Positive Rates](https://arxiv.org/pdf/2203.01505) considers ranking over part of the ROC curve. Compare the average recall from zero to 10% false positives and the recall at the existing control's false-positive rate. For an exploratory training test, contrast all changes with stable windows, then restrict positive pairs to late changes, then prioritize the highest-scoring tenth of negatives in each training batch. These are simple pairwise surrogates and do not implement the paper's optimizer.
+
+## Uncertainty at a common false-positive rate
+
+[Bootstrap estimation of diagnostic accuracy with patient-clustered data](https://pubmed.ncbi.nlm.nih.gov/10845400/) studies sensitivity and specificity under dependence within a sampling unit. Here adjacent replay windows are correlated. Draw entire series with replacement and recompute the ROC operating points in each draw, using the same draws for both models. Report paired percentile intervals at several fixed false-positive rates. Repeated teams and selection on the same development series limit the interpretation.

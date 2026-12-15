@@ -10,6 +10,7 @@ from countpath15 import MODES as PATHS
 from integrate15 import summary
 from interval15 import MODES as INTERVALS
 from latepair15 import MODES as LATE
+from onset15 import MODES as ONSET
 from sixscene15 import change, update
 from splittime15 import MODES as SPLITS
 from swing15 import DEST, load_forecasts, weights
@@ -47,6 +48,8 @@ def main(mode):
     blocks = {"first": load("timing", MODES, "equal")}
     if mode == "countpath":
         blocks["first"].update(load("countpath", PATHS, "equal"))
+    elif mode == "onset":
+        blocks["first"].update(load("onset", ONSET, "equal"))
     elif mode == "latepair":
         blocks["first"].update(load("latepair", LATE, "equal"))
     elif mode == "interval":
