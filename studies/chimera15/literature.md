@@ -170,3 +170,7 @@ Compare training with the joint likelihood of all observed player states against
 ### Repeatability across seeds and window weights
 
 [Bouthillier et al., Accounting for Variance in Machine Learning Benchmarks](https://arxiv.org/abs/2103.03098) examine the effects of data sampling, initialization and hyperparameter choices. We separate paired seed blocks from changes in how evaluation windows are weighted. Repeating a training run on the same games provides no new independent match evidence. Giving all windows equal weight also changes how much influence each round and series has.
+
+### Learning to recognize joint continuations
+
+[Van den Oord, Li and Vinyals, Representation Learning with Contrastive Predictive Coding](https://arxiv.org/abs/1807.03748) train a context encoder to distinguish an observed future from alternatives. Their experiments vary where the alternatives come from. We compare unrestricted full-roster training batches with alternatives sharing the final advantage category. A separate within-demo comparison tests whether the learned score identifies more than timing and match identity. The persistence control measures how far recent movement alone gets.

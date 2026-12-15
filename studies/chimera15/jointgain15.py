@@ -11,6 +11,7 @@ from factorstate15 import MODES as FACTORS
 from health15 import MODES as HEALTH
 from motiongain15 import motion
 from movecontext15 import MODES as CONTEXT
+from retrieval15 import MODES as RETRIEVAL
 from sixscene15 import change, update
 from swing15 import DEST, load_forecasts, weights
 from transitions15 import targets
@@ -39,7 +40,9 @@ def main(study):
 
     control = losses("permutationbase", "partial")
     rows = []
-    for key in dict(dense=DENSE, health=HEALTH, curriculum=CURRICULUM, factorstate=FACTORS, movecontext=CONTEXT)[study]:
+    for key in dict(
+        dense=DENSE, health=HEALTH, curriculum=CURRICULUM, factorstate=FACTORS, movecontext=CONTEXT, retrieval=RETRIEVAL
+    )[study]:
         gain = control - losses(study, key)
         for group, mask in [("linked", use), ("ten", use & active.all(1))]:
             w = weights(d[mask])
