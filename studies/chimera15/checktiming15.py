@@ -8,7 +8,9 @@ from candidate15 import construct
 from checkroles15 import contrasts
 from countpath15 import MODES as PATHS
 from integrate15 import summary
+from interval15 import MODES as INTERVALS
 from sixscene15 import change, update
+from splittime15 import MODES as SPLITS
 from swing15 import DEST, load_forecasts, weights
 from timing15 import MODES
 from transitions15 import targets
@@ -44,6 +46,10 @@ def main(mode):
     blocks = {"first": load("timing", MODES, "equal")}
     if mode == "countpath":
         blocks["first"].update(load("countpath", PATHS, "equal"))
+    elif mode == "interval":
+        blocks["first"].update(load("interval", INTERVALS, "equal"))
+    elif mode == "splittime":
+        blocks["first"].update(load("splittime", SPLITS, "equal"))
     elif mode == "repeattiming":
         blocks["second"] = load("repeattiming", MODES, "repeatequal")
         blocks["six"] = {k: np.concatenate((v, blocks["second"][k])) for k, v in blocks["first"].items()}

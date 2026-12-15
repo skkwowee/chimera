@@ -122,3 +122,7 @@ Compare training with the joint likelihood of all observed player states against
 ## Joint changes at two and five seconds
 
 [Tarlow et al., Fast Exact Inference for Recursive Cardinality Models](https://arxiv.org/pdf/1210.4899) show how discrete convolution can combine distributions over counts. Extend the count bookkeeping to a pair of signed differences. Each player contributes one of three possible transitions across the two horizons. Summing over the resulting grid gives nine probabilities for the two signs jointly. Test the conditional likelihood of the earlier sign given the final sign, while keeping the original final forecast loss. Check that each marginal agrees with its separate forecast.
+
+## Does timing improve ranking or just shift probabilities?
+
+[Dimitriadis et al., Evaluating probabilistic classifiers](https://arxiv.org/pdf/2008.03033) use isotonic regression to decompose forecast scores into miscalibration, discrimination and outcome uncertainty. Compare these components for the timing model and its matched control with the same series and round weights. As a second diagnostic, retain each model's ordering while interpolating onto the other model's weighted probability distribution. The isotonic fit uses the evaluation labels retrospectively. Neither adjustment enters the selected forecasts.
