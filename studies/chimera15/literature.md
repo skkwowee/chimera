@@ -134,3 +134,7 @@ Compare training with the joint likelihood of all observed player states against
 ## Uncertainty at a common false-positive rate
 
 [Bootstrap estimation of diagnostic accuracy with patient-clustered data](https://pubmed.ncbi.nlm.nih.gov/10845400/) studies sensitivity and specificity under dependence within a sampling unit. Here adjacent replay windows are correlated. Draw entire series with replacement and recompute the ROC operating points in each draw, using the same draws for both models. Report paired percentile intervals at several fixed false-positive rates. Repeated teams and selection on the same development series limit the interpretation.
+
+## Removing position while preserving motion
+
+[Zhou et al., HiVT](https://openaccess.thecvf.com/content/CVPR2022/papers/Zhou_HiVT_Hierarchical_Vector_Transformer_for_Multi-Agent_Motion_Prediction_CVPR_2022_paper.pdf) represent motion by vectors and encode relative position separately. In replay histories, zeroing XYZ removes both absolute coordinates and the displacement sequence in those channels. Instead subtract the player's current position from each of the preceding positions, leaving the other input channels unchanged. Check that offsets cancel for each player, adjacent displacements are unchanged, and the latest XYZ is zero. This only establishes invariance of the transformed XYZ channels. Other inputs can encode map position.
