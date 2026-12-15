@@ -5,6 +5,7 @@ import sys
 import numpy as np
 import pandas as pd
 from candidate15 import construct
+from clipmatch15 import MODES as CLIPS
 from curriculum15 import MODES as CURRICULUM
 from dense15 import MODES as DENSE
 from factorstate15 import MODES as FACTORS
@@ -41,7 +42,13 @@ def main(study):
     control = losses("permutationbase", "partial")
     rows = []
     for key in dict(
-        dense=DENSE, health=HEALTH, curriculum=CURRICULUM, factorstate=FACTORS, movecontext=CONTEXT, retrieval=RETRIEVAL
+        dense=DENSE,
+        health=HEALTH,
+        curriculum=CURRICULUM,
+        factorstate=FACTORS,
+        movecontext=CONTEXT,
+        retrieval=RETRIEVAL,
+        clipmatch=CLIPS,
     )[study]:
         gain = control - losses(study, key)
         for group, mask in [("linked", use), ("ten", use & active.all(1))]:

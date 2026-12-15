@@ -46,7 +46,11 @@ def main(mode):
     assert (group == "late").sum() == 1357
     w = weights(d[linked])
     blocks = {"first": load("timing", MODES, "equal")}
-    if mode == "retrieval":
+    if mode == "clipmatch":
+        from clipmatch15 import MODES as CLIPS
+
+        blocks["first"] = load("clipmatch", CLIPS, "equal")
+    elif mode == "retrieval":
         from retrieval15 import MODES as RETRIEVAL
 
         blocks["first"] = load("retrieval", RETRIEVAL, "equal")
