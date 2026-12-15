@@ -7,6 +7,7 @@ import pandas as pd
 from candidate15 import construct
 from curriculum15 import MODES as CURRICULUM
 from dense15 import MODES as DENSE
+from factorstate15 import MODES as FACTORS
 from health15 import MODES as HEALTH
 from motiongain15 import motion
 from sixscene15 import change, update
@@ -37,7 +38,7 @@ def main(study):
 
     control = losses("permutationbase", "partial")
     rows = []
-    for key in dict(dense=DENSE, health=HEALTH, curriculum=CURRICULUM)[study]:
+    for key in dict(dense=DENSE, health=HEALTH, curriculum=CURRICULUM, factorstate=FACTORS)[study]:
         gain = control - losses(study, key)
         for group, mask in [("linked", use), ("ten", use & active.all(1))]:
             w = weights(d[mask])

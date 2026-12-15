@@ -46,7 +46,11 @@ def main(mode):
     assert (group == "late").sum() == 1357
     w = weights(d[linked])
     blocks = {"first": load("timing", MODES, "equal")}
-    if mode == "curriculum":
+    if mode == "factorstate":
+        from factorstate15 import MODES as FACTORS
+
+        blocks["first"] = load("factorstate", FACTORS, "equal")
+    elif mode == "curriculum":
         from curriculum15 import MODES as SCHEDULES
 
         blocks["first"] = load("curriculum", SCHEDULES, "equal")

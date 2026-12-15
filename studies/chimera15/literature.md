@@ -158,3 +158,7 @@ Compare training with the joint likelihood of all observed player states against
 ### Testing complementary objectives
 
 [Guo et al., AutoSeM](https://aclanthology.org/N19-1355/) separate selection of auxiliary tasks from learning their mixing ratios. Here we keep coefficients fixed and test the combination of two objectives against each alone. Assignment helps movement, while transition timing showed a small overall team gain but improved both movement and change in zero of sixteen linked series in the six-seed comparison. The combination needs to preserve both skills to address this tradeoff.
+
+### What the movement normalizer contributes
+
+[Liu et al., Energy-based Out-of-distribution Detection](https://arxiv.org/abs/2010.03759) relate categorical softmax normalization to a scalar energy computed from logits. Here the normalizer for four movement classes also influences the odds of staying active within each scene. We test the contribution of the log-sum-exp above the mean plus log(4) by changing its forward value or stopping its gradient. This is a test of the player probability model. No distribution shift detector is trained.
