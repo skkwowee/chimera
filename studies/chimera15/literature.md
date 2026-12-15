@@ -202,3 +202,7 @@ Compare training with the joint likelihood of all observed player states against
 ### Matching the number of fits in reassignment controls
 
 [Henderson et al., Deep Reinforcement Learning That Matters](https://arxiv.org/abs/1709.06560) examine how different seed groups can change conclusions about a model. Here we evaluate the same six fresh seeds across all cyclic assignments, report two three-seed blocks and average the four control losses. Choosing the best rotation would bias that comparison. The number of seeds cannot compensate for testing on only sixteen series.
+
+### Alternative training labels for intervals without a count change
+
+[Ratner et al., Data Programming](https://arxiv.org/abs/1605.07723) formalize using imperfect labeling rules for training. We test a single proxy for team direction, the sign of the difference in observed health loss when counts stay level. Its value depends on whether this distinct task helps the original direction objective. [Du et al., Adapting Auxiliary Losses Using Gradient Similarity](https://arxiv.org/abs/1812.02224) discuss how auxiliary gradients can conflict with the main objective. The first screen compares unrestricted and early-only supervision against neutral and shuffled labels. It does not estimate causal effects.

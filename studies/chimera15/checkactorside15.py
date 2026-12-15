@@ -12,7 +12,7 @@ from swing15 import DEST, load_forecasts
 from transitions15 import targets
 
 
-def main(prefix="actorside", modes=MODES):
+def main(prefix="actorside", modes=MODES, comparisons=None):
     from features14 import development
 
     d, y, m = load_forecasts()
@@ -27,7 +27,7 @@ def main(prefix="actorside", modes=MODES):
     base = update(construct(prior)["both"], np.load(DEST / "refitfine-partial.npy")[:, :, [0, 2]].sum(2))
     raw = {k: np.load(DEST / f"{prefix}-{k}.npy") for k in modes}
     np.testing.assert_allclose(raw["off"], cached()[1], rtol=0, atol=1e-6)
-    for k in modes[1:]:
+    for k in modes[1:] if comparisons is None else []:
         extra = np.load(DEST / f"{prefix}-audit-{k}.npy")
         if prefix in ("actorside", "slotinput") or k == "fullonly":
             np.testing.assert_allclose(extra[:, ~full], np.repeat(raw[k][:, ~full, None], 2, axis=-1), atol=1e-7)
@@ -56,6 +56,8 @@ def main(prefix="actorside", modes=MODES):
                 for k in modes[2:]:
                     refs[k + "_swap"] = [k]
                     refs[k + "_zero"] = [k]
+                if comparisons is not None:
+                    refs = comparisons
                 for ref, keys in refs.items():
                     scores = evaluate(
                         d[mask], (y[mask] == 2).astype(int), models[ref][mask], {k: models[k][mask] for k in keys}
