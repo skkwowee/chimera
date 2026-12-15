@@ -146,3 +146,7 @@ Compare training with the joint likelihood of all observed player states against
 ### Sampling times in replay training
 
 [Random Temporal Skipping for Multirate Video Analysis](https://arxiv.org/abs/1810.12522) varies frame spacing during training to handle differing action speeds. Our question concerns the origin of the forecast. Keep the half-second clock and the five-second horizon fixed, shift the observed history, then recompute the future labels. A successful transfer should improve held-out development series on the original clock at fixed training cost. Evaluate movement and late changes separately because shifting can also change which events fall within the horizon.
+
+### Partial outcomes as auxiliary labels
+
+[Jaderberg et al., Reinforcement Learning with Unsupervised Auxiliary Tasks](https://arxiv.org/abs/1611.05397) train an additional short-horizon reward predictor on replay to shape shared representations. For this offline forecast, a player can experience a measurable health change even when the team count stays fixed. Test that signal with the original sampling distribution and a matched teammate permutation. A gain over the ordinary control alone could reflect the extra loss or the changed initialization. The permutation is the closer control for player specificity.

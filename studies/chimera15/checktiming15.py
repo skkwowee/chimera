@@ -46,7 +46,11 @@ def main(mode):
     assert (group == "late").sum() == 1357
     w = weights(d[linked])
     blocks = {"first": load("timing", MODES, "equal")}
-    if mode == "dense":
+    if mode == "health":
+        from health15 import MODES as HEALTH
+
+        blocks["first"] = load("health", HEALTH, "equal")
+    elif mode == "dense":
         from dense15 import MODES as DENSE
 
         blocks["first"].update(load("dense", DENSE, "equal"))
