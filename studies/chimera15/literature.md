@@ -190,3 +190,7 @@ Compare training with the joint likelihood of all observed player states against
 ### Evaluating auxiliary tasks separately
 
 [Sener and Koltun, Multi-Task Learning as Multi-Objective Optimization](https://arxiv.org/abs/1810.04650) formalize tradeoffs between competing training objectives. We measure the effect of player supervision separately on direction, change and signed outcomes under matched seeds. A lower overall loss can coexist with worse conditional direction. The direction comparison to the fixed specialist measures the remaining gap to the current model.
+
+### Learning context-dependent scores for team direction
+
+[Alvarez-Melis and Jaakkola](https://arxiv.org/abs/1806.07538) explore models with coefficients that depend on the observed context and discuss the importance of their stability. We use a bounded linear adjustment to the direction specialist for each player and compare the result with disabling and rotating the added inputs. The coefficients depend on the history and we do not enforce local stability. They describe a term in the prediction and cannot establish player credit.
