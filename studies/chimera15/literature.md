@@ -166,3 +166,7 @@ Compare training with the joint likelihood of all observed player states against
 ### Interactions between predicted movement distributions
 
 [Kim et al., Bilinear Attention Networks](https://arxiv.org/abs/1805.07932) use bilinear pooling to learn interactions across two groups of inputs. Here each input has only four movement classes, so full tables are small. We average over active peers and opponents separately with uniform weights. The table entry is a learned score for a pair of predicted movement categories. This experiment tests predictive value and cannot establish that a pair of actions caused an advantage change.
+
+### Repeatability across seeds and window weights
+
+[Bouthillier et al., Accounting for Variance in Machine Learning Benchmarks](https://arxiv.org/abs/2103.03098) examine the effects of data sampling, initialization and hyperparameter choices. We separate paired seed blocks from changes in how evaluation windows are weighted. Repeating a training run on the same games provides no new independent match evidence. Giving all windows equal weight also changes how much influence each round and series has.
