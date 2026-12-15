@@ -138,3 +138,7 @@ Compare training with the joint likelihood of all observed player states against
 ## Removing position while preserving motion
 
 [Zhou et al., HiVT](https://openaccess.thecvf.com/content/CVPR2022/papers/Zhou_HiVT_Hierarchical_Vector_Transformer_for_Multi-Agent_Motion_Prediction_CVPR_2022_paper.pdf) represent motion by vectors and encode relative position separately. In replay histories, zeroing XYZ removes both absolute coordinates and the displacement sequence in those channels. Instead subtract the player's current position from each of the preceding positions, leaving the other input channels unchanged. Check that offsets cancel for each player, adjacent displacements are unchanged, and the latest XYZ is zero. This only establishes invariance of the transformed XYZ channels. Other inputs can encode map position.
+
+## Why mixed forecasts can improve
+
+[Krogh and Vedelsby, Neural Network Ensembles, Cross Validation, and Active Learning](https://papers.neurips.cc/paper/1994/file/b8c37e33defde51cf91e1e03e51657da-Paper.pdf) relate ensemble squared error to average member error and disagreement. For two probability forecasts with equal weight, the reduction from their mean squared error equals one quarter of the mean squared difference between their forecasts. Check the identity under series and round weights and separately hold the number of fitted models constant. Differences between training recipes can change the mean loss as well as disagreement.
