@@ -741,3 +741,21 @@ On the 658 full-roster changes, [direction Brier](development/slotinput_directio
 ### How sensitive is the result to which teammate supplies the sequence?
 
 Run rotations15.py and checkrotations15.py. Use six fresh seeds for the existing architecture, the current-state variant and four behavior sets. For each set fit the original pairing and each of four cyclic rotations from scratch. Compare the correctly paired six-seed forecast to the average loss of the four reassigned six-seed forecasts. Averaging losses keeps the ensemble sizes equal. Also compare with the fixed current forecast, the retrained ordinary model and the state variant. The combined set restores posture and orientation together. The motion set is a separate comparison. The checker verifies that every rotation preserves team channel totals and leaves reduced rosters alone. These are still the same development games.
+
+### Final assessment of individual behavior and team advantage
+
+**Keep the current forecast.** The strongest full-roster result in the [fresh six-seed comparison](development/rotation_comparison.csv) came from restoring posture and orientation together. The table covers 658 development windows where all ten were active, the next snapshot was available and the team count difference changed. Lower direction Brier means a better prediction of which team gained.
+
+| Direction forecast | Brier |
+| --- | ---: |
+| Existing forecast | 0.215606 |
+| Retrained ordinary model | 0.215326 |
+| Current player state and global context | 0.215128 |
+| Posture and orientation reassigned within teams, mean of four losses | 0.214944 |
+| Posture and orientation assigned to their recorded players | 0.214675 |
+
+Correct assignment beat the average reassigned loss in both three-seed blocks, but only seven of 16 series in the six-seed result. The paired 95% series interval for that improvement runs from −0.000390 to +0.000990. Motion alone scored 0.215345 and beat one of four rotations. Across all 2,450 changes the combined model scored 0.206777 against 0.206964 for the existing forecast. This comparison reversed between seed blocks. These are exploratory results on reused development matches.
+
+Run rotationimpact15.py after checkrotations15.py to measure [five-outcome impact](development/rotation_impact.csv) across all 12,396 windows. Replacing direction only when all ten were active at forecast time affected 4,735 windows. This decision uses no future information. It preserved the probabilities of change, stability and round endings. Five-outcome Brier fell from 0.342211 to 0.342107, while accuracy fell from 75.24% to 75.16%. The interval for the Brier gain spans zero. This follow-up used the best full-roster combination observed in this screen.
+
+Recognizing which teammate performed a recorded sequence is easier than forecasting which side gains from history alone. The comparisons provide a lead on posture and orientation, with insufficient evidence to credit a particular player or establish a causal effect. The independent evaluations remain closed.
