@@ -705,3 +705,11 @@ Run actorcal15.py after checkactor15.py. The [diagnostic decomposition](developm
 The original and rotated evaluations use GPU batches of 512 and 384. On windows where the added pathway is off, their three-seed means differed by at most 0.00000687. We check those means within 0.00001 and require exact agreement in the same-batch CPU masking test. The audit now copies the read-only evaluation indices before tensor conversion.
 
 Run compactactor15.py and checkcompactactor15.py to test whether a smaller adjustment generalizes better. Share coefficients across scenes and time, using nearest and mean 3D distances to teammates and opponents, relative height and current health. This reduces the added pathway from 18,432 weights to 108 and bounds its coefficients. These changes are tested together.
+
+### Does supervision on individual movement improve direction?
+
+Run whogains15.py after fineplayer15.py and refitfine15.py. Across [658 linked full-roster windows with a change](development/whogains.csv), the six-seed scene model with true player labels gave direction Brier 0.230057. Shuffling labels among active teammates yielded 0.225197, learning activity alone 0.232136 and dropping the player loss 0.226500. Each gain interval spans zero. The existing direction forecast achieved 0.215606 and beat the scene model in 13 of 16 series. The latter comparison uses different models and measures the gap to the current forecast. The matched ablations give no reliable evidence that teaching movement improves the direction of a change.
+
+Run repeatactor15.py after actor15.py and then checkrepeatactor15.py. The checker reproduces the first three change scores and compares fresh seeds and six-seed averages. It also measures direction against reassigned actions in the added pathway. The --test option only needs the first actor block and the existing control forecasts.
+
+A compact-model rotation audit exceeded the GPU batch tolerance by 0.00000285 on two probabilities outside the full-roster subset. We rerun the affected audit with identical batch sizes for ordinary and rotated forecasts. The revised compactactor15.py uses batches of 512 for both. For local results from the original run, matchbatch15.py recomputes the three affected compact models and runs the fresh actor block.

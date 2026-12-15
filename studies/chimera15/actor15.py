@@ -4,7 +4,7 @@ import numpy as np
 import torch
 from counts15 import outcomes
 from fineplayer15 import objective
-from scene15 import Scene, main
+from scene15 import SEEDS, Scene, main
 from sequence15 import Change
 from swing15 import DEST, load_forecasts
 from torch import nn
@@ -85,16 +85,16 @@ def check():
     print("Actor checks passed", flush=True)
 
 
-def run(prefix="actor", factory=Actor):
+def run(prefix="actor", factory=Actor, modes=MODES, seeds=SEEDS, batch_size=384):
     d, _, _ = load_forecasts()
-    for mode in MODES:
-        swapped = np.full((3, len(d), 3), np.nan)
+    for mode in modes:
+        swapped = np.full((len(seeds), len(d), 3), np.nan)
 
         @torch.no_grad()
         def audit(model, inputs, frame, y, train, test, seed, swapped=swapped):
             if model.mode == "exchange":
                 return
-            for b in torch.tensor(test, device="cuda").split(384):
+            for b in torch.tensor(test, device="cuda").split(batch_size):
                 results = []
                 for k in range(1, 5):
                     model.rotation = k
@@ -105,6 +105,7 @@ def run(prefix="actor", factory=Actor):
         main(
             prefix,
             (mode,),
+            seeds=seeds,
             extra=objective,
             factory=factory,
             save_players=True,

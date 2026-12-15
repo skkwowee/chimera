@@ -186,3 +186,7 @@ Compare training with the joint likelihood of all observed player states against
 ### Separating calibration from discrimination
 
 [Dimitriadis, Gneiting and Jordan](https://arxiv.org/abs/2008.03033) use isotonic regression to decompose forecast error into miscalibration, discrimination and uncertainty. We apply that decomposition retrospectively to each model's unblended probabilities on the same ten-player windows. A reassignment can move the average probability closer to the observed rate while making the ordering of examples worse. These fitted curves are diagnostics and never enter the forecast.
+
+### Evaluating auxiliary tasks separately
+
+[Sener and Koltun, Multi-Task Learning as Multi-Objective Optimization](https://arxiv.org/abs/1810.04650) formalize tradeoffs between competing training objectives. We measure the effect of player supervision separately on direction, change and signed outcomes under matched seeds. A lower overall loss can coexist with worse conditional direction. The direction comparison to the fixed specialist measures the remaining gap to the current model.

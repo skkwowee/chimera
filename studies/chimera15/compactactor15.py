@@ -61,4 +61,4 @@ def check():
 
 if __name__ == "__main__":
     check()
-    run("compactactor", Compact)
+    run("compactactor", Compact, batch_size=512)
