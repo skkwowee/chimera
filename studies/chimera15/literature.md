@@ -162,3 +162,7 @@ Compare training with the joint likelihood of all observed player states against
 ### What the movement normalizer contributes
 
 [Liu et al., Energy-based Out-of-distribution Detection](https://arxiv.org/abs/2010.03759) relate categorical softmax normalization to a scalar energy computed from logits. Here the normalizer for four movement classes also influences the odds of staying active within each scene. We test the contribution of the log-sum-exp above the mean plus log(4) by changing its forward value or stopping its gradient. This is a test of the player probability model. No distribution shift detector is trained.
+
+### Interactions between predicted movement distributions
+
+[Kim et al., Bilinear Attention Networks](https://arxiv.org/abs/1805.07932) use bilinear pooling to learn interactions across two groups of inputs. Here each input has only four movement classes, so full tables are small. We average over active peers and opponents separately with uniform weights. The table entry is a learned score for a pair of predicted movement categories. This experiment tests predictive value and cannot establish that a pair of actions caused an advantage change.

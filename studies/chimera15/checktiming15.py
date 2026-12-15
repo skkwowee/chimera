@@ -46,7 +46,11 @@ def main(mode):
     assert (group == "late").sum() == 1357
     w = weights(d[linked])
     blocks = {"first": load("timing", MODES, "equal")}
-    if mode == "factorstate":
+    if mode == "movecontext":
+        from movecontext15 import MODES as CONTEXT
+
+        blocks["first"] = load("movecontext", CONTEXT, "equal")
+    elif mode == "factorstate":
         from factorstate15 import MODES as FACTORS
 
         blocks["first"] = load("factorstate", FACTORS, "equal")
