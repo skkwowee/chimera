@@ -29,16 +29,17 @@ def read(prefix, modes):
 
 
 def main(prefix):
-    assert prefix in ("first", "permutation", "midstate", "evidence")
+    assert prefix in ("first", "permutation", "midstate", "evidence", "timing")
     d, y, m = load_forecasts()
     valid = y < 3
     ref = m["candidate"]
     old = construct(ref)["both"]
-    if prefix == "evidence":
+    if prefix in ("evidence", "timing"):
         from evidence15 import MODES as evidence_modes
+        from timing15 import MODES as timing_modes
 
         control = read("permutation", ("partial",))
-        experiment = read(prefix, evidence_modes)
+        experiment = read(prefix, evidence_modes if prefix == "evidence" else timing_modes)
         blocks = {"first": tuple(a | b for a, b in zip(control, experiment, strict=True))}
     elif prefix == "midstate":
         blocks = {"first": read(prefix, MID)}
@@ -69,6 +70,16 @@ def main(prefix):
         for k, p in out.items():
             if k != "control":
                 results.append(summary(d, y, {**ref, "endpoint": out["control"]}, p).assign(recipe=k, block=key))
+    if prefix in ("evidence", "timing"):
+        comparator = "marginal" if prefix == "evidence" else "randomtime"
+        against = [
+            summary(d, y, {**ref, "endpoint": out[comparator]}, p).assign(recipe=k, reference=comparator)
+            for k, p in out.items()
+            if k != comparator
+        ]
+        comparison = pd.concat(against, ignore_index=True)
+        comparison.to_csv(DEST / f"{prefix}_matched.csv", index=False)
+        print(comparison[["recipe", "reference", "gain", "lower", "upper", "improved"]].round(6).to_string(index=False))
     people = blocks["six" if "six" in blocks else "first"][1]
     roster = evaluate(people)
     pairs = pd.concat(

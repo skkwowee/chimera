@@ -114,3 +114,7 @@ Compare training with the joint likelihood of all observed player states against
 ## How movement relates to a team outcome
 
 [Rhinehart et al., PRECOG](https://arxiv.org/pdf/1905.01296) explore how a joint model changes forecasts for other agents when conditioning on one agent's goal. For this replay study, condition a training loss on the three-way count outcome instead. For a given surviving player, integrate over the other nine players to estimate how much probability each latent situation assigns to the observed outcome. Use these weights to score that player's movement. Test whether the connection improves unconditioned predictions at evaluation time. Conditioning on an observed outcome is an association test and cannot identify the effect of a player's choice.
+
+## Timing of player transitions
+
+[Gensheimer and Narasimhan, A Scalable Discrete-Time Survival Model for Neural Networks](https://arxiv.org/pdf/1805.00917) use interval-specific conditional probabilities to represent the timing of events. For continuing replay windows with linked states, inactivity is monotone between the two sampled future times. Preserve the five-second activity marginal and learn the fraction of five-second transitions already observed at two seconds. Compare an individual timing loss with the probability of the team count outcome at two seconds. This reverse factorization guarantees the earlier inactivity probability cannot exceed the later one. It makes no assumption about the exact time within an interval.
