@@ -71,4 +71,4 @@ def setup():
 
 
 if __name__ == "__main__":
-    main("onset", MODES, extra=setup(), factory=Onset, save_players=True)
+    main("onset", MODES, extra=setup(), factory=Onset, save_players=True, metrics_name="onset_training")

@@ -84,6 +84,7 @@ def main(
     exclude_maps=True,
     after_fit=None,
     factory=Scene,
+    metrics_name=None,
 ):
     from coordinate14 import no_map
     from features14 import development
@@ -162,7 +163,7 @@ def main(
             np.save(DEST / f"{prefix}-players-{mode}.npy", people.mean(0))
         q = pred.mean(0)[valid]
         rows.append(dict(recipe=mode, **score(dev[valid], (labels[valid] != 1).astype(int), q[:, 0] + q[:, 2])))
-        pd.DataFrame(rows).to_csv(DEST / f"{prefix}.csv", index=False)
+        pd.DataFrame(rows).to_csv(DEST / f"{metrics_name or prefix}.csv", index=False)
 
 
 if __name__ == "__main__":
