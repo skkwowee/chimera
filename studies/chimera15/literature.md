@@ -198,3 +198,7 @@ Compare training with the joint likelihood of all observed player states against
 ### Retraining after removing information
 
 [Hooker et al., A Benchmark for Interpretability Methods in Deep Neural Networks](https://arxiv.org/abs/1806.10758) discuss distribution changes caused by removing features only at evaluation. We train with the same modified inputs used at evaluation, then separately test the sensitivity of the fitted network to removing or reassigning its extra channels. The two comparisons answer different questions because retraining lets the model adapt to the intervention.
+
+### Matching the number of fits in reassignment controls
+
+[Henderson et al., Deep Reinforcement Learning That Matters](https://arxiv.org/abs/1709.06560) examine how different seed groups can change conclusions about a model. Here we evaluate the same six fresh seeds across all cyclic assignments, report two three-seed blocks and average the four control losses. Choosing the best rotation would bias that comparison. The number of seeds cannot compensate for testing on only sixteen series.
