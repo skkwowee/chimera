@@ -154,3 +154,7 @@ Compare training with the joint likelihood of all observed player states against
 ### Timing the assignment loss
 
 [Lee et al., Deeply-Supervised Nets](https://arxiv.org/abs/1409.5185) discuss decaying the influence of companion objectives over training. We test whether early within-team assignment supervision can teach player distinctions while leaving the last epochs free to refine the team forecast. Late, alternating and constant schedules separate timing from the sum of the coefficients.
+
+### Testing complementary objectives
+
+[Guo et al., AutoSeM](https://aclanthology.org/N19-1355/) separate selection of auxiliary tasks from learning their mixing ratios. Here we keep coefficients fixed and test the combination of two objectives against each alone. Assignment helps movement, while transition timing showed a small overall team gain but improved both movement and change in zero of sixteen linked series in the six-seed comparison. The combination needs to preserve both skills to address this tradeoff.
