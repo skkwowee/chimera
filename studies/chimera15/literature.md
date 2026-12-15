@@ -150,3 +150,7 @@ Compare training with the joint likelihood of all observed player states against
 ### Partial outcomes as auxiliary labels
 
 [Jaderberg et al., Reinforcement Learning with Unsupervised Auxiliary Tasks](https://arxiv.org/abs/1611.05397) train an additional short-horizon reward predictor on replay to shape shared representations. For this offline forecast, a player can experience a measurable health change even when the team count stays fixed. Test that signal with the original sampling distribution and a matched teammate permutation. A gain over the ordinary control alone could reflect the extra loss or the changed initialization. The permutation is the closer control for player specificity.
+
+### Timing the assignment loss
+
+[Lee et al., Deeply-Supervised Nets](https://arxiv.org/abs/1409.5185) discuss decaying the influence of companion objectives over training. We test whether early within-team assignment supervision can teach player distinctions while leaving the last epochs free to refine the team forecast. Late, alternating and constant schedules separate timing from the sum of the coefficients.

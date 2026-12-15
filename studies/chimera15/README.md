@@ -609,3 +609,13 @@ Across three seeds, shifting every eligible exposure gave [change Brier](develop
 ### Can partial health changes help the model learn who is involved?
 
 Run health15.py to add a training-only prediction for each player still active after five seconds. Compare a health decrease by two seconds, a decrease by five seconds and five-second labels shuffled within surviving teammates. The shuffle preserves team totals and eligibility. This isolates individual assignment from a shared team signal. These outcomes are conditional on remaining active and cannot describe everyone who entered a window. Run checkhealth15.py --test to verify the auxiliary head has no effect during evaluation, then checkhealth15.py for development scores.
+
+All health variants worsened [change loss](development/health_change.csv) and [five-outcome loss](development/health_endpoint.csv). Five-second supervision reached 0.131842 against 0.131711 with shuffled assignments and 0.131658 without the added task. Two-second supervision reached 0.131905. Neither true label improved [late change loss](development/health_paths.csv), [direct player count](development/health_roster.csv) or [overall movement assignment](development/health_pairs.csv). Five-second labels modestly improved [low-motion recall at 5% false alarms](development/health_low.csv). Drop this auxiliary task.
+
+### Do movement and team forecasts improve in the same series?
+
+Run jointgain15.py with dense or health. Compare conditional four-way movement Brier among players still active after five seconds and binary change Brier on exactly the same linked windows. Positive gains mean lower loss against the three-seed control. The full-roster subset requires ten active players at forecast time. These are descriptive counts across development series.
+
+[Shifting two thirds of eligible training views](development/dense_jointgain.csv) improved movement in 14 of 16 series, yet improved both scores in only seven. With all ten active, only two series improved on both. [Five-second health supervision](development/health_jointgain.csv) improved both scores in three series overall and two on full rosters. Better movement forecasts alone give weak evidence of better team forecasts.
+
+Run curriculum15.py, checkcurriculum15.py and jointgain15.py curriculum to test whether the timing of assignment supervision matters. Apply weight 0.4 for the first six epochs, last six or every other epoch. Compare against 0.2 throughout. All four schedules sum to 2.4 over twelve epochs and retain the ordinary team and player losses. Equal weights summed over time do not imply equal gradients.

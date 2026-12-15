@@ -134,6 +134,7 @@ def main(
                 model = factory(mode).cuda()
                 opt = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=0.03)
                 for epoch in range(12):
+                    model.training_epoch = epoch
                     for batch in tr[torch.randperm(len(tr), device="cuda")].split(384):
                         row = batch if pick is None else pick(batch, epoch)
                         outputs = model(*(a[row] for a in xs))
