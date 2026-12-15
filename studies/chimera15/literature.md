@@ -194,3 +194,7 @@ Compare training with the joint likelihood of all observed player states against
 ### Learning context-dependent scores for team direction
 
 [Alvarez-Melis and Jaakkola](https://arxiv.org/abs/1806.07538) explore models with coefficients that depend on the observed context and discuss the importance of their stability. We use a bounded linear adjustment to the direction specialist for each player and compare the result with disabling and rotating the added inputs. The coefficients depend on the history and we do not enforce local stability. They describe a term in the prediction and cannot establish player credit.
+
+### Retraining after removing information
+
+[Hooker et al., A Benchmark for Interpretability Methods in Deep Neural Networks](https://arxiv.org/abs/1806.10758) discuss distribution changes caused by removing features only at evaluation. We train with the same modified inputs used at evaluation, then separately test the sensitivity of the fitted network to removing or reassigning its extra channels. The two comparisons answer different questions because retraining lets the model adapt to the intervention.

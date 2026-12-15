@@ -29,7 +29,7 @@ def main(prefix="actorside", modes=MODES):
     np.testing.assert_allclose(raw["off"], cached()[1], rtol=0, atol=1e-6)
     for k in modes[1:]:
         extra = np.load(DEST / f"{prefix}-audit-{k}.npy")
-        if prefix == "actorside" or k == "fullonly":
+        if prefix in ("actorside", "slotinput") or k == "fullonly":
             np.testing.assert_allclose(extra[:, ~full], np.repeat(raw[k][:, ~full, None], 2, axis=-1), atol=1e-7)
         raw[k + "_zero"] = extra[..., 0]
         if k != "exchange":
@@ -50,6 +50,9 @@ def main(prefix="actorside", modes=MODES):
         for name, models in [("direct", direct), ("blend", blend)]:
             for group, mask in [("all", changed), ("ten", ten)]:
                 refs = {"off": modes[1:], "exchange": modes[2:]}
+                if prefix == "slotinput":
+                    refs["state"] = ["aligned", "exchange", "pooled", "motion", "posture", "orientation"]
+                    refs["pooled"] = ["aligned", "exchange"]
                 for k in modes[2:]:
                     refs[k + "_swap"] = [k]
                     refs[k + "_zero"] = [k]
