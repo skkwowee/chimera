@@ -50,7 +50,7 @@ def metrics(d, y, q, ref, recipe, control, mask):
     return rows
 
 
-def audit(test=False):
+def audit(test=False, prefix="actor"):
     from features14 import development
 
     d, y, _ = load_forecasts()
@@ -73,16 +73,18 @@ def audit(test=False):
         return
     rows = []
     for mode in MODES:
-        q = read(f"actor-{mode}")
+        q = read(f"{prefix}-{mode}")
         rows.extend(metrics(d, y, q, base, mode, "base", mask))
         if mode != "exchange":
-            swap = read(f"actor-swap-{mode}")
-            np.testing.assert_allclose(q[~ten], swap[~ten], rtol=0, atol=1e-6)
+            swap = read(f"{prefix}-swap-{mode}")
+            # The original forward uses 512-row batches and the rotation audit uses 384.
+            # Bound GPU batch rounding on the three-seed mean where the pathway is off.
+            np.testing.assert_allclose(q[~ten], swap[~ten], rtol=0, atol=1e-5)
             rows.extend(metrics(d, y, q, swap, mode, "swapped", mask))
-            rows.extend(metrics(d, y, q, read("actor-exchange"), mode, "exchange", mask))
+            rows.extend(metrics(d, y, q, read(f"{prefix}-exchange"), mode, "exchange", mask))
     table = pd.DataFrame(rows)
     print(table.round(6).to_string(index=False))
-    table.to_csv(DEST / "actor_attribution.csv", index=False)
+    table.to_csv(DEST / f"{prefix}_attribution.csv", index=False)
 
 
 if __name__ == "__main__":

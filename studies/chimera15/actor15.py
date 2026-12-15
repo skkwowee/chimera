@@ -34,6 +34,9 @@ class Actor(Scene):
         self.actions = behavior(x)
         return super().forward(c, x, alive)
 
+    def coefficients(self, z):
+        return self.effect(z).reshape(-1, 2, 5, 3, 4, 24)
+
     def readout(self, c, z, valid):
         prior = Change.readout(self, c, z, valid).view(-1, 4).log_softmax(1)
         raw = self.states(z).reshape(-1, 10, 4, 5).transpose(1, 2)
@@ -41,7 +44,7 @@ class Actor(Scene):
         if self.mode == "exchange":
             rotation = (self.training_epoch % 4) + 1 if self.training else 1
         a = self.actions.roll(rotation, 2)
-        coeff = self.effect(z).reshape(-1, 2, 5, 3, 4, 24)
+        coeff = self.coefficients(z)
         parts = (coeff * a[:, :, :, None, None, :]).sum(-1)
         own, team, other = parts.unbind(3)
         shift = torch.zeros_like(own)
@@ -75,13 +78,14 @@ def check():
                 torch.testing.assert_close(p, model(c, x[:, :, order], v[:, order])[0])
             if mode == "aligned":
                 model.rotation = 1
+                torch.testing.assert_close(p[0], model(c, x, v)[0][0], rtol=0, atol=0)
                 other = Actor("exchange").eval()
                 other.load_state_dict(model.state_dict())
                 torch.testing.assert_close(model(c, x, v), other(c, x, v))
     print("Actor checks passed", flush=True)
 
 
-def run():
+def run(prefix="actor", factory=Actor):
     d, _, _ = load_forecasts()
     for mode in MODES:
         swapped = np.full((3, len(d), 3), np.nan)
@@ -90,7 +94,7 @@ def run():
         def audit(model, inputs, frame, y, train, test, seed, swapped=swapped):
             if model.mode == "exchange":
                 return
-            for b in torch.as_tensor(test, device="cuda").split(384):
+            for b in torch.tensor(test, device="cuda").split(384):
                 results = []
                 for k in range(1, 5):
                     model.rotation = k
@@ -99,17 +103,17 @@ def run():
             model.rotation = 0
 
         main(
-            "actor",
+            prefix,
             (mode,),
             extra=objective,
-            factory=Actor,
+            factory=factory,
             save_players=True,
             after_fit=audit,
-            metrics_name=f"actor_training_{mode}",
+            metrics_name=f"{prefix}_training_{mode}",
         )
         if mode != "exchange":
             np.testing.assert_allclose(swapped.sum(-1), 1, atol=1e-5)
-            np.save(DEST / f"actor-swap-{mode}.npy", swapped)
+            np.save(DEST / f"{prefix}-swap-{mode}.npy", swapped)
 
 
 if __name__ == "__main__":

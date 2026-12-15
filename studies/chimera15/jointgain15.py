@@ -51,6 +51,7 @@ def main(study):
         retrieval=RETRIEVAL,
         clipmatch=CLIPS,
         actor=ACTORS,
+        compactactor=ACTORS,
     )[study]:
         gain = control - losses(study, key)
         for group, mask in [("linked", use), ("ten", use & active.all(1))]:

@@ -182,3 +182,7 @@ Compare training with the joint likelihood of all observed player states against
 ### Measuring whether the forecast uses the correct player assignment
 
 [Fisher, Rudin and Dominici on model reliance](https://arxiv.org/abs/1801.01489) compare predictions with variables reassigned to quantify how much a model uses them. We restrict reassignment to teammates in one observation, preserving both teams' observed behavior distributions. Comparing a trained model with its own rotated inputs tests sensitivity. A separate model trained with reassignment checks whether correct pairings improve learning. Neither test identifies a causal effect.
+
+### Separating calibration from discrimination
+
+[Dimitriadis, Gneiting and Jordan](https://arxiv.org/abs/2008.03033) use isotonic regression to decompose forecast error into miscalibration, discrimination and uncertainty. We apply that decomposition retrospectively to each model's unblended probabilities on the same ten-player windows. A reassignment can move the average probability closer to the observed rate while making the ordering of examples worse. These fitted curves are diagnostics and never enter the forecast.
