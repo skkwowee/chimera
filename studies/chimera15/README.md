@@ -649,3 +649,17 @@ All five movement interaction variants worsened [change Brier](development/movec
 Run checkphase15.py --first after the five screens. Across [19 variants with matched seeds](development/phase_screen.csv), five lowered change loss overall. Among 4,732 linked windows with all ten active, 11 improved movement loss and **none improved team change loss** with equal weight per series and round. The same zero held when retaining the original evaluation weights and rescaling within the subset. Seven improved when each window counted equally, which gives greater influence to longer rounds and series with more windows. These variants share one control and the same replays. They are correlated comparisons.
 
 Run repeatphase15.py after stagedtime15.py and then checkphase15.py without flags. Repeat the fully shifted sampling schedule and the mean and halfway activity rules with three fresh seeds. Include the early assignment repeat from stagedtime15.py. Selection used observed development results. This checks sensitivity to training randomness on the same matches.
+
+### Six-seed decision
+
+**Keep the original six-seed model.** Of the four selected repeats, only the halfway activity rule lowered overall change Brier in [both seed blocks](development/phase_repeat.csv). With all six seeds it lowered loss from 0.131529 to 0.131500, improving seven of 16 series. Five-outcome Brier fell from 0.342211 to 0.342191. Run phaseinterval15.py after checkphase15.py to reproduce the [paired series intervals](development/phase_intervals.csv). All twelve intervals span zero. They describe variation across the same 16 development series and do not adjust for selecting variants.
+
+| Six-seed recipe | Overall change loss | Full-roster change loss | Full-roster series improving both movement and change |
+| --- | ---: | ---: | ---: |
+| Control | 0.131529 | 0.178943 | — |
+| Shifted sampling | 0.131674 | 0.179691 | 1 |
+| Early assignment | 0.131563 | 0.178963 | 6 |
+| Mean activity rule | 0.131544 | 0.178798 | 6 |
+| Halfway activity rule | 0.131500 | 0.178808 | 4 |
+
+Full-roster results here use the 4,732 linked windows with observable movement labels. The earlier timing comparison used 4,734 continuing full-roster windows for the change metric, including two without linked movement labels. Recomputing round weights on the linked subset favors both mean and halfway. Retaining the original evaluation weights or counting windows equally reverses both gains. The evidence supports a small movement improvement for these rules, with no reliable advantage improvement. The independent evaluations remain closed.
