@@ -85,6 +85,7 @@ def main(
     after_fit=None,
     factory=Scene,
     metrics_name=None,
+    training_views=None,
 ):
     from coordinate14 import no_map
     from features14 import development
@@ -112,8 +113,11 @@ def main(
     for mode in modes:
         inputs = original if map_transform is None else map_transform(original, mode)
         objective = mode if extra is None and map_transform is None else "marginal"
-        additional = None if extra is None else extra(inputs, h, r, mode)
         states = torch.tensor((shuffled(a) if mode == "shuffle" else a)[:, :, 1], device="cuda")
+        xs, ys, labels5, pick = inputs, t, states, None
+        if training_views is not None:
+            xs, ys, labels5, pick = training_views(d, h, r, idx, inputs, t, states, mode)
+        additional = None if extra is None else extra(xs, h, r, mode)
         pred = np.full((len(seeds), len(dev), 3), np.nan)
         if save_players:
             people = np.full((len(seeds), len(dev), 10, 5), np.nan, dtype=np.float32)
@@ -129,12 +133,13 @@ def main(
                 torch.manual_seed(seed)
                 model = factory(mode).cuda()
                 opt = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=0.03)
-                for _ in range(12):
+                for epoch in range(12):
                     for batch in tr[torch.randperm(len(tr), device="cuda")].split(384):
-                        outputs = model(*(a[batch] for a in inputs))
-                        cost = loss(outputs, t[batch], states[batch], objective)
+                        row = batch if pick is None else pick(batch, epoch)
+                        outputs = model(*(a[row] for a in xs))
+                        cost = loss(outputs, ys[row], labels5[row], objective)
                         if additional is not None:
-                            cost = additional(model, batch, cost, t, states, outputs)
+                            cost = additional(model, row, cost, ys, labels5, outputs)
                         cost = (cost * w[batch]).mean()
                         opt.zero_grad(set_to_none=True)
                         cost.backward()

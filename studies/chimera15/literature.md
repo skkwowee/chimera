@@ -142,3 +142,7 @@ Compare training with the joint likelihood of all observed player states against
 ## Why mixed forecasts can improve
 
 [Krogh and Vedelsby, Neural Network Ensembles, Cross Validation, and Active Learning](https://papers.neurips.cc/paper/1994/file/b8c37e33defde51cf91e1e03e51657da-Paper.pdf) relate ensemble squared error to average member error and disagreement. For two probability forecasts with equal weight, the reduction from their mean squared error equals one quarter of the mean squared difference between their forecasts. Check the identity under series and round weights and separately hold the number of fitted models constant. Differences between training recipes can change the mean loss as well as disagreement.
+
+### Sampling times in replay training
+
+[Random Temporal Skipping for Multirate Video Analysis](https://arxiv.org/abs/1810.12522) varies frame spacing during training to handle differing action speeds. Our question concerns the origin of the forecast. Keep the half-second clock and the five-second horizon fixed, shift the observed history, then recompute the future labels. A successful transfer should improve held-out development series on the original clock at fixed training cost. Evaluate movement and late changes separately because shifting can also change which events fall within the horizon.

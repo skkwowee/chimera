@@ -46,7 +46,11 @@ def main(mode):
     assert (group == "late").sum() == 1357
     w = weights(d[linked])
     blocks = {"first": load("timing", MODES, "equal")}
-    if mode == "countpath":
+    if mode == "dense":
+        from dense15 import MODES as DENSE
+
+        blocks["first"].update(load("dense", DENSE, "equal"))
+    elif mode == "countpath":
         blocks["first"].update(load("countpath", PATHS, "equal"))
     elif mode == "onset":
         blocks["first"].update(load("onset", ONSET, "equal"))

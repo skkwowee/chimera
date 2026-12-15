@@ -11,7 +11,7 @@ from sixscene15 import change, update
 from swing15 import DEST, load_forecasts
 
 
-def main():
+def main(study="onset", modes=MODES):
     from features14 import development
 
     d, y, m = load_forecasts()
@@ -26,8 +26,8 @@ def main():
     assert (low & late).sum() == 257
     people = {}
     rows = []
-    for k in ("control", *MODES):
-        prefix, name = ("permutationbase", "partial") if k == "control" else ("onset", k)
+    for k in ("control", *modes):
+        prefix, name = ("permutationbase", "partial") if k == "control" else (study, k)
         people[k] = np.load(DEST / f"{prefix}-players-{name}.npy")
         q = np.load(DEST / f"{prefix}-{name}.npy")
         if k == "control":
@@ -55,11 +55,11 @@ def main():
             )
     roster = evaluate(people)
     pairs = pd.concat(
-        [compare({"variant": people[k][y < 3], "control": people["control"][y < 3]}).assign(recipe=k) for k in MODES]
+        [compare({"variant": people[k][y < 3], "control": people["control"][y < 3]}).assign(recipe=k) for k in modes]
     )
     table = pd.DataFrame(rows)
     for key, df in [("roster", roster), ("pairs", pairs), ("low", table)]:
-        df.to_csv(DEST / f"onset_{key}.csv", index=False)
+        df.to_csv(DEST / f"{study}_{key}.csv", index=False)
     print(roster.query("task=='all' and subset=='all'").round(6).to_string(index=False))
     print(table.round(6).to_string(index=False))
     print(pairs.query("task=='movement' and subset=='all'").round(6).to_string(index=False))
