@@ -29,12 +29,18 @@ def read(prefix, modes):
 
 
 def main(prefix):
-    assert prefix in ("first", "permutation", "midstate")
+    assert prefix in ("first", "permutation", "midstate", "evidence")
     d, y, m = load_forecasts()
     valid = y < 3
     ref = m["candidate"]
     old = construct(ref)["both"]
-    if prefix == "midstate":
+    if prefix == "evidence":
+        from evidence15 import MODES as evidence_modes
+
+        control = read("permutation", ("partial",))
+        experiment = read(prefix, evidence_modes)
+        blocks = {"first": tuple(a | b for a, b in zip(control, experiment, strict=True))}
+    elif prefix == "midstate":
         blocks = {"first": read(prefix, MID)}
     else:
         modes = ("partial", *MODES)

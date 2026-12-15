@@ -110,3 +110,7 @@ Compare training with the joint likelihood of all observed player states against
 ## Splitting ambiguous movement labels
 
 [Yan et al., HD-CNN](https://arxiv.org/pdf/1410.0736) use separate levels of classification to distinguish broad groups and fine categories. A replay movement label can combine small and large displacements with little change in route distance. Test an auxiliary classification loss for three-dimensional displacement within that residual class. Compare against a separate classifier per movement class and a single shared classifier. This borrows the idea of a category hierarchy. The auxiliary classifier is discarded at inference.
+
+## How movement relates to a team outcome
+
+[Rhinehart et al., PRECOG](https://arxiv.org/pdf/1905.01296) explore how a joint model changes forecasts for other agents when conditioning on one agent's goal. For this replay study, condition a training loss on the three-way count outcome instead. For a given surviving player, integrate over the other nine players to estimate how much probability each latent situation assigns to the observed outcome. Use these weights to score that player's movement. Test whether the connection improves unconditioned predictions at evaluation time. Conditioning on an observed outcome is an association test and cannot identify the effect of a player's choice.
