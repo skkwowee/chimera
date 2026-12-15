@@ -9,6 +9,7 @@ from checkroles15 import contrasts
 from countpath15 import MODES as PATHS
 from integrate15 import summary
 from interval15 import MODES as INTERVALS
+from latepair15 import MODES as LATE
 from sixscene15 import change, update
 from splittime15 import MODES as SPLITS
 from swing15 import DEST, load_forecasts, weights
@@ -46,12 +47,17 @@ def main(mode):
     blocks = {"first": load("timing", MODES, "equal")}
     if mode == "countpath":
         blocks["first"].update(load("countpath", PATHS, "equal"))
+    elif mode == "latepair":
+        blocks["first"].update(load("latepair", LATE, "equal"))
     elif mode == "interval":
         blocks["first"].update(load("interval", INTERVALS, "equal"))
     elif mode == "splittime":
         blocks["first"].update(load("splittime", SPLITS, "equal"))
-    elif mode == "repeattiming":
+    elif mode in ("repeattiming", "repeatsplit"):
         blocks["second"] = load("repeattiming", MODES, "repeatequal")
+        if mode == "repeatsplit":
+            blocks["first"].update(load("splittime", SPLITS, "equal"))
+            blocks["second"].update(load("repeatsplit", SPLITS, "repeatequal"))
         blocks["six"] = {k: np.concatenate((v, blocks["second"][k])) for k, v in blocks["first"].items()}
         np.testing.assert_allclose(blocks["six"]["control"], np.load(DEST / "refitfine-partial.npy"), atol=1e-6, rtol=0)
     else:
