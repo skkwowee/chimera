@@ -178,3 +178,7 @@ Compare training with the joint likelihood of all observed player states against
 ### Controlling the difficulty of teammate comparisons
 
 [Robinson et al., Contrastive Learning with Hard Negative Samples](https://arxiv.org/abs/2010.04592) discuss selecting difficult alternatives and the risk of comparing examples with the same underlying semantics. Our choices come from the same team and moment, with a second comparison restricted to similar recent displacement. Two players can make indistinguishable movements, so matching their recorded identities is a noisy proxy for understanding their roles.
+
+### Measuring whether the forecast uses the correct player assignment
+
+[Fisher, Rudin and Dominici on model reliance](https://arxiv.org/abs/1801.01489) compare predictions with variables reassigned to quantify how much a model uses them. We restrict reassignment to teammates in one observation, preserving both teams' observed behavior distributions. Comparing a trained model with its own rotated inputs tests sensitivity. A separate model trained with reassignment checks whether correct pairings improve learning. Neither test identifies a causal effect.

@@ -4,6 +4,7 @@ import sys
 
 import numpy as np
 import pandas as pd
+from actor15 import MODES as ACTORS
 from candidate15 import construct
 from clipmatch15 import MODES as CLIPS
 from curriculum15 import MODES as CURRICULUM
@@ -49,6 +50,7 @@ def main(study):
         movecontext=CONTEXT,
         retrieval=RETRIEVAL,
         clipmatch=CLIPS,
+        actor=ACTORS,
     )[study]:
         gain = control - losses(study, key)
         for group, mask in [("linked", use), ("ten", use & active.all(1))]:

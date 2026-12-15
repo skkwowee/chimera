@@ -46,7 +46,11 @@ def main(mode):
     assert (group == "late").sum() == 1357
     w = weights(d[linked])
     blocks = {"first": load("timing", MODES, "equal")}
-    if mode == "clipmatch":
+    if mode == "actor":
+        from actor15 import MODES as ACTORS
+
+        blocks["first"] = load("actor", ACTORS, "equal")
+    elif mode == "clipmatch":
         from clipmatch15 import MODES as CLIPS
 
         blocks["first"] = load("clipmatch", CLIPS, "equal")
