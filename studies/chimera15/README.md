@@ -1674,3 +1674,16 @@ Run each training and scoring command again with --maps before running the trees
     python studies/chimera15/pairfuture15.py --score
     python studies/chimera15/pairprior15.py
     python studies/chimera15/pairtrees15.py
+
+### What explains the movement gain?
+
+In the [feature ablations](development/pairablate.csv), each group was removed from the full tree model and also added alone to kinematics. Facing measures alignment between the moving player's horizontal view direction and the 3D vector toward the focal location. In quiet windows among players still active at the next observation, removing facing raised teammate and opponent Brier by 0.010008 and 0.009575 under team exclusions. Under map exclusions the costs were 0.009555 and 0.009840. All four comparisons held across all 16 series. Removing clock, health, objective and counts together cost 0.002287 and 0.002468 on the same map slices. A player looking along their own path could explain the facing signal even if they never saw the focal player.
+
+We then replaced the historical distance channels of the network with projections. From one, two and four seconds of observed displacement, extrapolate the next five seconds at constant velocity. Encode projected gap change, crossings of each 250-unit boundary, speed and velocity toward the focal location. The [team](development/pairproject_pairs.csv) model reached 0.447998 for teammates and 0.442074 for opponents. [Map](development/pairprojectmaps_pairs.csv) scores reached 0.463334 and 0.455019. [Team](development/pairproject_winner.csv) and [map](development/pairprojectmaps_winner.csv) winner Brier remained at 0.156272 and 0.156827. The same conditional frequency controls and blends are in the [team](development/pairproject_prior.csv) and [map](development/pairprojectmaps_prior.csv) tables.
+
+    python studies/chimera15/pairtrees15.py --ablate
+    python studies/chimera15/pairproject15.py --test
+    python studies/chimera15/pairproject15.py
+    python studies/chimera15/pairproject15.py --score
+    python studies/chimera15/pairproject15.py --maps
+    python studies/chimera15/pairproject15.py --maps --score

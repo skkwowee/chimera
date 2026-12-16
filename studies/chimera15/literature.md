@@ -364,3 +364,7 @@ In [FalleN's discussion of changing roles](https://www.hltv.org/news/28217/falle
 ### Anticipating movement
 
 [Coldzera on the VP match](https://www.hltv.org/news/21903/coldzera-vp-impressed-me-a-lot-playing-against-them-was-amazing) describes a late-round decision shaped by timing and expected rotations. [A trajectory forecasting study](https://arxiv.org/abs/2308.05194) examines constant velocity and history length. Together these suggest a control for replay analysis. How much of an apparent response to a teammate or opponent can we already forecast by extending a player's own movement? Proximity alone cannot establish what that player knew.
+
+### Support that can move
+
+[HLTV's analysis of supportive rotators](https://www.hltv.org/news/38747/why-more-and-more-igls-are-taking-up-the-supportive-rotator-role) describes how one player may be the first to help a teammate whose role keeps them in place. [Space and Control in Soccer](https://pmc.ncbi.nlm.nih.gov/articles/PMC8322620/) separates spatial influence from the value of the space. For the replay test we use each occupied location as a fixed reference, ask how much nearby support may arrive or leave and evaluate the winner separately. This is a proximity proxy. Obstructions, travel paths and the cost of leaving a different position can change the value of the same distance.
