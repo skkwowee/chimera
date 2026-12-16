@@ -330,3 +330,7 @@ In [SunPayus's interview](https://www.hltv.org/news/46025/sunpayus-opens-up-abou
 ### What has the other team seen in previous rounds?
 
 In [HLTV's analysis of GamerLegion versus Heroic on Mirage](https://www.hltv.org/news/36573/meta-monday-siuhys-confidence-calls-on-mirage-that-broke-heroics-back), siuhy explains how two previous rounds influenced his thinking about whether to repeat a call or change pace. [Rating Player Actions in Soccer](https://pmc.ncbi.nlm.nih.gov/articles/PMC8319236/) separates movement prediction from outcome prediction. A testable replay question is whether deviations from earlier paths in the same half help predict an advantage change and which side benefits. A spectator can compare all ten paths. Each side has only partial information, so this experiment cannot measure what the opponent actually expected.
+
+### Starting position and path distance
+
+In [FalleN's discussion of changing roles](https://www.hltv.org/news/28217/fallen-new-teammates-sometimes-lose-a-bit-of-their-own-identity-and-we-recognized-this-was-happening-to-lucas1), he mentions how starting positions and match context can influence a call. The earliest frame in this dataset usually occurs two seconds into play, so it already includes movement. We compare that frame with the entire first recorded window and with earlier rounds. [Xenopoulos et al., figures 2 and 3](https://arxiv.org/pdf/2011.01324#page=4) explain how directed paths can differ from straight-line distance and from the same route in reverse. We test both directions separately.

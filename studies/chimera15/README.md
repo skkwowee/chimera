@@ -1316,3 +1316,44 @@ We then [updated the five-outcome forecast](development/repeatimpact.csv) by the
 The [timing controls](development/repeattime.csv) independently reproduce the all-pairs distances. In the map-excluded correction, reversing each earlier trajectory scored 0.340285 and holding its last position fixed scored 0.340265. Comparing with the earliest available eight-second history of those same earlier rounds scored 0.340225, essentially tying the clock-matched result. Across the replay pool three rounds lacked a window at second ten, so we used the earliest recorded window for each round. This control still uses the same qualifying earlier rounds. Using only the first positions in the current history scored 0.340509. The earlier paths may provide a useful map-relative reference for movement, even without matching the exact second. These results give little reason to credit individual player identity or a deliberate change of pace.
 
     python studies/chimera15/repeattime15.py
+
+### Does the team need to have played the opening before?
+
+The [opening comparison](development/openingref.csv) uses the first recorded eight-second window of each earlier round in the regulation half. Earlier rounds need no longer have ten players active at the current clock time. We summarize mean and maximum distance between active players on the same side across rounds at five corresponding samples, then retain the latest, mean and minimum summaries. Only the correction models exclude maps in transfer tests. All scores cover the full development set and leave forecasts outside the indicated group unchanged.
+
+On 4,000 eligible ten-player windows, adjusting the probability of a count change lowered overall five-outcome Brier from 0.340481 to 0.340365 under team exclusions and to 0.340216 with map exclusion added. Using the current round's own opening instead scored 0.340478 and 0.340440. For second-half windows, the first-half occupants of the same side also provided a useful reference. The map-excluded gain was 0.000122 against 0.000139 for the same half. Team-specific tactical memory is only one possible explanation. Updating direction had little effect. The change adjustment worsened results on reduced rosters.
+
+The [reference controls](development/openingaudit.csv) compare the same eligible windows. Reversing earlier paths cost 0.000086 in the map-excluded correction. Substituting the opposite side cost 0.000559. Averaging each side's mean and maximum across earlier openings scored 0.340151. This version repeats four inputs three times to match the original width, which also reduces their effective regularization.
+
+    python studies/chimera15/openingref15.py
+    python studies/chimera15/openingaudit15.py
+
+### Do navigation paths improve the opening reference?
+
+We compared directed graph distances from the earliest positions in the current round with reverse paths, undirected paths and 3D straight-line distances. We use straight-line distance when a navigation center is at least 180 units away or a route is unavailable. The [coverage audit](development/anchorpath_audit.csv) found 5,695,406 usable forward distances across 5,773,900 player pairs and samples. Navigation centers approximate movement and do not encode all replay-specific obstacles.
+
+The [current-round test](development/anchorpath.csv) found a small winner gain for forward paths on full rosters, with a series interval spanning zero. For the [earlier-round comparison](development/openroute.csv), direct distances scored 0.340151 against 0.340276 for forward routes with map exclusion, and 0.340333 against 0.340386 under team exclusions. The direct version gave no clear gain in direction or winner prediction. This comparison measures changes in a development forecast, without establishing that a particular opening caused an advantage.
+
+    python studies/chimera15/anchorpath15.py
+    python studies/chimera15/openroute15.py
+
+### Does the teammate assignment result transfer?
+
+When the scene model also excluded the evaluation map, [takeover assignment](development/successionmaps_player.csv) improved from 68.09% with shuffled supervision to 73.69%. The gain fell to 2.81 percentage points on the 1,954 matched pairs and the interval included zero. Individual takeover Brier improved in all 16 series. The [team forecast](development/successionmaps_team.csv) scored 0.343905 against 0.343777 for shuffled takeover labels. The other forecast components retain their original folds.
+
+    python studies/chimera15/succession15.py --maps
+    python studies/chimera15/checksuccession15.py --maps
+
+### How much weight should the opening distances receive?
+
+The [regularization screen](development/openshrink.csv) uses four numbers. For each side we average the mean and the largest player-pair path distance across previous openings. Repeating these standardized columns changes the relative penalty in the logistic model without adding information. We tested one, three, six and twelve copies. At twelve, development Brier fell from 0.340481 to 0.340242 under team exclusions and to **0.339881** when the correction also excluded the evaluation map. The latter improved on all eight maps and 11 of 16 series. Quiet windows contributed 0.000347 of the 0.000600 overall gain. On the same games with the fresh seed block Brier fell from 0.340656 to 0.340051. The team-only interval included zero. This was an exploratory sweep on repeatedly used games and the best result was at the edge of the range.
+
+    python studies/chimera15/openshrink15.py
+
+The [player removal tests](development/openrank.csv) rank current players by their average maximum distance from earlier openings. Dropping the most distant player on each side raised the map-excluded score from 0.339881 to 0.340083. Dropping the least distant raised it to 0.339901. The T-side summaries alone scored 0.339855, while CT-side summaries alone scored 0.340482. This identifies where the adjustment gets its predictive information. It does not measure the causal impact of removing a player from the game. Scaling four columns by the square root of twelve instead of duplicating them reproduced the score within 0.000001.
+
+    python studies/chimera15/openrank15.py
+
+One random player omission scored 0.339759, better than retaining everyone. We therefore [repeated the control twelve times](development/openrandom.csv) with new random draws. In the map-excluded comparison the full model beat nine of twelve draws, whose mean Brier was 0.339978. Dropping the most distant player beat only two draws. The control changes which current paths enter the added features. It leaves all ten players in the underlying forecast.
+
+    python studies/chimera15/openrandom15.py
