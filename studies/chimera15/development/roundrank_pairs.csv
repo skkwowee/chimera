@@ -1,0 +1,17 @@
+fold,split,pairs,unique_windows
+0,train,1451,697
+0,held,134,62
+1,train,1574,838
+1,held,279,94
+2,train,1958,994
+2,held,129,68
+3,train,935,474
+3,held,162,83
+4,train,1071,532
+4,held,128,76
+5,train,861,445
+5,held,267,105
+6,train,900,499
+6,held,167,70
+7,train,861,445
+7,held,117,66

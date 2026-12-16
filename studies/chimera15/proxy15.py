@@ -37,11 +37,12 @@ def labels(delta, mode):
     return (delta > 0).astype(float)
 
 
-def fit(inputs, y, w, tr, te, aux, extra, seed, mode, factory=Difference, shares=None):
+def fit(inputs, y, w, tr, te, aux, extra, seed, mode, factory=Difference, shares=None, contrast=None):
     torch.manual_seed(seed)
     model = factory(76, 55, 17, True, mode="teams").cuda()
     opt = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=0.03)
     generator = torch.Generator(device="cuda").manual_seed(seed + 500)
+    contrast_rng = torch.Generator(device="cuda").manual_seed(seed + 1500)
 
     def forward(b):
         return model(*(a[b] for a in inputs))
@@ -59,6 +60,10 @@ def fit(inputs, y, w, tr, te, aux, extra, seed, mode, factory=Difference, shares
                 cost = cost + 0.25 * F.binary_cross_entropy_with_logits(other, extra[sample])
                 if shares is not None:
                     cost = cost + model.penalty(shares[sample], mode)
+            if contrast is not None:
+                with torch.random.fork_rng(devices=[torch.cuda.current_device()]):
+                    torch.cuda.manual_seed(seed * 100000 + epoch * 1000 + step + 50000)
+                    cost = cost + contrast(forward, mode, contrast_rng, len(b))
             opt.zero_grad(set_to_none=True)
             cost.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1)
@@ -68,7 +73,9 @@ def fit(inputs, y, w, tr, te, aux, extra, seed, mode, factory=Difference, shares
         return torch.cat([forward(b).sigmoid() for b in te.split(512)]).cpu().numpy()
 
 
-def main(prefix="proxy", seeds=SEEDS, modes=MODES, transform=None, player_task=None, trajectories=None):
+def main(
+    prefix="proxy", seeds=SEEDS, modes=MODES, transform=None, player_task=None, trajectories=None, contrast_builder=None
+):
     from coordinate14 import no_map
     from features14 import development
     from search14 import target
@@ -124,8 +131,9 @@ def main(prefix="proxy", seeds=SEEDS, modes=MODES, transform=None, player_task=N
                     assert lab[use].sum() == (delta[use] > 0).sum()
             extra = torch.tensor(lab, device="cuda", dtype=torch.float32)
             a = torch.tensor(aux, device="cuda")
+            contrast = contrast_builder(d, h, y, tr, fold) if contrast_builder and mode != "sign" else None
             for i, seed in enumerate(seeds):
-                pred[i, te.cpu().numpy()] = fit(scaled, t, w, tr, te, a, extra, seed, mode, factory, shares)
+                pred[i, te.cpu().numpy()] = fit(scaled, t, w, tr, te, a, extra, seed, mode, factory, shares, contrast)
             print(mode, fold, flush=True)
         del view, scaled
         assert np.isfinite(pred).all()
