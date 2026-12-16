@@ -975,3 +975,14 @@ With all ten active, [freezing one player's history](development/routepaths_free
     python studies/chimera15/checkpaths15.py
     python studies/chimera15/checkpaths15.py --route
     python studies/chimera15/drift15.py
+
+### Can the network improve a simple movement forecast?
+
+We trained each trajectory head to predict corrections to the 0.75 retention forecast and restored that forecast before measuring position error. The shuffled control rotates corrections among active teammates. We reused the three non-trajectory controls with identical inputs and seeds. The [joint mean error](development/respaths_trajectory.csv) fell from 0.55128 to 0.54362, still above 0.54238 for uncorrected drift. The [route version](development/resroutepaths_trajectory.csv) reached 0.54580.
+
+For the joint model, more accurate paths coincided with [worse team Brier](development/drift_team.csv) by 0.000313 without routes and 0.000124 with routes. The combined route model improved by 0.000356 over its direct equivalent, winning ten of 16 series. Its [overall Brier of 0.343380](development/resroutepaths_loss.csv) still trails 0.342211. Development data informed our choice of retention. These comparisons are exploratory.
+
+    python studies/chimera15/paths15.py --both --residual
+    python studies/chimera15/checkpaths15.py --residual
+    python studies/chimera15/checkpaths15.py --route --residual
+    python studies/chimera15/comparepaths15.py
