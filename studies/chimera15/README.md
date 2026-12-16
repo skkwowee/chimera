@@ -1045,3 +1045,12 @@ Distances follow the navigation graph with a straight-line fallback. Each interv
     python studies/chimera15/routeconfirm15.py
     python studies/chimera15/checkrouteconfirm15.py
     python studies/chimera15/routecontrast15.py
+
+### Does the route correction transfer to excluded maps?
+
+We excluded both the evaluated teams and the evaluated map from training and reproduced the [map-excluded reference](development/routetransfer_team.csv) to 0.000001. This test scores the binary probability of a count change given continued play. Its scale and target differ from five-way Brier.
+
+The six-seed route correction **failed this transfer test**. Brier rose from 0.138892 to 0.139235 alone and from 0.140318 to 0.140363 in a quarter-weight blend with the direct map-excluded model. Only five of 16 series improved in either comparison. Changing just the older observations improved the blend by 0.000033, an exploratory result among several [map comparisons](development/routetransfer_maps.csv). Keep the original forecast.
+
+    python studies/chimera15/routetransfer15.py
+    python studies/chimera15/checkroutetransfer15.py
