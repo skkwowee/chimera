@@ -986,3 +986,15 @@ For the joint model, more accurate paths coincided with [worse team Brier](devel
     python studies/chimera15/checkpaths15.py --residual
     python studies/chimera15/checkpaths15.py --route --residual
     python studies/chimera15/comparepaths15.py
+
+### Does timing improve the selected team forecast?
+
+We kept the selected six-seed scene model and added two training tasks on linked windows. A team head predicts the fraction of ten half-second observations where the count difference is above, equal to or below its starting value. A player head predicts the first inactive interval conditional on becoming inactive by five seconds. Training weights are 0.25 and 0.1 respectively. This conditional time distribution excludes censored examples. The original quarter-weight change update is unchanged.
+
+[Development Brier](development/duration_team.csv) rose from 0.342211 to 0.342418 with duration, 0.342329 with individual timing and 0.342390 with both. Neither aligned target beat its control overall. We rotated durations within batch and final change class and rotated player times across newly inactive players in each batch.
+
+With ten active, duration beat its rotated control in 14 of 16 series by 0.000844 on average. The two three-seed blocks disagreed on the sign. Its 0.409902 still trails the selected 0.409846. Keep the existing model.
+
+    python studies/chimera15/checkduration15.py --test
+    python studies/chimera15/duration15.py
+    python studies/chimera15/checkduration15.py
