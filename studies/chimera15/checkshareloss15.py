@@ -63,7 +63,7 @@ def run(prefix, modes):
             w = weights(d[mask])
             loss = {k: (p[mask] - (y[mask] == 2)) ** 2 for k, p in pred.items()}
             pairs = [(baseline, k) for k in modes if k != baseline]
-            if prefix in ("shareloss", "lagshare"):
+            if prefix in ("shareloss", "lagshare", "subsethead"):
                 loss["rotated"] = np.mean([loss[f"{stem}{i}"] for i in range(1, 5)], axis=0)
                 pairs.extend([("rotated", stem + "0"), (null, stem + "0")])
             for ref, key in pairs:
@@ -118,5 +118,9 @@ if __name__ == "__main__":
         from lagshare15 import MODES as lag
 
         run("lagshare", lag)
+    elif "--subset" in sys.argv:
+        from subsethead15 import MODES as subset
+
+        run("subsethead", subset)
     elif "--test" not in sys.argv:
         run("shareloss", MODES)

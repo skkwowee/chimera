@@ -18,16 +18,17 @@ GROUP = MASK.sum(1).astype(int)
 BLOCKS = [MASK[i == GROUP] for i in range(6)]
 
 
-def fit(x, y, tr, te):
-    a = x[tr].reshape(-1, 5, x.shape[-1])
-    target = y[tr].reshape(-1, 5)
+def fit(x, y, tr, te, blocks=BLOCKS):
+    width = len(blocks) - 1
+    a = x[tr].reshape(-1, width, x.shape[-1])
+    target = y[tr].reshape(-1, width)
     scale = a.std((0, 1)).clip(min=0.01)
     a = a / scale
     groups = []
-    for count in range(1, 5):
+    for count in range(1, width):
         use = target.sum(1) == count
         if use.any():
-            groups.append((a[use], target[use], BLOCKS[count]))
+            groups.append((a[use], target[use], blocks[count]))
 
     def objective(beta):
         cost = 5 * (beta @ beta)
@@ -44,7 +45,7 @@ def fit(x, y, tr, te):
     return ((x[te] / scale) @ res.x).reshape(-1, 2, 5)
 
 
-def counts(p, team, prior):
+def counts(p, team, prior, joint=False):
     a = p.reshape(-1, 2, 5)
     odds = np.log(a / (1 - a))
     subset = softmax(odds @ MASK.T, axis=-1)
@@ -52,6 +53,8 @@ def counts(p, team, prior):
     diff = np.sign(np.arange(6)[None, :] - np.arange(6)[:, None]) + 1
     pair = freq[:, 0, :, None] * freq[:, 1, None, :] * (team / prior)[:, diff]
     np.testing.assert_allclose(pair.reshape(-1, 36) @ np.eye(3)[diff.ravel()], team, atol=1e-8)
+    if joint:
+        return odds, pair
     return odds, np.stack([pair.sum(2), pair.sum(1)], axis=1)
 
 
@@ -63,7 +66,7 @@ def allocate(logits, prob):
     return result.reshape(-1, 10)
 
 
-def main():
+def data():
     from features14 import development
 
     dev, truth, models = load_forecasts()
@@ -98,10 +101,29 @@ def main():
     players /= players.sum(2, keepdims=True)
     reference, prior = reconcile(players, np.ones(players.shape[:2], bool), team)
     p = players[:, :, 0]
-    obs = link[testids] >= 0
+    return (
+        dev,
+        truth,
+        testids,
+        lost,
+        state,
+        move,
+        splits,
+        endpoint,
+        team,
+        prior,
+        reference,
+        p,
+        link[testids] >= 0,
+        t[testids, :, 1],
+    )
+
+
+def main():
+    dev, _, testids, lost, state, move, splits, _, team, prior, reference, p, obs, labels = data()
     frame = dev.iloc[testids[obs]]
     w = weights(frame)
-    target = t[testids[obs], :, 1]
+    target = labels[obs]
     assert (target >= 0).all()
 
     def loss(prob):
@@ -143,8 +165,8 @@ def main():
         x = state
         if mode != "state":
             k = 0 if mode == "speed" else int(mode[-1])
-            z = np.roll(move[:, :, ::4].reshape(len(ids), 2, 5, 3), k, axis=2)
-            x = np.concatenate([x, z.reshape(len(ids), 10, 3)], 2)
+            z = np.roll(move[:, :, ::4].reshape(len(lost), 2, 5, 3), k, axis=2)
+            x = np.concatenate([x, z.reshape(len(lost), 10, 3)], 2)
         logits = np.full_like(odds, np.nan)
         for tr, te in splits:
             logits[te] = fit(x, lost, tr, te)

@@ -51,6 +51,8 @@ def fit(inputs, y, w, tr, te, aux, extra, seed, mode, factory=Difference, shares
         order = tr[torch.randperm(len(tr), device="cuda")]
         for step, b in enumerate(order.split(384)):
             cost = F.binary_cross_entropy_with_logits(forward(b), y[b], weight=w[b])
+            if shares is not None and hasattr(model, "primary_penalty"):
+                cost = cost + model.primary_penalty(shares[b], mode)
             if mode != "off" and (mode != "early" or epoch < 4):
                 sample = aux[torch.randint(len(aux), (len(b),), generator=generator, device="cuda")]
                 # Preserve dropout and training row permutations for the main task.
@@ -100,6 +102,8 @@ def main(
         train, test = partition(d, fold)
         tr = train[primary[train] >= 0]
         aux = train[eligible[train]]
+        if hasattr(factory, "primary_penalty"):
+            assert np.isin(idx[tr][idx[tr] >= 0], train).all()
         assert len(aux) > 0 and np.isin(idx[aux], train).all() and not np.intersect1d(tr, aux).size
         scaled = prepare(inputs, tr, "all")
         wt = round_weights(d.iloc[tr])
