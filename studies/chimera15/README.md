@@ -1581,3 +1581,35 @@ With reduced rosters and no qualifying movers, the candidate's update worsened B
     python studies/chimera15/checksteady15.py --space
     python studies/chimera15/revisionmotion15.py
     python studies/chimera15/holdmotion15.py
+
+### Is a motion summary useful because of the player it belongs to?
+
+The earlier quiet-window improvement did not transfer consistently. With the evaluation map excluded, the [first six seeds](development/steadyspacemaps_winner.csv) gave quiet winner Brier of 0.227850 for moving versus 0.227267 for static. The unchanged-roster penalty still helped against the same moving model without the penalty, by 0.001588 overall.
+
+We retrained with six fresh seeds. The peer control rotates velocity, social interactions and trailing summaries together among active teammates. Pooled replaces these channels with their active side mean. Both preserve team totals. Current position, pose, resources and route remain in place. Separate controls zero one set of channels at a time.
+
+| Quiet windows | [Team exclusions](development/steadyassign_winner.csv) | [Team and map exclusions](development/steadyassignmaps_winner.csv) |
+| --- | ---: | ---: |
+| Correct assignment | 0.226630 | 0.226609 |
+| Static | 0.227895 | 0.226586 |
+| Peer | 0.226647 | 0.226637 |
+| Pooled | 0.226733 | 0.226338 |
+
+Correct assignment beat peer by only 0.000018 and 0.000029 respectively, with both series intervals spanning zero. Removing social interactions improved overall Brier by 0.000446 under map exclusion. Several of these channels duplicate current state information. These tests give little evidence that this network needs to know which teammate supplied the movement history. They leave open the possibility that training on altered inputs taught the model to compensate.
+
+    python studies/chimera15/steadyspace15.py --maps
+    python studies/chimera15/checksteady15.py --space --maps
+    python studies/chimera15/steadyassign15.py --test
+    python studies/chimera15/steadyassign15.py
+    python studies/chimera15/steadyassign15.py --score
+    python studies/chimera15/steadyassign15.py --maps
+    python studies/chimera15/steadyassign15.py --maps --score
+
+### Does the fitted network rely on correct motion assignment?
+
+We reproduced every original forecast exactly with the fresh seeds. With the weights fixed, we rotated active players' motion summaries by one through four slots within each side. With smaller rosters this can repeat a rotation or restore the original ordering. We also rotated one side or one channel group at a time. Checks cover inactive slots, team totals, inverse rotations and agreement with the retraining control.
+
+In the [fixed-weight test](development/fixedmotion.csv) the mean absolute change in predicted winner probability was 0.36 percentage points across quiet ten-player windows. Averaging losses over the four rotations gave 0.226555 Brier versus 0.226630 with the correct assignment. Across all windows the corresponding scores were 0.155699 and 0.155775. These small reversals caution against interpreting the motion summaries as evidence of reliable player-specific valuation. Changes in the inputs can also produce implausible combinations of posture and movement.
+
+    python studies/chimera15/fixedmotion15.py --test
+    python studies/chimera15/fixedmotion15.py

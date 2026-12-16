@@ -10,7 +10,7 @@ from steady15 import MODES, SEEDS
 from swing15 import DEST, load_forecasts, weights
 
 
-def main(transfer, test, space=False):
+def main(transfer, test, space=False, study=None):
     from features14 import development
 
     dev, _, models = load_forecasts()
@@ -20,7 +20,12 @@ def main(transfer, test, space=False):
     base = models["candidate"]["win"][:, 1]
     y = dev.win.to_numpy()
     prefix = ("steadyspace" if space else "steady") + ("maps" if transfer else "")
-    if space:
+    if study is not None:
+        label, modes = study
+        prefix = label + ("maps" if transfer else "")
+
+        controls = [(k, "moving") for k in modes if k != "moving"]
+    elif space:
         from steadyspace15 import MODES as modes
 
         controls = [(k, "moving") for k in modes if k != "moving"] + [("resources", "static")]

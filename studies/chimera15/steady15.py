@@ -21,7 +21,7 @@ def objective(scores, t, w, mask, mode):
     return ((point + (0 if mode == "plain" else 4) * extra) * w).mean()
 
 
-def main(transfer, test, view=None, modes=MODES):
+def main(transfer, test, view=None, modes=MODES, study=None, seeds=SEEDS, after_fit=None, factory=None):
     from coordinate14 import no_map
     from features14 import development
 
@@ -66,18 +66,18 @@ def main(transfer, test, view=None, modes=MODES):
     y = torch.tensor(d.win.to_numpy(copy=True), device="cuda", dtype=torch.float32)
     w = torch.tensor(round_weights(d), device="cuda", dtype=torch.float32)
     link = torch.tensor(prior, device="cuda")
-    prefix = ("steady" if view is None else "steadyspace") + ("maps" if transfer else "")
+    prefix = (study or ("steady" if view is None else "steadyspace")) + ("maps" if transfer else "")
     for mode in modes:
         inputs = original if view is None else view(original, mode)
         mask = torch.tensor(masks[mode if view is None else "stable"], device="cuda")
-        pred = np.full((len(SEEDS), n), np.nan)
+        pred = np.full((len(seeds), n), np.nan)
         for f, name, tr, te in splits:
             c, x, alive = prepare(inputs, tr, "all")
             train = torch.tensor(tr.copy(), device="cuda")
             evaluation = torch.tensor(te.copy(), device="cuda")
-            for j, seed in enumerate(SEEDS):
+            for j, seed in enumerate(seeds):
                 torch.manual_seed(seed)
-                model = Change(76, 55, 17, True).cuda()
+                model = (Change(76, 55, 17, True) if factory is None else factory(mode)).cuda()
                 opt = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=0.03)
                 for _epoch in range(6 if view is None else 2):
                     for b in train[torch.randperm(len(train), device="cuda")].split(256):
@@ -93,6 +93,8 @@ def main(transfer, test, view=None, modes=MODES):
                     pred[j, te] = (
                         torch.cat([model(c[b], x[b], alive[b]).sigmoid() for b in evaluation.split(512)]).cpu().numpy()
                     )
+                if after_fit is not None:
+                    after_fit(model, c, x, alive, evaluation, j)
             print(mode, f, name, flush=True)
         assert np.isfinite(pred).all()
         np.save(DEST / f"{prefix}-{mode}.npy", pred)
