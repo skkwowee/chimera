@@ -16,6 +16,26 @@ def distribution(gap, active):
     return np.concatenate([p, 1 - p.sum(2, keepdims=True)], 2)
 
 
+def targets(d, h, r):
+    prev, _ = windows(d, h)
+    nxt = np.full(len(d), -1)
+    nxt[prev[prev >= 0]] = np.flatnonzero(prev >= 0)
+    all_live = (h[:, -1, :, 5] > 0).all(1)
+    gap = r[:, -1, :, 0]
+    later = np.arange(len(d))
+    out = []
+    for horizon in (5, 10):
+        later = np.where(later >= 0, nxt[later], -1)
+        active = (later >= 0) & all_live[later]
+        assert not (active & ~all_live).any()
+        np.testing.assert_array_equal(d.seconds.to_numpy()[later[active]] - d.seconds.to_numpy()[active], horizon)
+        out.append([distribution(gap[np.maximum(later, 0)], active), distribution(gap, active)])
+    t = np.stack(out, axis=1).transpose(2, 0, 1, 3, 4)
+    t[~all_live] = 0
+    np.testing.assert_allclose(t[:, 0, :, :, 5], t[:, 1, :, :, 5], atol=1e-6)
+    return t
+
+
 def main():
     from features14 import development
 

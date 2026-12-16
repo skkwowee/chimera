@@ -2144,3 +2144,11 @@ At each horizon, each side has six possible outcomes. Five correspond to the tea
 At ten seconds, motion improved first-visit Brier over static on both splits. The map gain over rotated motion was 0.001619 with an interval from −0.000037 to 0.003270. Across all 3,207 quiet observations the map gain over rotated motion was 0.001140 (0.000524 to 0.001696). Five-second first visits showed no clear gain. Separation alone cannot identify a player's purpose.
 
     python studies/chimera15/widest15.py
+
+### Does movement help when a different teammate becomes most separated?
+
+Break down the six-outcome score by whether the current and future sets of most separated players overlap. Retain each observation's original weight and average over the two sides. Groups are defined after prediction and their loss contributions add back to the prospective score. A missing intact sample can still contribute because the remaining probability mass is distributed differently across players.
+
+At the first quiet visit, 316 of 1,142 side observations had a different most separated player at ten seconds, 598 retained at least one current player and 228 lacked an intact sample. On map exclusions, switches contributed 0.001996 of the full 0.002039 Brier gain over static inputs. The contribution from switches improved in 14 of 16 series (interval 0.001095 to 0.002853). Against rotated movement it was 0.001536 (0.000530 to 0.002661). The model is picking up some changes in relative position. These comparisons cannot show whether a change was deliberate or favored either team.
+
+    python studies/chimera15/wideswitch15.py
