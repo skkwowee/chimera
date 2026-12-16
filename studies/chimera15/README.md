@@ -1517,3 +1517,33 @@ We also [tested smaller revisions](development/revisiongate.csv). A full-roster 
 
     python studies/chimera15/revision15.py
     python studies/chimera15/revisiongate15.py
+
+### What makes a revision useful without a roster change?
+
+In the [map transfer test](development/crossroundmaps_winner.csv), cross-series comparison training scored 0.171506 against 0.170571 for ordinary training with the same examples. On quiet windows the paired model [worsened by 0.003002](development/revisionmaps.csv) over the preceding five seconds. The existing candidate retained its original training folds throughout.
+
+We partitioned the 8,869 linked intervals without a roster change into disjoint groups, giving priority to objective changes, then health changes, then a sampled spotted flag. [Each contribution](development/steady_events.csv) uses the weights of the entire unchanged-roster group. The contributions add to its 0.000776 improvement in winner Brier.
+
+| First applicable condition | Windows | Contribution |
+| --- | ---: | ---: |
+| Objective changed | 254 | +0.000498 |
+| Health changed | 1,226 | +0.000371 |
+| Spotted flag present | 261 | −0.000010 |
+| None of these | 7,128 | −0.000083 |
+
+Objective and health changes account for the entire net gain in this sample. In the last group the series interval runs from −0.000507 to +0.000310. We cannot conclude that movement has no value there. This test measures how much the existing forecast extracts from the new observations.
+
+A [recursive filter](development/steady_filter.csv) held the last estimate whenever roster, health and objective were unchanged. This improved overall candidate Brier from 0.152640 to 0.152301 but helped only eight of sixteen series. Holding it on roster stability alone worsened Brier to 0.154448. We verified the recursive result against a separate lookup of the last eligible update and checked that altering later forecasts left the earlier outputs unchanged.
+
+### Can the network learn when to keep its forecast steady?
+
+We trained the same six-seed winner network with an extra penalty of four times the squared difference between adjacent probabilities. Applying it only when the roster stayed unchanged [improved Brier](development/steady_winner.csv) from 0.163462 to 0.160081 in aggregate and improved 15 of 16 series. Comparing two dropout passes of the same input scored 0.162307. Penalizing every linked update scored 0.161513. The unchanged-roster version improved quiet Brier from 0.237243 to 0.232072. It still trails the existing candidate at 0.225233 on those windows. A quarter blend also fell short overall. No promotion.
+
+    python studies/chimera15/crossround15.py --maps
+    python studies/chimera15/checkroundcontrast15.py --cross --maps
+    python studies/chimera15/revision15.py --maps
+    python studies/chimera15/steady15.py --test
+    python studies/chimera15/steady15.py
+    python studies/chimera15/checksteady15.py
+    python studies/chimera15/revisionevents15.py
+    python studies/chimera15/revisionfilter15.py
