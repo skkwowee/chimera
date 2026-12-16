@@ -2038,3 +2038,26 @@ On first quiet visits, the map-excluded winner Brier went from 0.225942 to 0.225
     python studies/chimera15/footprint15.py --maps
     python studies/chimera15/footprint15.py --maps --score
     python studies/chimera15/checkfootprint15.py
+
+### Where does the thirty-second improvement come from?
+
+Split the loss difference by the actual time of first exit, retaining the original first-visit weights. The rows in leadtime.csv contribute to the full loss and sum back to each reported comparison. These future events are for diagnosis only. The forecasts have already been made.
+
+| First exit | Rounds | Contribution to unequal-count gain, teams | Map exclusions |
+|---|---:|---:|---:|
+| Within 10 s | 113 | 0.005315 | 0.004438 |
+| After 10 through 20 s | 131 | 0.001655 | 0.001099 |
+| After 20 through 30 s | 84 | −0.000666 | −0.001453 |
+| None through 30 s | 243 | 0.009468 | 0.010233 |
+
+On map exclusions 71% of the net gain came from rounds with no exit by thirty seconds. Both middle groups had intervals spanning zero on both splits. The improved thirty-second forecast is mainly identifying scenes that stay level and scenes about to change. This limits what we can infer about anticipating an advantage that develops later.
+
+    python studies/chimera15/leadtime15.py
+
+### Does separating equality from direction help?
+
+Fit one tree on all quiet training windows for the probability of unequal counts and another on unequal training outcomes for the conditional probability that the first side leads. At prediction time multiply the latter estimate minus 0.5 by the estimated chance of imbalance and add 0.5. This shrinks uncertain direction forecasts toward level. No test outcomes enter this calculation.
+
+At first visits this improved on a single regression in all six split and horizon combinations, but only the ten-second team interval excluded zero. With maps excluded, thirty-second lead MSE was 0.112529 against 0.112631 for single regression and 0.124441 for always predicting level. Holding the imbalance model fixed, giving the direction model only clock, economy and first-visit status yielded 0.113218. The difference from full context ranged from −0.001990 to 0.003319 in the paired series interval. This simple control also beat full context at ten and twenty seconds on both splits. We still lack evidence that current player spacing reliably identifies who benefits beyond those controls.
+
+    python studies/chimera15/leadfactor15.py
