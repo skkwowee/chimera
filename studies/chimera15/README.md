@@ -1979,3 +1979,35 @@ On map exclusions the quiet prior correction improved ten-second exit Brier from
 The complete tree comparison changes both event timing and coverage. Updating the complete neural winner estimate from five seconds earlier at the first quiet visit improved map Brier by 0.000674, with a paired series interval of −0.001529 to 0.003212. That comparison includes clock changes and cannot isolate player contribution.
 
     python studies/chimera15/landmark15.py
+
+### Can ten-player spacing forecast an opening change before it happens?
+
+Fit trees on quiet five-versus-five windows with equal weight per observation. The clock control includes economy and whether this is the first quiet visit. The stale control adds the scene from five seconds earlier. Direct adds current scene summaries and 3D proximity. Current adds navigable distances and their recent changes to direct. Change also supplies differences from the earlier scene. The targets are any roster exit within ten seconds and eventual round outcome.
+
+| First quiet visit, 571 rounds | Clock | Stale | Direct | Current | Change |
+|---|---:|---:|---:|---:|---:|
+| Exit, team folds | 0.16753 | 0.16229 | 0.15919 | 0.14013 | 0.13664 |
+| Exit, map exclusions | 0.16803 | 0.16804 | 0.16801 | 0.14244 | 0.14095 |
+| Winner, team folds | 0.24347 | 0.24027 | 0.23945 | 0.24086 | 0.24050 |
+| Winner, map exclusions | 0.25247 | 0.24300 | 0.24456 | 0.24713 | 0.24606 |
+
+On map exclusions, routes improved first-visit exit Brier over direct proximity in 15 of 16 series (gain 0.02557, series interval 0.01804 to 0.03318). Across all 3,207 quiet observations they improved over stale scenes in every series. The winner comparison with direct proximity went the other way, with a first-visit gain interval of −0.00760 to 0.00249. Geometry helps forecast timing here. Evidence for an advantage to either side remains weak.
+
+    python studies/chimera15/pace15.py
+
+### Does a joint distribution of branches and winners help?
+
+A neural network assigns probabilities to twelve outcomes, crossing the six ten-second branches with the two winners. The winner forecast sums over all branches. The auxiliary loss trains the branch conditional on the actual winner, which is used only during fitting. Each saved marginal was checked against the corresponding winner forecast. Three collapses the ending distinction. Shuffled rotates branch labels within training batches. Latent uses only the winner loss.
+
+| Winner Brier across all 12,396 windows | Six | Three | Shuffled | Latent |
+|---|---:|---:|---:|---:|
+| Team folds | 0.155266 | 0.155400 | 0.155930 | 0.155978 |
+| Map exclusions | 0.156274 | 0.156821 | 0.156035 | 0.155621 |
+
+The small team-fold gain over latent reversed when excluding maps. Neither comparison excluded zero. Keep the existing candidate.
+
+    python studies/chimera15/branchjoint15.py --test --maps
+    python studies/chimera15/branchjoint15.py
+    python studies/chimera15/branchjoint15.py --score
+    python studies/chimera15/branchjoint15.py --maps
+    python studies/chimera15/branchjoint15.py --maps --score
