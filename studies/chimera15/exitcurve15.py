@@ -43,7 +43,7 @@ def cost(logits, t, w, mode):
     return (0 if mode == "none" else 0.5) * (per * w).mean()
 
 
-def train(transfer, test):
+def train(transfer, test, modes=MODES, study="exitcurve", objective=cost):
     from features14 import development
 
     d, h, r, _ = development()
@@ -56,14 +56,14 @@ def train(transfer, test):
         alive = exact[:7].sum(2) > 0
         path = torch.rand(7, 3, 10, 10)
         order = [2, 4, 3, 0, 1, 9, 5, 6, 7, 8]
-        for mode in MODES:
+        for mode in modes:
             model = Curve(mode).eval()
             s = model(*augment((c, x, alive), mode, path))
             raw = model.raw
             sp = model(*augment((c, x[:, :, order], alive[:, order]), mode, path[:, :, order][:, :, :, order]))
             torch.testing.assert_close(sp, s)
             torch.testing.assert_close(model.raw, raw[:, order])
-            (cost(raw, exact[:7], torch.ones(7), mode) + s.sum()).backward()
+            (objective(raw, exact[:7], torch.ones(7), mode) + s.sum()).backward()
             assert all(torch.isfinite(v.grad).all() for v in model.parameters())
         print("Checked time targets, permutation and gradients")
     paths = None if test else torch.tensor(geometry(d, h, r), device=device) / 1000
@@ -73,7 +73,7 @@ def train(transfer, test):
         return augment(original, mode, paths)
 
     def auxiliary(model, b, w, mode):
-        return cost(model.raw[: len(b)], (uniform if mode == "side" else exact)[b], w, mode)
+        return objective(model.raw[: len(b)], (uniform if mode == "side" else exact)[b], w, mode)
 
     @torch.no_grad()
     def save(model, c, x, alive, te, j):
@@ -90,15 +90,15 @@ def train(transfer, test):
         transfer,
         test,
         view,
-        MODES,
-        study="exitcurve",
+        modes,
+        study=study,
         seeds=FRESH,
         after_fit=save,
         factory=Curve,
         auxiliary=auxiliary,
-        uniform_modes=MODES,
+        uniform_modes=modes,
     )
-    prefix = "exitcurvemaps" if transfer else "exitcurve"
+    prefix = study + ("maps" if transfer else "")
     for mode, v in out.items():
         assert (np.diff(v, axis=2) >= 0).all() and v.max() <= 1.000001
         np.testing.assert_array_equal(v[:, :, 0] > 0, h[: len(dev), -1, :, 5] > 0)

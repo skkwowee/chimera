@@ -8,7 +8,7 @@ from revision15 import windows
 from swing15 import DEST, load_forecasts, weights
 
 
-def main():
+def main(study="exitcurve", modes=("moving", "side", "direct")):
     from features14 import development
 
     dev, _, _ = load_forecasts()
@@ -19,8 +19,8 @@ def main():
     assert len(first) == 571
     rows = []
     for suffix in ("", "maps"):
-        prefix = "exitcurve" + suffix
-        pred = {k: np.load(DEST / f"{prefix}-local-{k}.npy").astype(float) for k in ("moving", "side", "direct")}
+        prefix = study + suffix
+        pred = {k: np.load(DEST / f"{prefix}-local-{k}.npy").astype(float) for k in modes}
         p = pred["moving"].reshape(-1, 2, 5, 3)
         pred["pooled"] = p.mean(2, keepdims=True).repeat(5, axis=2).reshape(truth.shape)
         pred["peer"] = np.roll(p, 1, axis=2).reshape(truth.shape)
@@ -59,7 +59,7 @@ def main():
                             )
                         )
     table = pd.DataFrame(rows)
-    table.to_csv(DEST / "exitcurve.csv", index=False)
+    table.to_csv(DEST / f"{study}.csv", index=False)
     print(table[(table["sample"] == "first") & (table.split == "maps")].round(6).to_string(index=False))
 
 

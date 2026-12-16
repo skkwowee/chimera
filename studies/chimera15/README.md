@@ -2116,3 +2116,31 @@ For each player, take the shortest approximate route to a teammate, divide by 1,
 At five seconds, the correct motion assignment improved over static features in all 16 series on both splits. It also improved over rotating motion among teammates in 15 of 16 series with maps excluded. At ten seconds the latter gain was 0.000973 (interval 0.000478 to 0.001450). The extra projections did not consistently help. Movement predicts a small part of how players regroup, even though we have yet to show that these changes improve a team's winning chances.
 
     python studies/chimera15/relativegap15.py
+
+### Does explicitly scoring the count difference help?
+
+Add 0.1 times the mean squared error of the expected difference in exits between teams at ten, twenty and thirty seconds. The expectation is computed from the ten individual forecasts. Controls score total exits, use direct 3D proximity, or retain the individual objective alone. Repeating the individual run reproduced its winner forecasts exactly.
+
+At first quiet visits, thirty-second count difference MSE fell from 2.531298 to 2.435496 on team folds (gain interval 0.006342 to 0.188128). Excluding maps, it fell from 2.584864 to 2.532794, but only six series improved and the interval spanned zero. Direct 3D with the same loss scored 2.525956. Across all windows, adding the difference loss improved team-fold winner Brier by 0.000226 and worsened map-excluded Brier by 0.000112. Neither change was decisive.
+
+    python studies/chimera15/netcurve15.py --test --maps
+    python studies/chimera15/netcurve15.py
+    python studies/chimera15/netcurve15.py --score
+    python studies/chimera15/netcurve15.py --maps
+    python studies/chimera15/netcurve15.py --maps --score
+    python studies/chimera15/netcurve15.py --compare
+
+### Who will be farthest from their nearest teammate?
+
+At each horizon, each side has six possible outcomes. Five correspond to the teammate with the largest nearest-teammate route distance, sharing ties evenly. The sixth covers any missing future sample or fewer than ten players remaining. Every model uses the same predicted probability for that sixth outcome. This lets us score every quiet observation and isolate differences in predicted identity. Brier is the sum of squared errors across the six outcomes, averaged over both teams.
+
+| First quiet visit | Static | Rotated teammate motion | Correct motion |
+|---|---:|---:|---:|
+| Team folds, 5 s | 0.433382 | 0.433003 | 0.433170 |
+| Map exclusions, 5 s | 0.437375 | 0.437450 | 0.438246 |
+| Team folds, 10 s | 0.592869 | 0.592992 | 0.590964 |
+| Map exclusions, 10 s | 0.599817 | 0.599397 | 0.597778 |
+
+At ten seconds, motion improved first-visit Brier over static on both splits. The map gain over rotated motion was 0.001619 with an interval from −0.000037 to 0.003270. Across all 3,207 quiet observations the map gain over rotated motion was 0.001140 (0.000524 to 0.001696). Five-second first visits showed no clear gain. Separation alone cannot identify a player's purpose.
+
+    python studies/chimera15/widest15.py
