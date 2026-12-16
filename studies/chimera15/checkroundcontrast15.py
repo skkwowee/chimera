@@ -10,7 +10,7 @@ from roundcontrast15 import MODES, SEEDS, partners
 from swing15 import DEST, load_forecasts, weights
 
 
-def main(transfer, test):
+def main(transfer, test, cross=False):
     from features14 import development
 
     d, h, _, _ = development()
@@ -23,7 +23,7 @@ def main(transfer, test):
     assert (pairs < n).all()
     valid = y[pairs] != y[None, :]
     assert full[valid.any(0)].all()
-    prefix = "roundcontrastmaps" if transfer else "roundcontrast"
+    prefix = ("crossround" if cross else "roundcontrast") + ("maps" if transfer else "")
     base = models["candidate"]["win"][:, 1]
     predictions = {"candidate": base}
     for mode in MODES:
@@ -33,6 +33,8 @@ def main(transfer, test):
         predictions[mode + "25"] = base * 0.75 + predictions[mode] * 0.25
     rows = []
     for task, keep in [("all", np.ones(n, bool)), ("full", full), ("quiet", quiet), ("rank", valid.any(0))]:
+        if cross and task == "rank":
+            continue
         sample = dev[keep]
         w = weights(sample)
         values = {}
@@ -68,4 +70,4 @@ def main(transfer, test):
 
 
 if __name__ == "__main__":
-    main("--maps" in sys.argv, "--test" in sys.argv)
+    main("--maps" in sys.argv, "--test" in sys.argv, "--cross" in sys.argv)

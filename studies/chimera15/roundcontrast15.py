@@ -52,7 +52,7 @@ def objective(scores, y, w, valid, mode):
     return base.mean() + 0.5 * (cost * valid * w.chunk(2)[0]).mean()
 
 
-def main(transfer, test):
+def main(transfer, test, cross=None):
     from coordinate14 import no_map
     from features14 import development
 
@@ -68,9 +68,15 @@ def main(transfer, test):
             tr = train[~same[train]]
             te = evaluation[same[evaluation]] if name else evaluation
             assert np.isin(pairs[:, tr], tr).all()
-            splits.append((f, name, tr, te))
-    np.testing.assert_array_equal(np.sort(np.concatenate([te for _, _, _, te in splits])), np.arange(n))
-    print(len(splits), "splits", np.sum(pairs[0, :n] != np.arange(n)), "paired windows", flush=True)
+            splits.append((f, name, tr, te, pairs if cross is None else cross(d, h, tr)))
+    np.testing.assert_array_equal(np.sort(np.concatenate([te for _, _, _, te, _ in splits])), np.arange(n))
+    print(
+        len(splits),
+        "splits",
+        sum(np.sum(partner[0, tr] != tr) for _, _, tr, _, partner in splits),
+        "training pairs counted by focal row across splits",
+        flush=True,
+    )
     if test:
         for mode in MODES:
             s = torch.randn(12, requires_grad=True)
@@ -84,11 +90,13 @@ def main(transfer, test):
     original = no_map(d, h, r, "cuda")
     y = torch.tensor(d.win.to_numpy(copy=True), device="cuda", dtype=torch.float32)
     w = torch.tensor(round_weights(d), device="cuda", dtype=torch.float32)
-    pair = torch.tensor(pairs, device="cuda")
-    prefix = "roundcontrastmaps" if transfer else "roundcontrast"
+    if cross is not None:
+        original[0][:, [16, 17, 38]] = 0
+    prefix = ("roundcontrast" if cross is None else "crossround") + ("maps" if transfer else "")
     for mode in MODES:
         pred = np.full((len(SEEDS), n), np.nan)
-        for f, name, tr, te in splits:
+        for f, name, tr, te, partner in splits:
+            pair = torch.tensor(partner, device="cuda")
             c, x, alive = prepare(original, tr, "all")
             train = torch.tensor(tr.copy(), device="cuda")
             evaluation = torch.tensor(te.copy(), device="cuda")

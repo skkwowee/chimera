@@ -1485,3 +1485,35 @@ Requiring both sides to be within 2,500 equipment value and 50 health points acr
     python studies/chimera15/roundcontrast15.py
     python studies/chimera15/checkroundcontrast15.py
     python studies/chimera15/contrastmatch15.py
+
+### What happens when training partners come from different matches?
+
+With both team and map exclusions, [within-half comparison training](development/roundcontrastmaps_winner.csv) scored 0.176049 winner Brier. The [paired audit](development/roundcontrastmaps_matched.csv) still gave the scoreboard rule perfect ranking on adjacent opposite-result pairs. Map exclusion cannot fix a dependency in the evaluation itself.
+
+We changed training to pair different series within each training fold. Among regulation windows with ten active players, greedy matching in random order uses the same map, clock and objective state and favors similar team totals for health, armor and equipment. It uses no winner labels to find partners. We removed both match scores and the round index from the network. We evaluate each window separately. The controls use the same matched examples.
+
+The [cross-series study](development/crossround_winner.csv) scored 0.166840 for paired training and 0.167373 without the comparison loss. The last-frame version with trailing summaries scored 0.164849. A quarter blend of the paired model with the candidate scored 0.153798, worse than the candidate alone at 0.152640. We have no evidence that the recurrent history improved winner prediction here.
+
+    python studies/chimera15/roundcontrast15.py --maps
+    python studies/chimera15/checkroundcontrast15.py --maps
+    python studies/chimera15/contrastmatch15.py --maps
+    python studies/chimera15/crossround15.py
+    python studies/chimera15/checkroundcontrast15.py --cross
+
+### When does revising a winner forecast help?
+
+We compared predictions of the same round result exactly five seconds apart. If the update is D, the old probability P and the outcome Y, the improvement in squared error is 2 D (Y − P) − D². The [revision study](development/revision.csv) checks this identity and reports the weighted mean of D (Y − P) as alignment and of D² as energy. We verified identical overlapping frames and outcomes. Each subgroup has its own round and series weights. The comparison conditions on reaching the later window.
+
+| Observed interval | Windows | Earlier candidate Brier | Updated candidate Brier |
+| --- | ---: | ---: | ---: |
+| Roster changed | 2,749 | 0.165394 | 0.111101 |
+| Roster unchanged | 8,869 | 0.160422 | 0.159645 |
+| All ten active | 3,974 | 0.223657 | 0.223185 |
+| Quiet with all ten active | 3,207 | 0.225230 | 0.225233 |
+
+In quiet intervals the cross-series paired model moved its probability by about 0.090 root mean square, versus 0.020 for the candidate. Its Brier worsened by 0.004905 over those five seconds. The candidate was almost unchanged in accuracy. These comparisons do not isolate the causal value of a play.
+
+We also [tested smaller revisions](development/revisiongate.csv). A full-roster logistic winner model receives the current phase, clock and resources. Holding these fixed, we substitute current route and movement summaries for those observed five seconds earlier. Adding a quarter of the resulting probability difference to the earlier candidate worsened quiet Brier by 0.001072 against holding the old probability. With the map excluded from the logistic fit, it worsened by 0.000473. Simply averaging the old and new candidate scored 0.225136 on quiet windows, an inconclusive gain of 0.000097 over the current estimate.
+
+    python studies/chimera15/revision15.py
+    python studies/chimera15/revisiongate15.py
