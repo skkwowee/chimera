@@ -899,3 +899,13 @@ Run subsettransfer15.py --ablate after the transfer study. Retrain the assignmen
 | Omit all four route summaries | 1.188538 | 16 of 16 |
 
 Correct speed assignment improved log loss over the mean reassigned loss by 0.000108, with a descriptive series interval from 0.000042 to 0.000174. Route context had a larger effect. Inputs overlap, so the differences cannot be added together. The counts describe predictive performance, not independent replications.
+
+### Where do gains disappear in the five-outcome forecast?
+
+Run swarm15.py and checkswarm15.py with scikit-learn installed. Fit five boosted classifiers across the eight team-excluded development folds and mix each at 25% with the selected forecast. The static model uses state, phase, economy, route and pose summaries. Phase already includes objective duration. The clock model adds recent roster stability and objective duration in frames. The dynamic model adds team displacement variability, latest displacement, peak simultaneous posture changes and displacement during posture changes over four seconds. Only currently active players contribute to these summaries.
+
+The shuffle control permutes each player's eight half-second intervals separately, keeping displacement and posture paired. The fixed control preserves the latest interval and shuffles the other seven. Both retain cumulative activity. The second also retains the most recent synchronization. A single shuffle seed limits inference.
+
+[Five-outcome Brier](development/swarm.csv) rose from 0.342211 to 0.343809 for the dynamic blend across 12,396 windows. Projecting each probability residual onto four orthogonal contrasts reconstructs the loss exactly. The stability contrast accounts for 0.001199 of the 0.001598 increase. The remaining contrasts capture signed advantage, winner side and round ending versus continuation. These are additive error components, not causal effects.
+
+The signed variants preserve the selected probability of a change and update only the difference between opposing change probabilities, clipped to the available mass. This follow-up was motivated by the decomposition. The dynamic variant scored 0.342185 overall and improved eight of 16 series. On 4,735 full-roster windows it worsened loss from 0.409846 to 0.410392. The control retaining only the latest interval in order scored 0.342112 overall. All signed variants have descriptive series intervals spanning zero. Keep the selected forecast. The next comparison should isolate recent synchronized activity from longer histories and score short-lived changes between snapshots.
