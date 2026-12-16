@@ -18,24 +18,28 @@ GROUP = MASK.sum(1).astype(int)
 BLOCKS = [MASK[i == GROUP] for i in range(6)]
 
 
-def fit(x, y, tr, te, blocks=BLOCKS):
+def fit(x, y, tr, te, blocks=BLOCKS, live=None):
     width = len(blocks) - 1
     a = x[tr].reshape(-1, width, x.shape[-1])
     target = y[tr].reshape(-1, width)
-    scale = a.std((0, 1)).clip(min=0.01)
+    present = np.ones_like(target, bool) if live is None else live[tr].reshape(-1, width)
+    assert not (target & ~present).any()
+    scale = a[present].std(0).clip(min=0.01)
     a = a / scale
     groups = []
     for count in range(1, width):
-        use = target.sum(1) == count
+        use = (target.sum(1) == count) & (present.sum(1) > count)
         if use.any():
-            groups.append((a[use], target[use], blocks[count]))
+            invalid = (~present[use]).astype(float) @ blocks[count].T > 0
+            groups.append((a[use], target[use], blocks[count], invalid))
 
     def objective(beta):
         cost = 5 * (beta @ beta)
         grad = 10 * beta
-        for z, b, m in groups:
+        for z, b, m, invalid in groups:
             score = z @ beta
             logits = score @ m.T
+            logits[invalid] = -np.inf
             cost += logsumexp(logits, axis=1).sum() - (score * b).sum()
             grad += np.einsum("ij,ijk->k", softmax(logits, axis=1) @ m - b, z)
         return cost, grad

@@ -853,3 +853,26 @@ Run totalmass15.py. This time condition on the total number of players becoming 
 Run subsethead15.py and checkshareloss15.py --subset to add the within-team likelihood directly to neural training. For linked full-roster examples in both the direction and partial-outcome batches, the extra head scores all subsets matching the observed count per team. Counts are used only in the training loss. Compare weight 0.1, a weaker 0.025, uniform assignment targets and four cyclic teammate rotations. The sign control reproduces the existing six seeds.
 
 [Full-roster direction Brier](development/subsethead_direction.csv) worsened from 0.214835 to 0.214991, compared with 0.214771 for the average rotation. Across all changes the aligned head beat the average rotation in only two of 16 series. [Five-outcome loss](development/subsethead_endpoint.csv) rose from 0.342134 to 0.342176. Keep the subset model separate from the team encoder.
+
+### Does individual history matter given current 3D context?
+
+Run subsetcontext15.py after subsetmass15.py. Keep the 50% blend and add current 3D distance summaries for teammates and opponents separately. Include the nearest two distances and the sum of exponentially decaying proximity weights. Compare health declines, absolute orientation changes and displacement with route changes over one, two and five seconds. Each control reassigns the added history among teammates while retaining current state, geometry and individual speed. All variants retrain with the same excluded teams.
+
+On [4,732 linked full-roster windows](development/subsetcontext.csv), player log loss fell from 1.196198 with speed to 1.196028 with geometry and 1.195896 with recent health declines. Reassigned declines averaged 1.196046. Correct assignment improved 13 of 16 series over reassignment, with a descriptive interval of +0.000049 to +0.000254. Five-state player Brier improved by 0.000067 against the same control. The orientation and displacement additions worsened log loss relative to geometry alone. Recent health change describes an observed consequence of play. It does not identify what action produced it.
+
+### Transfer to smaller rosters
+
+Run subsettransfer15.py. Fit only on full-roster training windows, then predict on all roster sizes. Exclude inactive players from geometry, use a distance of 5,000 for a missing neighbor and give inactive slots effectively zero probability of another transition. The script checks recovery of the reconciled baseline and agreement with the full-roster experiment. Rotate health histories only among active teammates. The four shifts repeat for teams with fewer than five players, and a lone player is unchanged. Average over active players per window and weight rounds and series equally.
+
+| Evaluation group | Linked windows | Reference player log loss | With geometry and health history | Series improved |
+| --- | ---: | ---: | ---: | ---: |
+| All | 11,618 | 1.187523 | 1.185880 | 16 of 16 |
+| Reduced rosters | 6,886 | 1.222729 | 1.220413 | 14 of 16 |
+
+On [reduced rosters](development/subsettransfer.csv), correct health histories beat reassignment by 0.000298 in log loss, with a series interval of +0.000080 to +0.000529. Across all rosters the gain over reassignment was 0.000094. Most of the improvement over the reference remained with geometry and speed alone. Overall five-state player Brier fell from 0.616123 to 0.615665, improving 15 of 16 series. These groups overlap and share development series.
+
+Run subsettransfer15.py --mixed to fit on [all training roster sizes](development/subsetmixed.csv). Mask subsets that include an already inactive player and scale features on active training slots only. Player log loss was 1.185901, very close to training on full rosters alone. Training only on reduced rosters scored 1.186083. The team count distribution is preserved throughout these tests.
+
+### Does the same signal transfer to team outcomes?
+
+Run contextshift15.py to compare a 25% mixture with an adjustment that multiplies existing count-pair probabilities by the ratio of two assignment models and renormalizes within each total count. This tests the incremental contribution of geometry over speed and of health history over geometry. The [health mixture](development/contextshift.csv) improved direction Brier from 0.215606 to 0.215263 on 658 changes, yet worsened full-roster five-outcome Brier from 0.409846 to 0.410304. The ratio adjustment scored 0.409840 against 0.409841 after reassignment. The development evidence supports better individual probabilities. Keep the current team forecast and leave confirmation closed.
