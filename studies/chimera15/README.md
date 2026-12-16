@@ -2100,3 +2100,19 @@ Subtract each side's mean exit indicator from its five individual outcomes. Trai
 Earlier-round features summarize availability, spacing and movement through second 30 for each sorted roster slot in previous rounds of the same regulation half. These are proxies for habitual behavior and default to zero when unavailable. Current nearest and mean distances to both teams improved map MSE over that history by 0.004213 (interval 0.002537 to 0.006221). Updating five-second-old spacing and movement improved it by 0.002693. Adding movement summaries to current spacing had an interval spanning zero. The model appears to distinguish teammates mainly by where they are relative to both teams. This is a limited test of how they got there.
 
     python studies/chimera15/withinteam15.py
+
+### What does correctly assigned movement predict while all ten stay active?
+
+For each player, take the shortest approximate route to a teammate, divide by 1,500, cap at three and subtract the current side average of that measure. Forecast this relative spacing five and ten seconds ahead from a quiet window. Both training and scoring require all ten players to remain active and the later sample to exist. That condition depends on future play. These are retrospective diagnostics of movement within intact teams and cannot be used as live eligibility rules.
+
+| Map exclusions, uniform observation MSE | 5 s, 2,804 observations | 10 s, 2,338 observations |
+|---|---:|---:|
+| Keep relative spacing unchanged | 0.058714 | 0.117200 |
+| Current spacing, resources and earlier rounds | 0.055141 | 0.101184 |
+| Add movement from another teammate | 0.055156 | 0.101165 |
+| Add the correct player's movement | 0.054299 | 0.100192 |
+| Omit projections toward the two team centers | 0.054234 | 0.100082 |
+
+At five seconds, the correct motion assignment improved over static features in all 16 series on both splits. It also improved over rotating motion among teammates in 15 of 16 series with maps excluded. At ten seconds the latter gain was 0.000973 (interval 0.000478 to 0.001450). The extra projections did not consistently help. Movement predicts a small part of how players regroup, even though we have yet to show that these changes improve a team's winning chances.
+
+    python studies/chimera15/relativegap15.py
