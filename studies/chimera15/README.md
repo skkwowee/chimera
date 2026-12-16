@@ -1,5 +1,21 @@
 # Chimera 15 · Forecasting changes in advantage
 
+## What the model learns before a roster change
+
+The strongest result for understanding all ten players is the ability to tell **who is likely to be farthest from teammates and when the roster may change**. We have much weaker evidence for which side benefits. Keep the existing winner forecast at 0.152640 Brier on 12,396 development windows.
+
+We studied 571 rounds at their first eligible quiet visit. All ten players were active, with no observed health or objective change and no sampled spotted flag over the previous five seconds. The visit was selected using only the past. The comparisons below exclude the evaluated teams and map from fitting. Each row compares like scores within one task. The scales differ across tasks.
+
+| Question | Control | With additional context | Interpretation |
+|---|---:|---:|---|
+| [Will any player leave active play within 10 s?](development/pace.csv) | 0.16801 | 0.14244 | Routes improved on direct 3D proximity in 15 of 16 series. |
+| [Which players will leave within 30 s?](development/exitcurve.csv) | 0.14806 | 0.14365 | Individual estimates beat assigning the same team mean to everyone. |
+| [Who will be most separated at 10 s?](development/widest.csv) | 0.59982 | 0.59778 | Movement helped most when [a different teammate became most separated](development/wideswitch.csv). |
+| [Which team will have more players at 30 s?](development/leadfactor.csv) | 0.11322 | 0.11253 | Spacing added little to clock and economy for predicting direction given unequal counts. |
+| [Who will win the round?](development/gapvalue.csv) | 0.24609 | 0.24577 | Rotating the forecast weights among teammates gave nearly the same result. |
+
+The main evaluation lesson is that [dividing each round's weight across all its quiet windows](development/landmark.csv) depends on future duration. A promising calibration change reversed at first visits and every fixed clock tested. Results below are exploratory. The same 16 series were reused across many comparisons, and intervals do not adjust for model selection. Validation and independent confirmation remain unopened.
+
 ## What the ten-player experiments established
 
 **The model improved its forecasts for individual players. The team forecast stays unchanged.** Across 11,618 linked development windows, [player log loss](development/subsettransfer.csv) fell from 1.187523 to 1.185880, an improvement of about 0.14% across all 16 series. The model estimates which combinations of players become inactive while preserving the existing probabilities of the teams' future counts. Those probabilities determine who gains an advantage.
@@ -2182,3 +2198,13 @@ Estimate who will be most separated in ten seconds conditional on an intact samp
 Across all quiet visits, adding the full forecast improved Brier over team summaries by 0.003193 on team folds and 0.003188 on map exclusions. The improvement over rotated weights was −0.000735 and 0.000610 respectively, with both intervals spanning zero. On first visits, map-excluded count difference MSE worsened from 2.399201 to 2.411409 relative to the team summaries. The richer inputs help this particular winner tree, but we cannot attribute the improvement to identifying the right teammate. These trees also trail the neural winner estimates.
 
     python studies/chimera15/gapvalue15.py
+
+### Is the winner forecast worth updating when a switch is expected?
+
+Flag a quiet scene if either side's highest-probability player for largest nearest-teammate distance at ten seconds differs from all current leaders. This comparison ranks players within each side. It does not require the probability of a switch to exceed half. Score all 3,207 quiet windows with equal observation weight.
+
+With maps excluded, 531 windows were flagged. An intact sample with a different leader on at least one side occurred in 51.8% of those windows versus 35.8% of the rest. Intact sample rates were 72.9% in both groups. A model using static inputs produced a similar split (52.4% versus 35.8%). Neither statistic requires identifying the correct side or player.
+
+For the jointly trained network, updating the winner estimate from five seconds earlier on flagged windows improved map Brier by 0.000110 (interval −0.002202 to 0.002095). The corresponding team-fold update lost 0.000292. A predicted formation change by itself provides little evidence for changing the winner estimate.
+
+    python studies/chimera15/switchvalue15.py
