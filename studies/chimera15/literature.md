@@ -220,3 +220,67 @@ Compare training with the joint likelihood of all observed player states against
 [Tarlow et al., Fast Exact Inference for Recursive Cardinality Models](https://proceedings.mlr.press/r10/tarlow12a.html) describe inference for models with constraints on the number of active variables. In the replay model five teammates allow explicit enumeration of all 32 subsets. This lets us verify the probabilities for all 36 pairs of team counts and preserve the team forecast when updating individual probabilities.
 
 [Gail, Lubin and Rubinstein, Likelihood calculations for matched case-control studies and survival studies with tied death times](https://doi.org/10.1093/biomet/68.3.703) describe conditional likelihood calculations for matched sets with multiple cases. For reduced replay rosters, the feasible set includes only teammates active at prediction time. We enumerate subsets at each count and exclude impossible assignments.
+
+## Research leads from the 100-agent review
+
+Each numbered link is a literature lead returned by one agent. These short searches vary in depth and include abstracts, papers and a thesis. The experiments below are proposed adaptations. The searches do not establish that a method works on this dataset. Some overlap with earlier Chimera studies.
+
+### Player interaction and trajectory models
+
+Compare sum pooling with attention over players and timestamps. Test whether simultaneous observations beat matched histories shifted in time. Add event-triggered training examples while keeping evaluation on the original grid.
+
+[1](https://arxiv.org/abs/2410.24210) · [2](https://arxiv.org/abs/2404.01909) · [3](https://vskp.vse.cz/100656) · [4](https://arxiv.org/abs/1703.06114) · [5](https://arxiv.org/abs/1810.00825) · [6](https://arxiv.org/abs/2103.14023) · [7](https://arxiv.org/abs/2207.05844) · [8](https://arxiv.org/abs/2001.03093) · [9](https://arxiv.org/abs/1803.10892) · [10](https://arxiv.org/abs/2209.13508)
+
+### Map context and spatial roles
+
+Estimate relative arrival times to shared regions and how they change during spatial role swaps. Compare against the existing route summaries and a control preserving direct distances.
+
+[11](https://arxiv.org/abs/2005.04259) · [12](https://arxiv.org/abs/2007.13732) · [13](https://openaccess.thecvf.com/content/CVPR2022/papers/Zhou_HiVT_Hierarchical_Vector_Transformer_for_Multi-Agent_Motion_Prediction_CVPR_2022_paper.pdf) · [14](https://openaccess.thecvf.com/content/CVPR2023/papers/Zhou_Query-Centric_Trajectory_Prediction_CVPR_2023_paper.pdf) · [15](https://arxiv.org/abs/1408.0777) · [16](https://arxiv.org/abs/1802.07127) · [17](https://pubmed.ncbi.nlm.nih.gov/34337401/) · [18](https://arxiv.org/abs/2112.01044) · [19](https://www.iainm.com/assets/pdf/Lucey-2014.pdf) · [20](https://arxiv.org/abs/2610.05961)
+
+### Temporal graphs and tabular prediction
+
+Represent elapsed time since player interactions and route lengths on graph edges. Benchmark the same information with piecewise linear distance features in a small tabular model.
+
+[21](https://arxiv.org/abs/2006.10637) · [22](https://arxiv.org/abs/2002.07962) · [23](https://arxiv.org/abs/2102.09844) · [24](https://arxiv.org/abs/2106.05234) · [25](https://arxiv.org/abs/1802.04687) · [26](https://arxiv.org/abs/2207.01848) · [27](https://arxiv.org/abs/1706.09516) · [28](https://arxiv.org/abs/2106.11959) · [29](https://arxiv.org/abs/2407.04491) · [30](https://arxiv.org/abs/2203.05556)
+
+### Sequence representations
+
+Separate slow movement trends from short bursts. We screened one-second summaries and an interaction with elapsed round time. Learned sequence embeddings and random temporal convolutions remain separate proposals.
+
+[31](https://arxiv.org/abs/2106.10466) · [32](https://arxiv.org/abs/2211.14730) · [33](https://arxiv.org/abs/2310.06625) · [34](https://arxiv.org/abs/2205.13504) · [35](https://arxiv.org/abs/1912.09363) · [36](https://arxiv.org/abs/1910.13051) · [37](https://arxiv.org/abs/2012.08791) · [38](https://arxiv.org/abs/2210.02186) · [39](https://arxiv.org/abs/2312.00752) · [40](https://arxiv.org/abs/2111.00396)
+
+### Event timing and competing risks
+
+Predict the first observable change, any reversal and the final outcome separately. Include endings as competing outcomes. A matched endpoint score checks whether intermediate timing information transfers.
+
+[41](https://mlanthology.org/aaai/2018/lee2018aaai-deephit/) · [42](https://arxiv.org/abs/1606.00931) · [43](https://arxiv.org/abs/1612.09328) · [44](https://arxiv.org/abs/2002.09291) · [45](https://pubmed.ncbi.nlm.nih.gov/30951460/) · [46](https://arxiv.org/abs/1907.00825) · [47](https://arxiv.org/abs/1907.03907) · [48](https://arxiv.org/abs/2005.08926) · [49](https://arxiv.org/abs/1909.12127) · [50](https://doi.org/10.1145/2939672.2939875)
+
+### Credit assignment
+
+Compare additive and context-dependent combinations of player scores. Average prediction changes across plausible replacements for a single history. Treat the result as sensitivity because observational replays cannot establish causal action values.
+
+[51](https://arxiv.org/abs/1705.08926) · [52](https://arxiv.org/abs/1803.11485) · [53](https://arxiv.org/abs/1706.05296) · [54](https://arxiv.org/abs/1806.07857) · [55](https://arxiv.org/abs/1907.05707) · [56](https://arxiv.org/abs/1905.05408) · [57](https://arxiv.org/abs/2008.01062) · [58](https://arxiv.org/abs/2205.14953) · [59](https://arxiv.org/abs/2103.01955) · [60](https://arxiv.org/abs/2106.01345)
+
+### Calibration and robustness
+
+Fit calibration on inner training folds only. Compare overall gains with worst-map performance and test whether model disagreement identifies unreliable forecasts.
+
+[61](https://arxiv.org/abs/1706.04599) · [62](https://arxiv.org/abs/1910.12656) · [63](https://proceedings.mlr.press/v54/kull17a.html) · [64](https://arxiv.org/abs/1211.0025) · [65](https://arxiv.org/abs/2002.09437) · [66](https://arxiv.org/abs/1911.00068) · [67](https://arxiv.org/abs/1911.08731) · [68](https://arxiv.org/abs/1907.02893) · [69](https://arxiv.org/abs/1511.05547) · [70](https://arxiv.org/abs/1807.07356)
+
+### Sharing information across tasks
+
+Measure conflicts between player and team gradients. Compare partial feature sharing, gated experts and separate heads with a fixed training budget. Test pretraining by masking whole player histories.
+
+[71](https://arxiv.org/abs/2001.06782) · [72](https://arxiv.org/abs/1711.02257) · [73](https://arxiv.org/abs/2110.14048) · [74](https://arxiv.org/abs/1705.07115) · [75](https://research.google/pubs/modeling-task-relationships-in-multi-task-learning-with-multi-gate-mixture-of-experts/) · [76](https://arxiv.org/abs/1604.03539) · [77](https://arxiv.org/abs/2002.05709) · [78](https://arxiv.org/abs/2103.03230) · [79](https://arxiv.org/abs/2105.04906) · [80](https://arxiv.org/abs/2111.06377)
+
+### Representation learning and retrieval
+
+Predict missing player embeddings from the other nine histories. Retrieve similar scenes strictly from the training set. Compare with retrieval using only present state and with shuffled neighbor outcomes.
+
+[81](https://arxiv.org/abs/2301.08243) · [82](https://arxiv.org/abs/2404.08471) · [83](https://arxiv.org/abs/2006.07733) · [84](https://arxiv.org/abs/1807.03748) · [85](https://arxiv.org/abs/2104.14294) · [86](https://arxiv.org/abs/1908.07442) · [87](https://arxiv.org/abs/2106.01342) · [88](https://arxiv.org/abs/2307.14338) · [89](https://arxiv.org/abs/1710.09412) · [90](https://arxiv.org/abs/1905.04899)
+
+### Generalization and replay valuation
+
+Compare successive changes in predicted round value with measured short-term advantage. Audit where the two disagree. Check team identity leakage and compare prediction averaging with weight averaging.
+
+[91](https://arxiv.org/abs/1505.07818) · [92](https://arxiv.org/abs/1612.01474) · [93](https://arxiv.org/abs/1803.05407) · [94](https://arxiv.org/abs/2010.01412) · [95](https://arxiv.org/abs/2606.06393) · [96](https://arxiv.org/abs/2208.02814) · [97](https://arxiv.org/abs/2511.17733) · [98](https://arxiv.org/abs/2106.01782) · [99](https://pmc.ncbi.nlm.nih.gov/articles/PMC8893650/) · [100](https://arxiv.org/abs/2011.01324)

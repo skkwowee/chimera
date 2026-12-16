@@ -909,3 +909,34 @@ The shuffle control permutes each player's eight half-second intervals separatel
 [Five-outcome Brier](development/swarm.csv) rose from 0.342211 to 0.343809 for the dynamic blend across 12,396 windows. Projecting each probability residual onto four orthogonal contrasts reconstructs the loss exactly. The stability contrast accounts for 0.001199 of the 0.001598 increase. The remaining contrasts capture signed advantage, winner side and round ending versus continuation. These are additive error components, not causal effects.
 
 The signed variants preserve the selected probability of a change and update only the difference between opposing change probabilities, clipped to the available mass. This follow-up was motivated by the decomposition. The dynamic variant scored 0.342185 overall and improved eight of 16 series. On 4,735 full-roster windows it worsened loss from 0.409846 to 0.410392. The control retaining only the latest interval in order scored 0.342112 overall. All signed variants have descriptive series intervals spanning zero. Keep the selected forecast. The next comparison should isolate recent synchronized activity from longer histories and score short-lived changes between snapshots.
+
+### A 100-configuration search for team advantage
+
+The [literature review](literature.md#research-leads-from-the-100-agent-review) groups 100 leads into ten themes. The [GPU screen](development/hundred.csv) tests a narrower set of hypotheses. Each of ten input sets feeds either a plain or a residual network for five tasks. Each task updates its own component of the selected forecast at 25% weight. The five tasks predict all outcomes directly, whether the round ends, which side wins given an ending, whether the advantage changes given continuation, and the direction given a change. The score in every row is five-outcome Brier, even for specialists.
+
+The shared inputs describe state, phase, economy and routes. The additional sets describe clocks, movement bursts, motion over multiple lags, current pose, team spread, turning, responses to teammates' health declines, movement interactions with context and the combined features. Each model averages predictions at epochs 8, 10 and 12. Both seeds run on the same eight team-excluded development folds. The mean rows pool the 20 models per task. The vs_base column compares a model to its own architecture and target with shared inputs only. It is zero by convention for pooled rows.
+
+Only 16 of 100 configurations improved the overall score, and none had a positive lower interval bound. The lowest overall loss was 0.342124 against 0.342211 for the selected model. That direction model included posture changes half a second, one second and two seconds after another teammate lost health. It improved eight of 16 series. Its descriptive interval for gain spans −0.000326 to +0.000517 before accounting for model selection. Full-roster loss worsened from 0.409846 to 0.410043.
+
+### Which part of the response signal helped?
+
+The [four-seed follow-up](development/follow.csv) repeated the direction experiment with new initializations on the same games. Shifting health events cyclically by three half-second steps tests the timing relationship. Zeroing the response features retains the individual health-decline counts and input width. Patches summarize one-second intervals of speed, turning, posture shifts and health losses. The phase variant adds interactions with a 60-second threshold. These are simple feature tests inspired by temporal modeling papers.
+
+| Direction input | Overall five-outcome Brier | Seeds beating the selected model |
+| --- | ---: | ---: |
+| Shared inputs | 0.342248 | 0/4 |
+| Teammate response | 0.342169 | 3/4 |
+| Shifted event timing | 0.342205 | 1/4 |
+| Health counts without response | 0.342144 | 4/4 |
+| One-second patches | 0.342398 | 0/4 |
+| Patches with round phase | 0.342429 | 0/4 |
+
+The health-count model beat the response model in every follow-up seed but beat the selected forecast in only eight of 16 series. Its full-roster score was 0.409459, an improvement of 0.000387 with a series interval from −0.000463 to +0.001276. Keep the current team forecast. More initializations reduce uncertainty about training randomness but do not add new games. Validation and independent confirmation remain closed.
+
+Run from the project root with the existing local development caches, CUDA and scikit-learn available.
+
+
+    python studies/chimera15/hundred15.py 31015 41015
+    python studies/chimera15/checkhundred15.py
+    python studies/chimera15/hundred15.py --follow 51015 61015 71015 81015
+    python studies/chimera15/checkfollow15.py
