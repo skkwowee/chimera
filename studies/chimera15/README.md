@@ -1708,3 +1708,13 @@ The largest absolute gain came when players were looking along their recent move
     python studies/chimera15/pairlook15.py --maps
     python studies/chimera15/pairlook15.py --maps --score
     python studies/chimera15/pairturn15.py
+
+### Does forecast support improve round winner prediction?
+
+For each active player's current location we summed teammate and opponent proximity separately, weighting distance d by exp(−d/650). We summarized both sides and their difference with means and extremes. The base winner model uses current proximity and the Chimera 14 feature blocks. The direct control adds relative facing and straight-line extrapolation.
+
+Within each outer training fold we split series in half. Each half supplied up to 60,000 training pairs for a tree model forecasting the other half. Each outer test series was assigned to one of these models without using any test labels. Training labels require linked observations. Winner forecasts include all windows, even those without a subsequent observation. The motion features estimate how proximity changes conditional on remaining active, representing closer and farther by 500-unit steps. Status features weight current proximity by predicted inactivity.
+
+[Winner Brier](development/pairsupport.csv) improved from 0.162587 to 0.161230 with both forecasts under team exclusions and from 0.164222 to 0.163351 under map exclusions. In quiet windows the gains were 0.002781 and 0.002480. Once inactivity was included, motion alone added 0.000313 and 0.001953 respectively on those windows. All these series intervals include zero. The team result still trails the existing 0.152640 winner candidate. Proximity at currently occupied points misses space left vacant earlier and does not measure the value of a rotation directly.
+
+    python studies/chimera15/pairsupport15.py
