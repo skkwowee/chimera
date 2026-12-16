@@ -13,7 +13,7 @@ from swing15 import DEST, load_forecasts, weights
 from transitions15 import targets
 
 
-def main(test):
+def main(test, study=None):
     from features14 import development
 
     d, y, m = load_forecasts()
@@ -33,7 +33,18 @@ def main(test):
 
     raw = {"state": read("proxyroles-state"), "original": read("proxyroles-sign"), "pair": read("proxyroles-pair0")}
     raw.update({f"whole{i}": read(f"proxyroles-pair{i}") for i in range(1, 5)})
-    if not test:
+    target = "pair"
+    rotations = ("whole", "swap")
+    name = "historyorder"
+    if study:
+        name, modes, target, rotations = study
+        raw = {k: read(f"{name}-{k}") for k in modes}
+        raw["history"] = read("historyorder-pair")
+        np.testing.assert_allclose(raw["freeze"], read("historyorder-freeze"), rtol=0, atol=1e-6)
+        pd.testing.assert_frame_equal(
+            pd.read_csv(DEST / f"{name}_coverage.csv"), pd.read_csv(DEST / "historyorder_coverage.csv")
+        )
+    elif not test:
         raw.update({k: read(f"historyorder-{k}") for k in MODES})
         np.testing.assert_allclose(raw["pair"], read("proxyroles-pair0"), rtol=0, atol=1e-6)
     prior = m["candidate"]
@@ -71,13 +82,13 @@ def main(test):
                 grouped = pd.Series(cost).groupby(frame.series.to_numpy())
                 scores[k] = (grouped.mean() if task.endswith("order") else grouped.sum()).to_numpy()
                 assert len(scores[k]) == 16
-            for prefix in ("whole", "swap"):
+            for prefix in rotations:
                 if prefix + "1" in scores:
                     scores[prefix] = np.mean([scores.pop(prefix + str(i)) for i in range(1, 5)], axis=0)
             for control, v in scores.items():
-                if control == "pair":
+                if control == target:
                     continue
-                delta = v - scores["pair"]
+                delta = v - scores[target]
                 lo, hi = np.quantile(np.random.default_rng(1515).choice(delta, (20000, 16)).mean(1), [0.025, 0.975])
                 rows.append(
                     dict(
@@ -85,7 +96,7 @@ def main(test):
                         task=task,
                         control=control,
                         reference=v.mean(),
-                        aligned=scores["pair"].mean(),
+                        aligned=scores[target].mean(),
                         gain=delta.mean(),
                         lower=lo,
                         upper=hi,
@@ -93,17 +104,22 @@ def main(test):
                     )
                 )
     table = pd.DataFrame(rows)
-    ref = pd.read_csv(DEST / "proxyroles_comparison.csv").query(
-        "test=='proxy_assignment' and group=='ten' and block=='six'"
-    )
-    np.testing.assert_allclose(
-        table.query("task=='ten' and control=='whole' and block=='six'").gain, ref.gain, atol=1e-9
-    )
-    ep = pd.read_csv(DEST / "lagshare_endpoint.csv").control.iloc[0]
-    np.testing.assert_allclose(table.query("task=='endpoint' and block=='six'").aligned, ep, atol=1e-8)
+    if study:
+        ref = pd.read_csv(DEST / "historyorder_comparison.csv").query("control=='freeze'").set_index(["task", "block"])
+        actual = table.query("control=='freeze'").set_index(["task", "block"])
+        np.testing.assert_allclose(actual.reference, ref.loc[actual.index].reference, atol=1e-10, rtol=0)
+    else:
+        ref = pd.read_csv(DEST / "proxyroles_comparison.csv").query(
+            "test=='proxy_assignment' and group=='ten' and block=='six'"
+        )
+        np.testing.assert_allclose(
+            table.query("task=='ten' and control=='whole' and block=='six'").gain, ref.gain, atol=1e-9
+        )
+        ep = pd.read_csv(DEST / "lagshare_endpoint.csv").control.iloc[0]
+        np.testing.assert_allclose(table.query("task=='endpoint' and block=='six'").aligned, ep, atol=1e-8)
     print(table.query("block=='six' and task in ['ten','order','endpoint','gated']").round(6).to_string(index=False))
     if not test:
-        table.to_csv(DEST / "historyorder_comparison.csv", index=False)
+        table.to_csv(DEST / f"{name}_comparison.csv", index=False)
 
 
 if __name__ == "__main__":
