@@ -37,9 +37,9 @@ def labels(delta, mode):
     return (delta > 0).astype(float)
 
 
-def fit(inputs, y, w, tr, te, aux, extra, seed, mode):
+def fit(inputs, y, w, tr, te, aux, extra, seed, mode, factory=Difference, shares=None):
     torch.manual_seed(seed)
-    model = Difference(76, 55, 17, True, mode="teams").cuda()
+    model = factory(76, 55, 17, True, mode="teams").cuda()
     opt = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=0.03)
     generator = torch.Generator(device="cuda").manual_seed(seed + 500)
 
@@ -57,6 +57,8 @@ def fit(inputs, y, w, tr, te, aux, extra, seed, mode):
                     torch.cuda.manual_seed(seed * 100000 + epoch * 1000 + step)
                     other = forward(sample)
                 cost = cost + 0.25 * F.binary_cross_entropy_with_logits(other, extra[sample])
+                if shares is not None:
+                    cost = cost + model.penalty(shares[sample], mode)
             opt.zero_grad(set_to_none=True)
             cost.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1)
@@ -66,7 +68,7 @@ def fit(inputs, y, w, tr, te, aux, extra, seed, mode):
         return torch.cat([forward(b).sigmoid() for b in te.split(512)]).cpu().numpy()
 
 
-def main(prefix="proxy", seeds=SEEDS, modes=MODES, transform=None):
+def main(prefix="proxy", seeds=SEEDS, modes=MODES, transform=None, player_task=None, trajectories=None):
     from coordinate14 import no_map
     from features14 import development
     from search14 import target
@@ -77,6 +79,11 @@ def main(prefix="proxy", seeds=SEEDS, modes=MODES, transform=None):
     dev, truth, _ = load_forecasts()
     np.testing.assert_array_equal(y[: len(dev)], truth)
     idx, delta, full, eligible = build(d, h, r, y)
+    alternatives = {} if trajectories is None else trajectories(h, idx, eligible, full, delta)
+    factory, shares = Difference, None
+    if player_task is not None:
+        factory, make_labels = player_task
+        shares = torch.tensor(make_labels(h, idx, full, eligible), device="cuda")
     inputs = no_map(d, h, r, "cuda")
     primary = target(d, y, "direction")
     t = torch.tensor(primary, device="cuda", dtype=torch.float32)
@@ -106,7 +113,7 @@ def main(prefix="proxy", seeds=SEEDS, modes=MODES, transform=None):
         view = inputs[1] if transform is None else transform(inputs, mode)
         for fold, (scaled, w, tr, te, aux) in enumerate(folds):
             scaled = (scaled[0], view, scaled[2])
-            lab = labels(delta, mode)
+            lab = alternatives[mode].copy() if mode in alternatives else labels(delta, mode)
             if mode == "opening":
                 aux = aux[full[aux]]
             if mode == "shuffle":
@@ -118,7 +125,7 @@ def main(prefix="proxy", seeds=SEEDS, modes=MODES, transform=None):
             extra = torch.tensor(lab, device="cuda", dtype=torch.float32)
             a = torch.tensor(aux, device="cuda")
             for i, seed in enumerate(seeds):
-                pred[i, te.cpu().numpy()] = fit(scaled, t, w, tr, te, a, extra, seed, mode)
+                pred[i, te.cpu().numpy()] = fit(scaled, t, w, tr, te, a, extra, seed, mode, factory, shares)
             print(mode, fold, flush=True)
         del view, scaled
         assert np.isfinite(pred).all()
