@@ -1244,3 +1244,30 @@ Excluding the evaluation map from the [six-seed change model](development/cuetra
     python studies/chimera15/cuememory15.py --maps
     python studies/chimera15/cuelocal15.py --maps
     PYTHONPATH=studies/chimera15 python -c 'from checkduration15 import main; main("cuetransfer", ("response","peer","current"), [("peer","response"),("current","response")])'
+
+### Can we recognize quiet play as it unfolds?
+
+The [rolling gate](development/quietgate.csv) checks the latest eleven half-second observations. It requires ten active players, no observed change in health or objective state and no sampled spotted flag. This selects 3,837 windows, including windows without a previous recorded five-second prediction. A logistic model trained on full rosters uses phase, economy and clock data. Adding route and movement at one tenth scale imposes stronger shrinkage on those features. Only eligible windows receive a new estimate.
+
+A half blend with the context model moved overall winner Brier from 0.152640 to 0.152529. Excluding the evaluation map from the new component moved it to 0.152763. Full-strength spatial features worsened both comparisons. The original forecast remains preferable. The all-window and eligible-only results each recompute series and round weights, so their gains can have different signs.
+
+    python studies/chimera15/quietgate15.py
+
+### Can the model predict who takes over a position?
+
+In [3,834 linked quiet windows](development/inherit.csv), we forecast separately for each player whether they will remain active and move at least 400 units in five seconds while a teammate ends within 400 units of their starting location. There were 3,174 positives across 38,340 player forecasts. The arrival variant also requires the teammate to start outside the radius, leaving 1,392 positives. Distances are straight-line 3D measurements. Three unlinked windows are excluded only from this future-label analysis.
+
+For the teammate outcome, including other players' approach over one and four seconds lowered individual Brier from 0.078907 to 0.078013 against a control with spacing and own movement. With the map excluded it fell from 0.079153 to 0.078242. Both improved on seven of eight maps. On the stricter arrival task, gains were 0.000422 and 0.000452. Rotating only the group movement summaries among teammates narrowed those arrival gains to 0.000262 and 0.000294 with intervals spanning zero. The analogous opponent outcome occurred only 224 times and showed little improvement.
+
+The [winner probe](development/inheritwin.csv) instead uses completed exchanges in the preceding five seconds. With controls for phase, economy, distance moved and spacing, adding exchange counts worsened Brier by 0.000519 or 0.000021 with map exclusion. Reversing the interval gave slightly worse scores than using the actual order, with wide intervals. Forecasting teammate movement remains easier than connecting it to the eventual winner.
+
+    python studies/chimera15/checkinherit15.py
+    python studies/chimera15/inherit15.py
+    python studies/chimera15/inheritwin15.py
+
+### Does the trained model actually use the group response?
+
+We reproduced the six-seed response forecast and [changed the inputs at scoring time](development/fixedcue_team.csv) with weights fixed. The same inference batch boundaries are used for each comparison. Predictions must agree within 0.000001 on histories with no flags. Removing all flag channels worsened five-outcome Brier by 0.000553. Preserving just the instantaneous channel cost 0.000193, but retaining the player's own memory while removing both group channels cost only 0.000020. The separate teammate and opponent removals cost 0.000017 and 0.000004. The [window breakdown](development/fixedcue_local.csv) also shows that individual memory can affect windows with no delayed group features. These inputs can change model behavior without demonstrating communication or intentional cooperation.
+
+    python studies/chimera15/cuefixed15.py
+    PYTHONPATH=studies/chimera15 python -c 'from checkduration15 import main; from cuefixed15 import MODES; import cuelocal15; main("fixedcue", ("response",*MODES), [(k,"response") for k in MODES]); cuelocal15.main("fixedcue")'

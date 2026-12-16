@@ -318,3 +318,7 @@ The [2024 DiGRA Japan frame study](https://www.jstage.jst.go.jp/article/digrajpr
 ### Does another player inherit space?
 
 [HLTV's account of early Train matches](https://www.hltv.org/news/40852/meta-monday-how-trains-early-adopters-are-shaping-the-meta) describes different jobs for a player creating space and teammates who can use it. [Durst et al.](https://arxiv.org/html/2408.13934v1) evaluate coordinated movement and human-like behavior. For replay forecasting we can ask a different question. When a player moves away, does another teammate finishing near that player's earlier position tell us more about the eventual winner than the same paths read backwards? A location alone cannot distinguish a deliberate exchange from passing through a shared corridor.
+
+### Separate a role from the value of the outcome
+
+In [SunPayus's interview](https://www.hltv.org/news/46025/sunpayus-opens-up-about-early-struggles-in-cs2-what-didnt-work-in-g2-and-signing-with-fut), he discusses individual statistics in light of assigned roles. [Xenopoulos et al.](https://arxiv.org/abs/2011.01324) assess player actions through estimated changes in the chance of winning. We can test the two ideas separately. First forecast whether a teammate will occupy the position a player leaves. Then ask whether an observed exchange of positions changes what we can predict about the winner. An exchange may reflect routine movement through the map.
