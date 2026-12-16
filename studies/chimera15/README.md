@@ -1014,3 +1014,12 @@ The route adjustment is exploratory after testing multiple blocks and scales. Th
     python studies/chimera15/substitute15.py
     python studies/chimera15/checksubstitute15.py
     python studies/chimera15/calibsub15.py
+
+### Does varying the available history help training?
+
+We shortened histories in 25% of training draws by repeating the earliest retained observation back to the start. We retained one, five or nine observations with equal probability and sampled this choice separately for each player, jointly for teammates or jointly for the whole scene. The snapshot control always retained one observation when shortened. All forecasts used intact histories at evaluation.
+
+Across six seeds [individual shortening](development/shorten_team.csv) scored 0.342264, team shortening 0.342416, scene shortening 0.342397 and the snapshot control 0.342367. All trailed the original 0.342211 and both seed blocks agreed. Keep the full histories during training.
+
+    python studies/chimera15/shorten15.py
+    python studies/chimera15/checkshorten15.py

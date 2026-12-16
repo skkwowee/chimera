@@ -28,7 +28,7 @@ def check():
     print("Duration targets and cyclic shifts checked")
 
 
-def main():
+def main(prefix="duration", modes=MODES, controls=(("matched", "duration"), ("permuted", "timing"))):
     from features14 import development
 
     d, y, m = load_forecasts()
@@ -36,7 +36,7 @@ def main():
     np.testing.assert_array_equal(y, truth[: len(d)])
     full = (h[: len(d), -1, :, 5] > 0).all(1)
     base = construct(m["candidate"])["both"]
-    paths = {"selected": "refitfine-partial", **{k: "duration-" + k for k in MODES}}
+    paths = {"selected": "refitfine-partial", **{k: prefix + "-" + k for k in modes}}
     q = {}
     for key, path in paths.items():
         a = np.load(DEST / f"{path}.npy")
@@ -55,7 +55,7 @@ def main():
     for name, mask in [("all", np.ones(len(d), bool)), ("ten", full)]:
         w = weights(d[mask])
         series = d.series.to_numpy()[mask]
-        for ctrl, recipe in [("selected", k) for k in MODES] + [("matched", "duration"), ("permuted", "timing")]:
+        for ctrl, recipe in [("selected", k) for k in modes] + list(controls):
             a = scores[ctrl][:, mask]
             b = scores[recipe][:, mask]
             gains = (a - b) @ w
@@ -82,7 +82,7 @@ def main():
     table = pd.DataFrame(records)
     np.testing.assert_allclose(table.iloc[0].reference, 0.34221059052, atol=1e-8)
     print(table.round(6).to_string(index=False))
-    table.to_csv(DEST / "duration_team.csv", index=False)
+    table.to_csv(DEST / f"{prefix}_team.csv", index=False)
 
 
 if __name__ == "__main__":
