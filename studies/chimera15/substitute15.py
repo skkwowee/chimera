@@ -30,10 +30,9 @@ def alter(x, mode):
     return a
 
 
-def run():
-    runs = (*SEEDS, *FRESH)
+def run(prefix="substitute", runs=(*SEEDS, *FRESH), modes=MODES, transform=alter, joint=False, map_transform=None):
     dev, _, _ = load_forecasts()
-    pred = np.full((len(runs), len(dev), len(MODES), 10), np.nan, np.float32)
+    pred = np.full((len(runs), len(dev), len(modes), 11 if joint else 10), np.nan, np.float32)
 
     @torch.no_grad()
     def save(model, inputs, d, y, train, test, i):
@@ -52,9 +51,10 @@ def run():
             z = encode(x)
             torch.testing.assert_close(forecast(z), model(c, x, alive)[0][:, [0, 2]].sum(1))
             eye = torch.eye(10, device=x.device, dtype=torch.bool)[None, :, :, None]
-            for j, mode in enumerate(MODES):
-                a = alter(x, mode)
-                changed = torch.where(eye, encode(a)[:, None], z[:, None]).flatten(0, 1)
+            for j, mode in enumerate(modes):
+                a = transform(x, mode)
+                sub = encode(a)
+                changed = torch.where(eye, sub[:, None], z[:, None]).flatten(0, 1)
                 p = forecast(changed, c.repeat_interleave(10, 0), valid.repeat_interleave(10, 0)).reshape(len(x), 10)
                 if j == 0:
                     single = x.clone()
@@ -62,14 +62,17 @@ def run():
                     torch.testing.assert_close(
                         p[:, 0], model(c, single, alive)[0][:, [0, 2]].sum(1), atol=2e-5, rtol=1e-4
                     )
+                if joint:
+                    p = torch.cat([p, forecast(sub)[:, None]], 1)
                 pred[i, b.cpu().numpy(), j] = p.cpu().numpy()
 
-    main("substitute", ("partial",), runs, extra=objective, after_fit=save)
+    main(prefix, ("partial",), runs, extra=objective, after_fit=save, map_transform=map_transform)
     assert np.isfinite(pred).all()
-    np.testing.assert_allclose(
-        np.load(DEST / "substitute-partial.npy"), np.load(DEST / "refitfine-partial.npy"), atol=1e-6, rtol=0
-    )
-    np.save(DEST / "substitute-altered.npy", pred)
+    if prefix == "substitute":
+        np.testing.assert_allclose(
+            np.load(DEST / "substitute-partial.npy"), np.load(DEST / "refitfine-partial.npy"), atol=1e-6, rtol=0
+        )
+    np.save(DEST / f"{prefix}-altered.npy", pred)
 
 
 if __name__ == "__main__":

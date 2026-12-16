@@ -1023,3 +1023,25 @@ Across six seeds [individual shortening](development/shorten_team.csv) scored 0.
 
     python studies/chimera15/shorten15.py
     python studies/chimera15/checkshorten15.py
+
+### Does the route correction repeat with fresh seeds?
+
+**Yes, on the same development games.** We fixed the adjustment at half the sum of individual route effects before fitting six fresh seeds. The [paired result](development/routeconfirm_team.csv) was 0.342417 intact and 0.342192 adjusted. Every seed improved individually and the ensemble improved in all 16 series. The estimated gain was 0.000225 with a descriptive series bootstrap interval of 0.000143 to 0.000314. This comparison measures training variation. The games are shared with discovery and independent confirmation remains closed.
+
+With all ten active, the separately weighted result improved by only 0.000189 and its interval crossed zero. Those windows contributed 0.000203 of the overall improvement under the original weights. Neither the 16-series win count nor the original weighting establishes a consistent benefit in every full-roster game.
+
+| Input changed for each player | Overall Brier gain |
+| --- | ---: |
+| All four route distances | 0.000225 |
+| Opponent distances | 0.000226 |
+| Teammate distances | 0.000004 |
+| Nearest distances for both sides | 0.000223 |
+| Mean distances for both sides | 0.000055 |
+| Final two seconds of earlier observations | 0.000170 |
+
+Distances follow the navigation graph with a straight-line fallback. Each intervention preserves the complete current observation. Applying the route change to all players simultaneously recovered 0.000184. The separate changes gained another 0.000041 in 12 series. In [pooling controls](development/routecontrast.csv), retaining only the strongest absolute player effect gained 0.000105, removing that player gained 0.000140 and using log odds gained 0.000181. These are exploratory comparisons. Some histories encode overlapping relationships, so these effects cannot be interpreted as independent player contributions.
+
+    python studies/chimera15/checkrouteconfirm15.py --test
+    python studies/chimera15/routeconfirm15.py
+    python studies/chimera15/checkrouteconfirm15.py
+    python studies/chimera15/routecontrast15.py
