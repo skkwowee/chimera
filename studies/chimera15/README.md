@@ -1441,3 +1441,13 @@ The [team forecast](development/rivalflow_team.csv) still scored 0.342332 with a
     python studies/chimera15/rivalflow15.py
     python studies/chimera15/rivalflow15.py --score
     python studies/chimera15/flowcontrol15.py
+
+### Does predicted approach add value before the count changes?
+
+We estimated approach probabilities with boosted trees within each outer training split. The training rows for the advantage model received forecasts from three inner folds grouped by series. The evaluation rows received forecasts trained on the full outer training partition. We checked series separation, linked future rows, map exclusions and test coverage. The map restriction applies to the new models only. All adjustments apply only with ten players active and scores include the unchanged rows.
+
+The first adjustment uses the mean and maximum probability per side. The second adds the sum of probabilities on players who moved less than 50 units in the past second, divided by five. Its control rotates probabilities among teammates before combining them with the movement indicator.
+
+The [nested comparison](development/flowimpact.csv) improved five-outcome Brier by 0.000198 under team exclusions and 0.000110 when also excluding the evaluation map, by adjusting the probability of an imbalance. Both series intervals span zero. Adjusting which side benefits gave essentially zero gain. The winner forecast worsened by 0.000019 and 0.000056 respectively. Linking the probabilities to nearly stationary players added little over the rotated control. Knowing where movement is likely still leaves the value of that movement unresolved.
+
+    python studies/chimera15/flowimpact15.py
