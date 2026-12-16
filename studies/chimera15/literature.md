@@ -310,3 +310,7 @@ For the first test we measure how many sampled regions one team could reach firs
 ### Who responds when information changes?
 
 [HLTV's analysis of supportive rotators](https://www.hltv.org/news/38747/why-more-and-more-igls-are-taking-up-the-supportive-rotator-role) describes how timing, delay and local decisions can matter even without an immediate score change. It motivates separating the player's own movement from the response of other teammates. A recording of an information flag alone does not identify the caller or prove anyone acted on that information.
+
+### Does information change the value of movement?
+
+The [2024 DiGRA Japan frame study](https://www.jstage.jst.go.jp/article/digrajprocsummer/2024/0/2024_47/_article/-char/en) reports that the importance of round prediction features varied by map. The [HLTV role guide](https://www.hltv.org/news/38480/how-to-watch-counter-strike) describes how a separated player may preserve options while a group moves. Together these suggest measuring how other players move relative to a prior observation, checking whether its location matters by shifting it to a teammate, and repeating the fit without the evaluation map. Distance to a past replay observation is only a proxy for a response. Players may also move because of the clock, their role or a plan made earlier.

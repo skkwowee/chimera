@@ -1183,3 +1183,30 @@ An auxiliary head predicted whether each active player would receive a spotted f
 
     python studies/chimera15/nextmark15.py
     python studies/chimera15/checknextmark15.py
+
+### How does the group move after a player is spotted?
+
+At each half-second sample we tracked each active player's last flagged position and measured how close teammates and opponents were to it and how their distances changed. Older observations received less weight. The teammate control rotates flags among active teammates before computing those summaries and restores the actual instantaneous flag channel. Tests cover future-frame edits, empty flags and player order for the unrotated features.
+
+With all ten still active, the [six-seed response model](development/cuememory_team.csv) improved five-outcome Brier from 0.411269 for the teammate control to 0.409940, improving 14 of 16 series. It also beat the instantaneous flag channel alone by 0.001322. The selected forecast on those windows scored 0.409846. Across all windows the response model scored 0.342355 against 0.342211 selected, and its gain over rotated flags was just 0.000129 with a series bootstrap interval crossing zero. This is an exploratory subgroup result. The comparison changes only the change-probability component of the older forecast.
+
+    python studies/chimera15/cuememory15.py
+    python studies/chimera15/checkcuememory15.py
+
+### Who was involved in recent replay events?
+
+We aligned 40,776 recipient and half-second pairs with observed health decreases across 83 development and training replays, counting overlapping history windows separately. The [binary logistic probes](development/contactvalue.csv) controlled for health changes, aggregate event involvement, reciprocal links, recent flags and existing state, clock, economy and movement features. We added the source player's remaining health, movement and distance relative to the recipient's recorded location. The peer control substitutes the next active teammate's context while preserving the event graph. These probes score round wins and the direction conditional on a future imbalance separately. Their binary Brier scores are on a different scale from the five-outcome score.
+
+Adding the linked context worsened round-win Brier by 0.000154 versus totals and by 0.000169 when the evaluation map was also excluded from training. In the 1,491 windows with past links and eight seconds of unchanged rosters it worsened by 0.000840 and 0.000512 respectively. The positive direction result in the 360 eligible windows there had wide intervals spanning zero. We found no convincing benefit from those summaries.
+
+    python studies/chimera15/contact15.py
+    python studies/chimera15/contactvalue15.py
+
+### Where did the response model's gain come from?
+
+The [localization audit](development/cuememory_local.csv) breaks down the weighted gain without changing the denominator. Only 215 of 4,735 ten-active windows had any nonzero delayed group response channel in the original model. **0.001313 of the 0.001329 gain over the teammate control came from the other 4,520 windows.** The gain therefore gives little evidence that the model used group movement after a cue at prediction time. Separate training runs can change predictions even when these channels are zero. This audit does not isolate all individual memory channels or differences in the rotated input.
+
+In a separate [round-winner probe](development/cuevalue.csv), we included side counts at each historical observation and recent dense summaries, then added the latest and historical average group responses. The gain over counts alone was 0.000013 and became a loss of 0.000081 with map exclusion. Among unchanged rosters with any earlier flag (stable_link here, 511 windows), the response summaries performed worse than rotated locations in both splits. All four intervals crossed zero.
+
+    python studies/chimera15/cuelocal15.py
+    python studies/chimera15/cuevalue15.py
