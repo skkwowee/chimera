@@ -1395,3 +1395,17 @@ The [horizon study](development/opendelay.csv) followed each eligible ten-player
 Under map exclusion the opening features improved three-class Brier by 0.002529 at five seconds and 0.001352 at ten. They worsened it by 0.001775 at twenty and 0.002815 at thirty. Under team exclusions the five-second gain was only 0.000039 and all longer comparisons worsened. The opening features mainly signal an imminent change. There is little evidence here for forecasting which side will gain over a longer interval. These scores belong to separate models and targets from the five-outcome forecast.
 
     python studies/chimera15/opendelay15.py
+
+### Does the history of all ten players add more than their opening positions?
+
+For each player we distributed one unit across the five opponents by softmax of negative 3D distance with a scale of 400 game units. We summarized the largest, smallest and standard deviation of the five totals and the average of the five individual peak weights, then swapped sides. These describe concentration in replay coordinates. They cannot establish visibility, intent or who was responding to whom.
+
+The [history comparison](development/balancepath.csv) changes forecasts on 3,974 development windows with all ten active and at least one earlier five-second checkpoint. The correction controls for current concentration, history length and recent state. We verified invariance to within-side reordering, exact overlap between linked histories and independently recomputed prefix means. Scores include unchanged rows. Only the adjustment excludes the evaluated map in the map tests.
+
+The [timing controls](development/balanceaudit.csv) give an important qualification. For T proximity to CT positions, change from the prior average beat change from five seconds back on 14 of 16 series with map exclusion, gaining 0.000083 in winner Brier. But the earliest available snapshot alone scored 0.152510 against the unadjusted 0.152640. Once the earliest snapshot and most recent change were included in the control, adding the prior mean gained only 0.000013 with map exclusion and lost 0.000001 under team exclusions. There was little evidence of learning the direction of the next count imbalance.
+
+The [frozen movement controls](development/balancefreeze.csv) restricted the comparison to 3,311 eligible regulation windows with a complete previous round snapshot at the same time on the same side. Using the observed early snapshot gained 0.000072 under map exclusion. Holding either side at its position eight seconds earlier lost 0.000016 or 0.000065. The previous round lost 0.000085. All paired series intervals in this restricted test crossed zero. The early signal weakened on this subset and does not establish a benefit from coordinated movement. No model promotion.
+
+    python studies/chimera15/balancepath15.py
+    python studies/chimera15/balanceaudit15.py
+    python studies/chimera15/balancefreeze15.py
