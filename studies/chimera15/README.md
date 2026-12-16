@@ -1451,3 +1451,11 @@ The first adjustment uses the mean and maximum probability per side. The second 
 The [nested comparison](development/flowimpact.csv) improved five-outcome Brier by 0.000198 under team exclusions and 0.000110 when also excluding the evaluation map, by adjusting the probability of an imbalance. Both series intervals span zero. Adjusting which side benefits gave essentially zero gain. The winner forecast worsened by 0.000019 and 0.000056 respectively. Linking the probabilities to nearly stationary players added little over the rotated control. Knowing where movement is likely still leaves the value of that movement unresolved.
 
     python studies/chimera15/flowimpact15.py
+
+### Does an unexpected approach predict who benefits?
+
+For 3,974 ten-player windows, we looked back exactly five seconds and retrieved the approach probabilities that the nested tree models would have assigned then. The current state and observed approach totals for each side enter the control. The first adjustment adds each side's earlier mean probability. The second also sums one minus the earlier probability over locations that actually saw an approach and divides by five. A placebo rotates those probabilities among teammates before matching them to observed approaches. This measures prediction error from replay geometry. It does not tell us what surprised the players.
+
+In the [linked history test](development/flowsurprise.csv), adding location-specific surprise over the earlier mean improved winner Brier by 0.000004 under team exclusions and 0.000001 when the adjustment also excluded the map. Under map exclusions the whole adjustment improved five-outcome Brier by 0.000050 through the chance of imbalance, but just 0.000003 came from adding location-specific surprise. The whole adjustment worsened it by 0.000014 under team exclusions. Direction barely changed. The original predicted approach study reproduced byte for byte after sharing the training code.
+
+    python studies/chimera15/flowsurprise15.py

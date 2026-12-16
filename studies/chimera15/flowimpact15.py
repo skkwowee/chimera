@@ -15,7 +15,7 @@ from stackmark15 import inputs
 from swing15 import DEST, partition, round_weights, weights
 
 
-def main():
+def main(experiment=None):
     d, h, y, dev, m, x = inputs()
     n = len(dev)
     q = references(d, h, y, dev, m, x)["initial"]
@@ -29,6 +29,13 @@ def main():
     control = geometry(h)
     series = d.series.to_numpy()
     slow = (np.linalg.norm(h[:, -1, :, :3] - h[:, -3, :, :3], axis=-1) < 50).reshape(len(d), 2, 5)
+    prefix = "flowimpact"
+    labels = ("pressure", "still", "peer")
+    if experiment is not None:
+        prefix = "flowsurprise"
+        labels = ("expected", "unexpected", "peer")
+        full, counts, history = experiment(d, h, idx, lab)
+        assert full[:n].sum() == 3974
     tasks = dict(
         win=d.win.to_numpy(), change=np.where(y < 3, y != 1, -1), direction=np.where(np.isin(y, [0, 2]), y == 2, -1)
     )
@@ -41,7 +48,9 @@ def main():
             for name in [None] if split == "teams" else sorted(d.iloc[te]["map"].unique()):
                 same = d["map"].eq(name).to_numpy()
                 train = tr[~same[tr]]
-                test = te[full[te] & (same[te] if name else True)]
+                test = te[same[te] if name else np.ones(len(te), bool)]
+                evaluation = test
+                test = test[full[test]]
                 seen[test] += 1
                 pred = np.full((len(d), 10), np.nan)
                 checks = np.zeros(len(d), int)
@@ -57,11 +66,15 @@ def main():
 
                 for i, j in GroupKFold(3).split(train, groups=series[train]):
                     fit(train[i], train[j])
-                fit(train, test)
-                assert (checks[np.r_[train, test]] == 1).all()
+                fit(train, evaluation)
+                assert (checks[np.r_[train, evaluation]] == 1).all()
                 p = pred.reshape(-1, 2, 5)
                 blocks = [np.c_[p.mean(2), p.max(2)], (p * slow).mean(2), (np.roll(p, 1, 2) * slow).mean(2)]
                 base = np.c_[state, slow.mean(2)]
+                if experiment is not None:
+                    active = np.r_[train[full[train]], test]
+                    blocks = history(p, active)
+                    base = np.c_[state, counts]
                 for key, t in tasks.items():
                     a = train[full[train] & (t[train] >= 0)]
                     wt = round_weights(d.iloc[a])
@@ -85,9 +98,10 @@ def main():
             base = m["candidate"]["win"][:, 1] if key == "win" else q
             truth = tasks[key][:n] if key == "win" else np.eye(5)[y[:n]]
             loss = {"base": ((base - truth) ** 2).reshape(n, -1).sum(1)}
-            for j, label in enumerate(("pressure", "still", "peer")):
+            for j, label in enumerate(labels):
                 loss[label] = ((update(base, delta[:, j], key) - truth) ** 2).reshape(n, -1).sum(1)
-            for ctrl, label in [("base", "pressure"), ("base", "still"), ("pressure", "still"), ("peer", "still")]:
+            first, second, peer = labels
+            for ctrl, label in [("base", first), ("base", second), (first, second), (peer, second)]:
                 diff = loss[ctrl] - loss[label]
                 rows.append(
                     dict(
@@ -102,7 +116,7 @@ def main():
                     )
                 )
         table = pd.DataFrame(rows)
-        table.to_csv(DEST / "flowimpact.csv", index=False)
+        table.to_csv(DEST / f"{prefix}.csv", index=False)
         print(table.tail(12).round(6).to_string(index=False), flush=True)
 
 
