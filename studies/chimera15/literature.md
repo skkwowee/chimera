@@ -376,3 +376,7 @@ In [FalleN's discussion of changing roles](https://www.hltv.org/news/28217/falle
 ### How long do relationships last?
 
 [HLTV's viewing guide](https://www.hltv.org/news/38480/how-to-watch-counter-strike) distinguishes a team's opening setup from subsequent reactions as information arrives. [GenTac](https://arxiv.org/html/2604.11786v1) evaluates team structure alongside individual trajectory error at several forecast horizons in soccer. We borrowed two evaluation ideas. First, compare the same players across horizons so that different samples do not explain the apparent decay. Second, check how the team is connected as a group, even when no one changes status. We use only observed history at inference.
+
+### Measuring distance on a map
+
+[Xenopoulos, Doraiswamy and Silva](https://arxiv.org/abs/2011.01324) introduce graph distances for Counter-Strike action valuation. [HLTV's coverage of the July 2025 map changes](https://www.hltv.org/news/42341/map-and-animation-changes-headline-cs2-update) illustrates how paths between locations can change over time. We verify the navigation assets against the previous study and report results separately when graph and direct distances disagree. A matching file hash ensures reproducibility but cannot guarantee an exact match to every historical map version.

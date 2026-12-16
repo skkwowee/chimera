@@ -44,8 +44,8 @@ def build(h, r, d, eligible, later):
     return (i, s, a, b), np.column_stack(x).astype(np.float32), cuts
 
 
-def fit(d, h, r, prev, eligible, later, n, prefix="partner"):
-    (i, s, a, b), x, cuts = build(h, r, d, eligible, later)
+def fit(d, h, r, prev, eligible, later, n, prefix="partner", builder=build):
+    (i, s, a, b), x, cuts = builder(h, r, d, eligible, later)
     assert np.isfinite(x).all()
     truth = b == later[i, s, a]
     w = round_weights(d)[i] / np.bincount(i)[i]

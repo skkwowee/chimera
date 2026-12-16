@@ -15,10 +15,12 @@ from torch.nn import functional as F
 MODES = ("moving", "static", "current", "plain")
 
 
-def targets(h, prev):
+def targets(h, prev, gap=None):
     xyz = h[:, -1, :, :3]
     live = h[:, -1, :, 5] > 0
-    gap = np.linalg.norm(xyz[:, :, None] - xyz[:, None], axis=-1)
+    if gap is None:
+        gap = np.linalg.norm(xyz[:, :, None] - xyz[:, None], axis=-1)
+    assert gap.shape == (len(h), 10, 10) and np.isfinite(gap).all()
     side = np.arange(10) // 5
     same = side[:, None] == side[None]
     links = np.stack([same & ~np.eye(10, dtype=bool), ~same])
@@ -85,7 +87,7 @@ class Partners(Messages):
         return super().readout(c, z, valid)
 
 
-def run(transfer, test, steps=1, view=transform, modes=MODES, study="partner"):
+def run(transfer, test, steps=1, view=transform, modes=MODES, study="partner", seeds=FRESH, gap=None):
     from features14 import development
 
     d, h, _, _ = development()
@@ -97,12 +99,12 @@ def run(transfer, test, steps=1, view=transform, modes=MODES, study="partner"):
     linked = np.flatnonzero(prev >= 0)
     seconds = d.seconds.to_numpy()
     assert (seconds[linked] - seconds[prev[linked]] == 5 * steps).all()
-    eligible, now, later = targets(h, prev)
+    eligible, now, later = targets(h, prev, gap)
     if test:
         ix = np.nonzero(later >= 0)
         assert eligible[(*ix, later[ix])].all()
         order = [3, 0, 4, 1, 2, 6, 7, 9, 5, 8]
-        _, _, new = targets(h[:, :, order], prev)
+        _, _, new = targets(h[:, :, order], prev, None if gap is None else gap[:, order][:, :, order])
         np.testing.assert_array_equal(np.array(order + [-1])[new], later[:, :, order])
         c = torch.randn(4, 55)
         x = torch.randn(4, 17, 10, 76)
@@ -135,7 +137,7 @@ def run(transfer, test, steps=1, view=transform, modes=MODES, study="partner"):
             out[model.mode] = np.zeros((len(dev), 2, 10, 10), np.float32)
         for b in te.split(512):
             model(c[b], x[b], alive[b])
-            out[model.mode][b.cpu().numpy()] += model.logits.softmax(-1).cpu().numpy() / len(FRESH)
+            out[model.mode][b.cpu().numpy()] += model.logits.softmax(-1).cpu().numpy() / len(seeds)
 
     main(
         transfer,
@@ -143,7 +145,7 @@ def run(transfer, test, steps=1, view=transform, modes=MODES, study="partner"):
         view,
         modes,
         study=study,
-        seeds=FRESH,
+        seeds=seeds,
         after_fit=save,
         factory=Partners,
         auxiliary=objective,

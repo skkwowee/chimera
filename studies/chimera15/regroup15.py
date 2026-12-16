@@ -45,14 +45,14 @@ def features(h):
     return direct, static, change, connect(now[2]), connect(np.roll(now[2], 1, axis=2))
 
 
-def main():
+def main(builder=None, study="regroup"):
     d, h, _, dev, m, x = inputs()
     n = len(dev)
     _, groups = windows(d, h)
     full = groups["ten"]
     base = m["candidate"]["win"][:, 1].astype(float)
     y = d.win.to_numpy()
-    direct, static, change, linked, peer = features(h)
+    direct, static, change, linked, peer = features(h) if builder is None else builder(d, h)
     controls = np.column_stack([x, direct])
     extras = dict(
         static=static,
@@ -93,7 +93,7 @@ def main():
                         shifts[key][b] = logit - ref
         np.testing.assert_array_equal(seen, full[:n])
         corrected = {"direct": base, **{k: update(base, v, "win") for k, v in shifts.items()}}
-        np.savez(DEST / f"regroup-local-{split}.npz", **raw, **{"offset_" + k: v for k, v in corrected.items()})
+        np.savez(DEST / f"{study}-local-{split}.npz", **raw, **{"offset_" + k: v for k, v in corrected.items()})
         for group in ("ten", "quiet"):
             mask = groups[group][:n]
             frame = dev[mask]
@@ -121,7 +121,7 @@ def main():
                         )
                     )
     table = pd.DataFrame(rows)
-    table.to_csv(DEST / "regroup.csv", index=False)
+    table.to_csv(DEST / f"{study}.csv", index=False)
     print(table.query("group=='quiet' and recipe=='linked'").round(6).to_string(index=False))
 
 

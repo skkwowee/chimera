@@ -1798,3 +1798,34 @@ On the [matched scenes](development/partnerlong.csv), retaining the correct velo
     python studies/chimera15/partnerlong15.py --maps
     python studies/chimera15/partnerlong15.py --maps --score
     python studies/chimera15/partnerhorizon15.py --neural
+
+### Replicating the velocity swap
+
+Six additional seeds reproduced the [nearest-player result](development/partnerpool_moves.csv) on stable rosters. On excluded maps, correctly assigned velocities lowered teammate and opponent Brier by 0.004442 and 0.007195 respectively. Both improved in all 16 series. Here all means every eligible roster stable through ten seconds, a larger sample than the preceding matched comparison.
+
+The [winner effect](development/partnerpool.csv) did **not replicate**. Against the swap, the new seeds worsened Brier by 0.000028 on [excluded teams](development/partnerrepeat_winner.csv) and 0.000063 on [excluded maps](development/partnerrepeatmaps_winner.csv). Only five of twelve individual seeds favored correct assignment on the map split. Averaging all twelve predictions before scoring yielded a gain of 0.000009 with a series interval from −0.000061 to 0.000079. This is a training randomness check on the same development folds.
+
+    python studies/chimera15/partnerrepeat15.py --test --maps
+    python studies/chimera15/partnerrepeat15.py
+    python studies/chimera15/partnerrepeat15.py --score
+    python studies/chimera15/partnerrepeat15.py --maps
+    python studies/chimera15/partnerrepeat15.py --maps --score
+    python studies/chimera15/partnerpool15.py
+
+### Does the route between two players matter?
+
+We reconstructed undirected navigation distances for each pair now and one and four seconds earlier. Navigation files must match the Chimera 13 hashes. We use the larger of the graph and 3D distances when both positions are within 180 units of their nearest node and connected, falling back to 3D distance otherwise. Reconstructed nearest teammate and opponent distances reproduce the earlier feature arrays.
+
+The [nearest-player tree test](development/partnerpath.csv) still defines the future nearest player by 3D distance. The history control adds direct distance, margin from the closest choice and recent gap changes to the context model. The route model adds the same measurements using graph distances. This tests incremental pair information because both models already have each player's nearest opposing route distance.
+
+| Held maps, unchanged roster | 5 s gain | 10 s gain | 15 s gain |
+|---|---:|---:|---:|
+| Nearest teammate | 0.001990 | 0.003535 | 0.004029 |
+| Nearest opponent | 0.000752 | 0.001097 | −0.000358 |
+
+Each horizon includes its own eligible windows. On the 23,014 five-second opponent forecasts where the two current rankings disagreed, the current 3D choice matched the future 3D choice 59.46% of the time versus 25.20% for the graph choice. The definition of the target favors 3D persistence. The result cannot establish which distance best captures access.
+
+The [round winner check](development/pathvalue.csv) uses the same raw models and candidate corrections as the connectivity test above. We added route-based teammate proximity, closest opponent proximity, their five-second changes and their within-player interactions to direct proximity controls. Quiet winner corrections worsened Brier by 0.000048 for teams and 0.000064 for maps. Pairing those interactions with the correct player did no better than rotating opponent proximity among teammates.
+
+    python studies/chimera15/partnerpath15.py --fit
+    python studies/chimera15/pathvalue15.py
