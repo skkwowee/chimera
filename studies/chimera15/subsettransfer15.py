@@ -29,7 +29,8 @@ def rotate(v, live, k):
     return out.reshape(v.shape)
 
 
-def main(mixed):
+def main(mixed, ablate=False):
+    assert not (mixed and ablate)
     from features14 import development
 
     dev, truth, models = load_forecasts()
@@ -85,9 +86,42 @@ def main(mixed):
     modes = ["geometry", *(f"health{k}" for k in range(5))]
     if mixed:
         modes.extend(["transfer", "reduced_only"])
+    omissions = {}
+    if ablate:
+        # State columns are resources, posture, side and four route features.
+        assert state.shape[2] == 12
+        omissions = {
+            "state": state,
+            "no_speed": np.concatenate([state, geo, hp], 2),
+            "no_geometry": np.concatenate([state, move[:, :, ::4], hp], 2),
+            "no_history": np.concatenate([state, geo], 2),
+            "no_routes": np.concatenate([state[:, :, :8], move[:, :, ::4], geo, hp], 2),
+            "no_posture": np.concatenate([state[:, :, :4], state[:, :, 7:], move[:, :, ::4], geo, hp], 2),
+            "no_resources": np.concatenate([state[:, :, 4:], move[:, :, ::4], geo, hp], 2),
+        }
+        rich = np.concatenate([base, hp], 2)
+        for j in range(4):
+            omissions[f"no_route{j}"] = np.delete(rich, 8 + j, axis=2)
+        for j in range(1, 5):
+            for name, cols in [("route", slice(8, 12)), ("speed", slice(12, 15))]:
+                alternative = rich.copy()
+                alternative[:, :, cols] = rotate(rich[:, :, cols], live, j)
+                omissions[f"{name}_swap{j}"] = alternative
+        direct = rich.copy()
+        xyz = h[:, -1, :, :3].astype(float)
+        distance = np.linalg.norm(xyz[:, :, None] - xyz[:, None], axis=3) / 1500
+        same = (np.arange(10)[:, None] // 5) == (np.arange(10)[None, :] // 5)
+        for j, group in enumerate([same & ~np.eye(10, dtype=bool), ~same]):
+            mask = group & live[:, None, :]
+            direct[:, :, 8 + 2 * j] = np.where(mask, distance, 5).min(2).clip(max=3)
+            direct[:, :, 9 + 2 * j] = (distance * mask).sum(2) / mask.sum(2).clip(min=1)
+        omissions["direct"] = direct
+        modes.extend(omissions)
     for key in modes:
         x = base
-        if key != "geometry":
+        if key in omissions:
+            x = omissions[key]
+        elif key != "geometry":
             z = hp if key in ("health0", "transfer", "reduced_only") else rotate(hp, live, int(key[-1]))
             x = np.concatenate([x, z], 2)
         out = np.full_like(odds, np.nan)
@@ -114,7 +148,14 @@ def main(mixed):
         for metric in results["reference"]:
             scores = {k: v[metric][mask] for k, v in results.items()}
             scores["rotated"] = np.mean([scores[f"health{i}"] for i in range(1, 5)], 0)
-            for control in ["reference", "geometry", "rotated"] + (["transfer", "reduced_only"] if mixed else []):
+            if ablate:
+                for name in ("speed", "route"):
+                    scores[name + "_rotated"] = np.mean([scores[f"{name}_swap{i}"] for i in range(1, 5)], 0)
+            for control in ["reference", "geometry", "rotated"] + (
+                ["transfer", "reduced_only"]
+                if mixed
+                else list(omissions) + (["speed_rotated", "route_rotated"] if ablate else [])
+            ):
                 by = (
                     pd.Series(w * (scores[control] - scores["health0"]))
                     .groupby(frame.series.to_numpy())
@@ -150,9 +191,20 @@ def main(mixed):
         )
         check = table.query("group=='full' and control=='reference'").set_index("metric")
         np.testing.assert_allclose(check.value, ref.loc[check.index].value, atol=1e-9, rtol=0)
+    if ablate:
+        original = pd.read_csv(DEST / "subsettransfer.csv")
+        pd.testing.assert_frame_equal(
+            table[table.control.isin(["reference", "geometry", "rotated"])].reset_index(drop=True),
+            original,
+            atol=1e-10,
+            rtol=0,
+        )
+        print(table.query("group=='all' and metric=='log'").round(7).to_string(index=False))
+        table.to_csv(DEST / "subsetomit.csv", index=False)
+        return
     print(table.query("group!='full'").round(7).to_string(index=False))
     table.to_csv(DEST / ("subsetmixed.csv" if mixed else "subsettransfer.csv"), index=False)
 
 
 if __name__ == "__main__":
-    main("--mixed" in sys.argv)
+    main("--mixed" in sys.argv, "--ablate" in sys.argv)

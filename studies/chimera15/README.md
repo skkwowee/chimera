@@ -1,5 +1,11 @@
 # Chimera 15 · Forecasting changes in advantage
 
+## What the ten-player experiments established
+
+**The model improved its forecasts for individual players. The team forecast stays unchanged.** Across 11,618 linked development windows, [player log loss](development/subsettransfer.csv) fell from 1.187523 to 1.185880, an improvement of about 0.14% across all 16 series. The model estimates which combinations of players become inactive while preserving the existing probabilities of the teams' future counts. Those probabilities determine who gains an advantage.
+
+The strongest [input test](development/subsetomit.csv) was map context. Replacing route distances with straight-line distances raised player log loss to 1.188183. Assigning speed histories to other active teammates raised it to 1.185988. A [separate experiment](development/contextshift.csv) allowed those individual estimates to change the team forecast, but the five-outcome score did not improve reliably. These are repeated comparisons on the same development series. They cannot establish causal credit for specific actions. Validation and independent confirmation remain closed.
+
 ## Leading development result
 
 Distinguishing equal losses from no losses during training lowered [five-outcome Brier loss](development/equal_endpoint.csv) from 0.342659 to **0.342211**. The total reduction from Chimera 14's 0.347158 is 1.43%. Accuracy was 75.24%, essentially unchanged from the prior scene model. [Change Brier](development/equal_binary.csv) fell from 0.131858 to **0.131529**. At 0.5, recall reached 47.31% with 65.69% precision. Direction and winner forecasts are unchanged.
@@ -869,10 +875,27 @@ Run subsettransfer15.py. Fit only on full-roster training windows, then predict 
 | All | 11,618 | 1.187523 | 1.185880 | 16 of 16 |
 | Reduced rosters | 6,886 | 1.222729 | 1.220413 | 14 of 16 |
 
-On [reduced rosters](development/subsettransfer.csv), correct health histories beat reassignment by 0.000298 in log loss, with a series interval of +0.000080 to +0.000529. Across all rosters the gain over reassignment was 0.000094. Most of the improvement over the reference remained with geometry and speed alone. Overall five-state player Brier fell from 0.616123 to 0.615665, improving 15 of 16 series. These groups overlap and share development series.
+On [reduced rosters](development/subsettransfer.csv), correct health histories beat reassignment by 0.000298 in log loss, with a series interval of +0.000080 to +0.000529. Across all rosters the gain over reassignment was 0.000094. Most of the improvement over the reference remained with geometry and speed alone. Overall five-state player Brier fell from 0.616123 to 0.615666, improving 15 of 16 series. These groups overlap and share development series.
 
 Run subsettransfer15.py --mixed to fit on [all training roster sizes](development/subsetmixed.csv). Mask subsets that include an already inactive player and scale features on active training slots only. Player log loss was 1.185901, very close to training on full rosters alone. Training only on reduced rosters scored 1.186083. The team count distribution is preserved throughout these tests.
 
 ### Does the same signal transfer to team outcomes?
 
 Run contextshift15.py to compare a 25% mixture with an adjustment that multiplies existing count-pair probabilities by the ratio of two assignment models and renormalizes within each total count. This tests the incremental contribution of geometry over speed and of health history over geometry. The [health mixture](development/contextshift.csv) improved direction Brier from 0.215606 to 0.215263 on 658 changes, yet worsened full-roster five-outcome Brier from 0.409846 to 0.410304. The ratio adjustment scored 0.409840 against 0.409841 after reassignment. The development evidence supports better individual probabilities. Keep the current team forecast and leave confirmation closed.
+
+### Which inputs explain the player result?
+
+Run subsettransfer15.py --ablate after the transfer study. Retrain the assignment model after omitting each input group. The original player forecast in the blend stays fixed. The direct-distance control computes the same nearest and average distances as the four route features using straight-line 3D separation. The route features use the navigation graph with a straight-line fallback when map matching is unreliable. Separate controls rotate all four route summaries together or all three speed summaries together among active teammates. The comparison script checks the original transfer scores before writing the [omission results](development/subsetomit.csv).
+
+| Assignment model input change | Player log loss | Series favoring the intact model |
+| --- | ---: | ---: |
+| All inputs retained | 1.185880 | — |
+| Omit speed | 1.185979 | 12 of 16 |
+| Reassign speed summaries | 1.185988 | 13 of 16 |
+| Omit speed and health history | 1.186026 | 11 of 16 |
+| Omit nearest opponent route distance | 1.187210 | 16 of 16 |
+| Substitute direct distances | 1.188183 | 15 of 16 |
+| Reassign route summaries | 1.188464 | 16 of 16 |
+| Omit all four route summaries | 1.188538 | 16 of 16 |
+
+Correct speed assignment improved log loss over the mean reassigned loss by 0.000108, with a descriptive series interval from 0.000042 to 0.000174. Route context had a larger effect. Inputs overlap, so the differences cannot be added together. The counts describe predictive performance, not independent replications.
