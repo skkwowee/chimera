@@ -1613,3 +1613,23 @@ In the [fixed-weight test](development/fixedmotion.csv) the mean absolute change
 
     python studies/chimera15/fixedmotion15.py --test
     python studies/chimera15/fixedmotion15.py
+
+### Are the swaps misleading because teammates occupy different positions?
+
+The [map-excluded replication](development/fixedmotionmaps.csv) reproduced every original probability exactly before the swaps. In quiet full-roster windows, rotating the active motion summaries on both sides changed winner estimates by 0.35 percentage points on average. Correct assignment scored 0.226609 Brier against 0.226546 averaged over rotations.
+
+We [ranked rotations](development/swapmatch.csv) using the current 3D location, nearest teammate distance and nearest opponent distance. Each window has two reciprocal pairs of rotations. We averaged losses within the lower and higher distance pairs separately. These are relative comparisons among available rotations. Even the closer option can move summaries between quite different positions. With map exclusions and ten players in quiet windows, the closer rotations scored 0.226509 and the farther ones 0.226583. Neither comparison gave reliable evidence that the model benefited from correct assignment.
+
+### Can a player-specific interaction help the network?
+
+For each active player, the network learns 32 geometry features and 32 motion features. We subtract the active side mean from each set, multiply corresponding entries, and add a learned projection of these products to that player's representation before attention. The underlying network still gets the original inputs. Controls rotate only the added motion representation, multiply the side means, omit centering or zero the new term. We checked player reordering, singleton teams, finite gradients and exact reproduction of the prior forecast with the zero term.
+
+Under [team exclusions](development/rolegate_winner.csv) the interaction worsened overall Brier by 0.000105 against zero. Under [team and map exclusions](development/rolegatemaps_winner.csv) it worsened by 0.000115. In quiet ten-player windows on excluded maps it gained 0.000231 over the rotated control but lost 0.000008 against zero. Both intervals include zero. We found no consistent advantage to adding this product.
+
+    python studies/chimera15/fixedmotion15.py --maps
+    python studies/chimera15/swapmatch15.py
+    python studies/chimera15/rolegate15.py --test
+    python studies/chimera15/rolegate15.py
+    python studies/chimera15/rolegate15.py --score
+    python studies/chimera15/rolegate15.py --maps
+    python studies/chimera15/rolegate15.py --maps --score
