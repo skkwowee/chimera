@@ -1066,3 +1066,16 @@ The [winner forecast](development/territorywin.csv) scored 0.152987 Brier with r
     python studies/chimera15/territory15.py
     python studies/chimera15/territorywin15.py
     python studies/chimera15/checkterritory15.py
+
+### Does access to likely objectives explain rotations?
+
+We extracted objective events from the 83 development and extra replays. For each fold we estimated two frequent regions from the training replays on that map, also excluding the replay being encoded. We chose the most densely supported navigation node within 450 units of observed locations and a second supported node over 900 route units away. These are estimated regions, with no guarantee that both distinct objectives are represented. Each replay is keyed by series and filename because two series shared a filename. [Coverage](development/arrival_coverage.csv) reached 10,411 of 12,396 evaluation windows. Missing regions yield zero added features.
+
+At each historical sample we measured the shortest and second-shortest distances by side, the second player's distance relative to the closest opponent and all ten individual distances. The two regions are ordered by current second-player distance on T. These comparisons describe potential arrival order, without estimating actual travel times or intent.
+
+The [quarter-weight blend](development/arrivalwin.csv) worsened winner Brier from 0.152640 to 0.153669. Repeating the current region features scored 0.153012. Using just the first arrival in place of the second scored 0.153874. For windows without a recent roster change, route history scored 0.172039 versus 0.170982 for the original model. The zero-feature network reproduced the previous territory control. Retain the existing winner forecast.
+
+    python studies/chimera15/objectives15.py
+    python studies/chimera15/arrival15.py
+    python studies/chimera15/arrivalwin15.py
+    python studies/chimera15/checkarrival15.py
