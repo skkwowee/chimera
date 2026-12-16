@@ -1126,3 +1126,21 @@ The [combined update](development/joinclock.csv) improved 16 of 16 series in eac
     python studies/chimera15/checkphasejoint15.py
     python studies/chimera15/clockgate15.py
     python studies/chimera15/joinclock15.py
+
+### Does the replay's current information state add anything to movement?
+
+We aligned four additional spectator replay fields to all ten player slots at the same 17 observations across 83 replays. We verified every slot's coordinates and health against the cached histories, then cleared fields for inactive players. The [coverage audit](development/observer_audit.csv) counts overlapping windows, not independent events. The replay's spotted flag was present at forecast time in 504 of 12,396 development windows and somewhere in 3,426 histories across 35 evaluation demos. Among positive player observations with a subsequent sample, only 23.4% remained positive half a second later. This is a recorded game state. It does not tell us which person noticed something, their beliefs, or what teammates communicated.
+
+In the [initial screen](development/observer.csv), adding current flagged-player counts by side to a logistic change model improved the quarter-weight blend by 0.000289 against the same model without those counts. That blend still trailed the clock-adjusted reference. We next kept the reference and applied only the fitted contribution of the new fields to its log odds. Each training fold controls for state, phase, routes, economy, motion and elapsed objective time. Separate classifiers estimate count change given continued play, direction given a change, and round winner. The combined update leaves round-ending probabilities fixed.
+
+The [current counts](development/markshift.csv) lowered development five-way Brier from 0.341822 to 0.340929, improving 14 of 16 series. The estimated gain was 0.000893, with a descriptive series interval from 0.000547 to 0.001264. Windows with no roster change during the previous eight seconds contributed 0.000660 under the original weights. Change alone gained 0.000768. Direction alone gained 0.000121 with an interval spanning zero. For round winner, Brier fell from 0.152640 to 0.152362. Fitting just the correction with the evaluated map also excluded gave 0.340898 for the endpoint and 0.152381 for winner. The underlying forecasts retain their original team exclusions.
+
+Using the same flag one second earlier gave only 0.000069 endpoint improvement. Pooling both sides into a single count gave 0.000780. Much of the predictive information therefore concerns whether the count is about to change. Better prediction here does not establish the value of a player's decision.
+
+    python studies/chimera15/observed15.py
+    python studies/chimera15/observer15.py
+    python studies/chimera15/markshift15.py
+
+[Timing and assignment controls](development/markaudit.csv) show the limits of this result. Using the flag half a second earlier gained only 0.000114. Shuffling predicted adjustments within each series and map worsened the endpoint by 0.000447. Swapping sides at evaluation preserved some endpoint gain but worsened winner Brier by 0.000402. Adding interactions with the flagged player's movement, route distance, health and flash duration gained 0.000744. Rotating the flag among active teammates gained 0.000878. This screen found no advantage from matching those interactions to the correct individual. The contemporaneous counts reduced log loss as well as Brier on both tasks. All tests reuse the development games.
+
+    python studies/chimera15/markaudit15.py
