@@ -1547,3 +1547,37 @@ We trained the same six-seed winner network with an extra penalty of four times 
     python studies/chimera15/checksteady15.py
     python studies/chimera15/revisionevents15.py
     python studies/chimera15/revisionfilter15.py
+
+### Does a penalty for large updates transfer?
+
+With map and team exclusions, the [stable-roster penalty](development/steadymaps_winner.csv) improved overall winner Brier from 0.168503 to 0.163120 across all sixteen series. Penalizing every linked pair scored 0.164939. On quiet full-roster windows the stable penalty improved Brier from 0.248591 to 0.240641. These are comparisons within one network family. The existing candidate at 0.152640 overall used different training restrictions. For the regularized network, [updates without observed events](development/steadymaps_events.csv) contributed just 0.000003 of the unchanged-roster improvement. [Half smoothing](development/steadymaps_filter.csv) until health, roster or objective change gained another 0.000475 overall with an interval spanning zero.
+
+### Can motion summaries help beyond current position?
+
+We trained each [input comparison](development/steadyspace_winner.csv) for two epochs with six seeds. The resources model keeps health, economy, clock, phase and nonspatial history. Static adds current 3D position, orientation, posture, route and player spacing. Moving also adds velocity, social interactions, recent activity and cumulative movement using one recurrent step. Long uses all 17 steps. We perturbed prior positions to check static inputs and current positions and routes to check resource inputs.
+
+| Inputs | Overall winner Brier | Quiet ten-player Brier |
+| --- | ---: | ---: |
+| Resources | 0.157088 | 0.225835 |
+| Static | 0.155547 | 0.226838 |
+| Moving | 0.154827 | 0.224992 |
+| Long | 0.155212 | 0.225660 |
+| Existing candidate | 0.152640 | 0.225233 |
+
+Moving beat static by 0.001846 in quiet windows, with a descriptive series interval of 0.000073 to 0.003834. It also beat the same inputs without the penalty by 0.001615. Several channels changed together. The comparison does not establish whether associating particular histories with individual players matters. The overall candidate remains ahead.
+
+### When is a quiet position worth updating?
+
+The [motion audit](development/revisionmotion.csv) partitions intervals without roster, health or objective changes or a sampled spotted flag. It counts players displaced at least 400 units in 3D over five seconds. It marks a side as moving together when at least two qualify and their summed vector has at least 80% of the sum of their individual lengths. We checked invariance to reordering players within each side. Among ten active players the estimated contributions for all four combinations of team alignment have intervals spanning zero.
+
+With reduced rosters and no qualifying movers, the candidate's update worsened Brier by 0.003798 within 528 windows using weights inherited from the reduced group. [Holding the prior forecast](development/holdmotion.csv) only there improved overall Brier from 0.152640 to 0.152569. Carrying it forward recursively scored 0.152538. The single-step gain fell to 0.000008 in the corresponding 377 ten-player windows. In [2,000 random controls](development/holdrandom.csv) matching counts by series, roster size, objective and 20-second clock bin, 7.4% of draws equaled or beat the candidate's single-step gain. We explored multiple cutoffs and groups on these rounds. This is exploratory evidence for selective smoothing, insufficient for a model change.
+
+    python studies/chimera15/steady15.py --maps
+    python studies/chimera15/checksteady15.py --maps
+    python studies/chimera15/revisionevents15.py --maps
+    python studies/chimera15/revisionfilter15.py --maps
+    python studies/chimera15/steadyspace15.py --test
+    python studies/chimera15/steadyspace15.py
+    python studies/chimera15/checksteady15.py --space
+    python studies/chimera15/revisionmotion15.py
+    python studies/chimera15/holdmotion15.py

@@ -10,7 +10,7 @@ from steady15 import MODES, SEEDS
 from swing15 import DEST, load_forecasts, weights
 
 
-def main(transfer, test):
+def main(transfer, test, space=False):
     from features14 import development
 
     dev, _, models = load_forecasts()
@@ -19,9 +19,16 @@ def main(transfer, test):
     prev, groups = windows(dev, h)
     base = models["candidate"]["win"][:, 1]
     y = dev.win.to_numpy()
-    prefix = "steadymaps" if transfer else "steady"
+    prefix = ("steadyspace" if space else "steady") + ("maps" if transfer else "")
+    if space:
+        from steadyspace15 import MODES as modes
+
+        controls = [(k, "moving") for k in modes if k != "moving"] + [("resources", "static")]
+    else:
+        modes = MODES
+        controls = [(k, v) for k in ("plain", "repeat", "every") for v in ("stable", "quiet")]
     preds = {"candidate": base}
-    for name in MODES:
+    for name in modes:
         z = np.tile(base, (len(SEEDS), 1)) if test else np.load(DEST / f"{prefix}-{name}.npy")
         assert z.shape == (len(SEEDS), n) and z.min() >= 0 and z.max() <= 1
         preds[name] = z.mean(0)
@@ -30,9 +37,7 @@ def main(transfer, test):
     for group, mask in {"all": np.ones(n, bool), **groups}.items():
         frame = dev[mask]
         wt = weights(frame)
-        for ctrl, key in [("candidate", k) for k in preds if k != "candidate"] + [
-            (k, v) for k in ("plain", "repeat", "every") for v in ("stable", "quiet")
-        ]:
+        for ctrl, key in [("candidate", k) for k in preds if k != "candidate"] + controls:
             q = preds[key]
             a = (preds[ctrl][mask] - y[mask]) ** 2
             b = (q[mask] - y[mask]) ** 2
@@ -60,4 +65,4 @@ def main(transfer, test):
 
 
 if __name__ == "__main__":
-    main("--maps" in sys.argv, "--test" in sys.argv)
+    main("--maps" in sys.argv, "--test" in sys.argv, "--space" in sys.argv)

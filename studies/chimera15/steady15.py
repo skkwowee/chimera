@@ -21,7 +21,7 @@ def objective(scores, t, w, mask, mode):
     return ((point + (0 if mode == "plain" else 4) * extra) * w).mean()
 
 
-def main(transfer, test):
+def main(transfer, test, view=None, modes=MODES):
     from coordinate14 import no_map
     from features14 import development
 
@@ -50,7 +50,7 @@ def main(transfer, test):
     if test:
         s = torch.tensor([1.0, -1.0, 1.0, 1.0], requires_grad=True)
         y = torch.ones(2)
-        for mode in MODES:
+        for mode in modes:
             cost = objective(s, y, y, y, mode)
             base = F.binary_cross_entropy_with_logits(s[:2], y)
             penalty = 2 * (s[1].sigmoid() - s[3].sigmoid()).square()
@@ -66,19 +66,20 @@ def main(transfer, test):
     y = torch.tensor(d.win.to_numpy(copy=True), device="cuda", dtype=torch.float32)
     w = torch.tensor(round_weights(d), device="cuda", dtype=torch.float32)
     link = torch.tensor(prior, device="cuda")
-    prefix = "steadymaps" if transfer else "steady"
-    for mode in MODES:
-        mask = torch.tensor(masks[mode], device="cuda")
+    prefix = ("steady" if view is None else "steadyspace") + ("maps" if transfer else "")
+    for mode in modes:
+        inputs = original if view is None else view(original, mode)
+        mask = torch.tensor(masks[mode if view is None else "stable"], device="cuda")
         pred = np.full((len(SEEDS), n), np.nan)
         for f, name, tr, te in splits:
-            c, x, alive = prepare(original, tr, "all")
+            c, x, alive = prepare(inputs, tr, "all")
             train = torch.tensor(tr.copy(), device="cuda")
             evaluation = torch.tensor(te.copy(), device="cuda")
             for j, seed in enumerate(SEEDS):
                 torch.manual_seed(seed)
                 model = Change(76, 55, 17, True).cuda()
                 opt = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=0.03)
-                for _epoch in range(6):
+                for _epoch in range(6 if view is None else 2):
                     for b in train[torch.randperm(len(train), device="cuda")].split(256):
                         ix = torch.cat([b, b if mode == "repeat" else link[b]])
                         scores = model(c[ix], x[ix], alive[ix])
