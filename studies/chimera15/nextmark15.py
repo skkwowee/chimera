@@ -34,19 +34,20 @@ def labels(a, idx, active):
     return target
 
 
-def run():
+def run(prefix="nextmark", modes=MODES, target_fn=None, transfer=False):
     dev, _, _ = load_forecasts()
     runs = (*SEEDS, *FRESH)
-    a = np.load(DEST / "observed_local.npy", mmap_mode="r")
+    if target_fn is None:
+        a = np.load(DEST / "observed_local.npy", mmap_mode="r")
     saved = {}
-    for mode in MODES:
+    for mode in modes:
         pred = np.full((len(runs), len(dev), 10), np.nan, np.float32)
 
         def views(d, h, r, idx, inputs, t, states, mode):
-            lab = labels(a, idx, h[:, -1, :, 5] > 0)
+            lab = labels(a, idx, h[:, -1, :, 5] > 0) if target_fn is None else target_fn(h, idx)
             if mode.endswith("peer"):
                 lab = shuffled(lab)
-            saved["target"] = torch.tensor(lab[:, :, int(mode.startswith("five"))], device=t.device)
+            saved["target"] = torch.tensor(lab[:, :, int(mode.startswith(("five", "arrival")))], device=t.device)
             return inputs, t, states, None
 
         def objective(inputs, h, r, mode):
@@ -68,9 +69,18 @@ def run():
                 model(*(v[b] for v in inputs))
                 pred[i, b.cpu().numpy()] = model.mark.sigmoid().cpu().numpy()
 
-        main("nextmark", (mode,), runs, extra=objective, training_views=views, factory=Mark, after_fit=save)
+        main(
+            prefix,
+            (mode,),
+            runs,
+            extra=objective,
+            training_views=views,
+            factory=Mark,
+            after_fit=save,
+            map_transform=(lambda inputs, mode: inputs) if transfer else None,
+        )
         assert np.isfinite(pred).all()
-        np.save(DEST / f"nextmark-aux-{mode}.npy", pred)
+        np.save(DEST / f"{prefix}-aux-{mode}.npy", pred)
 
 
 if __name__ == "__main__":

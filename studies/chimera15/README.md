@@ -1289,3 +1289,30 @@ On 4,734 continuing windows the trio features reduced five-second change Brier f
 
     python studies/chimera15/centroid15.py
     python studies/chimera15/pack15.py
+
+### Can auxiliary supervision distinguish teammates who give up space?
+
+We added a per-player head to the six-seed scene model. It predicts whether an active player will still be active five seconds later, move at least 400 units and have a teammate within 400 units of the original location. The stricter arrival task also requires the teammate to have started outside the radius. The control randomly assigns the two auxiliary labels together among active teammates in training. The original player state targets remain intact. Future positions supply training labels and scoring targets only.
+
+In the [player comparison](development/succession_player.csv), takeover Brier fell from 0.064771 to 0.062494 across 93,610 forecasts. Among pairs with different outcomes, the model ranked the correct player higher 74.49% of the time against 67.36% for shuffled labels. Among 1,954 pairs matched to within 150 units of nearest opposing route length and 50 units of recent one-second displacement, accuracy was 63.25% against 59.54%. These scores weight pairs within each window and then balance rounds and series. They measure which player's position will be occupied, without identifying the arriving teammate.
+
+The [team forecast](development/succession_team.csv) did not improve overall. The takeover model scored 0.342318 versus 0.342211 selected and 0.342310 with shuffled labels. With all ten active the gain over the selected forecast was 0.000026 and reversed sign between seed blocks. This is an auxiliary prediction result on development games.
+
+    python studies/chimera15/checksuccession15.py --test
+    python studies/chimera15/succession15.py
+    python studies/chimera15/checksuccession15.py
+
+### Do earlier rounds change the meaning of a formation?
+
+Following [siuhy's discussion of changing pace](literature.md), we compared five samples of each team's path over eight seconds with earlier rounds in the same replay, regulation half and clock second. Both snapshots must have all ten active. Of 12,396 development windows, 3,417 had at least one such earlier round. Tests reverse the input row order and drop later rounds to verify that earlier summaries remain unchanged. No prior outcome labels enter these features.
+
+The [first comparison](development/repetition.csv) measures 3D path distance using minimum-cost assignment within a team, matching sorted player slots or shifting the old slots by one. It summarizes the latest available comparison, the mean and the minimum. The logistic controls include the number of earlier matches, route, phase, economy and movement. In 2,743 quiet eligible windows, same-slot history reduced binary change Brier from 0.162877 to 0.162155, but shifted slots scored 0.162070. There was little evidence for predicting direction or the eventual winner.
+
+We then [updated the five-outcome forecast](development/repeatimpact.csv) by the difference in change log odds between two fold-fitted models with and without earlier paths. This preserves the forecast of direction and round endings. Across all windows, minimum-cost matching improved Brier from 0.340481 to 0.340377. Comparing all 25 possible current and earlier player pairs per side scored 0.340395. With the evaluation map excluded from both correction fits, the all-pairs version scored 0.340228 and improved on 13 of 16 series and all eight maps. The fresh seed block moved from 0.340656 to 0.340399. Both use the same games. Only the correction fits exclude the evaluated map and earlier rounds from that replay remain available as inputs. These exploratory comparisons cannot establish that a team recognized its opponent's plan.
+
+    python studies/chimera15/repetition15.py
+    python studies/chimera15/repeatimpact15.py
+
+The [timing controls](development/repeattime.csv) independently reproduce the all-pairs distances. In the map-excluded correction, reversing each earlier trajectory scored 0.340285 and holding its last position fixed scored 0.340265. Comparing with the earliest available eight-second history of those same earlier rounds scored 0.340225, essentially tying the clock-matched result. Across the replay pool three rounds lacked a window at second ten, so we used the earliest recorded window for each round. This control still uses the same qualifying earlier rounds. Using only the first positions in the current history scored 0.340509. The earlier paths may provide a useful map-relative reference for movement, even without matching the exact second. These results give little reason to credit individual player identity or a deliberate change of pace.
+
+    python studies/chimera15/repeattime15.py

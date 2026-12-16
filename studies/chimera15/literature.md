@@ -326,3 +326,7 @@ In [SunPayus's interview](https://www.hltv.org/news/46025/sunpayus-opens-up-abou
 ### How much detail does a team trajectory need?
 
 [Yamada's 2025 study](https://doi.org/10.57518/digrajprocsummer.2025.0_79) clustered team movements using time-indexed centroids. [HLTV's explanation of defaults](https://www.hltv.org/news/38480/how-to-watch-counter-strike) describes a group moving together while other players retain space elsewhere. A team average could miss this division of work. We tested whether separating the closest trio from its two teammates adds anything beyond a random trio and ordinary travel distance. We infer the trio from geometry because the replays lack role annotations.
+
+### What has the other team seen in previous rounds?
+
+In [HLTV's analysis of GamerLegion versus Heroic on Mirage](https://www.hltv.org/news/36573/meta-monday-siuhys-confidence-calls-on-mirage-that-broke-heroics-back), siuhy explains how two previous rounds influenced his thinking about whether to repeat a call or change pace. [Rating Player Actions in Soccer](https://pmc.ncbi.nlm.nih.gov/articles/PMC8319236/) separates movement prediction from outcome prediction. A testable replay question is whether deviations from earlier paths in the same half help predict an advantage change and which side benefits. A spectator can compare all ten paths. Each side has only partial information, so this experiment cannot measure what the opponent actually expected.
