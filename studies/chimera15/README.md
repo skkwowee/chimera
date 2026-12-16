@@ -2082,3 +2082,21 @@ Summing probabilities gives an expected number of exits without assuming indepen
     python studies/chimera15/exitcurve15.py --maps
     python studies/chimera15/exitcurve15.py --maps --score
     python studies/chimera15/checkexitcurve15.py
+
+### What distinguishes teammates at thirty seconds?
+
+Subtract each side's mean exit indicator from its five individual outcomes. Train trees on these deviations for quiet five-versus-five observations, then center the predictions in the same way. The score is within-team MSE. Its improvement over predicting zero for everyone equals the reduction in player Brier from assigning individual probabilities instead of pooling the same predictions. We verified this identity against the neural results on both samples and splits.
+
+| First quiet visit | Team folds | Map exclusions |
+|---|---:|---:|
+| Zero deviation | 0.083433 | 0.083433 |
+| Player resources, side and clock | 0.083426 | 0.083425 |
+| Also earlier rounds in this half | 0.083332 | 0.083368 |
+| Also current route distances | 0.078792 | 0.079155 |
+| Also displacement and movement state | 0.078798 | 0.079102 |
+| Also five-second distance changes | 0.078837 | 0.079061 |
+| Neural exit curves | 0.078576 | 0.079028 |
+
+Earlier-round features summarize availability, spacing and movement through second 30 for each sorted roster slot in previous rounds of the same regulation half. These are proxies for habitual behavior and default to zero when unavailable. Current nearest and mean distances to both teams improved map MSE over that history by 0.004213 (interval 0.002537 to 0.006221). Updating five-second-old spacing and movement improved it by 0.002693. Adding movement summaries to current spacing had an interval spanning zero. The model appears to distinguish teammates mainly by where they are relative to both teams. This is a limited test of how they got there.
+
+    python studies/chimera15/withinteam15.py
