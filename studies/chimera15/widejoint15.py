@@ -39,7 +39,7 @@ def cost(model, b, t, w, mode):
     return (0 if mode == "none" else 0.5) * (w * ce).mean()
 
 
-def train(transfer, test, modes=MODES, factory=Wide, study="widejoint"):
+def train(transfer, test, modes=MODES, factory=Wide, study="widejoint", audit=None):
     from features14 import development
 
     d, h, r, _ = development()
@@ -74,6 +74,8 @@ def train(transfer, test, modes=MODES, factory=Wide, study="widejoint"):
 
     @torch.no_grad()
     def save(model, c, x, alive, te, j):
+        if audit is not None:
+            audit(model, c, x, alive, te, j)
         if model.mode == "none":
             return
         if model.mode not in out:

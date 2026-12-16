@@ -16,6 +16,10 @@ We studied 571 rounds at their first eligible quiet visit. All ten players were 
 
 The main evaluation lesson is that [dividing each round's weight across all its quiet windows](development/landmark.csv) depends on future duration. A promising calibration change reversed at first visits and every fixed clock tested. Results below are exploratory. The same 16 series were reused across many comparisons, and intervals do not adjust for model selection. Validation and independent confirmation remain unopened.
 
+A [matched assignment test](development/gapmatch.csv) found a small winner gain in the tree model when weighting all quiet observations equally. The gain was uncertain at first visits, and [the neural correction](development/poolaudit.csv) did worse than disabling it on quiet observations with maps excluded. These results do not justify individual credit for winning.
+
+Run `python studies/chimera15/checkoverview15.py` to verify this table and the clock and switch comparisons from the published aggregates alone.
+
 ## What the ten-player experiments established
 
 **The model improved its forecasts for individual players. The team forecast stays unchanged.** Across 11,618 linked development windows, [player log loss](development/subsettransfer.csv) fell from 1.187523 to 1.185880, an improvement of about 0.14% across all 16 series. The model estimates which combinations of players become inactive while preserving the existing probabilities of the teams' future counts. Those probabilities determine who gains an advantage.
@@ -2237,3 +2241,25 @@ Across 12,396 observations the adjustment changed winner Brier from 0.156498 to 
     python studies/chimera15/widepool15.py --maps
     python studies/chimera15/widepool15.py --maps --score
     python studies/chimera15/checkwidejoint15.py --pool
+
+### Does the assignment matter when the replacement is similar?
+
+For each team and observation, search all 44 ways to reassign the five probabilities while moving every weight to a different player. Choose the assignment minimizing the summed distances between recipients and original players in resource and spacing features. Train the winner and count trees again with those features. The [other controls](development/gapmatch.csv) match each feature family separately or weight players using current spacing.
+
+Across all quiet visits on excluded maps, assignment to the intended players scored 0.239378 winner Brier versus 0.242824 for the closest joint match. The gain was positive in 14 of 16 series and the paired interval was 0.000408 to 0.006934. At first quiet visits the corresponding gain was 0.002223 with an interval from −0.000537 to 0.004830. For thirty-second count difference across all quiet visits the intended assignment lost 0.001013 MSE.
+
+The [timing check](development/gapsensitivity.csv) also takes the first eligible observation at or after 30, 45 and 60 seconds. The subsets overlap. In the 242 rounds eligible from 45 seconds, the map-excluded gain over matched assignments was 0.008806 and remained positive when omitting each series or map from scoring. Yet the resulting score of 0.249756 barely improved over always predicting 0.5, which scores 0.25. The neural model scored 0.228353 on those same observations. A model can beat its own controls while still trailing a stronger forecast.
+
+    python studies/chimera15/gapmatch15.py
+    python studies/chimera15/gapsensitivity15.py
+
+### Does the fitted neural correction rely on the right players?
+
+Reproduce the six-seed network and intervene only on its final separation calculation, with all model parameters fixed. Test removing the correction, exchanging the two time horizons and rotating probabilities separately within each side. For each family, average the losses of the assignments. The original predictions match the previous run within 0.00001. [The audit](development/poolaudit.csv) includes the mean absolute change in winner probability.
+
+On all quiet observations with maps excluded, rotating both sides changed probabilities by 2.33 percentage points on average. The original assignment scored 0.224349 Brier, compared with 0.221794 averaged over the 16 two-sided rotations and 0.222088 with the correction disabled. The first-visit difference against the two-sided rotations was uncertain. These weights influence the prediction, but their influence did not reliably improve accuracy. These interventions change the fitted network's calculation and cannot reveal what would have happened if players had moved differently.
+
+    python studies/chimera15/poolaudit15.py --test --maps
+    python studies/chimera15/poolaudit15.py
+    python studies/chimera15/poolaudit15.py --maps
+    python studies/chimera15/poolaudit15.py --compare

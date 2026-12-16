@@ -1,4 +1,5 @@
 """Repeat the ten-second velocity assignment contrast with six new seeds."""
+
 import sys
 
 from partner15 import run
