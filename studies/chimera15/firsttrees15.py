@@ -99,22 +99,26 @@ def fit(d, h, r, t, n, prev, ablate=False):
             np.save(DEST / f"firstout{suffix}-local-{key}tree.npy", v)
 
 
-def score(dev, h, groups, t, neural, ablate=False):
+def score(dev, h, groups, t, neural=False, ablate=False, custom=None, report=None):
     live = h[: len(dev), -1, :, 5] > 0
     known = t.sum(1) > 0
     event = known & (t[:, 10] == 0)
     side = t[:, :10].reshape(-1, 2, 5).sum(2)
     rows = []
     for suffix in ("", "maps"):
-        keys = ["statetree", "directtree", "routetree"]
-        comparisons = [("statetree", "directtree"), ("directtree", "routetree"), ("statetree", "routetree")]
-        if ablate:
-            keys += ["presenttree", "matetree", "rivaltree", "minimumtree"]
-            comparisons = [(k, "routetree") for k in keys[3:]] + [("directtree", k) for k in keys[3:]]
-        if neural:
-            keys += ["moving", "direct", "side"]
-            comparisons = [("side", "moving"), ("direct", "moving"), ("routetree", "moving")]
-        pred = {k: np.load(DEST / f"firstout{suffix}-local-{k}.npy").astype(float) for k in keys}
+        if custom is not None:
+            assert report and not (neural or ablate)
+            pred, comparisons = custom(suffix)
+        else:
+            keys = ["statetree", "directtree", "routetree"]
+            comparisons = [("statetree", "directtree"), ("directtree", "routetree"), ("statetree", "routetree")]
+            if ablate:
+                keys += ["presenttree", "matetree", "rivaltree", "minimumtree"]
+                comparisons = [(k, "routetree") for k in keys[3:]] + [("directtree", k) for k in keys[3:]]
+            if neural:
+                keys += ["moving", "direct", "side"]
+                comparisons = [("side", "moving"), ("direct", "moving"), ("routetree", "moving")]
+            pred = {k: np.load(DEST / f"firstout{suffix}-local-{k}.npy").astype(float) for k in keys}
         for p in pred.values():
             np.testing.assert_allclose(p[known].sum(1), 1, atol=1e-6)
             assert (p[:, :10][~live] == 0).all()
@@ -158,7 +162,10 @@ def score(dev, h, groups, t, neural, ablate=False):
                         )
                     )
     table = pd.DataFrame(rows)
-    table.to_csv(DEST / ("firstablate.csv" if ablate else "firstout.csv" if neural else "firsttrees.csv"), index=False)
+    table.to_csv(
+        DEST / (report or ("firstablate.csv" if ablate else "firstout.csv" if neural else "firsttrees.csv")),
+        index=False,
+    )
     print(table.query("group=='quiet' and split=='maps'").round(6).to_string(index=False))
 
 

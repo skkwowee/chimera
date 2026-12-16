@@ -1873,3 +1873,15 @@ For the [winner check](development/firstvalue.csv), we subtracted predicted firs
     python studies/chimera15/firsttrees15.py --fit --ablate
     python studies/chimera15/firstbase15.py
     python studies/chimera15/firstvalue15.py
+
+### Does player identity carry over to the side forecast?
+
+The [joint neural model](development/firstout.csv) assigns one probability to each active player and another to no change. The side control preserves the correct side and timing labels while distributing the player target uniformly across active teammates. On quiet held-map windows, real identities reduced within-side Brier from 0.735148 to 0.641785. The side score worsened from 0.231113 to 0.232886. The [winner model](development/firstoutmaps_winner.csv) scored 0.156172 versus 0.156293 with side supervision and 0.156208 with 3D inputs. Neither difference reliably separates the models. The [neural adjustment](development/firstvaluenet.csv) using the change from direct to route forecasts worsened quiet candidate Brier by 0.000017 under map exclusion.
+
+We then trained [separate trees](development/firstfactor.csv) to estimate whether a roster change occurs and which side it affects, using side summaries of player state, motion and distance. On held maps the quiet event score improved from 0.207692 to 0.204957 compared with adding the individual probabilities. The side score went from 0.228848 to 0.223572. Both intervals span zero. Linking each player's current opposing proximity with their own motion and teammate support scored 0.222406 for side, almost identical to 0.222355 when rotating the proximity values among teammates. The separate event model still averaged only 34.91% against a weighted event rate of 44.62%.
+
+    python studies/chimera15/firstout15.py --maps
+    python studies/chimera15/firstout15.py --maps --score
+    python studies/chimera15/firsttrees15.py --neural
+    python studies/chimera15/firstvalue15.py --neural
+    python studies/chimera15/firstfactor15.py

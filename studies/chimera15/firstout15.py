@@ -50,7 +50,7 @@ class First(Messages):
         return super().readout(c, z, valid)
 
 
-def train(transfer, test):
+def train(transfer, test, factory=First, study="firstout"):
     from features14 import development
 
     d, h, r, _ = development()
@@ -66,7 +66,7 @@ def train(transfer, test):
         a = torch.rand(8, 10) > 0.3
         c = torch.randn(8, 55)
         g = torch.rand(8, 3, 10, 10)
-        net = First("moving").eval()
+        net = factory("moving").eval()
         y = net(*augment((c, x, a), "moving", g))
         scores = net.logits
         torch.testing.assert_close(
@@ -98,8 +98,8 @@ def train(transfer, test):
             model(c[b], x[b], alive[b])
             v[b.cpu().numpy()] += model.logits.softmax(1).cpu().numpy() / len(FRESH)
 
-    main(transfer, test, view, MODES, study="firstout", seeds=FRESH, after_fit=save, factory=First, auxiliary=objective)
-    prefix = "firstoutmaps" if transfer else "firstout"
+    main(transfer, test, view, MODES, study=study, seeds=FRESH, after_fit=save, factory=factory, auxiliary=objective)
+    prefix = study + ("maps" if transfer else "")
     for name, v in out.items():
         np.testing.assert_allclose(v.sum(1), 1, atol=1e-6)
         assert (v[:, :10][h[: len(dev), -1, :, 5] <= 0] == 0).all()
