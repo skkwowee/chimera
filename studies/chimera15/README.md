@@ -1687,3 +1687,24 @@ We then replaced the historical distance channels of the network with projection
     python studies/chimera15/pairproject15.py --score
     python studies/chimera15/pairproject15.py --maps
     python studies/chimera15/pairproject15.py --maps --score
+
+### When does relative facing help?
+
+We exchanged the two threshold flags for the two-second projection for relative facing now and one second ago. Both use the focal player's current location. This keeps network width fixed. Across all eligible pairs, [team](development/pairlook_pairs.csv) Brier reached 0.443394 for teammates and 0.438410 for opponents. [Map](development/pairlookmaps_pairs.csv) scores were 0.459866 and 0.452432.
+
+The [paired comparison](development/pairturn.csv) divides each moving player's last second by net horizontal displacement. Below 40 units counts as slow. Otherwise aligned means a cosine of at least 0.7 between displacement and current view direction. Across includes all other directions, including backward motion. Each slice uses eligible scenes and its own weights.
+
+| Quiet teammate movement, still active at five seconds | Team Brier reduction | Map Brier reduction |
+|---|---:|---:|
+| Slow | 0.001746 | 0.001178 |
+| Aligned | 0.011690 | 0.008895 |
+| Across | 0.003631 | 0.002741 |
+
+The largest absolute gain came when players were looking along their recent movement. Slow players also showed a gain in all 16 series on both splits. These slices have different baseline difficulty. They do not isolate intent. The [team winner](development/pairlook_winner.csv) gain was only 0.000047 and the [map winner](development/pairlookmaps_winner.csv) gain was 0.000050. Both series intervals include zero. See also the [team](development/pairlook_prior.csv) and [map](development/pairlookmaps_prior.csv) frequency controls.
+
+    python studies/chimera15/pairlook15.py --test
+    python studies/chimera15/pairlook15.py
+    python studies/chimera15/pairlook15.py --score
+    python studies/chimera15/pairlook15.py --maps
+    python studies/chimera15/pairlook15.py --maps --score
+    python studies/chimera15/pairturn15.py
