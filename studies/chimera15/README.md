@@ -2061,3 +2061,24 @@ Fit one tree on all quiet training windows for the probability of unequal counts
 At first visits this improved on a single regression in all six split and horizon combinations, but only the ten-second team interval excluded zero. With maps excluded, thirty-second lead MSE was 0.112529 against 0.112631 for single regression and 0.124441 for always predicting level. Holding the imbalance model fixed, giving the direction model only clock, economy and first-visit status yielded 0.113218. The difference from full context ranged from −0.001990 to 0.003319 in the paired series interval. This simple control also beat full context at ten and twenty seconds on both splits. We still lack evidence that current player spacing reliably identifies who benefits beyond those controls.
 
     python studies/chimera15/leadfactor15.py
+
+### Can the network distinguish the five teammates?
+
+Add a shared four-category output for each active player, predicting an exit within ten seconds, in the next two ten-second intervals, or no exit by thirty seconds. Fit together with the winner loss using uniform window weights. Compare individual labels with team-average labels that preserve the exact team totals. At evaluation, pooling the fitted probabilities across each side also preserves the predicted team totals, so this comparison isolates assignment within each team.
+
+| First quiet visit, map exclusions | Pooled | Team labels | Individual, direct 3D | Individual, routes |
+|---|---:|---:|---:|---:|
+| 10 s player Brier | 0.038713 | 0.038295 | 0.038297 | 0.037956 |
+| 20 s player Brier | 0.103235 | 0.102220 | 0.101520 | 0.100828 |
+| 30 s player Brier | 0.148059 | 0.145720 | 0.144749 | 0.143654 |
+
+At thirty seconds, assigning probabilities to individuals beat pooling in 14 of 16 series with maps excluded (gain 0.004405, paired interval 0.002829 to 0.006137) and 15 of 16 on team folds. This shows the model distinguishes teammates. It does not establish that any individual move was beneficial.
+
+Summing probabilities gives an expected number of exits without assuming independent events. The net and total rows report count MSE. For the thirty-second difference between teams, routes worsened map MSE from 2.578252 to 2.584864 relative to direct 3D. Across all windows, winner Brier with the extra loss versus without was 0.156156 versus 0.155805 on teams and 0.156784 versus 0.156767 on map exclusions.
+
+    python studies/chimera15/exitcurve15.py --test --maps
+    python studies/chimera15/exitcurve15.py
+    python studies/chimera15/exitcurve15.py --score
+    python studies/chimera15/exitcurve15.py --maps
+    python studies/chimera15/exitcurve15.py --maps --score
+    python studies/chimera15/checkexitcurve15.py
