@@ -1271,3 +1271,21 @@ We reproduced the six-seed response forecast and [changed the inputs at scoring 
 
     python studies/chimera15/cuefixed15.py
     PYTHONPATH=studies/chimera15 python -c 'from checkduration15 import main; from cuefixed15 import MODES; import cuelocal15; main("fixedcue", ("response",*MODES), [(k,"response") for k in MODES]); cuelocal15.main("fixedcue")'
+
+### Do fixed-weight cue effects survive map exclusion?
+
+The [map-excluded change component](development/fixedtransfer_team.csv) retained most of the useful information through each player's own history. Keeping only instantaneous flags cost 0.000226 five-outcome Brier. Keeping personal memory and removing the four group channels cost 0.000010. Rotating the historical cues among teammates cost 0.000249 on ten-player windows, but [only 0.000033](development/fixedtransfer_local.csv) came from windows with nonzero delayed group features. The remaining components retain the original folds.
+
+    python studies/chimera15/cuefixed15.py --maps
+    PYTHONPATH=studies/chimera15 python -c 'from checkduration15 import main; from cuefixed15 import MODES; import cuelocal15; main("fixedtransfer", ("response",*MODES), [(k,"response") for k in MODES]); cuelocal15.main("fixedtransfer")'
+
+### Do team movement patterns carry extra information?
+
+The [trajectory clusters](development/centroid.csv) summarize the players active at prediction time at five observations two seconds apart. Each observation includes team separation, mean and maximum distance from each team's center and displacement of each center from its current position. We standardized features and fitted twelve clusters within each training fold. Adding cluster membership to a phase, economy and clock model worsened winner Brier by 0.000385 across all windows and by 0.001244 with map exclusion. Permuting just the three intermediate observations yielded similar scores.
+
+For the [trio comparison](development/pack.csv), we chose each side's three players with the shortest mean triangle perimeter over those five observations. We tracked separation between groups, their movement, the distances of the other two players and how much those players stayed in place as the group moved. The endpoint-only control retained the same trio selection. All logistic models included phase, economy, objective state and current route summaries. We restricted fitting and scoring to full rosters. Only the new components exclude the evaluation map in the transfer rows.
+
+On 4,734 continuing windows the trio features reduced five-second change Brier from 0.191638 to 0.181360. Most of that gain also appeared with a random trio (0.181484). Minimum, average and maximum displacement for each side scored 0.179844 and the selected change forecast scored 0.178873. Travel distance also beat the trio on excluded maps. On eventual winner prediction, the trio worsened Brier by 0.000808 against the state control. This provides evidence for the importance of recent movement when anticipating a change, with little support for attributing the gain to specific group roles.
+
+    python studies/chimera15/centroid15.py
+    python studies/chimera15/pack15.py

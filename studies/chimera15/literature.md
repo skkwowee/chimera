@@ -322,3 +322,7 @@ The [2024 DiGRA Japan frame study](https://www.jstage.jst.go.jp/article/digrajpr
 ### Separate a role from the value of the outcome
 
 In [SunPayus's interview](https://www.hltv.org/news/46025/sunpayus-opens-up-about-early-struggles-in-cs2-what-didnt-work-in-g2-and-signing-with-fut), he discusses individual statistics in light of assigned roles. [Xenopoulos et al.](https://arxiv.org/abs/2011.01324) assess player actions through estimated changes in the chance of winning. We can test the two ideas separately. First forecast whether a teammate will occupy the position a player leaves. Then ask whether an observed exchange of positions changes what we can predict about the winner. An exchange may reflect routine movement through the map.
+
+### How much detail does a team trajectory need?
+
+[Yamada's 2025 study](https://doi.org/10.57518/digrajprocsummer.2025.0_79) clustered team movements using time-indexed centroids. [HLTV's explanation of defaults](https://www.hltv.org/news/38480/how-to-watch-counter-strike) describes a group moving together while other players retain space elsewhere. A team average could miss this division of work. We tested whether separating the closest trio from its two teammates adds anything beyond a random trio and ordinary travel distance. We infer the trio from geometry because the replays lack role annotations.
