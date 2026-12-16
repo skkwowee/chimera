@@ -1161,3 +1161,25 @@ We applied the existing route adjustment to conditional change, retained the lea
 Under original weights, windows with no roster change in the preceding eight seconds contributed 0.001173 of the initial 0.001473 gain. Full rosters contributed 0.000539 and overlap that subset. Route history added 0.000191 beyond time and current flags, and the current flags added 0.000879 beyond time and route history. The combined model is exploratory. None of these comparisons establishes why a particular decision was valuable, and the route adjustment still lacks evidence of transfer to new maps.
 
     python studies/chimera15/stackmark15.py
+
+### Does the last second contain more than the current observation?
+
+We resampled the final second at 8 Hz in the 83 listed replays. Coordinates, health, yaw, pitch and four replay fields agree with the original three observations at shared timestamps. Missing intermediate player samples use the preceding observation only. Across all windows, 40 player samples in four windows needed this substitution. The [evaluation audit](development/densemarks_audit.csv) found 20 in two windows. Denser sampling detected a spotted flag in 1,094 development windows, only 24 more than three observations did.
+
+In the [timing comparison](development/densemarks.csv), the best exploratory endpoint update kept the current count by side and the averages of the preceding four and earlier four samples. Relative to current counts alone it gained 0.000237, with essentially the same result excluding the two affected windows. The round-winner score worsened by 0.000037. Attaching movement to the flagged player failed to beat assigning it to another active teammate.
+
+We then added the two half-second averages to the [clock, route and current-count model](development/recentmark.csv). Updating only direction reduced overall Brier from 0.340738 to **0.340481** in the initial block and from 0.340913 to 0.340656 in the fresh block. Both improved on 12 series and eight maps. Updating change alone slightly worsened both blocks. When only the flag coefficients excluded the evaluated map, the direction improvement was 0.000259 in the initial block. Neither the other forecast components nor the games were independent in that comparison.
+
+The [roster audit](development/cuebreak.csv) holds the recent change update fixed and isolates the direction effect. Of a 0.000263 overall gain, 0.000147 came from just 796 windows with a roster reduction in the previous second. The other 11,600 contributed 0.000116. Over the longer eight-second history, the unchanged-roster group contributed slightly negatively in the earlier direction-only comparison. Recent interactions warrant more study. The result does not explain the value of positioning during long stretches without a roster change.
+
+    python studies/chimera15/densecue15.py
+    python studies/chimera15/densemarks15.py
+    python studies/chimera15/recentmark15.py
+    python studies/chimera15/cuebreak15.py
+
+### Can the model anticipate which player receives the next flag?
+
+An auxiliary head predicted whether each active player would receive a spotted flag during the next two or five seconds of a linked continuing window. It used the original histories without flag inputs. Against rotating training targets among active teammates, [individual Brier](development/nextmark_player.csv) fell from 0.028697 to 0.027346 over two seconds and from 0.060512 to 0.057203 over five seconds. Both improved in all 16 series. The [team forecast](development/nextmark_team.csv) still scored 0.342261 and 0.342367 respectively against 0.342211 for the original forecast. A better forecast of individual observations did not translate into a better team forecast here.
+
+    python studies/chimera15/nextmark15.py
+    python studies/chimera15/checknextmark15.py
