@@ -1424,3 +1424,20 @@ The [observed movement test](development/flowvalue.csv) considers the past five 
 The winner correction controls for separate totals of those events on each side. Linking them at the same location worsened winner Brier by 0.000015 with team exclusions and 0.000011 when also excluding the evaluated map from the correction. Rotating the opposing movement flags among teammates did slightly better in both tests. The paired intervals span zero. These results give no support for using this definition of retained space as an advantage score.
 
     python studies/chimera15/flowvalue15.py
+
+### Can the model tell whose location opponents will approach?
+
+We froze each active player's location at the forecast time and tracked the other side for five seconds. An approach means an opponent moves at least 400 units closer and finishes within 750. A departure means an opponent starts within 750 and moves at least 400 farther away. The moving opponent must remain active. The focal player need not. The events can co-occur. These are relative movements, without evidence of line of sight or intent.
+
+The [six-seed player experiment](development/rivalflow_player.csv) covers 93,610 active player observations in 11,618 linked development windows. A shared scene network predicts one event per player alongside the team task. For same-side pairs where exactly one location saw an approach, the model ranked the correct location higher 82.46% of the time versus 61.40% with shuffled player supervision. This is a conditional ranking, weighted by window, round and series. On pairs with similar recent displacement and route distance the scores fell to 71.31% and 63.09%.
+
+[Stronger controls](development/rivalflow_control.csv) change the interpretation. We estimated event rates in successively finer groups using nearest range, number of nearby opponents and a five-second linear projection from one second of motion. We also trained boosted trees on distances and motion over one and four seconds. Each control trains within the same development split. The trees achieved 85.38% approach ranking and 92.77% departure ranking, beating the network on both. Even when teammates were within 100 units of the same nearest-opponent distance, the trees led on approach ranking, 74.30% to 70.30%.
+
+An equal average of tree and network probabilities improved **approach Brier to 0.034411**, from 0.035271 for trees and 0.035248 for the network. It beat trees in all 16 series and the network in 14. In 3,834 quiet windows it scored 0.035733 versus 0.036096 for the network, with the paired interval crossing zero. The blend barely changed departure Brier relative to trees. For departures we also set the network probability to zero whenever no opponent started within 750. That simple constraint raised ranking from 83.42% to 89.47%.
+
+The [team forecast](development/rivalflow_team.csv) still scored 0.342332 with approach supervision versus the selected 0.342211. The blend applies to the auxiliary movement predictions only. This is evidence of complementary information about movement, with no established improvement in predicting advantage or winning. These repeated comparisons use development data only.
+
+    python studies/chimera15/rivalflow15.py --test
+    python studies/chimera15/rivalflow15.py
+    python studies/chimera15/rivalflow15.py --score
+    python studies/chimera15/flowcontrol15.py

@@ -13,20 +13,21 @@ from transitions15 import shuffled
 from transitions15 import targets as link
 
 
-def main(prefix):
+def main(prefix, target_fn=targets, modes=MODES, expected=(3174, 1392)):
     from features14 import development
 
     d, h, r, _ = development()
     dev, _, _ = load_forecasts()
     n = len(dev)
     _, idx = link(d, h, r)
-    lab = targets(h, idx)
+    lab = target_fn(h, idx)
     active = h[:, -1, :, 5] > 0
     np.testing.assert_array_equal(lab[..., 0] >= 0, active & (idx[:, None] >= 0))
     np.testing.assert_array_equal(shuffled(lab).reshape(-1, 5, 2).sum(1), lab.reshape(-1, 5, 2).sum(1))
     quiet = gate(h[:n], np.load(DEST / "observed_local.npy", mmap_mode="r")[:n])
     eligible = quiet & (idx[:n] >= 0)
-    np.testing.assert_array_equal(lab[:n][eligible].sum((0, 1)), [3174, 1392])
+    if expected is not None:
+        np.testing.assert_array_equal(lab[:n][eligible].sum((0, 1)), expected)
     a, b = np.triu_indices(10, 1)
     same = a // 5 == b // 5
     a, b = a[same], b[same]
@@ -37,7 +38,7 @@ def main(prefix):
         print("Linked outcomes, active masks and within-team shuffle passed")
         return
     rows = []
-    for k, key in enumerate(("takeover", "arrival")):
+    for k, key in enumerate(modes[::2]):
         y = lab[:n, :, k]
         valid = y >= 0
         p = []
@@ -86,7 +87,7 @@ def main(prefix):
     table = pd.DataFrame(rows)
     print(table.round(6).to_string(index=False))
     table.to_csv(DEST / f"{prefix}_player.csv", index=False)
-    score(prefix, MODES, [("takeoverpeer", "takeover"), ("arrivalpeer", "arrival")])
+    score(prefix, modes, list(zip(modes[1::2], modes[::2], strict=True)))
 
 
 if __name__ == "__main__":
