@@ -1829,3 +1829,19 @@ The [round winner check](development/pathvalue.csv) uses the same raw models and
 
     python studies/chimera15/partnerpath15.py --fit
     python studies/chimera15/pathvalue15.py
+
+### What if closest means shortest navigable route?
+
+We changed the future identity label to the closest player by approximate graph distance and excluded tied future minima. The same fallback to straight-line distance applies when the graph cannot be used. The [tree comparison](development/partnerwalk.csv) holds the outcome fixed within each experiment. Route features reduced ten-second Brier on stable held-map rosters by 0.040637 for teammates and 0.057276 for opponents against the direct history control. On 18,436 opponent forecasts where present rankings disagreed, the current graph choice matched the future graph choice 49.20% of the time versus 27.32% for the current 3D choice. That reverses the preference seen with a 3D target. The target definition matters.
+
+The [network comparison](development/partnernav.csv) replaces current 3D gap and proximity and the one- and four-second gap changes with graph equivalents. Other joint movement features stay in place. On held maps, team and opponent identity Brier fell by 0.041572 and 0.060658 respectively. Zeroing the two new historical changes actually improved the teammate score by 0.000299 and barely affected the opponent score. The benefit appears to come mainly from measuring present distance in the same way as future distance.
+
+The effect did not extend to winners. Versus direct inputs, [team winner](development/partnernav_winner.csv) Brier worsened by 0.000020 and [map winner](development/partnernavmaps_winner.csv) by 0.000122. Both intervals include zero. Predicting which players are connected by a shorter path is a distinct task from judging whether moving there helps the team.
+
+    python studies/chimera15/partnerpath15.py --fit --route-target
+    python studies/chimera15/partnernav15.py --test --maps
+    python studies/chimera15/partnernav15.py
+    python studies/chimera15/partnernav15.py --score
+    python studies/chimera15/partnernav15.py --maps
+    python studies/chimera15/partnernav15.py --maps --score
+    python studies/chimera15/partnernavscore15.py
