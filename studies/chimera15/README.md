@@ -2152,3 +2152,33 @@ Break down the six-outcome score by whether the current and future sets of most 
 At the first quiet visit, 316 of 1,142 side observations had a different most separated player at ten seconds, 598 retained at least one current player and 228 lacked an intact sample. On map exclusions, switches contributed 0.001996 of the full 0.002039 Brier gain over static inputs. The contribution from switches improved in 14 of 16 series (interval 0.001095 to 0.002853). Against rotated movement it was 0.001536 (0.000530 to 0.002661). The model is picking up some changes in relative position. These comparisons cannot show whether a change was deliberate or favored either team.
 
     python studies/chimera15/wideswitch15.py
+
+### Does predicting the most separated player help the winner model?
+
+A network with a shared player representation forecasts the most separated teammate and the chance of an intact sample at five and ten seconds. This additional loss applies while all ten are active. One control trains on current identities with the same future intact labels. Another rotates future identities among teammates. The winner-only control uses no additional loss.
+
+For the first quiet visit, ten-second separation Brier improved over training on current identities from 0.657736 to 0.600724 on team folds and from 0.649406 to 0.619346 on map exclusions. The earlier trees scored 0.590964 and 0.597778. Across all observations, winner Brier worsened from 0.155805 to 0.156498 on teams and from 0.156767 to 0.156993 on map exclusions. Both winner gain intervals included zero.
+
+    python studies/chimera15/widejoint15.py --test --maps
+    python studies/chimera15/widejoint15.py
+    python studies/chimera15/widejoint15.py --score
+    python studies/chimera15/widejoint15.py --maps
+    python studies/chimera15/widejoint15.py --maps --score
+    python studies/chimera15/checkwidejoint15.py
+
+### Does the identity of the separated player explain the gain?
+
+Estimate who will be most separated in ten seconds conditional on an intact sample. For each side, use those probabilities to weight player deviations from team averages in resources, displacement and route distances. Add these weighted deviations, the differences between sides and the highest probability per side to a tree predicting the winner or thirty-second count difference. Training predictions use three inner groups of series within each outer training set. At evaluation the separation estimator is fit on the outer training series alone. All quiet visits are scored.
+
+| Winner Brier with maps excluded | 571 first visits | 3,207 visits equally weighted |
+|---|---:|---:|
+| Team summaries only | 0.248760 | 0.242566 |
+| Add highest separation probability | 0.248708 | 0.242654 |
+| Add sorted probabilities | 0.248532 | 0.242146 |
+| Weight by current separation | 0.248701 | 0.240701 |
+| Rotate forecast weights among teammates | 0.246088 | 0.239988 |
+| Use forecast weights for the intended players | 0.245770 | 0.239378 |
+
+Across all quiet visits, adding the full forecast improved Brier over team summaries by 0.003193 on team folds and 0.003188 on map exclusions. The improvement over rotated weights was −0.000735 and 0.000610 respectively, with both intervals spanning zero. On first visits, map-excluded count difference MSE worsened from 2.399201 to 2.411409 relative to the team summaries. The richer inputs help this particular winner tree, but we cannot attribute the improvement to identifying the right teammate. These trees also trail the neural winner estimates.
+
+    python studies/chimera15/gapvalue15.py
