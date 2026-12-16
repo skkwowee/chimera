@@ -1144,3 +1144,20 @@ Using the same flag one second earlier gave only 0.000069 endpoint improvement. 
 [Timing and assignment controls](development/markaudit.csv) show the limits of this result. Using the flag half a second earlier gained only 0.000114. Shuffling predicted adjustments within each series and map worsened the endpoint by 0.000447. Swapping sides at evaluation preserved some endpoint gain but worsened winner Brier by 0.000402. Adding interactions with the flagged player's movement, route distance, health and flash duration gained 0.000744. Rotating the flag among active teammates gained 0.000878. This screen found no advantage from matching those interactions to the correct individual. The contemporaneous counts reduced log loss as well as Brier on both tasks. All tests reuse the development games.
 
     python studies/chimera15/markaudit15.py
+
+### Can a shared player encoder learn the same information?
+
+We added the four observed channels to each player's 17-step sequence. We compared the same 80-input network with zeros, current observations only, complete histories and each channel in isolation. The assignment control rotates complete traces among currently active teammates while preserving team totals. All recipes used six seeds and the original quarter-weight change update.
+
+The [full-history network](development/observefit_team.csv) scored 0.342098 against 0.342264 with zeroed inputs, 0.342092 with only current observations and 0.342141 with rotated histories. Its improvement against the 76-input selected reference changed sign between the two three-seed blocks. We have little evidence that the recurrent model uses the correct player's prior observations better than the present snapshot.
+
+    python studies/chimera15/observefit15.py
+    python studies/chimera15/checkobservefit15.py
+
+### Do the earlier adjustments duplicate each other?
+
+We applied the existing route adjustment to conditional change, retained the learned clock update to round endings, then added the current per-side flag contribution to change and direction log odds. We did not tune the three weights together. In the [combined development comparison](development/stackmark.csv), initial Brier fell from 0.342211 to **0.340738** and fresh-seed Brier fell from 0.342417 to 0.340913. Each block improved in all 16 series and seven of eight maps. Both blocks share games, clock estimates and flag coefficients.
+
+Under original weights, windows with no roster change in the preceding eight seconds contributed 0.001173 of the initial 0.001473 gain. Full rosters contributed 0.000539 and overlap that subset. Route history added 0.000191 beyond time and current flags, and the current flags added 0.000879 beyond time and route history. The combined model is exploratory. None of these comparisons establishes why a particular decision was valuable, and the route adjustment still lacks evidence of transfer to new maps.
+
+    python studies/chimera15/stackmark15.py
