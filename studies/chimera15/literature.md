@@ -368,3 +368,7 @@ In [FalleN's discussion of changing roles](https://www.hltv.org/news/28217/falle
 ### Support that can move
 
 [HLTV's analysis of supportive rotators](https://www.hltv.org/news/38747/why-more-and-more-igls-are-taking-up-the-supportive-rotator-role) describes how one player may be the first to help a teammate whose role keeps them in place. [Space and Control in Soccer](https://pmc.ncbi.nlm.nih.gov/articles/PMC8322620/) separates spatial influence from the value of the space. For the replay test we use each occupied location as a fixed reference, ask how much nearby support may arrive or leave and evaluate the winner separately. This is a proximity proxy. Obstructions, travel paths and the cost of leaving a different position can change the value of the same distance.
+
+### Changing relationships
+
+[Interactive sequential generative models for team sports](https://link.springer.com/article/10.1007/s10994-024-06648-2) models changing player roles and interaction graphs using basketball and soccer trajectories. [Ax1Le's Major interview](https://www.hltv.org/news/38602/ax1le-you-play-your-entire-career-in-one-style-now-i-had-to-adapt-and-it-wasnt-easy) describes adapting his individual style in CS2. One testable question is whether movement tells us who will be closest to each player after everyone moves. Predicting a change in nearest neighbour is a simple observable test of a changing relationship. Actual roles, coordination and knowledge remain unobserved.

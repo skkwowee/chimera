@@ -1732,3 +1732,24 @@ We factor each four-way forecast into one shared probability of inactivity for e
     python studies/chimera15/pairmass15.py --score
     python studies/chimera15/pairmass15.py --maps
     python studies/chimera15/pairmass15.py --maps --score
+
+### Who will be closest after both players move?
+
+Earlier tests froze a player's position. Here we predict the identity of the nearest teammate and nearest opponent five seconds ahead using everyone's future positions as labels. Candidates must be active now. For each side we require two or more choices now, a focal player still active later and a unique nearest active candidate later. This is conditional movement evaluation. Future eligibility only selects labels and scoring rows. Candidate masks use the present roster. A scalar implementation independently checked sampled labels.
+
+We fitted [binary trees](development/partnertrees.csv) to up to 110,000 candidate rows per training fold, then normalized predicted probabilities among each player's choices. The distance control uses sides, candidate count, 3D gap and margins to the closest alternatives. Motion adds individual speeds, relative speed and joint gap projections from one and four seconds of motion. Context adds facing, health, route information, clock and objective state. Stable here means the roster stays unchanged over the **following** five seconds. Quiet uses the usual preceding interval. Each score averages focal players within windows, then balances rounds and series.
+
+| Stable roster, excluded maps | Keep current nearest, accuracy | Distance Brier | Motion Brier | Context Brier |
+|---|---:|---:|---:|---:|
+| Teammate | 75.96% | 0.345326 | 0.327856 | 0.327383 |
+| Opponent | 72.67% | 0.395953 | 0.366963 | 0.366098 |
+
+The [switch tests](development/partnerswitch.csv) separate whether the nearest player changes from who replaces them. The latter diagnostic assumes a change has occurred, removes the previous nearest player and renormalizes among at least two remaining choices. Under map exclusions, context versus distance reduced binary switch Brier from 0.157621 to 0.148855 for teammates and 0.177242 to 0.162701 for opponents. On 15,333 teammate replacements, conditional identity Brier fell from 0.354737 to 0.322438. On 17,357 opponent replacements it fell from 0.445954 to 0.401486. All four reductions held in 16 of 16 series under both exclusion schemes. Most of the improvement came from relative motion.
+
+The [team winner experiment](development/partner_winner.csv) trains the scene network with a quarter-weighted nearest-player classification loss. Plain removes that loss. Current supervises the nearest player now on identical eligible rows. Static removes temporal edge inputs while retaining individual motion. Winner Brier was 0.155688 against 0.157077 plain, 0.155772 current and 0.155826 static. Quiet Brier improved by 0.003107 against plain but only 0.000528 against current, with the latter interval spanning zero. The existing 0.152640 overall candidate remains ahead.
+
+    python studies/chimera15/partner15.py --test
+    python studies/chimera15/partner15.py
+    python studies/chimera15/partner15.py --score
+    python studies/chimera15/partnertrees15.py
+    python studies/chimera15/partnerswitch15.py
