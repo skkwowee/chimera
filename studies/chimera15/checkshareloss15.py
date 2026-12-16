@@ -41,7 +41,10 @@ def run(prefix, modes):
     assert ten.sum() == 658 and change.sum() == 2450
     raw = {k: np.load(DEST / f"{prefix}-{k}.npy") for k in modes}
     assert all(a.shape == (6, len(y)) and ((a >= 0) & (a <= 1)).all() for a in raw.values())
-    np.testing.assert_allclose(raw["sign"], np.load(DEST / "proxyroles-sign.npy"), rtol=0, atol=1e-6)
+    baseline, cache, stem, null = (
+        ("pair", "pair0", "lag", "pooled") if prefix == "lagshare" else ("sign", "sign", "share", "uniform")
+    )
+    np.testing.assert_allclose(raw[baseline], np.load(DEST / f"proxyroles-{cache}.npy"), rtol=0, atol=1e-6)
     pd.testing.assert_frame_equal(
         pd.read_csv(DEST / f"{prefix}_coverage.csv"), pd.read_csv(DEST / "proxyroles_coverage.csv")
     )
@@ -52,17 +55,21 @@ def run(prefix, modes):
         pred = {
             k: offset(0.75 * prior["direction"][:, 1].astype(float) + 0.25 * a[s].mean(0), 0.15) for k, a in raw.items()
         }
-        for group, mask in [("ten", ten), ("all", change)]:
+        groups = [("ten", ten), ("all", change)]
+        if prefix == "lagshare":
+            recent = (np.diff(h[: len(y), 6:, :, 5].astype(float), axis=1) < 0).any((1, 2))
+            groups.extend([("recent", ten & recent), ("stable", ten & ~recent)])
+        for group, mask in groups:
             w = weights(d[mask])
             loss = {k: (p[mask] - (y[mask] == 2)) ** 2 for k, p in pred.items()}
-            pairs = [("sign", k) for k in modes if k != "sign"]
-            if prefix == "shareloss":
-                loss["rotated"] = np.mean([loss[f"share{i}"] for i in range(1, 5)], axis=0)
-                pairs.extend([("rotated", "share0"), ("uniform", "share0")])
+            pairs = [(baseline, k) for k in modes if k != baseline]
+            if prefix in ("shareloss", "lagshare"):
+                loss["rotated"] = np.mean([loss[f"{stem}{i}"] for i in range(1, 5)], axis=0)
+                pairs.extend([("rotated", stem + "0"), (null, stem + "0")])
             for ref, key in pairs:
                 by = pd.Series(w * (loss[ref] - loss[key])).groupby(d.series.to_numpy()[mask]).sum().to_numpy()
-                assert len(by) == 16
-                lo, hi = np.quantile(np.random.default_rng(1515).choice(by, (20000, 16)).sum(1), [0.025, 0.975])
+                assert len(by) == d[mask].series.nunique() and len(by) > 1
+                lo, hi = np.quantile(np.random.default_rng(1515).choice(by, (20000, len(by))).sum(1), [0.025, 0.975])
                 rows.append(
                     dict(
                         block=block,
@@ -78,6 +85,9 @@ def run(prefix, modes):
                     )
                 )
     table = pd.DataFrame(rows)
+    if prefix == "lagshare":
+        table["windows"] = table.group.map({name: mask.sum() for name, mask in groups})
+        table["series"] = table.group.map({name: d[mask].series.nunique() for name, mask in groups})
     assert block == "six"
     endpoints = {}
     for k, p in pred.items():
@@ -87,9 +97,9 @@ def run(prefix, modes):
         endpoints[k] = out
     end = pd.concat(
         [
-            summary(d, y, {**prior, "endpoint": endpoints["sign"]}, v).assign(recipe=k)
+            summary(d, y, {**prior, "endpoint": endpoints[baseline]}, v).assign(recipe=k)
             for k, v in endpoints.items()
-            if k != "sign"
+            if k != baseline
         ]
     )
     print(table.query("block=='six'").round(6).to_string(index=False))
@@ -104,5 +114,9 @@ if __name__ == "__main__":
         from timingproxy15 import MODES as timing
 
         run("timingproxy", timing)
+    elif "--lag" in sys.argv:
+        from lagshare15 import MODES as lag
+
+        run("lagshare", lag)
     elif "--test" not in sys.argv:
         run("shareloss", MODES)
