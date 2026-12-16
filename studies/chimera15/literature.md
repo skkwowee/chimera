@@ -314,3 +314,7 @@ For the first test we measure how many sampled regions one team could reach firs
 ### Does information change the value of movement?
 
 The [2024 DiGRA Japan frame study](https://www.jstage.jst.go.jp/article/digrajprocsummer/2024/0/2024_47/_article/-char/en) reports that the importance of round prediction features varied by map. The [HLTV role guide](https://www.hltv.org/news/38480/how-to-watch-counter-strike) describes how a separated player may preserve options while a group moves. Together these suggest measuring how other players move relative to a prior observation, checking whether its location matters by shifting it to a teammate, and repeating the fit without the evaluation map. Distance to a past replay observation is only a proxy for a response. Players may also move because of the clock, their role or a plan made earlier.
+
+### Does another player inherit space?
+
+[HLTV's account of early Train matches](https://www.hltv.org/news/40852/meta-monday-how-trains-early-adopters-are-shaping-the-meta) describes different jobs for a player creating space and teammates who can use it. [Durst et al.](https://arxiv.org/html/2408.13934v1) evaluate coordinated movement and human-like behavior. For replay forecasting we can ask a different question. When a player moves away, does another teammate finishing near that player's earlier position tell us more about the eventual winner than the same paths read backwards? A location alone cannot distinguish a deliberate exchange from passing through a shared corridor.

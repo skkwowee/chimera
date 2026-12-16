@@ -1210,3 +1210,37 @@ In a separate [round-winner probe](development/cuevalue.csv), we included side c
 
     python studies/chimera15/cuelocal15.py
     python studies/chimera15/cuevalue15.py
+
+### Does another player take over a vacated position?
+
+The [handoff probe](development/handoff.csv) compares a player's earlier location with the nearest surviving teammate and opponent now, weighted by how far the original player moved over two, four and eight seconds. We control for distances within each snapshot and individual displacement. The reverse control swaps the two snapshots for the added features while retaining the same survivors. These are straight-line distances. Permuting teammates preserves the summaries and stationary trajectories score zero.
+
+On unchanged rosters the added features worsened winner Brier by 0.000102 against the control without handoffs. Excluding the evaluated map as well worsened it by 0.000169. Among all ten active on excluded maps the features beat reversed time by 0.000435 but lost to the simpler control by 0.000920. There is no consistent evidence here that the order of movement helps.
+
+    python studies/chimera15/handoff15.py
+
+### What changes during quiet play?
+
+We [paired forecasts five seconds apart](development/quietvalue.csv) in the same round and compared each with the eventual winner. Each subset weights series and then rounds equally. In 7,332 pairs with unchanged health and no sampled spotted flag, the existing winner forecast improved by 0.000466. That includes 204 objective state transitions, where the gain was 0.025929. In the remaining **7,128 quiet pairs**, the forecast moved 1.29 percentage points on average in absolute terms but Brier worsened by 0.000086. On 3,207 quiet pairs with all ten active it barely changed. These are retrospective subsets. A quiet interval can still include unrecorded information or events between samples.
+
+For the mixed movement subset, one side had at least two players displaced by 500 or more units and another displaced by at most 100. The updated forecast gained just 0.000015 across those 1,095 pairs. This comparison cannot credit any one player or separate clock effects from movement.
+
+    python studies/chimera15/quietvalue15.py
+
+### Is newer spatial information useful when we hold the clock fixed?
+
+The [geometry comparison](development/quietspace.csv) holds phase, clock, roster and economy inputs at their latest values in a logistic winner model. Replacing five-second-old route and motion summaries together with current ones improves Brier by 0.001579 on quiet pairs and 0.001864 when also excluding the evaluation map. A model trained on current summaries may be sensitive to inconsistent inputs. We therefore also trained separate logistic models on identical linked rows with either current or lagged geometry. The gains fell to 0.000780 and 0.000623, with both intervals crossing zero.
+
+One result changes the interpretation. On quiet ten-player pairs the current spatial model lost to a refitted phase, economy and clock model by 0.006876. With map exclusion it lost by 0.008392 across all 16 series. On reduced rosters with map exclusion it improved by 0.004989. The models shared coefficients across roster sizes. The opposing results warrant testing whether the same movement means different things at different stages of a round. These scores concern the logistic probes alone.
+
+    python studies/chimera15/quietspace15.py
+
+Fitting separate models for ten active players and for reduced rosters widened the difference. On excluded maps the spatial features worsened ten-player Brier by 0.012698 and improved reduced-roster Brier by 0.004744 against the respective state controls. On reduced rosters the fresh features improved by just 0.000013 over five-second-old features. Geometry may carry useful context even when the latest movement adds little. All models used linked training rows for these comparisons. Quiet play was a scoring subset only.
+
+### Does the response model transfer to different maps?
+
+Excluding the evaluation map from the [six-seed change model](development/cuetransfer_team.csv) reduced the ten-player gain over rotated teammate cues from 0.001329 to 0.000269. The latter interval spans zero and the two seed blocks disagree in sign. The [localization check](development/cuetransfer_local.csv) attributes only 0.000048 of this gain to windows with an active delayed response channel. Other forecast components retain their earlier training splits. This tests transfer of one component only.
+
+    python studies/chimera15/cuememory15.py --maps
+    python studies/chimera15/cuelocal15.py --maps
+    PYTHONPATH=studies/chimera15 python -c 'from checkduration15 import main; main("cuetransfer", ("response","peer","current"), [("peer","response"),("current","response")])'

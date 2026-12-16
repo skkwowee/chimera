@@ -55,7 +55,7 @@ def main():
     compare(d, dev, y, base, full, peer, stable, a[: len(dev)].any((1, 2, 3)), "contactvalue")
 
 
-def compare(d, dev, y, base, full, peer, stable, touched, name_out):
+def compare(d, dev, y, base, full, peer, stable, touched, name_out, subgroup="stable_link", comparator="peer"):
     n = len(dev)
     rows = []
     for split in ("teams", "maps"):
@@ -81,7 +81,7 @@ def compare(d, dev, y, base, full, peer, stable, touched, name_out):
                     pred[test] = model.predict_proba(((design[test] - mu) / sd).clip(-6, 6))[:, 1]
                 assert np.isfinite(pred).all()
                 losses[key] = (pred - target[:n]) ** 2
-            for group, mask in (("all", np.ones(n, bool)), ("stable", stable), ("stable_link", stable & touched)):
+            for group, mask in (("all", np.ones(n, bool)), ("stable", stable), (subgroup, stable & touched)):
                 keep = mask & (target[:n] >= 0)
                 subset = dev[keep]
                 w = weights(subset)
@@ -94,7 +94,7 @@ def compare(d, dev, y, base, full, peer, stable, touched, name_out):
                             task=task,
                             group=group,
                             n=len(subset),
-                            control=key,
+                            control=comparator if key == "peer" else key,
                             brier=w @ new,
                             maps=(by > 0).sum(),
                             **interval(subset, w, ref - new),
