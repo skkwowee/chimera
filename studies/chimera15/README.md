@@ -1885,3 +1885,22 @@ We then trained [separate trees](development/firstfactor.csv) to estimate whethe
     python studies/chimera15/firsttrees15.py --neural
     python studies/chimera15/firstvalue15.py --neural
     python studies/chimera15/firstfactor15.py
+
+### Why did quiet windows look underpredicted?
+
+The same 3,183 quiet windows have two different event rates. A uniformly sampled window has a 26.55% chance of a roster change. Sampling a series, a represented round and then a quiet window uniformly gives 44.62%. A round with one quiet window contributes less than one with ten to the first statistic. Both rounds get equal weight within the series for the second.
+
+We [retrained and rescored](development/firstweight.csv) with different training weights. The round control reproduced the earlier event and side predictions. Slice weights balance series and rounds separately inside and outside quiet play, keeping the total weight of each slice fixed. Only trains exclusively on quiet scenes. Window gives each training example equal weight. Prior adds the training-fold difference in quiet event log odds between the balanced evaluation weights and the original training weights. None uses the held series to estimate that difference. The series bootstrap renormalizes window weights in each resample.
+
+| Quiet event Brier on held maps | Original | Prior adjustment |
+|---|---:|---:|
+| Balanced series and rounds | 0.204957 | 0.196597 |
+| Equal windows | 0.150718 | 0.171130 |
+
+On the balanced measure the prior adjustment improved event Brier by 0.008360, with a series interval from 0.002017 to 0.015553. On equal windows it worsened Brier by 0.020412. A large part of the calibration issue therefore comes from the sampling scheme. The side forecast did not improve under balanced weighting.
+
+For [winner probabilities](development/firstweightwin.csv), the training-fold prior reduced quiet candidate Brier from 0.225233 to 0.222020 with team exclusion and 0.223266 with additional map exclusion for the adjustment. Both intervals span zero. Applying the correction only during quiet play and [scoring all windows](development/quietprior.csv) left overall team Brier essentially unchanged and worsened map Brier by 0.000196. Outside quiet play the probabilities were identical. Rebalancing rounds when selecting a subset explains why its apparent gain did not carry into the full score. The candidate stays unchanged.
+
+    python studies/chimera15/firstweight15.py
+    python studies/chimera15/firstweight15.py --winner
+    python studies/chimera15/quietprior15.py
