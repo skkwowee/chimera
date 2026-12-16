@@ -372,3 +372,7 @@ In [FalleN's discussion of changing roles](https://www.hltv.org/news/28217/falle
 ### Changing relationships
 
 [Interactive sequential generative models for team sports](https://link.springer.com/article/10.1007/s10994-024-06648-2) models changing player roles and interaction graphs using basketball and soccer trajectories. [Ax1Le's Major interview](https://www.hltv.org/news/38602/ax1le-you-play-your-entire-career-in-one-style-now-i-had-to-adapt-and-it-wasnt-easy) describes adapting his individual style in CS2. One testable question is whether movement tells us who will be closest to each player after everyone moves. Predicting a change in nearest neighbour is a simple observable test of a changing relationship. Actual roles, coordination and knowledge remain unobserved.
+
+### How long do relationships last?
+
+[HLTV's viewing guide](https://www.hltv.org/news/38480/how-to-watch-counter-strike) distinguishes a team's opening setup from subsequent reactions as information arrives. [GenTac](https://arxiv.org/html/2604.11786v1) evaluates team structure alongside individual trajectory error at several forecast horizons in soccer. We borrowed two evaluation ideas. First, compare the same players across horizons so that different samples do not explain the apparent decay. Second, check how the team is connected as a group, even when no one changes status. We use only observed history at inference.

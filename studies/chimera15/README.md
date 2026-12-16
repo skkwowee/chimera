@@ -1753,3 +1753,33 @@ The [team winner experiment](development/partner_winner.csv) trains the scene ne
     python studies/chimera15/partner15.py --score
     python studies/chimera15/partnertrees15.py
     python studies/chimera15/partnerswitch15.py
+
+### Do the nearest-player results transfer?
+
+On [held maps](development/partnermaps_winner.csv), winner Brier was 0.156041 versus 0.157141 plain, 0.156231 static and 0.156253 current. The difference versus current again has a series interval spanning zero. On [stable rosters](development/partner.csv), the network beat static edges for nearest teammate and opponent prediction but lost to the context trees in all 16 series on both splits. For example, on held maps the network scored 0.368840 versus 0.327383 for teammates and 0.421562 versus 0.366098 for opponents.
+
+    python studies/chimera15/partner15.py --maps
+    python studies/chimera15/partner15.py --maps --score
+    python studies/chimera15/partnertrees15.py --score
+
+### How long does movement remain informative?
+
+We retrained the trees at ten and fifteen seconds, keeping input history fixed. The [matched comparison](development/partnerhorizon.csv) includes only focal players eligible at all three horizons in rounds where the active roster stayed unchanged throughout. These 43,196 teammate and 43,777 opponent forecasts per horizon deliberately exclude rounds ending or losing a player during that interval. The table shows map exclusions. Persistence means predicting that the same player remains closest.
+
+| Seconds ahead | Teammate persistence | Teammate Brier gain over distance | Opponent persistence | Opponent Brier gain over distance |
+|---|---:|---:|---:|---:|
+| 5 | 75.21% | 0.020871 | 72.62% | 0.029159 |
+| 10 | 65.50% | 0.012579 | 60.90% | 0.024258 |
+| 15 | 59.47% | 0.006704 | 53.85% | 0.016991 |
+
+At fifteen seconds, the context model improved Brier over distance in all 16 series on held maps. Its top choice was correct 59.63% of the time for teammates and 54.03% for opponents, barely ahead of persistence. The gains are clearer in the assigned probabilities than in the identity picked first. With team exclusions, the corresponding Brier gains were 0.006720 and 0.017477.
+
+    python studies/chimera15/partnerhorizon15.py --fit
+
+### Can a chain of teammates explain the value of regrouping?
+
+For each pair of teammates we found the smallest distance threshold at which a chain of teammates connects them. We converted that distance to proximity with the same 650-unit exponential scale and compared it with direct proximity. Over the preceding five seconds we measured changes in connectivity and linked them to the nearest opponent's current distance. The peer control rotates those opponent distances among teammates.
+
+The [winner test](development/regroup.csv) uses windows with all ten active and a prior observation. The direct logistic model includes game state, motion, direct teammate distances and opponent proximity summaries. We also applied the change in model log odds to the existing candidate. Only the adjustment excludes the held map in this second test. On quiet windows the full correction worsened Brier by 0.000326 for teams and 0.000332 for maps. Both raw models also worsened slightly. Reassigning opponent distances did about as well. These data give no evidence that geometric connectivity alone identifies valuable regrouping. The calculation ignores walls and available paths.
+
+    python studies/chimera15/regroup15.py

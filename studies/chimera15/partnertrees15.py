@@ -44,7 +44,7 @@ def build(h, r, d, eligible, later):
     return (i, s, a, b), np.column_stack(x).astype(np.float32), cuts
 
 
-def fit(d, h, r, prev, eligible, later, n):
+def fit(d, h, r, prev, eligible, later, n, prefix="partner"):
     (i, s, a, b), x, cuts = build(h, r, d, eligible, later)
     assert np.isfinite(x).all()
     truth = b == later[i, s, a]
@@ -79,7 +79,7 @@ def fit(d, h, r, prev, eligible, later, n):
             total = p.sum(-1)
             np.testing.assert_array_equal(total > 0, later[:n] >= 0)
             p /= total.clip(min=1e-8)[..., None]
-            np.save(DEST / f"partner{suffix}-local-{key}.npy", p)
+            np.save(DEST / f"{prefix}{suffix}-local-{key}.npy", p)
 
 
 def score(dev, h, prev, groups, eligible, now, later, neural):
