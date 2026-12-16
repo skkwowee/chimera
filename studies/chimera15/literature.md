@@ -380,3 +380,7 @@ In [FalleN's discussion of changing roles](https://www.hltv.org/news/28217/falle
 ### Measuring distance on a map
 
 [Xenopoulos, Doraiswamy and Silva](https://arxiv.org/abs/2011.01324) introduce graph distances for Counter-Strike action valuation. [HLTV's coverage of the July 2025 map changes](https://www.hltv.org/news/42341/map-and-animation-changes-headline-cs2-update) illustrates how paths between locations can change over time. We verify the navigation assets against the previous study and report results separately when graph and direct distances disagree. A matching file hash ensures reproducibility but cannot guarantee an exact match to every historical map version.
+
+### Who changes status first?
+
+[HLTV's opening statistics](https://www.hltv.org/stats/players/opening?csVersion=CS2) separate individual opening involvement from team outcomes. [DeepHit](https://ojs.aaai.org/index.php/AAAI/article/download/11842/11701) models competing causes and event times. We borrow the idea of competing outcomes at a fixed horizon. In each ten-second replay interval only one player can be first to leave active play, except when the sampling rate produces ties. We split target mass across tied players. This experiment requires complete follow-up and does not estimate a survival curve or account for censoring.

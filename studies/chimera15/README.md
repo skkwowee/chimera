@@ -1845,3 +1845,31 @@ The effect did not extend to winners. Versus direct inputs, [team winner](develo
     python studies/chimera15/partnernav15.py --maps
     python studies/chimera15/partnernav15.py --maps --score
     python studies/chimera15/partnernavscore15.py
+
+### Who leaves active play first?
+
+This target avoids defining success by a distance measure. We followed each eligible replay window for twenty half-second observations. The eleven possible outcomes are one per player plus no roster change. We split target mass equally for simultaneous first changes. An independent scan verified all 10,842 eligible development labels. Of those windows 3,988 had a change and 175 had a tie. The task requires two consecutive five-second links, so early round endings are missing. Winner evaluation retains all 12,396 windows.
+
+The [tree models](development/firsttrees.csv) predict a nonnegative mass for each active player with a shared Poisson regression. We assign leftover probability to no change and normalize if total player mass exceeds one. State includes individual motion, health and turn magnitude plus side, active counts, clock and objective state. Direct adds nearest teammate and opponent gaps, their one- and four-second changes and total proximity. Route adds the same measurements using navigation distances.
+
+| Quiet windows on held maps | Direct Brier | Route Brier | Observations |
+|---|---:|---:|---:|
+| All eleven outcomes | 0.638695 | 0.594970 | 3,183 |
+| Any roster change | 0.236109 | 0.207692 | 3,183 |
+| Which side, given a change | 0.229550 | 0.228848 | 845 |
+| Which player, given a change | 0.824122 | 0.788603 | 845 |
+| Which player, given the side | 0.701557 | 0.627785 | 845 |
+
+The conditional rows use future information only for diagnosis. Within-side scores normalize each side separately and weight by its share of the first change. Comparing models within each row shows the key limitation. Route information helps anticipate a change and identify the player within a team. It barely helps decide which team loses a player first. The series interval for that last side prediction gain spans −0.005844 to 0.006444.
+
+The [feature controls](development/firstablate.csv) show that adding just the current minimum opposing route distance to direct inputs gets within-side Brier to 0.630444. Adding past route changes to both sides' current route features improved the any-change score from 0.212750 to 0.207692. The [training-fold frequency](development/firstbase.csv) scored 0.248439 on this slice. Despite improving that score, the full model underpredicted changes, averaging 34.67% against a 44.62% weighted event rate. Round and series balancing makes this rate different from the raw fraction of windows.
+
+For the [winner check](development/firstvalue.csv), we subtracted predicted first-change mass for the first side from that of the second. We added half this difference to the candidate log odds, testing the level, the change over five seconds and the increment over direct inputs. Predictions covered every window regardless of future eligibility. Only the adjustment excludes the map on the map split. Applying the full level worsened quiet Brier by 0.000879 on held maps. Using the increment improved it by 0.000230 with an interval spanning zero. In the [initial joint neural run](development/firstout_winner.csv), team winner Brier was 0.156618 versus 0.157047 without the auxiliary loss. The 0.152640 candidate remains ahead.
+
+    python studies/chimera15/firstout15.py --test --maps
+    python studies/chimera15/firstout15.py
+    python studies/chimera15/firstout15.py --score
+    python studies/chimera15/firsttrees15.py --fit
+    python studies/chimera15/firsttrees15.py --fit --ablate
+    python studies/chimera15/firstbase15.py
+    python studies/chimera15/firstvalue15.py
