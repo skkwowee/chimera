@@ -21,7 +21,7 @@ def objective(scores, t, w, mask, mode):
     return ((point + (0 if mode == "plain" else 4) * extra) * w).mean()
 
 
-def main(transfer, test, view=None, modes=MODES, study=None, seeds=SEEDS, after_fit=None, factory=None):
+def main(transfer, test, view=None, modes=MODES, study=None, seeds=SEEDS, after_fit=None, factory=None, auxiliary=None):
     from coordinate14 import no_map
     from features14 import development
 
@@ -84,6 +84,8 @@ def main(transfer, test, view=None, modes=MODES, study=None, seeds=SEEDS, after_
                         ix = torch.cat([b, b if mode == "repeat" else link[b]])
                         scores = model(c[ix], x[ix], alive[ix])
                         loss = objective(scores, y[b], w[b], mask[b], mode)
+                        if auxiliary is not None:
+                            loss = loss + auxiliary(model, b, w[b], mode)
                         opt.zero_grad(set_to_none=True)
                         loss.backward()
                         torch.nn.utils.clip_grad_norm_(model.parameters(), 1)

@@ -1643,3 +1643,34 @@ Under [team exclusions](development/pairflow_winner.csv), the new network scored
     python studies/chimera15/pairflow15.py --test
     python studies/chimera15/pairflow15.py
     python studies/chimera15/pairflow15.py --score
+
+### Can we predict who moves toward whose current position?
+
+The [map exclusion repeat](development/pairflowmaps_winner.csv) of the preceding experiment scored 0.156087 against 0.155736 with connections removed. We therefore tried teaching the network to predict movement directly.
+
+For each active player, freeze their current 3D position. Five seconds later, has each other active player moved at least 250 units closer, changed distance by less than 250, moved at least 250 farther, or become inactive? Inactivity takes priority. The focal player need not remain active. A full scene supplies 90 directed forecasts. Only linked windows have labels. Quiet pair scores need links in both directions, leaving 3,205 windows versus 3,207 for quiet winner scores.
+
+Training adds half the mean pair cross entropy per window to the winner objective. Static connections omit movement history on the edges while retaining player motion. Scrambled training rotates labels among eligible players on the same side for each focal player. Pair Brier sums squared errors over four classes, averages eligible pairs per scene and applies the usual round and series weighting. Its scale differs from binary winner Brier.
+
+| Development split and pair type | Static edges | Moving edges | Motion trees | Trees with context |
+|---|---:|---:|---:|---:|
+| Teams, teammates | 0.473495 | 0.467667 | 0.441608 | 0.416342 |
+| Teams, opponents | 0.461407 | 0.456950 | 0.440908 | 0.413854 |
+| Maps, teammates | 0.483210 | 0.479276 | 0.442936 | 0.418778 |
+| Maps, opponents | 0.470161 | 0.467256 | 0.441965 | 0.415529 |
+
+Moving edges beat static and scrambled controls in all 16 series under both [team](development/pairfuture_pairs.csv) and [map](development/pairfuturemaps_pairs.csv) exclusions. Yet a simple frequency table using side, gap and straight-line projections from one and four seconds of history already beats the moving network. The [team](development/pairfuture_prior.csv) and [map](development/pairfuturemaps_prior.csv) controls include an equal blend and a variant sharing each player's network inactivity probability across focal locations.
+
+[Boosted trees](development/pairtrees.csv) use the same sample of up to 80,000 training pairs per fold for each comparison. Adding clock, health, objective state, active counts, facing relative to the focal location and route features improved on kinematics in all 16 series. Even among players still active five seconds later in quiet map-excluded windows, three-class Brier fell from 0.333344 to 0.319511 for teammates and 0.323422 to 0.310269 for opponents. That diagnostic conditions on a future outcome and renormalizes probabilities. The future mask is never an input.
+
+**The winner result remains open.** Auxiliary supervision improved [team](development/pairfuture_winner.csv) winner Brier from 0.157180 to 0.156339 and [map](development/pairfuturemaps_winner.csv) from 0.157266 to 0.156978. Static edges scored 0.156314 and 0.156908 respectively. Neither moving model beat the existing 0.152640 development candidate. These forecasts measure predictability of movement relative to a point. They cannot establish intent, strategic value or causation.
+
+Run each training and scoring command again with --maps before running the trees. The tree script reads both sets of local predictions.
+
+    python studies/chimera15/pairflow15.py --maps
+    python studies/chimera15/pairflow15.py --maps --score
+    python studies/chimera15/pairfuture15.py --test
+    python studies/chimera15/pairfuture15.py
+    python studies/chimera15/pairfuture15.py --score
+    python studies/chimera15/pairprior15.py
+    python studies/chimera15/pairtrees15.py
