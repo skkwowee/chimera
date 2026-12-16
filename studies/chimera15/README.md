@@ -1969,3 +1969,13 @@ A separate tree model averages conditional winner probabilities over six possibl
     python studies/chimera15/firstexact15.py --maps --score
     python studies/chimera15/firstexact15.py --compare
     python studies/chimera15/firstbranch15.py
+
+### When would we actually ask for a prediction?
+
+A quiet five-versus-five window can recur. Dividing each round's weight among all its quiet windows depends on how long it stays quiet. A round that immediately changes can get a large weight at its first visit. To avoid using future duration to choose the forecasting instant, score once at the first eligible visit or at a fixed elapsed second. The ten clock samples overlap and are descriptive. Exact event labels include short rounds.
+
+On map exclusions the quiet prior correction improved ten-second exit Brier from 0.204455 to 0.195207 across 3,207 retrospectively balanced windows. At the first eligible visit in the same 571 rounds, it **worsened** Brier from 0.141158 to 0.169159. The measured rate was 21.0%, the original estimate 27.9% and the adjusted estimate 38.2%. The correction lost at every five-second landmark from 15 to 60 seconds on both splits. Avoid this correction for live queries.
+
+The complete tree comparison changes both event timing and coverage. Updating the complete neural winner estimate from five seconds earlier at the first quiet visit improved map Brier by 0.000674, with a paired series interval of −0.001529 to 0.003212. That comparison includes clock changes and cannot isolate player contribution.
+
+    python studies/chimera15/landmark15.py
