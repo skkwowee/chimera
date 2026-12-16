@@ -1102,3 +1102,27 @@ A [six-seed recurrent model](development/phasegru.csv) using each player's dista
     python studies/chimera15/phasemap15.py
     python studies/chimera15/phasegru15.py
     python studies/chimera15/checkphasegru15.py
+
+### Can we isolate the clock effect?
+
+A [five-outcome recurrent model](development/phasejoint.csv) trained across all phases did little with the clock. The active-only 25% update scored 0.342914 overall versus 0.342919 with no added features. Both trailed the selected 0.342211. We therefore tested a narrower question. Can training replays reveal when continued play in the next observation becomes unlikely?
+
+A depth-one decision tree learns one split from elapsed objective time and whether the round ended within five seconds. Each fold uses only eligible training rows. For the later branch we estimate the five outcome frequencies with half a count of smoothing per outcome. The primary update changes only the total probability assigned to round endings and preserves the existing conditional distributions. Earlier windows remain untouched. We tested this after inspecting the development time distribution, so the results are exploratory.
+
+The [exact clock](development/clockgate.csv) flagged 75 of 12,396 development windows. All 75 ended within five seconds. Overall Brier fell from 0.342211 to **0.341822**, improving in all 16 series. Rounding elapsed time down to five seconds flagged 88 windows, including 13 that continued, and worsened Brier to 0.343285. Excluding the evaluated map when fitting the [threshold and frequencies](development/clockgate_folds.csv) still scored 0.341824. The underlying team forecast in this last test retained its original team-excluded training split. Only the clock adjustment was tested for map transfer.
+
+### Combining the clock with individual route history
+
+We paired the clock update with the earlier half-weight sum of individual route sensitivities. The route adjustment changes the probability of a count change conditional on continued play. The clock updates the probability of continued play itself.
+
+| Six-seed block | Intact | Routes | Clock | Both |
+| --- | ---: | ---: | ---: | ---: |
+| Initial | 0.342211 | 0.342005 | 0.341822 | 0.341617 |
+| Fresh | 0.342417 | 0.342192 | 0.342029 | 0.341804 |
+
+The [combined update](development/joinclock.csv) improved 16 of 16 series in each block. The blocks share games and clock predictions. These results provide no new evidence that the route correction transfers to unfamiliar maps. The selected forecast remains unchanged and independent evaluation stays closed.
+
+    python studies/chimera15/phasejoint15.py
+    python studies/chimera15/checkphasejoint15.py
+    python studies/chimera15/clockgate15.py
+    python studies/chimera15/joinclock15.py
