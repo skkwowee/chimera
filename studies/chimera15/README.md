@@ -1953,3 +1953,19 @@ We [partitioned the 5,264 first changes](development/firstselection.csv) by how 
 The first group accounts for 92% of the improvement. Requiring ten more seconds of play removed 717 of its 836 changes, often precisely because losing the last player ends the round. The small five-versus-five difference had a series interval from −0.003845 to 0.004566. This fixes a major source of late-round selection bias, with little evidence of improved understanding of opening movement.
 
     python studies/chimera15/firstselection15.py
+
+### Does learning the next event improve round forecasts?
+
+Across 83 development and supplementary replays, exact ten-second targets retain the 1,554 windows without a later linked sample among 12,396 scored windows. The 5,264 first exits include nine same-tick ties with fractional targets. With maps excluded from fitting, complete supervision reduced 11-class Brier from 0.581138 to 0.549344 in the aggregate and improved every series. Conditional player identity improved from 0.750976 to 0.716790. This measures prediction of the next exit, including cases where the round ends soon.
+
+The same network barely changed winner Brier. Complete versus linked training scored 0.155429 versus 0.155439 across team folds and 0.156054 versus 0.156108 across map exclusions. Spreading the target evenly across active teammates on the exiting side scored 0.155155 and 0.155913. These comparisons give no reason to prefer individual supervision for predicting wins.
+
+A separate tree model averages conditional winner probabilities over six possible branches. Each combines the side of the first exit or no exit with whether the round ends in ten seconds. Only estimated branch probabilities are available at prediction time. On team folds it scored 0.159836 against 0.162840 for a direct tree, 0.159393 without the ending split and 0.160568 with shuffled branches. The incumbent scored 0.152640. On map exclusions the six branches scored 0.159812 against 0.162102 for the direct tree, with a gain interval spanning zero. The quiet five-versus-five gain of 0.006115 on teams disappeared on map exclusions (0.235581 versus 0.235565). All comparisons are exploratory.
+
+    python studies/chimera15/firstexact15.py --test --maps
+    python studies/chimera15/firstexact15.py
+    python studies/chimera15/firstexact15.py --score
+    python studies/chimera15/firstexact15.py --maps
+    python studies/chimera15/firstexact15.py --maps --score
+    python studies/chimera15/firstexact15.py --compare
+    python studies/chimera15/firstbranch15.py
