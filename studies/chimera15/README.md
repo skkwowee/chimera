@@ -1357,3 +1357,41 @@ The [player removal tests](development/openrank.csv) rank current players by the
 One random player omission scored 0.339759, better than retaining everyone. We therefore [repeated the control twelve times](development/openrandom.csv) with new random draws. In the map-excluded comparison the full model beat nine of twelve draws, whose mean Brier was 0.339978. Dropping the most distant player beat only two draws. The control changes which current paths enter the added features. It leaves all ten players in the underlying forecast.
 
     python studies/chimera15/openrandom15.py
+
+### Does each player need a distinct opening reference?
+
+The [six-seed opening model](development/openplayer_team.csv) measures each active player's distance to same-side opening paths from previous rounds in the regulation half. The eight channels include mean, nearest and farthest distances averaged across openings, variation in the means, the three distances for the last opening and an availability flag. Synthetic checks cover missing early frames, player order, the half boundary and changing later observations.
+
+Aligned histories scored 0.342606 on the five-outcome forecast. Assigning them to another active teammate scored 0.342895, repeating the side average scored 0.342768 and reversing the earlier paths scored 0.342825. Yet the zero-channel model also scored 0.342768 and the older selected model scored 0.342211. On ten-player windows the aligned and zero-channel models were almost tied. The network distinguishes some incorrect assignments, but the explicit correction remains more useful.
+
+    python studies/chimera15/checkopenplayer15.py
+    python studies/chimera15/openplayer15.py --prepare
+    python studies/chimera15/openplayer15.py
+    PYTHONPATH=studies/chimera15 python -c 'from openplayer15 import MODES; from checkduration15 import main; main("openplayer", MODES, [(k,"aligned") for k in MODES[1:]])'
+
+### Is the opening effect just a clock adjustment?
+
+The [sensitivity analysis](development/openstress.csv) tested five scales for the four standardized opening distances. The lowest development Brier for a map-excluded correction was 0.339799 at scale 2.0 versus 0.339806 at 1.25. The latter improved all eight maps and had slightly better log loss. Larger scales worsened Brier. With team exclusions alone the best tested scale was 0.866 and its Brier gain was 0.000239. Sampling eight training subsets from the team folds with the same row counts as the map-excluded fits and averaging their log-odds adjustments gave a gain of 0.000245. Reducing sample size alone did not reproduce the 0.000600 map-excluded gain at that scale.
+
+At 0.866, replacing the four distances with their training means at the same clock second gave only 0.000041 improvement under map exclusion. Subtracting that adjustment from the actual adjustment gained 0.000484. Under team exclusions the corresponding gains were −0.000510 and 0.000457. This decomposition acts on log odds, so the Brier gains need not add. It suggests comparing movement relative to what is typical for the time into the round.
+
+The [within-replay check](development/openpairs.csv) pairs different rounds from the same half at exactly the same clock second and ranks pairs where only one has a change. Each series receives equal weight. The map-excluded correction improved accuracy from 82.68% to 82.74% across 2,302 pairs. Among 235 quiet pairs with baseline chances within five percentage points, accuracy fell from 54.62% to 53.66%. The fresh seed block gave a small gain on its own matched subset. Both intervals include zero. Overall Brier gains have not translated into reliable discrimination among closely matched rounds.
+
+    python studies/chimera15/openstress15.py
+    python studies/chimera15/openpairs15.py
+
+### What happens after one player moves away from the usual opening?
+
+Four seconds before prediction, we selected one player per side by the largest average distance to prior opening paths over the preceding four seconds. The [response probe](development/leadspace.csv) measured how far that player moved, the initial distances of both groups to that position and how much closer teammates and opponents came in the next four seconds. We controlled for individual displacement summaries over both intervals. Selecting the least distant player, substituting a teammate and omitting the subsequent response provided comparisons.
+
+The farthest-player features worsened five-outcome Brier by 0.000041 for the change update and worsened winner Brier by 0.000091 under team exclusions. Both losses increased with map exclusion. The direction gain was less than 0.000006 in both settings. Distance from earlier openings alone appears insufficient to identify the player whose movement matters for a later team decision.
+
+    python studies/chimera15/leadspace15.py
+
+### How long does the opening signal last?
+
+The [horizon study](development/opendelay.csv) followed each eligible ten-player window until the first five-second checkpoint with a count imbalance, the end of the round or the horizon. At round end the winning side supplies the direction. Equal losses leave the count balance unchanged. We trained a separate three-class logistic model per horizon on development folds. The three outcomes are T advantage, CT advantage and no resolution yet. We excluded unresolved histories with missing links, at most four of 4,000 windows. An independent traversal of every replay round reproduced the target at each horizon.
+
+Under map exclusion the opening features improved three-class Brier by 0.002529 at five seconds and 0.001352 at ten. They worsened it by 0.001775 at twenty and 0.002815 at thirty. Under team exclusions the five-second gain was only 0.000039 and all longer comparisons worsened. The opening features mainly signal an imminent change. There is little evidence here for forecasting which side will gain over a longer interval. These scores belong to separate models and targets from the five-outcome forecast.
+
+    python studies/chimera15/opendelay15.py

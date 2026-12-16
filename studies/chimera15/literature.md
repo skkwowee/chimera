@@ -334,3 +334,9 @@ In [HLTV's analysis of GamerLegion versus Heroic on Mirage](https://www.hltv.org
 ### Starting position and path distance
 
 In [FalleN's discussion of changing roles](https://www.hltv.org/news/28217/fallen-new-teammates-sometimes-lose-a-bit-of-their-own-identity-and-we-recognized-this-was-happening-to-lucas1), he mentions how starting positions and match context can influence a call. The earliest frame in this dataset usually occurs two seconds into play, so it already includes movement. We compare that frame with the entire first recorded window and with earlier rounds. [Xenopoulos et al., figures 2 and 3](https://arxiv.org/pdf/2011.01324#page=4) explain how directed paths can differ from straight-line distance and from the same route in reverse. We test both directions separately.
+
+### From early space to the next call
+
+[Staehr's account of playing under device](https://www.hltv.org/news/39211/staehr-on-semi-final-curse-the-mongolz-game-was-kind-of-a-choke) describes securing space before a subsequent team decision. We can rank players at the midpoint of an eight-second history, then measure how the other nine players moved relative to a player's earlier position. A replay does not reveal who made the call or whether it caused a movement.
+
+[Gulrajani and Lopez-Paz](https://arxiv.org/abs/2007.01434) emphasize that model selection affects comparisons across domains. We test whether an apparent benefit from excluding a map could also arise from reducing the number of training rows. These are development controls. The repeated searches on the same games make the best observed scores optimistic estimates of performance on new games.
