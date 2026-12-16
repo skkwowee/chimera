@@ -1054,3 +1054,15 @@ The six-seed route correction **failed this transfer test**. Brier rose from 0.1
 
     python studies/chimera15/routetransfer15.py
     python studies/chimera15/checkroutetransfer15.py
+
+### Can access to space predict round wins?
+
+[Analyst commentary](literature.md) motivated a test of whether one player preserves access to regions the other four would lose. We chose 128 spread-out navigation nodes per map by repeatedly selecting the farthest node from the existing set in the largest connected component. A side has potential access when its closest active player is within 1,500 distance units and at least 100 units closer than the other side, excluding ties at the threshold. Removing each active player in turn verifies which nodes depend on that player. These equally weighted samples approximate reachability. They cannot establish visibility, communication or intent.
+
+At five observations spaced two seconds apart we measured potential access, overlap, backup, gains, losses and dependence on individual players. A shared recurrent encoder with attention also saw the ordinary 17-frame history. We averaged epochs 5, 8 and 12 across three seeds on eight team-excluded development folds. We tested a 25% blend with the existing winner forecast. Controls included straight-line distances, current access only, reversed earlier samples, zero added features, removing the individual channel and moving individual values to the next teammate slot. The last control includes inactive slots and is easiest to interpret with all ten active.
+
+The [winner forecast](development/territorywin.csv) scored 0.152987 Brier with route access, 0.152885 with zero added features and 0.152640 for the existing forecast alone. Across 8,725 windows with no roster change in the previous eight seconds the blend scored 0.171556 against 0.170982 for the existing forecast. Generic access did not improve winner prediction. We next test whether access to specific objectives is more informative than access to equally weighted locations.
+
+    python studies/chimera15/territory15.py
+    python studies/chimera15/territorywin15.py
+    python studies/chimera15/checkterritory15.py

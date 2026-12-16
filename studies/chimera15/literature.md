@@ -300,3 +300,9 @@ Compare successive changes in predicted round value with measured short-term adv
 ### Contrast between intact and altered inputs
 
 [Leng et al.](https://arxiv.org/abs/2311.16922) contrast predictions from intact and distorted visual inputs in a language model. Our follow-up compares probability differences with log-odds differences for a binary change forecast. It also checks whether the single most influential player accounts for the result. The paper motivates a comparison and provides no evidence about replay forecasting.
+
+### A good position can matter somewhere else
+
+In [MOUZ versus Spirit, Vertigo round 10](https://www.hltv.org/news/39040/meta-monday-a-late-call-that-kept-momentum-on-mouzs-side), siuhy describes a late switch to B while he stayed near A and tried to delay the response. Judging the separated player only by teammate distance could miss the value of that separation. In [NIP versus The MongolZ on Ancient](https://www.hltv.org/news/39208/meta-monday-when-interpreting-information-well-creates-a-beautiful-round), the analysis reconstructs how several observations changed the team's reading of the defense. [HLTV's role guide](https://www.hltv.org/news/38480/how-to-watch-counter-strike) explains why a player may remain separate while teammates move together.
+
+For the first test we measure how many sampled regions one team could reach first, how much of that access depends on one player and how it changes over eight seconds. Predict the winner even when there was no recent roster change. Compare the same model with straight-line distances, frozen access, reversed order and teammate substitution. Map access is a geometric proxy. The replays in this study do not establish what was communicated or what each player believed.
