@@ -998,3 +998,19 @@ With ten active, duration beat its rotated control in 14 of 16 series by 0.00084
     python studies/chimera15/checkduration15.py --test
     python studies/chimera15/duration15.py
     python studies/chimera15/checkduration15.py
+
+### Which individual histories matter to the selected model?
+
+We refit the six selected networks and replace the first 16 frames for one player at a time. The last observation stays intact, including its accumulated activity summaries. For each channel block we repeat its final value backward. Two additional tests reverse earlier frames or substitute those of the preceding teammate in cyclic roster order. We score the teammate test only with all ten active. The other nine players and shared context remain fixed, including any information they contain about the substituted player.
+
+The [sensitivity table](development/substitute_sensitivity.csv) averages loss increases over active players within each window before weighting windows. Probability shifts refer to the conditional change model before blending. We separately test [adjustments](development/substitute_adjust.csv) that add or subtract half the sum of intact minus substituted change probabilities across active players per seed, clipped to the unit interval before the usual quarter-weight blend. These adjustments reuse overlapping information across channels and players. The tests measure model sensitivity and cannot establish what would have happened in a different replay.
+
+**Route history is the strongest overall lead in this screen.** Increasing the change estimate in proportion to its sensitivity to earlier route distances lowered overall Brier from 0.342211 to 0.342005. Both three-seed blocks improved, by 0.000221 and 0.000181. The six-seed comparison improved 14 of 16 series. The [calibration diagnostic](development/substitute_calibration.csv) replaces each adjustment by its weighted mean within development series, active count and baseline probability bin of width 0.1. This uses other development forecasts without labels and is only a diagnostic. The individual correction beat this control by 0.000138 overall.
+
+Reversing history gave a misleadingly strong lead when used to adjust full-roster predictions. Brier fell from 0.409846 to 0.406573 when every represented round receives equal weight within each series after restricting to full rosters. Under the original weighting, those same windows contributed just 0.000002 improvement to the overall score. A window's weight depends on how many other windows from its round remain in the evaluation. The global_gain column preserves original weights. Reversal alone worsened overall Brier to 0.342247.
+
+The route adjustment is exploratory after testing multiple blocks and scales. The existing forecast remains selected pending replication. The intact refit matched the cached six-seed predictions within 0.000001.
+
+    python studies/chimera15/substitute15.py
+    python studies/chimera15/checksubstitute15.py
+    python studies/chimera15/calibsub15.py

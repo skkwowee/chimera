@@ -292,3 +292,7 @@ Compare successive changes in predicted round value with measured short-term adv
 ### Forecasting departures from simple motion
 
 [Styles, Ross and Sanchez](https://arxiv.org/abs/1905.03681) study short pedestrian forecasts. The [constant-velocity correction discussion in chapter 4](https://wrap.warwick.ac.uk/id/eprint/171477/1/WRAP_Theses_Styles_2021.pdf#page=88) motivates a separate correction target. Here we use a decaying displacement over five seconds and train three shared scene hypotheses on residuals. Decay was chosen on development folds, so the comparison is exploratory.
+
+### How much does an individual history change the forecast?
+
+[Tonekaboni et al.](https://arxiv.org/abs/2003.02821) measure the influence of observations on a predictive distribution over time. For an inexpensive sensitivity check we replace earlier inputs for one player at a time and measure both probability shifts and held-out development loss. These deterministic substitutions may create combinations absent from real replays. They do not implement FIT's conditional sampling or estimate a causal effect.
