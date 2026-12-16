@@ -1718,3 +1718,17 @@ Within each outer training fold we split series in half. Each half supplied up t
 [Winner Brier](development/pairsupport.csv) improved from 0.162587 to 0.161230 with both forecasts under team exclusions and from 0.164222 to 0.163351 under map exclusions. In quiet windows the gains were 0.002781 and 0.002480. Once inactivity was included, motion alone added 0.000313 and 0.001953 respectively on those windows. All these series intervals include zero. The team result still trails the existing 0.152640 winner candidate. Proximity at currently occupied points misses space left vacant earlier and does not measure the value of a rotation directly.
 
     python studies/chimera15/pairsupport15.py
+
+### Can the winner model use its own forecasts of nearby support?
+
+We factor each four-way forecast into one shared probability of inactivity for each moving player and three movement probabilities conditional on remaining active. For each focal player the network sums current proximity, predicted change in proximity and expected proximity discounted by inactivity separately for teammates and opponents. It adds those six values and the focal player's own inactivity probability through a learned layer before pooling the scene. Winner training can update the forecast heads. In the plain control the same heads receive only winner gradients.
+
+[Team](development/pairmass_pairs.csv) movement Brier was 0.441205 for teammates and 0.436397 for opponents. [Map](development/pairmassmaps_pairs.csv) scores were 0.458663 and 0.450842. The previous relative facing model scored slightly worse on those four comparisons. Frequency and blend controls are available for [teams](development/pairmass_prior.csv) and [maps](development/pairmassmaps_prior.csv).
+
+[Team winner](development/pairmass_winner.csv) Brier worsened from 0.156225 to 0.156961 versus that previous network, while [map winner](development/pairmassmaps_winner.csv) Brier improved from 0.156777 to 0.156560. Under map exclusion the new network beat its static version by 0.000197, but rotating the future labels among teammates yielded 0.156578, only 0.000017 worse. On quiet map windows the rotated labels did slightly better. We cannot attribute the small gain to learning the correct player's future movement.
+
+    python studies/chimera15/pairmass15.py --test
+    python studies/chimera15/pairmass15.py
+    python studies/chimera15/pairmass15.py --score
+    python studies/chimera15/pairmass15.py --maps
+    python studies/chimera15/pairmass15.py --maps --score

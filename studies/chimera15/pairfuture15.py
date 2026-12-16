@@ -64,7 +64,7 @@ class PairPrediction(Messages):
         return super().readout(c, z, valid)
 
 
-def run(transfer, test, transform=view, study="pairfuture"):
+def run(transfer, test, transform=view, study="pairfuture", factory=PairPrediction):
     from features14 import development
 
     d, h, _, _ = development()
@@ -77,7 +77,7 @@ def run(transfer, test, transform=view, study="pairfuture"):
         np.testing.assert_array_equal(labels(h[:, :, order], prev), lab[:, order][:, :, order])
         assert (lab >= 0).sum() > 0
         assert (lab != peer).any()
-        model = PairPrediction("moving").eval()
+        model = factory("moving").eval()
         x = torch.randn(4, 17, 10, 76)
         a = torch.ones(4, 10, dtype=torch.bool)
         c = torch.randn(4, 55)
@@ -122,7 +122,7 @@ def run(transfer, test, transform=view, study="pairfuture"):
         study=study,
         seeds=FRESH,
         after_fit=save,
-        factory=PairPrediction,
+        factory=factory,
         auxiliary=objective,
     )
     for name, v in out.items():
