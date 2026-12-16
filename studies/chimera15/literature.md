@@ -284,3 +284,7 @@ Predict missing player embeddings from the other nine histories. Retrieve simila
 Compare successive changes in predicted round value with measured short-term advantage. Audit where the two disagree. Check team identity leakage and compare prediction averaging with weight averaging.
 
 [91](https://arxiv.org/abs/1505.07818) · [92](https://arxiv.org/abs/1612.01474) · [93](https://arxiv.org/abs/1803.05407) · [94](https://arxiv.org/abs/2010.01412) · [95](https://arxiv.org/abs/2606.06393) · [96](https://arxiv.org/abs/2208.02814) · [97](https://arxiv.org/abs/2511.17733) · [98](https://arxiv.org/abs/2106.01782) · [99](https://pmc.ncbi.nlm.nih.gov/articles/PMC8893650/) · [100](https://arxiv.org/abs/2011.01324)
+
+### Order within short histories
+
+[Chevyrev and Kormilitzin](https://arxiv.org/abs/1603.03788) describe path signatures and the signed area interpretation of second-order terms. [Graham](https://arxiv.org/abs/1308.0371) uses signatures to encode online pen trajectories. We test the antisymmetric second-order terms on cumulative behavior channels with a joint timestamp shuffle to isolate order from totals and synchronous correlations.

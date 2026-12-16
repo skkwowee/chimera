@@ -940,3 +940,9 @@ Run from the project root with the existing local development caches, CUDA and s
     python studies/chimera15/checkhundred15.py
     python studies/chimera15/hundred15.py --follow 51015 61015 71015 81015
     python studies/chimera15/checkfollow15.py
+
+### Does the order of movement and health changes add information?
+
+Run python studies/chimera15/signature15.py with the same development caches. In [signature.csv](development/signature.csv), four seconds of player speed, turn magnitude, health loss and route change are paired with teammate and opponent movement and health loss. The model pools signed areas across currently active players on each team. Reversing time flips their sign. Shuffling all channels together within a window preserves totals and simultaneous relationships.
+
+In the direction blend the ordered model scored 0.342250 Brier against 0.342199 for totals and 0.342253 after shuffling. With all ten active it scored 0.410298 against 0.409840 for totals. The change blend also lost to totals. Keep the existing forecast. These results apply to this summary and linear model. They leave open whether a model can learn specific player interactions from longer sequences.
