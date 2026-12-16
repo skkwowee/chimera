@@ -1904,3 +1904,38 @@ For [winner probabilities](development/firstweightwin.csv), the training-fold pr
     python studies/chimera15/firstweight15.py
     python studies/chimera15/firstweight15.py --winner
     python studies/chimera15/quietprior15.py
+
+### What improves when the network predicts the side separately?
+
+The [separated model](development/firstsplit.csv) first allocates probability to no change or one of the two sides. It then distributes each side's probability among its active players. The joint model instead normalizes all ten players and no change together. On linked held-map windows, eleven-outcome Brier fell from 0.544718 to 0.523812. Conditional on a change, side Brier fell from 0.232851 to 0.219393. On the 845 quiet windows with a change, side Brier fell from 0.232886 to 0.221630, a gain of 0.011256 with a series interval of 0.003979 to 0.018091.
+
+[Team winner](development/firstsplit_winner.csv) Brier was 0.155424 and [map winner](development/firstsplitmaps_winner.csv) Brier was 0.156082. The control distributing label mass uniformly among active teammates scored slightly better at 0.155235 and 0.155943. The improved player forecasts still have no clear incremental winner benefit.
+
+    python studies/chimera15/firstsplit15.py --test --maps
+    python studies/chimera15/firstsplit15.py
+    python studies/chimera15/firstsplit15.py --score
+    python studies/chimera15/firstsplit15.py --maps
+    python studies/chimera15/firstsplit15.py --maps --score
+    python studies/chimera15/firstcompare15.py
+
+### Which windows did the ten-second requirement exclude?
+
+We extracted anonymous roster exit times from all 83 development and extra replays. Current activity matched the stored histories throughout. An independent scan checked the exact labels. The [development audit](development/firstcomplete_audit.csv) covers 12,396 windows. The previous requirement for two successive observations discarded 1,554 windows. Of those, 1,276 contained a roster change. Exactly 1,277 of the excluded windows ended within ten seconds. Missing links also occur near the observation cutoff.
+
+The [complete evaluation](development/firstcomplete.csv) counts the first exit through ten seconds or round end, whichever comes first. There were 5,264 changes, including nine exact ties. In the 10,842 previously linked windows, resolving the order within each half second changed 169 labels without changing whether an event occurred.
+
+We [refitted the event and side trees](development/firstrefit.csv) with either linked or complete training windows. Both columns below use exact event times and identical evaluation rows.
+
+| Held-map task | Linked training | Complete training |
+|---|---:|---:|
+| Any change, all windows | 0.177668 | 0.165141 |
+| Side given change, all events | 0.257966 | 0.226292 |
+| Side given change, rounds ending within ten seconds | 0.346250 | 0.191014 |
+| Side given change, linked windows | 0.227492 | 0.234203 |
+| Side given change, quiet windows | 0.226220 | 0.229349 |
+
+The overall side gain held in all 16 series on both splits. Its source matters. Complete training recovered accuracy in soon-ending rounds while losing ground on ongoing play. The ending group is a retrospective diagnostic. Time remaining and future eligibility never enter the predictor. The reported side scores condition on an observed change and are separate from winner Brier.
+
+    python studies/chimera15/firsttick15.py
+    python studies/chimera15/firstcomplete15.py
+    python studies/chimera15/firstrefit15.py

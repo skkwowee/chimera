@@ -1,0 +1,6 @@
+group,windows,excluded,events,ties,ended,linked,different
+all,12396,0,5264,9,1277,10842,169
+quiet,3207,0,865,3,22,3183,44
+linked,10842,0,3988,6,0,10842,169
+unlinked,1554,0,1276,3,1277,0,0
+ending,1277,0,1080,2,1277,0,0

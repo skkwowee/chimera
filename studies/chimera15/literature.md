@@ -384,3 +384,7 @@ In [FalleN's discussion of changing roles](https://www.hltv.org/news/28217/falle
 ### Who changes status first?
 
 [HLTV's opening statistics](https://www.hltv.org/stats/players/opening?csVersion=CS2) separate individual opening involvement from team outcomes. [DeepHit](https://ojs.aaai.org/index.php/AAAI/article/download/11842/11701) models competing causes and event times. We borrow the idea of competing outcomes at a fixed horizon. In each ten-second replay interval only one player can be first to leave active play, except when the sampling rate produces ties. We split target mass across tied players. This experiment requires complete follow-up and does not estimate a survival curve or account for censoring.
+
+### Round endings and event selection
+
+[HLTV's viewing guide](https://www.hltv.org/news/38480/how-to-watch-counter-strike) gives examples of players surviving unfavorable rounds. A roster can stay intact until the round ends, and the final seconds can also contain decisive changes. The [competing risks validation guide](https://www.bmj.com/content/377/bmj-2021-069249) distinguishes an observed competing outcome from missing follow-up. Here a recorded round ending prevents any further in-round change. We count the first roster exit if it occurs by the earlier of the horizon and the recorded end, including events on that final tick. Otherwise the outcome is no exit in that interval. Requiring ten seconds of ongoing play would exclude observed outcomes.

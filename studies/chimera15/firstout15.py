@@ -50,13 +50,14 @@ class First(Messages):
         return super().readout(c, z, valid)
 
 
-def train(transfer, test, factory=First, study="firstout"):
+def train(transfer, test, factory=First, study="firstout", extra_targets=None):
     from features14 import development
 
     d, h, r, _ = development()
     dev, _, _ = load_forecasts()
     prev, _ = windows(d, h)
     t, u = labels(h, prev)
+    recipes = extra_targets(h, prev, t) if extra_targets else {}
     device = "cpu" if test else "cuda"
     if test:
         order = [2, 3, 0, 4, 1, 9, 6, 5, 8, 7]
@@ -79,11 +80,13 @@ def train(transfer, test, factory=First, study="firstout"):
     path = None if test else torch.tensor(geometry(d, h, r), device=device) / 1000
     target, control = [torch.tensor(z, device=device) for z in (t, u)]
 
+    targets = {key: torch.tensor(val, device=device) for key, val in recipes.items()}
+
     def view(original, mode):
         return augment(original, mode, path)
 
     def objective(model, b, w, mode):
-        label = (control if mode == "side" else target)[b]
+        label = targets.get(mode, control if mode == "side" else target)[b]
         ce = -(model.logits[: len(b)].log_softmax(1) * label).sum(1)
         return (0 if mode == "plain" else 0.25) * (ce * w).mean()
 
@@ -98,7 +101,17 @@ def train(transfer, test, factory=First, study="firstout"):
             model(c[b], x[b], alive[b])
             v[b.cpu().numpy()] += model.logits.softmax(1).cpu().numpy() / len(FRESH)
 
-    main(transfer, test, view, MODES, study=study, seeds=FRESH, after_fit=save, factory=factory, auxiliary=objective)
+    main(
+        transfer,
+        test,
+        view,
+        tuple(recipes) if recipes else MODES,
+        study=study,
+        seeds=FRESH,
+        after_fit=save,
+        factory=factory,
+        auxiliary=objective,
+    )
     prefix = study + ("maps" if transfer else "")
     for name, v in out.items():
         np.testing.assert_allclose(v.sum(1), 1, atol=1e-6)
