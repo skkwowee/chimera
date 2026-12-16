@@ -946,3 +946,32 @@ Run from the project root with the existing local development caches, CUDA and s
 Run python studies/chimera15/signature15.py with the same development caches. In [signature.csv](development/signature.csv), four seconds of player speed, turn magnitude, health loss and route change are paired with teammate and opponent movement and health loss. The model pools signed areas across currently active players on each team. Reversing time flips their sign. Shuffling all channels together within a window preserves totals and simultaneous relationships.
 
 In the direction blend the ordered model scored 0.342250 Brier against 0.342199 for totals and 0.342253 after shuffling. With all ten active it scored 0.410298 against 0.409840 for totals. The change blend also lost to totals. Keep the existing forecast. These results apply to this summary and linear model. They leave open whether a model can learn specific player interactions from longer sequences.
+
+### What gets lost between five-second labels?
+
+Across 11,618 [linked development windows](development/paths_audit.csv), 338 had a change in active-player count difference that disappeared by five seconds. In another 67 the first change and final change pointed in opposite directions. Changes are measured relative to the starting difference. These counts cover linked continuing play and do not measure round endings.
+
+We trained a shared player encoder on 17 observations with teammate and opponent context. Seven recipes cover the endpoint alone, first-change hazards, three joint 3D futures, a single future, masked reconstruction, all three auxiliary methods together and a control that rotates future paths among active teammates. Hazards use two competing rates per half-second. Pretraining hides 30% of active histories in expectation and reconstructs eight motion steps from the remaining inputs. An initial pilot exposed the final motion step. The reported runs mask it and replace the pilot entirely.
+
+Each forecast averages epochs eight and ten across three seeds in eight development folds. The blend replaces a quarter of the conditional three-way prediction, preserving the selected round-ending probabilities. Single-player substitutions repeat the current state throughout one history with zero movement and leave the other nine histories fixed. The [freeze results](development/paths_freeze.csv) measure sensitivity to this artificial input. They cannot identify how a different player decision would have changed the outcome.
+
+The [trajectory diagnostic](development/paths_trajectory.csv) averages Euclidean error over active observations within each linked scene, then over scenes and equally over folds and seeds at epoch ten. Displacements are divided by 300 and clipped to ±4 per coordinate. The oracle picks a hypothesis after seeing the whole scene and is unavailable at prediction time. The [drift control](development/drift.csv) extrapolates the last half-second displacement with a fixed retention factor per step. Of six tested values, 0.75 gave the lowest error at 0.54238 compared with 0.61548 for staying still and 0.76396 for constant velocity.
+
+| Forecast | Overall Brier | All ten active |
+| --- | ---: | ---: |
+| Selected | 0.342211 | 0.409846 |
+| Endpoint alone | 0.345884 | 0.417147 |
+| Combined | 0.345490 | 0.416930 |
+| Endpoint with routes | 0.343482 | 0.414416 |
+| Masked with routes | 0.343332 | 0.414134 |
+| Combined with routes | 0.343736 | 0.414924 |
+
+[Direct](development/paths_loss.csv) and [route](development/routepaths_loss.csv) forecasts both trail the selected model. Joint trajectory error reached 0.55128 without routes compared with 0.63481 for shuffled teammates. That difference translated to only 0.000061 team Brier gain over the shuffled control, with a descriptive series interval from −0.000173 to +0.000277. The route model with masked training improved the [direction-only blend](development/routepaths_components.csv) by 0.000035 overall and won seven of 16 series.
+
+With all ten active, [freezing one player's history](development/routepaths_freeze.csv) in the route endpoint model increased Brier loss by 0.001258 on average across 47,350 substitutions, with an increase in every series. This test also freezes route features for that player. It shows that the model uses information in the histories, but cannot isolate movement from changing map context. The endpoint model itself still trails the selected forecast. Validation and independent confirmation remain closed.
+
+    python studies/chimera15/checkpaths15.py --test
+    python studies/chimera15/paths15.py --both
+    python studies/chimera15/checkpaths15.py
+    python studies/chimera15/checkpaths15.py --route
+    python studies/chimera15/drift15.py

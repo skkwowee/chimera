@@ -288,3 +288,7 @@ Compare successive changes in predicted round value with measured short-term adv
 ### Order within short histories
 
 [Chevyrev and Kormilitzin](https://arxiv.org/abs/1603.03788) describe path signatures and the signed area interpretation of second-order terms. [Graham](https://arxiv.org/abs/1308.0371) uses signatures to encode online pen trajectories. We test the antisymmetric second-order terms on cumulative behavior channels with a joint timestamp shuffle to isolate order from totals and synchronous correlations.
+
+### Forecasting departures from simple motion
+
+[Styles, Ross and Sanchez](https://arxiv.org/abs/1905.03681) study short pedestrian forecasts. The [constant-velocity correction discussion in chapter 4](https://wrap.warwick.ac.uk/id/eprint/171477/1/WRAP_Theses_Styles_2021.pdf#page=88) motivates a separate correction target. Here we use a decaying displacement over five seconds and train three shared scene hypotheses on residuals. Decay was chosen on development folds, so the comparison is exploratory.
