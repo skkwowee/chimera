@@ -2011,3 +2011,30 @@ The small team-fold gain over latent reversed when excluding maps. Neither compa
     python studies/chimera15/branchjoint15.py --score
     python studies/chimera15/branchjoint15.py --maps
     python studies/chimera15/branchjoint15.py --maps --score
+
+### Is one team likely to pull ahead, and which one?
+
+Using the same quiet observations and trees, count all roster exits through the earlier of the horizon and round end. Unequal is a binary target. Lead is 1 for the first side ahead, 0.5 for level and 0 for behind. The CSV brier column for lead is mean squared error on this scale. The first quiet visit results below exclude the evaluated map from fitting.
+
+| Horizon | Unequal direct | Unequal routes | Lead direct | Lead routes |
+|---|---:|---:|---:|---:|
+| 10 s | 0.153910 | 0.134194 | 0.046690 | 0.045958 |
+| 20 s | 0.224749 | 0.206799 | 0.087837 | 0.087600 |
+| 30 s | 0.235292 | 0.220975 | 0.113121 | 0.112631 |
+
+Routes improved prediction of unequal counts in 16, 16 and 14 of 16 series respectively. Lead gains were small. At ten seconds the map gain was 0.000732 (interval 0.000059 to 0.001321), but the team split lost 0.000076. At thirty seconds the team split lost 0.001428. These overlapping exploratory comparisons provide little consistent evidence about which team benefits.
+
+    python studies/chimera15/pacelead15.py
+
+### Does retaining earlier positions change the winner forecast?
+
+For each active player, use three historical locations as reference points. At each point measure every current player's 3D proximity with exponential decay and their share of team proximity, allowing for unoccupied space. These inputs are proxies for presence. They omit visibility and the strategic importance of the location. Compare against zeroed features in an otherwise identical network under uniform observation weights (moving vs base) and inverse round length weights (round vs weighted).
+
+On first quiet visits, the map-excluded winner Brier went from 0.225942 to 0.225983 under uniform weights and from 0.225476 to 0.225506 under inverse length weights. The respective team-fold gains were −0.000022 and 0.000011. All four intervals included zero. Neither the extra inputs nor changing the weights provided a reliable improvement here.
+
+    python studies/chimera15/footprint15.py --test --maps
+    python studies/chimera15/footprint15.py
+    python studies/chimera15/footprint15.py --score
+    python studies/chimera15/footprint15.py --maps
+    python studies/chimera15/footprint15.py --maps --score
+    python studies/chimera15/checkfootprint15.py

@@ -10,7 +10,7 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from swing15 import DEST, load_forecasts, partition, weights
 
 
-def main():
+def main(targets=None, prefix="pace"):
     from features14 import development, make_blocks
 
     d, h, r, _ = development()
@@ -35,9 +35,10 @@ def main():
     )
     t = tick_labels(h)[0]
     assert np.allclose(t[q].sum(1), 1)
+    tasks = targets(h, q) if targets else [("event", (t[:, 10] == 0).astype(float)), ("win", d.win.to_numpy())]
     rows = []
     for split in ("teams", "maps"):
-        for task, y in [("event", (t[:, 10] == 0).astype(float)), ("win", d.win.to_numpy())]:
+        for task, y in tasks:
             pred = {k: np.full(n, np.nan) for k in fields}
             for f in range(8):
                 tr, te = partition(d, f)
@@ -61,7 +62,7 @@ def main():
                         pred[key][test] = model.predict(z[test]).clip(0.005, 0.995)
                 print(split, task, f, flush=True)
             assert all(np.isfinite(p[q[:n]]).all() for p in pred.values())
-            np.savez(DEST / f"pace-{split}-{task}-local.npz", **pred)
+            np.savez(DEST / f"{prefix}-{split}-{task}-local.npz", **pred)
             for sample, mask in dict(
                 first=q & (seconds == first), window=q, **{str(i): q & (seconds == i) for i in range(15, 61, 5)}
             ).items():
@@ -86,7 +87,7 @@ def main():
                             **interval(frame, w, old - new),
                         )
                     )
-    pd.DataFrame(rows).to_csv(DEST / "pace.csv", index=False)
+    pd.DataFrame(rows).to_csv(DEST / f"{prefix}.csv", index=False)
 
 
 if __name__ == "__main__":

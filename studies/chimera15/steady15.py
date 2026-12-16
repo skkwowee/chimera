@@ -21,7 +21,18 @@ def objective(scores, t, w, mask, mode):
     return ((point + (0 if mode == "plain" else 4) * extra) * w).mean()
 
 
-def main(transfer, test, view=None, modes=MODES, study=None, seeds=SEEDS, after_fit=None, factory=None, auxiliary=None):
+def main(
+    transfer,
+    test,
+    view=None,
+    modes=MODES,
+    study=None,
+    seeds=SEEDS,
+    after_fit=None,
+    factory=None,
+    auxiliary=None,
+    uniform_modes=(),
+):
     from coordinate14 import no_map
     from features14 import development
 
@@ -68,6 +79,7 @@ def main(transfer, test, view=None, modes=MODES, study=None, seeds=SEEDS, after_
     link = torch.tensor(prior, device="cuda")
     prefix = (study or ("steady" if view is None else "steadyspace")) + ("maps" if transfer else "")
     for mode in modes:
+        weight = torch.ones_like(w) if mode in uniform_modes else w
         inputs = original if view is None else view(original, mode)
         mask = torch.tensor(masks[mode if view is None else "stable"], device="cuda")
         pred = np.full((len(seeds), n), np.nan)
@@ -83,9 +95,9 @@ def main(transfer, test, view=None, modes=MODES, study=None, seeds=SEEDS, after_
                     for b in train[torch.randperm(len(train), device="cuda")].split(256):
                         ix = torch.cat([b, b if mode == "repeat" else link[b]])
                         scores = model(c[ix], x[ix], alive[ix])
-                        loss = objective(scores, y[b], w[b], mask[b], mode)
+                        loss = objective(scores, y[b], weight[b], mask[b], mode)
                         if auxiliary is not None:
-                            loss = loss + auxiliary(model, b, w[b], mode)
+                            loss = loss + auxiliary(model, b, weight[b], mode)
                         opt.zero_grad(set_to_none=True)
                         loss.backward()
                         torch.nn.utils.clip_grad_norm_(model.parameters(), 1)
