@@ -1939,3 +1939,17 @@ The overall side gain held in all 16 series on both splits. Its source matters. 
     python studies/chimera15/firsttick15.py
     python studies/chimera15/firstcomplete15.py
     python studies/chimera15/firstrefit15.py
+
+### Where did complete training help?
+
+We [partitioned the 5,264 first changes](development/firstselection.csv) by how many players were still active at forecast time. The contribution column keeps the full event set's weights, so its entries sum to the 0.031674 held-map side Brier improvement above. Each subgroup Brier instead balances the rounds and series represented within that group.
+
+| Current roster | Changes | Linked training Brier | Complete training Brier | Contribution |
+|---|---:|---:|---:|---:|
+| At least one side down to one player | 836 | 0.423158 | 0.201485 | 0.029258 |
+| At least two on both sides, fewer than ten total | 3,034 | 0.234844 | 0.228060 | 0.002306 |
+| All ten active | 1,394 | 0.229599 | 0.229382 | 0.000110 |
+
+The first group accounts for 92% of the improvement. Requiring ten more seconds of play removed 717 of its 836 changes, often precisely because losing the last player ends the round. The small five-versus-five difference had a series interval from −0.003845 to 0.004566. This fixes a major source of late-round selection bias, with little evidence of improved understanding of opening movement.
+
+    python studies/chimera15/firstselection15.py
