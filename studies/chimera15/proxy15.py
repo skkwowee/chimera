@@ -66,7 +66,7 @@ def fit(inputs, y, w, tr, te, aux, extra, seed, mode):
         return torch.cat([forward(b).sigmoid() for b in te.split(512)]).cpu().numpy()
 
 
-def main(prefix="proxy", seeds=SEEDS, modes=MODES):
+def main(prefix="proxy", seeds=SEEDS, modes=MODES, transform=None):
     from coordinate14 import no_map
     from features14 import development
     from search14 import target
@@ -103,7 +103,9 @@ def main(prefix="proxy", seeds=SEEDS, modes=MODES):
     assert len(seeds) == len(reference)
     for mode in modes:
         pred = np.full_like(reference, np.nan)
+        view = inputs[1] if transform is None else transform(inputs, mode)
         for fold, (scaled, w, tr, te, aux) in enumerate(folds):
+            scaled = (scaled[0], view, scaled[2])
             lab = labels(delta, mode)
             if mode == "opening":
                 aux = aux[full[aux]]
@@ -118,6 +120,7 @@ def main(prefix="proxy", seeds=SEEDS, modes=MODES):
             for i, seed in enumerate(seeds):
                 pred[i, te.cpu().numpy()] = fit(scaled, t, w, tr, te, a, extra, seed, mode)
             print(mode, fold, flush=True)
+        del view, scaled
         assert np.isfinite(pred).all()
         if mode == "off" and seeds == SEEDS:
             np.testing.assert_allclose(pred, reference, atol=1e-6, rtol=0)
