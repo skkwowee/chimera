@@ -2208,3 +2208,32 @@ With maps excluded, 531 windows were flagged. An intact sample with a different 
 For the jointly trained network, updating the winner estimate from five seconds earlier on flagged windows improved map Brier by 0.000110 (interval −0.002202 to 0.002095). The corresponding team-fold update lost 0.000292. A predicted formation change by itself provides little evidence for changing the winner estimate.
 
     python studies/chimera15/switchvalue15.py
+
+### What happens across all four cyclic teammate rotations?
+
+Refit the same trees for each of the four ways to rotate separation weights among the five teammates. Each rotation keeps the complete set of forecast probabilities on each team. Compare the intended assignment with the average of the four losses. This avoids choosing a single favorable or unfavorable assignment.
+
+| Winner Brier | Mean rotated loss | Correct assignment | Gain interval |
+|---|---:|---:|---:|
+| First visits, team folds | 0.239544 | 0.238115 | −0.002086 to 0.005227 |
+| First visits, map exclusions | 0.247216 | 0.245770 | −0.001193 to 0.003967 |
+| All quiet visits, team folds | 0.229017 | 0.227394 | −0.001213 to 0.004755 |
+| All quiet visits, map exclusions | 0.242363 | 0.239378 | 0.000226 to 0.005809 |
+
+The correct assignment had the lowest first-visit winner Brier on both splits. Only the equally weighted observations with maps excluded had a gain interval above zero. On those observations, count difference MSE at thirty seconds was 2.698293 against an average 2.690636 for the rotations. Weighting only position, resources or movement also failed to beat the full feature set for winner Brier on that sample. The [feature comparisons](development/gapcontrols.csv) and [rotation audit](development/gapshifts.csv) give partial evidence that the assignment matters in this tree model. They do not establish an improvement over the existing winner forecast.
+
+    python studies/chimera15/gapcontrols15.py
+    python studies/chimera15/checkgapcontrols15.py
+
+### Can the winner network directly use the separation forecasts?
+
+At five versus five, subtract each team's average player representation from each member's representation. Weight the deviations by predicted separation probabilities at five and ten seconds, including the probability that all players remain active. A small network uses those summaries to adjust winner log odds. The zero-adjustment control retains the same auxiliary targets. The other controls train on current identities or omit separation supervision.
+
+Across 12,396 observations the adjustment changed winner Brier from 0.156498 to 0.156577 on team folds and from 0.156993 to 0.156736 with maps excluded. On first quiet visits with maps excluded it went from 0.226267 to 0.225611, a gain of 0.000656 with a series interval of −0.001281 to 0.002954. Training on current identities scored 0.224964. There is no clear advantage here for learning future separation.
+
+    python studies/chimera15/widepool15.py --test --maps
+    python studies/chimera15/widepool15.py
+    python studies/chimera15/widepool15.py --score
+    python studies/chimera15/widepool15.py --maps
+    python studies/chimera15/widepool15.py --maps --score
+    python studies/chimera15/checkwidejoint15.py --pool

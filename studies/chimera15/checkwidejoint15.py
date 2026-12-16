@@ -11,7 +11,7 @@ from widejoint15 import MODES
 from widest15 import targets
 
 
-def main(check=False):
+def main(check=False, modes=MODES, study="widejoint"):
     from features14 import development
 
     d, h, r, _ = development()
@@ -22,7 +22,7 @@ def main(check=False):
     t = targets(d, h, r)[:n, 0]
     baseline = pd.read_csv(DEST / "widest.csv")
     rows = []
-    for split, prefix in [("teams", "widejoint"), ("maps", "widejointmaps")]:
+    for split, prefix in [("teams", study), ("maps", study + "maps")]:
         for sample, frame in dict(first=first, window=dev[q]).items():
             ix = dev.index.get_indexer(frame.index)
             w = weights(frame) if sample == "first" else np.full(len(ix), 1 / len(ix))
@@ -41,7 +41,7 @@ def main(check=False):
                     np.testing.assert_allclose(col.to_numpy(), w @ err)
                 if check:
                     continue
-                p = {k: np.load(DEST / f"{prefix}-local-{k}.npy")[ix, j].astype(float) for k in MODES if k != "none"}
+                p = {k: np.load(DEST / f"{prefix}-local-{k}.npy")[ix, j].astype(float) for k in modes if k != "none"}
                 p["tree"] = tree["moving"][ix]
                 p["pooled"] = p["moving"].copy()
                 p["pooled"][:, :, :5] = p["moving"][:, :, :5].mean(2, keepdims=True)
@@ -49,7 +49,7 @@ def main(check=False):
             if check:
                 continue
             losses["win"] = {
-                k: (np.load(DEST / f"{prefix}-{k}.npy").mean(0)[ix] - frame.win.to_numpy()) ** 2 for k in MODES
+                k: (np.load(DEST / f"{prefix}-{k}.npy").mean(0)[ix] - frame.win.to_numpy()) ** 2 for k in modes
             }
             for task, loss in losses.items():
                 new = loss["moving"]
@@ -72,9 +72,14 @@ def main(check=False):
     print("Verified all widest reference scores and intact counts")
     if not check:
         report = pd.DataFrame(rows)
-        report.to_csv(DEST / "widejoint.csv", index=False)
+        report.to_csv(DEST / f"{study}.csv", index=False)
         print(report[report["sample"] == "first"].round(6).to_string(index=False))
 
 
 if __name__ == "__main__":
-    main("--check" in sys.argv)
+    if "--pool" in sys.argv:
+        from widepool15 import MODES as pool_modes
+
+        main(False, pool_modes, "widepool")
+    else:
+        main("--check" in sys.argv)

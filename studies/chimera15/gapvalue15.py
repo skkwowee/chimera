@@ -42,7 +42,7 @@ def combine(base, z, p):
     return np.column_stack([base, rel[:, 0], rel[:, 1], rel[:, 0] - rel[:, 1], p.max(2)])
 
 
-def main():
+def main(extra=None, prefix="gapvalue"):
     from features14 import development, make_blocks
 
     d, h, r, _ = development()
@@ -75,13 +75,7 @@ def main():
     y = dict(win=d.win.to_numpy(), net=exits[:, 1] - exits[:, 0])
     rows = []
     for split in ("teams", "maps"):
-        out = {
-            task: {
-                k: np.full(n, np.nan)
-                for k in ("base", "current", "peer", "confidence", "anonymous", "assigned", "summary", "forecast")
-            }
-            for task in y
-        }
+        out = {task: {} for task in y}
         for f in range(8):
             tr, te = partition(d, f)
             for name in [None] if split == "teams" else sorted(d.iloc[te]["map"].unique()):
@@ -104,20 +98,26 @@ def main():
                     peer=combine(base, z, np.roll(p, 1, axis=2)),
                     forecast=combine(base, z, p),
                 )
+                if extra is not None:
+                    fields = extra(base, z, p)
                 for task, target in y.items():
                     for key, field in fields.items():
+                        if key not in out[task]:
+                            out[task][key] = np.full(n, np.nan)
                         out[task][key][test] = tree().fit(field[train], target[train]).predict(field[test])
             print(split, f, flush=True)
         for task, pred in out.items():
             if task == "win":
                 pred = {k: v.clip(0.005, 0.995) for k, v in pred.items()}
             assert all(np.isfinite(v[q[:n]]).all() for v in pred.values())
-            np.savez(DEST / f"gapvalue-{split}-{task}-local.npz", **pred)
+            np.savez(DEST / f"{prefix}-{split}-{task}-local.npz", **pred)
             for sample, frame in dict(first=first, window=dev[q[:n]]).items():
                 ix = dev.index.get_indexer(frame.index)
                 w = weights(frame) if sample == "first" else np.full(len(ix), 1 / len(ix))
                 loss = {k: (v[ix] - y[task][ix]) ** 2 for k, v in pred.items()}
-                for a in ("base", "current", "peer", "confidence", "anonymous", "assigned", "summary"):
+                for a in pred:
+                    if a == "forecast":
+                        continue
                     old, new = loss[a], loss["forecast"]
                     rows.append(
                         dict(
@@ -133,7 +133,7 @@ def main():
                         )
                     )
     report = pd.DataFrame(rows)
-    report.to_csv(DEST / "gapvalue.csv", index=False)
+    report.to_csv(DEST / f"{prefix}.csv", index=False)
     print(report.round(6).to_string(index=False))
 
 
