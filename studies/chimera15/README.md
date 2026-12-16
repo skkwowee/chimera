@@ -16,7 +16,7 @@ We studied 571 rounds at their first eligible quiet visit. All ten players were 
 
 The main evaluation lesson is that [dividing each round's weight across all its quiet windows](development/landmark.csv) depends on future duration. A promising calibration change reversed at first visits and every fixed clock tested. Results below are exploratory. The same 16 series were reused across many comparisons, and intervals do not adjust for model selection. Validation and independent confirmation remain unopened.
 
-A [matched assignment test](development/gapmatch.csv) found a small winner gain in the tree model when weighting all quiet observations equally. The gain was uncertain at first visits, and [the neural correction](development/poolaudit.csv) did worse than disabling it on quiet observations with maps excluded. These results do not justify individual credit for winning.
+A [matched assignment test](development/gapmatch.csv) found a small winner gain in the tree model when weighting all quiet observations equally. The gain was uncertain at first visits, and [the neural correction](development/poolaudit.csv) did worse than disabling it on quiet observations with maps excluded. Restricting the adjustment to one side also produced [no reliable improvement after checking all 72 comparisons](development/sideaudit.csv). These results do not justify individual credit for winning.
 
 Run `python studies/chimera15/checkoverview15.py` to verify this table and the clock and switch comparisons from the published aggregates alone.
 
@@ -28,7 +28,7 @@ The strongest [input test](development/subsetomit.csv) was map context. Replacin
 
 ## Leading development result
 
-Distinguishing equal losses from no losses during training lowered [five-outcome Brier loss](development/equal_endpoint.csv) from 0.342659 to **0.342211**. The total reduction from Chimera 14's 0.347158 is 1.43%. Accuracy was 75.24%, essentially unchanged from the prior scene model. [Change Brier](development/equal_binary.csv) fell from 0.131858 to **0.131529**. At 0.5, recall reached 47.31% with 65.69% precision. Direction and winner forecasts are unchanged.
+Distinguishing equal losses from no losses during training lowered [five-outcome Brier loss](development/equal_endpoint.csv) from 0.342659 to **0.342211**. The total reduction from Chimera 14's 0.347158 is 1.43%. Accuracy was 75.24%, essentially unchanged from the prior scene model. [Change Brier](development/equal_binary.csv) fell from 0.131858 to **0.131529**. At 0.5, recall reached 47.31% with 65.69% precision. This finer loss leaves the preceding Chimera 15 direction and winner forecasts unchanged. The scorecard below compares the full model with Chimera 14.
 
 Use half weight on the finer conditional loss and average six runs. Blend that change forecast at 25% as before. Both seed blocks improved and the gain survived [each single omission](development/fine_omit.csv) of a map, team, series or fold. The result reuses the same development games. The finer forecast of equal losses specifically among stable windows remains uncertain. Run reproduce15.py then refitfine15.py with local development caches to check both scores.
 
@@ -2263,3 +2263,23 @@ On all quiet observations with maps excluded, rotating both sides changed probab
     python studies/chimera15/poolaudit15.py
     python studies/chimera15/poolaudit15.py --maps
     python studies/chimera15/poolaudit15.py --compare
+
+### Is the winner adjustment more useful for one side?
+
+Keep the same targets and train three variants of the final adjustment. The first uses only the T side's separation summary, the second uses only the CT side's, and the third uses both sides at ten seconds alone. Both teams remain in the underlying network. [All 72 comparisons](development/sidepool.csv) cover three controls, two splits and four overlapping samples.
+
+| Map-excluded winner Brier | No adjustment | T only | CT only | Both at 10 s | Both at 5 and 10 s |
+|---|---:|---:|---:|---:|---:|
+| All 12,396 observations | 0.156993 | 0.156824 | 0.156923 | 0.156915 | 0.156736 |
+| First quiet visit, 571 rounds | 0.226267 | 0.225765 | 0.226458 | 0.226270 | 0.225611 |
+| First quiet visit from 45 s, 242 rounds | 0.230295 | 0.229691 | 0.229173 | 0.229442 | 0.228353 |
+
+The CT-only adjustment improved over no adjustment in 13 of 16 series for the last row, yet the original two-sided adjustment scored better. To check how easy it is to find a favorable comparison, we recomputed all 72 paired loss differences by series. We enumerated all 65,536 sign assignments to the 16 series, using the same signs across comparisons. Each statistic is the absolute sum of signed contributions divided by their Euclidean norm. The [audit](development/sideaudit.csv) reports the fraction reaching the observed statistic for one comparison and for the maximum across all 72.
+
+For that CT-only result the fraction rose from 0.0272 to 0.4767 after accounting for the search. The smallest maximum-based fraction in the experiment was 0.2657. This diagnostic assumes sign symmetry and independent series under the null. Repeated teams and overlapping training sets limit that assumption, and this check covers only the last experiment. We retain the existing winner forecast.
+
+    python studies/chimera15/sidepool15.py --test --maps
+    python studies/chimera15/sidepool15.py
+    python studies/chimera15/sidepool15.py --maps
+    python studies/chimera15/sidepool15.py --compare
+    python studies/chimera15/sideaudit15.py

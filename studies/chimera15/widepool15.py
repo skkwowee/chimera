@@ -14,13 +14,16 @@ class Pool(Wide):
         super().__init__(mode)
         self.adjust = nn.Sequential(nn.Linear(256, 48), nn.SiLU(), nn.Linear(48, 1, bias=False))
 
+    def select(self, summary):
+        return summary
+
     def readout(self, c, z, valid):
         result = super().readout(c, z, valid)
         player = z.reshape(len(z), 2, 5, 64)
         delta = player - player.mean(2, keepdim=True)
         probs = self.logp.exp()[..., :5]
         # Include the chance of an intact sample. Only use this correction at five versus five.
-        summary = torch.einsum("bhtp,btpd->bhtd", probs, delta).flatten(1)
+        summary = self.select(torch.einsum("bhtp,btpd->bhtd", probs, delta)).flatten(1)
         if self.mode == "unweighted":
             summary = summary * 0
         correction = self.adjust(summary).flatten() - self.adjust(torch.zeros_like(summary)).flatten()
