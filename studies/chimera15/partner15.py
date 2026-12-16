@@ -85,12 +85,18 @@ class Partners(Messages):
         return super().readout(c, z, valid)
 
 
-def run(transfer, test):
+def run(transfer, test, steps=1, view=transform, modes=MODES, study="partner"):
     from features14 import development
 
     d, h, _, _ = development()
     dev, _, _ = load_forecasts()
     prev, _ = windows(d, h)
+    first = prev
+    for _ in range(steps - 1):
+        prev = np.where(prev >= 0, first[prev], -1)
+    linked = np.flatnonzero(prev >= 0)
+    seconds = d.seconds.to_numpy()
+    assert (seconds[linked] - seconds[prev[linked]] == 5 * steps).all()
     eligible, now, later = targets(h, prev)
     if test:
         ix = np.nonzero(later >= 0)
@@ -102,9 +108,9 @@ def run(transfer, test):
         x = torch.randn(4, 17, 10, 76)
         a = torch.ones(4, 10, dtype=torch.bool)
         net = Partners("moving").eval()
-        y = net(*transform((c, x, a), "moving"))
+        y = net(*view((c, x, a), "moving"))
         logit = net.logits
-        torch.testing.assert_close(net(*transform((c, x[:, :, order], a), "moving")), y)
+        torch.testing.assert_close(net(*view((c, x[:, :, order], a), "moving")), y)
         torch.testing.assert_close(net.logits, logit[:, :, order][:, :, :, order])
         (y.sum() + logit.softmax(-1).square().sum()).backward()
         assert all(torch.isfinite(p.grad).all() for p in net.parameters())
@@ -134,15 +140,15 @@ def run(transfer, test):
     main(
         transfer,
         test,
-        transform,
-        MODES,
-        study="partner",
+        view,
+        modes,
+        study=study,
         seeds=FRESH,
         after_fit=save,
         factory=Partners,
         auxiliary=objective,
     )
-    prefix = "partnermaps" if transfer else "partner"
+    prefix = study + ("maps" if transfer else "")
     for name, p in out.items():
         np.testing.assert_allclose(p.sum(-1), 1, atol=1e-6)
         np.save(DEST / f"{prefix}-local-{name}.npy", p)

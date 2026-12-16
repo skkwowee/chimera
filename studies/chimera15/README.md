@@ -1783,3 +1783,18 @@ For each pair of teammates we found the smallest distance threshold at which a c
 The [winner test](development/regroup.csv) uses windows with all ten active and a prior observation. The direct logistic model includes game state, motion, direct teammate distances and opponent proximity summaries. We also applied the change in model log odds to the existing candidate. Only the adjustment excludes the held map in this second test. On quiet windows the full correction worsened Brier by 0.000326 for teams and 0.000332 for maps. Both raw models also worsened slightly. Reassigning opponent distances did about as well. These data give no evidence that geometric connectivity alone identifies valuable regrouping. The calculation ignores walls and available paths.
 
     python studies/chimera15/regroup15.py
+
+### Does each velocity need to belong to the right player?
+
+We forecast nearest players ten seconds ahead using two consecutive five-second links. The swapped control rotates displacement histories among active teammates before constructing pair features. It preserves the current positions, individual player channels and set of velocities on each side. Both training and evaluation use the same reassignment rule.
+
+On the [matched scenes](development/partnerlong.csv), retaining the correct velocities improved nearest teammate and opponent Brier in all 16 series under both splits. The reductions were 0.004576 and 0.010034 on excluded teams and 0.003850 and 0.008721 on excluded maps. This indicates that some movement information is specific to a player's location.
+
+[Team winner](development/partnerlong_winner.csv) Brier improved by just 0.000030 against the swap, with an interval spanning zero. [Map winner](development/partnerlongmaps_winner.csv) Brier improved by 0.000083 to 0.156033, with a series interval of 0.000028 to 0.000135. On quiet map windows the difference was 0.000063 and the interval crossed zero. These small exploratory effects need replication with new seeds.
+
+    python studies/chimera15/partnerlong15.py --test --maps
+    python studies/chimera15/partnerlong15.py
+    python studies/chimera15/partnerlong15.py --score
+    python studies/chimera15/partnerlong15.py --maps
+    python studies/chimera15/partnerlong15.py --maps --score
+    python studies/chimera15/partnerhorizon15.py --neural
