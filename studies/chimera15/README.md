@@ -1079,3 +1079,26 @@ The [quarter-weight blend](development/arrivalwin.csv) worsened winner Brier fro
     python studies/chimera15/arrival15.py
     python studies/chimera15/arrivalwin15.py
     python studies/chimera15/checkarrival15.py
+
+### What the eight-second history misses
+
+**The objective clock carries information beyond the recent replay.** We aligned recorded objective events to the freeze-end clock for all 83 development and extra replays. All 4,290 event-active windows matched the recorded flag, with no disagreements across the 17 observations per window. Of those, 1,692 are development evaluation windows. Only elapsed time and the event actor's recorded position at or before the forecast are used. This is a spectator view. The actor position is a proxy for objective location.
+
+On the [five-way endpoint with both teams and map excluded](development/phasemap.csv), a phase-specific boosted tree scored 0.500083 Brier without the extra clock. Capping elapsed time at eight seconds scored 0.500069, rounding down to five-second increments scored 0.474620 and exact elapsed time scored **0.463854**. Exact timing improved the ordinary tree on all eight maps and 15 of 16 series. These scores cover the active phase alone and are not comparable to full-game scores. Adding individual distance and movement summaries to the clock scored 0.462967 using direct distance and 0.468594 using navigation distance. Neither established an additional benefit over time.
+
+In the [usual team-excluded evaluation](development/phaseend.csv) we kept the selected forecast outside the active phase. A 25% blend during that phase reduced overall five-way Brier from 0.342211 to 0.341782 with the clock alone. Direct distances with history reached 0.341716, improving 11 of 16 series with a descriptive gain interval from 0.000151 to 0.000857. The difference from current direct distances alone was 0.000100 with an interval spanning zero. Much of the gain comes from recovering elapsed time. This does not establish that individual contributions are understood.
+
+### Round winner in the active phase
+
+[Phase-specific logistic models](development/phasevalue.csv) used elapsed time, the closest two players per team, local counts and changes since the earliest eligible sample within eight seconds. The 25% blend with direct distances and history improved active-phase winner Brier from 0.081068 to 0.078907. Preserving original weights across all windows reduced overall Brier by 0.000244, with 12 series improving. Under [additional map exclusion](development/phasevalue_maps.csv), comparing standalone models only, the clock plus current route distances scored 0.079695 against 0.082622 for ordinary features. Adding history worsened this to 0.080548.
+
+A [six-seed recurrent model](development/phasegru.csv) using each player's distance had a smaller overall gain of 0.000064 with direct distances. A separate [joint winner and activation model](development/winpath.csv) used subsequent observed activation only as training supervision before activation. Its winner blend scored 0.153022 against 0.152640 for the reference and 0.152771 after rotating auxiliary labels within winner class and training batch. Events outside sampled windows can be missed by that auxiliary task. Keep the selected forecast while checking the phase-specific gains on development data.
+
+    python studies/chimera15/winpath15.py
+    python studies/chimera15/checkwinpath15.py
+    python studies/chimera15/eventclock15.py
+    python studies/chimera15/phasevalue15.py
+    python studies/chimera15/phaseend15.py
+    python studies/chimera15/phasemap15.py
+    python studies/chimera15/phasegru15.py
+    python studies/chimera15/checkphasegru15.py
