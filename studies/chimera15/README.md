@@ -1409,3 +1409,18 @@ The [frozen movement controls](development/balancefreeze.csv) restricted the com
     python studies/chimera15/balancepath15.py
     python studies/chimera15/balanceaudit15.py
     python studies/chimera15/balancefreeze15.py
+
+### Can individual opening references transfer across maps?
+
+In the [map exclusion study](development/openplayermaps_team.csv), all six seeds favored correctly assigned opening histories over a teammate's histories. Five-outcome Brier improved from 0.344098 to 0.343863. But zeroing the extra channels scored 0.343882, pooling scored 0.343833 and reversing the historical paths scored 0.343828. The aligned model beat zero on only six of sixteen series. On ten-player windows that comparison changed sign between seed groups. Assigning a misleading history hurts, while adding a correct history has little demonstrated value. Only the scene component excluded the evaluated map, so the older selected forecast is a reference under different training conditions.
+
+    python studies/chimera15/openplayer15.py --maps
+    PYTHONPATH=studies/chimera15 python -c 'from openplayer15 import MODES; from checkduration15 import main; main("openplayermaps", MODES, [(k,"aligned") for k in MODES[1:]])'
+
+### Do movements toward a location matter more when the team retains it?
+
+The [observed movement test](development/flowvalue.csv) considers the past five seconds with all ten active. For each player's earlier location, we record whether any opponent came at least 400 units closer and ended within 750 units, or started within 750 and moved at least 400 farther away. We distinguish the original player remaining within 400 units from a teammate occupying that radius after the original player leaves. All distances use 3D coordinates and ignore walls.
+
+The winner correction controls for separate totals of those events on each side. Linking them at the same location worsened winner Brier by 0.000015 with team exclusions and 0.000011 when also excluding the evaluated map from the correction. Rotating the opposing movement flags among teammates did slightly better in both tests. The paired intervals span zero. These results give no support for using this definition of retained space as an advantage score.
+
+    python studies/chimera15/flowvalue15.py
