@@ -1633,3 +1633,13 @@ Under [team exclusions](development/rolegate_winner.csv) the interaction worsene
     python studies/chimera15/rolegate15.py --score
     python studies/chimera15/rolegate15.py --maps
     python studies/chimera15/rolegate15.py --maps --score
+
+### Do explicit relationships among all ten players improve winner forecasts?
+
+We added one directed connection per ordered pair of active players, up to 90 connections per window. It describes current 3D spacing and how the gap changed over one, four and eight seconds. To distinguish who moved, it also measures how the gap would have changed with either endpoint fixed at its earlier position. The network pools learned features separately for teammates and opponents, weighting closer players more heavily. The original player inputs stay available in all comparisons. Tests cover stationary histories, inactive players, within-side ordering and gradients. Disabling the new connections reproduced the earlier six-seed model exactly.
+
+Under [team exclusions](development/pairflow_winner.csv), the new network scored 0.155758 winner Brier versus 0.155775 without connections and 0.155772 using only current distances on the connections. On quiet ten-player windows it scored 0.226592 versus 0.226630 without connections. Restricting connections to opponents scored 0.226473. Reassigning the pooled summaries to teammates scored 0.226604. The series intervals for these comparisons all span zero. Round winner labels alone provided little evidence of a gain from modeling these pair relationships.
+
+    python studies/chimera15/pairflow15.py --test
+    python studies/chimera15/pairflow15.py
+    python studies/chimera15/pairflow15.py --score
