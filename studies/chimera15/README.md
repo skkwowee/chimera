@@ -1459,3 +1459,29 @@ For 3,974 ten-player windows, we looked back exactly five seconds and retrieved 
 In the [linked history test](development/flowsurprise.csv), adding location-specific surprise over the earlier mean improved winner Brier by 0.000004 under team exclusions and 0.000001 when the adjustment also excluded the map. Under map exclusions the whole adjustment improved five-outcome Brier by 0.000050 through the chance of imbalance, but just 0.000003 came from adding location-specific surprise. The whole adjustment worsened it by 0.000014 under team exclusions. Direction barely changed. The original predicted approach study reproduced byte for byte after sharing the training code.
 
     python studies/chimera15/flowsurprise15.py
+
+### Does the approach forecast transfer?
+
+Both movement models excluded the evaluated map in addition to the team split. The [neural forecast](development/rivalflowmaps_player.csv) ranked the approached location correctly in 81.32% of discordant teammate comparisons. The [equal blend](development/rivalflowmaps_control.csv) scored 0.034757 approach Brier versus 0.035447 for trees and 0.035852 for the network. It improved on the respective models in 14 and 15 of 16 series. In quiet windows it scored 0.036362 versus 0.036923 for the network. Trees alone were nearly as good for ranking, 85.20% versus 85.47% for the blend.
+
+For the [five-outcome forecast](development/rivalflowmaps_team.csv), correct approach supervision beat shuffled labels by 0.000976 on ten-player windows. Across all windows the gain was 0.000106 and changed sign between seed groups. The overall score of 0.343564 trails the selected 0.342211 trained under different map restrictions. Only the scene component of that team forecast excluded the map.
+
+    python studies/chimera15/rivalflow15.py --maps
+    python studies/chimera15/rivalflow15.py --maps --score
+    python studies/chimera15/flowcontrol15.py --maps
+
+### Why comparing rounds from the same half can mislead
+
+We trained a six-seed round winner network using the same clock, objective state and full rosters in different rounds from the same replay half. Each epoch rotates the training partner. A comparison loss on logit differences gives equal outcomes a target of one half. Controls remove that loss, scramble its targets or give the recurrent model only its last frame, which still includes trailing summaries. Each forecast uses one window at inference.
+
+The [winner test](development/roundcontrast_winner.csv) scored 0.164970 Brier versus 0.152640 for the existing candidate. A quarter blend scored 0.153138. The paired model ranked the T win higher 66.93% of the time against 64.41% for the candidate on 3,673 windows with at least one opposite outcome among the six cyclic partners. Partners can repeat. **That ranking is confounded by the scoreboard.**
+
+The [audit](development/roundcontrast_matched.csv) gives equal weight to each series and enumerates all unique qualifying window pairs with opposite outcomes. A rule that favors the round where T started with a worse score differential scored 74.70% over 6,124 pairs. It scored 100% on all 924 consecutive-round pairs. The later scoreboard already includes the earlier result. Given opposite outcomes, that change determines the ordering. The scoreboard is available at each forecast time, but the paired metric rewards exploiting the link between rounds. This diagnostic cannot establish that the network used that shortcut.
+
+Requiring both sides to be within 2,500 equipment value and 50 health points across rounds left 410 pairs. The paired network scored 61.82%, the last-frame control 64.10% and the scoreboard rule 81.86%. The additional economy control uses boosted trees on health, armor, equipment, remaining money and clock. Matching on resources alone fails to remove this problem. We retain single-window Brier as the decision metric.
+
+    python studies/chimera15/roundcontrast15.py --test
+    python studies/chimera15/checkroundcontrast15.py --test
+    python studies/chimera15/roundcontrast15.py
+    python studies/chimera15/checkroundcontrast15.py
+    python studies/chimera15/contrastmatch15.py
