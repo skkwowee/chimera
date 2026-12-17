@@ -213,3 +213,11 @@ Winner Brier was 0.156851 and 0.157820 respectively. None of the [fixed correcti
 At the first eligible observation in 316 rounds, [three-class lead Brier](development/tieevents.csv) on maps improved from 0.58160 with state to 0.56379 with player interactions. Rotating histories scored 0.57390. The advantage over state was less clear on teams. [Winner Brier](development/ties.csv) on teams worsened from 0.24850 for state to 0.25513 with player interactions.
 
 Moving the existing forecast halfway toward 50% only during reduced preplant ties improved overall Brier from 0.152640 to 0.152424 on teams and from 0.156736 to 0.156416 on maps. Both paired intervals include zero. The team adjustment improved eight of 16 series. The phase was chosen after inspecting errors, so this is a calibration hypothesis. The tied-only rows renormalize weights within the subset, unlike the phase attribution table. Run ties16.py and verify16.py.
+
+## Start with the numerical advantage
+
+Give the relative model a fixed initial T logit equal to the active T count minus the active CT count plus the planted indicator. The unit coefficients are exploratory. Provide the same model with recent changes in the lead, elapsed samples since a different lead and both teams' loss counts over the last eight seconds. The plain control receives identical features without the fixed logit.
+
+[Winner Brier](development/anchor.csv) was 0.156787 on teams and 0.158297 with maps also excluded, versus 0.156586 and 0.157981 for the plain control. Neither removing the lead history nor cycling [individual histories](development/anchorevents.csv) reliably changed winner accuracy. This prior did not help.
+
+Run anchor16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --anchor and verify16.py.
