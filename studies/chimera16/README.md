@@ -707,3 +707,11 @@ Use recorded elimination credit to redistribute each victim's predicted risk amo
 [Conditional on a known elimination](development/creditchoice.csv), attacker Brier improved from 0.472787 to 0.464342 on maps and from 0.468077 to 0.458993 on teams. Map accuracy was 64.3% versus 27.3% for uniform choice. [Prospective trade Brier](development/creditaudit.csv) was essentially unchanged from the previous model. [Round-win Brier](development/credit.csv) reached 0.152509 on teams and 0.154190 on maps. Neither gain over the incumbent was clear.
 
 After trade, run severity16.py --credit with and without --maps, checkadapter16.py --credit, checktrade16.py --credit, checkcredit16.py and verify16.py.
+
+## Which two players go out in sequence?
+
+Given each possible first elimination, predict who goes out next in the same five-second window or whether nobody else does. Compare a model using pair geometry and mutual damage forecasts with a refit retaining both player states and side membership alone in this branch. Exclude six windows with simultaneous first losses from sequence scoring. Split credit among simultaneous second losses. The winner model constrains the second loss to hurt that player's side.
+
+[Ordered pair Brier](development/secondaudit.csv) improved from 0.188140 to 0.187813 on maps and from 0.186813 to 0.186460 on teams. Two same-side losses remained underpredicted on maps at 4.38% against 6.19% observed. Opposite-side losses averaged 5.81% against 5.74%. [Winner Brier](development/second.csv) reached 0.152527 on teams and 0.154212 on maps, indistinguishable from the refit.
+
+After full, run severity16.py --second on both splits, checkadapter16.py --second, checksecond16.py and verify16.py.

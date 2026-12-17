@@ -7,6 +7,8 @@ import numpy as np
 import torch
 from edge16 import ROOT, Extra, Spatial, coordinate14, geometry, joint14, outcomes, prior_hits
 from history16 import OUT, development, folds, load_forecasts
+from second16 import Second
+from second16 import targets as second_targets
 from social16 import peer_index
 from torch import nn
 from tradehead16 import Trade
@@ -51,6 +53,9 @@ class Severity(Spatial):
                 extra = torch.stack(
                     [chance[:, :10], chance[:, 10:].expand_as(scores), changed, unchanged.expand_as(scores)], -1
                 )
+                if self.second:
+                    response = self.second(state, self.player.pairs, alive, changed, risk, aux)
+                    extra = torch.cat([extra, response], -1)
                 if self.trade:
                     response = self.trade(aux, severity, state, self.player.pairs, alive, changed)
                     extra = torch.cat([extra, response], -1)
@@ -101,6 +106,7 @@ def build(
     timed=False,
     trade=False,
     credit=False,
+    second=False,
 ):
     assert horizons
     net = Severity(kind, width - 1, context_size, horizons=False)
@@ -124,6 +130,7 @@ def build(
             net.race = nn.Sequential(nn.Linear(34, 32), nn.SiLU(), nn.Linear(32, 3))
             nn.init.zeros_(net.race[-1].weight)
             nn.init.zeros_(net.race[-1].bias)
+        net.second = Second(mode == "independent") if second else None
         net.trade = Trade(mode == "independent", credit) if trade else None
         net.timed = None
         if timed:
@@ -195,9 +202,11 @@ def run(
     full=False,
     trade=False,
     credit=False,
+    second=False,
 ):
     trade = trade or credit
-    full = full or trade
+    assert not (trade and second)
+    full = full or trade or second
     exact = exact or full
     assert not (exact and (ending or timed))
     race = race or exact
@@ -219,6 +228,8 @@ def run(
         profile = "full" if full else "exact"
     if trade:
         profile = "credit" if credit else "trade"
+    if second:
+        profile = "second"
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     device = "cpu" if test else "cuda"
@@ -256,6 +267,9 @@ def run(
         result = {"person": result["person"]}
     if trade:
         truth = trade_targets(truth, h[:, -1, :, 5] > 0, d.win.to_numpy(), credit)
+        result["independent"] = result["person"].copy()
+    if second:
+        truth = second_targets(truth, h[:, -1, :, 5] > 0, d.win.to_numpy())
         result["independent"] = result["person"].copy()
     probs = {k: np.full((3, n, 10, truth.shape[-1]), np.nan, np.float32) for k in result}
     if ending:
@@ -297,6 +311,7 @@ def run(
                         timed=timed,
                         trade=trade,
                         credit=credit,
+                        second=second,
                     ),
                     horizon_weight=0.35,
                     horizon_labels=torch.as_tensor(masked, device=device),
@@ -314,7 +329,7 @@ def run(
                     np.testing.assert_allclose(q[..., 25:].sum(-1), q[..., 21], atol=2e-6)
                 if credit:
                     np.testing.assert_allclose(q[..., 36:].sum(1), 1, atol=2e-6)
-                if trade:
+                if trade or second:
                     assert np.all(q[..., 25:35].sum(2) <= 1.00001)
                 probs[k][s, te] = q
             if test:
@@ -328,13 +343,15 @@ def run(
                 print("Verified masking, competition, recipient-only control and rotation")
                 return
         print(fold, name, len(te), flush=True)
-    if trade:
+    if trade or second:
         live = h[:n, -1, :, 5] > 0
         parts = {"empty": result["person"].copy(), "event": np.load(OUT / f"full-{split}-parts.npz")["person"]}
         for key, pred in probs.items():
             r = pred[..., 21] * live
             answer = pred[..., 25:35].sum(-1)
             after = pred[..., 23] + answer * (pred[..., 35] - pred[..., 23])
+            if second:
+                after = pred[..., 23] + (pred[..., 25:35] * (pred[..., 35:45] - pred[..., 23, None])).sum(-1)
             base = pred[:, :, 0, 24]
             parts["peer" if key == "independent" else "person"] = base + (r * (after - base[..., None])).sum(-1)
         assert all(np.isfinite(v).all() for v in parts.values())
@@ -393,4 +410,5 @@ if __name__ == "__main__":
         "--full" in sys.argv,
         "--trade" in sys.argv,
         "--credit" in sys.argv,
+        "--second" in sys.argv,
     )
