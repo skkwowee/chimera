@@ -2,7 +2,9 @@
 
 import sys
 
-if "--response" in sys.argv:
+if "--relay" in sys.argv:
+    from relay16 import MODES, PROFILE
+elif "--response" in sys.argv:
     from response16 import MODES, PROFILE
 elif "--kinetic" in sys.argv:
     from kinetic16 import MODES, PROFILE

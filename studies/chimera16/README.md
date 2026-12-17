@@ -315,3 +315,11 @@ After five seconds without a health or plant-state change, average the current b
 [Turn and health-loss forecasts](development/responseevents.csv) improved on both splits against removing these features. [Win Brier](development/response.csv) improved from 0.157985 to 0.157878 on maps and beat teammate reassignment in 13 of 16 series. The team split improved from 0.156883 to 0.156842, with uncertainty spanning zero. Both trail the stronger references. Enemy-only features came close to the full score. This leaves open how much the model gains from the damage event itself versus the reaction.
 
 Run response16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --response and verify16.py.
+
+## Does the specific source of a reaction matter?
+
+For each of 90 possible ordered pairs, multiply the first player's movement, turn or health loss by aspects of the second player's next half-second of movement and turning. Average seven products separately for teammates and opponents, weighting each by exponential distance decay. The exchange control replaces the source actions with the mean over eligible sources on that side excluding self. This gives the permutation average of the products before final clipping. Another control inserts a 1.5-second gap.
+
+[Win Brier](development/relay.csv) was 0.156936 on teams and 0.158025 on maps. Dropping the products scored 0.156915 and 0.158006. Correct source assignments beat exchange in just three and five of 16 series respectively. [Turn Brier](development/relayevents.csv) improved by 0.000018 and 0.000014 against exchange. The model may lose information by averaging over many irrelevant pairs.
+
+Run relay16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --relay and verify16.py.
