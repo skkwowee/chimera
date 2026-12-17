@@ -465,3 +465,11 @@ Run hpclock16.py with --test --maps, then without flags and with --maps. Run che
 [Of 19,768 eligible preplant defender exchanges](development/reliefgroups.csv), 13,315 involved no observed health loss for either player in the eight seconds. These contributed only 0.000003 Brier on each split. Another 867 had damage in the final half-second and no subsequent interval for either player. They contributed 0.000026 and 0.000011. Where an interval existed, 1,263 pairs saw a surviving teammate's exponential proximity to the hit location rise by at least 0.1 with distance scale 600. Their contributions were small and uncertain. Contributions retain the original weights and sum to the linked health result.
 
 Run relief16.py with --test --maps, then without flags and with --maps. Run checkadapter16.py --relief, reliefgroups16.py and verify16.py.
+
+## Ordered damage exchanges
+
+Use the [recorded cross-team damage links](../chimera15/contact15.py) in half-second bins. For each directed link check whether, in the preceding two seconds, the same pair exchanged damage in either direction, the recipient damaged a teammate of the source, or another teammate damaged this recipient. Track incoming and outgoing occurrences for all ten players. Multiple hits between the same pair in a bin count once. Events within one bin have no assigned order and can include utility damage.
+
+[Ensemble Brier](development/chain.csv) was 0.152644 on teams and 0.154256 on maps. Correct ownership of the ordered features beat teammate rotation by 0.000019 on maps but was effectively tied on teams. Relative to keeping only basic counts and distinct partners, gains were 0.000005 and 0.000004 with both intervals spanning zero. No reliable improvement over the incumbent.
+
+Run chain16.py with --test --maps, then without flags and with --maps. Run checkadapter16.py --chain and verify16.py.

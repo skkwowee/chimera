@@ -31,7 +31,7 @@ def factory(kind, width, context_size, horizons=False):
     return model
 
 
-def run(test, maps, builder=None):
+def run(test, maps, builder=None, profile=None):
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     device = "cpu" if test else "cuda"
@@ -52,7 +52,7 @@ def run(test, maps, builder=None):
         }
     else:
         extra = {k: torch.tensor(v, device=device) for k, v in builder(h).items()}
-    profile = "adapter" if builder is None else "relief"
+    profile = profile or ("adapter" if builder is None else "relief")
     split = "maps" if maps else "teams"
     result = {k: np.full((3, len(dev)), np.nan, np.float32) for k in extra}
     for fold, name, tr, te in folds(d, maps):

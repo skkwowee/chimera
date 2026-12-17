@@ -16,7 +16,7 @@ def main():
     dev, _, _ = load_forecasts()
     _, h, _, _ = development()
     _, g = windows(dev, h)
-    profile = "relief" if "--relief" in sys.argv else "adapter"
+    profile = "chain" if "--chain" in sys.argv else ("relief" if "--relief" in sys.argv else "adapter")
     rows = []
     for split in ["teams", "maps"]:
         parts = dict(np.load(OUT / f"rebuild-{split}-parts.npz"))
