@@ -113,3 +113,11 @@ Run exchange16.py with --test --maps, then without flags and with --maps. Run ch
 | Quiet | 0.218907 | 0.218782 | 0.224349 | 0.224272 |
 
 Both overall gain intervals include zero. The quiet-window intervals exclude zero, but at first quiet visits the map interval includes zero. These are exploratory comparisons across many tests. Refitting with rotated histories can change other model parameters. A gain could reflect this training difference instead of player-specific evidence. Run bridge16.py followed by verify16.py.
+
+## Does the assignment correction survive retraining?
+
+The [assignment audit](development/audit.csv) isolates the social model's quarter-weight contribution and tests three original plus three new seeds. We cycle active histories in either direction and compare retraining against changing assignments only at inference. The [COMA paper](https://arxiv.org/abs/1705.08926) motivated checking an alternative baseline. These replay substitutions can be unrealistic and do not identify effects of hypothetical actions.
+
+The original forecasts reproduced exactly. With the three new seeds alone, forward rotation in refits gave a **loss of 0.000025** overall on teams. Across all six seeds, the team gain was 0.000007 forward and −0.000010 backward. Quiet-window gains for refits were positive in both directions on both splits, but all four corresponding fixed-model intervals included zero. At first quiet visits the fixed-model contrast reversed sign with rotation direction on both splits. The small overall improvement is too sensitive to justify replacing the incumbent. Fresh seeds still reuse the same series.
+
+Run social16.py --audit with and without --maps, then audit16.py and verify16.py.

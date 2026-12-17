@@ -25,6 +25,7 @@ def main():
         ("social", 73),
         ("exchange", 73),
         ("bridge", 100),
+        ("audit", 180),
     ]:
         report = pd.read_csv(OUT / f"{study}.csv")
         assert len(report) == count and not report.duplicated(["sample", "split", "control", "recipe"]).any()
@@ -34,7 +35,7 @@ def main():
                 "incumbent": m["candidate"]["win"][:, 1].astype(float),
                 "widepool": np.load(DEST / f"widepool{suffix}-moving.npy").mean(0),
             }
-            if study not in ("surprise", "innovation", "bridge"):
+            if study not in ("surprise", "innovation", "bridge", "audit"):
                 for path in OUT.glob(f"{study}-{split}-*.npy"):
                     p[path.stem.split("-")[-1]] = np.load(path).mean(0)
                 if study == "mask":

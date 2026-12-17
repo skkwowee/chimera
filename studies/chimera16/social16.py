@@ -58,7 +58,7 @@ class Social(Model):
         return s, self.aux(u.flatten(1, 2))
 
 
-def main(test, maps):
+def main(test, maps, audit=False):
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     d, h, r, _ = development()
@@ -84,7 +84,15 @@ def main(test, maps):
         torch.as_tensor(v, device=device)
         for v in (a, idx, z, peer, x, label, valid, round_weights(d).astype(np.float32))
     ]
-    scores = np.full((len(MODES), len(SEEDS), n, 41), np.nan, dtype=np.float32)
+    seeds = (*SEEDS, 1611, 1612, 1613) if audit else SEEDS
+    modes = ("person", "peer", "reverse") if audit else MODES
+    scores = np.full((len(modes), len(seeds), n, 41), np.nan, dtype=np.float32)
+    if audit:
+        inverse = peer.argsort(1)
+        own = torch.arange(10, device=device).expand_as(peer)
+        assert torch.equal(peer.gather(1, inverse), own)
+        probes = [peer, inverse, torch.where(own < 5, peer, own), torch.where(own >= 5, peer, own)]
+        sensitivity = np.full((len(probes), len(seeds), n), np.nan, dtype=np.float32)
     for f, name, tr, te in folds(d, maps):
         for part in (tr, te):
             assert np.isin(nxt[part], np.r_[part, -1]).all()
@@ -94,14 +102,15 @@ def main(test, maps):
         std, mean = torch.std_mean(c[train], dim=0, unbiased=False)
         norm = ((c - mean) / std.clamp_min(1e-5)).clamp(-6, 6)
         norm[:, std < 1e-5] = 0
-        for j, seed in enumerate(SEEDS):
-            for i, mode in enumerate(MODES):
+        for j, seed in enumerate(seeds):
+            for i, mode in enumerate(modes):
                 torch.manual_seed(seed)
-                model = Social(c.shape[1], a.shape[2], mode).to(device)
+                assignment = inverse if mode == "reverse" else peer
+                model = Social(c.shape[1], a.shape[2], "peer" if mode == "reverse" else mode).to(device)
                 opt = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=0.03)
                 for _ in range(2):
                     for b in train[torch.randperm(len(tr), device=device)].split(384):
-                        s, p = model(norm[b], z[b], a, idx[b], peer[b])
+                        s, p = model(norm[b], z[b], a, idx[b], assignment[b])
                         y = label[b]
                         if mode == "scramble":
                             y = y.gather(1, peer[b, :, None].expand_as(y))
@@ -116,9 +125,9 @@ def main(test, maps):
                         if test:
                             model.eval()
                             order = [2, 0, 1, 4, 3, 6, 9, 7, 8, 5]
-                            if mode != "peer":
-                                s, p = model(norm[b], z[b], a, idx[b], peer[b])
-                                ss, pp = model(norm[b], z[b][:, order], a[:, order], idx[b], peer[b])
+                            if mode not in ("peer", "reverse"):
+                                s, p = model(norm[b], z[b], a, idx[b], assignment[b])
+                                ss, pp = model(norm[b], z[b][:, order], a[:, order], idx[b], assignment[b])
                                 torch.testing.assert_close(s, ss)
                                 torch.testing.assert_close(p[:, order], pp)
                             break
@@ -127,7 +136,16 @@ def main(test, maps):
                 model.eval()
                 with torch.no_grad():
                     for b in torch.tensor(te.copy(), device=device).split(384):
-                        s, p = model(norm[b], z[b], a, idx[b], peer[b])
+                        s, p = model(norm[b], z[b], a, idx[b], assignment[b])
+                        if audit and mode == "person":
+                            model.mode = "peer"
+                            for k, perm in enumerate(probes):
+                                alt, _ = model(norm[b], z[b], a, idx[b], perm[b])
+                                sensitivity[k, j, b.cpu().numpy()] = alt.sigmoid().cpu().numpy()
+                            if test:
+                                same, _ = model(norm[b], z[b], a, idx[b], own[b])
+                                torch.testing.assert_close(s, same)
+                            model.mode = mode
                         scores[i, j, b.cpu().numpy()] = torch.cat([s[:, None], p.flatten(1)], 1).sigmoid().cpu().numpy()
             if test:
                 assert np.isfinite(scores[:, j, te]).all()
@@ -136,7 +154,11 @@ def main(test, maps):
         print(f, name, flush=True)
     assert np.isfinite(scores).all()
     split = "maps" if maps else "teams"
-    for i, mode in enumerate(MODES):
+    if audit:
+        assert np.isfinite(sensitivity).all()
+        np.savez(OUT / f"audit-{split}.npz", winner=scores[:, :, :, 0], probe=sensitivity)
+        return
+    for i, mode in enumerate(modes):
         np.save(OUT / f"social-{split}-{mode}.npy", scores[i, :, :, 0])
     np.save(OUT / f"behavior-{split}.npy", scores[:, :, :, 1:].mean(1).reshape(len(MODES), n, 10, 4))
     np.savez(
@@ -148,4 +170,4 @@ def main(test, maps):
 
 
 if __name__ == "__main__":
-    main("--test" in sys.argv, "--maps" in sys.argv)
+    main("--test" in sys.argv, "--maps" in sys.argv, "--audit" in sys.argv)
