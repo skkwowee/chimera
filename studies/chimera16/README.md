@@ -589,3 +589,11 @@ For each live recipient, normalize scores over the live opponents plus a no-dama
 [Joint multiclass Brier](development/contestjoint.csv) improved in 15 of 16 series on each split over independent forecasts. On maps it fell from 0.155658 to 0.154587 across 93,610 linked active recipients. Among recent attackers, the predicted chance of receiving damage was 26.64% against 29.59% observed. The joint score did not clearly beat rotating prior sender histories. [Conditional sender Brier](development/contestchoice.csv) also improved overall on both splits, though the smaller recent-attacker subset was inconclusive. [Round-win Brier](development/contest.csv) was 0.152640 on teams and 0.154267 on maps, with both gain intervals spanning zero.
 
 After leader, run edge16.py --contest with and without --maps. Pass --contest to checkadapter16.py and checkleader16.py. Run checkcontest16.py with and without --baseline and run verify16.py.
+
+## Audit how hit history changes a first-response forecast
+
+Retrain the competing model and remove all twelve explicit hit indicators together at inference, keeping individual hidden states and current geometry fixed. Reconstruct the original probabilities from the masked distribution and the learned logit terms, renormalizing across all possible senders and no damage. The audit checks the original event and winner forecasts against the earlier run to 0.00001 and reconstructs probabilities to 0.000002.
+
+[Among 25,061 linked pairs with history](development/trace.csv), all three seeds agreed on the direction of the change for 98.3% of weighted pairs on teams and 98.7% on maps. On maps, for senders who recently damaged the same recipient, the estimated chance of being first rose from 19.15% to 21.81%, still below 31.18% observed. When the recipient had recently hit only a teammate of the sender, it rose from 5.81% to 6.46% against 8.00% observed. The groups overlap. These changes describe sensitivity to jointly removing recorded contacts. They neither identify causal effects nor change the winner forecast directly.
+
+Run edge16.py --trace with and without --maps after contest, then checktrace16.py. Local tables retain anonymous window and player slots, probabilities, signed changes, seed agreement and the twelve mean logit terms. Individual terms are additive before normalization only.

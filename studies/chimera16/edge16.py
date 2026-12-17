@@ -43,7 +43,7 @@ class Extra(nn.Module):
         return torch.cat([self.head[-1](v), scores], -1)
 
 
-def factory(kind, width, context_size, horizons, additive, lookup, flow, competing):
+def factory(kind, width, context_size, horizons, additive, lookup, flow, competing, trace=None):
     assert horizons
     if lookup is None:
         model = joint14.Joint(kind, width, context_size, horizons=False)
@@ -51,6 +51,7 @@ def factory(kind, width, context_size, horizons, additive, lookup, flow, competi
         model = Spatial(kind, width - 1, context_size, horizons=False)
         model.lookup = lookup
     model.player = Extra(model.player, additive, lookup is not None, lookup is not None and lookup.shape[-1] == 30)
+    model.trace = trace
     model.competing = competing
     model.flow = flow
     if flow:
@@ -118,6 +119,11 @@ class Spatial(joint14.Joint):
             scores = aux[..., 5:].masked_fill(~valid, -torch.inf)
             # One extra alternative per recipient represents no damage.
             joint = torch.cat([scores, torch.zeros_like(scores[:, :1])], dim=1).softmax(1)
+            if self.trace is not None and not self.training:
+                layer = self.player.recent
+                correction = layer(self.player.pairs[..., 18:]).squeeze(-1)
+                masked = torch.cat([scores - correction, torch.zeros_like(scores[:, :1])], 1).softmax(1)
+                self.trace.append((masked[:, :-1].cpu().numpy(), layer.weight.detach().cpu().numpy()))
             edges = torch.logit(joint[:, :-1], eps=1e-7)
             aux = torch.cat([aux[..., :5], edges], -1)
         if not self.flow:
@@ -148,7 +154,10 @@ def prior_hits(n):
     return np.stack(blocks, -1).astype(np.float32)
 
 
-def run(test, maps, spatial=False, flow=False, chronology=False, recent=False, first=False, competing=False):
+def run(
+    test, maps, spatial=False, flow=False, chronology=False, recent=False, first=False, competing=False, trace=False
+):
+    competing = competing or trace
     first = first or competing
     recent = recent or first
     assert sum([flow, chronology, recent]) <= 1
@@ -225,6 +234,11 @@ def run(test, maps, spatial=False, flow=False, chronology=False, recent=False, f
                     bank[k] = np.load(OUT / f"{prior}-{split}-{suf}.npz")[src]
         elif not chronology:
             lookups["empty"] = lookups["event"] = lookups["person"]
+    if trace:
+        masked_probs = np.full_like(forecasts["person"], np.nan)
+        coefficients = np.full((3, n, 12), np.nan, np.float32)
+        if not test:
+            modes = {"person": truth}
     for fold, name, tr, te in folds(d, maps):
         assert np.isin(nxt[tr], np.r_[tr, -1]).all()
         if test:
@@ -251,11 +265,13 @@ def run(test, maps, spatial=False, flow=False, chronology=False, recent=False, f
                 masked[tr] = v[tr]
                 assert (masked[te] == -1).all()
                 pred = []
+                record = []
                 result[k][s, te] = joint14.fit(
                     **args,
                     model_factory=partial(
                         factory,
                         competing=competing,
+                        trace=record if trace and k == "person" else None,
                         additive=k == "event" and not chronology,
                         lookup=lookups.get(k),
                         flow=k if flow and k in ("person", "peer") else None,
@@ -268,6 +284,10 @@ def run(test, maps, spatial=False, flow=False, chronology=False, recent=False, f
                 if competing:
                     assert np.all(q.sum(1) <= 1.00001)
                 forecasts[k][s, te] = q
+                if trace and k == "person":
+                    masked_probs[s, te] = np.concatenate([pair[0] for pair in record])
+                    coefficients[s, te] = record[0][1]
+                    assert np.isfinite(masked_probs[s, te]).all()
             if test:
                 baseline = joint14.fit(**dict(args, features=original))[-1, :, 0]
                 np.testing.assert_allclose(baseline, result["empty"][s, te], atol=1e-6)
@@ -276,6 +296,16 @@ def run(test, maps, spatial=False, flow=False, chronology=False, recent=False, f
                 return
         print(fold, name, len(te), flush=True)
     split = "maps" if maps else "teams"
+    if trace:
+        assert np.isfinite(coefficients).all() and np.isfinite(masked_probs).all()
+        np.savez(
+            OUT / f"trace-{split}-local.npz",
+            original=forecasts["person"],
+            masked=masked_probs,
+            weights=coefficients,
+            win=result["person"],
+        )
+        return
     for suffix, bank in [("parts", result), ("events", forecasts)]:
         assert all(np.isfinite(v).all() for v in bank.values())
         np.savez(OUT / f"{profile}-{split}-{suffix}.npz", **bank)
@@ -291,4 +321,5 @@ if __name__ == "__main__":
         "--recent" in sys.argv,
         "--leader" in sys.argv,
         "--contest" in sys.argv,
+        "--trace" in sys.argv,
     )
