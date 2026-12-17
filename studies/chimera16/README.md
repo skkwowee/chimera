@@ -279,3 +279,9 @@ At a given round clock, look up the five seconds following that clock **only in 
 [Winner Brier](development/continuation.csv) was 0.156785 on teams and 0.157898 on maps. Correct assignment beat rotating the earlier continuations in 14 and 13 of 16 series respectively. Gains over the preceding interval were 0.000044 and 0.000041. Neither split clearly improved on removing the earlier profiles, and the [individual event scores](development/continuationevents.csv) showed no clear benefit over the preceding interval. A penalty for giving a player someone else's profile is insufficient evidence of a useful win forecast.
 
 Run continuation16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --continuation and verify16.py.
+
+## Combine the two small corrections
+
+Apply the earlier-profile correction first, then move the resulting prediction halfway toward 50% only for reduced preplant ties. Both adjustments retain their existing coefficients. No additional parameters were fitted. Both ideas were selected on these same development series.
+
+[Six-seed combination](development/combine.csv) reached 0.152379 Brier on teams versus 0.152640 for the incumbent, and 0.156388 versus 0.156736 on maps. The respective paired gain intervals were −0.000314 to 0.000858 and −0.000566 to 0.001429. Only seven of 16 series improved on each split. The incremental gain over tie adjustment alone weakened from 0.000066 to 0.000022 on teams and from 0.000046 to 0.000009 on maps when replacing the original seeds with the new ones. Keep the incumbent. Run combine16.py after ties16.py and content16.py, then verify16.py.
