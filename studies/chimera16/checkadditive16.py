@@ -2,7 +2,9 @@
 
 import sys
 
-if "--onset" in sys.argv:
+if "--attend" in sys.argv:
+    from attend16 import MODES, PROFILE
+elif "--onset" in sys.argv:
     from onset16 import MODES, PROFILE
 elif "--relay" in sys.argv:
     from relay16 import MODES, PROFILE

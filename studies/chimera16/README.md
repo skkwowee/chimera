@@ -331,3 +331,11 @@ Keep the selected event fixed at every half-second. Compare the player's approac
 The original [win scores](development/onset.csv) reproduced byte-for-byte at the prediction level. Compared with static geometry, [movement Brier](development/onsetevents.csv) improved by 0.000481 on teams and 0.000360 on maps. Win Brier improved by 0.000014 and 0.000033, but using the preceding step came within 0.000002 on both splits. The timing evidence is too weak to conclude that immediate reactions explain the gain.
 
 Run onset16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --onset and verify16.py.
+
+## Learn whom to attend to
+
+Inspired by [graph attention for sports trajectories](https://arxiv.org/pdf/2012.10531), compute separate attention over teammates and opponents active at the start of the previous half-second. Weights depend on the two action vectors and a learned distance penalty per side. Exclude self and return zero for empty groups. The recurrent encoder sees the resulting messages alongside current actions.
+
+Against distance alone, learned attention improved [movement prediction](development/attendevents.csv) in 15 of 16 team series and 14 of 16 map series. The Brier gains were only 0.000054 and 0.000035. [Win Brier](development/attend.csv) was 0.156933 and 0.158004, within 0.000003 of distance alone and worse than dropping all messages on both splits. The attention scores do not establish awareness or causal influence.
+
+Run attend16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --attend and verify16.py.

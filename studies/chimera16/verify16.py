@@ -49,6 +49,7 @@ def main():
         ("response", 73),
         ("relay", 73),
         ("onset", 73),
+        ("attend", 73),
         ("scale", 54),
         ("habitcheck", 270),
         ("content", 120),
