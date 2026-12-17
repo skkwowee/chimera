@@ -43,7 +43,19 @@ class Extra(nn.Module):
         return torch.cat([self.head[-1](v), scores], -1)
 
 
-def factory(kind, width, context_size, horizons, additive, lookup, flow, competing, trace=None):
+def factory(
+    kind,
+    width,
+    context_size,
+    horizons,
+    additive,
+    lookup,
+    flow,
+    competing,
+    trace=None,
+    rotation=None,
+    contributions=None,
+):
     assert horizons
     if lookup is None:
         model = joint14.Joint(kind, width, context_size, horizons=False)
@@ -51,6 +63,8 @@ def factory(kind, width, context_size, horizons, additive, lookup, flow, competi
         model = Spatial(kind, width - 1, context_size, horizons=False)
         model.lookup = lookup
     model.player = Extra(model.player, additive, lookup is not None, lookup is not None and lookup.shape[-1] == 30)
+    model.rotation = rotation
+    model.contributions = contributions
     model.trace = trace
     model.competing = competing
     model.flow = flow
@@ -111,7 +125,8 @@ def geometry(h):
 class Spatial(joint14.Joint):
     def forward(self, c, x, alive):
         # The appended row index only retrieves past-only pair features.
-        self.player.pairs = self.lookup[x[:, -1, 0, -1].long()]
+        ids = x[:, -1, 0, -1].long()
+        self.player.pairs = self.lookup[ids]
         logits, aux = super().forward(c, x[..., :-1], alive)
         if self.competing:
             side = torch.arange(10, device=x.device) // 5
@@ -119,10 +134,11 @@ class Spatial(joint14.Joint):
             scores = aux[..., 5:].masked_fill(~valid, -torch.inf)
             # One extra alternative per recipient represents no damage.
             joint = torch.cat([scores, torch.zeros_like(scores[:, :1])], dim=1).softmax(1)
-            if self.trace is not None and not self.training:
+            if self.flow or (self.trace is not None and not self.training):
                 layer = self.player.recent
                 correction = layer(self.player.pairs[..., 18:]).squeeze(-1)
                 masked = torch.cat([scores - correction, torch.zeros_like(scores[:, :1])], 1).softmax(1)
+            if self.trace is not None and not self.training:
                 self.trace.append((masked[:, :-1].cpu().numpy(), layer.weight.detach().cpu().numpy()))
             edges = torch.logit(joint[:, :-1], eps=1e-7)
             aux = torch.cat([aux[..., :5], edges], -1)
@@ -131,14 +147,21 @@ class Spatial(joint14.Joint):
         side = torch.arange(10, device=x.device) // 5
         mask = alive[:, :, None] & alive[:, None, :] & (side[:, None] != side)
         mass = aux[..., 5:].detach().sigmoid() * mask
-        if self.flow == "peer":
+        if self.competing:
+            mass = (joint[:, :-1] - masked[:, :-1]).detach()
+            if self.flow == "peer":
+                mass = mass.gather(1, self.rotation[ids, :, None].expand_as(mass))
+        elif self.flow == "peer":
             # Preserve expected outgoing and incoming counts within each side.
             out = mass.sum(2, keepdim=True)
             inc = mass.sum(1, keepdim=True)
             mass = out * inc * mask / (inc * mask).sum(2, keepdim=True).clamp_min(1e-8)
-        z = self.player.players
+        z = self.player.players.detach() if self.competing else self.player.players
         value = self.value(torch.tanh(self.send(z)[:, :, None] + self.receive(z)[:, None])).squeeze(-1)
-        swing = (mass * value * (1 - 2 * side[None, :, None])).sum((1, 2))
+        terms = mass * value * (1 - 2 * side[None, :, None])
+        if self.contributions is not None and not self.training:
+            self.contributions.append((terms.detach().cpu().numpy(), logits[:, 0].detach().cpu().numpy()))
+        swing = terms.sum((1, 2))
         return torch.cat([logits[:, :1] + swing[:, None], logits[:, 1:]], 1), aux
 
 
@@ -155,9 +178,19 @@ def prior_hits(n):
 
 
 def run(
-    test, maps, spatial=False, flow=False, chronology=False, recent=False, first=False, competing=False, trace=False
+    test,
+    maps,
+    spatial=False,
+    flow=False,
+    chronology=False,
+    recent=False,
+    first=False,
+    competing=False,
+    trace=False,
+    centered=False,
 ):
-    competing = competing or trace
+    assert not (trace and centered)
+    competing = competing or trace or centered
     first = first or competing
     recent = recent or first
     assert sum([flow, chronology, recent]) <= 1
@@ -168,6 +201,8 @@ def run(
         profile = "recent" if recent else "chronology"
     if first:
         profile = "contest" if competing else "leader"
+    if centered:
+        profile = "centered"
     split = "maps" if maps else "teams"
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
@@ -220,6 +255,11 @@ def run(
             reuse = [("empty", "empty"), ("event", "event")]
         if first:
             reuse = [("empty", "empty"), ("event", "person")]
+        if centered:
+            lookups["peer"] = lookups["person"]
+            rotation = torch.as_tensor(peer, device=device)
+            terms = np.full_like(forecasts["person"], np.nan)
+            intercept = np.full_like(result["person"], np.nan)
         if not test:
             for k, src in reuse:
                 del modes[k]
@@ -231,6 +271,8 @@ def run(
                         prior = "recent"
                     if competing:
                         prior = "leader"
+                    if centered:
+                        prior = "contest"
                     bank[k] = np.load(OUT / f"{prior}-{split}-{suf}.npz")[src]
         elif not chronology:
             lookups["empty"] = lookups["event"] = lookups["person"]
@@ -274,7 +316,9 @@ def run(
                         trace=record if trace and k == "person" else None,
                         additive=k == "event" and not chronology,
                         lookup=lookups.get(k),
-                        flow=k if flow and k in ("person", "peer") else None,
+                        rotation=rotation if centered else None,
+                        contributions=record if centered and k == "person" else None,
+                        flow=k if (flow or centered) and k in ("person", "peer") else None,
                     ),
                     horizon_weight=0.35,
                     horizon_labels=torch.tensor(masked, device=device),
@@ -284,6 +328,11 @@ def run(
                 if competing:
                     assert np.all(q.sum(1) <= 1.00001)
                 forecasts[k][s, te] = q
+                if centered and k == "person":
+                    terms[s, te] = np.concatenate([pair[0] for pair in record])
+                    intercept[s, te] = np.concatenate([pair[1] for pair in record])
+                    reconstructed = intercept[s, te] + terms[s, te].sum((1, 2))
+                    np.testing.assert_allclose(1 / (1 + np.exp(-reconstructed)), result[k][s, te], atol=1e-6)
                 if trace and k == "person":
                     masked_probs[s, te] = np.concatenate([pair[0] for pair in record])
                     coefficients[s, te] = record[0][1]
@@ -296,6 +345,8 @@ def run(
                 return
         print(fold, name, len(te), flush=True)
     split = "maps" if maps else "teams"
+    if centered:
+        np.savez(OUT / f"centered-{split}-terms-local.npz", terms=terms, intercept=intercept)
     if trace:
         assert np.isfinite(coefficients).all() and np.isfinite(masked_probs).all()
         np.savez(
@@ -322,4 +373,5 @@ if __name__ == "__main__":
         "--leader" in sys.argv,
         "--contest" in sys.argv,
         "--trace" in sys.argv,
+        "--centered" in sys.argv,
     )

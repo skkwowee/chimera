@@ -37,6 +37,8 @@ def main():
         profile = "leader"
     if "--contest" in sys.argv:
         profile = "contest"
+    if "--centered" in sys.argv:
+        profile = "centered"
     rows = []
     for split in ["teams", "maps"]:
         parts = dict(np.load(OUT / f"rebuild-{split}-parts.npz"))

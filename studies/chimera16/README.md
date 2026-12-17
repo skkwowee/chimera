@@ -597,3 +597,13 @@ Retrain the competing model and remove all twelve explicit hit indicators togeth
 [Among 25,061 linked pairs with history](development/trace.csv), all three seeds agreed on the direction of the change for 98.3% of weighted pairs on teams and 98.7% on maps. On maps, for senders who recently damaged the same recipient, the estimated chance of being first rose from 19.15% to 21.81%, still below 31.18% observed. When the recipient had recently hit only a teammate of the sender, it rose from 5.81% to 6.46% against 8.00% observed. The groups overlap. These changes describe sensitivity to jointly removing recorded contacts. They neither identify causal effects nor change the winner forecast directly.
 
 Run edge16.py --trace with and without --maps after contest, then checktrace16.py. Local tables retain anonymous window and player slots, probabilities, signed changes, seed agreement and the twelve mean logit terms. Individual terms are additive before normalization only.
+
+## Can the response change explain the round forecast?
+
+Learn a signed value per pair and weight it by the change in first-response probability when explicit hit history is included. The winner branch receives detached player states and detached probability changes. Its control rotates changes across live potential senders for each recipient.
+
+[The winner ensemble](development/centered.csv) scored 0.152641 on teams and 0.154271 on maps. The tiny map gain over the incumbent did not repeat on teams. Correct assignments did not reliably beat rotation or the competing model without this branch.
+
+[Removing the branch](development/centeredaudit.csv) changed win probability by an average absolute 0.088 percentage points on teams and 0.061 on maps across 2,293 windows with recent interactions. The three seeds agreed on direction in 70.1% and 65.9% of these weighted windows. The effect was too small and inconsistent to award player credit. Removing a term measures model sensitivity. Pair and sender changes are not additive after calibration.
+
+Run edge16.py --centered on both splits after contest, checkadapter16.py --centered, checkcentered16.py and verify16.py. The audit reconstructs calibrated ensemble probabilities and saves anonymous local forecasts with each affected pair or sender term removed.
