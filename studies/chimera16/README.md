@@ -70,3 +70,9 @@ The paired improvement over winner-only training was 0.002968 on held-out teams 
 A separate ridge model predicted the difference between the mixed target and current state estimate from player behavior. On the map split, assigning behaviors to the correct players scored 0.158587 versus 0.158577 after rotating among surviving teammates. Neither result supports individual credit attribution.
 
 Run value16.py once per split (default and --maps), then checkvalue16.py, innovation16.py, verify16.py and reliability16.py. The latter reports a separate binned Brier score for the calibration decomposition. Raw Brier remains the comparison metric.
+
+### Matching the availability of future labels
+
+Use the winner alone whenever the ten-second link is missing for all three horizons. The [matched comparison](development/mask.csv) gives team Brier of 0.157426, 0.156943 and 0.156584 for zero, five and ten seconds. On the map split these are 0.158480, 0.158191 and 0.157573. Matching availability alone improves the current teacher by 0.000519 on maps. The remaining ten-second gain over matched current estimates has a series interval spanning zero on both splits. This evidence is suggestive and does not isolate calibration effects.
+
+Repeat both value16.py runs and checkvalue16.py with --matched, then run verify16.py.

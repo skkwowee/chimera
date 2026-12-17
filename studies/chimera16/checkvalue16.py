@@ -12,7 +12,7 @@ from firstweight15 import interval
 from swing15 import weights
 
 
-def main(test=False):
+def main(test=False, matched=False):
     dev, _, models = load_forecasts()
     _, h, _, _ = development()
     prev, g = windows(dev, h)
@@ -26,6 +26,11 @@ def main(test=False):
             a = np.load(OUT / f"value-{split}-{name}.npy") if not test else np.full((len(SEEDS), len(dev)), 0.5)
             assert a.shape == (len(SEEDS), len(dev)) and a.min() >= 0 and a.max() <= 1
             pred[name] = a.mean(0)
+        if matched:
+            for key in ("matched", "halfway"):
+                a = np.load(OUT / f"mask-{split}-{key}.npy")
+                assert a.shape == (len(SEEDS), len(dev)) and a.min() >= 0 and a.max() <= 1
+                pred[key] = a.mean(0)
         pred["hard"] = np.load(OUT / f"short-{split}-person.npy").mean(0)
         pred["widepool"] = np.load(DEST / f"widepool{suffix}-moving.npy").mean(0)
         if split == "teams":
@@ -39,6 +44,14 @@ def main(test=False):
                 assert (prev[ix] >= 0).all()
                 points["prior"] = pred["person"][prev[ix]]
             pairs = [(k, "person") for k in points if k != "person"] + [("hard", k) for k in ["five", "twenty", "now"]]
+            if matched:
+                pairs = [
+                    ("now", "matched"),
+                    ("five", "halfway"),
+                    ("matched", "halfway"),
+                    ("matched", "person"),
+                    ("halfway", "person"),
+                ]
             for a, b in pairs:
                 old = (points[a] - y) ** 2
                 p = points[b]
@@ -60,16 +73,16 @@ def main(test=False):
                     )
                 )
     report = pd.DataFrame(rows)
-    assert len(report) == 123 and np.isfinite(report.select_dtypes("number")).all().all()
+    assert len(report) == (50 if matched else 123) and np.isfinite(report.select_dtypes("number")).all().all()
     np.testing.assert_allclose(report.reference - report.brier, report.gain, atol=1e-10)
     ref = pd.read_csv(OUT / "short.csv")
     for row in report[report.control == "hard"].itertuples():
         x = ref[(ref.split == row.split) & (ref["sample"] == row.sample)]
         np.testing.assert_allclose(x.brier.to_numpy(), row.reference, atol=1e-9)
     if not test:
-        report.to_csv(OUT / "value.csv", index=False)
+        report.to_csv(OUT / ("mask.csv" if matched else "value.csv"), index=False)
     print(report[report["sample"] == "all"].round(6).to_string(index=False))
 
 
 if __name__ == "__main__":
-    main("--test" in sys.argv)
+    main("--test" in sys.argv, "--matched" in sys.argv)

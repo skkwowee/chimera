@@ -51,10 +51,15 @@ def targets(d, x, links, tr, te):
         v[tr[has]] = 0.3 * y[tr[has]] + 0.7 * teacher[ix]
         assert np.isfinite(v[tr]).all() and np.isnan(v[te]).all()
         values[sec] = v.astype(np.float32)
+    for mode, horizon in [("matched", 0), ("halfway", 5)]:
+        v = values[10].copy()
+        available = tr[links[10][tr] >= 0]
+        v[available] = values[horizon][available]
+        values[mode] = v
     return values
 
 
-def run(test, maps):
+def run(test, maps, matched=False):
     d, h, r, _ = development()
     prev, _ = windows(d, h)
     links = future(prev)
@@ -66,6 +71,8 @@ def run(test, maps):
         key = f, name
         if key not in cache:
             cache[key] = targets(d, x, links, tr, te)
+        if mode in ("matched", "halfway"):
+            return cache[key][mode]
         return cache[key][{"now": 0, "five": 5, "twenty": 20}.get(mode, 10)]
 
     if test:
@@ -75,8 +82,11 @@ def run(test, maps):
         assert np.isnan(t[te]).all()
         assert (links[10][tr] < 0).any()
         print("Verified cross-fitting and endpoint preservation")
-    main(test, maps, "value", teacher, MODES)
+    if matched:
+        main(test, maps, "mask", teacher, ("matched", "halfway"))
+    else:
+        main(test, maps, "value", teacher, MODES)
 
 
 if __name__ == "__main__":
-    run("--test" in sys.argv, "--maps" in sys.argv)
+    run("--test" in sys.argv, "--maps" in sys.argv, "--matched" in sys.argv)

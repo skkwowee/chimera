@@ -18,6 +18,7 @@ def main():
         ("short", 63),
         ("innovation", 44),
         ("value", 123),
+        ("mask", 50),
     ]:
         report = pd.read_csv(OUT / f"{study}.csv")
         assert len(report) == count and not report.duplicated(["sample", "split", "control", "recipe"]).any()
@@ -30,6 +31,9 @@ def main():
             if study not in ("surprise", "innovation"):
                 for path in OUT.glob(f"{study}-{split}-*.npy"):
                     p[path.stem.split("-")[-1]] = np.load(path).mean(0)
+                if study == "mask":
+                    for key in ("person", "now", "five"):
+                        p[key] = np.load(OUT / f"value-{split}-{key}.npy").mean(0)
                 p["prior"] = p["person"][prev]
                 if study == "value":
                     p["hard"] = np.load(OUT / f"short-{split}-person.npy").mean(0)
