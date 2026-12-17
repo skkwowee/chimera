@@ -249,3 +249,11 @@ Inspired by [sample-dependent temperature scaling](https://arxiv.org/abs/2207.06
 Add half the difference between aligned forecasts and the average of both rotations to the stronger baseline. Pooled team Brier improved from 0.152640 to 0.152586 and map Brier from 0.156736 to 0.156703. Both paired intervals excluded zero before adjustment for multiple tests. The fresh seeds alone improved by only 0.000030 and 0.000012 respectively, both uncertain. Quiet observations showed almost no improvement. The correction could exploit profile availability as well as behavior. Keep the incumbent pending stronger evidence.
 
 Run habit16.py --audit with and without --maps, then habitcheck16.py and verify16.py.
+
+## Profile content versus availability
+
+Reassign the earlier mean behavior only among active teammates who each have prior observations, keeping each slot's original confidence. All 1,024 masks of eligible slots passed the rotation check. The aligned winner forecasts reproduced the earlier model byte for byte. [Winner Brier](development/support.csv) worsened with reassignment by 0.000164 on teams and 0.000129 on maps. Both paired intervals exclude zero. However, removing the earlier behavior and retaining confidence alone worsened Brier by 0.000095 and 0.000072 with both intervals spanning zero.
+
+[Movement Brier](development/supportevents.csv) actually improved under reassignment on both splits, while inactivity Brier worsened by about 0.000011 on each. Avoid inferring that the winner gain reflects learning individual movement habits. Mismatched inputs can harm a forecast even if the original inputs add little.
+
+Run support16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --support and verify16.py.

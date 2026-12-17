@@ -42,6 +42,7 @@ def main():
         ("relative", 73),
         ("anchor", 73),
         ("habit", 73),
+        ("support", 73),
         ("scale", 54),
         ("habitcheck", 270),
         ("risk", 60),
