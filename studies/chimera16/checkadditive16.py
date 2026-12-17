@@ -2,7 +2,9 @@
 
 import sys
 
-if "--kinetic" in sys.argv:
+if "--response" in sys.argv:
+    from response16 import MODES, PROFILE
+elif "--kinetic" in sys.argv:
     from kinetic16 import MODES, PROFILE
 elif "--neighbors" in sys.argv:
     from neighbors16 import MODES, PROFILE

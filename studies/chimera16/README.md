@@ -307,3 +307,11 @@ Run kinetic16.py with --test --maps, then without flags and with --maps. Run che
 After five seconds without a health or plant-state change, average the current baseline forecast with the previous filtered estimate. Restart after any gap or state change. Controls exponentially discount the previous estimate using the largest active player's displacement divided by 500 or the sum divided by 2000, or restrict averaging to quiet ten-player windows.
 
 [Recursive smoothing](development/smooth.csv) reached 0.152522 Brier on teams and 0.156584 on maps. The gains of 0.000119 and 0.000153 have intervals spanning zero. Trusting the current forecast more when players moved further weakened both gains. These are development comparisons only. Run smooth16.py after combine16.py and check with verify16.py.
+
+## Reactions after another player takes damage
+
+[HLTV's trading definitions](https://www.hltv.org/stats/players/16070/pts?csVersion=cs2) motivated a narrower observable question. After a teammate or opponent lost health, did this player move toward the earlier location or face it? Track the latest such event per side within the preceding three seconds, resolving simultaneous events by distance. Include severity, age and whether the affected player survived that step. Replay geometry cannot establish awareness, attacker identity or a trade.
+
+[Turn and health-loss forecasts](development/responseevents.csv) improved on both splits against removing these features. [Win Brier](development/response.csv) improved from 0.157985 to 0.157878 on maps and beat teammate reassignment in 13 of 16 series. The team split improved from 0.156883 to 0.156842, with uncertainty spanning zero. Both trail the stronger references. Enemy-only features came close to the full score. This leaves open how much the model gains from the damage event itself versus the reaction.
+
+Run response16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --response and verify16.py.
