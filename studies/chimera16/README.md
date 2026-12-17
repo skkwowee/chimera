@@ -677,3 +677,11 @@ Compare [exact replay ticks on the linked subset](development/exact.csv) with [e
 [Across the same 12,396 development forecasts](development/fullaudit.csv), exact ordering alone did little. Restoring missing training outcomes improved first-elimination and individual risk Brier in every series on each split. On maps the scores fell from 0.407604 to 0.391057 and from 0.054578 to 0.052565 respectively. The winner score changed from 0.154166 to 0.154192, with no clear gain on either split. Group gains are weighted contributions to the overall difference.
 
 After outcomes16.py and race, run severity16.py with --exact and --full separately on both splits. Pass each flag separately to checkadapter16.py, then run checkfull16.py and verify16.py.
+
+## Which teammate trades the first elimination?
+
+[HLTV tracks trade opportunities](https://www.hltv.org/stats/players/16070/pts?csVersion=CS2) over five seconds following a teammate's death. Our diagnostic requires the first victim and the attacker to die inside the same forecast window, so the response has less time. Require a strictly later tick and a distinct teammate credited with eliminating the attacker. Of 470 such responses, 426 have at least two eligible teammates and all three participants active at forecast time.
+
+For this retrospective test, supply the first victim and the fact that a response occurred. Estimate each possible attacker's weight from first damage probability times conditional elimination risk. Weight potential responders by their analogous scores against that attacker and sum over attackers. These scores approximate who might eliminate whom because the first damage sender need not deliver the final hit.
+
+[On held-out maps](development/trades.csv), this method identified the responding teammate 61.4% of the time, versus 58.6% using only each teammate's overall outgoing score and 32.0% for uniform choice. Brier beat the outgoing control across all 16 series on both splits. Supplying the actual attacker raised map accuracy to 62.3%. This test cannot determine whether a trade will happen or whether it causes a win. Run trades16.py after full.
