@@ -607,3 +607,11 @@ Learn a signed value per pair and weight it by the change in first-response prob
 [Removing the branch](development/centeredaudit.csv) changed win probability by an average absolute 0.088 percentage points on teams and 0.061 on maps across 2,293 windows with recent interactions. The three seeds agreed on direction in 70.1% and 65.9% of these weighted windows. The effect was too small and inconsistent to award player credit. Removing a term measures model sensitivity. Pair and sender changes are not additive after calibration.
 
 Run edge16.py --centered on both splits after contest, checkadapter16.py --centered, checkcentered16.py and verify16.py. The audit reconstructs calibrated ensemble probabilities and saves anonymous local forecasts with each affected pair or sender term removed.
+
+## Does the first opponent help forecast elimination?
+
+Building on [player death prediction from telemetry](https://research.tilburguniversity.edu/en/publications/enabling-real-time-prediction-of-in-game-deaths-through-telemetry/), estimate elimination within five seconds by weighting each possible first damage sender by the predicted chance of elimination given that sender. Train the conditional part on observed first senders, including all ties. A first sender need not be the killer. Six of 4,103 eliminations lacked a matching damage event and remain in the risk evaluation. The controls rotate sender states and geometry among living teammates or use only the recipient state for the conditional estimate.
+
+[Elimination Brier](development/severityrisk.csv) across 93,610 active player observations improved over both controls. On maps the full model scored 0.043590 versus 0.043668 for rotation and 0.043703 for recipient only. It underpredicted risk at 5.05% versus 5.62% observed. The improvement after a player recently dealt damage was inconclusive. When supplied the actual first sender for retrospective scoring, map Brier was 0.222118 versus 0.227828 for rotation. This larger difference requires knowing a future event.
+
+[Winner Brier](development/severity.csv) was 0.152641 on teams and 0.154270 on maps. Neither gain was clear. Run severity16.py with and without --maps after contest. Run checkadapter16.py --severity, checkseverity16.py and verify16.py.

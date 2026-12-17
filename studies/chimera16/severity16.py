@@ -1,0 +1,113 @@
+"""Predict a recipient's elimination given each possible first damage sender."""
+
+import sys
+from functools import partial
+
+import numpy as np
+import torch
+from edge16 import ROOT, Extra, Spatial, coordinate14, geometry, joint14, outcomes, prior_hits
+from history16 import OUT, development, folds, load_forecasts
+from social16 import peer_index
+from torch import nn
+
+
+class Severity(Spatial):
+    def forward(self, c, x, alive):
+        logits, aux = super().forward(c, x, alive)
+        z = self.player.players
+        sender = self.sender(z)[:, :, None] + self.geo(self.player.pairs)
+        if self.mode == "peer":
+            rotation = self.rotation[x[:, -1, 0, -1].long()]
+            sender = sender.gather(1, rotation[:, :, None, None].expand_as(sender))
+        if self.mode == "event":
+            sender = sender * 0
+        severity = self.value(torch.tanh(self.receiver(z)[:, None] + sender)).squeeze(-1)
+        return logits, torch.cat([aux, severity], -1)
+
+
+def build(kind, width, context_size, horizons, mode, lookup, rotation):
+    assert horizons
+    net = Severity(kind, width - 1, context_size, horizons=False)
+    net.lookup = lookup
+    net.player = Extra(net.player, False, True, True)
+    net.competing = True
+    net.trace = net.flow = None
+    net.rotation = rotation
+    net.mode = mode
+    with torch.random.fork_rng(devices=[]):
+        net.sender = nn.Linear(32, 16, bias=False)
+        net.geo = nn.Linear(30, 16, bias=False)
+        net.receiver = nn.Linear(32, 16)
+        net.value = nn.Linear(16, 1)
+    return net
+
+
+def run(test, maps):
+    torch.set_num_threads(2)
+    torch.set_float32_matmul_precision("high")
+    device = "cpu" if test else "cuda"
+    split = "maps" if maps else "teams"
+    d, h, r, y = development()
+    dev, _, _ = load_forecasts()
+    n = len(dev)
+    acts = np.concatenate([np.load(p / "behavior.npy") for p in [ROOT, ROOT / "extra"]])
+    c, x, alive = coordinate14.no_map(d.assign(win=-1), h, r, device)
+    ids = torch.arange(len(d), device=device, dtype=x.dtype)[:, None, None, None].expand_as(x[..., :1])
+    features = c, torch.cat([x, ids], -1), alive
+    now = geometry(h)[..., :6]
+    lookup = torch.as_tensor(np.concatenate([now, now, now, prior_hits(len(d))], -1), device=device)
+    rotation = torch.as_tensor(peer_index(h[:, -1, :, 5] > 0), device=device)
+    nxt, first = outcomes(d, h, first=True)
+    dead = h[nxt.clip(min=0), -1, :, 5] <= 0
+    severity = np.where(first > 0, dead[:, None, :], -1).astype(np.float32)
+    truth = np.concatenate([first, severity], -1)
+    assert (truth[nxt < 0] == -1).all()
+    result = {k: np.full((3, n), np.nan, np.float32) for k in ["person", "peer", "event"]}
+    probs = {k: np.full((3, n, 10, 20), np.nan, np.float32) for k in result}
+    for fold, name, tr, te in folds(d, maps):
+        assert np.isin(nxt[tr], np.r_[tr, -1]).all()
+        if test:
+            tr, te = tr[:512], te[:64]
+        train = d.assign(win=-1)
+        train.loc[tr, "win"] = d.win.iloc[tr]
+        labels = np.full(len(d), -1, np.int64)
+        actions = np.full(acts.shape, -1, np.int8)
+        labels[tr], actions[tr] = y[tr], acts[tr]
+        targets = joint14.training_targets(train, labels, actions, device)
+        masked = np.full_like(truth, -1)
+        masked[tr] = truth[tr]
+        assert (masked[te] == -1).all()
+        a, b = [torch.tensor(ix.copy(), device=device) for ix in (tr, te)]
+        for s, seed in enumerate(joint14.SEEDS):
+            for k in result:
+                pred = []
+                result[k][s, te] = joint14.fit(
+                    seed=seed,
+                    tr=a,
+                    te=b,
+                    features=features,
+                    targets=targets,
+                    stages=(1 if test else 5,),
+                    **coordinate14.RECIPES["noMapPool"],
+                    model_factory=partial(build, mode=k, lookup=lookup, rotation=rotation),
+                    horizon_weight=0.35,
+                    horizon_labels=torch.as_tensor(masked, device=device),
+                    action_output=pred,
+                )[-1, :, 0]
+                q = np.concatenate(pred)[..., 5:]
+                assert np.all(q[..., :10].sum(1) <= 1.00001)
+                probs[k][s, te] = q
+            if test:
+                np.testing.assert_allclose(np.ptp(probs["event"][s, te, :, 10:], axis=1), 0, atol=1e-6)
+                assert not np.allclose(probs["person"][s, te], probs["peer"][s, te])
+                print("Verified masking, competition, recipient-only control and rotation")
+                return
+        print(fold, name, len(te), flush=True)
+    result["empty"] = np.load(OUT / f"contest-{split}-parts.npz")["person"]
+    for suffix, bank in [("parts", result), ("events", probs)]:
+        assert all(np.isfinite(v).all() for v in bank.values())
+        np.savez(OUT / f"severity-{split}-{suffix}.npz", **bank)
+
+
+if __name__ == "__main__":
+    run("--test" in sys.argv, "--maps" in sys.argv)
