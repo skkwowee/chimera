@@ -1,5 +1,7 @@
 """Do improvements in player risk survive aggregation to each side and their difference?"""
 
+import sys
+
 import numpy as np
 import pandas as pd
 from history16 import OUT, development, load_forecasts, windows
@@ -12,13 +14,36 @@ from firstweight15 import interval
 from swing15 import weights
 
 
-def main():
+def forecasts(split, difference):
+    if difference:
+        from difference16 import MODES as modes
+
+        x = np.load(OUT / f"differenceevents-{split}.npy")
+        plain = np.load(OUT / f"conceptevents-{split}.npy")[0]
+        return {
+            "person": x[0],
+            "plain": plain,
+            "sides": x[modes.index("sides")],
+            "sum": x[modes.index("sum")],
+            "state": x[modes.index("state")],
+        }
+    x = np.load(OUT / f"relativeevents-{split}.npy")
+    return {mode: x[MODES.index(mode)] for mode in ("person", "raw", "state", "peer")}
+
+
+def main(difference=False):
+    prefix = "contrast" if difference else "risk"
     dev, _, _ = load_forecasts()
     _, h, _, _ = development()
     _, g = windows(dev, h)
     quiet = dev[g["quiet"]]
     first = quiet.sort_values("seconds").drop_duplicates(["series", "demo", "round"])
     cache = np.load(OUT / "relativeevents-local.npz")
+    if difference:
+        for name in ("difference", "concept"):
+            other = np.load(OUT / f"{name}events-local.npz")
+            for k in ("label", "valid"):
+                np.testing.assert_array_equal(cache[k], other[k])
     valid = cache["valid"]
     live = h[: len(dev), -1, :, 5] > 0
     linked = valid.any(1)
@@ -29,7 +54,7 @@ def main():
     count = []
     for split in ["teams", "maps"]:
         base = np.load(OUT / f"bridge-{split}-local.npz")["base"]
-        pred = np.load(OUT / f"relativeevents-{split}.npy").astype(float)
+        pred = {k: v.astype(float) for k, v in forecasts(split, difference).items()}
         p = {"base": base}
         for j, key in [(2, "health"), (3, "inactive")]:
             truth = cache["label"][:, :, j]
@@ -47,10 +72,10 @@ def main():
                 }
 
             actual = summarize(truth)
-            full = summarize(pred[0, :, :, j])
+            full = summarize(pred["person"][:, :, j])
             new = losses(full, actual)
-            for ctrl in ("raw", "state", "peer"):
-                alt = summarize(pred[MODES.index(ctrl), :, :, j])
+            for ctrl in list(pred)[1:]:
+                alt = summarize(pred[ctrl][:, :, j])
                 old = losses(alt, actual)
                 for level in old:
                     a, b = old[level][linked], new[level][linked]
@@ -69,7 +94,7 @@ def main():
                 # +1 predicted additional T loss relative to CT lowers T log odds by 0.5.
                 delta = full["difference"] - alt["difference"]
                 p[key + "_" + ctrl] = expit(logit(base.clip(1e-7, 1 - 1e-7)) - 0.5 * delta)
-        np.savez(OUT / f"risk-{split}-local.npz", **p)
+        np.savez(OUT / f"{prefix}-{split}-local.npz", **p)
         for sample, f in dict(
             all=dev, first=first, quiet=quiet, stable=dev[g["stable"]], changed=dev[g["changed"]]
         ).items():
@@ -96,27 +121,36 @@ def main():
                         **interval(f, wt, old - new),
                     )
                 )
-    for records, name, metric, n in [(rows, "risk", "brier", 60), (count, "riskcounts", "mse", 36)]:
+    for records, name, metric, n in [
+        (rows, prefix, "brier", 80 if difference else 60),
+        (count, prefix + "counts", "mse", 48 if difference else 36),
+    ]:
         t = pd.DataFrame(records)
         assert len(t) == n and np.isfinite(t.select_dtypes("number")).all().all()
         np.testing.assert_allclose(t.reference - t[metric], t.gain, atol=1e-9)
         t.to_csv(OUT / f"{name}.csv", index=False)
-        print(t[t["sample"] == "all" if name == "risk" else t.control == "raw"].round(6).to_string(index=False))
+        print(
+            t[t["sample"] == "all" if name == prefix else t.control == ("plain" if difference else "raw")]
+            .round(6)
+            .to_string(index=False)
+        )
 
 
-def verify_counts():
+def verify_counts(difference=False):
     dev, _, _ = load_forecasts()
     cache = np.load(OUT / "relativeevents-local.npz")
     valid = cache["valid"]
     linked = valid.any(1)
-    table = pd.read_csv(OUT / "riskcounts.csv")
-    assert len(table) == 36 and not table.duplicated(["split", "event", "level", "control"]).any()
+    table = pd.read_csv(OUT / ("contrastcounts.csv" if difference else "riskcounts.csv"))
+    assert (
+        len(table) == (48 if difference else 36) and not table.duplicated(["split", "event", "level", "control"]).any()
+    )
     for split in ("teams", "maps"):
-        forecast = np.load(OUT / f"relativeevents-{split}.npy")
+        forecast = forecasts(split, difference)
         for row in table[table.split == split].itertuples():
             j = 2 if row.event == "health" else 3
             for mode, ref in [("person", row.mse), (row.control, row.reference)]:
-                error = (forecast[MODES.index(mode), :, :, j].astype(float) - cache["label"][:, :, j]) * valid
+                error = (forecast[mode][:, :, j].astype(float) - cache["label"][:, :, j]) * valid
                 first = error[:, :5].sum(1)
                 second = error[:, 5:].sum(1)
                 side = (first**2 + second**2) / 2
@@ -133,5 +167,5 @@ def verify_counts():
 
 
 if __name__ == "__main__":
-    main()
-    verify_counts()
+    main("--difference" in sys.argv)
+    verify_counts("--difference" in sys.argv)

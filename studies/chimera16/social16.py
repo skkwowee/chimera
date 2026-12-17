@@ -125,6 +125,8 @@ def main(test, maps, audit=False, variant=None):
                             y = y.gather(1, peer[b, :, None].expand_as(y))
                         aux = nn.functional.binary_cross_entropy_with_logits(p, y, reduction="none").mean(2)
                         aux = (aux * valid[b]).sum(1) / valid[b].sum(1).clamp_min(1)
+                        if variant and hasattr(variant, "penalty"):
+                            aux = aux + variant.penalty(mode, p, y, valid[b])
                         win = nn.functional.binary_cross_entropy_with_logits(s, target[b], reduction="none")
                         loss = (w[b] * (win + (0 if mode == "winner" else 1.5) * aux)).mean()
                         opt.zero_grad(set_to_none=True)
