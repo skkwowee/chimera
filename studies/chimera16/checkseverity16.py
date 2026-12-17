@@ -1,5 +1,7 @@
 """Compare marginal elimination risk and conditional severity for known first senders."""
 
+import sys
+
 import numpy as np
 import pandas as pd
 from edge16 import outcomes
@@ -11,6 +13,8 @@ from swing15 import weights
 
 
 def main():
+    marginal = "--marginal" in sys.argv
+    profile = "marginal" if marginal else "severity"
     dev, _, _ = load_forecasts()
     n = len(dev)
     d, h, _, _ = development()
@@ -24,13 +28,21 @@ def main():
     print("Unmatched eliminations", (active & dead & ~hit).sum(), "of", (active & dead).sum())
     rows = []
     for split in ("teams", "maps"):
-        bank = np.load(OUT / f"severity-{split}-events.npz")
+        bank = np.load(OUT / f"{profile}-{split}-events.npz")
         assert set(bank.files) == {"person", "peer", "event"}
         predictions = {}
-        for k in bank.files:
-            prob, severity = np.split(bank[k].astype(float), 2, axis=-1)
+        arrays = dict(bank)
+        if marginal:
+            arrays["prior"] = np.load(OUT / f"severity-{split}-events.npz")["person"]
+        for k, raw in arrays.items():
+            prob, severity = np.split(raw[..., :20].astype(float), 2, axis=-1)
             prob *= valid
             risk = (prob * severity).sum(2).mean(0)
+            if marginal and k != "prior":
+                head = raw[..., 20].mean(0, dtype=float)
+                if k != "event":
+                    np.testing.assert_allclose(head[active], risk[active], atol=2e-6)
+                risk = head
             assert (risk <= 1.00001).all() and (risk >= 0).all()
             predictions[k] = (risk, (source * severity.mean(0)).sum(1))
         for group, mask, idx in [
@@ -48,7 +60,9 @@ def main():
 
             p = predictions["person"][idx]
             loss = mean((p - dead) ** 2)
-            for control in ("peer", "event"):
+            for control in predictions:
+                if control == "person":
+                    continue
                 q = predictions[control][idx]
                 prior = mean((q - dead) ** 2)
                 rows.append(
@@ -68,7 +82,7 @@ def main():
                 )
     report = pd.DataFrame(rows)
     np.testing.assert_allclose(report.reference - report.brier, report.gain, atol=1e-10)
-    report.to_csv(OUT / "severityrisk.csv", index=False)
+    report.to_csv(OUT / f"{profile}risk.csv", index=False)
     print(report.to_string(index=False))
 
 

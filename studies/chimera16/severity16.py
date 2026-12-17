@@ -19,13 +19,21 @@ class Severity(Spatial):
         if self.mode == "peer":
             rotation = self.rotation[x[:, -1, 0, -1].long()]
             sender = sender.gather(1, rotation[:, :, None, None].expand_as(sender))
-        if self.mode == "event":
+        if self.mode == "event" and not self.marginal:
             sender = sender * 0
         severity = self.value(torch.tanh(self.receiver(z)[:, None] + sender)).squeeze(-1)
+        if self.marginal:
+            if self.mode == "event":
+                risk = self.direct(z)
+            else:
+                # Sum over possible first senders, retaining a gradient to both stages.
+                marginal = (aux[..., 5:].sigmoid() * severity.sigmoid()).sum(1)
+                risk = torch.logit(marginal, eps=1e-6).unsqueeze(-1)
+            return logits, torch.cat([aux, severity, risk], -1)
         return logits, torch.cat([aux, severity], -1)
 
 
-def build(kind, width, context_size, horizons, mode, lookup, rotation):
+def build(kind, width, context_size, horizons, mode, lookup, rotation, marginal):
     assert horizons
     net = Severity(kind, width - 1, context_size, horizons=False)
     net.lookup = lookup
@@ -34,15 +42,20 @@ def build(kind, width, context_size, horizons, mode, lookup, rotation):
     net.trace = net.flow = None
     net.rotation = rotation
     net.mode = mode
+    net.marginal = marginal
     with torch.random.fork_rng(devices=[]):
         net.sender = nn.Linear(32, 16, bias=False)
         net.geo = nn.Linear(30, 16, bias=False)
         net.receiver = nn.Linear(32, 16)
         net.value = nn.Linear(16, 1)
+        if marginal:
+            net.direct = nn.Sequential(nn.Linear(32, 16), nn.SiLU(), nn.Linear(16, 1))
+            nn.init.constant_(net.direct[-1].bias, -3)
     return net
 
 
-def run(test, maps):
+def run(test, maps, marginal=False):
+    profile = "marginal" if marginal else "severity"
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     device = "cpu" if test else "cuda"
@@ -61,9 +74,13 @@ def run(test, maps):
     dead = h[nxt.clip(min=0), -1, :, 5] <= 0
     severity = np.where(first > 0, dead[:, None, :], -1).astype(np.float32)
     truth = np.concatenate([first, severity], -1)
+    if marginal:
+        active = (first >= 0).any(1)
+        risk = np.where(active, dead, -1).astype(np.float32)
+        truth = np.concatenate([truth, risk[..., None]], -1)
     assert (truth[nxt < 0] == -1).all()
     result = {k: np.full((3, n), np.nan, np.float32) for k in ["person", "peer", "event"]}
-    probs = {k: np.full((3, n, 10, 20), np.nan, np.float32) for k in result}
+    probs = {k: np.full((3, n, 10, truth.shape[-1]), np.nan, np.float32) for k in result}
     for fold, name, tr, te in folds(d, maps):
         assert np.isin(nxt[tr], np.r_[tr, -1]).all()
         if test:
@@ -89,25 +106,29 @@ def run(test, maps):
                     targets=targets,
                     stages=(1 if test else 5,),
                     **coordinate14.RECIPES["noMapPool"],
-                    model_factory=partial(build, mode=k, lookup=lookup, rotation=rotation),
+                    model_factory=partial(build, mode=k, lookup=lookup, rotation=rotation, marginal=marginal),
                     horizon_weight=0.35,
                     horizon_labels=torch.as_tensor(masked, device=device),
                     action_output=pred,
                 )[-1, :, 0]
                 q = np.concatenate(pred)[..., 5:]
                 assert np.all(q[..., :10].sum(1) <= 1.00001)
+                if marginal and k != "event":
+                    np.testing.assert_allclose((q[..., :10] * q[..., 10:20]).sum(1), q[..., 20], atol=2e-6)
                 probs[k][s, te] = q
             if test:
-                np.testing.assert_allclose(np.ptp(probs["event"][s, te, :, 10:], axis=1), 0, atol=1e-6)
+                if not marginal:
+                    np.testing.assert_allclose(np.ptp(probs["event"][s, te, :, 10:], axis=1), 0, atol=1e-6)
                 assert not np.allclose(probs["person"][s, te], probs["peer"][s, te])
                 print("Verified masking, competition, recipient-only control and rotation")
                 return
         print(fold, name, len(te), flush=True)
-    result["empty"] = np.load(OUT / f"contest-{split}-parts.npz")["person"]
+    prior = "severity" if marginal else "contest"
+    result["empty"] = np.load(OUT / f"{prior}-{split}-parts.npz")["person"]
     for suffix, bank in [("parts", result), ("events", probs)]:
         assert all(np.isfinite(v).all() for v in bank.values())
-        np.savez(OUT / f"severity-{split}-{suffix}.npz", **bank)
+        np.savez(OUT / f"{profile}-{split}-{suffix}.npz", **bank)
 
 
 if __name__ == "__main__":
-    run("--test" in sys.argv, "--maps" in sys.argv)
+    run("--test" in sys.argv, "--maps" in sys.argv, "--marginal" in sys.argv)

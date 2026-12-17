@@ -615,3 +615,13 @@ Building on [player death prediction from telemetry](https://research.tilburguni
 [Elimination Brier](development/severityrisk.csv) across 93,610 active player observations improved over both controls. On maps the full model scored 0.043590 versus 0.043668 for rotation and 0.043703 for recipient only. It underpredicted risk at 5.05% versus 5.62% observed. The improvement after a player recently dealt damage was inconclusive. When supplied the actual first sender for retrospective scoring, map Brier was 0.222118 versus 0.227828 for rotation. This larger difference requires knowing a future event.
 
 [Winner Brier](development/severity.csv) was 0.152641 on teams and 0.154270 on maps. Neither gain was clear. Run severity16.py with and without --maps after contest. Run checkadapter16.py --severity, checkseverity16.py and verify16.py.
+
+## Train on elimination risk across possible opponents
+
+Add a loss on the combined elimination risk of every active player in linked windows. Allow gradients through the first sender and conditional elimination estimates. Compare against rotating the sender inputs to the conditional estimate, a separate risk prediction from the recipient state, and the previous model without this loss.
+
+[Elimination Brier](development/marginalrisk.csv) improved over the previous model in 15 of 16 series on both splits. On maps, Brier fell to 0.043475 from 0.043590. The separate risk prediction scored 0.045648 and the rotation scored 0.043535. Risk remained underestimated at 5.06% against 5.62% observed.
+
+In 10,816 same-team pairs with one elimination and one survivor, the [combined estimate](development/marginalrank.csv) ranked the eliminated player higher 83.6% of the time on maps, versus 80.5% for the separate estimate and 83.4% for rotation. The [previous model](development/severityrank.csv) also reached 83.6%. [Round-win Brier](development/marginal.csv) improved slightly on maps to 0.154256, but worsened slightly on teams to 0.152647.
+
+After severity, run severity16.py --marginal on both splits. Pass --marginal to checkadapter16.py and checkseverity16.py. Run survival16.py with and without --marginal, then verify16.py.
