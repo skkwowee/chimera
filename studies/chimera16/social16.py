@@ -77,7 +77,7 @@ def main(test, maps, audit=False, variant=None):
     ).astype(np.float32)
     factory, profile, events = Social, "social", "behavior"
     if variant:
-        assert not audit or variant.PROFILE == "additive"
+        assert not audit or variant.PROFILE in ("additive", "habit")
         factory, profile, events = variant.Network, variant.PROFILE, variant.PROFILE + "events"
         a = variant.pack_rounds(d, h, r) if hasattr(variant, "pack_rounds") else variant.pack(h, r)
     blocks = make_blocks(d, h, r)
@@ -95,12 +95,14 @@ def main(test, maps, audit=False, variant=None):
         modes = ("person",) if audit else variant.MODES
     scores = np.full((len(modes), len(seeds), n, 41), np.nan, dtype=np.float32)
     if audit:
-        if variant:
+        if profile == "additive":
             decomposition = np.full((len(seeds), n, 21), np.nan, dtype=np.float32)
         inverse = peer.argsort(1)
         own = torch.arange(10, device=device).expand_as(peer)
         assert torch.equal(peer.gather(1, inverse), own)
         probes = [peer, inverse, torch.where(own < 5, peer, own), torch.where(own >= 5, peer, own)]
+        if profile == "habit":
+            probes.extend([own, own, own])
         sensitivity = np.full((len(probes), len(seeds), n), np.nan, dtype=np.float32)
     for f, name, tr, te in folds(d, maps):
         for part in (tr, te):
@@ -149,7 +151,7 @@ def main(test, maps, audit=False, variant=None):
                     for b in torch.tensor(te.copy(), device=device).split(384):
                         s, p = model(norm[b], z[b], a, idx[b], assignment[b])
                         if audit and mode == "person":
-                            if variant:
+                            if profile == "additive":
                                 parts = model.decomposition
                                 for start in (1, 11):
                                     torch.testing.assert_close(
@@ -158,9 +160,12 @@ def main(test, maps, audit=False, variant=None):
                                 decomposition[j, b.cpu().numpy()] = parts.cpu().numpy()
                             model.mode = "peer"
                             for k, perm in enumerate(probes):
+                                if profile == "habit" and k >= 4:
+                                    model.mode = ("current", "uniform", "team")[k - 4]
                                 alt, _ = model(norm[b], z[b], a, idx[b], perm[b])
                                 sensitivity[k, j, b.cpu().numpy()] = alt.sigmoid().cpu().numpy()
                             if test:
+                                model.mode = "peer"
                                 same, _ = model(norm[b], z[b], a, idx[b], own[b])
                                 torch.testing.assert_close(s, same)
                             model.mode = mode
@@ -174,7 +179,10 @@ def main(test, maps, audit=False, variant=None):
     split = "maps" if maps else "teams"
     if audit:
         assert np.isfinite(sensitivity).all()
-        if variant:
+        if profile == "habit":
+            np.savez(OUT / f"habitcheck-{split}.npz", winner=scores[0, :, :, 0], probe=sensitivity)
+            return
+        if profile == "additive":
             assert np.isfinite(decomposition).all()
             np.savez(OUT / f"terms-{split}.npz", winner=scores[0, :, :, 0], probe=sensitivity, parts=decomposition)
             return

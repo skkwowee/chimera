@@ -112,4 +112,4 @@ def verify_prefix():
 if __name__ == "__main__":
     if "--test" in sys.argv:
         verify_prefix()
-    main("--test" in sys.argv, "--maps" in sys.argv, variant=sys.modules[__name__])
+    main("--test" in sys.argv, "--maps" in sys.argv, audit="--audit" in sys.argv, variant=sys.modules[__name__])

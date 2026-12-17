@@ -241,3 +241,11 @@ Run habit16.py with --test --maps, then without flags and with --maps. The test 
 Inspired by [sample-dependent temperature scaling](https://arxiv.org/abs/2207.06211), fit a confidence multiplier to probability deviations from 50%. Within each outer training set, four disjoint series groups yield out-of-series forecasts from a logistic scene model. Fit ridge regression on those forecast errors, penalizing deviations from an unchanged forecast. Clip the multiplier to 0.25–1.25 and transfer it to the stronger outer baseline. No outer evaluation outcomes fit that multiplier. The models differ, so the calibration learned for one may not transfer.
 
 [Phase-specific adjustment](development/scale.csv) improved the team baseline's ten-bin calibration error from 0.01744 to 0.01225 but worsened Brier to 0.152847. Adding resources, time and player behavior interactions scored 0.152857 on teams and 0.156808 on maps. Neither beat the baseline or the simpler fixed adjustment on reduced ties. Run scale16.py and verify16.py.
+
+## Earlier profiles with weights held fixed
+
+[Six-seed audit](development/habitcheck.csv) checks the three original seeds plus three new ones. Rotating only the earlier profiles forward or backward among active teammates worsened winner Brier on both splits. Removing the profiles had a smaller effect, with the map interval spanning zero. The original seeds reproduced the earlier aligned forecasts. All interventions leave forecasts unchanged for the opening rounds of each regulation half and overtime, when no profiles exist.
+
+Add half the difference between aligned forecasts and the average of both rotations to the stronger baseline. Pooled team Brier improved from 0.152640 to 0.152586 and map Brier from 0.156736 to 0.156703. Both paired intervals excluded zero before adjustment for multiple tests. The fresh seeds alone improved by only 0.000030 and 0.000012 respectively, both uncertain. Quiet observations showed almost no improvement. The correction could exploit profile availability as well as behavior. Keep the incumbent pending stronger evidence.
+
+Run habit16.py --audit with and without --maps, then habitcheck16.py and verify16.py.
