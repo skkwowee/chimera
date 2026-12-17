@@ -699,3 +699,11 @@ For each possible first victim, combine predicted attacker and teammate probabil
 [Across all development windows](development/tradeaudit.csv), the predicted trade rate on maps rose from 2.42% to 4.29% against 4.52% observed. Brier fell from 0.039421 to 0.038268. Using the victim-specific attacker distribution beat a separately trained model using only each attacker's overall outgoing score in 12 of 16 series on both splits. For the 426 conditional responder choices, map Brier improved over that control in every series. [Round-win Brier](development/trade.csv) was 0.152503 on teams and 0.154187 on maps. Neither interval rules out zero gain over the incumbent or the control.
 
 After full, run severity16.py --trade on each split, checkadapter16.py --trade, checktrade16.py and verify16.py.
+
+## Learn who receives elimination credit
+
+Use recorded elimination credit to redistribute each victim's predicted risk among live opponents. Among 4,773 eligible eliminations with multiple candidate attackers, the credited player was among the first damage senders in 4,144 cases. The model learns a correction to the earlier first-damage approximation and uses those probabilities in the response forecast.
+
+[Conditional on a known elimination](development/creditchoice.csv), attacker Brier improved from 0.472787 to 0.464342 on maps and from 0.468077 to 0.458993 on teams. Map accuracy was 64.3% versus 27.3% for uniform choice. [Prospective trade Brier](development/creditaudit.csv) was essentially unchanged from the previous model. [Round-win Brier](development/credit.csv) reached 0.152509 on teams and 0.154190 on maps. Neither gain over the incumbent was clear.
+
+After trade, run severity16.py --credit with and without --maps, checkadapter16.py --credit, checktrade16.py --credit, checkcredit16.py and verify16.py.

@@ -57,6 +57,8 @@ def main():
         profile = "full"
     if "--trade" in sys.argv:
         profile = "trade"
+    if "--credit" in sys.argv:
+        profile = "credit"
     rows = []
     for split in ["teams", "maps"]:
         parts = dict(np.load(OUT / f"rebuild-{split}-parts.npz"))

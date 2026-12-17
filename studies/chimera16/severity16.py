@@ -100,6 +100,7 @@ def build(
     race=False,
     timed=False,
     trade=False,
+    credit=False,
 ):
     assert horizons
     net = Severity(kind, width - 1, context_size, horizons=False)
@@ -123,7 +124,7 @@ def build(
             net.race = nn.Sequential(nn.Linear(34, 32), nn.SiLU(), nn.Linear(32, 3))
             nn.init.zeros_(net.race[-1].weight)
             nn.init.zeros_(net.race[-1].bias)
-        net.trade = Trade(mode == "independent") if trade else None
+        net.trade = Trade(mode == "independent", credit) if trade else None
         net.timed = None
         if timed:
             net.timed = nn.Sequential(nn.Linear(34, 32), nn.SiLU(), nn.Linear(32, 10))
@@ -193,7 +194,9 @@ def run(
     exact=False,
     full=False,
     trade=False,
+    credit=False,
 ):
+    trade = trade or credit
     full = full or trade
     exact = exact or full
     assert not (exact and (ending or timed))
@@ -215,7 +218,7 @@ def run(
     if exact:
         profile = "full" if full else "exact"
     if trade:
-        profile = "trade"
+        profile = "credit" if credit else "trade"
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     device = "cpu" if test else "cuda"
@@ -252,7 +255,7 @@ def run(
     if scenario or race:
         result = {"person": result["person"]}
     if trade:
-        truth = trade_targets(truth, h[:, -1, :, 5] > 0, d.win.to_numpy())
+        truth = trade_targets(truth, h[:, -1, :, 5] > 0, d.win.to_numpy(), credit)
         result["independent"] = result["person"].copy()
     probs = {k: np.full((3, n, 10, truth.shape[-1]), np.nan, np.float32) for k in result}
     if ending:
@@ -293,6 +296,7 @@ def run(
                         race=race,
                         timed=timed,
                         trade=trade,
+                        credit=credit,
                     ),
                     horizon_weight=0.35,
                     horizon_labels=torch.as_tensor(masked, device=device),
@@ -308,6 +312,8 @@ def run(
                     np.testing.assert_allclose((q[..., :10] * q[..., 10:20]).sum(1), q[..., 20], atol=2e-6)
                 if timed:
                     np.testing.assert_allclose(q[..., 25:].sum(-1), q[..., 21], atol=2e-6)
+                if credit:
+                    np.testing.assert_allclose(q[..., 36:].sum(1), 1, atol=2e-6)
                 if trade:
                     assert np.all(q[..., 25:35].sum(2) <= 1.00001)
                 probs[k][s, te] = q
@@ -332,8 +338,8 @@ def run(
             base = pred[:, :, 0, 24]
             parts["peer" if key == "independent" else "person"] = base + (r * (after - base[..., None])).sum(-1)
         assert all(np.isfinite(v).all() for v in parts.values())
-        np.savez(OUT / f"trade-{split}-parts.npz", **parts)
-        np.savez(OUT / f"trade-{split}-events.npz", **probs)
+        np.savez(OUT / f"{profile}-{split}-parts.npz", **parts)
+        np.savez(OUT / f"{profile}-{split}-events.npz", **probs)
         return
     if scenario or race:
         split = "maps" if maps else "teams"
@@ -386,4 +392,5 @@ if __name__ == "__main__":
         "--exact" in sys.argv,
         "--full" in sys.argv,
         "--trade" in sys.argv,
+        "--credit" in sys.argv,
     )

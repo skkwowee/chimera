@@ -1,5 +1,7 @@
 """Audit the response mixture without leaking actual victims into winner forecasts."""
 
+import sys
+
 import numpy as np
 import pandas as pd
 from history16 import OUT, development, load_forecasts
@@ -12,6 +14,7 @@ from swing15 import weights
 
 
 def main():
+    profile = "credit" if "--credit" in sys.argv else "trade"
     dev, _, _ = load_forecasts()
     _, h, _, _ = development()
     n = len(dev)
@@ -25,8 +28,8 @@ def main():
     assert y.sum(1).max() == 1
     rows = []
     for split in ["teams", "maps"]:
-        bank = np.load(OUT / f"trade-{split}-events.npz")
-        parts = np.load(OUT / f"trade-{split}-parts.npz")
+        bank = np.load(OUT / f"{profile}-{split}-events.npz")
+        parts = np.load(OUT / f"{profile}-{split}-parts.npz")
         pred = {}
         for key in ("person", "independent"):
             p = bank[key].astype(float)
@@ -36,6 +39,9 @@ def main():
             win = chance + (mass.sum(-1) * (p[..., 35] - p[..., 23])).sum(-1)
             np.testing.assert_allclose(win, parts["person" if key == "person" else "peer"], atol=3e-6)
             pred[key] = mass.mean(0)
+        if profile == "credit":
+            original = np.load(OUT / f"trade-{split}-events.npz")["person"].astype(float)
+            pred["trade"] = (original[..., 25:35] * allowed * original[..., 21, None] * live[..., None]).mean(0)
         baseline = np.load(OUT / f"full-{split}-events.npz")["person"].astype(float)
         for control in ["person", "independent"]:
             pred["fixed_" + control] = np.mean([estimate(raw, live, control) for raw in baseline], 0)
@@ -78,7 +84,7 @@ def main():
                 )
     report = pd.DataFrame(rows)
     np.testing.assert_allclose(report.reference - report.brier, report.gain, atol=1e-10)
-    report.to_csv(OUT / "tradeaudit.csv", index=False)
+    report.to_csv(OUT / f"{profile}audit.csv", index=False)
     print(report.to_string(index=False))
 
 
