@@ -312,7 +312,7 @@ def run(test, maps, marginal=False, scenario=False, race=False, ending=False, ti
             remaining = endpoint[..., :3].sum(2)
             for key in ("person", "peer", "event"):
                 result[key] = endpoint[..., 4] + remaining * result[key]
-            np.save(OUT / f"ending-{split}-local.npy", endpoint)
+            np.save(OUT / f"{profile}-{split}-local.npy", endpoint)
         assert all(np.isfinite(v).all() for v in result.values())
         np.savez(OUT / f"{profile}-{split}-parts.npz", **result)
         np.savez(OUT / f"{profile}-{split}-events.npz", person=pred)
