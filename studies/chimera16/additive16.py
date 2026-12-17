@@ -44,8 +44,14 @@ class Network(nn.Module):
         terms = (v * live * role.reshape_as(v)).sum(-1) / 24**0.5
         if not self.training and z.device.type == "cpu" and self.mode != "uncentered":
             torch.testing.assert_close((v * live).sum(2), torch.zeros_like(mean.squeeze(2)), atol=1e-5, rtol=0)
-        return self.base(scene).flatten() + terms.sum((1, 2)), aux
+        base = self.base(scene).flatten()
+        if not self.training and self.mode == "person":
+            weights = role.reshape_as(v)
+            avg = (weights * live).sum(2, keepdim=True) / live.sum(2, keepdim=True).clamp_min(1)
+            centered = (v * live * (weights - avg)).sum(-1) / 24**0.5
+            self.decomposition = torch.cat([base[:, None], terms.flatten(1), centered.flatten(1)], 1)
+        return base + terms.sum((1, 2)), aux
 
 
 if __name__ == "__main__":
-    main("--test" in sys.argv, "--maps" in sys.argv, variant=sys.modules[__name__])
+    main("--test" in sys.argv, "--maps" in sys.argv, audit="--audit" in sys.argv, variant=sys.modules[__name__])

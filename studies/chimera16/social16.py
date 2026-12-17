@@ -77,7 +77,7 @@ def main(test, maps, audit=False, variant=None):
     ).astype(np.float32)
     factory, profile, events = Social, "social", "behavior"
     if variant:
-        assert not audit
+        assert not audit or variant.PROFILE == "additive"
         factory, profile, events = variant.Network, variant.PROFILE, variant.PROFILE + "events"
         a = variant.pack(h, r)
     blocks = make_blocks(d, h, r)
@@ -92,9 +92,11 @@ def main(test, maps, audit=False, variant=None):
     seeds = (*SEEDS, 1611, 1612, 1613) if audit else SEEDS
     modes = ("person", "peer", "reverse") if audit else MODES
     if variant:
-        modes = variant.MODES
+        modes = ("person",) if audit else variant.MODES
     scores = np.full((len(modes), len(seeds), n, 41), np.nan, dtype=np.float32)
     if audit:
+        if variant:
+            decomposition = np.full((len(seeds), n, 21), np.nan, dtype=np.float32)
         inverse = peer.argsort(1)
         own = torch.arange(10, device=device).expand_as(peer)
         assert torch.equal(peer.gather(1, inverse), own)
@@ -145,6 +147,13 @@ def main(test, maps, audit=False, variant=None):
                     for b in torch.tensor(te.copy(), device=device).split(384):
                         s, p = model(norm[b], z[b], a, idx[b], assignment[b])
                         if audit and mode == "person":
+                            if variant:
+                                parts = model.decomposition
+                                for start in (1, 11):
+                                    torch.testing.assert_close(
+                                        parts[:, 0] + parts[:, start : start + 10].sum(1), s, atol=1e-5, rtol=1e-5
+                                    )
+                                decomposition[j, b.cpu().numpy()] = parts.cpu().numpy()
                             model.mode = "peer"
                             for k, perm in enumerate(probes):
                                 alt, _ = model(norm[b], z[b], a, idx[b], perm[b])
@@ -163,6 +172,10 @@ def main(test, maps, audit=False, variant=None):
     split = "maps" if maps else "teams"
     if audit:
         assert np.isfinite(sensitivity).all()
+        if variant:
+            assert np.isfinite(decomposition).all()
+            np.savez(OUT / f"terms-{split}.npz", winner=scores[0, :, :, 0], probe=sensitivity, parts=decomposition)
+            return
         np.savez(OUT / f"audit-{split}.npz", winner=scores[:, :, :, 0], probe=sensitivity)
         return
     for i, mode in enumerate(modes):

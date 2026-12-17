@@ -147,3 +147,15 @@ A shared recurrent model encodes the last five seconds for each player. Subtract
 [Winner Brier](development/additive.csv) was 0.156975 on team folds. It beat cycling histories by 0.000176 in 12 of 16 series (interval 0.000045 to 0.000309). The gain over removing history was only 0.000035 (−0.000046 to 0.000117). With maps also excluded, both intervals included zero. Removing centering scored 0.155995 on teams and 0.158225 on maps. [Movement and turning](development/additiveevents.csv) improved over cycling histories in every series on both splits. This model still trails the incumbent for round winners.
 
 Run additive16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py and verify16.py.
+
+## Can equivalent scores identify different players?
+
+[Research on explanation multiplicity](https://arxiv.org/abs/2601.12654) motivates checking whether different explanations agree on the highest-ranked player. Here the same model permits two exact allocations. In the first, subtract the active team mean from each behavior vector. In the second, also subtract the active team mean from each role vector. Summing contributions gives the same score because the behavior deviations already sum to zero. These are two conventions for allocating the same interaction.
+
+We compare the player with the largest absolute contribution on sides with three or more active players. Ties split credit uniformly. Give each eligible side equal weight within a window. The chance benchmark chooses uniformly from that side. We compare two groups of three training seeds for each convention and compare conventions on the same six-seed ensemble. A separate test holds weights fixed while zeroing the behavioral correction or cycling histories in either direction. The adjusted forecast adds the difference between full and zeroed probabilities to the existing baseline with clipping.
+
+Across 20,415 eligible side observations, [the two allocations](development/rank.csv) agreed on the highest absolute term only 52.9% of the time on teams and 53.8% on maps. Both reproduced each original probability to within 0.000001. Centering the roles improved agreement across seed groups from 36.2% to 51.1% on teams and from 36.5% to 50.3% on maps. Uniform chance was 23.9%. These rankings are sensitive to arbitrary choices even for identical forecasts.
+
+[Removing player terms without refitting](development/terms.csv) raised six-seed Brier from 0.156682 to 0.156707 on team folds and from 0.157765 to 0.157796 on map folds. Both gain intervals include zero. Transferring the correction to the incumbent slightly worsened team Brier to 0.152652. Do not treat an individual term as evidence that a player caused the win.
+
+Run additive16.py --audit with and without --maps, followed by terms16.py and verify16.py.
