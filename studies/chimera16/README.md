@@ -625,3 +625,9 @@ Add a loss on the combined elimination risk of every active player in linked win
 In 10,816 same-team pairs with one elimination and one survivor, the [combined estimate](development/marginalrank.csv) ranked the eliminated player higher 83.6% of the time on maps, versus 80.5% for the separate estimate and 83.4% for rotation. The [previous model](development/severityrank.csv) also reached 83.6%. [Round-win Brier](development/marginal.csv) improved slightly on maps to 0.154256, but worsened slightly on teams to 0.152647.
 
 After severity, run severity16.py --marginal on both splits. Pass --marginal to checkadapter16.py and checkseverity16.py. Run survival16.py with and without --marginal, then verify16.py.
+
+## Adjust winner odds by the difference in expected losses
+
+Compute the change in expected eliminations for each team from replacing the separate risk estimate with the combined estimate. Add the CT change minus the T change to the incumbent T win log odds at three fixed scales. Also test the rotated model and the difference between correctly assigned and rotated estimates. Use development forecasts only, including windows without a linked future.
+
+[No scale reliably improved winner Brier](development/gap.csv). At scale 0.25, Brier moved to 0.152620 on teams and 0.154374 on maps. The rotated model produced a similar result. Run gap16.py after marginal.
