@@ -375,3 +375,11 @@ Reconstruct the [original pool](../chimera14/development/pool18.json) from three
 Appending per-player five-second means of damage-response features to the snapshot component worsened pooled Brier to 0.152832 and 0.154493. The matched-width zero-input control was similar. The new inputs also change initialization, complicating comparison with the original model.
 
 Run rebuild16.py with --test --maps, then without flags and with --maps. Run checkrebuild16.py and verify16.py.
+
+## Can the model explain a player's contribution?
+
+Freeze each fitted snapshot model with response features. Exchange only the two damage-response summaries for each possible pair of active teammates. Leave the rest of the replay unchanged. Recompute the calibrated ensemble with the other three components held fixed. Exclude identical inputs. For Brier, average the swapped losses within each window before applying the usual round and series weights. For sensitivity and agreement, count each eligible exchange equally.
+
+Across 55,691 [eligible exchanges](development/interpret.csv) in 5,020 windows, the average absolute change in round-win probability was only 0.0070 percentage points on teams and 0.0074 on maps. The three training seeds agreed on the direction in 29.8% and 28.3% of exchanges. Correct assignment showed no overall Brier advantage. This branch does not support reliable player credit.
+
+Run interpret16.py with --test --maps, then without flags and with --maps after rebuild16.py and checkrebuild16.py. Run checkinterpret16.py to verify the unchanged predictions and produce anonymous local tables for each split. For each eligible window and slot they show the largest observed exchange by absolute effect, its partner, both probabilities, sign agreement and average absolute effect across eligible partners. Selecting the largest effect exaggerates typical sensitivity. Swaps are artificial input tests, not simulated plays or additive contributions.
