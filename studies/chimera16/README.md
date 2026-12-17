@@ -441,3 +441,9 @@ Recompute the distance-weighted health and health-change summaries of all ten pl
 [Before the plant](development/linkedhp.csv), matching defender health to its original player retained a Brier benefit of 0.000065 on teams and 0.000044 on maps after updating neighbors. The paired intervals exclude zero on both splits. Exchanging just health-change features reproduced nearly the entire original benefit. Exchanging only health levels or only neighbors' summaries showed little effect. These isolated feature exchanges can contradict other inputs. The result concerns prediction sensitivity in a selected subgroup.
 
 Run linkedhp16.py with --test --maps, then without flags and with --maps. Run checklinkedhp16.py after phasebind16.py.
+
+## Can the defender signal improve the incumbent?
+
+For each preplant window with eligible defenders, add the original forecast minus the mean forecast after exchanging their health histories, clipping to the probability range. Other windows retain their baseline. This checks all 12,396 windows with their usual series and round weights. Unlike the exchange audit, it evaluates an adjusted probability against the incumbent and retains rounds with no exchange.
+
+[Updating neighbors while computing this contrast](development/amplify.csv) gained only 0.000003 Brier on each split. Calibration error fell on teams and rose slightly on maps. All paired intervals include zero, including the fresh-seed contrast. A measurable assignment effect within a subgroup has not produced a convincing improvement in aggregate accuracy. Run amplify16.py after the resource, replica and linked health experiments, then verify16.py.
