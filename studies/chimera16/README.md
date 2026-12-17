@@ -159,3 +159,13 @@ Across 20,415 eligible side observations, [the two allocations](development/rank
 [Removing player terms without refitting](development/terms.csv) raised six-seed Brier from 0.156682 to 0.156707 on team folds and from 0.157765 to 0.157796 on map folds. Both gain intervals include zero. Transferring the correction to the incumbent slightly worsened team Brier to 0.152652. Do not treat an individual term as evidence that a player caused the win.
 
 Run additive16.py --audit with and without --maps, followed by terms16.py and verify16.py.
+
+## Relative standing among active teammates
+
+[HLTV's comparison of players by role](https://www.hltv.org/news/38785/target-rating-identifying-over-and-under-performers-on-ct-side) motivated describing resources and spacing relative to the team. For each of eight measures we average the sign of the difference against every active teammate including oneself. These relative features accompany raw values, with role and behavior vectors both centered before the winner calculation. The raw control zeros the ranks with the architecture unchanged.
+
+[Health loss and becoming inactive](development/relativeevents.csv) improved over the raw control in every series on both splits. Health loss Brier fell from 0.084690 to 0.082545 on teams and from 0.086428 to 0.084792 with maps excluded. Inactivity Brier fell from 0.049800 to 0.048624 and from 0.050678 to 0.049767 respectively. These event scores are conditional on the next replay observation being available.
+
+[Winner Brier](development/relative.csv) was 0.156828 versus 0.156834 for raw features on teams and 0.158025 versus 0.157948 on maps. The gain over cycling histories was 0.000338 on teams (interval 0.000084 to 0.000632), but the gain over removing them was uncertain. The ranks help anticipate individual outcomes more clearly than round winners.
+
+Run relative16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --relative and verify16.py.

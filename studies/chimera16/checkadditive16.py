@@ -2,7 +2,10 @@
 
 import sys
 
-from additive16 import MODES, PROFILE
+if "--relative" in sys.argv:
+    from relative16 import MODES, PROFILE
+else:
+    from additive16 import MODES, PROFILE
 from checkhistory16 import main
 from checksocial16 import behavior, verify_behavior
 

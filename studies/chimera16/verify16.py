@@ -30,6 +30,7 @@ def main():
         ("retrieve", 90),
         ("additive", 73),
         ("terms", 180),
+        ("relative", 73),
     ]:
         report = pd.read_csv(OUT / f"{study}.csv")
         assert len(report) == count and not report.duplicated(["sample", "split", "control", "recipe"]).any()
