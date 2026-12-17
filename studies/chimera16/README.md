@@ -413,3 +413,7 @@ Freeze the original noMapPool model and exchange trailing features over all five
 [Across eligible exchanges](development/trail.csv), health changes showed the most consistent direction across seeds, at 52.2% agreement on teams and 50.3% on maps. Correct health assignment beat exchanges in 12 and 13 series respectively, but both intervals span zero. Exchanging all trailing summaries changed forecasts by an average absolute 0.069 and 0.068 percentage points, without a reliable Brier advantage for correct assignment.
 
 Run trail16.py with --test --maps, then without flags and with --maps. Run checktrail16.py after rebuilding the pool.
+
+## Can separate exchange effects be added?
+
+[Joint versus summed exchanges](development/interaction.csv) sometimes disagree about direction. Across 163,077 active teammate pairs, exchanging all three trailing blocks produced the opposite sign from adding their separate effects in 8.9% of cases on teams and 9.2% on maps. Mean absolute discrepancies were 0.0182 and 0.0186 percentage points. Small effects can change sign with numerical precision. This diagnostic includes nonlinear calibration and cannot isolate tactical interactions. Run interaction16.py after trail16.py.
