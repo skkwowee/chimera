@@ -11,6 +11,10 @@ from history16 import OUT, development, load_forecasts
 
 def main():
     sound = "--turn" in sys.argv
+    memory = "--memory" in sys.argv
+    relay = "--relay" in sys.argv
+    assert sum((memory, sound, relay)) <= 1
+    profile = "sightrelay" if relay else "sightmemory" if memory else "soundturn" if sound else "firehit"
     dev, _, _ = load_forecasts()
     _, h, _, _ = development()
     n = len(dev)
@@ -31,9 +35,13 @@ def main():
         raw = np.load(OUT / f"full-{split}-events.npz")["person"].astype(float)
         effect = (raw[..., 23] - raw[:, :, 0, 24, None]).mean(0)
         value = (z[..., 1] + z[..., 3]) * effect[:, J] + z[..., 2] * effect[:, I]
-        refname = "joint" if sound else "ready"
+        refname = "memory" if relay else "joint" if sound or memory else "ready"
         if sound:
             q.update(dict(np.load(OUT / f"soundturn-{split}-local.npz")))
+        if memory or relay:
+            q.update(dict(np.load(OUT / f"sightmemory-{split}-local.npz")))
+        if relay:
+            q.update(dict(np.load(OUT / f"sightrelay-{split}-local.npz")))
         forecasts = {}
         for name, p in q.items():
             np.testing.assert_allclose(p.sum(1), 1, atol=1e-6)
@@ -51,6 +59,14 @@ def main():
         )
         if sound:
             pairs = [("prior", k) for k in ("joint", "peer", "concurrent")]
+        if memory:
+            pairs = [("memory", k) for k in ("joint", "peer", "reversed")]
+        if relay:
+            pairs = [("relay", k) for k in ("memory", "rotated", "lagged")]
+            q["combined"] = q["relay"]
+            forecasts["combined"] = np.clip(base + ((q["relay"][:, :50] - q["joint"][:, :50]) * value).sum(1), 0, 1)
+            forecasts["joint"] = base
+            pairs.append(("combined", "joint"))
         for key, ref in pairs:
             for task in ("winner", "damage"):
                 if task == "damage":
@@ -72,7 +88,7 @@ def main():
     t = pd.DataFrame(rows)
     np.testing.assert_allclose(t.reference - t.brier, t.gain)
     print(t.to_string(index=False))
-    t.to_csv(OUT / ("soundturn.csv" if sound else "firehit.csv"), index=False)
+    t.to_csv(OUT / f"{profile}.csv", index=False)
 
 
 if __name__ == "__main__":

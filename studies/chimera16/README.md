@@ -1212,3 +1212,19 @@ Run soundturn16.py --utility and checkfirehit16.py --turn. [Forecasts](developme
 ### Four seconds of potential sight
 
 Run sightpast16.py with embreex and scikit-learn after the two-frame caches. This reconstructs nine historical half-second snapshots for every ordered player pair. The estimates incorporate static geometry, view direction, scope, active smoke and estimated flash time remaining. The last two snapshots exactly reproduce the earlier ray, viewport, smoke, flash and potential sight arrays. Objects can move or become visible between samples.
+
+### Does earlier sight help identify the next opponent?
+
+Run sightmemory16.py --utility and checkfirehit16.py --memory. The [memory model](development/sightmemory.csv) adds sight frequency, recent and older exposure, and interactions with the latest frames to the held-item and firing model. On map-and-team folds first-damage Brier worsened from 0.499729 to 0.499885 and winner Brier from 0.153548 to 0.153553. Reversing the seven older samples or rotating target identity did not establish a benefit.
+
+Run hiddenlink16.py and hiddenmass16.py. The first rotation changes how often an earlier view coincides with two recent hidden frames. These checks restrict reassignment to live opponents hidden in both recent frames for the same viewer. [Earlier potential sight](development/hiddenlink.csv) identified 1,759 such directed links with 154.5 units of five-second first-hit credit, versus 67.3 after rotation, splitting ties. Existing forecasts already captured much of the weighted gap. The interval for the residual included zero. [Fixed sensitivity tests](development/hiddenmass.csv) multiply previously seen opponents' weights by 1.25 or 0.8 and redistribute only the same viewer's hidden-target mass. Neither improved round forecasts reliably.
+
+Run viewrelay16.py. Among 1,178 new opponent sight links, only 23 followed a surviving teammate losing the same sightline in the preceding half-second without another retaining it. The [new observer](development/viewrelay.csv) damaged that opponent within one second in 10 of 23 cases. Under stable rosters, no recent pair damage, a live ally and no earlier sight in the four seconds, it was 6 of 15 versus 294 of 732 when no teammate had the preceding view. These small counts give little evidence of coordinated responses.
+
+Run sightrelay16.py --utility and checkfirehit16.py --relay. [Teammate sight history](development/sightrelay.csv) includes teammates who remain alive and compares the previous half-second with a two-second lag. The rotation moves opponent histories within the same two-frame sight status for each viewer. Adding only the change from personal to shared sight predictions to the readiness forecast scored 0.153530 on maps and teams. Applying the entire change from the firing baseline scored 0.153536. Neither gain was clear on transfer, and damage Brier worsened.
+
+### Order of proximity changes
+
+Inspired by [SoccerCPD](https://arxiv.org/pdf/2206.10926), roleruns16.py tracks the nearest pair of opposing players over eight seconds when both teams have survivors and the roster stays unchanged. On each side, shuffle complete interior runs of the nearest player while preserving endpoints, individual time in that position and switch counts. This was possible in 958 development windows under the sampled permutations. The proximity measure does not account for traversable paths or prove tactical roles.
+
+[Sequence results](development/roleruns.csv) show why the simpler control matters. Adding just the stable-roster indicator improved map-and-team loss sequence Brier from 0.410154 to 0.407223 across all 16 series. Adding proximity summaries and temporal changes scored 0.408228. Real and shuffled histories did not clearly separate. The stable-roster flag alone slightly worsened round Brier to 0.153564. Keep the prior team readiness reference.
