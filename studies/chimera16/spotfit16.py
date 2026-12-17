@@ -1,5 +1,7 @@
 """Transport training-only elimination odds coefficients into the fixed first-loss mixture."""
 
+import sys
+
 import numpy as np
 import pandas as pd
 from history16 import DEST, OUT, development, folds, load_forecasts
@@ -60,11 +62,40 @@ def design(d, h, r):
     return context, signals, live
 
 
+def history_signals(signals, live):
+    from social16 import peer_index
+
+    spots = np.load(OUT / "spots-local.npy", mmap_mode="r")[:, -5:]
+    seen = spots.any(2)
+    current = seen[:, -1]
+    flag = signals["flag"][..., 0]
+    recent = ~current & seen[:, -2] & live
+    older = ~current & ~recent & seen[:, :-2].any(1) & live
+    residual = flag & ~current & live
+    assert not (current & ~flag).any()
+    timing = signals["timing"]
+    extra = np.stack([residual, recent, older], -1)
+    idx = peer_index(live & ~current)
+    rotated = np.take_along_axis(extra, idx[..., None], axis=1)
+    np.testing.assert_array_equal(extra.reshape(-1, 2, 5, 3).sum(2), rotated.reshape(-1, 2, 5, 3).sum(2))
+    return dict(
+        timing=timing,
+        residual=np.dstack([timing, residual]),
+        expired=np.dstack([timing, recent, older]),
+        combined=np.dstack([timing, extra]),
+        rotated=np.dstack([timing, rotated]),
+    )
+
+
 def main():
+    historical = "--history" in sys.argv
+    profile = "spotpast" if historical else "spotfit"
     d, h, r, _ = development()
     dev, _, _ = load_forecasts()
     n = len(dev)
     context, signals, live = design(d, h, r)
+    if historical:
+        signals = history_signals(signals, live)
     dead = np.load(OUT / "outcomes-local.npz")["when"] > 0
     y = dev.win.to_numpy(float)
     w = weights(dev)
@@ -100,9 +131,14 @@ def main():
             assert abs(delta[quiet]).max() < 1e-6
             delta[quiet] = 0
             pred[key] = np.clip(phase + delta, 0, 1)
-        np.savez(OUT / f"spotfit-{split}-local.npz", **pred)
+        np.savez(OUT / f"{profile}-{split}-local.npz", **pred)
+        controls = (
+            ("inc", "timing", "residual", "rotated")
+            if historical
+            else ("inc", "phase", "fixed", "live", "any_return", "direction")
+        )
         for key in signals:
-            for control in ("inc", "phase", "fixed", "live", "any_return", "direction"):
+            for control in controls:
                 if control == key:
                     continue
                 old = (pred[control] - y) ** 2
@@ -120,12 +156,12 @@ def main():
                 )
     t = pd.DataFrame(rows)
     np.testing.assert_allclose(t.reference - t.brier, t.gain, atol=1e-12)
-    t.to_csv(OUT / "spotfit.csv", index=False)
+    t.to_csv(OUT / f"{profile}.csv", index=False)
     c = pd.DataFrame(coeff).groupby(["split", "recipe", "channel"]).odds.agg(["min", "median", "max"])
-    c.to_csv(OUT / "spotcoeff.csv")
+    c.to_csv(OUT / ("pastcoeff.csv" if historical else "spotcoeff.csv"))
     print(c.round(3))
     print(
-        t[t.control.isin(["phase", "live", "fixed"])][
+        t[t.control.isin(["timing", "residual", "rotated"] if historical else ["phase", "live", "fixed"])][
             ["split", "recipe", "control", "changed", "brier", "ece", "gain", "lower", "upper", "improved"]
         ]
         .round(6)

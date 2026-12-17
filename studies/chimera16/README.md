@@ -913,3 +913,15 @@ Run spotfit16.py and checkspotfit16.py after the phase and spotting comparisons.
 [The timing model](development/spotfit.csv) scored 0.152303 on teams and 0.153981 on maps and teams against 0.152640 and 0.154289. The paired gain intervals were [0.000179, 0.000506] and [0.000145, 0.000481], with 14 and 15 series improved respectively. Compared with the phase model the gains were 0.000177 and 0.000191. Relative to the simpler direction model, gains of 0.000006 and 0.000007 were uncertain.
 
 Of 681 live exposed player observations, 506 spotted some opponent in return and 502 spotted at least one of their own spotters. The two definitions differ in just four evaluation windows. Refitting can nevertheless change predictions elsewhere. These data cannot reliably distinguish exact opponent reciprocity from the exposed player's general engagement. All comparisons remain exploratory.
+
+## Do the measured turns help the winner network?
+
+Run cueaim16.py with and without --maps, then repeat with --spot. Run checkadapter16.py --cueaim, checkadapter16.py --spotaim and verify16.py. At each of five frames select the nearest teammate who had a new directed link with a single opponent one half second earlier, separately for sending and receiving links. Keep cases with another active opponent. Compare the responder's movement and change in facing toward the linked opponent against rotating the opponent or removing the response measurements.
+
+[Damage onsets](development/cueaim.csv) scored 0.152628 on teams and 0.154269 on maps and teams. [Spotting onsets](development/spotaim.csv) scored 0.152658 and 0.154261. Neither provided a reliable improvement over removing the response or rotating the opponent.
+
+## How long does exposure remain informative?
+
+Run spotfit16.py --history and checkspotfit16.py --history. Start with the timing model. Add a general spotted flag without a current live link, a live link lost since the preceding frame, or a link last present one to two seconds earlier. The latter two require no current link. The combined model adds all three channels in this order. The rotation refit moves only these additional channels among active teammates without current links.
+
+[The fitted elimination odds](development/pastcoeff.csv) were higher after recent exposure. However, [transferring the combined adjustment](development/spotpast.csv) to the winner forecast changed map and team Brier from 0.153981 to 0.154012. Reassigning the extra history scored 0.153975. Neither comparison supported extending the active-link correction. The simpler timing model reproduced its earlier forecasts exactly in both refits.

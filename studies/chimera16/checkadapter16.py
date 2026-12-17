@@ -79,6 +79,8 @@ def main():
         profile = "cueaim"
     if "--spotaim" in sys.argv:
         profile = "spotaim"
+    if "--exposure" in sys.argv:
+        profile = "exposure"
     samples = dict(all=dev, stable=dev[g["stable"]], changed=dev[g["changed"]])
     if profile in ("converge", "withdraw"):
         samples["postplant"] = dev[h[: len(dev), -1, 0, 13] > 0]
