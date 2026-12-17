@@ -685,3 +685,9 @@ After outcomes16.py and race, run severity16.py with --exact and --full separate
 For this retrospective test, supply the first victim and the fact that a response occurred. Estimate each possible attacker's weight from first damage probability times conditional elimination risk. Weight potential responders by their analogous scores against that attacker and sum over attackers. These scores approximate who might eliminate whom because the first damage sender need not deliver the final hit.
 
 [On held-out maps](development/trades.csv), this method identified the responding teammate 61.4% of the time, versus 58.6% using only each teammate's overall outgoing score and 32.0% for uniform choice. Brier beat the outgoing control across all 16 series on both splits. Supplying the actual attacker raised map accuracy to 62.3%. This test cannot determine whether a trade will happen or whether it causes a win. Run trades16.py after full.
+
+## Predict the trade before either elimination
+
+Score all 12,396 windows without supplying the victim or the occurrence of a trade. Weight each possible first victim by their forecast probability, estimate their attacker distribution as above, and sum the estimated elimination mass against that attacker from teammates other than the victim. Compare with picking attackers uniformly or using their overall outgoing mass regardless of victim.
+
+[Prospective trade risk](development/traderisk.csv) averaged 2.42% on maps against 4.52% observed with the usual weights. The model beat uniform attacker assignment in every series but lost to the outgoing-mass control on both splits. This approximation treats the second elimination as if the first had no influence on its probability. Run traderisk16.py after full.
