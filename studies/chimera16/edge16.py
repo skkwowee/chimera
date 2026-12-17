@@ -61,13 +61,20 @@ def factory(kind, width, context_size, horizons, additive, lookup, flow):
     return model
 
 
-def outcomes(d, h):
+def outcomes(d, h, first=False):
     nxt = future(windows(d, h)[0])[5]
     links = np.load(DEST / "contact_local.npy", mmap_mode="r")
     live = h[:, -1, :, 5] > 0
     y = np.full((len(d), 10, 10), -1, np.float32)
     for ix in np.array_split(np.flatnonzero(nxt >= 0), 48):
-        y[ix] = links[nxt[ix], -10:].any(1)
+        future_hits = links[nxt[ix], -10:]
+        y[ix] = future_hits.any(1)
+        if first:
+            active = future_hits * live[ix, None, :, None]
+            earliest = np.where(active, np.arange(10)[None, :, None, None], 10).min(1)
+            leaders = (earliest < 10) & (earliest == earliest.min(1, keepdims=True))
+            y[ix] = leaders / leaders.sum(1, keepdims=True).clip(min=1)
+            np.testing.assert_allclose(y[ix].sum(1), active.any((1, 2)), atol=1e-6)
     side = np.arange(10) // 5
     valid = live[:, :, None] & live[:, None, :] & (side[:, None] != side)
     y[~valid] = -1
@@ -132,13 +139,16 @@ def prior_hits(n):
     return np.stack(blocks, -1).astype(np.float32)
 
 
-def run(test, maps, spatial=False, flow=False, chronology=False, recent=False):
+def run(test, maps, spatial=False, flow=False, chronology=False, recent=False, first=False):
+    recent = recent or first
     assert sum([flow, chronology, recent]) <= 1
     chronology = chronology or recent
     spatial = spatial or flow or chronology
     profile = "flow" if flow else ("spatial" if spatial else "edge")
     if chronology:
         profile = "recent" if recent else "chronology"
+    if first:
+        profile = "leader"
     split = "maps" if maps else "teams"
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
@@ -148,10 +158,10 @@ def run(test, maps, spatial=False, flow=False, chronology=False, recent=False):
     n = len(dev)
     acts = np.concatenate([np.load(p / "behavior.npy") for p in [ROOT, ROOT / "extra"]])
     inputs = coordinate14.no_map(d.assign(win=-1), h, r, device)
-    nxt, truth = outcomes(d, h)
+    nxt, truth = outcomes(d, h, first)
     peer = peer_index(h[:, -1, :, 5] > 0)
     rotated = np.take_along_axis(truth, peer[:, None, :], axis=2)
-    np.testing.assert_array_equal(rotated.sum(2), truth.sum(2))
+    np.testing.assert_allclose(rotated.sum(2), truth.sum(2), atol=1e-6)
     np.testing.assert_array_equal(rotated >= 0, truth >= 0)
     modes = dict(person=truth, peer=rotated, event=truth, empty=np.full_like(truth, -1))
     result = {k: np.full((3, n), np.nan, np.float32) for k in modes}
@@ -180,11 +190,17 @@ def run(test, maps, spatial=False, flow=False, chronology=False, recent=False):
         if recent:
             hits = prior_hits(len(d))
             rotated_hits = np.take_along_axis(hits, peer[:, None, :, None], axis=2)
-            np.testing.assert_array_equal(hits.sum(2), rotated_hits.sum(2))
+            if first:
+                rotated_hits = np.take_along_axis(hits, peer[:, :, None, None], axis=1)
+                np.testing.assert_array_equal(hits.sum(1), rotated_hits.sum(1))
+            else:
+                np.testing.assert_array_equal(hits.sum(2), rotated_hits.sum(2))
             for key, values in [("person", hits), ("peer", rotated_hits)]:
                 lookups[key] = torch.cat([lookups["event"], torch.as_tensor(values, device=device)], -1)
             lookups["empty"] = lookups["person"]
             reuse = [("empty", "empty"), ("event", "event")]
+        if first:
+            reuse = [("empty", "empty"), ("event", "person")]
         if not test:
             for k, src in reuse:
                 del modes[k]
@@ -192,6 +208,8 @@ def run(test, maps, spatial=False, flow=False, chronology=False, recent=False):
                     prior = "spatial" if flow or chronology else "edge"
                     if recent:
                         prior = "chronology"
+                    if first:
+                        prior = "recent"
                     bank[k] = np.load(OUT / f"{prior}-{split}-{suf}.npz")[src]
         elif not chronology:
             lookups["empty"] = lookups["event"] = lookups["person"]
@@ -256,4 +274,5 @@ if __name__ == "__main__":
         "--flow" in sys.argv,
         "--chronology" in sys.argv,
         "--recent" in sys.argv,
+        "--leader" in sys.argv,
     )

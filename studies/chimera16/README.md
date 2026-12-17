@@ -573,3 +573,11 @@ For each pair, encode damage in both directions and between that opponent and ot
 [Damage Brier](development/recentevents.csv) improved by 0.000062 on teams and 0.000057 on maps over current geometry. Correct assignments also beat rotated histories on both splits. [After a teammate alone was hit](development/recentreply.csv), map Brier improved from 0.068361 to 0.067727. The forecast still averaged 7.63% against 9.32% observed. Improvements after a direct hit were inconclusive. [Winner Brier](development/recent.csv) reached 0.152643 on teams and 0.154262 on maps. The small map gain over the incumbent did not transfer to teams.
 
 Run checkhits16.py to reconstruct all twelve indicators for each opposing pair. After chronology, use --recent with edge16.py on both splits and with checkadapter16.py, checkedge16.py and retaliation16.py. Run verify16.py.
+
+## Who delivers the first hit?
+
+For each active recipient, split credit equally across opposing players who dealt damage in the earliest occupied half-second bin of the next linked five seconds. Train a separate binary loss for each possible sender. Normalize predictions across live opponents when evaluating the conditional question given that the recipient took damage. Require at least two potential senders. The assignment control rotates only the sender in prior hit features. The [baseline](development/recentchoice.csv) learns any damage during the interval.
+
+[First-hit training](development/leaderchoice.csv) improved conditional multiclass Brier from 0.471606 to 0.469784 on maps and from 0.466292 to 0.464441 on teams. This score sums squared errors across candidates. On maps the most probable player was correct 64.1% of the time across 7,480 recipients, essentially unchanged. For the 747 recipients who dealt damage in the prior two seconds, accuracy was 68.7% against 29.8% for uniform choice. The death_bin subset requires that earlier damage coincide with a death of the damaged player in the same half-second bin. It cannot identify the killer reliably. [Round-win scores](development/leader.csv) showed no clear gain.
+
+After the recent study, run edge16.py --leader on both splits, checkadapter16.py --leader, checkleader16.py with and without --baseline, and verify16.py.

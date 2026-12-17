@@ -33,6 +33,8 @@ def main():
         profile = "chronology"
     if "--recent" in sys.argv:
         profile = "recent"
+    if "--leader" in sys.argv:
+        profile = "leader"
     rows = []
     for split in ["teams", "maps"]:
         parts = dict(np.load(OUT / f"rebuild-{split}-parts.npz"))
