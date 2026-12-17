@@ -92,7 +92,7 @@ def folds(d, maps):
             yield f, name, tr[~same[tr]], te[same[te]] if name else te
 
 
-def main(test=False, maps=False):
+def main(test=False, maps=False, profile="history"):
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     d, h, r, _ = development()
@@ -100,6 +100,10 @@ def main(test=False, maps=False):
     a, idx, z = history(d, h, r)
     blocks = make_blocks(d, h, r)
     c = np.column_stack([blocks[k] for k in ("state", "phase", "economy", "route")]).astype(np.float32)
+    if profile in ("blind", "short"):
+        # Context columns 16-17 are scoreboard, 20-27 map and 38 round within half.
+        assert c.shape[1] == 95
+        c[:, [16, 17, *range(20, 28), 38]] = 0
     n = len(dev)
     np.testing.assert_array_equal(dev.win, d.win[:n])
     parts = list(folds(d, maps))
@@ -134,7 +138,7 @@ def main(test=False, maps=False):
                 torch.manual_seed(seed)
                 m = Model(c.shape[1], a.shape[2], mode).to(device)
                 opt = torch.optim.AdamW(m.parameters(), lr=0.002, weight_decay=0.03)
-                for _ in range(4):
+                for _ in range(2 if profile == "short" else 4):
                     for b in train[torch.randperm(len(tr), device=device)].split(384):
                         s = m(norm[b], z[b], a, idx[b])
                         loss = nn.functional.binary_cross_entropy_with_logits(s, y[b], weight=w[b])
@@ -148,8 +152,12 @@ def main(test=False, maps=False):
                         pred[j, b.cpu().numpy()] = m(norm[b], z[b], a, idx[b]).sigmoid().cpu().numpy()
             print(mode, f, name, flush=True)
         assert np.isfinite(pred).all()
-        np.save(OUT / f"history-{'maps' if maps else 'teams'}-{mode}.npy", pred)
+        np.save(OUT / f"{profile}-{'maps' if maps else 'teams'}-{mode}.npy", pred)
 
 
 if __name__ == "__main__":
-    main("--test" in sys.argv, "--maps" in sys.argv)
+    main(
+        "--test" in sys.argv,
+        "--maps" in sys.argv,
+        "short" if "--short" in sys.argv else "blind" if "--blind" in sys.argv else "history",
+    )

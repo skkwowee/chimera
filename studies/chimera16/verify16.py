@@ -11,7 +11,7 @@ def main():
     prev, g = windows(dev, h)
     first = dev[g["quiet"]].sort_values("seconds").drop_duplicates(["series", "demo", "round"])
     groups = {"first": first, "all": dev, **{k: dev[g[k]] for k in ["stable", "quiet", "changed", "other"]}}
-    for study, count in [("history", 63), ("surprise", 28)]:
+    for study, count in [("history", 63), ("surprise", 28), ("blind", 63), ("short", 63)]:
         report = pd.read_csv(OUT / f"{study}.csv")
         assert len(report) == count and not report.duplicated(["sample", "split", "control"]).any()
         for split in ["teams", "maps"]:
@@ -20,8 +20,8 @@ def main():
                 "incumbent": m["candidate"]["win"][:, 1].astype(float),
                 "widepool": np.load(DEST / f"widepool{suffix}-moving.npy").mean(0),
             }
-            if study == "history":
-                for path in OUT.glob(f"history-{split}-*.npy"):
+            if study != "surprise":
+                for path in OUT.glob(f"{study}-{split}-*.npy"):
                     p[path.stem.split("-")[-1]] = np.load(path).mean(0)
                 p["prior"] = p["person"][prev]
             else:

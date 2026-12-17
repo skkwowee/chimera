@@ -35,3 +35,19 @@ On team folds, [unexpected behavior](development/surprise.csv) scored 0.165118 v
 
     python studies/chimera16/surprise16.py
     python studies/chimera16/verify16.py
+
+## Which context transfers?
+
+Remove scoreboard, map identity and round number within the half together. Keep elapsed time and route geometry. Compare [four epochs](development/blind.csv) with [two epochs](development/short.csv) using the same seeds and folds.
+
+| Round winner Brier | Teams | Maps also excluded |
+|---|---:|---:|
+| Full context, four epochs | 0.171414 | 0.164750 |
+| Reduced context, four epochs | 0.161748 | 0.162303 |
+| Reduced context, two epochs | 0.159552 | 0.159382 |
+| Same two epochs, rotate histories | 0.159752 | 0.159458 |
+| Same two epochs, remove histories | 0.160080 | 0.159564 |
+
+Reducing context and shortening training recovered most of the deficit. History helped slightly on the team split, but the gain over rotating histories had a paired series interval from −0.000216 to 0.000585. The score still trails the incumbent. These simultaneous input removals cannot isolate the effect of the scoreboard alone.
+
+Repeat the three history commands above with the same flag on each command, first --blind and then --short. Run verify16.py after all four studies exist locally.
