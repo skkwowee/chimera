@@ -293,3 +293,11 @@ Inspired by [spatiotemporal sports graphs](https://dtai.cs.kuleuven.be/events/ML
 [Winner Brier](development/neighbors.csv) was 0.156916 on teams and 0.157970 on maps. Removing the graph scored 0.156883 and 0.157985. Uniform weights and lagging the summaries by half a second gave similar scores. The graph worsened [movement prediction](development/neighborsevents.csv) on both splits. On teams, health-loss Brier improved from 0.082320 to 0.082140, with less clear evidence on maps.
 
 Run neighbors16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --neighbors and verify16.py.
+
+## Facing direction and momentum
+
+Inspired by [Honda et al. on receiver prediction](https://openaccess.thecvf.com/content/CVPR2022W/CVSports/papers/Honda_Pass_Receiver_Prediction_in_Soccer_Using_Video_and_Players_Trajectories_CVPRW_2022_paper.pdf), express displacements and deviations from constant velocity in each player's view frame. Each step uses one extra half-second of preceding history. The inertia control retains view-relative acceleration but excludes explicit facing and turning features.
+
+[Movement Brier](development/kineticevents.csv) improved from 0.199426 to 0.196578 on teams and 0.211224 to 0.209270 on maps. Inertia alone did better still at 0.195643 and 0.208071. But [round-win Brier](development/kinetic.csv) worsened from 0.156915 to 0.157113 and from 0.158006 to 0.158150. Both paired intervals favor dropping the extra channels for round prediction.
+
+Run kinetic16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --kinetic and verify16.py.
