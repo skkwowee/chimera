@@ -2,7 +2,9 @@
 
 import sys
 
-if "--anchor" in sys.argv:
+if "--habit" in sys.argv:
+    from habit16 import MODES, PROFILE
+elif "--anchor" in sys.argv:
     from anchor16 import MODES, PROFILE
 elif "--difference" in sys.argv:
     from difference16 import MODES, PROFILE

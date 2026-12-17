@@ -41,6 +41,7 @@ def main():
         ("terms", 180),
         ("relative", 73),
         ("anchor", 73),
+        ("habit", 73),
         ("risk", 60),
         ("difference", 73),
         ("contrast", 80),

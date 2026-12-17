@@ -79,7 +79,7 @@ def main(test, maps, audit=False, variant=None):
     if variant:
         assert not audit or variant.PROFILE == "additive"
         factory, profile, events = variant.Network, variant.PROFILE, variant.PROFILE + "events"
-        a = variant.pack(h, r)
+        a = variant.pack_rounds(d, h, r) if hasattr(variant, "pack_rounds") else variant.pack(h, r)
     blocks = make_blocks(d, h, r)
     x = np.column_stack([blocks["state"][:, :16], blocks["phase"][:, :10], blocks["economy"], blocks["route"]]).astype(
         np.float32
