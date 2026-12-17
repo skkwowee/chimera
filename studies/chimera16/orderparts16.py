@@ -30,12 +30,12 @@ def recipes(h, state, full):
     return variants
 
 
-def main():
+def main(builder=recipes, profile="orderparts"):
     d, h, _, _ = development()
     n = len(load_forecasts()[0])
     label = sequence()
     state, full, valid = context(d, h)
-    variants = recipes(h, state, full)
+    variants = builder(h, state, full)
     for split in ("teams", "maps"):
         results = {}
         for name, x in variants.items():
@@ -50,7 +50,7 @@ def main():
             np.testing.assert_allclose(p.sum(1), 1, atol=1e-10)
             results[name] = p
             print(split, name, flush=True)
-        np.savez(OUT / f"orderparts-{split}-local.npz", **results)
+        np.savez(OUT / f"{profile}-{split}-local.npz", **results)
 
 
 if __name__ == "__main__":
