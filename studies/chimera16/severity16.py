@@ -113,7 +113,8 @@ def race_targets(h, nxt, active, win):
     return out
 
 
-def run(test, maps, marginal=False, scenario=False, race=False):
+def run(test, maps, marginal=False, scenario=False, race=False, ending=False):
+    race = race or ending
     assert not (race and scenario)
     marginal = marginal or race
     marginal = marginal or scenario
@@ -122,6 +123,8 @@ def run(test, maps, marginal=False, scenario=False, race=False):
         profile = "scenario"
     if race:
         profile = "race"
+    if ending:
+        profile = "ending"
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     device = "cpu" if test else "cuda"
@@ -156,6 +159,9 @@ def run(test, maps, marginal=False, scenario=False, race=False):
     if scenario or race:
         result = {"person": result["person"]}
     probs = {k: np.full((3, n, 10, truth.shape[-1]), np.nan, np.float32) for k in result}
+    if ending:
+        endpoint = np.full((3, n, 5), np.nan, np.float32)
+        assert (y[nxt >= 0] < 3).all()
     for fold, name, tr, te in folds(d, maps):
         assert np.isin(nxt[tr], np.r_[tr, -1]).all()
         if test:
@@ -173,7 +179,7 @@ def run(test, maps, marginal=False, scenario=False, race=False):
         for s, seed in enumerate(joint14.SEEDS):
             for k in result:
                 pred = []
-                result[k][s, te] = joint14.fit(
+                output = joint14.fit(
                     seed=seed,
                     tr=a,
                     te=b,
@@ -187,7 +193,11 @@ def run(test, maps, marginal=False, scenario=False, race=False):
                     horizon_weight=0.35,
                     horizon_labels=torch.as_tensor(masked, device=device),
                     action_output=pred,
-                )[-1, :, 0]
+                )[-1]
+                result[k][s, te] = output[:, 0]
+                if ending:
+                    endpoint[s, te] = output[:, 1:]
+                    np.testing.assert_allclose(endpoint[s, te].sum(1), 1, atol=1e-6)
                 q = np.concatenate(pred)[..., 5:]
                 assert np.all(q[..., :10].sum(1) <= 1.00001)
                 if marginal and k != "event":
@@ -225,6 +235,13 @@ def run(test, maps, marginal=False, scenario=False, race=False):
                 result[key] = survive[..., 0] + (r * live * (eliminated - survive)).sum(-1)
                 continue
             result[key] = ((survive + r * (eliminated - survive)) * live).sum(-1) / live.sum(-1)
+        if ending:
+            # Class 3 is a CT win within five seconds and class 4 is a T win.
+            np.testing.assert_allclose(endpoint.sum(2), 1, atol=1e-6)
+            remaining = endpoint[..., :3].sum(2)
+            for key in ("person", "peer", "event"):
+                result[key] = endpoint[..., 4] + remaining * result[key]
+            np.save(OUT / f"ending-{split}-local.npy", endpoint)
         assert all(np.isfinite(v).all() for v in result.values())
         np.savez(OUT / f"{profile}-{split}-parts.npz", **result)
         np.savez(OUT / f"{profile}-{split}-events.npz", person=pred)
@@ -243,4 +260,5 @@ if __name__ == "__main__":
         "--marginal" in sys.argv,
         "--scenario" in sys.argv,
         "--race" in sys.argv,
+        "--ending" in sys.argv,
     )

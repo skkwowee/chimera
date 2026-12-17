@@ -647,3 +647,13 @@ Normalize probabilities across ten first-elimination candidates and no eliminati
 [First-elimination Brier](development/raceaudit.csv) beat both rotating risks and distributing each side's total equally in all 16 series on both splits. On maps it reached 0.355807 versus 0.376629 for equal assignment. The probability of any elimination averaged 25.04% versus 27.65% observed. [Round-win Brier](development/race.csv) reached 0.152523 on teams and 0.154166 on maps. The gain over the incumbent appeared in only six series per split. Equal assignment achieved almost identical winner scores.
 
 Run severity16.py --race on each split, checkadapter16.py --race, checkrace16.py and verify16.py. The audit checks all mixture reconstructions and records local per-player shifts in this model before ensembling.
+
+## Predict round endings alongside first elimination
+
+Weight the first-elimination mixture by the predicted probability that play continues for five seconds, then add the predicted chance of a T win within those seconds. The weights come from the existing five-class endpoint model. Actual round endings only define evaluation groups and training labels.
+
+[Against the first-elimination mixture](development/endingaudit.csv), average winner Brier improved by 0.000016 on teams and 0.000019 on maps. Gains were concentrated in 616 windows ending within five seconds. The other 162 unlinked windows worsened slightly. Group gains use the original window weights and sum to the overall gain. Group scores divide by the weight within the group.
+
+[Against the incumbent](development/ending.csv), winner Brier reached 0.152507 on teams and 0.154147 on maps, with gains in six of 16 series on each split. The intervals still include zero. This correction assumes the linked-window forecasts apply to all continuing windows.
+
+Run severity16.py --ending on each split after race, checkadapter16.py --ending, checkending16.py and verify16.py.
