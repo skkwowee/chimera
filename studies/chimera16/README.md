@@ -349,3 +349,11 @@ Run attend16.py with --test --maps, then without flags and with --maps. Run chec
 [Adding half the prediction difference](development/transfer.csv) to the strong baseline only where a matching history exists gained 0.000003 on each split against the side control. Calibration error increased slightly on both. The largest observed gains among six adjustments came from using current reactions against reassigned ones in windows with damage responses, at 0.000012 and 0.000017. Both intervals include zero. Keep the incumbent.
 
 Run dyad16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --dyad, transfer16.py and verify16.py.
+
+## Who changes pace or turns first?
+
+[HLTV's discussion of flash statistics](https://www.hltv.org/news/34796/using-flashbang-statistics-effectively) motivated looking beyond credited assists. For each player, find the latest onset of a spotted or flash flag on another teammate or opponent in the preceding three seconds. Measure the first turn of at least 30 degrees or change of at least 50 units in half-second displacement, and the fraction of four teammates responding earlier to the same cue type, side and time. Multiple sources can coincide. The flags cannot establish awareness, communication or who threw utility.
+
+Against the damage-response backbone with the new channels zeroed, [all four player forecasts](development/waveevents.csv) improved on both splits. Health-loss Brier improved in every series on both splits. [Round-win Brier](development/wave.csv) worsened from 0.157027 to 0.157104 on teams and from 0.158073 to 0.158130 on maps. The spotted-only model performed similarly to the backbone for winner prediction. The full comparison includes cue timing as well as response order.
+
+Run wave16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --wave and verify16.py.

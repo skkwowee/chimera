@@ -2,7 +2,9 @@
 
 import sys
 
-if "--dyad" in sys.argv:
+if "--wave" in sys.argv:
+    from wave16 import MODES, PROFILE
+elif "--dyad" in sys.argv:
     from dyad16 import MODES, PROFILE
 elif "--attend" in sys.argv:
     from attend16 import MODES, PROFILE

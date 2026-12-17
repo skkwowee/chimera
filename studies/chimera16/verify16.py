@@ -51,6 +51,7 @@ def main():
         ("onset", 73),
         ("attend", 73),
         ("dyad", 73),
+        ("wave", 73),
         ("transfer", 42),
         ("scale", 54),
         ("habitcheck", 270),
