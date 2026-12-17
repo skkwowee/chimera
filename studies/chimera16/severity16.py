@@ -49,6 +49,20 @@ class Severity(Spatial):
                 extra = torch.stack(
                     [chance[:, :10], chance[:, 10:].expand_as(scores), changed, unchanged.expand_as(scores)], -1
                 )
+                if self.timed:
+                    # One softmax over player and half-second, plus no change.
+                    cells = scores[..., None] + self.timed(state) - np.log(10)
+                    joint = torch.cat([cells.flatten(1), torch.zeros_like(scores[:, :1])], 1).softmax(1)
+                    times = joint[:, :100].reshape(-1, 10, 10)
+                    extra = torch.cat(
+                        [
+                            torch.logit(times.sum(2, keepdim=True), eps=1e-7),
+                            torch.logit(joint[:, 100:], eps=1e-7)[:, None].expand(-1, 10, -1),
+                            extra[..., 2:],
+                            torch.logit(times, eps=1e-7),
+                        ],
+                        -1,
+                    )
                 return logits, torch.cat([aux, severity, risk, extra], -1)
             if self.scenario:
                 # Only training labels select the observed survival outcome.
@@ -68,7 +82,9 @@ class Severity(Spatial):
         return logits, torch.cat([aux, severity], -1)
 
 
-def build(kind, width, context_size, horizons, mode, lookup, rotation, marginal, scenario=False, race=False):
+def build(
+    kind, width, context_size, horizons, mode, lookup, rotation, marginal, scenario=False, race=False, timed=False
+):
     assert horizons
     net = Severity(kind, width - 1, context_size, horizons=False)
     net.lookup = lookup
@@ -91,6 +107,11 @@ def build(kind, width, context_size, horizons, mode, lookup, rotation, marginal,
             net.race = nn.Sequential(nn.Linear(34, 32), nn.SiLU(), nn.Linear(32, 3))
             nn.init.zeros_(net.race[-1].weight)
             nn.init.zeros_(net.race[-1].bias)
+        net.timed = None
+        if timed:
+            net.timed = nn.Sequential(nn.Linear(34, 32), nn.SiLU(), nn.Linear(32, 10))
+            nn.init.zeros_(net.timed[-1].weight)
+            nn.init.zeros_(net.timed[-1].bias)
         net.scenario = None
         if scenario:
             net.scenario = nn.Sequential(nn.Linear(34, 32), nn.SiLU(), nn.Linear(32, 2))
@@ -99,7 +120,7 @@ def build(kind, width, context_size, horizons, mode, lookup, rotation, marginal,
     return net
 
 
-def race_targets(h, nxt, active, win):
+def race_targets(h, nxt, active, win, timed=False):
     future = h[nxt.clip(min=0), -10:, :, 5]
     when = np.where((future <= 0) & active[:, None], np.arange(10)[None, :, None], 10).min(1)
     first = (when < 10) & (when == when.min(1, keepdims=True))
@@ -110,10 +131,15 @@ def race_targets(h, nxt, active, win):
     out[..., 2] = np.where(first, win[:, None], -1)
     out[:, 0, 3] = np.where(out[:, 0, 1] == 1, win, -1)
     np.testing.assert_allclose(out[..., :2].clip(min=0).sum((1, 2)), nxt >= 0, atol=1e-6)
+    if timed:
+        time = np.where(active[..., None], (when[..., None] == np.arange(10)) * out[..., 0, None], -1)
+        np.testing.assert_allclose(time.clip(min=0).sum(-1), out[..., 0].clip(min=0))
+        out = np.concatenate([out, time], -1)
     return out
 
 
-def run(test, maps, marginal=False, scenario=False, race=False, ending=False):
+def run(test, maps, marginal=False, scenario=False, race=False, ending=False, timed=False):
+    ending = ending or timed
     race = race or ending
     assert not (race and scenario)
     marginal = marginal or race
@@ -125,6 +151,8 @@ def run(test, maps, marginal=False, scenario=False, race=False, ending=False):
         profile = "race"
     if ending:
         profile = "ending"
+    if timed:
+        profile = "timed"
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     device = "cpu" if test else "cuda"
@@ -153,7 +181,7 @@ def run(test, maps, marginal=False, scenario=False, race=False, ending=False):
         assert np.array_equal((conditional >= 0).sum(-1), active)
         truth = np.concatenate([truth, conditional], -1)
     if race:
-        truth = np.concatenate([truth, race_targets(h, nxt, active, d.win.to_numpy())], -1)
+        truth = np.concatenate([truth, race_targets(h, nxt, active, d.win.to_numpy(), timed)], -1)
     assert (truth[nxt < 0] == -1).all()
     result = {k: np.full((3, n), np.nan, np.float32) for k in ["person", "peer", "event"]}
     if scenario or race:
@@ -188,7 +216,14 @@ def run(test, maps, marginal=False, scenario=False, race=False, ending=False):
                     stages=(1 if test else 5,),
                     **coordinate14.RECIPES["noMapPool"],
                     model_factory=partial(
-                        build, mode=k, lookup=lookup, rotation=rotation, marginal=marginal, scenario=scenario, race=race
+                        build,
+                        mode=k,
+                        lookup=lookup,
+                        rotation=rotation,
+                        marginal=marginal,
+                        scenario=scenario,
+                        race=race,
+                        timed=timed,
                     ),
                     horizon_weight=0.35,
                     horizon_labels=torch.as_tensor(masked, device=device),
@@ -202,6 +237,8 @@ def run(test, maps, marginal=False, scenario=False, race=False, ending=False):
                 assert np.all(q[..., :10].sum(1) <= 1.00001)
                 if marginal and k != "event":
                     np.testing.assert_allclose((q[..., :10] * q[..., 10:20]).sum(1), q[..., 20], atol=2e-6)
+                if timed:
+                    np.testing.assert_allclose(q[..., 25:].sum(-1), q[..., 21], atol=2e-6)
                 probs[k][s, te] = q
             if test:
                 if scenario or race:
@@ -261,4 +298,5 @@ if __name__ == "__main__":
         "--scenario" in sys.argv,
         "--race" in sys.argv,
         "--ending" in sys.argv,
+        "--timed" in sys.argv,
     )

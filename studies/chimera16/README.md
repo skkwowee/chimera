@@ -657,3 +657,15 @@ Weight the first-elimination mixture by the predicted probability that play cont
 [Against the incumbent](development/ending.csv), winner Brier reached 0.152507 on teams and 0.154147 on maps, with gains in six of 16 series on each split. The intervals still include zero. This correction assumes the linked-window forecasts apply to all continuing windows.
 
 Run severity16.py --ending on each split after race, checkadapter16.py --ending, checkending16.py and verify16.py.
+
+## Does elimination timing depend on the player?
+
+Inspired by [DeepHit](https://cdn.aaai.org/ojs/11842/11842-13-15370-1-2-20201228.pdf), normalize player and half-second scores together with a no-elimination option. Sum over time before mixing the winner scenarios. Keep the round-ending adjustment.
+
+[Joint timing Brier](development/timedaudit.csv) beat uniform timing in all 16 series on each split. On maps the score was 0.391290 versus 0.393202. Redistributing probabilities independently while preserving both player and time totals scored 0.391263. There is no clear evidence that the model learned distinct timing for specific players. [Winner Brier](development/timed.csv) was 0.152493 on teams and 0.154147 on maps, with gains over the incumbent in six series on each split.
+
+After ending, run severity16.py --timed on both splits, checkadapter16.py --timed, checktimed16.py and verify16.py.
+
+## Recover outcomes between replay visits
+
+Run outcomes16.py to extract anonymous training and evaluation labels from the 83 development and extra replays. Record the tick of each player's elimination, the attacker slot when available, and first damage per ordered opposing pair, strictly after the forecast through the earlier of round end or five seconds. The local cache must stay out of model inputs. On linked rows the elimination flags matched all 9,612 eliminations reconstructed from health and the pair indicators matched all 20,420 recorded damage pairs, with zero disagreements. This checks event presence, not exact tick ordering or attacker identity.

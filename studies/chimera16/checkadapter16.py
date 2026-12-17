@@ -49,6 +49,8 @@ def main():
         profile = "race"
     if "--ending" in sys.argv:
         profile = "ending"
+    if "--timed" in sys.argv:
+        profile = "timed"
     rows = []
     for split in ["teams", "maps"]:
         parts = dict(np.load(OUT / f"rebuild-{split}-parts.npz"))
