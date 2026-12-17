@@ -43,6 +43,8 @@ def main():
         profile = "severity"
     if "--marginal" in sys.argv:
         profile = "marginal"
+    if "--scenario" in sys.argv:
+        profile = "scenario"
     rows = []
     for split in ["teams", "maps"]:
         parts = dict(np.load(OUT / f"rebuild-{split}-parts.npz"))

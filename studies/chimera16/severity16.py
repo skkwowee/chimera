@@ -29,11 +29,25 @@ class Severity(Spatial):
                 # Sum over possible first senders, retaining a gradient to both stages.
                 marginal = (aux[..., 5:].sigmoid() * severity.sigmoid()).sum(1)
                 risk = torch.logit(marginal, eps=1e-6).unsqueeze(-1)
+            if self.scenario:
+                # Only training labels select the observed survival outcome.
+                # At inference store both forecasts for every active player.
+                side = torch.arange(10, device=x.device) // 5
+                state = torch.cat(
+                    [
+                        z.detach(),
+                        logits[:, :1].detach()[:, None].expand(-1, 10, -1),
+                        side[None, :, None].expand(len(z), -1, -1),
+                    ],
+                    -1,
+                )
+                conditional = logits[:, :1].detach()[:, None] + self.scenario(state)
+                return logits, torch.cat([aux, severity, risk, conditional], -1)
             return logits, torch.cat([aux, severity, risk], -1)
         return logits, torch.cat([aux, severity], -1)
 
 
-def build(kind, width, context_size, horizons, mode, lookup, rotation, marginal):
+def build(kind, width, context_size, horizons, mode, lookup, rotation, marginal, scenario=False):
     assert horizons
     net = Severity(kind, width - 1, context_size, horizons=False)
     net.lookup = lookup
@@ -51,11 +65,19 @@ def build(kind, width, context_size, horizons, mode, lookup, rotation, marginal)
         if marginal:
             net.direct = nn.Sequential(nn.Linear(32, 16), nn.SiLU(), nn.Linear(16, 1))
             nn.init.constant_(net.direct[-1].bias, -3)
+        net.scenario = None
+        if scenario:
+            net.scenario = nn.Sequential(nn.Linear(34, 32), nn.SiLU(), nn.Linear(32, 2))
+            nn.init.zeros_(net.scenario[-1].weight)
+            nn.init.zeros_(net.scenario[-1].bias)
     return net
 
 
-def run(test, maps, marginal=False):
+def run(test, maps, marginal=False, scenario=False):
+    marginal = marginal or scenario
     profile = "marginal" if marginal else "severity"
+    if scenario:
+        profile = "scenario"
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     device = "cpu" if test else "cuda"
@@ -78,8 +100,15 @@ def run(test, maps, marginal=False):
         active = (first >= 0).any(1)
         risk = np.where(active, dead, -1).astype(np.float32)
         truth = np.concatenate([truth, risk[..., None]], -1)
+    if scenario:
+        selected = active[..., None] & (dead[..., None] == np.arange(2))
+        conditional = np.where(selected, d.win.to_numpy()[:, None, None], -1).astype(np.float32)
+        assert np.array_equal((conditional >= 0).sum(-1), active)
+        truth = np.concatenate([truth, conditional], -1)
     assert (truth[nxt < 0] == -1).all()
     result = {k: np.full((3, n), np.nan, np.float32) for k in ["person", "peer", "event"]}
+    if scenario:
+        result = {"person": result["person"]}
     probs = {k: np.full((3, n, 10, truth.shape[-1]), np.nan, np.float32) for k in result}
     for fold, name, tr, te in folds(d, maps):
         assert np.isin(nxt[tr], np.r_[tr, -1]).all()
@@ -106,7 +135,9 @@ def run(test, maps, marginal=False):
                     targets=targets,
                     stages=(1 if test else 5,),
                     **coordinate14.RECIPES["noMapPool"],
-                    model_factory=partial(build, mode=k, lookup=lookup, rotation=rotation, marginal=marginal),
+                    model_factory=partial(
+                        build, mode=k, lookup=lookup, rotation=rotation, marginal=marginal, scenario=scenario
+                    ),
                     horizon_weight=0.35,
                     horizon_labels=torch.as_tensor(masked, device=device),
                     action_output=pred,
@@ -117,12 +148,34 @@ def run(test, maps, marginal=False):
                     np.testing.assert_allclose((q[..., :10] * q[..., 10:20]).sum(1), q[..., 20], atol=2e-6)
                 probs[k][s, te] = q
             if test:
+                if scenario:
+                    assert np.isfinite(probs["person"][s, te]).all()
+                    print("Verified scenario labels, masking and marginal risk")
+                    return
                 if not marginal:
                     np.testing.assert_allclose(np.ptp(probs["event"][s, te, :, 10:], axis=1), 0, atol=1e-6)
                 assert not np.allclose(probs["person"][s, te], probs["peer"][s, te])
                 print("Verified masking, competition, recipient-only control and rotation")
                 return
         print(fold, name, len(te), flush=True)
+    if scenario:
+        split = "maps" if maps else "teams"
+        live = h[:n, -1, :, 5] > 0
+        peer = peer_index(live)
+        pred = probs["person"]
+        risk = pred[..., 20]
+        survive, eliminated = pred[..., 21], pred[..., 22]
+        rotated = np.take_along_axis(risk, peer[None], axis=2)
+        totals = (risk * live).reshape(3, n, 2, 5).sum(-1)
+        counts = live.reshape(n, 2, 5).sum(-1)
+        mean = np.repeat(totals / counts.clip(min=1), 5, axis=2)
+        result["empty"] = result["person"].copy()
+        for key, r in dict(person=risk, peer=rotated, event=mean).items():
+            result[key] = ((survive + r * (eliminated - survive)) * live).sum(-1) / live.sum(-1)
+        assert all(np.isfinite(v).all() for v in result.values())
+        np.savez(OUT / f"scenario-{split}-parts.npz", **result)
+        np.savez(OUT / f"scenario-{split}-events.npz", person=pred)
+        return
     prior = "severity" if marginal else "contest"
     result["empty"] = np.load(OUT / f"{prior}-{split}-parts.npz")["person"]
     for suffix, bank in [("parts", result), ("events", probs)]:
@@ -131,4 +184,4 @@ def run(test, maps, marginal=False):
 
 
 if __name__ == "__main__":
-    run("--test" in sys.argv, "--maps" in sys.argv, "--marginal" in sys.argv)
+    run("--test" in sys.argv, "--maps" in sys.argv, "--marginal" in sys.argv, "--scenario" in sys.argv)

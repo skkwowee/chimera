@@ -631,3 +631,11 @@ After severity, run severity16.py --marginal on both splits. Pass --marginal to 
 Compute the change in expected eliminations for each team from replacing the separate risk estimate with the combined estimate. Add the CT change minus the T change to the incumbent T win log odds at three fixed scales. Also test the rotated model and the difference between correctly assigned and rotated estimates. Use development forecasts only, including windows without a linked future.
 
 [No scale reliably improved winner Brier](development/gap.csv). At scale 0.25, Brier moved to 0.152620 on teams and 0.154374 on maps. The rotated model produced a similar result. Run gap16.py after marginal.
+
+## Average individual survival scenarios
+
+For each active player, predict the T win probability conditional on surviving the next five seconds and on being eliminated. During training, score the conditional branch corresponding to the observed outcome in linked windows. At prediction time mix the two forecasts by the estimated elimination risk, then average across living players. Compare with rotating the risks within each side, assigning the side mean, and omitting this adjustment.
+
+[Winner Brier](development/scenario.csv) reached 0.152588 on teams and 0.154239 on maps. Both improved by about 0.00005 over the incumbent, but only six of 16 series improved per split. The assignment controls came within 0.000003 of the same Brier. [The retrospective audit](development/scenarioaudit.csv) supplied actual survival status for scoring. On maps the model assigned survival a mean 3.6 percentage point advantage for the team of the player in question. All three seeds agreed that the gap was positive in only 61.5% of weighted observations. Conditional predictions cannot establish the effect of saving an individual player.
+
+Run severity16.py --scenario on each split, checkadapter16.py --scenario, checkscenario16.py and verify16.py. Local tables include both conditional probabilities and the prospective mixture.
