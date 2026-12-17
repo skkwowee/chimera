@@ -17,13 +17,17 @@ from features14 import ROOT
 
 
 class Extra(nn.Module):
-    def __init__(self, head, additive, spatial):
+    def __init__(self, head, additive, spatial, recent=False):
         super().__init__()
         self.head = head
         self.additive = additive
         with torch.random.fork_rng(devices=[]):
             self.linear = nn.Linear(32, 34)
             self.geo = nn.Sequential(nn.Linear(18, 24), nn.SiLU(), nn.Linear(24, 1)) if spatial else None
+
+            self.recent = nn.Linear(12, 1, bias=False) if recent else None
+            if recent:
+                nn.init.zeros_(self.recent.weight)
 
     def forward(self, x):
         self.players = x[..., :32]
@@ -33,7 +37,9 @@ class Extra(nn.Module):
         if not self.additive:
             scores = scores + q @ k.transpose(1, 2) / 4
         if self.geo is not None:
-            scores = scores + self.geo(self.pairs).squeeze(-1)
+            scores = scores + self.geo(self.pairs[..., :18]).squeeze(-1)
+            if self.recent is not None:
+                scores = scores + self.recent(self.pairs[..., 18:]).squeeze(-1)
         return torch.cat([self.head[-1](v), scores], -1)
 
 
@@ -44,7 +50,7 @@ def factory(kind, width, context_size, horizons, additive, lookup, flow):
     else:
         model = Spatial(kind, width - 1, context_size, horizons=False)
         model.lookup = lookup
-    model.player = Extra(model.player, additive, lookup is not None)
+    model.player = Extra(model.player, additive, lookup is not None, lookup is not None and lookup.shape[-1] == 30)
     model.flow = flow
     if flow:
         with torch.random.fork_rng(devices=[]):
@@ -114,12 +120,25 @@ class Spatial(joint14.Joint):
         return torch.cat([logits[:, :1] + swing[:, None], logits[:, 1:]], 1), aux
 
 
-def run(test, maps, spatial=False, flow=False, chronology=False):
-    assert not (flow and chronology)
+def prior_hits(n):
+    links = np.load(DEST / "contact_local.npy", mmap_mode="r")[:n, -10:]
+    side = np.arange(10) // 5
+    blocks = []
+    for start, end in [(9, 10), (6, 9), (0, 6)]:
+        dealt = links[:, start:end].any(1) & (side[:, None] != side)
+        received = dealt.transpose(0, 2, 1)
+        # At A,B: A hit B, B hit A, B hit another ally, another ally hit B.
+        blocks.extend([dealt, received, received.sum(1, keepdims=True) > received, dealt.sum(1, keepdims=True) > dealt])
+    return np.stack(blocks, -1).astype(np.float32)
+
+
+def run(test, maps, spatial=False, flow=False, chronology=False, recent=False):
+    assert sum([flow, chronology, recent]) <= 1
+    chronology = chronology or recent
     spatial = spatial or flow or chronology
     profile = "flow" if flow else ("spatial" if spatial else "edge")
     if chronology:
-        profile = "chronology"
+        profile = "recent" if recent else "chronology"
     split = "maps" if maps else "teams"
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
@@ -158,11 +177,21 @@ def run(test, maps, spatial=False, flow=False, chronology=False):
             lookups["event"] = torch.cat([now, now, now], -1)
             lookups["empty"] = lookups["person"]
             reuse = [("empty", "empty"), ("person", "person")]
+        if recent:
+            hits = prior_hits(len(d))
+            rotated_hits = np.take_along_axis(hits, peer[:, None, :, None], axis=2)
+            np.testing.assert_array_equal(hits.sum(2), rotated_hits.sum(2))
+            for key, values in [("person", hits), ("peer", rotated_hits)]:
+                lookups[key] = torch.cat([lookups["event"], torch.as_tensor(values, device=device)], -1)
+            lookups["empty"] = lookups["person"]
+            reuse = [("empty", "empty"), ("event", "event")]
         if not test:
             for k, src in reuse:
                 del modes[k]
                 for suf, bank in [("parts", result), ("events", forecasts)]:
                     prior = "spatial" if flow or chronology else "edge"
+                    if recent:
+                        prior = "chronology"
                     bank[k] = np.load(OUT / f"{prior}-{split}-{suf}.npz")[src]
         elif not chronology:
             lookups["empty"] = lookups["event"] = lookups["person"]
@@ -226,4 +255,5 @@ if __name__ == "__main__":
         "--spatial" in sys.argv,
         "--flow" in sys.argv,
         "--chronology" in sys.argv,
+        "--recent" in sys.argv,
     )

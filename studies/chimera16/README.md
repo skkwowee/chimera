@@ -565,3 +565,11 @@ Hold the individual movement histories fixed. In the auxiliary pair head, compar
 [Ordered geometry](development/chronologyevents.csv) beat averaging by 0.000016 Brier on each split, but using only the current view did better than either. On maps the current view reduced Brier from 0.027678 to 0.027553, despite a slight dip in recipient ranking from 85.3% to 85.1%. [After a recent hit](development/chronologyreply.csv) the current view also scored better on both splits, including a drop from 0.138015 to 0.134022 for returning damage on maps. [Winner scores](development/chronology.csv) were effectively unchanged. This test leaves the player history encoder intact.
 
 After the spatial runs, run edge16.py --chronology with and without --maps. Use --chronology with checkadapter16.py, checkedge16.py and retaliation16.py, then run verify16.py.
+
+## Do earlier hits identify the next opponent?
+
+For each pair, encode damage in both directions and between that opponent and other teammates in three past intervals covering the latest half second, the preceding 1.5 seconds and the three seconds before that. Add these indicators to the current geometry model through a linear logit correction. Rotate only the opponent in the damage history for the assignment control. The [EdgeBank study](https://arxiv.org/abs/2207.10128) motivates checking whether remembered contacts account for predictions.
+
+[Damage Brier](development/recentevents.csv) improved by 0.000062 on teams and 0.000057 on maps over current geometry. Correct assignments also beat rotated histories on both splits. [After a teammate alone was hit](development/recentreply.csv), map Brier improved from 0.068361 to 0.067727. The forecast still averaged 7.63% against 9.32% observed. Improvements after a direct hit were inconclusive. [Winner Brier](development/recent.csv) reached 0.152643 on teams and 0.154262 on maps. The small map gain over the incumbent did not transfer to teams.
+
+Run checkhits16.py to reconstruct all twelve indicators for each opposing pair. After chronology, use --recent with edge16.py on both splits and with checkadapter16.py, checkedge16.py and retaliation16.py. Run verify16.py.

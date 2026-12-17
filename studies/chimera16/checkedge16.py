@@ -39,6 +39,8 @@ def main():
     profile = "spatial" if "--spatial" in sys.argv else "edge"
     if "--chronology" in sys.argv:
         profile = "chronology"
+    if "--recent" in sys.argv:
+        profile = "recent"
     dev, _, _ = load_forecasts()
     d, h, _, _ = development()
     nxt, truth = outcomes(d, h)
@@ -68,6 +70,8 @@ def main():
             uniform=(p * mask).sum(2, keepdims=True) / mask.sum(2, keepdims=True).clip(min=1) * mask,
             independent=independent(p, mask),
         ).items():
+            if profile == "recent":
+                control = {"refit": "rotated_hits", "additive": "current"}.get(control, control)
             if profile == "chronology":
                 control = {"refit": "mean_past", "additive": "current"}.get(control, control)
             prior = mean((q - y) ** 2)

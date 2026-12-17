@@ -27,13 +27,15 @@ def main():
     assert np.all(sum(g.astype(int) for g in groups.values()) == 1)
     chrono = "--chronology" in sys.argv
     profile = "chronology" if chrono else "spatial"
+    if "--recent" in sys.argv:
+        profile = "recent"
     rows = []
     for split in ("teams", "maps"):
         bank = np.load(OUT / f"{profile}-{split}-events.npz")
         p = bank["person"].mean(0, dtype=float)
         for key, label in [
-            ("event", "current" if chrono else "no_geometry"),
-            ("peer", "mean_past" if chrono else "rotated"),
+            ("event", "current" if chrono or profile == "recent" else "no_geometry"),
+            ("peer", "mean_past" if chrono else ("rotated_hits" if profile == "recent" else "rotated")),
         ]:
             q = bank[key].mean(0, dtype=float)
             for name, g in groups.items():

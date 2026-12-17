@@ -31,6 +31,8 @@ def main():
         profile = "flow"
     if "--chronology" in sys.argv:
         profile = "chronology"
+    if "--recent" in sys.argv:
+        profile = "recent"
     rows = []
     for split in ["teams", "maps"]:
         parts = dict(np.load(OUT / f"rebuild-{split}-parts.npz"))
