@@ -301,3 +301,9 @@ Inspired by [Honda et al. on receiver prediction](https://openaccess.thecvf.com/
 [Movement Brier](development/kineticevents.csv) improved from 0.199426 to 0.196578 on teams and 0.211224 to 0.209270 on maps. Inertia alone did better still at 0.195643 and 0.208071. But [round-win Brier](development/kinetic.csv) worsened from 0.156915 to 0.157113 and from 0.158006 to 0.158150. Both paired intervals favor dropping the extra channels for round prediction.
 
 Run kinetic16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --kinetic and verify16.py.
+
+## How much should a prediction change without damage?
+
+After five seconds without a health or plant-state change, average the current baseline forecast with the previous filtered estimate. Restart after any gap or state change. Controls exponentially discount the previous estimate using the largest active player's displacement divided by 500 or the sum divided by 2000, or restrict averaging to quiet ten-player windows.
+
+[Recursive smoothing](development/smooth.csv) reached 0.152522 Brier on teams and 0.156584 on maps. The gains of 0.000119 and 0.000153 have intervals spanning zero. Trusting the current forecast more when players moved further weakened both gains. These are development comparisons only. Run smooth16.py after combine16.py and check with verify16.py.

@@ -50,6 +50,7 @@ def main():
         ("habitcheck", 270),
         ("content", 120),
         ("combine", 70),
+        ("smooth", 24),
         ("risk", 60),
         ("difference", 73),
         ("contrast", 80),
@@ -78,6 +79,7 @@ def main():
                 "habitcheck",
                 "content",
                 "combine",
+                "smooth",
             ):
                 for path in OUT.glob(f"{study}-{split}-*.npy"):
                     p[path.stem.split("-")[-1]] = np.load(path).mean(0)
