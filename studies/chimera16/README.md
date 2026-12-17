@@ -751,3 +751,13 @@ Run plantvalue16.py, checkplantvalue16.py and carrieraudit16.py after inventory 
 Run distraction16.py. Find the latest single noncarrier inventory loss with the same carrier for one second on either side, at least three attackers and a defender still active at the end of that interval. Measure defender displacement toward the source relative to the carrier using their positions at the event. Compare a teammate matched on speed and distance to the source, a geometry model, and earlier movement. The earlier control uses two half-second intervals and differs in duration as well as timing.
 
 [Of 3,269 development observations](development/distraction.csv), 103 preceded a plant within five seconds. Projected movement improved plant scores over the earlier control, but gains over geometry or a matched teammate were uncertain. Round-win Brier on unseen maps and teams was 0.205279 versus 0.199967 for the incumbent. The gain column subtracts the carrier model's Brier from each comparison score. There is no evidence here that defenders deliberately reacted to a decoy.
+
+## Where did the carrier adjustment help?
+
+Run planttiming16.py after plantvalue16.py. The [timing audit](development/planttiming.csv) partitions the fixed full-development winner score improvement by the subsequent plant time. Zero means no plant in five seconds. Contributions use the original full-sample weights. This is a retrospective breakdown only. Future timing never selects a forecast.
+
+Just 71 forecasts within one second of a completed plant contributed 0.000068 of the 0.000090 map and team improvement. In these windows the weighted attacking win rate was 83.7%, compared with 69.6% forecast by the incumbent and 72.5% after adjustment. On 7,890 eligible windows without a plant in five seconds, the contribution was negative on maps and teams. The main gain looks like recognition of imminent objective progress. It provides little evidence of earlier tactical anticipation.
+
+## Defuse kit coverage
+
+Run kits16.py to recover the historical kit flag directly from player state. Across all 83 development and extra replays the extractor verifies frame health, overlapping windows, side and survival. In the 12,396 scored windows there were 19,411 active defender kit observations and 8,256 windows with a kit. This separate cache leaves earlier inventory experiments unchanged.
