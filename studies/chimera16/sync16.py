@@ -102,19 +102,19 @@ def target(h, r, t):
     return (((delay > 0) & (delay <= 128) & (h[r, -1, :, 5] > 0)).sum(1) >= 2).astype(float)
 
 
-def main():
+def main(select=eligible, build=batch, label=target, profile="sync"):
     test = "--test" in sys.argv
     device = "cpu" if test else "cuda"
     d, h, _, _ = development()
     n = len(load_forecasts()[0])
-    r, t = eligible(h)
+    r, t = select(h)
     links = np.load(OUT / "spots-local.npy", mmap_mode="r")[:, -1]
     hits = np.load(DEST / "contact_local.npy", mmap_mode="r")[:, -4:].any(1)
     bins = {}
     for s in range(0, 12000 if test else len(r), 4000):
-        for name, z in batch(h, links, hits, r[s : s + 4000], t[s : s + 4000]).items():
+        for name, z in build(h, links, hits, r[s : s + 4000], t[s : s + 4000]).items():
             bins.setdefault(name, []).append(z)
-    y = torch.as_tensor(target(h, r, t), device=device, dtype=torch.float32)
+    y = torch.as_tensor(label(h, r, t), device=device, dtype=torch.float32)
     for split in ("teams", "maps"):
         pred = {}
         for key, blocks in bins.items():
@@ -132,7 +132,7 @@ def main():
             pred[key] = p
             print(split, key, flush=True)
         if not test:
-            np.savez(OUT / f"sync-{split}-local.npz", **pred)
+            np.savez(OUT / f"{profile}-{split}-local.npz", **pred)
         else:
             break
 
