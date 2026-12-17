@@ -12,7 +12,7 @@ PROFILE = "response"
 MODES = ("person", "peer", "ally", "enemy", "current", "winner")
 
 
-def response(h, phase="after"):
+def response(h, phase="after", sources=None):
     assert phase in ("after", "static", "previous")
     n = len(h)
     x = np.zeros((n, 10, 10, 15), np.float32)
@@ -37,6 +37,8 @@ def response(h, phase="after"):
             valid = (age[:, None] < 6) & mask
             cost = np.where(valid, age[:, None] + 0.5 * before / (1 + before), 10.0)
             j = cost.argmin(2)
+            if sources is not None:
+                sources[:, :, i - 6, k] = np.where(active & valid.any(2), j, -1)
             t = step[rows, j]
             target = site[rows, j]
             away = target - end

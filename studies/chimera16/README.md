@@ -339,3 +339,13 @@ Inspired by [graph attention for sports trajectories](https://arxiv.org/pdf/2012
 Against distance alone, learned attention improved [movement prediction](development/attendevents.csv) in 15 of 16 team series and 14 of 16 map series. The Brier gains were only 0.000054 and 0.000035. [Win Brier](development/attend.csv) was 0.156933 and 0.158004, within 0.000003 of distance alone and worse than dropping all messages on both splits. The attention scores do not establish awareness or causal influence.
 
 Run attend16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --attend and verify16.py.
+
+## Does the same pair respond consistently across rounds?
+
+[HLTV's analysis of trade involvement](https://www.hltv.org/news/35389/how-trading-stats-can-show-a-teams-structure-and-why-heroic-stand-out) prompted a test of repeated relationships. For each damaged player and each other active player, recall earlier proximity, approach and facing in response to that player's health losses. Use strictly earlier regulation rounds in the same demo and half. Shrink the mean by n/(n+10), counting eligible half-second steps, which can repeat an event. Sorted slots can change with substitutions. The side control keeps the pair's support but substitutes the receiver's average response to anyone on that side.
+
+[Win Brier](development/dyad.csv) improved by 0.000001 on teams and 0.000010 on maps compared with the side control. Both intervals include zero. The side control scored slightly better for all four [individual forecasts](development/dyadevents.csv) on both splits.
+
+[Adding half the prediction difference](development/transfer.csv) to the strong baseline only where a matching history exists gained 0.000003 on each split against the side control. Calibration error increased slightly on both. The largest observed gains among six adjustments came from using current reactions against reassigned ones in windows with damage responses, at 0.000012 and 0.000017. Both intervals include zero. Keep the incumbent.
+
+Run dyad16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --dyad, transfer16.py and verify16.py.

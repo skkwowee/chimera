@@ -78,7 +78,7 @@ class Network(Relative):
         from relative16 import rank
 
         n = len(c)
-        mem = self.encoder(x.reshape(n * 10, 10, 29))[1][0].reshape(n, 10, 24)
+        mem = self.encoder(x.reshape(n * 10, 10, self.encoder.input_size))[1][0].reshape(n, 10, 24)
         scene = self.context(c)
         side = torch.arange(10, device=z.device).ge(5).float().view(1, 10, 1).expand(n, 10, 1)
         role = self.role(torch.cat([z, rank(z), side, scene[:, None].expand(-1, 10, -1)], 2))
