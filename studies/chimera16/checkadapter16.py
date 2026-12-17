@@ -45,6 +45,8 @@ def main():
         profile = "marginal"
     if "--scenario" in sys.argv:
         profile = "scenario"
+    if "--race" in sys.argv:
+        profile = "race"
     rows = []
     for split in ["teams", "maps"]:
         parts = dict(np.load(OUT / f"rebuild-{split}-parts.npz"))

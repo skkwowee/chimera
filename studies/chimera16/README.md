@@ -639,3 +639,11 @@ For each active player, predict the T win probability conditional on surviving t
 [Winner Brier](development/scenario.csv) reached 0.152588 on teams and 0.154239 on maps. Both improved by about 0.00005 over the incumbent, but only six of 16 series improved per split. The assignment controls came within 0.000003 of the same Brier. [The retrospective audit](development/scenarioaudit.csv) supplied actual survival status for scoring. On maps the model assigned survival a mean 3.6 percentage point advantage for the team of the player in question. All three seeds agreed that the gap was positive in only 61.5% of weighted observations. Conditional predictions cannot establish the effect of saving an individual player.
 
 Run severity16.py --scenario on each split, checkadapter16.py --scenario, checkscenario16.py and verify16.py. Local tables include both conditional probabilities and the prospective mixture.
+
+## Compete for the first elimination
+
+Normalize probabilities across ten first-elimination candidates and no elimination over the next linked five seconds. Split ties within the earliest half-second bin. Train conditional win forecasts for the observed outcome, including each tied player. Constrain an elimination to lower that team's forecast relative to no elimination. The direction is imposed by design. At inference mix all alternatives by their predicted probabilities.
+
+[First-elimination Brier](development/raceaudit.csv) beat both rotating risks and distributing each side's total equally in all 16 series on both splits. On maps it reached 0.355807 versus 0.376629 for equal assignment. The probability of any elimination averaged 25.04% versus 27.65% observed. [Round-win Brier](development/race.csv) reached 0.152523 on teams and 0.154166 on maps. The gain over the incumbent appeared in only six series per split. Equal assignment achieved almost identical winner scores.
+
+Run severity16.py --race on each split, checkadapter16.py --race, checkrace16.py and verify16.py. The audit checks all mixture reconstructions and records local per-player shifts in this model before ensembling.
