@@ -75,6 +75,10 @@ def main():
         profile = "withdraw"
     if "--draft" in sys.argv:
         profile = "draft"
+    if "--cueaim" in sys.argv:
+        profile = "cueaim"
+    if "--spotaim" in sys.argv:
+        profile = "spotaim"
     samples = dict(all=dev, stable=dev[g["stable"]], changed=dev[g["changed"]])
     if profile in ("converge", "withdraw"):
         samples["postplant"] = dev[h[: len(dev), -1, 0, 13] > 0]
