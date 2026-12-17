@@ -61,6 +61,8 @@ def main():
         profile = "credit"
     if "--second" in sys.argv:
         profile = "second"
+    if "--shared" in sys.argv:
+        profile = "shared"
     rows = []
     for split in ["teams", "maps"]:
         parts = dict(np.load(OUT / f"rebuild-{split}-parts.npz"))

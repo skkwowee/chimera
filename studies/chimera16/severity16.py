@@ -54,7 +54,16 @@ class Severity(Spatial):
                     [chance[:, :10], chance[:, 10:].expand_as(scores), changed, unchanged.expand_as(scores)], -1
                 )
                 if self.second:
-                    response = self.second(state, self.player.pairs, alive, changed, risk, aux)
+                    response = self.second(
+                        state,
+                        self.player.pairs,
+                        alive,
+                        changed,
+                        risk,
+                        aux,
+                        severity,
+                        self.rotation[x[:, -1, 0, -1].long()],
+                    )
                     extra = torch.cat([extra, response], -1)
                 if self.trade:
                     response = self.trade(aux, severity, state, self.player.pairs, alive, changed)
@@ -107,6 +116,7 @@ def build(
     trade=False,
     credit=False,
     second=False,
+    shared=False,
 ):
     assert horizons
     net = Severity(kind, width - 1, context_size, horizons=False)
@@ -130,7 +140,7 @@ def build(
             net.race = nn.Sequential(nn.Linear(34, 32), nn.SiLU(), nn.Linear(32, 3))
             nn.init.zeros_(net.race[-1].weight)
             nn.init.zeros_(net.race[-1].bias)
-        net.second = Second(mode == "independent") if second else None
+        net.second = Second(mode == "independent", shared) if second else None
         net.trade = Trade(mode == "independent", credit) if trade else None
         net.timed = None
         if timed:
@@ -203,7 +213,9 @@ def run(
     trade=False,
     credit=False,
     second=False,
+    shared=False,
 ):
+    second = second or shared
     trade = trade or credit
     assert not (trade and second)
     full = full or trade or second
@@ -229,7 +241,7 @@ def run(
     if trade:
         profile = "credit" if credit else "trade"
     if second:
-        profile = "second"
+        profile = "shared" if shared else "second"
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     device = "cpu" if test else "cuda"
@@ -312,6 +324,7 @@ def run(
                         trade=trade,
                         credit=credit,
                         second=second,
+                        shared=shared,
                     ),
                     horizon_weight=0.35,
                     horizon_labels=torch.as_tensor(masked, device=device),
@@ -411,4 +424,5 @@ if __name__ == "__main__":
         "--trade" in sys.argv,
         "--credit" in sys.argv,
         "--second" in sys.argv,
+        "--shared" in sys.argv,
     )

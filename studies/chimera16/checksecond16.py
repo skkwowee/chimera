@@ -1,5 +1,7 @@
 """Audit the ordered pair distribution, including the no-second-event outcome."""
 
+import sys
+
 import numpy as np
 import pandas as pd
 from history16 import OUT, development, load_forecasts
@@ -10,6 +12,7 @@ from swing15 import weights
 
 
 def main():
+    profile = "shared" if "--shared" in sys.argv else "second"
     dev, _, _ = load_forecasts()
     _, h, _, _ = development()
     n = len(dev)
@@ -28,8 +31,11 @@ def main():
     same = slot[:, None] // 5 == slot // 5
     rows = []
     for split in ("teams", "maps"):
-        bank = np.load(OUT / f"second-{split}-events.npz")
-        parts = np.load(OUT / f"second-{split}-parts.npz")
+        bank = np.load(OUT / f"{profile}-{split}-events.npz")
+        parts = np.load(OUT / f"{profile}-{split}-parts.npz")
+        bank = dict(bank)
+        if profile == "shared":
+            bank["prior"] = np.load(OUT / f"second-{split}-events.npz")["person"]
         predictions = {}
         for key in ("person", "independent"):
             p = bank[key].astype(float)
@@ -39,6 +45,10 @@ def main():
             win = p[:, :, 0, 22] * p[:, :, 0, 24] + (single * p[..., 23]).sum(2) + (path * p[..., 35:45]).sum((2, 3))
             np.testing.assert_allclose(win, parts["person" if key == "person" else "peer"], atol=3e-6)
             predictions[key] = path.mean(0)
+        if profile == "shared":
+            predictions["prior"] = (bank["prior"][..., 21, None] * bank["prior"][..., 25:35] * allowed).mean(
+                0, dtype=float
+            )
         for task in ["any", "same_side", "opposite", "ordered", "known_first"]:
             subset = use & first.any(1) if task == "known_first" else use
             w = weights(dev[subset])
@@ -53,27 +63,30 @@ def main():
 
             if task == "known_first":
                 predictions = {
-                    key: (bank[key][..., 25:35].mean(0, dtype=float) * first[:, :, None] * allowed)
-                    for key in bank.files
+                    key: (bank[key][..., 25:35].mean(0, dtype=float) * first[:, :, None] * allowed) for key in bank
                 }
             loss, rate = score(predictions["person"])
-            prior, ref = score(predictions["independent"])
-            rows.append(
-                dict(
-                    split=split,
-                    task=task,
-                    windows=subset.sum(),
-                    observed=w @ score(y)[1],
-                    predicted=w @ rate,
-                    ref_predicted=w @ ref,
-                    brier=w @ loss,
-                    reference=w @ prior,
-                    **interval(dev[subset], w, prior - loss),
+            for control in ["independent", "prior"] if profile == "shared" else ["independent"]:
+                prior, ref = score(predictions[control])
+                rows.append(
+                    dict(
+                        split=split,
+                        task=task,
+                        control=control,
+                        windows=subset.sum(),
+                        observed=w @ score(y)[1],
+                        predicted=w @ rate,
+                        ref_predicted=w @ ref,
+                        brier=w @ loss,
+                        reference=w @ prior,
+                        **interval(dev[subset], w, prior - loss),
+                    )
                 )
-            )
     report = pd.DataFrame(rows)
     np.testing.assert_allclose(report.reference - report.brier, report.gain, atol=1e-10)
-    report.to_csv(OUT / "secondaudit.csv", index=False)
+    if profile == "second":
+        report = report.drop(columns="control")
+    report.to_csv(OUT / f"{profile}audit.csv", index=False)
     print(report.to_string(index=False))
 
 
