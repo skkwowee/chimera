@@ -67,6 +67,8 @@ def main():
         profile = "equipment"
     if "--kitvalue" in sys.argv:
         profile = "kitvalue"
+    if "--ring" in sys.argv:
+        profile = "ring"
     samples = dict(all=dev, stable=dev[g["stable"]], changed=dev[g["changed"]])
     modes = ["person", "peer", "event", "empty"]
     if profile == "equipment":

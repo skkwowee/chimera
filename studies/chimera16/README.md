@@ -781,3 +781,17 @@ Run equipment16.py with and without --maps, checkadapter16.py --equipment and ve
 ## What does the bomb zone field capture?
 
 Run zones16.py for the aligned player flag. All 391 positive player flags at the scored forecast ticks belonged to the bomb carrier. Of 365 observations before a plant in five seconds, 297 had a flagged carrier. Treat this field as a carrier signal. It cannot locate all ten players relative to a site.
+
+## Does the winner improvement survive outside the objective zone?
+
+Run zoneaudit16.py after plantvalue16.py and zones16.py. The original carrier adjustment never saw the zone flag. [Rescoring the frozen forecasts](development/zoneaudit.csv) on maps and teams shows a 0.004689 winner Brier improvement among the 350 eligible flagged windows, with a paired series interval of [0.001964, 0.007469]. In the other 7,874, the change was −0.000016 with an interval spanning zero. Five-second plant forecasts improved there by 0.003357 against context alone, despite only 58 positives. Team folds show the same pattern. The distinction between recognizing objective progress and anticipating a winning play matters here. These are exploratory subsets.
+
+## Who follows a flash?
+
+Run flashlinks16.py then followflash16.py. Infer a directed link when a unique flash detonation coincides with a change from zero to positive flash duration. Apply the same rule to all replays. This can miss overlapping effects. Use the last two seconds of links. Require one opposing source for a recipient, both still active, and another active teammate of the source. Score the first opposing player active at forecast time to damage that recipient within the next two seconds. Split ties and include no qualifying hit as a separate outcome. All models see candidate geometry, prior damage, flash status and age. The assignment model adds thrower identity within the roster, spacing and movement alignment. The control substitutes another teammate matched on distance and facing toward the recipient.
+
+[Among 1,276 exposures across 799 windows](development/followflash.csv), 179 had qualifying damage. On maps and teams the 11-outcome Brier was 0.246932 with thrower assignment, 0.246618 with context and 0.247043 with substitution. The gain column compares each row against actual assignment. Both intervals include zero. The model predicted 14.47% follow-up versus 16.46% weighted observed. We cannot infer deliberate coordination from these proxies.
+
+## Does the specific kit holder matter?
+
+Run kitvalue16.py with and without --maps, checkadapter16.py --kitvalue and verify16.py. Holding all other equipment aligned, rotate only kit histories among active teammates or remove them. Removing kits reproduced the earlier equipment predictions exactly for every seed on both splits. [Correct kit assignment](development/kitvalue.csv) scored 0.152642 for teams and 0.154383 for maps and teams. Neither beat the incumbent or the rotation control. This broad sample may dilute effects in late rounds.
