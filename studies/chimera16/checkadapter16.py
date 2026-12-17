@@ -69,6 +69,8 @@ def main():
         profile = "kitvalue"
     if "--ring" in sys.argv:
         profile = "ring"
+    if "--converge" in sys.argv:
+        profile = "converge"
     samples = dict(all=dev, stable=dev[g["stable"]], changed=dev[g["changed"]])
     modes = ["person", "peer", "event", "empty"]
     if profile == "equipment":

@@ -795,3 +795,15 @@ Run flashlinks16.py then followflash16.py. Infer a directed link when a unique f
 ## Does the specific kit holder matter?
 
 Run kitvalue16.py with and without --maps, checkadapter16.py --kitvalue and verify16.py. Holding all other equipment aligned, rotate only kit histories among active teammates or remove them. Removing kits reproduced the earlier equipment predictions exactly for every seed on both splits. [Correct kit assignment](development/kitvalue.csv) scored 0.152642 for teams and 0.154383 for maps and teams. Neither beat the incumbent or the rotation control. This broad sample may dilute effects in late rounds.
+
+## Does motion around the carrier add to objective progress?
+
+Run ring16.py with and without --maps, checkadapter16.py --ring and verify16.py. Keep carrier identity and zone status fixed. Add each other active player's proximity, facing, motion toward the carrier and alignment with the carrier's previous half-second movement. Rotate those added channels among active noncarriers within each side and frame, or remove them entirely.
+
+[On held-out maps and teams](development/ring.csv), the four carrier and zone channels alone scored 0.154190. Adding relative motion worsened this to 0.154268 and rotating it scored 0.154213. The comparison to removing relative motion favored removal in 13 of 16 series. Team folds also favored removal in aggregate, with an interval crossing zero. Neither split established an improvement of the simpler model over the incumbent.
+
+## Is a zone correction alone sufficient?
+
+Run zoneodds16.py. Fit a logistic regression within each training fold on eligible preplant windows. Include clock, team resources, movement and spacing summaries, with or without the carrier's personal features. Standardize that context but keep the binary zone flag unscaled. Transfer just its coefficient as a log odds increment to the incumbent when a carrier is flagged with a live alternative. This assumes the incumbent has not already priced in the zone association.
+
+[Using team context](development/zoneodds.csv) reduced winner Brier from 0.135736 to 0.123548 on the 350 flagged windows with maps and teams excluded. The full-development score moved from 0.154289 to 0.154053, with a paired gain interval of [−0.000118, 0.000578]. The flagged subset reweights rounds and series, so its interval need not agree with the full sample. Including personal carrier features yielded a similar 0.154074. Keep the incumbent. A zone flag explains much of the apparent improvement without requiring a model of reactions.
