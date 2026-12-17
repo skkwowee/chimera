@@ -2,7 +2,9 @@
 
 import sys
 
-if "--support" in sys.argv:
+if "--continuation" in sys.argv:
+    from continuation16 import MODES, PROFILE
+elif "--support" in sys.argv:
     from support16 import MODES, PROFILE
 elif "--habit" in sys.argv:
     from habit16 import MODES, PROFILE

@@ -43,6 +43,7 @@ def main():
         ("anchor", 73),
         ("habit", 73),
         ("support", 73),
+        ("continuation", 73),
         ("scale", 54),
         ("habitcheck", 270),
         ("content", 120),

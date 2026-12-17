@@ -271,3 +271,11 @@ As discussed by [Janzing and colleagues](https://proceedings.mlr.press/v108/janz
 [Visit sensitivity](development/landmarks.csv) shows small gains with uniform window weights as well. The map correction worsened Brier at second 10 and improved it at second 40. Most individual clock intervals span zero. The clock samples depend on a round still being observed at the stated time. These comparisons revisit the same development rounds.
 
 Run support16.py --audit with and without --maps, then content16.py, landmarks16.py and verify16.py.
+
+## Recall what happened next in earlier rounds
+
+At a given round clock, look up the five seconds following that clock **only in strictly earlier rounds** from this replay and regulation half. The slot must have been active at the matched time, with another observation five seconds later. Earlier rounds that already ended cannot contribute to this profile. Compare with the preceding five seconds from those same earlier rounds, holding availability and economy weights fixed.
+
+[Winner Brier](development/continuation.csv) was 0.156785 on teams and 0.157898 on maps. Correct assignment beat rotating the earlier continuations in 14 and 13 of 16 series respectively. Gains over the preceding interval were 0.000044 and 0.000041. Neither split clearly improved on removing the earlier profiles, and the [individual event scores](development/continuationevents.csv) showed no clear benefit over the preceding interval. A penalty for giving a player someone else's profile is insufficient evidence of a useful win forecast.
+
+Run continuation16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --continuation and verify16.py.
