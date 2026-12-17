@@ -10,7 +10,7 @@ from firstweight15 import interval
 from swing15 import weights
 
 
-def main(test=False, profile="history"):
+def main(test=False, profile="history", modes=MODES):
     dev, _, models = load_forecasts()
     _, h, _, _ = development()
     prev, groups = windows(dev, h)
@@ -23,7 +23,7 @@ def main(test=False, profile="history"):
     rows = []
     for split, suffix in [("teams", ""), ("maps", "maps")]:
         p = {}
-        for mode in MODES:
+        for mode in modes:
             path = OUT / f"{profile}-{split}-{mode}.npy"
             v = np.load(path) if not test else np.full((len(SEEDS), n), 0.5)
             assert v.shape == (len(SEEDS), n) and v.min() >= 0 and v.max() <= 1
@@ -62,7 +62,9 @@ def main(test=False, profile="history"):
                     )
                 )
     report = pd.DataFrame(rows)
-    assert len(report) == 63 and np.isfinite(report.select_dtypes("number")).all().all()
+    assert (
+        len(report) == 63 + 10 * (len(modes) - len(MODES)) and np.isfinite(report.select_dtypes("number")).all().all()
+    )
     np.testing.assert_allclose(report.reference - report.brier, report.gain, atol=1e-10)
     if not test:
         report.to_csv(OUT / f"{profile}.csv", index=False)

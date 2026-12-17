@@ -76,3 +76,20 @@ Run value16.py once per split (default and --maps), then checkvalue16.py, innova
 Use the winner alone whenever the ten-second link is missing for all three horizons. The [matched comparison](development/mask.csv) gives team Brier of 0.157426, 0.156943 and 0.156584 for zero, five and ten seconds. On the map split these are 0.158480, 0.158191 and 0.157573. Matching availability alone improves the current teacher by 0.000519 on maps. The remaining ten-second gain over matched current estimates has a series interval spanning zero on both splits. This evidence is suggestive and does not isolate calibration effects.
 
 Repeat both value16.py runs and checkvalue16.py with --matched, then run verify16.py.
+
+## Which player will do what?
+
+Inspired by [multiagent football prediction](https://www.nature.com/articles/s41598-022-12547-0), each player's recurrent representation receives pooled summaries of both teams. Alongside the ten-second distilled win target, the network forecasts four binary outcomes per active player over the next five seconds. These are path length over 450 game units, cumulative absolute yaw change over 90 degrees, loss of health and becoming inactive. The auxiliary loss only applies when a later observation exists. Its availability is never an input.
+
+[Player-level Brier](development/behavior.csv) compares correctly assigned histories with a refit that cycles histories among active teammates. Scores average eligible players within each window, then windows within round, rounds within series and series equally. There are 92,421 player observations across 11,567 windows with at least two active teammates on an eligible side, conditional on another observation. These are repeated measurements.
+
+| Next five seconds | Teams | Reassigned | Maps also excluded | Reassigned |
+|---|---:|---:|---:|---:|
+| Movement | 0.229965 | 0.243137 | 0.236843 | 0.245157 |
+| Turning | 0.237161 | 0.243298 | 0.240552 | 0.244633 |
+| Health loss | 0.083092 | 0.084883 | 0.085849 | 0.087272 |
+| Becoming inactive | 0.049254 | 0.049917 | 0.050345 | 0.050869 |
+
+Movement and turning improved in all 16 series and the other two outcomes in 15 on each split. Both the refit and swapping predictions after training support individual predictability. [Round winner Brier](development/social.csv) was 0.156698 on teams and 0.157383 with maps also excluded. Removing history scored 0.156245 and 0.157227 respectively. Knowing which player will move helps forecast behavior, but this model has yet to turn that information into a better winner forecast.
+
+Run social16.py with --test --maps, then without flags and with --maps. Run checksocial16.py and verify16.py to reproduce and independently rescore the tables.

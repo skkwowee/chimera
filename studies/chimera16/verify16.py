@@ -6,6 +6,9 @@ from history16 import DEST, OUT, development, load_forecasts, windows
 
 
 def main():
+    from checksocial16 import verify_behavior
+
+    verify_behavior()
     dev, _, m = load_forecasts()
     _, h, _, _ = development()
     prev, g = windows(dev, h)
@@ -19,6 +22,7 @@ def main():
         ("innovation", 44),
         ("value", 123),
         ("mask", 50),
+        ("social", 73),
     ]:
         report = pd.read_csv(OUT / f"{study}.csv")
         assert len(report) == count and not report.duplicated(["sample", "split", "control", "recipe"]).any()
