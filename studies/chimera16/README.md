@@ -101,3 +101,15 @@ Run social16.py with --test --maps, then without flags and with --maps. Run chec
 [Five-class roster Brier](development/roster.csv) improved over removing history in 15 of 16 series on both splits, but cycling the histories among active teammates performed equally well. [Winner Brier](development/exchange.csv) improved on teams from 0.156957 with marginal loss alone to 0.155981 with joint training. The paired interval spans zero. With maps excluded it worsened from 0.157498 to 0.157681 and removing history reached 0.157369. Team calibration error was 0.027492. Keep the incumbent at 0.152640. The extra roster task helps predict the near future more convincingly than the ultimate winner.
 
 Run exchange16.py with --test --maps, then without flags and with --maps. Run checkexchange16.py and verify16.py. The direct control receives no roster supervision so its roster metrics are omitted.
+
+## Can player information improve the incumbent?
+
+[Fixed corrections](development/bridge.csv) use the average of the social and exchange models. The base is the incumbent on team folds and the map-excluded widepool model on map folds. A 25% blend with the new models worsened the team score to 0.152743. Instead, add half the difference between the aligned and peer-reassigned refits to the base probability, clipped to the unit interval. No evaluated outcomes fit these adjustments.
+
+| Sample | Team base | Adjusted | Map base | Adjusted |
+|---|---:|---:|---:|---:|
+| All | 0.152640 | 0.152598 | 0.156736 | 0.156726 |
+| First quiet | 0.225521 | 0.225309 | 0.225611 | 0.225466 |
+| Quiet | 0.218907 | 0.218782 | 0.224349 | 0.224272 |
+
+Both overall gain intervals include zero. The quiet-window intervals exclude zero, but at first quiet visits the map interval includes zero. These are exploratory comparisons across many tests. Refitting with rotated histories can change other model parameters. A gain could reflect this training difference instead of player-specific evidence. Run bridge16.py followed by verify16.py.
