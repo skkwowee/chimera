@@ -221,3 +221,9 @@ Give the relative model a fixed initial T logit equal to the active T count minu
 [Winner Brier](development/anchor.csv) was 0.156787 on teams and 0.158297 with maps also excluded, versus 0.156586 and 0.157981 for the plain control. Neither removing the lead history nor cycling [individual histories](development/anchorevents.csv) reliably changed winner accuracy. This prior did not help.
 
 Run anchor16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --anchor and verify16.py.
+
+## Is the calibration effect specific to reduced ties?
+
+[Apply the same halfway adjustment](development/shrink.csv) to each phase separately. At the first reduced preplant tie in 316 rounds, team Brier improved by 0.00432 and map Brier by 0.00834. Mean gains remained positive when dropping any one series from evaluation. Both full paired intervals still include zero. At first visits to the other three phases the point estimates were worse on both splits. On the team split with all ten active, ten-bin calibration error fell from 0.04982 to 0.03446 even though Brier worsened from 0.22361 to 0.22726.
+
+Early and late select the first qualifying visit through second 45 and after second 45 respectively. A round can contribute to both. Only selections covering all 16 series are shown. The late reduced-tie map result is one of many exploratory comparisons. Neither split provides new data. Run shrink16.py after ties16.py.
