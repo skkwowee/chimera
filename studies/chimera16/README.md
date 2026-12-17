@@ -1182,3 +1182,15 @@ Run readyorder16.py, checkreadyorder16.py, readyparts16.py and utilityshift16.py
 * Removing held utility counts cost 0.000067 in map-and-team round Brier. [Group shifts](development/utilityshift.csv) compare two fitted forecasts. Where only T held utility, the full model lowered T chances by an average 0.187 percentage points. Where only CT held utility, it raised them by 0.075 points. Even windows without held utility changed after refitting. These are model differences, not the effects of switching items.
 
 Use the team-count forecast as an additional development reference. Validation and confirmation remain closed.
+
+### Recent shots and teammate context
+
+Run fireclock16.py, fireorder16.py, firehit16.py --utility, firehit16.py --utility --pooled and checkfirehit16.py. We extracted 75,663 firearm events in four half-second bins ending on the cutoff tick across 83 development and extra demos. Among positive clip drops with stable broad gun class and no reload at either endpoint, 25,005 of 25,615 matched the count exactly.
+
+[Team activity](development/fireorder.csv) improved map-and-team sequence Brier from 0.410154 to 0.408896. Round Brier worsened from 0.153548 to 0.153560. Matching activity to each player's exposure scored 0.153644 on rounds. [Opening damage](development/firehit.csv) changed little with the shooter's own recent history. Rotating histories to another live teammate actually did better, 0.499557 versus 0.500102. Summing over all other live teammates reached 0.499690. The winner adjustment using individual histories reached 0.153531, but its gain interval includes zero. Keep the team readiness reference. A cyclic rotation can transmit useful team context and does not represent a player acting differently.
+
+### Which CT will start defusing?
+
+Run defusestart16.py then allocate16.py. In 1,671 postplant development windows with a live CT and nobody currently defusing, 64 contain a sampled defuse flag in the next five seconds. A shared softmax predicts the first flagged CT or none. Eight-tick sampling can miss brief attempts, and a restart can qualify. These labels do not establish intention or completion. All future flags stay on the label side.
+
+[Allocation results](development/allocate.csv) compare distance, equipment, time, health and roster context against added movement, facing, previous defusing and estimated sight. In map-and-team folds the six-class Brier improved from 0.072677 to 0.071267. A fold-trained winner model values attempts with and without a kit at the forecast cut. Integrating changes in predicted attempt probabilities moved round Brier on this subset from 0.083106 to 0.082938. Both gain intervals include zero. Keeping the new total attempt probability and restoring the earlier distribution over CTs scored 0.082937 on rounds. Which CT attempts added little under this valuation, which distinguishes players only through kit status.

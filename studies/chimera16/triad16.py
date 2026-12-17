@@ -20,7 +20,7 @@ def predict(x, mask, beta):
 def fit(x, mask, y):
     def loss(beta):
         p = predict(x, mask, beta)
-        grad = np.einsum("ij,ijk->k", (p - y)[:, :4], x)
+        grad = np.einsum("ij,ijk->k", (p - y)[:, :-1], x)
         return -(np.log(p) * y).sum() + beta @ beta, grad + 2 * beta
 
     result = minimize(loss, np.zeros(x.shape[-1]), jac=True, method="L-BFGS-B", options={"maxiter": 300})
