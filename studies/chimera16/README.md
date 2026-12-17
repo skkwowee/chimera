@@ -257,3 +257,17 @@ Reassign the earlier mean behavior only among active teammates who each have pri
 [Movement Brier](development/supportevents.csv) actually improved under reassignment on both splits, while inactivity Brier worsened by about 0.000011 on each. Avoid inferring that the winner gain reflects learning individual movement habits. Mismatched inputs can harm a forecast even if the original inputs add little.
 
 Run support16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --support and verify16.py.
+
+## Which parts of earlier profiles matter?
+
+With the six fitted networks held fixed, rotate only profile content among active teammates with prior observations. Keep each player's support weight unchanged. Group the earlier measurements into motion and posture, turning, changes in route distance, and health changes plus observed flags. Evaluate all 16 subsets in both rotation directions, then average the two probabilities for each subset. The transferred forecast adds half the difference between the original and substituted probabilities to the baseline.
+
+[Allocate the change in Brier](development/allocation.csv) by averaging marginal changes over all 24 orders of substitution. We independently check the subset formula and the sum of contributions. Positive values favor the original assignments for the model or the correction for transfer. The sign test flips whole series together across groups, enumerating all 65,536 sign patterns. The family column compares against the maximum absolute standardized statistic across four groups within one split, seed bank and metric. This assumes exchangeable series signs and does not correct for other experiments or overlapping training sets.
+
+As discussed by [Janzing and colleagues](https://proceedings.mlr.press/v108/janzing20a.html), the reference distribution matters for interpreting feature relevance. These hybrid profiles may be unrealistic. The allocation describes forecast sensitivity to this specific substitution and cannot identify which actions caused a win.
+
+[Transferring the full contrast](development/content.csv) improved pooled team Brier by 0.000054 to 0.152586 and map Brier by 0.000035 to 0.156701. With the three fresh seeds alone, both intervals span zero. Motion and posture accounted for 0.000031 and 0.000021 respectively. No individual feature group cleared the four-group 5% sign test in either pooled split.
+
+[Visit sensitivity](development/landmarks.csv) shows small gains with uniform window weights as well. The map correction worsened Brier at second 10 and improved it at second 40. Most individual clock intervals span zero. The clock samples depend on a round still being observed at the stated time. These comparisons revisit the same development rounds.
+
+Run support16.py --audit with and without --maps, then content16.py, landmarks16.py and verify16.py.

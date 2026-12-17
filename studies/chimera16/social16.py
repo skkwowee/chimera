@@ -77,7 +77,7 @@ def main(test, maps, audit=False, variant=None):
     ).astype(np.float32)
     factory, profile, events = Social, "social", "behavior"
     if variant:
-        assert not audit or variant.PROFILE in ("additive", "habit")
+        assert not audit or variant.PROFILE in ("additive", "habit", "support")
         factory, profile, events = variant.Network, variant.PROFILE, variant.PROFILE + "events"
         a = variant.pack_rounds(d, h, r) if hasattr(variant, "pack_rounds") else variant.pack(h, r)
     blocks = make_blocks(d, h, r)
@@ -103,6 +103,8 @@ def main(test, maps, audit=False, variant=None):
         probes = [peer, inverse, torch.where(own < 5, peer, own), torch.where(own >= 5, peer, own)]
         if profile == "habit":
             probes.extend([own, own, own])
+        if profile == "support":
+            probes = [own] * 32
         sensitivity = np.full((len(probes), len(seeds), n), np.nan, dtype=np.float32)
     for f, name, tr, te in folds(d, maps):
         for part in (tr, te):
@@ -160,12 +162,14 @@ def main(test, maps, audit=False, variant=None):
                                 decomposition[j, b.cpu().numpy()] = parts.cpu().numpy()
                             model.mode = "peer"
                             for k, perm in enumerate(probes):
+                                if profile == "support":
+                                    model.mode = k
                                 if profile == "habit" and k >= 4:
                                     model.mode = ("current", "uniform", "team")[k - 4]
                                 alt, _ = model(norm[b], z[b], a, idx[b], perm[b])
                                 sensitivity[k, j, b.cpu().numpy()] = alt.sigmoid().cpu().numpy()
                             if test:
-                                model.mode = "peer"
+                                model.mode = 0 if profile == "support" else "peer"
                                 same, _ = model(norm[b], z[b], a, idx[b], own[b])
                                 torch.testing.assert_close(s, same)
                             model.mode = mode
@@ -179,6 +183,9 @@ def main(test, maps, audit=False, variant=None):
     split = "maps" if maps else "teams"
     if audit:
         assert np.isfinite(sensitivity).all()
+        if profile == "support":
+            np.savez(OUT / f"content-{split}.npz", winner=scores[0, :, :, 0], probe=sensitivity)
+            return
         if profile == "habit":
             np.savez(OUT / f"habitcheck-{split}.npz", winner=scores[0, :, :, 0], probe=sensitivity)
             return

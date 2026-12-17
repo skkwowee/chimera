@@ -45,6 +45,7 @@ def main():
         ("support", 73),
         ("scale", 54),
         ("habitcheck", 270),
+        ("content", 120),
         ("risk", 60),
         ("difference", 73),
         ("contrast", 80),
@@ -71,6 +72,7 @@ def main():
                 "ties",
                 "scale",
                 "habitcheck",
+                "content",
             ):
                 for path in OUT.glob(f"{study}-{split}-*.npy"):
                     p[path.stem.split("-")[-1]] = np.load(path).mean(0)

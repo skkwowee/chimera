@@ -27,6 +27,15 @@ class Network(Habit):
         cur, _, ref, weight = row.split([140, 140, 140, 2], 2)
         mass = weight[:, :, 1:]
         avg = ref / mass.clamp_min(1e-8)
+        if isinstance(self.mode, int):
+            order = rotate((mass[:, :, 0] > 0) & (z[:, :, -1] > 0))
+            if self.mode >= 16:
+                order = order.argsort(1)
+            other = avg.gather(1, order[:, :, None].expand_as(avg)) * mass
+            # locomotion and posture, turning, route changes, health and observed flags
+            bits = [1, 2, 8, 4, 4, 4, 4, 1, 1, 1, 8, 8, 8, 8]
+            mask = torch.tensor([bool(self.mode & bit) for bit in bits] * 10, device=z.device)
+            ref = torch.where(mask, other, ref)
         if self.mode == "peer":
             # Rotate history content among supported active players. Preserve slot-specific confidence.
             order = rotate((mass[:, :, 0] > 0) & (z[:, :, -1] > 0))
@@ -59,4 +68,4 @@ def check():
 if __name__ == "__main__":
     if "--test" in sys.argv:
         check()
-    main("--test" in sys.argv, "--maps" in sys.argv, variant=sys.modules[__name__])
+    main("--test" in sys.argv, "--maps" in sys.argv, audit="--audit" in sys.argv, variant=sys.modules[__name__])
