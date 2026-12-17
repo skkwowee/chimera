@@ -55,6 +55,8 @@ def main():
         profile = "exact"
     if "--full" in sys.argv:
         profile = "full"
+    if "--trade" in sys.argv:
+        profile = "trade"
     rows = []
     for split in ["teams", "maps"]:
         parts = dict(np.load(OUT / f"rebuild-{split}-parts.npz"))

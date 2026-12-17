@@ -691,3 +691,11 @@ For this retrospective test, supply the first victim and the fact that a respons
 Score all 12,396 windows without supplying the victim or the occurrence of a trade. Weight each possible first victim by their forecast probability, estimate their attacker distribution as above, and sum the estimated elimination mass against that attacker from teammates other than the victim. Compare with picking attackers uniformly or using their overall outgoing mass regardless of victim.
 
 [Prospective trade risk](development/traderisk.csv) averaged 2.42% on maps against 4.52% observed with the usual weights. The model beat uniform attacker assignment in every series but lost to the outgoing-mass control on both splits. This approximation treats the second elimination as if the first had no influence on its probability. Run traderisk16.py after full.
+
+## Learn the trade response directly
+
+For each possible first victim, combine predicted attacker and teammate probabilities with a learned adjustment based on both teammates and their geometry. Normalize across potential responders and no response. Train separate winner forecasts for traded and unanswered eliminations. The model constrains the trade to benefit the victim's side. This is an assumption about the conditional forecasts, not a causal estimate.
+
+[Across all development windows](development/tradeaudit.csv), the predicted trade rate on maps rose from 2.42% to 4.29% against 4.52% observed. Brier fell from 0.039421 to 0.038268. Using the victim-specific attacker distribution beat a separately trained model using only each attacker's overall outgoing score in 12 of 16 series on both splits. For the 426 conditional responder choices, map Brier improved over that control in every series. [Round-win Brier](development/trade.csv) was 0.152503 on teams and 0.154187 on maps. Neither interval rules out zero gain over the incumbent or the control.
+
+After full, run severity16.py --trade on each split, checkadapter16.py --trade, checktrade16.py and verify16.py.
