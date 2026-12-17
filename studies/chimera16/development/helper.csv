@@ -1,0 +1,9 @@
+group,bounded,seconds,windows,series,visible_only,hidden_only,both,neither
+all,False,0.5,56,15,17,0,0,39
+all,False,2.0,56,15,24,3,1,28
+all,True,0.5,14,8,3,0,0,11
+all,True,2.0,14,8,6,1,1,6
+aligned,False,0.5,37,15,9,0,0,28
+aligned,False,2.0,37,15,14,1,1,21
+aligned,True,0.5,14,8,3,0,0,11
+aligned,True,2.0,14,8,6,1,1,6

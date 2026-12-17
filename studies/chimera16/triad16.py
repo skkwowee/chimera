@@ -140,7 +140,12 @@ def main():
             np.testing.assert_allclose(base + players.sum(1) + clipping, pred, atol=1e-12)
             assert abs(players[~live[:n]]).max() < 1e-12
             np.savez(
-                OUT / f"triad-{split}-{name}-local.npz", change=change, players=players, clipping=clipping, pred=pred
+                OUT / f"triad-{split}-{name}-local.npz",
+                joint=joint,
+                change=change,
+                players=players,
+                clipping=clipping,
+                pred=pred,
             )
             for task, a, b in (
                 ("reply", loss(control), loss(joint)),

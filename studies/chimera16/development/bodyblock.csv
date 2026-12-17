@@ -1,0 +1,17 @@
+radius,subset,group,candidates,windows,fast,later,no_reply
+12,unimpaired,all,71,67,24,10,37
+12,unimpaired,front,4,4,2,0,2
+12,unimpaired,behind,0,0,0,0,0
+12,unimpaired,neither,67,63,22,10,35
+12,map_clear,all,231,197,40,33,158
+12,map_clear,front,9,9,3,0,6
+12,map_clear,behind,2,2,0,0,2
+12,map_clear,neither,220,189,37,33,150
+16,unimpaired,all,71,67,24,10,37
+16,unimpaired,front,5,5,2,0,3
+16,unimpaired,behind,0,0,0,0,0
+16,unimpaired,neither,66,63,22,10,34
+16,map_clear,all,231,197,40,33,158
+16,map_clear,front,10,10,3,0,7
+16,map_clear,behind,2,2,0,0,2
+16,map_clear,neither,219,189,37,33,149
