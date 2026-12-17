@@ -729,3 +729,25 @@ Add three inputs for each candidate pair using the overlap of their estimated at
 [On maps](development/sharedaudit.csv), the estimated probability of two losses on one side rose from 4.38% to 4.57% versus 6.19% observed, but ordered Brier worsened from 0.187813 to 0.187936. On teams it worsened from 0.186460 to 0.186753. Neither the assignment comparison nor [winner Brier](development/shared.csv) supports adopting this change.
 
 After second, run severity16.py --shared with and without --maps, checkadapter16.py --shared, checksecond16.py --shared and verify16.py.
+
+## Linking possession to objective progress
+
+[HLTV's viewing guide](https://www.hltv.org/news/38480/how-to-watch-counter-strike) describes how teams leave the bomb behind and use grenades to draw rotations. A change in a player's inventory can also reflect a drop or pickup. Inventory alone cannot establish intent or where utility landed.
+
+Run inventory16.py and checkinventory16.py on the development and extra replay lists. Each of 17 half-second snapshots uses the original round roster and checks all ten health values. Historical item counts and future objective labels are saved separately. Rebuild the local inventory_local cache if changing extraction fields or row order. The five-second targets include the endpoint and exclude the forecast tick.
+
+Following [Fernández and colleagues' decomposition of possession value](https://pmc.ncbi.nlm.nih.gov/articles/PMC8570314/), separate the probability of a near-term event from the outcome associated with it. Restrict to preplant observations with a carrier and at least one live alternative. Using movement, relative distances, health, equipment and clock, predict a plant within five seconds. Compare a context refit with a carrier-aware model. Rescore the latter with each live attacker assigned possession in turn, holding the other inputs fixed. The rotation control chooses the next live attacker in roster order. The average control weights all live attackers equally.
+
+A second model fits the winner from common context and plant outcome in training folds only. At evaluation, query it under both possible plant outcomes. Multiply the difference in predicted win probabilities by the real carrier's excess predicted plant probability over the average assignment. Add this adjustment to the incumbent and clip to the unit interval. Repeat using the rotated carrier as a placebo. This estimates a predictive association. A carrier can already be planting, and reassigned situations can be unrealistic.
+
+The replay checks found a carrier in 8,507 of 10,704 preplant development observations and none after planting. Of 365 plants in the following five seconds, 360 were by the existing carrier. The item list never reported a defuse kit and only ten defuse targets occurred. We make no kit or defuse inference from this extraction.
+
+Run plantvalue16.py, checkplantvalue16.py and carrieraudit16.py after inventory extraction. Among [8,224 eligible observations](development/plantvalue.csv), including 334 plants, carrier features reduced five-second plant Brier from 0.026015 to 0.019225 on team folds and from 0.026971 to 0.020063 on map and team folds. All 16 series improved on both splits. The plant score measures a rarer event than winning and has a different baseline.
+
+[Across all 12,396 observations](development/carrieraudit.csv), retaining the incumbent elsewhere, winner Brier improved from 0.152640 to 0.152503 for teams and from 0.154289 to 0.154199 for maps and teams. Rotating possession worsened both. The paired series intervals for improvement were [0.000045, 0.000239] and [0.000002, 0.000183]. Calibration error fell on both splits. The gain concentrated in the 2,346 eligible observations where the carrier moved at most 20 game units in the final half second. Intervals crossed zero for faster carriers. Recognizing a plant already underway could explain the result. The map interval barely excludes zero and the search has tested many hypotheses. Keep the incumbent pending stronger evidence.
+
+## Do defenders shift toward a teammate who loses utility?
+
+Run distraction16.py. Find the latest single noncarrier inventory loss with the same carrier for one second on either side, at least three attackers and a defender still active at the end of that interval. Measure defender displacement toward the source relative to the carrier using their positions at the event. Compare a teammate matched on speed and distance to the source, a geometry model, and earlier movement. The earlier control uses two half-second intervals and differs in duration as well as timing.
+
+[Of 3,269 development observations](development/distraction.csv), 103 preceded a plant within five seconds. Projected movement improved plant scores over the earlier control, but gains over geometry or a matched teammate were uncertain. Round-win Brier on unseen maps and teams was 0.205279 versus 0.199967 for the incumbent. The gain column subtracts the carrier model's Brier from each comparison score. There is no evidence here that defenders deliberately reacted to a decoy.
