@@ -523,3 +523,13 @@ For each active player, forecast damage to each live opponent over the next link
 [Winner Brier](development/edge.csv) reached 0.152645 on teams and 0.154247 on maps. The small map gain did not repeat on teams. Intervals are exploratory after repeated development comparisons.
 
 Run edge16.py with and without --maps, checkadapter16.py --edge, checkedge16.py and verify16.py.
+
+## Pair geometry changes the damage forecast
+
+Add 3D distance, absolute height difference and viewing alignment in both directions at the forecast time, 0.5 seconds earlier and 1.5 seconds earlier. Only the auxiliary head sees these pair features. The rotation control trains with the geometry of another live opponent while keeping damage labels fixed. Alignment does not establish visibility or awareness.
+
+[Pairwise recipient ranking](development/spatialevents.csv) rose from 77.6% to 85.4% on teams and from 77.2% to 85.3% on maps. Keeping sender and recipient totals but removing their pairing reduced ranking to 79.9% and 79.5%. Pair Brier improved against this control in all 16 series on both splits, by 0.000587 and 0.000559. Ranking requires a sender with both a damaged and an undamaged opponent. Brier covers all live opposing pairs in linked windows.
+
+[Round-win Brier](development/spatial.csv) was 0.152644 on teams and 0.154263 on maps. Neither interval excludes zero gain. These results support an opponent-specific prediction signal. They do not establish who reacted to whom or whether a play caused a win.
+
+After the edge runs, run edge16.py --spatial with and without --maps. Pass --spatial to checkadapter16.py and checkedge16.py, then run verify16.py.

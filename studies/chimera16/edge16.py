@@ -17,12 +17,13 @@ from features14 import ROOT
 
 
 class Extra(nn.Module):
-    def __init__(self, head, additive):
+    def __init__(self, head, additive, spatial):
         super().__init__()
         self.head = head
         self.additive = additive
         with torch.random.fork_rng(devices=[]):
             self.linear = nn.Linear(32, 34)
+            self.geo = nn.Sequential(nn.Linear(18, 24), nn.SiLU(), nn.Linear(24, 1)) if spatial else None
 
     def forward(self, x):
         v = self.head[:-1](x)
@@ -30,13 +31,19 @@ class Extra(nn.Module):
         scores = a + b.transpose(1, 2) - 3.5
         if not self.additive:
             scores = scores + q @ k.transpose(1, 2) / 4
+        if self.geo is not None:
+            scores = scores + self.geo(self.pairs).squeeze(-1)
         return torch.cat([self.head[-1](v), scores], -1)
 
 
-def factory(kind, width, context_size, horizons, additive):
+def factory(kind, width, context_size, horizons, additive, lookup):
     assert horizons
-    model = joint14.Joint(kind, width, context_size, horizons=False)
-    model.player = Extra(model.player, additive)
+    if lookup is None:
+        model = joint14.Joint(kind, width, context_size, horizons=False)
+    else:
+        model = Spatial(kind, width - 1, context_size, horizons=False)
+        model.lookup = lookup
+    model.player = Extra(model.player, additive, lookup is not None)
     return model
 
 
@@ -54,8 +61,39 @@ def outcomes(d, h):
     return nxt, y
 
 
-def run(test, maps):
-    profile = "edge"
+def geometry(h):
+    blocks = []
+    for t in (-1, -2, -4):
+        x = h[:, t, :, :5].astype(np.float32)
+        delta = x[:, None, :, :3] - x[:, :, None, :3]
+        dist = np.linalg.norm(delta, axis=-1)
+        yaw, pitch = np.deg2rad(x[..., 3:5]).transpose(2, 0, 1)
+        look = np.stack([np.cos(yaw) * np.cos(pitch), np.sin(yaw) * np.cos(pitch), -np.sin(pitch)], -1)
+        dot = (delta * look[:, :, None]).sum(-1) / dist.clip(min=1)
+        blocks.extend(
+            [
+                np.log1p(dist / 200),
+                np.abs(delta[..., 2]) / 200,
+                dot,
+                dot.transpose(0, 2, 1),
+                np.exp(32 * (dot - 1)),
+                np.exp(32 * (dot.transpose(0, 2, 1) - 1)),
+            ]
+        )
+    z = np.stack(blocks, -1)
+    assert np.isfinite(z).all()
+    return z
+
+
+class Spatial(joint14.Joint):
+    def forward(self, c, x, alive):
+        # The appended row index only retrieves past-only pair features.
+        self.player.pairs = self.lookup[x[:, -1, 0, -1].long()]
+        return super().forward(c, x[..., :-1], alive)
+
+
+def run(test, maps, spatial=False):
+    profile = "spatial" if spatial else "edge"
     split = "maps" if maps else "teams"
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
@@ -73,6 +111,23 @@ def run(test, maps):
     modes = dict(person=truth, peer=rotated, event=truth, empty=np.full_like(truth, -1))
     result = {k: np.full((3, n), np.nan, np.float32) for k in modes}
     forecasts = {k: np.full((3, n, 10, 10), np.nan, np.float32) for k in modes}
+    lookups = {}
+    original = inputs
+    if spatial:
+        z = geometry(h)
+        lookups["person"] = torch.as_tensor(z, device=device)
+        lookups["peer"] = torch.as_tensor(np.take_along_axis(z, peer[:, None, :, None], axis=2), device=device)
+        modes["peer"] = truth
+        c, x, alive = inputs
+        ids = torch.arange(len(d), device=device, dtype=x.dtype)[:, None, None, None].expand_as(x[..., :1])
+        inputs = c, torch.cat([x, ids], -1), alive
+        if not test:
+            for k, src in [("empty", "empty"), ("event", "person")]:
+                del modes[k]
+                for suf, bank in [("parts", result), ("events", forecasts)]:
+                    bank[k] = np.load(OUT / f"edge-{split}-{suf}.npz")[src]
+        else:
+            lookups["empty"] = lookups["event"] = lookups["person"]
     for fold, name, tr, te in folds(d, maps):
         assert np.isin(nxt[tr], np.r_[tr, -1]).all()
         if test:
@@ -101,7 +156,7 @@ def run(test, maps):
                 pred = []
                 result[k][s, te] = joint14.fit(
                     **args,
-                    model_factory=partial(factory, additive=k == "event"),
+                    model_factory=partial(factory, additive=k == "event", lookup=lookups.get(k)),
                     horizon_weight=0.35,
                     horizon_labels=torch.tensor(masked, device=device),
                     action_output=pred,
@@ -109,7 +164,7 @@ def run(test, maps):
                 q = np.concatenate(pred)[..., 5:]
                 forecasts[k][s, te] = q
             if test:
-                baseline = joint14.fit(**args)[-1, :, 0]
+                baseline = joint14.fit(**dict(args, features=original))[-1, :, 0]
                 np.testing.assert_allclose(baseline, result["empty"][s, te], atol=1e-6)
                 assert not np.array_equal(result["person"][s, te], baseline)
                 print("Verified split isolation, label rotation, empty head and training")
@@ -122,4 +177,4 @@ def run(test, maps):
 
 
 if __name__ == "__main__":
-    run("--test" in sys.argv, "--maps" in sys.argv)
+    run("--test" in sys.argv, "--maps" in sys.argv, "--spatial" in sys.argv)

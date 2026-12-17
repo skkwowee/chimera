@@ -1,5 +1,7 @@
 """Score directed damage forecasts and controls preserving expected counts."""
 
+import sys
+
 import numpy as np
 import pandas as pd
 from edge16 import outcomes
@@ -34,6 +36,7 @@ def rank(p, y):
 
 
 def main():
+    profile = "spatial" if "--spatial" in sys.argv else "edge"
     dev, _, _ = load_forecasts()
     d, h, _, _ = development()
     nxt, truth = outcomes(d, h)
@@ -51,7 +54,7 @@ def main():
 
     rows = []
     for split in ["teams", "maps"]:
-        bank = np.load(OUT / f"edge-{split}-events.npz")
+        bank = np.load(OUT / f"{profile}-{split}-events.npz")
         p = bank["person"].mean(0, dtype=float)
         loss = mean((p - y) ** 2)
         hit, eligible = rank(p, y)
@@ -68,7 +71,7 @@ def main():
             rows.append(
                 dict(
                     split=split,
-                    control=control,
+                    control="no_geometry" if profile == "spatial" and control == "additive" else control,
                     windows=use.sum(),
                     edges=count.sum(),
                     observed=w @ mean(y),
@@ -83,7 +86,7 @@ def main():
             )
     report = pd.DataFrame(rows)
     np.testing.assert_allclose(report.reference - report.brier, report.gain, atol=1e-10)
-    report.to_csv(OUT / "edgeevents.csv", index=False)
+    report.to_csv(OUT / f"{profile}events.csv", index=False)
     print(report.to_string(index=False))
 
 
