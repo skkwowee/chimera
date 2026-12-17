@@ -94,12 +94,12 @@ def fit(x, valid, y, tr, te):
         return logits(x[te], valid[te]).softmax(1).cpu().numpy()
 
 
-def main():
+def main(builder=design, profile="firstrike"):
     test = "--test" in sys.argv
     device = "cpu" if test else "cuda"
     d, h, _, _ = development()
     n = len(load_forecasts()[0])
-    valid, recipes = design(h)
+    valid, recipes = builder(h)
     y = labels(valid)
     for maps in (False, True):
         split = "maps" if maps else "teams"
@@ -120,7 +120,7 @@ def main():
                 result[k] = p
             print(split, k, np.nanmean(((p - y[:n]) ** 2).sum(1)), flush=True)
         if not test:
-            np.savez(OUT / f"firstrike-{split}-local.npz", **result)
+            np.savez(OUT / f"{profile}-{split}-local.npz", **result)
 
 
 if __name__ == "__main__":

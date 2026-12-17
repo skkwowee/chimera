@@ -75,6 +75,11 @@ def main():
                 model = LogisticRegression(C=0.3, max_iter=300).fit(x[r[ok], e[ok]], y[ok], sample_weight=m[ok])
                 np.testing.assert_array_equal(model.classes_, np.arange(5))
                 z[te] = model.predict_proba(x[te].reshape(-1, x.shape[-1])).reshape(len(te), 50, 5)
+            alone = counts[:n, J // 5] == 1
+            for k in (2, 4):
+                z[..., k][alone] = 0
+            z /= z.sum(2, keepdims=True)
+            assert not z[alone][:, [2, 4]].any()
             np.testing.assert_allclose(z.sum(2), 1, atol=1e-10)
             p = (q[..., None] * z).sum(1)
             p[:, 0] += 1 - q.sum(1)
