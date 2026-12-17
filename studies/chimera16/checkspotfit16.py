@@ -25,10 +25,13 @@ def main():
     )
     generic = np.load(DEST / "observed_local.npy", mmap_mode="r")[:n, -1, :, 0].any(1)
     history = "--history" in sys.argv
-    profile = "spotpast" if history else "spotfit"
+    cover = "--spothelp" in sys.argv
+    profile = "spothelp" if cover else "spotpast" if history else "spotfit"
     recent = devlinks(dev)[:, -5:].any((1, 2, 3))
     report = pd.read_csv(OUT / f"{profile}.csv")
-    assert len(report) == (34 if history else 54) and not report.duplicated(["split", "recipe", "control"]).any()
+    assert (
+        len(report) == (34 if history or cover else 54) and not report.duplicated(["split", "recipe", "control"]).any()
+    )
 
     def score(p):
         assert np.isfinite(p).all() and p.min() >= 0 and p.max() <= 1
@@ -43,7 +46,7 @@ def main():
 
     for split in ("teams", "maps"):
         data = dict(np.load(OUT / f"{profile}-{split}-local.npz"))
-        if history:
+        if history or cover:
             np.testing.assert_array_equal(data["timing"], np.load(OUT / f"spotfit-{split}-local.npz")["timing"])
         previous = pd.read_csv(OUT / "spotblend.csv")
         row = previous[

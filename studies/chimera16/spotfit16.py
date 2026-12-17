@@ -89,13 +89,18 @@ def history_signals(signals, live):
 
 def main():
     historical = "--history" in sys.argv
-    profile = "spotpast" if historical else "spotfit"
+    cover = "--spothelp" in sys.argv
+    profile = "spothelp" if cover else "spotpast" if historical else "spotfit"
     d, h, r, _ = development()
     dev, _, _ = load_forecasts()
     n = len(dev)
     context, signals, live = design(d, h, r)
     if historical:
         signals = history_signals(signals, live)
+    if cover:
+        from spothelp16 import support
+
+        signals = support(signals, live, h)
     dead = np.load(OUT / "outcomes-local.npz")["when"] > 0
     y = dev.win.to_numpy(float)
     w = weights(dev)
@@ -137,6 +142,8 @@ def main():
             if historical
             else ("inc", "phase", "fixed", "live", "any_return", "direction")
         )
+        if cover:
+            controls = ("inc", "timing", "shared", "rotated")
         for key in signals:
             for control in controls:
                 if control == key:
@@ -158,10 +165,10 @@ def main():
     np.testing.assert_allclose(t.reference - t.brier, t.gain, atol=1e-12)
     t.to_csv(OUT / f"{profile}.csv", index=False)
     c = pd.DataFrame(coeff).groupby(["split", "recipe", "channel"]).odds.agg(["min", "median", "max"])
-    c.to_csv(OUT / ("pastcoeff.csv" if historical else "spotcoeff.csv"))
+    c.to_csv(OUT / ("helpcoeff.csv" if cover else "pastcoeff.csv" if historical else "spotcoeff.csv"))
     print(c.round(3))
     print(
-        t[t.control.isin(["timing", "residual", "rotated"] if historical else ["phase", "live", "fixed"])][
+        t[t.control.isin(["timing", "residual", "rotated"] if historical or cover else ["phase", "live", "fixed"])][
             ["split", "recipe", "control", "changed", "brier", "ece", "gain", "lower", "upper", "improved"]
         ]
         .round(6)
