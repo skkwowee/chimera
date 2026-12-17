@@ -14,6 +14,15 @@ def main():
     prev, g = windows(dev, h)
     first = dev[g["quiet"]].sort_values("seconds").drop_duplicates(["series", "demo", "round"])
     groups = {"first": first, "all": dev, **{k: dev[g[k]] for k in ["stable", "quiet", "changed", "other"]}}
+    active = (h[: len(dev), :, :, 5] > 0).reshape(len(dev), 17, 2, 5).sum(3)
+    same = active[:, :, 0] == active[:, :, 1]
+    mask = same[:, -1] & (active[:, -1, 0] < 5) & (h[: len(dev), -1, 0, 13] == 0)
+    groups.update(
+        tied=dev[mask],
+        tiedfirst=dev[mask].sort_values("seconds").drop_duplicates(["series", "demo", "round"]),
+        tiedrecent=dev[mask & ~same.all(1)],
+        tiedsteady=dev[mask & same.all(1)],
+    )
     for study, count in [
         ("history", 63),
         ("surprise", 28),
@@ -34,6 +43,7 @@ def main():
         ("risk", 60),
         ("difference", 73),
         ("contrast", 80),
+        ("ties", 122),
         ("concept", 73),
     ]:
         report = pd.read_csv(OUT / f"{study}.csv")
@@ -44,7 +54,17 @@ def main():
                 "incumbent": m["candidate"]["win"][:, 1].astype(float),
                 "widepool": np.load(DEST / f"widepool{suffix}-moving.npy").mean(0),
             }
-            if study not in ("surprise", "innovation", "bridge", "audit", "retrieve", "terms", "risk", "contrast"):
+            if study not in (
+                "surprise",
+                "innovation",
+                "bridge",
+                "audit",
+                "retrieve",
+                "terms",
+                "risk",
+                "contrast",
+                "ties",
+            ):
                 for path in OUT.glob(f"{study}-{split}-*.npy"):
                     p[path.stem.split("-")[-1]] = np.load(path).mean(0)
                 if study == "mask":
