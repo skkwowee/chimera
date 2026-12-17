@@ -81,6 +81,8 @@ def main():
         profile = "spotaim"
     if "--focus" in sys.argv:
         profile = "focus"
+    if "--readywin" in sys.argv:
+        profile = "readywin"
     if "--exposure" in sys.argv:
         profile = "exposure"
     samples = dict(all=dev, stable=dev[g["stable"]], changed=dev[g["changed"]])
