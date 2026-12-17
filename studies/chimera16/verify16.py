@@ -54,6 +54,7 @@ def main():
         ("wave", 73),
         ("collective", 73),
         ("rebuild", 72),
+        ("adapter", 66),
         ("ablate", 54),
         ("transfer", 42),
         ("scale", 54),
@@ -91,6 +92,7 @@ def main():
                 "combine",
                 "smooth",
                 "rebuild",
+                "adapter",
                 "ablate",
                 "transfer",
             ):

@@ -397,3 +397,11 @@ Run ablate16.py after checkrebuild16.py, then verify16.py.
 [Molnar et al.](https://arxiv.org/abs/2006.04628) describe how exchanging dependent inputs can produce implausible combinations. As a sensitivity check, require exactly the same damaged player selections, including missing events, at each of ten steps on both sides. Then restrict to teammates within 600 straight-line units at forecast time. This does not ensure equivalent visibility or tasks.
 
 [Matched exchanges](development/matched.csv) retained 40,950 pairs, including 9,266 nearby pairs. For nearby pairs, three-seed agreement was 28.0% on teams and 27.9% on maps. Neither split showed a reliable assignment gain. Mean absolute sensitivity fell below 0.006 percentage points on both. Run matched16.py after checkinterpret16.py.
+
+## Preserve initialization when adding response sequences
+
+Add a zero-initialized projection of the 14 damage-response channels to the existing noMapPool embedding at each of its five input frames. Keep the original seeds, objectives and training duration. The zero-input control reproduced the short CPU baseline. Full GPU training was close but not identical, with maximum component probability deviations of 0.001862 on teams and 0.002305 on maps. Compare against both controls.
+
+[Ensemble Brier](development/adapter.csv) was 0.152647 on teams and 0.154338 on maps. Correct player assignment narrowly beat rotating responses among active teammates in ten of 16 series on each split. Both intervals include zero. Neither split beat the original or zero-input ensemble. Retain the original model.
+
+Run adapter16.py with --test --maps, then without flags and with --maps. Run checkadapter16.py and verify16.py after reconstructing the pool.
