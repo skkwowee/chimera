@@ -715,3 +715,9 @@ Given each possible first elimination, predict who goes out next in the same fiv
 [Ordered pair Brier](development/secondaudit.csv) improved from 0.188140 to 0.187813 on maps and from 0.186813 to 0.186460 on teams. Two same-side losses remained underpredicted on maps at 4.38% against 6.19% observed. Opposite-side losses averaged 5.81% against 5.74%. [Winner Brier](development/second.csv) reached 0.152527 on teams and 0.154212 on maps, indistinguishable from the refit.
 
 After full, run severity16.py --second on both splits, checkadapter16.py --second, checksecond16.py and verify16.py.
+
+## Do two teammates face the same opponent?
+
+Supply the identities of the first two eliminated players for a retrospective diagnostic. Require two distinct elimination times without ties, same-side victims and credited opponents active at the forecast. Estimate the chance of a common attacker by multiplying the two predicted attacker distributions elementwise and summing across opponents within each seed. Rotate the second distribution across live opponents or replace both with uniform probabilities.
+
+[Across 536 eligible windows](development/common.csv), the weighted common-attacker rate was 45.75%. On maps the first-damage and severity model predicted 44.20% and scored 0.194618 Brier versus 0.274140 for uniform and 0.346432 for rotation. Both comparisons favored correct assignment in all 16 series on both splits. This shows predictive information about shared opponents when supplied both victims. It does not establish that a second loss will occur. Run common16.py after full and credit.
