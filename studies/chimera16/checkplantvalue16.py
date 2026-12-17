@@ -1,22 +1,35 @@
 """Reconstruct every published carrier adjustment on the eligible development subset."""
 
+import sys
+
 import numpy as np
 import pandas as pd
 from history16 import OUT, development, load_forecasts
 
 
 def main():
+    from plantvalue16 import future_plant
+
+    later = "--later" in sys.argv
+    profile = "laterplant" if later else "plantvalue"
+    if "--escort" in sys.argv:
+        assert later
+        profile = "reverseescort" if "--reverse" in sys.argv else "escort"
     dev, _, _ = load_forecasts()
-    _, h, _, _ = development()
+    full, h, _, _ = development()
     n = len(dev)
     ct = np.load(OUT / "inventory-local.npy", mmap_mode="r")[:n, -1, :5, 0]
-    goals = np.load(OUT / "objective-labels-local.npy")[:n, :, :1].any((1, 2)).astype(float)
+    goals = (
+        future_plant(full)[:n]
+        if later
+        else np.load(OUT / "objective-labels-local.npy")[:n, :, :1].any((1, 2)).astype(float)
+    )
     mask = ct.any(1) & ((h[:n, -1, :5, 5] > 0).sum(1) >= 2) & (h[:n, -1, 0, 13] == 0)
     d = dev[mask]
-    report = pd.read_csv(OUT / "plantvalue.csv")
+    report = pd.read_csv(OUT / f"{profile}.csv")
     assert len(report) == 10 and not report.duplicated(["split", "task", "control"]).any()
     for split in ("teams", "maps"):
-        cache = np.load(OUT / f"plantvalue-{split}-local.npz")
+        cache = np.load(OUT / f"{profile}-{split}-local.npz")
         np.testing.assert_array_equal(cache["ix"], np.flatnonzero(mask))
         ctx, real, alt, avg, diff = cache["pred"].T
         for v in (ctx, real, alt, avg):

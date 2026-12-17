@@ -761,3 +761,13 @@ Just 71 forecasts within one second of a completed plant contributed 0.000068 of
 ## Defuse kit coverage
 
 Run kits16.py to recover the historical kit flag directly from player state. Across all 83 development and extra replays the extractor verifies frame health, overlapping windows, side and survival. In the 12,396 scored windows there were 19,411 active defender kit observations and 8,256 windows with a kit. This separate cache leaves earlier inventory experiments unchanged.
+
+## Can the model anticipate a plant five to ten seconds ahead?
+
+Use Chimera 15 eventclock15.py's per-demo clock tables for labels only. Check the first five seconds against every independently extracted inventory target. The new target is a plant strictly after five seconds and at or before ten seconds. Earlier plants and rounds ending without a plant count as negatives. No later snapshot is required. Of the same 8,224 eligible windows, 326 were positive.
+
+[Correct assignment](development/laterplant.csv) beat rotating the carrier on both splits, but supplied little additional information over a context refit. With maps and teams excluded, five-to-ten-second plant Brier was 0.039060 with carrier identity, 0.038897 with context alone and 0.040262 with rotation. Winner Brier changed by only 0.000005 against the incumbent.
+
+[The movement test](development/escort.csv) compares the carrier's displacement two to one seconds ago with each other active player's displacement in the final second. Weight alignment, motion toward the carrier and relative closing motion by distance at the shared boundary. Pool separately for each side. [Reverse the two intervals](development/reverseescort.csv) while preserving the boundary. Both models see the original features. [Paired scores](development/escortcheck.csv) show no reliable ordering advantage on held-out maps and teams. Across the 3,801 observations with all ten active, adding these features slightly worsened winner Brier on both splits. These results do not establish who responded to whom.
+
+Run plantvalue16.py then checkplantvalue16.py with matching flags for each case. Use --later alone, --later --escort, and --later --escort --reverse. Finish with checkescort16.py.

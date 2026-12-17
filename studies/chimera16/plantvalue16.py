@@ -1,5 +1,7 @@
 """Use the change in predicted plant chance under carrier reassignment to revise winner odds."""
 
+import sys
+
 import numpy as np
 import pandas as pd
 from history16 import OUT, development, folds, load_forecasts
@@ -61,14 +63,34 @@ def fit(x, y):
     ).fit(x, y)
 
 
-def main():
+def future_plant(d):
+    """Labels only. Times are relative to the original round start."""
+    age = np.full(len(d), np.nan)
+    names = d.series.astype(str) + "/" + d.demo
+    for name, ix in d.groupby(names).indices.items():
+        table = np.load(OUT.parent / "chimera15" / "clock_local" / (name.replace("/", "_") + ".npy"))
+        age[ix] = table[d["round"].to_numpy()[ix] - 1, 0] - 64 * d.seconds.to_numpy()[ix]
+    immediate = np.load(OUT / "objective-labels-local.npy")[:, :, 0].max(1)
+    np.testing.assert_array_equal(np.where((age > 0) & (age <= 320), age, 0), immediate)
+    return ((age > 320) & (age <= 640)).astype(float)
+
+
+def main(later=False):
+    profile = "laterplant" if later else "plantvalue"
+    if "--escort" in sys.argv:
+        assert later
+        profile = "reverseescort" if "--reverse" in sys.argv else "escort"
     d, h, r, _ = development()
     dev, _, _ = load_forecasts()
     n = len(dev)
     inv = np.load(OUT / "inventory-local.npy", mmap_mode="r")[:, -1, :5, 0]
-    plant = np.load(OUT / "objective-labels-local.npy")[:, :, 0].any(1).astype(float)
+    plant = future_plant(d) if later else np.load(OUT / "objective-labels-local.npy")[:, :, 0].any(1).astype(float)
     win = d.win.to_numpy(dtype=float)
     x, z, live = features(d, h, r)
+    if "--escort" in sys.argv:
+        from escort16 import escort
+
+        z = np.dstack([z, escort(h, "--reverse" in sys.argv)])
     eligible = (inv.sum(1) == 1) & (live[:, :5].sum(1) > 1) & (h[:, -1, 0, 13] == 0)
     ix = np.flatnonzero(eligible[:n])
     c = inv.argmax(1)
@@ -116,13 +138,13 @@ def main():
                     **interval(frame, w, old - (y - p) ** 2),
                 )
             )
-        np.savez(OUT / f"plantvalue-{split}-local.npz", ix=ix, pred=pred[ix])
+        np.savez(OUT / f"{profile}-{split}-local.npz", ix=ix, pred=pred[ix])
         print(split, len(ix), plant[ix].sum(), flush=True)
     table = pd.DataFrame(rows)
     np.testing.assert_allclose(table.reference - table.brier, table.gain)
-    table.to_csv(OUT / "plantvalue.csv", index=False)
+    table.to_csv(OUT / f"{profile}.csv", index=False)
     print(table.round(6).to_string(index=False))
 
 
 if __name__ == "__main__":
-    main()
+    main("--later" in sys.argv)
