@@ -405,3 +405,11 @@ Add a zero-initialized projection of the 14 damage-response channels to the exis
 [Ensemble Brier](development/adapter.csv) was 0.152647 on teams and 0.154338 on maps. Correct player assignment narrowly beat rotating responses among active teammates in ten of 16 series on each split. Both intervals include zero. Neither split beat the original or zero-input ensemble. Retain the original model.
 
 Run adapter16.py with --test --maps, then without flags and with --maps. Run checkadapter16.py and verify16.py after reconstructing the pool.
+
+## Which histories matter inside the original model?
+
+Freeze the original noMapPool model and exchange trailing features over all five input frames between active teammates. Compare motion and posture, health changes, route changes and all three together over both trailing timescales. Recompute the ensemble with the other members fixed. The original predictions match the reconstruction within 0.000001. These swaps can break the relationship between a summary and the player's underlying trajectory.
+
+[Across eligible exchanges](development/trail.csv), health changes showed the most consistent direction across seeds, at 52.2% agreement on teams and 50.3% on maps. Correct health assignment beat exchanges in 12 and 13 series respectively, but both intervals span zero. Exchanging all trailing summaries changed forecasts by an average absolute 0.069 and 0.068 percentage points, without a reliable Brier advantage for correct assignment.
+
+Run trail16.py with --test --maps, then without flags and with --maps. Run checktrail16.py after rebuilding the pool.
