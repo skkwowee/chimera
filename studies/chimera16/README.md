@@ -191,3 +191,9 @@ Inspired by [concept bottleneck models](https://proceedings.mlr.press/v119/koh20
 [Winner Brier](development/concept.csv) was 0.156842 on teams and 0.157784 with maps excluded. Rotating predictions worsened those scores by 0.000049 and 0.000165, with both intervals spanning zero. Removing behavior scored 0.156661 and 0.157741. Allowing the winner gradient through the event branch made little difference. Keep the incumbent.
 
 Run concept16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --concept and verify16.py.
+
+## Which game states account for the error?
+
+The [phase diagnostic](development/phase.csv) partitions observations by the current planted flag first. For remaining observations it distinguishes all ten active, equal reduced rosters, and a numerical lead for either side. The contribution column retains each sample's original weight so its sum reconstructs the overall Brier gap. Positive values indicate excess error. The table includes equal-visit weights as a sensitivity check because round weights depend on eventual duration.
+
+Equal reduced rosters before a plant were particularly difficult. Across 1,037 observations the event model scored 0.25298 against 0.24259 for the incumbent on team folds, and 0.25195 against 0.24076 for the map comparator. This group accounts for only 7.9% of the round-weighted mass, yet contributes 0.00089 of the 0.00105 overall map deficit. These descriptive results motivate a separate test for how much evidence to retain after both teams lose players. Run phase16.py after scoring the concept, relative, exchange and timing models.
