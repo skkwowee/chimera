@@ -63,6 +63,7 @@ def main():
                 prob[te] = model.predict_proba(x[te].reshape(-1, x.shape[-1])).reshape(len(te), 50, 3)
             np.testing.assert_allclose(prob.sum(2), 1, atol=1e-10)
             plans[key] = prob
+        np.savez(OUT / f"conversion-{split}-local.npz", **plans)
         strikes = np.load(OUT / f"firstrike-{split}-local.npz")
         q = strikes["direct"][:, :-1]
         p = product(q)
