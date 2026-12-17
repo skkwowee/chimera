@@ -58,7 +58,7 @@ class Social(Model):
         return s, self.aux(u.flatten(1, 2))
 
 
-def main(test, maps, audit=False):
+def main(test, maps, audit=False, variant=None):
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     d, h, r, _ = development()
@@ -75,6 +75,11 @@ def main(test, maps, audit=False):
     label = np.stack(
         [later[:, :, 1] > 0.45, later[:, :, 3] > 0.25, later[:, :, 4] > 0, h[nxt.clip(min=0), -1, :, 5] <= 0], 2
     ).astype(np.float32)
+    factory, profile, events = Social, "social", "behavior"
+    if variant:
+        assert not audit
+        factory, profile, events = variant.Network, "timing", "timingevents"
+        a = variant.pack(h, r)
     blocks = make_blocks(d, h, r)
     x = np.column_stack([blocks["state"][:, :16], blocks["phase"][:, :10], blocks["economy"], blocks["route"]]).astype(
         np.float32
@@ -86,6 +91,8 @@ def main(test, maps, audit=False):
     ]
     seeds = (*SEEDS, 1611, 1612, 1613) if audit else SEEDS
     modes = ("person", "peer", "reverse") if audit else MODES
+    if variant:
+        modes = variant.MODES
     scores = np.full((len(modes), len(seeds), n, 41), np.nan, dtype=np.float32)
     if audit:
         inverse = peer.argsort(1)
@@ -106,7 +113,7 @@ def main(test, maps, audit=False):
             for i, mode in enumerate(modes):
                 torch.manual_seed(seed)
                 assignment = inverse if mode == "reverse" else peer
-                model = Social(c.shape[1], a.shape[2], "peer" if mode == "reverse" else mode).to(device)
+                model = factory(c.shape[1], a.shape[2], "peer" if mode == "reverse" else mode).to(device)
                 opt = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=0.03)
                 for _ in range(2):
                     for b in train[torch.randperm(len(tr), device=device)].split(384):
@@ -159,10 +166,10 @@ def main(test, maps, audit=False):
         np.savez(OUT / f"audit-{split}.npz", winner=scores[:, :, :, 0], probe=sensitivity)
         return
     for i, mode in enumerate(modes):
-        np.save(OUT / f"social-{split}-{mode}.npy", scores[i, :, :, 0])
-    np.save(OUT / f"behavior-{split}.npy", scores[:, :, :, 1:].mean(1).reshape(len(MODES), n, 10, 4))
+        np.save(OUT / f"{profile}-{split}-{mode}.npy", scores[i, :, :, 0])
+    np.save(OUT / f"{events}-{split}.npy", scores[:, :, :, 1:].mean(1).reshape(len(modes), n, 10, 4))
     np.savez(
-        OUT / "behavior-local.npz",
+        OUT / f"{events}-local.npz",
         label=label[:n].cpu().numpy(),
         valid=valid[:n].cpu().numpy(),
         peer=peer[:n].cpu().numpy(),

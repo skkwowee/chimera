@@ -121,3 +121,13 @@ The [assignment audit](development/audit.csv) isolates the social model's quarte
 The original forecasts reproduced exactly. With the three new seeds alone, forward rotation in refits gave a **loss of 0.000025** overall on teams. Across all six seeds, the team gain was 0.000007 forward and −0.000010 backward. Quiet-window gains for refits were positive in both directions on both splits, but all four corresponding fixed-model intervals included zero. At first quiet visits the fixed-model contrast reversed sign with rotation direction on both splits. The small overall improvement is too sensitive to justify replacing the incumbent. Fresh seeds still reuse the same series.
 
 Run social16.py --audit with and without --maps, then audit16.py and verify16.py.
+
+## Timing at half-second resolution
+
+[Football research on team coordination](https://pubmed.ncbi.nlm.nih.gov/26707679/) motivates testing alignment separately from recency. For ten half-second steps each player sees their own behavior, the other four teammates' average and the opponents' average. The model retains the social experiment's training targets. Shared circular shifts disrupt recency while preserving alignment. Independent shifts also disrupt alignment. Both introduce artificial wraparound boundaries.
+
+[Movement Brier](development/timingevents.csv) improved from 0.229965 with five-second summaries to 0.204580 with half-second signals on team folds. On map folds it improved from 0.236843 to 0.218977. Correctly paired histories beat reassigning them for movement and turning in every series on both splits. The encoder and length of history changed together.
+
+[Winner Brier](development/timing.csv) was 0.156443 on teams and 0.157784 with maps also excluded. Neither beat removing history. All 14 paired intervals for [shared versus independent shifts](development/alignment.csv) included zero. We found strong evidence for predicting individual movement but little support for cross-player synchronization in these forecasts.
+
+Run timing16.py with --test --maps, then without flags and with --maps. Run checktiming16.py and verify16.py.
