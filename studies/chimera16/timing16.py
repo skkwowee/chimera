@@ -8,6 +8,7 @@ from history16 import DEST
 from social16 import Social, main
 from torch import nn
 
+PROFILE = "timing"
 MODES = ("person", "peer", "shared", "independent", "state", "winner")
 
 

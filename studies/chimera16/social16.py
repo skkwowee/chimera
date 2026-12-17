@@ -78,7 +78,7 @@ def main(test, maps, audit=False, variant=None):
     factory, profile, events = Social, "social", "behavior"
     if variant:
         assert not audit
-        factory, profile, events = variant.Network, "timing", "timingevents"
+        factory, profile, events = variant.Network, variant.PROFILE, variant.PROFILE + "events"
         a = variant.pack(h, r)
     blocks = make_blocks(d, h, r)
     x = np.column_stack([blocks["state"][:, :16], blocks["phase"][:, :10], blocks["economy"], blocks["route"]]).astype(

@@ -139,3 +139,11 @@ Inspired by [role-based basketball play retrieval](https://www.iainm.com/assets/
 [Winner Brier](development/retrieve.csv) was 0.159400 for joint matching versus 0.158043 for the shortlist alone on teams, and 0.162143 versus 0.161252 on maps. Cycling histories barely changed the result. Adding one tenth of the difference between joint and cycled forecasts to the incumbent left team Brier unchanged at six decimals. The metric and shortlist may favor superficial similarities. These results concern prediction only.
 
 Run retrieve16.py --test to compare exact assignments against SciPy, then retrieve16.py on the GPU and verify16.py.
+
+## Center each player's behavior against active teammates
+
+A shared recurrent model encodes the last five seconds for each player. Subtract the mean encoding of active teammates including the player. Take the dot product with a learned vector determined by that player's resources, spacing, side and scene, divide by the square root of the embedding dimension and sum over active players. Add this to the scene's winner logit. Averaged over random assignments of the same histories to active teammates, this term is zero. That property concerns the score, not the causal value of an action.
+
+[Winner Brier](development/additive.csv) was 0.156975 on team folds. It beat cycling histories by 0.000176 in 12 of 16 series (interval 0.000045 to 0.000309). The gain over removing history was only 0.000035 (−0.000046 to 0.000117). With maps also excluded, both intervals included zero. Removing centering scored 0.155995 on teams and 0.158225 on maps. [Movement and turning](development/additiveevents.csv) improved over cycling histories in every series on both splits. This model still trails the incumbent for round winners.
+
+Run additive16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py and verify16.py.
