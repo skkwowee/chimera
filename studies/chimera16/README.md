@@ -533,3 +533,11 @@ Add 3D distance, absolute height difference and viewing alignment in both direct
 [Round-win Brier](development/spatial.csv) was 0.152644 on teams and 0.154263 on maps. Neither interval excludes zero gain. These results support an opponent-specific prediction signal. They do not establish who reacted to whom or whether a play caused a win.
 
 After the edge runs, run edge16.py --spatial with and without --maps. Pass --spatial to checkadapter16.py and checkedge16.py, then run verify16.py.
+
+## Two senders and two recipients
+
+In linked windows where two teammates each damaged exactly one distinct opponent, compare the product of forecast probabilities for the observed assignment with the product for the swapped assignment. The same four players appear on both sides of the comparison, so independent sender and recipient factors cancel. Average within window, then use the usual round and series weights.
+
+[Across 925 comparisons in 636 windows](development/matching.csv), spatial forecasts chose the observed assignment 79.7% of the time on teams and 77.5% on maps, above chance in every series. Without explicit geometry this fell to 55.3% and 50.2%. This retrospective ranking diagnostic selects on observed damage and supplies the participating players. It measures pairing skill conditional on those participants. It cannot estimate the chance that either interaction occurs.
+
+Run matching16.py after both edge and spatial studies. Gain and bootstrap limits are relative to 50%.
