@@ -285,3 +285,11 @@ Run continuation16.py with --test --maps, then without flags and with --maps. Ru
 Apply the earlier-profile correction first, then move the resulting prediction halfway toward 50% only for reduced preplant ties. Both adjustments retain their existing coefficients. No additional parameters were fitted. Both ideas were selected on these same development series.
 
 [Six-seed combination](development/combine.csv) reached 0.152379 Brier on teams versus 0.152640 for the incumbent, and 0.156388 versus 0.156736 on maps. The respective paired gain intervals were −0.000314 to 0.000858 and −0.000566 to 0.001429. Only seven of 16 series improved on each split. The incremental gain over tie adjustment alone weakened from 0.000066 to 0.000022 on teams and from 0.000046 to 0.000009 on maps when replacing the original seeds with the new ones. Keep the incumbent. Run combine16.py after ties16.py and content16.py, then verify16.py.
+
+## Dynamic interaction graphs
+
+Inspired by [spatiotemporal sports graphs](https://dtai.cs.kuleuven.be/events/MLSA25/pdf/MLSA25_paper_398.pdf), build a separate graph at each half-second step. Average the observed actions of active teammates and opponents separately, excluding self and weighting by the exponential of negative 3D distance divided by 600. The graph uses straight-line proximity, which does not account for map barriers. The recurrent encoder sees those two summaries and the player's own movement, posture and events.
+
+[Winner Brier](development/neighbors.csv) was 0.156916 on teams and 0.157970 on maps. Removing the graph scored 0.156883 and 0.157985. Uniform weights and lagging the summaries by half a second gave similar scores. The graph worsened [movement prediction](development/neighborsevents.csv) on both splits. On teams, health-loss Brier improved from 0.082320 to 0.082140, with less clear evidence on maps.
+
+Run neighbors16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --neighbors and verify16.py.

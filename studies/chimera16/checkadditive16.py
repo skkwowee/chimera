@@ -2,7 +2,9 @@
 
 import sys
 
-if "--continuation" in sys.argv:
+if "--neighbors" in sys.argv:
+    from neighbors16 import MODES, PROFILE
+elif "--continuation" in sys.argv:
     from continuation16 import MODES, PROFILE
 elif "--support" in sys.argv:
     from support16 import MODES, PROFILE
