@@ -93,3 +93,11 @@ Inspired by [multiagent football prediction](https://www.nature.com/articles/s41
 Movement and turning improved in all 16 series and the other two outcomes in 15 on each split. Both the refit and swapping predictions after training support individual predictability. [Round winner Brier](development/social.csv) was 0.156698 on teams and 0.157383 with maps also excluded. Removing history scored 0.156245 and 0.157227 respectively. Knowing which player will move helps forecast behavior, but this model has yet to turn that information into a better winner forecast.
 
 Run social16.py with --test --maps, then without flags and with --maps. Run checksocial16.py and verify16.py to reproduce and independently rescore the tables.
+
+## Forecast the next roster change and winner jointly
+
+[HLTV's analysis of round swing](https://www.hltv.org/news/42485/introducing-rating-30) motivates separating one-sided losses from exchanges. We distinguish no losses, losses on either side alone, losses on both sides and no linked window five seconds later. Losses on both sides cannot establish a trade. The model summarizes distance, changes in distance and height differences across the 25 opposing pairs. It allocates probability to each roster class and winner combination. Training averages the joint and winner-only losses with the ten-second distilled target. At inference we sum over all five possibilities without observing the future.
+
+[Five-class roster Brier](development/roster.csv) improved over removing history in 15 of 16 series on both splits, but cycling the histories among active teammates performed equally well. [Winner Brier](development/exchange.csv) improved on teams from 0.156957 with marginal loss alone to 0.155981 with joint training. The paired interval spans zero. With maps excluded it worsened from 0.157498 to 0.157681 and removing history reached 0.157369. Team calibration error was 0.027492. Keep the incumbent at 0.152640. The extra roster task helps predict the near future more convincingly than the ultimate winner.
+
+Run exchange16.py with --test --maps, then without flags and with --maps. Run checkexchange16.py and verify16.py. The direct control receives no roster supervision so its roster metrics are omitted.
