@@ -541,3 +541,11 @@ In linked windows where two teammates each damaged exactly one distinct opponent
 [Across 925 comparisons in 636 windows](development/matching.csv), spatial forecasts chose the observed assignment 79.7% of the time on teams and 77.5% on maps, above chance in every series. Without explicit geometry this fell to 55.3% and 50.2%. This retrospective ranking diagnostic selects on observed damage and supplies the participating players. It measures pairing skill conditional on those participants. It cannot estimate the chance that either interaction occurs.
 
 Run matching16.py after both edge and spatial studies. Gain and bootstrap limits are relative to 50%.
+
+## Weight round forecasts by predicted interactions
+
+Use the predicted damage probability for each active opponent pair to weight a learned value from the two player states. Sum these values with opposite signs by side and add the result to the round-win logit. Stop gradients through the probability weights. The control redistributes those weights independently while preserving expected outgoing and incoming counts. Both use the same spatial auxiliary task.
+
+[Winner Brier](development/flow.csv) worsened from 0.154289 to 0.154496 on maps and from 0.152640 to 0.152675 on teams. The differences from the redistributed control were under 0.000003 on each split. This approach failed to convert the pairing signal into a better winner forecast. Keep the incumbent.
+
+After the spatial study, run edge16.py --flow with and without --maps, checkadapter16.py --flow and verify16.py.

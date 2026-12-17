@@ -26,6 +26,7 @@ class Extra(nn.Module):
             self.geo = nn.Sequential(nn.Linear(18, 24), nn.SiLU(), nn.Linear(24, 1)) if spatial else None
 
     def forward(self, x):
+        self.players = x[..., :32]
         v = self.head[:-1](x)
         a, b, q, k = self.linear(v).split([1, 1, 16, 16], -1)
         scores = a + b.transpose(1, 2) - 3.5
@@ -36,7 +37,7 @@ class Extra(nn.Module):
         return torch.cat([self.head[-1](v), scores], -1)
 
 
-def factory(kind, width, context_size, horizons, additive, lookup):
+def factory(kind, width, context_size, horizons, additive, lookup, flow):
     assert horizons
     if lookup is None:
         model = joint14.Joint(kind, width, context_size, horizons=False)
@@ -44,6 +45,13 @@ def factory(kind, width, context_size, horizons, additive, lookup):
         model = Spatial(kind, width - 1, context_size, horizons=False)
         model.lookup = lookup
     model.player = Extra(model.player, additive, lookup is not None)
+    model.flow = flow
+    if flow:
+        with torch.random.fork_rng(devices=[]):
+            model.send = nn.Linear(32, 16)
+            model.receive = nn.Linear(32, 16)
+            model.value = nn.Linear(16, 1, bias=False)
+            nn.init.zeros_(model.value.weight)
     return model
 
 
@@ -89,11 +97,26 @@ class Spatial(joint14.Joint):
     def forward(self, c, x, alive):
         # The appended row index only retrieves past-only pair features.
         self.player.pairs = self.lookup[x[:, -1, 0, -1].long()]
-        return super().forward(c, x[..., :-1], alive)
+        logits, aux = super().forward(c, x[..., :-1], alive)
+        if not self.flow:
+            return logits, aux
+        side = torch.arange(10, device=x.device) // 5
+        mask = alive[:, :, None] & alive[:, None, :] & (side[:, None] != side)
+        mass = aux[..., 5:].detach().sigmoid() * mask
+        if self.flow == "peer":
+            # Preserve expected outgoing and incoming counts within each side.
+            out = mass.sum(2, keepdim=True)
+            inc = mass.sum(1, keepdim=True)
+            mass = out * inc * mask / (inc * mask).sum(2, keepdim=True).clamp_min(1e-8)
+        z = self.player.players
+        value = self.value(torch.tanh(self.send(z)[:, :, None] + self.receive(z)[:, None])).squeeze(-1)
+        swing = (mass * value * (1 - 2 * side[None, :, None])).sum((1, 2))
+        return torch.cat([logits[:, :1] + swing[:, None], logits[:, 1:]], 1), aux
 
 
-def run(test, maps, spatial=False):
-    profile = "spatial" if spatial else "edge"
+def run(test, maps, spatial=False, flow=False):
+    spatial = spatial or flow
+    profile = "flow" if flow else ("spatial" if spatial else "edge")
     split = "maps" if maps else "teams"
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
@@ -118,6 +141,8 @@ def run(test, maps, spatial=False):
         lookups["person"] = torch.as_tensor(z, device=device)
         lookups["peer"] = torch.as_tensor(np.take_along_axis(z, peer[:, None, :, None], axis=2), device=device)
         modes["peer"] = truth
+        if flow:
+            lookups["peer"] = lookups["person"]
         c, x, alive = inputs
         ids = torch.arange(len(d), device=device, dtype=x.dtype)[:, None, None, None].expand_as(x[..., :1])
         inputs = c, torch.cat([x, ids], -1), alive
@@ -125,7 +150,8 @@ def run(test, maps, spatial=False):
             for k, src in [("empty", "empty"), ("event", "person")]:
                 del modes[k]
                 for suf, bank in [("parts", result), ("events", forecasts)]:
-                    bank[k] = np.load(OUT / f"edge-{split}-{suf}.npz")[src]
+                    prior = "spatial" if flow else "edge"
+                    bank[k] = np.load(OUT / f"{prior}-{split}-{suf}.npz")[src]
         else:
             lookups["empty"] = lookups["event"] = lookups["person"]
     for fold, name, tr, te in folds(d, maps):
@@ -156,7 +182,12 @@ def run(test, maps, spatial=False):
                 pred = []
                 result[k][s, te] = joint14.fit(
                     **args,
-                    model_factory=partial(factory, additive=k == "event", lookup=lookups.get(k)),
+                    model_factory=partial(
+                        factory,
+                        additive=k == "event",
+                        lookup=lookups.get(k),
+                        flow=k if flow and k in ("person", "peer") else None,
+                    ),
                     horizon_weight=0.35,
                     horizon_labels=torch.tensor(masked, device=device),
                     action_output=pred,
@@ -177,4 +208,4 @@ def run(test, maps, spatial=False):
 
 
 if __name__ == "__main__":
-    run("--test" in sys.argv, "--maps" in sys.argv, "--spatial" in sys.argv)
+    run("--test" in sys.argv, "--maps" in sys.argv, "--spatial" in sys.argv, "--flow" in sys.argv)
