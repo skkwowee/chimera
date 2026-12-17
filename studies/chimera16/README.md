@@ -391,3 +391,9 @@ Run interpret16.py with --test --maps, then without flags and with --maps after 
 On the reconstructed pool, first shrink reduced preplant ties halfway to 50%, then smooth recursively when health and plant state stay unchanged. This scored 0.152340 on teams and 0.153987 on maps. Calibration error dropped from 0.017440 to 0.015077 and from 0.023957 to 0.018601. Only seven and eight series improved respectively. These development results support investigating the noMapPool branch further. They do not establish a new winner.
 
 Run ablate16.py after checkrebuild16.py, then verify16.py.
+
+## Is the exchange test comparing similar situations?
+
+[Molnar et al.](https://arxiv.org/abs/2006.04628) describe how exchanging dependent inputs can produce implausible combinations. As a sensitivity check, require exactly the same damaged player selections, including missing events, at each of ten steps on both sides. Then restrict to teammates within 600 straight-line units at forecast time. This does not ensure equivalent visibility or tasks.
+
+[Matched exchanges](development/matched.csv) retained 40,950 pairs, including 9,266 nearby pairs. For nearby pairs, three-seed agreement was 28.0% on teams and 27.9% on maps. Neither split showed a reliable assignment gain. Mean absolute sensitivity fell below 0.006 percentage points on both. Run matched16.py after checkinterpret16.py.
