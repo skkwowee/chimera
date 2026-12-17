@@ -417,3 +417,11 @@ Run trail16.py with --test --maps, then without flags and with --maps. Run check
 ## Can separate exchange effects be added?
 
 [Joint versus summed exchanges](development/interaction.csv) sometimes disagree about direction. Across 163,077 active teammate pairs, exchanging all three trailing blocks produced the opposite sign from adding their separate effects in 8.9% of cases on teams and 9.2% on maps. Mean absolute discrepancies were 0.0182 and 0.0186 percentage points. Small effects can change sign with numerical precision. This diagnostic includes nonlinear calibration and cannot isolate tactical interactions. Run interaction16.py after trail16.py.
+
+## Does it matter who carries each set of resources?
+
+Exchange five frames of individual health and health changes, or armor, equipment value and cash, between active teammates in noMapPool. Exchange both blocks together and verify that exchanging their complement gives equivalent scores. Swapping the entire player vector must leave the prediction unchanged. The original high-precision setting failed this control by up to 0.0000355 in the first batch of checks. Switching both sides of each frozen comparison to the highest matrix multiplication precision passed within 0.000002. This shifted original ensemble forecasts by at most 0.000070 on teams and 0.000090 on maps. Training was unchanged. Neighborhood summaries stay fixed, so exchanges can create inconsistent inputs.
+
+[Correct economy assignment](development/bind.csv) improved Brier by about 0.000002 on both splits, with paired intervals above zero. The three seeds agreed on direction in only 33% of exchanges. Health alone and the combined block showed no clear improvement overall. The tiny economy result needs an independent seed check given the number of comparisons.
+
+Run bind16.py with --test --maps, then without flags and with --maps. Run checkbind16.py after rebuilding the pool.

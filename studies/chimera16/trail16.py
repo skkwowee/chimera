@@ -24,7 +24,7 @@ def channels(cols):
 
 
 @torch.no_grad()
-def probe(model, c, x, live, a, b):
+def probe(model, c, x, live, a, b, groups):
     mean, sd = joint14.scale(c, a)
     ctx = ((c[b] - mean) / sd).clamp(-6, 6)
     z = x[b]
@@ -35,8 +35,7 @@ def probe(model, c, x, live, a, b):
 
     original = predict(z)
     result = []
-    for cols in GROUPS.values():
-        indices = channels(cols)
+    for indices in groups.values():
         values = [original]
         for i, j in PAIRS:
             ok = mask[:, i] & mask[:, j]
@@ -48,7 +47,7 @@ def probe(model, c, x, live, a, b):
     return torch.stack(result, 1).cpu().numpy()
 
 
-def run(test, maps):
+def run(test, maps, profile="trail", groups=None):
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     device = "cpu" if test else "cuda"
@@ -57,11 +56,16 @@ def run(test, maps):
     acts = np.concatenate([np.load(p / "behavior.npy") for p in [ROOT, ROOT / "extra"]])
     c, x, alive = coordinate14.no_map(d.assign(win=-1), h, r, device)
     assert x.shape[-1] >= 22
-    extra = x[:, -5:, :, -22:].cpu().numpy()
+    if profile == "bind":
+        assert x.shape[-1] == 76
+    if groups is None:
+        groups = {k: channels(v) for k, v in GROUPS.items()}
+    extra = x[:, -5:].cpu().numpy()
     assert sorted(j for g in list(GROUPS.values())[:3] for j in channels(g)) == list(range(-22, 0))
     split = "maps" if maps else "teams"
     ref = np.load(OUT / f"rebuild-{split}-parts.npz")["pool"]
-    results = np.full((3, len(dev), len(GROUPS), 21), np.nan, np.float32)
+    fitted = np.full((3, len(dev)), np.nan, np.float32)
+    results = np.full((3, len(dev), len(groups), 21), np.nan, np.float32)
     for fold, name, tr, te in folds(d, maps):
         if test:
             tr, te = tr[:512], te[:64]
@@ -92,12 +96,22 @@ def run(test, maps):
                 **coordinate14.RECIPES["noMapPool"],
             )[-1, :, 0]
             assert not saved[0].training
-            v = np.concatenate([probe(saved[0], c, x[:, -5:], alive, a, ix) for ix in b.split(512)])
-            for g, cols in enumerate(GROUPS.values()):
-                np.testing.assert_allclose(v[:, g, 0], p, atol=1e-6)
+            fitted[s, te] = p
+            if profile == "bind":
+                torch.set_float32_matmul_precision("highest")
+            v = np.concatenate([probe(saved[0], c, x[:, -5:], alive, a, ix, groups) for ix in b.split(512)])
+            torch.set_float32_matmul_precision("high")
+            for g, cols in enumerate(groups.values()):
+                np.testing.assert_allclose(v[:, g, 0], p, atol=0.002 if profile == "bind" else 1e-6)
                 for k, (i, j) in enumerate(PAIRS):
-                    same = (extra[te, :, i][:, :, channels(cols)] == extra[te, :, j][:, :, channels(cols)]).all((1, 2))
+                    same = (extra[te, :, i][:, :, cols] == extra[te, :, j][:, :, cols]).all((1, 2))
                     np.testing.assert_allclose(v[same, g, 0], v[same, g, k + 1], atol=1e-6)
+            if "identity" in groups:
+                invariant = v[:, :, 0]
+                index = list(groups).index("identity")
+                np.testing.assert_allclose(
+                    v[:, index, :], np.broadcast_to(invariant[:, index, None], v[:, index, :].shape), atol=2e-6, rtol=0
+                )
             results[s, te] = v
             if test:
                 assert (v[:, :, 1:] != v[:, :, :1]).any()
@@ -105,8 +119,9 @@ def run(test, maps):
                 return
         print(fold, name, len(te), flush=True)
     assert np.isfinite(results).all()
-    np.testing.assert_allclose(results[:, :, 0, 0].mean(0), ref, atol=1e-6)
-    np.save(OUT / f"trail-{split}-local.npy", results)
+    np.testing.assert_allclose(fitted.mean(0), ref, atol=1e-6)
+    print("Maximum inference precision shift", abs(results[:, :, 0, 0] - fitted).max())
+    np.save(OUT / f"{profile}-{split}-local.npy", results)
 
 
 if __name__ == "__main__":
