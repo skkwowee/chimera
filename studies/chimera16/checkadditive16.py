@@ -2,7 +2,9 @@
 
 import sys
 
-if "--wave" in sys.argv:
+if "--collective" in sys.argv:
+    from collective16 import MODES, PROFILE
+elif "--wave" in sys.argv:
     from wave16 import MODES, PROFILE
 elif "--dyad" in sys.argv:
     from dyad16 import MODES, PROFILE

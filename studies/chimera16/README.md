@@ -357,3 +357,11 @@ Run dyad16.py with --test --maps, then without flags and with --maps. Run checka
 Against the damage-response backbone with the new channels zeroed, [all four player forecasts](development/waveevents.csv) improved on both splits. Health-loss Brier improved in every series on both splits. [Round-win Brier](development/wave.csv) worsened from 0.157027 to 0.157104 on teams and from 0.158073 to 0.158130 on maps. The spotted-only model performed similarly to the backbone for winner prediction. The full comparison includes cue timing as well as response order.
 
 Run wave16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --wave and verify16.py.
+
+## Combine individual reactions into a team sequence
+
+Following [Ibrahim et al. on group activity recognition](https://openaccess.thecvf.com/content_cvpr_2016/papers/Ibrahim_A_Hierarchical_Deep_CVPR_2016_paper.pdf), pool each team's five evolving player states at every step. A second recurrent network sees both teams together and adjusts the winner score. This retains shared movement that centering individual states can discard.
+
+[Win Brier](development/collective.csv) improved from 0.157104 to 0.157001 on teams and from 0.158130 to 0.158057 on maps. Both intervals span zero. Rotating responses among active teammates scored better on both splits. Keeping response order instead of just cue timing improved [turn and health-loss forecasts](development/collectiveevents.csv) on both splits, with no convincing gain for the winner.
+
+Run collective16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --collective and verify16.py.
