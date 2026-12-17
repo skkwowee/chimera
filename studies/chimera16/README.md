@@ -169,3 +169,17 @@ Run additive16.py --audit with and without --maps, followed by terms16.py and ve
 [Winner Brier](development/relative.csv) was 0.156828 versus 0.156834 for raw features on teams and 0.158025 versus 0.157948 on maps. The gain over cycling histories was 0.000338 on teams (interval 0.000084 to 0.000632), but the gain over removing them was uncertain. The ranks help anticipate individual outcomes more clearly than round winners.
 
 Run relative16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --relative and verify16.py.
+
+## Where the individual improvements disappear
+
+For [11,618 linked observations](development/riskcounts.csv) include every active player, even the last on a side. Compare the relative model with its raw-feature control. Sum the predicted probabilities to get an expected count for each team, then subtract those counts to estimate the difference. The individual score averages active players within each window. Compare numbers within rows because counts and probabilities have different scales.
+
+| Inactivity error, mean squared | Teams raw | Teams relative | Maps raw | Maps relative |
+|---|---:|---:|---:|---:|
+| Individual | 0.048630 | 0.047466 | 0.049499 | 0.048599 |
+| Team count | 0.242163 | 0.241651 | 0.251431 | 0.251082 |
+| Difference between teams | 0.446410 | 0.447827 | 0.448207 | 0.448828 |
+
+Predicting each team's count more accurately did not improve the difference. The squared error of the difference includes the product of the two teams' errors, so how the errors move together matters. Health loss showed the same pattern, with wider uncertainty about the direction of change in the difference.
+
+[Fixed winner corrections](development/risk.csv) subtract half the model change in predicted T minus CT adverse events from baseline T log odds. The coefficient is exploratory. Every overall gain interval includes zero. Event forecasts are conditional on the next observation existing, while winner scores include all visits. Run risk16.py and verify16.py.
