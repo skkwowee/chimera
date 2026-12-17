@@ -11,21 +11,30 @@ def main():
     prev, g = windows(dev, h)
     first = dev[g["quiet"]].sort_values("seconds").drop_duplicates(["series", "demo", "round"])
     groups = {"first": first, "all": dev, **{k: dev[g[k]] for k in ["stable", "quiet", "changed", "other"]}}
-    for study, count in [("history", 63), ("surprise", 28), ("blind", 63), ("short", 63)]:
+    for study, count in [
+        ("history", 63),
+        ("surprise", 28),
+        ("blind", 63),
+        ("short", 63),
+        ("innovation", 44),
+        ("value", 123),
+    ]:
         report = pd.read_csv(OUT / f"{study}.csv")
-        assert len(report) == count and not report.duplicated(["sample", "split", "control"]).any()
+        assert len(report) == count and not report.duplicated(["sample", "split", "control", "recipe"]).any()
         for split in ["teams", "maps"]:
             suffix = "maps" if split == "maps" else ""
             p = {
                 "incumbent": m["candidate"]["win"][:, 1].astype(float),
                 "widepool": np.load(DEST / f"widepool{suffix}-moving.npy").mean(0),
             }
-            if study != "surprise":
+            if study not in ("surprise", "innovation"):
                 for path in OUT.glob(f"{study}-{split}-*.npy"):
                     p[path.stem.split("-")[-1]] = np.load(path).mean(0)
                 p["prior"] = p["person"][prev]
+                if study == "value":
+                    p["hard"] = np.load(OUT / f"short-{split}-person.npy").mean(0)
             else:
-                p.update(dict(np.load(OUT / f"surprise-{split}-local.npz")))
+                p.update(dict(np.load(OUT / f"{study}-{split}-local.npz")))
             for row in report[report.split == split].itertuples():
                 frame = groups[row.sample]
                 ix = dev.index.get_indexer(frame.index)

@@ -92,7 +92,7 @@ def folds(d, maps):
             yield f, name, tr[~same[tr]], te[same[te]] if name else te
 
 
-def main(test=False, maps=False, profile="history"):
+def main(test=False, maps=False, profile="history", teacher=None, modes=MODES):
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     d, h, r, _ = development()
@@ -100,7 +100,7 @@ def main(test=False, maps=False, profile="history"):
     a, idx, z = history(d, h, r)
     blocks = make_blocks(d, h, r)
     c = np.column_stack([blocks[k] for k in ("state", "phase", "economy", "route")]).astype(np.float32)
-    if profile in ("blind", "short"):
+    if profile in ("blind", "short") or teacher is not None:
         # Context columns 16-17 are scoreboard, 20-27 map and 38 round within half.
         assert c.shape[1] == 95
         c[:, [16, 17, *range(20, 28), 38]] = 0
@@ -118,7 +118,7 @@ def main(test=False, maps=False, profile="history"):
     if test:
         print(a.shape, idx.shape, c.shape)
         order = [1, 4, 0, 2, 3, 7, 9, 5, 6, 8]
-        for mode in MODES:
+        for mode in modes:
             m = Model(c.shape[1], a.shape[2], mode).eval()
             s = m(c[:32], z[:32], a, idx[:32])
             if mode != "rotate":
@@ -127,10 +127,13 @@ def main(test=False, maps=False, profile="history"):
             assert all(torch.isfinite(v.grad).all() for v in m.parameters())
         print("Verified links, partitions, gradients and team permutation invariance outside rotation control")
         return
-    for mode in MODES:
+    for mode in modes:
         pred = np.full((len(SEEDS), n), np.nan)
         for f, name, tr, te in parts:
             train = torch.tensor(tr.copy(), device=device)
+            target = (
+                y if teacher is None else torch.as_tensor(teacher(f, name, tr, te, mode), device=device, dtype=y.dtype)
+            )
             std, mean = torch.std_mean(c[train], dim=0, unbiased=False)
             norm = ((c - mean) / std.clamp_min(1e-5)).clamp(-6, 6)
             norm[:, std < 1e-5] = 0
@@ -138,10 +141,10 @@ def main(test=False, maps=False, profile="history"):
                 torch.manual_seed(seed)
                 m = Model(c.shape[1], a.shape[2], mode).to(device)
                 opt = torch.optim.AdamW(m.parameters(), lr=0.002, weight_decay=0.03)
-                for _ in range(2 if profile == "short" else 4):
+                for _ in range(2 if profile == "short" or teacher is not None else 4):
                     for b in train[torch.randperm(len(tr), device=device)].split(384):
                         s = m(norm[b], z[b], a, idx[b])
-                        loss = nn.functional.binary_cross_entropy_with_logits(s, y[b], weight=w[b])
+                        loss = nn.functional.binary_cross_entropy_with_logits(s, target[b], weight=w[b])
                         opt.zero_grad(set_to_none=True)
                         loss.backward()
                         nn.utils.clip_grad_norm_(m.parameters(), 1)

@@ -51,3 +51,22 @@ Remove scoreboard, map identity and round number within the half together. Keep 
 Reducing context and shortening training recovered most of the deficit. History helped slightly on the team split, but the gain over rotating histories had a paired series interval from −0.000216 to 0.000585. The score still trails the incumbent. These simultaneous input removals cannot isolate the effect of the scoreboard alone.
 
 Repeat the three history commands above with the same flag on each command, first --blind and then --short. Run verify16.py after all four studies exist locally.
+
+## Learning from later state estimates
+
+Inspired by [privileged foresight distillation](https://arxiv.org/abs/2604.25859), we trained a logistic win estimator on state, phase, economy and route features inside each training fold. Four inner splits by series supplied out-of-series estimates. The recurrent model learned a mixture of 30% actual winner and 70% estimated win probability ten seconds later. Where a later window was unavailable it learned the winner directly. Inference uses only observations through the prediction time. All scores evaluate actual winners.
+
+| Training target or history control | Teams Brier | Teams plus map Brier |
+| --- | ---: | ---: |
+| Winner only | 0.159552 | 0.159382 |
+| Estimate now | 0.157582 | 0.158999 |
+| Estimate at +10 seconds | 0.156584 | 0.157573 |
+| Same target, shared team history | 0.156574 | 0.157467 |
+| Same target, rotated history | 0.156805 | 0.157581 |
+| Same target, no history | 0.156792 | 0.157699 |
+
+The paired improvement over winner-only training was 0.002968 on held-out teams (series interval 0.001087 to 0.004996). Fixed-width ten-bin calibration error fell from 0.0469 to 0.0273 and AUC rose from 0.8432 to 0.8476. The incumbent still wins at 0.152640 with calibration error 0.0174. Shared histories did just as well, so this does not establish that the model learned which player created an advantage. The current-time teacher also softens labels near the end of a round, confounding horizon with label availability.
+
+A separate ridge model predicted the difference between the mixed target and current state estimate from player behavior. On the map split, assigning behaviors to the correct players scored 0.158587 versus 0.158577 after rotating among surviving teammates. Neither result supports individual credit attribution.
+
+Run value16.py once per split (default and --maps), then checkvalue16.py, innovation16.py, verify16.py and reliability16.py. The latter reports a separate binned Brier score for the calibration decomposition. Raw Brier remains the comparison metric.
