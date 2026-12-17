@@ -120,10 +120,15 @@ def build(
     return net
 
 
-def race_targets(h, nxt, active, win, timed=False):
+def race_targets(h, nxt, active, win, timed=False, ticks=None):
     future = h[nxt.clip(min=0), -10:, :, 5]
     when = np.where((future <= 0) & active[:, None], np.arange(10)[None, :, None], 10).min(1)
-    first = (when < 10) & (when == when.min(1, keepdims=True))
+    if ticks is None:
+        first = (when < 10) & (when == when.min(1, keepdims=True))
+    else:
+        assert not timed
+        order = np.where((ticks > 0) & active, ticks, 321)
+        first = (order <= 320) & (order == order.min(1, keepdims=True))
     count = first.sum(1, keepdims=True)
     out = np.full((*active.shape, 4), -1, np.float32)
     out[..., 0] = np.where(active, first / count.clip(min=1), -1)
@@ -138,7 +143,32 @@ def race_targets(h, nxt, active, win, timed=False):
     return out
 
 
-def run(test, maps, marginal=False, scenario=False, race=False, ending=False, timed=False):
+def exact_targets(h, nxt, win, full):
+    labels = np.load(OUT / "outcomes-local.npz")
+    ticks = labels["when"]
+    damage = labels["damage"]
+    live = h[:, -1, :, 5] > 0
+    include = np.ones(len(h), bool) if full else nxt >= 0
+    active = live & include[:, None]
+    side = np.arange(10) // 5
+    valid = active[:, :, None] & active[:, None, :] & (side[:, None] != side)
+    order = np.where((damage > 0) & valid, damage, 321)
+    lead = (order <= 320) & (order == order.min(1, keepdims=True))
+    first = np.where(valid, lead / lead.sum(1, keepdims=True).clip(min=1), -1).astype(np.float32)
+    dead = ticks > 0
+    severity = np.where(first > 0, dead[:, None, :], -1)
+    risk = np.where(active, dead, -1)
+    race = race_targets(h, np.where(include, 0, -1), active, win, ticks=ticks)
+    truth = np.concatenate([first, severity, risk[..., None], race], -1).astype(np.float32)
+    assert (truth[~include] == -1).all()
+    assert (truth[include, :, 21] >= 0).any(1).all()
+    return truth
+
+
+def run(test, maps, marginal=False, scenario=False, race=False, ending=False, timed=False, exact=False, full=False):
+    exact = exact or full
+    assert not (exact and (ending or timed))
+    race = race or exact
     ending = ending or timed
     race = race or ending
     assert not (race and scenario)
@@ -153,6 +183,8 @@ def run(test, maps, marginal=False, scenario=False, race=False, ending=False, ti
         profile = "ending"
     if timed:
         profile = "timed"
+    if exact:
+        profile = "full" if full else "exact"
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     device = "cpu" if test else "cuda"
@@ -183,6 +215,8 @@ def run(test, maps, marginal=False, scenario=False, race=False, ending=False, ti
     if race:
         truth = np.concatenate([truth, race_targets(h, nxt, active, d.win.to_numpy(), timed)], -1)
     assert (truth[nxt < 0] == -1).all()
+    if exact:
+        truth = exact_targets(h, nxt, d.win.to_numpy(), full)
     result = {k: np.full((3, n), np.nan, np.float32) for k in ["person", "peer", "event"]}
     if scenario or race:
         result = {"person": result["person"]}
@@ -299,4 +333,6 @@ if __name__ == "__main__":
         "--race" in sys.argv,
         "--ending" in sys.argv,
         "--timed" in sys.argv,
+        "--exact" in sys.argv,
+        "--full" in sys.argv,
     )

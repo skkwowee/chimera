@@ -51,6 +51,10 @@ def main():
         profile = "ending"
     if "--timed" in sys.argv:
         profile = "timed"
+    if "--exact" in sys.argv:
+        profile = "exact"
+    if "--full" in sys.argv:
+        profile = "full"
     rows = []
     for split in ["teams", "maps"]:
         parts = dict(np.load(OUT / f"rebuild-{split}-parts.npz"))

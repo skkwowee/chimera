@@ -669,3 +669,11 @@ After ending, run severity16.py --timed on both splits, checkadapter16.py --time
 ## Recover outcomes between replay visits
 
 Run outcomes16.py to extract anonymous training and evaluation labels from the 83 development and extra replays. Record the tick of each player's elimination, the attacker slot when available, and first damage per ordered opposing pair, strictly after the forecast through the earlier of round end or five seconds. The local cache must stay out of model inputs. On linked rows the elimination flags matched all 9,612 eliminations reconstructed from health and the pair indicators matched all 20,420 recorded damage pairs, with zero disagreements. This checks event presence, not exact tick ordering or attacker identity.
+
+## Separate event order from missing outcomes
+
+Compare [exact replay ticks on the linked subset](development/exact.csv) with [exact ticks on all windows](development/full.csv). Both use the first-elimination mixture without the separate round-ending adjustment. During training, the second model includes the newly observed outcomes through round end or five seconds. Neither model sees a future observation at prediction time.
+
+[Across the same 12,396 development forecasts](development/fullaudit.csv), exact ordering alone did little. Restoring missing training outcomes improved first-elimination and individual risk Brier in every series on each split. On maps the scores fell from 0.407604 to 0.391057 and from 0.054578 to 0.052565 respectively. The winner score changed from 0.154166 to 0.154192, with no clear gain on either split. Group gains are weighted contributions to the overall difference.
+
+After outcomes16.py and race, run severity16.py with --exact and --full separately on both splits. Pass each flag separately to checkadapter16.py, then run checkfull16.py and verify16.py.
