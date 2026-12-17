@@ -131,3 +131,11 @@ Run social16.py --audit with and without --maps, then audit16.py and verify16.py
 [Winner Brier](development/timing.csv) was 0.156443 on teams and 0.157784 with maps also excluded. Neither beat removing history. All 14 paired intervals for [shared versus independent shifts](development/alignment.csv) included zero. We found strong evidence for predicting individual movement but little support for cross-player synchronization in these forecasts.
 
 Run timing16.py with --test --maps, then without flags and with --maps. Run checktiming16.py and verify16.py.
+
+## Retrieve comparable rounds
+
+Inspired by [role-based basketball play retrieval](https://www.iainm.com/assets/pdf/Lucey-2014.pdf), shortlist the nearest 128 distinct training rounds by current state, phase and geometry. Keep one observation per round. Reorder them by the additional cost of matching players within each side using all 120 possible assignments. Average outcomes with exponentially decreasing rank weights. Compare matching each player's current resources and spacing jointly with their behavior against matching the two sets separately or cycling histories among active teammates.
+
+[Winner Brier](development/retrieve.csv) was 0.159400 for joint matching versus 0.158043 for the shortlist alone on teams, and 0.162143 versus 0.161252 on maps. Cycling histories barely changed the result. Adding one tenth of the difference between joint and cycled forecasts to the incumbent left team Brier unchanged at six decimals. The metric and shortlist may favor superficial similarities. These results concern prediction only.
+
+Run retrieve16.py --test to compare exact assignments against SciPy, then retrieve16.py on the GPU and verify16.py.
