@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chimera 16 · Sightlines</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10171d;color:#ecf2f6;font:16px system-ui}main{max-width:1050px;margin:auto;padding:32px 20px}header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:32px;margin:8px 0}small{letter-spacing:2px;color:#72dfcc}p{line-height:1.5;color:#b2c4cf}button,input{background:#1d2b36;color:inherit;border:1px solid #3b4b57;border-radius:6px;padding:8px;font:inherit;cursor:pointer}button:hover,button:focus{outline:2px solid #72dfcc}button.on,.open{background:#73e2ca;color:#10202a}input{width:96px}nav{margin:20px 0}#meta{font-weight:bold}table{width:100%;table-layout:fixed;border-spacing:4px;min-width:700px}th{font-size:13px;color:#a0ccf5}th.t{color:#ffcc83}td{padding:0}td button{border:0;width:100%;height:36px;font-size:13px;padding:0}.wall{background:#2b3a45}.outside{background:#18232c;color:#8799a7}.smoke{background:#afa1da;color:#14142a}.flash{background:#ffe294;color:#261e17}.off{background:transparent;color:#71808b}.line span{padding:5px 9px;border-radius:5px;font-size:13px}#detail{border-left:3px solid #72dfcc;background:#1b2933;padding:16px;margin-top:18px;line-height:1.6}footer{font-size:14px;color:#a1b2c2;line-height:1.6;margin-top:20px}.scroll{overflow:auto}
+</style>
+<main>
+<small>CHIMERA 16 &nbsp; / &nbsp; DEVELOPMENT REPLAYS</small>
+<header><h1>Who could see whom?</h1><div id="meta"></div></header>
+<p>Read across each viewer row to each target. Select a cell to inspect overlapping effects. Windows can come from different rounds.</p>
+<nav><button id="prev">Previous</button><label>Window <input type="number" id="win" min="0"></label><button id="next">Next</button><button id="sample">Example</button><button id="early">−0.5 s</button><button id="now">Forecast time</button><button id="find">Next smoke + flash</button></nav>
+<div class="line"><span class="open">Open</span><span class="wall">Blocked</span><span class="outside">Outside view</span><span class="smoke">Smoke</span><span class="flash">Flash risk</span><span>• Replay spotting flag</span></div>
+<div class="scroll"><table id="grid"></table></div>
+<div id="detail" aria-live="polite">Select a viewer and target.</div>
+<p>Probability order is routes → static sightlines → smoke and flash estimates. Each model was evaluated with these teams and this map held out. Differences between models do not measure causal effects.</p>
+<footer>Open means at least one of four static rays is clear within an estimated viewport. Smoke is an approximate volume. Flash time is estimated from sampled reports. Zoom, aspect ratio, moving doors and smoke gaps can change what was visible. The spotting flag is separate evidence. No eye tracking or player-screen recording is used.</footer>
+</main>
+<script>
+const data=/*DATA*/null;
+if(data){
+const el=id=>document.getElementById(id), bytes=atob(data.codes), N=data.maps.length;
+let k=data.start,f=1;
+const name=i=>(i<5?'T':'CT')+(i%5+1);
+const code=(n,t,i,j)=>bytes.charCodeAt(((n*2+t)*10+i)*10+j);
+function forecast(index){
+ return data.predictions.map(a=>(a[k][index]/100).toFixed(2)+'%').join(' → ');
+}
+function show(n){
+ k=Math.min(N-1,Math.max(0,Math.round(n)||0));
+ el('win').value=k;el('win').max=N-1;
+ el('meta').textContent=data.maps[k].toUpperCase()+' · '+data.seconds[k]+' s';
+ el('now').className=f?'on':'';el('early').className=f?'':'on';
+ const table=el('grid');table.replaceChildren();
+ const title=table.insertRow();
+ for(let j=-1;j<=10;j++){const th=document.createElement('th');th.textContent=j<0?'Viewer':j===10?'Flash':name(j);if(j>=0&&j<5)th.className='t';title.append(th)}
+ for(let i=0;i<10;i++){
+ const row=table.insertRow(),th=document.createElement('th');th.textContent=name(i);if(i<5)th.className='t';row.append(th);
+ const sec=data.flash[k][f][i]/100;
+ for(let j=0;j<10;j++){
+ const b=document.createElement('button'),v=code(k,f,i,j);
+ const type=v===255?'off':v&1?'outside':v&2?'wall':v&4?'smoke':sec?'flash':'open';
+ b.className=type;b.textContent=({off:'–',wall:'Wall',outside:'Out',smoke:'Smoke',flash:'Flash',open:'Open'})[type]+(v!==255&&(v&8)?' •':'');
+ b.disabled=v===255;b.setAttribute('aria-label',name(i)+' to '+name(j)+' '+b.textContent);
+ b.onclick=()=>{el('detail').textContent=[name(i)+' → '+name(j),v&1?'outside estimated view':'in estimated view',(v>>4)+'/4 clear rays',v&4?'smoke intersects':'no modeled smoke',sec?'flash estimate '+sec+' s':'no estimated flash',v&8?'spotted':'no spotting flag'].join(' · ');
+ if(f&&Math.floor(i/5)!==Math.floor(j/5))el('detail').textContent+=' │ First damage by this pair in the next second · '+forecast(i*5+j%5);
+ };
+ row.insertCell().append(b)
+ }
+ const last=row.insertCell();last.textContent=data.live[k][f][i]?(sec?sec+' s':'–'):'Dead';if(sec)last.className='flash';
+ }
+ el('detail').textContent=f?'No damage in the next second · '+forecast(50)+' │ Select an opposing pair for its forecast.':'Earlier frame · Select a cell to inspect the sightline.';
+}
+el('prev').onclick=()=>show(k-1);el('next').onclick=()=>show(k+1);el('win').onchange=e=>show(+e.target.value);el('sample').onclick=()=>{f=1;show(data.start)};
+el('early').onclick=()=>{f=0;show(k)};el('now').onclick=()=>{f=1;show(k)};
+el('find').onclick=()=>{for(let q=1;q<=N;q++){let n=(k+q)%N;if(!data.flash[n][f].some(Boolean))continue;for(let i=0;i<10;i++)for(let j=0;j<10;j++)if((i<5)!=(j<5)&&(code(n,f,i,j)&7)===4){show(n);return}}};
+show(k);
+}
+</script></html>

@@ -28,6 +28,8 @@ def main():
     w = weights(dev)
     win = dev.win.to_numpy()
     rows = []
+    sight = "--sight" in sys.argv
+    utility = "--utility" in sys.argv
     detour = "--detour" in sys.argv
     retrace = "--retrace" in sys.argv
     for split in ("teams", "maps"):
@@ -52,6 +54,17 @@ def main():
                 "past": ["now"],
                 "directed": ["base", "now", "past", "rotated", "inc", "social_only"],
             }
+        if sight or utility:
+            data = dict(np.load(OUT / f"sight-{split}-local.npz"))
+            data["route"] = np.load(OUT / f"detour-{split}-local.npz")["directed"]
+            comparisons = {"view": ["route"], "wall": ["view", "route", "rotated", "inc", "social_only"]}
+            if utility:
+                data.update(dict(np.load(OUT / f"obscure-{split}-local.npz")))
+                comparisons = {
+                    "smoke": ["wall"],
+                    "flash": ["wall"],
+                    "both": ["wall", "route", "smoke", "flash", "peer", "inc", "social_only"],
+                }
         raw = np.load(OUT / f"full-{split}-events.npz")["person"].astype(float)
         effect = (raw[..., 23] - raw[:, :, 0, 24, None]).mean(0)
         z = np.load(OUT / f"conversion-{split}-local.npz")["social"]
@@ -99,7 +112,21 @@ def main():
         .round(7)
         .to_string(index=False)
     )
-    t.to_csv(OUT / ("detour.csv" if detour else "retrace.csv" if retrace else "renew.csv"), index=False)
+    t.to_csv(
+        OUT
+        / (
+            "obscure.csv"
+            if utility
+            else "sight.csv"
+            if sight
+            else "detour.csv"
+            if detour
+            else "retrace.csv"
+            if retrace
+            else "renew.csv"
+        ),
+        index=False,
+    )
 
 
 if __name__ == "__main__":
