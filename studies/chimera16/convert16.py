@@ -13,8 +13,8 @@ from firstweight15 import interval
 from swing15 import weights
 
 
-def outcomes(valid):
-    mass = labels(valid)[:, :-1].astype(float)
+def outcomes(valid, horizon=64):
+    mass = labels(valid, horizon)[:, :-1].astype(float)
     data = np.load(OUT / "outcomes-local.npz")
     when = data["when"]
     t = np.where(when > 0, when, 999)
