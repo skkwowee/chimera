@@ -455,3 +455,13 @@ Across the five frames processed by noMapPool, separately exchange the last half
 [Before the plant on defense](development/hpclock.csv), combining half-second and two-second changes produced Brier contributions of 0.000042 on teams and 0.000024 on maps. Using all three reached 0.000066 and 0.000048. Individual channel intervals on maps all included zero. This comparison measures how the model uses damage history, not player reaction latency.
 
 Run hpclock16.py with --test --maps, then without flags and with --maps. Run checklinkedhp16.py --clock after the linked health audit.
+
+## Do other players close the distance after a hit?
+
+[HLTV's discussion of support roles](https://www.hltv.org/news/45980/support-of-the-year-replaces-anchor-at-hltv-awards-2026) prompted a test from the injured player's perspective. For each active player with a subsequent half-second after their most recent health loss, record the initial spacing and how surviving teammates and opponents moved relative to that location. The measures describe movement and cannot establish intent or whether one side reacted to the other's movement.
+
+[Ensemble Brier](development/relief.csv) reached 0.152647 on teams and 0.154269 on maps. Reassigning the movement summaries among active teammates scored slightly better on both splits. Reassignment can give a summary to an uninjured player. Removing those summaries while retaining initial spacing and damage details produced nearly identical results.
+
+[Of 19,768 eligible preplant defender exchanges](development/reliefgroups.csv), 13,315 involved no observed health loss for either player in the eight seconds. These contributed only 0.000003 Brier on each split. Another 867 had damage in the final half-second and no subsequent interval for either player. They contributed 0.000026 and 0.000011. Where an interval existed, 1,263 pairs saw a surviving teammate's exponential proximity to the hit location rise by at least 0.1 with distance scale 600. Their contributions were small and uncertain. Contributions retain the original weights and sum to the linked health result.
+
+Run relief16.py with --test --maps, then without flags and with --maps. Run checkadapter16.py --relief, reliefgroups16.py and verify16.py.

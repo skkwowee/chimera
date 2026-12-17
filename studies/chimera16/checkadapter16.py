@@ -1,5 +1,7 @@
 """Check a zero-initialized branch inside the winner pool."""
 
+import sys
+
 import numpy as np
 import pandas as pd
 from history16 import OUT, development, load_forecasts, windows
@@ -14,10 +16,11 @@ def main():
     dev, _, _ = load_forecasts()
     _, h, _, _ = development()
     _, g = windows(dev, h)
+    profile = "relief" if "--relief" in sys.argv else "adapter"
     rows = []
     for split in ["teams", "maps"]:
         parts = dict(np.load(OUT / f"rebuild-{split}-parts.npz"))
-        seeds = np.load(OUT / f"adapter-{split}-parts.npz")
+        seeds = np.load(OUT / f"{profile}-{split}-parts.npz")
         p = {"base": np.load(OUT / f"rebuild-{split}-local.npz")["mix_now"], "pool": parts["pool"]}
         pairs = []
         for key in ["person", "peer", "event", "empty"]:
@@ -27,7 +30,7 @@ def main():
             pairs.extend([("base", "mix_" + key), ("pool", key)])
         print(split, "empty deviation", np.max(np.abs(p["empty"] - p["pool"])))
         pairs.extend([("mix_" + k, "mix_person") for k in ("peer", "event", "empty")])
-        np.savez(OUT / f"adapter-{split}-local.npz", **p)
+        np.savez(OUT / f"{profile}-{split}-local.npz", **p)
         for sample, fdata in dict(all=dev, stable=dev[g["stable"]], changed=dev[g["changed"]]).items():
             ix = fdata.index.to_numpy()
             w = weights(fdata)
@@ -53,7 +56,7 @@ def main():
     table = pd.DataFrame(rows)
     assert len(table) == 66 and np.isfinite(table.select_dtypes("number")).all().all()
     np.testing.assert_allclose(table.reference - table.brier, table.gain, atol=1e-9)
-    table.to_csv(OUT / "adapter.csv", index=False)
+    table.to_csv(OUT / f"{profile}.csv", index=False)
     print(table[table["sample"] == "all"].round(7).to_string(index=False))
 
 

@@ -31,7 +31,7 @@ def factory(kind, width, context_size, horizons=False):
     return model
 
 
-def run(test, maps):
+def run(test, maps, builder=None):
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     device = "cpu" if test else "cuda"
@@ -40,15 +40,19 @@ def run(test, maps):
     acts = np.concatenate([np.load(p / "behavior.npy") for p in [ROOT, ROOT / "extra"]])
     c, x, alive = coordinate14.no_map(d.assign(win=-1), h, r, device)
     x = x[:, -5:].contiguous()
-    z = response(h)[:, :, -5:, :14].transpose(0, 2, 1, 3)
-    peer = peer_index(h[:, -1, :, 5] > 0)
-    swapped = np.take_along_axis(z, peer[:, None, :, None], axis=2)
-    np.testing.assert_allclose(z.reshape(-1, 2, 5, 14).sum(2), swapped.reshape(-1, 2, 5, 14).sum(2), atol=1e-6)
-    event = z.copy()
-    event[..., [4, 5, 6, 11, 12, 13]] = 0
-    extra = {
-        k: torch.tensor(v, device=device) for k, v in dict(person=z, peer=swapped, event=event, empty=z * 0).items()
-    }
+    if builder is None:
+        z = response(h)[:, :, -5:, :14].transpose(0, 2, 1, 3)
+        peer = peer_index(h[:, -1, :, 5] > 0)
+        swapped = np.take_along_axis(z, peer[:, None, :, None], axis=2)
+        np.testing.assert_allclose(z.reshape(-1, 2, 5, 14).sum(2), swapped.reshape(-1, 2, 5, 14).sum(2), atol=1e-6)
+        event = z.copy()
+        event[..., [4, 5, 6, 11, 12, 13]] = 0
+        extra = {
+            k: torch.tensor(v, device=device) for k, v in dict(person=z, peer=swapped, event=event, empty=z * 0).items()
+        }
+    else:
+        extra = {k: torch.tensor(v, device=device) for k, v in builder(h).items()}
+    profile = "adapter" if builder is None else "relief"
     split = "maps" if maps else "teams"
     result = {k: np.full((3, len(dev)), np.nan, np.float32) for k in extra}
     for fold, name, tr, te in folds(d, maps):
@@ -78,7 +82,7 @@ def run(test, maps):
                 return
         print(fold, name, len(te), flush=True)
     assert all(np.isfinite(v).all() for v in result.values())
-    np.savez(OUT / f"adapter-{split}-parts.npz", **result)
+    np.savez(OUT / f"{profile}-{split}-parts.npz", **result)
 
 
 if __name__ == "__main__":
