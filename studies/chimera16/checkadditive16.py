@@ -2,7 +2,9 @@
 
 import sys
 
-if "--relative" in sys.argv:
+if "--concept" in sys.argv:
+    from concept16 import MODES, PROFILE
+elif "--relative" in sys.argv:
     from relative16 import MODES, PROFILE
 else:
     from additive16 import MODES, PROFILE

@@ -1,4 +1,4 @@
-"""Test each player's relative resources and spacing under an scene-dependent role model."""
+"""Test each player's relative resources and spacing under a scene-dependent role model."""
 
 import sys
 

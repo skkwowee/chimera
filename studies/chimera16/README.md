@@ -183,3 +183,11 @@ For [11,618 linked observations](development/riskcounts.csv) include every activ
 Predicting each team's count more accurately did not improve the difference. The squared error of the difference includes the product of the two teams' errors, so how the errors move together matters. Health loss showed the same pattern, with wider uncertainty about the direction of change in the difference.
 
 [Fixed winner corrections](development/risk.csv) subtract half the model change in predicted T minus CT adverse events from baseline T log odds. The coefficient is exploratory. Every overall gain interval includes zero. Event forecasts are conditional on the next observation existing, while winner scores include all visits. Run risk16.py and verify16.py.
+
+## Pass explicit event forecasts into the winner model
+
+Inspired by [concept bottleneck models](https://proceedings.mlr.press/v119/koh20a), the winner model receives the current scene, expected team totals for four events and how those forecasts vary with eight relative player attributes. Player history enters only through the event predictions. The main model blocks the winner gradient through the event branch. The event branch reads detached scene features. The peer control rotates predicted probabilities among active teammates before the winner calculation, preserving totals. Its [player forecasts](development/conceptevents.csv) are scored before this rotation.
+
+[Winner Brier](development/concept.csv) was 0.156842 on teams and 0.157784 with maps excluded. Rotating predictions worsened those scores by 0.000049 and 0.000165, with both intervals spanning zero. Removing behavior scored 0.156661 and 0.157741. Allowing the winner gradient through the event branch made little difference. Keep the incumbent.
+
+Run concept16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --concept and verify16.py.
