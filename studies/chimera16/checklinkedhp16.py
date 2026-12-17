@@ -1,9 +1,12 @@
 """Compare all health interventions on exactly the same active teammate pairs."""
 
+import sys
+
 import numpy as np
 import pandas as pd
 from checkinterpret16 import scale
 from history16 import OUT, development, load_forecasts
+from hpclock16 import GROUPS as CLOCK
 from linkedhp16 import GROUPS
 from trail16 import PAIRS
 
@@ -13,6 +16,10 @@ from swing15 import weights
 
 
 def main():
+    clock = "--clock" in sys.argv
+    profile, reference, idx, control = (
+        ("hpclock", "linkedhp", 4, "changes") if clock else ("linkedhp", "bind", 0, "original")
+    )
     dev, _, _ = load_forecasts()
     _, h, _, _ = development()
     h = h[: len(dev)]
@@ -24,11 +31,13 @@ def main():
     y = dev.win.to_numpy()[:, None]
     rows = []
     for split in ["teams", "maps"]:
-        bank = np.load(OUT / f"linkedhp-{split}-local.npy")
-        np.testing.assert_allclose(bank[:, :, 0], np.load(OUT / f"bind-{split}-local.npy")[:, :, 0], atol=1e-6, rtol=0)
+        bank = np.load(OUT / f"{profile}-{split}-local.npy")
+        np.testing.assert_allclose(
+            bank[:, :, idx], np.load(OUT / f"{reference}-{split}-local.npy")[:, :, idx], atol=1e-6, rtol=0
+        )
         parts = np.load(OUT / f"rebuild-{split}-parts.npz")
         others = parts["now"] + parts["tree"] + parts["early"]
-        for k, label in enumerate(GROUPS):
+        for k, label in enumerate(CLOCK if clock else GROUPS):
             v = bank[:, :, k].astype(float)
             p = scale((v.mean(0) + others[:, None]) / 4)
             delta = p[:, :1] - p[:, 1:]
@@ -57,16 +66,17 @@ def main():
                         )
                     )
     table = pd.DataFrame(rows)
-    old = pd.read_csv(OUT / "phasebind.csv")
+    old = pd.read_csv(OUT / ("linkedhp.csv" if clock else "phasebind.csv"))
+    old = old[old.group == "changes"] if clock else old[old.profile == "bind"]
     keys = ["split", "side", "phase"]
     np.testing.assert_allclose(
-        table[table.group == "original"].set_index(keys).sort_index().gain,
-        old[old.profile == "bind"].set_index(keys).sort_index().gain,
+        table[table.group == control].set_index(keys).sort_index().gain,
+        old.set_index(keys).sort_index().gain,
         atol=1e-9,
     )
     assert len(table) == 40 and np.isfinite(table.select_dtypes("number")).all().all()
     print(table[(table.side == "CT") & (table.phase == "before")].to_string(index=False))
-    table.to_csv(OUT / "linkedhp.csv", index=False)
+    table.to_csv(OUT / f"{profile}.csv", index=False)
 
 
 if __name__ == "__main__":

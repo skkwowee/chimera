@@ -58,7 +58,7 @@ def run(test, maps, profile="trail", groups=None, update=None):
     acts = np.concatenate([np.load(p / "behavior.npy") for p in [ROOT, ROOT / "extra"]])
     c, x, alive = coordinate14.no_map(d.assign(win=-1), h, r, device)
     assert x.shape[-1] >= 22
-    if profile in ("bind", "replica", "linkedhp"):
+    if profile in ("bind", "replica", "linkedhp", "hpclock"):
         assert x.shape[-1] == 76
     if groups is None:
         groups = {k: channels(v) for k, v in GROUPS.items()}
@@ -100,13 +100,13 @@ def run(test, maps, profile="trail", groups=None, update=None):
             )[-1, :, 0]
             assert not saved[0].training
             fitted[s, te] = p
-            if profile in ("bind", "replica", "linkedhp"):
+            if profile in ("bind", "replica", "linkedhp", "hpclock"):
                 torch.set_float32_matmul_precision("highest")
             v = np.concatenate([probe(saved[0], c, x[:, -5:], alive, a, ix, groups, update) for ix in b.split(512)])
             torch.set_float32_matmul_precision("high")
             for g, cols in enumerate(groups.values()):
                 np.testing.assert_allclose(
-                    v[:, g, 0], p, atol=0.002 if profile in ("bind", "replica", "linkedhp") else 1e-6
+                    v[:, g, 0], p, atol=0.002 if profile in ("bind", "replica", "linkedhp", "hpclock") else 1e-6
                 )
                 for k, (i, j) in enumerate(PAIRS):
                     same = (extra[te, :, i][:, :, cols] == extra[te, :, j][:, :, cols]).all((1, 2))

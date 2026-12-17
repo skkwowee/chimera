@@ -447,3 +447,11 @@ Run linkedhp16.py with --test --maps, then without flags and with --maps. Run ch
 For each preplant window with eligible defenders, add the original forecast minus the mean forecast after exchanging their health histories, clipping to the probability range. Other windows retain their baseline. This checks all 12,396 windows with their usual series and round weights. Unlike the exchange audit, it evaluates an adjusted probability against the incumbent and retains rounds with no exchange.
 
 [Updating neighbors while computing this contrast](development/amplify.csv) gained only 0.000003 Brier on each split. Calibration error fell on teams and rose slightly on maps. All paired intervals include zero, including the fresh-seed contrast. A measurable assignment effect within a subgroup has not produced a convincing improvement in aggregate accuracy. Run amplify16.py after the resource, replica and linked health experiments, then verify16.py.
+
+## How much health history matters?
+
+Across the five frames processed by noMapPool, separately exchange the last half-second change, trailing two-second change and cumulative change from the start of the available history (six to eight seconds). Retain the same eligible pairs and weights even if a shorter channel is identical. The time ranges overlap.
+
+[Before the plant on defense](development/hpclock.csv), combining half-second and two-second changes produced Brier contributions of 0.000042 on teams and 0.000024 on maps. Using all three reached 0.000066 and 0.000048. Individual channel intervals on maps all included zero. This comparison measures how the model uses damage history, not player reaction latency.
+
+Run hpclock16.py with --test --maps, then without flags and with --maps. Run checklinkedhp16.py --clock after the linked health audit.
