@@ -481,3 +481,11 @@ Inspired by [Xenopoulos, Doraiswamy and Silva](https://doi.org/10.1109/BigData50
 [Of 728 follow-up windows](development/revise.csv), 696 also had roster changes. In those 696, updating the forecast improved Brier by 0.0560 on teams and 0.0536 on maps. For 2,051 other damage windows with roster changes, the gains were 0.0528 and 0.0537. These groups have different initial uncertainty. The forecast responds to the entire state, so no individual receives credit for that revision. The 32 stable follow-up windows and two changed windows without recorded cross-team damage lacked coverage across all 16 series and are omitted from the interval table.
 
 Run revise16.py after checkrebuild16.py to generate the aggregate report and local window summaries.
+
+## Who remains active after an exchange?
+
+For each player, count distinct opponents involved in incoming, outgoing and reciprocal damage over three seconds. Track follow-ups by teammates and by the player on behalf of teammates in strictly later bins. Split each count by whether that opponent remains active at the input frame.
+
+[Ensemble Brier](development/resolve.csv) was 0.152650 on teams and 0.154284 on maps. Keeping incoming and outgoing activity counts without reciprocal and follow-up links scored 0.152642 and 0.154283. Reassigning the richer counts among teammates also scored slightly better on both splits. No clear gain from adding these features.
+
+Run resolve16.py with --test --maps, then without flags and with --maps. Run checkadapter16.py --resolve and verify16.py.
