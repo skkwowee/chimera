@@ -43,7 +43,7 @@ class Extra(nn.Module):
         return torch.cat([self.head[-1](v), scores], -1)
 
 
-def factory(kind, width, context_size, horizons, additive, lookup, flow):
+def factory(kind, width, context_size, horizons, additive, lookup, flow, competing):
     assert horizons
     if lookup is None:
         model = joint14.Joint(kind, width, context_size, horizons=False)
@@ -51,6 +51,7 @@ def factory(kind, width, context_size, horizons, additive, lookup, flow):
         model = Spatial(kind, width - 1, context_size, horizons=False)
         model.lookup = lookup
     model.player = Extra(model.player, additive, lookup is not None, lookup is not None and lookup.shape[-1] == 30)
+    model.competing = competing
     model.flow = flow
     if flow:
         with torch.random.fork_rng(devices=[]):
@@ -111,6 +112,14 @@ class Spatial(joint14.Joint):
         # The appended row index only retrieves past-only pair features.
         self.player.pairs = self.lookup[x[:, -1, 0, -1].long()]
         logits, aux = super().forward(c, x[..., :-1], alive)
+        if self.competing:
+            side = torch.arange(10, device=x.device) // 5
+            valid = alive[:, :, None] & alive[:, None, :] & (side[:, None] != side)
+            scores = aux[..., 5:].masked_fill(~valid, -torch.inf)
+            # One extra alternative per recipient represents no damage.
+            joint = torch.cat([scores, torch.zeros_like(scores[:, :1])], dim=1).softmax(1)
+            edges = torch.logit(joint[:, :-1], eps=1e-7)
+            aux = torch.cat([aux[..., :5], edges], -1)
         if not self.flow:
             return logits, aux
         side = torch.arange(10, device=x.device) // 5
@@ -139,7 +148,8 @@ def prior_hits(n):
     return np.stack(blocks, -1).astype(np.float32)
 
 
-def run(test, maps, spatial=False, flow=False, chronology=False, recent=False, first=False):
+def run(test, maps, spatial=False, flow=False, chronology=False, recent=False, first=False, competing=False):
+    first = first or competing
     recent = recent or first
     assert sum([flow, chronology, recent]) <= 1
     chronology = chronology or recent
@@ -148,7 +158,7 @@ def run(test, maps, spatial=False, flow=False, chronology=False, recent=False, f
     if chronology:
         profile = "recent" if recent else "chronology"
     if first:
-        profile = "leader"
+        profile = "contest" if competing else "leader"
     split = "maps" if maps else "teams"
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
@@ -210,6 +220,8 @@ def run(test, maps, spatial=False, flow=False, chronology=False, recent=False, f
                         prior = "chronology"
                     if first:
                         prior = "recent"
+                    if competing:
+                        prior = "leader"
                     bank[k] = np.load(OUT / f"{prior}-{split}-{suf}.npz")[src]
         elif not chronology:
             lookups["empty"] = lookups["event"] = lookups["person"]
@@ -243,6 +255,7 @@ def run(test, maps, spatial=False, flow=False, chronology=False, recent=False, f
                     **args,
                     model_factory=partial(
                         factory,
+                        competing=competing,
                         additive=k == "event" and not chronology,
                         lookup=lookups.get(k),
                         flow=k if flow and k in ("person", "peer") else None,
@@ -252,6 +265,8 @@ def run(test, maps, spatial=False, flow=False, chronology=False, recent=False, f
                     action_output=pred,
                 )[-1, :, 0]
                 q = np.concatenate(pred)[..., 5:]
+                if competing:
+                    assert np.all(q.sum(1) <= 1.00001)
                 forecasts[k][s, te] = q
             if test:
                 baseline = joint14.fit(**dict(args, features=original))[-1, :, 0]
@@ -275,4 +290,5 @@ if __name__ == "__main__":
         "--chronology" in sys.argv,
         "--recent" in sys.argv,
         "--leader" in sys.argv,
+        "--contest" in sys.argv,
     )

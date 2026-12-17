@@ -581,3 +581,11 @@ For each active recipient, split credit equally across opposing players who deal
 [First-hit training](development/leaderchoice.csv) improved conditional multiclass Brier from 0.471606 to 0.469784 on maps and from 0.466292 to 0.464441 on teams. This score sums squared errors across candidates. On maps the most probable player was correct 64.1% of the time across 7,480 recipients, essentially unchanged. For the 747 recipients who dealt damage in the prior two seconds, accuracy was 68.7% against 29.8% for uniform choice. The death_bin subset requires that earlier damage coincide with a death of the damaged player in the same half-second bin. It cannot identify the killer reliably. [Round-win scores](development/leader.csv) showed no clear gain.
 
 After the recent study, run edge16.py --leader on both splits, checkadapter16.py --leader, checkleader16.py with and without --baseline, and verify16.py.
+
+## Allow no response
+
+For each live recipient, normalize scores over the live opponents plus a no-damage option. Train binary losses on the resulting sender probabilities. To score the [independent baseline](development/leaderjoint.csv), assign any remaining probability to no damage or proportionally normalize if the sum exceeds one.
+
+[Joint multiclass Brier](development/contestjoint.csv) improved in 15 of 16 series on each split over independent forecasts. On maps it fell from 0.155658 to 0.154587 across 93,610 linked active recipients. Among recent attackers, the predicted chance of receiving damage was 26.64% against 29.59% observed. The joint score did not clearly beat rotating prior sender histories. [Conditional sender Brier](development/contestchoice.csv) also improved overall on both splits, though the smaller recent-attacker subset was inconclusive. [Round-win Brier](development/contest.csv) was 0.152640 on teams and 0.154267 on maps, with both gain intervals spanning zero.
+
+After leader, run edge16.py --contest with and without --maps. Pass --contest to checkadapter16.py and checkleader16.py. Run checkcontest16.py with and without --baseline and run verify16.py.

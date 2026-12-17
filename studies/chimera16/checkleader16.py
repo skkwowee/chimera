@@ -29,6 +29,8 @@ def main():
     rows = []
     baseline = "--baseline" in sys.argv
     profile = "recent" if baseline else "leader"
+    if "--contest" in sys.argv:
+        profile = "contest"
     for split in ["teams", "maps"]:
         bank = np.load(OUT / f"{profile}-{split}-events.npz")
 
@@ -41,6 +43,8 @@ def main():
         controls = dict(uniform=valid / valid.sum(1, keepdims=True).clip(min=1))
         if not baseline:
             controls.update(rotated=distribution("peer"), any_hit=distribution("event"))
+        if profile == "contest":
+            controls["independent"] = controls.pop("any_hit")
         for label, mask in dict(
             all=eligible, reply=eligible & recent, death_bin=eligible & loss, quiet=eligible & ~recent
         ).items():
