@@ -63,11 +63,11 @@ def design(h):
     )
 
 
-def labels(valid):
+def labels(valid, horizon=64):
     damage = np.load(OUT / "outcomes-local.npz")["damage"][:, I, J]
-    t = np.where(valid & (damage > 0) & (damage <= 64), damage, 999)
+    t = np.where(valid & (damage > 0) & (damage <= horizon), damage, 999)
     first = t.min(1, keepdims=True)
-    y = np.concatenate([(t == first) & (first <= 64), first == 999], 1)
+    y = np.concatenate([(t == first) & (first <= horizon), first == 999], 1)
     return (y / y.sum(1, keepdims=True)).astype(np.float32)
 
 
@@ -94,13 +94,13 @@ def fit(x, valid, y, tr, te):
         return logits(x[te], valid[te]).softmax(1).cpu().numpy()
 
 
-def main(builder=design, profile="firstrike"):
+def main(builder=design, profile="firstrike", horizon=64):
     test = "--test" in sys.argv
     device = "cpu" if test else "cuda"
     d, h, _, _ = development()
     n = len(load_forecasts()[0])
     valid, recipes = builder(h)
-    y = labels(valid)
+    y = labels(valid, horizon)
     for maps in (False, True):
         split = "maps" if maps else "teams"
         result = {}
