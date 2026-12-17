@@ -497,3 +497,11 @@ Add six training targets to noMapPool while keeping its original inputs. For cur
 [Player forecasts](development/anticipateevents.csv) beat rotating the fitted probabilities for all six outcomes on both splits. Against retraining on rotated labels, outgoing and incoming damage improved in all 16 series on each split. The rarer follow-up and shared-target outcomes worsened. For example, on maps predicted follow-up frequency was 2.17% against 1.43% observed. [Winner Brier](development/anticipate.csv) reached 0.152681 on teams and 0.154230 on maps. Neither comparison with the incumbent was conclusive.
 
 Run anticipate16.py with --test --maps, then without flags and with --maps. Run checkadapter16.py --anticipate, checkanticipate16.py and verify16.py. Anonymous per-slot forecasts remain local.
+
+## Can the model distinguish two active teammates?
+
+[Within-team comparisons](development/anticipateownership.csv) preserve each team's predicted total and compare individual forecasts with assigning the same mean probability to every active teammate. For pairs with one positive and one negative outcome, count how often the positive player ranks higher, awarding half credit for ties. Use the same window weights as the player-event study, counting each eligible pair within a window.
+
+On teams and maps, the model ranked the teammate who would take damage higher 79.6% and 79.0% of the time. For dealing damage the rates were 74.7% and 74.0%. Both tasks beat the team mean on Brier in every series. For following up, rankings reached only 59.9% and 59.5%, and probability estimates were worse than the team mean in all 16 series on each split. These rates apply to linked five-second observations and do not measure round-win accuracy.
+
+Run ownership16.py after anticipate16.py.
