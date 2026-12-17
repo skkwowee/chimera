@@ -235,3 +235,9 @@ Early and late select the first qualifying visit through second 45 and after sec
 [Winner Brier](development/habit.csv) scored 0.156826 on teams and 0.157936 on maps. Cycling the earlier profiles among active teammates worsened these by 0.000169 and 0.000130 respectively. Both intervals exclude zero. But omitting earlier profiles entirely worsened them by just 0.000089 and 0.000070, with both intervals including zero. [Movement Brier](development/habitevents.csv) improved over omitting profiles from 0.199426 to 0.198885 on teams and from 0.211224 to 0.210327 on maps. The incumbent remains stronger on winner prediction.
 
 Run habit16.py with --test --maps, then without flags and with --maps. The test changes later rounds and checks that earlier inputs stay fixed. Run checkadditive16.py --habit and verify16.py.
+
+## Transfer a learned confidence adjustment
+
+Inspired by [sample-dependent temperature scaling](https://arxiv.org/abs/2207.06211), fit a confidence multiplier to probability deviations from 50%. Within each outer training set, four disjoint series groups yield out-of-series forecasts from a logistic scene model. Fit ridge regression on those forecast errors, penalizing deviations from an unchanged forecast. Clip the multiplier to 0.25–1.25 and transfer it to the stronger outer baseline. No outer evaluation outcomes fit that multiplier. The models differ, so the calibration learned for one may not transfer.
+
+[Phase-specific adjustment](development/scale.csv) improved the team baseline's ten-bin calibration error from 0.01744 to 0.01225 but worsened Brier to 0.152847. Adding resources, time and player behavior interactions scored 0.152857 on teams and 0.156808 on maps. Neither beat the baseline or the simpler fixed adjustment on reduced ties. Run scale16.py and verify16.py.
