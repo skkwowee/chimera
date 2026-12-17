@@ -1194,3 +1194,21 @@ Run fireclock16.py, fireorder16.py, firehit16.py --utility, firehit16.py --utili
 Run defusestart16.py then allocate16.py. In 1,671 postplant development windows with a live CT and nobody currently defusing, 64 contain a sampled defuse flag in the next five seconds. A shared softmax predicts the first flagged CT or none. Eight-tick sampling can miss brief attempts, and a restart can qualify. These labels do not establish intention or completion. All future flags stay on the label side.
 
 [Allocation results](development/allocate.csv) compare distance, equipment, time, health and roster context against added movement, facing, previous defusing and estimated sight. In map-and-team folds the six-class Brier improved from 0.072677 to 0.071267. A fold-trained winner model values attempts with and without a kit at the forecast cut. Integrating changes in predicted attempt probabilities moved round Brier on this subset from 0.083106 to 0.082938. Both gain intervals include zero. Keeping the new total attempt probability and restoring the earlier distribution over CTs scored 0.082937 on rounds. Which CT attempts added little under this valuation, which distinguishes players only through kit status.
+
+### Defuse duration and sampling
+
+Run defuseticks16.py after defusestart16.py. These future flags are labels only. Run defuseaudit16.py with the cached round boundaries from smokerays16.py. [All eight tick offsets](development/defuseaudit.csv) detected all 64 positive development windows. The original offset captured all 71 separate runs. Three offsets each missed one brief run, delaying detection when a player restarted. Of the 71 runs, 46 reached the five-second boundary, so the replay slice does not establish their final duration or whether short releases were intentional.
+
+Run allocate16.py --sustained to require 65 consecutive flagged ticks spanning a full second inside the prediction horizon. Just 30 eligible development windows qualified. [Sustained attempts](development/sustained.csv) moved map-and-team round Brier from 0.083106 to 0.083022 on the same 1,671 windows. The improvement remains uncertain. Late starts have less time to qualify.
+
+### Did a player turn toward a hidden opponent after a shot?
+
+Run shotturn16.py and shottrend16.py. [Matched turn comparisons](development/shotturn.csv) use fixed observer and opponent positions half a second before the forecast. Compare two opponents within the same observer snapshot, one firing in the preceding half second. With map obstructions, no recent pair damage, angle difference within 15 degrees and range ratio at most 1.5, views turned 0.54 degrees more toward the shooter on average. The estimate shrank to 0.19 degrees with tighter matching, a two-second silent comparison and obstruction at both endpoints.
+
+[Timing comparison](development/shottrend.csv) also requires a second of silence before the firing bin. With tight matching and 651 observer snapshots, the difference was 0.04 degrees before and 0.39 after. The median was zero and the before-to-after change was positive in 10 of 16 series. Matching uses angles measured at the end of the firing bin, which can already reflect reactions.
+
+Run soundturn16.py --utility and checkfirehit16.py --turn. [Forecasts](development/soundturn.csv) test whether the opponent who fired is the one the observer turns toward, holding prior geometry fixed and including estimated sight and distance. The map-and-team first damage score worsened from 0.499729 to 0.499964 and round Brier from 0.153548 to 0.153561. Neither reassignment nor concurrent firing established a reliable advantage for the proposed timing. The replay does not record what was heard or communicated.
+
+### Four seconds of potential sight
+
+Run sightpast16.py with embreex and scikit-learn after the two-frame caches. This reconstructs nine historical half-second snapshots for every ordered player pair. The estimates incorporate static geometry, view direction, scope, active smoke and estimated flash time remaining. The last two snapshots exactly reproduce the earlier ray, viewport, smoke, flash and potential sight arrays. Objects can move or become visible between samples.

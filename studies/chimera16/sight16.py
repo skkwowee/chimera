@@ -16,9 +16,9 @@ def clear(scene, start, end):
     return t > 1
 
 
-def main():
+def main(frames=2, profile="sight"):
     d, h, _, _ = development()
-    result = np.zeros((len(d), 2, 10, 10, 4), bool)
+    result = np.zeros((len(d), frames, 10, 10, 4), bool)
     hashes = []
     for name, ix in d.groupby("map").indices.items():
         path = Path.home() / ".awpy/tris" / f"de_{name}.tri"
@@ -26,7 +26,7 @@ def main():
         assert np.isfinite(tri).all()
         scene = rtcore_scene.EmbreeScene()
         mesh = TriangleMesh(scene, tri)
-        x = h[ix, -2:]
+        x = h[ix, -frames:]
         live = x[..., 5] > 0
         r, t, i, j = np.where(live[:, :, :, None] & live[:, :, None, :] & ~np.eye(10, dtype=bool))
         start = x[r, t, i, :3].copy()
@@ -52,8 +52,8 @@ def main():
         )
         print(name, len(r), rays.mean(), flush=True)
         del mesh, scene, tri
-    np.save(OUT / "sight-local.npy", result)
-    pd.DataFrame(hashes).to_csv(OUT / "sightmesh.csv", index=False)
+    np.save(OUT / f"{profile}-local.npy", result)
+    pd.DataFrame(hashes).to_csv(OUT / f"{profile}mesh.csv", index=False)
 
 
 if __name__ == "__main__":

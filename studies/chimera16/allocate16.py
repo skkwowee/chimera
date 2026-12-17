@@ -1,5 +1,7 @@
 """Competing CT defuse flags and their incremental forecast value."""
 
+import sys
+
 import numpy as np
 import pandas as pd
 from history16 import DEST, OUT, development, folds, load_forecasts
@@ -78,7 +80,17 @@ def main():
     dev, _, _ = load_forecasts()
     n = len(dev)
     keep, live, kits, state, features = design(h)
-    t = np.load(OUT / "defusestart-local.npy")
+    sustained = "--sustained" in sys.argv
+    if sustained:
+        # Require a full second observed within the horizon. No extrapolation at the boundary.
+        flags = np.load(OUT / "defuseticks-local.npy", mmap_mode="r")
+        t = np.zeros((len(d), 5), dtype=int)
+        r = np.where(keep)[0]
+        total = np.pad(flags[r].cumsum(1, dtype=np.int16), ((0, 0), (1, 0), (0, 0)))
+        complete = total[:, 65:] - total[:, :-65] == 65
+        t[r] = np.where(complete.any(1), complete.argmax(1) + 1, 0)
+    else:
+        t = np.load(OUT / "defusestart-local.npy")
     t = np.where(t > 0, t, 999)
     first = t.min(1, keepdims=True)
     labels = np.column_stack([(t == first) & (first < 999), first == 999]).astype(float)
@@ -138,7 +150,7 @@ def main():
                 )
     result = pd.DataFrame(rows)
     print(result.to_string(index=False))
-    result.to_csv(OUT / "allocate.csv", index=False)
+    result.to_csv(OUT / ("sustained.csv" if sustained else "allocate.csv"), index=False)
 
 
 if __name__ == "__main__":

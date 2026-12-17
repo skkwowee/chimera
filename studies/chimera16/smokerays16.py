@@ -46,7 +46,8 @@ def crosses(h, centers):
 
 
 def render(rows, h, table):
-    out = np.zeros((len(rows), 2, 10, 10), np.float32)
+    frames = h.shape[1]
+    out = np.zeros((len(rows), frames, 10, 10), np.float32)
     for k, ix in rows.groupby("round").indices.items():
         start, stop = table["rounds"][k - 1]
         events = []
@@ -58,11 +59,11 @@ def render(rows, h, table):
             continue
         events.sort(reverse=True)
         now = start + rows.iloc[ix].seconds.to_numpy() * 64
-        ticks = now[:, None] - [32, 0]
+        ticks = now[:, None] - 32 * np.arange(frames - 1, -1, -1)
         assert ticks.min() >= start and ticks.max() <= stop
         active = {}
         for pos in ticks.ravel().argsort():
-            j, f = divmod(pos, 2)
+            j, f = divmod(pos, frames)
             tick = ticks[j, f]
             while events and events[-1][0] <= tick:
                 when, kind, key, xyz = events.pop()
