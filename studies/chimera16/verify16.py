@@ -15,6 +15,8 @@ def main():
     first = dev[g["quiet"]].sort_values("seconds").drop_duplicates(["series", "demo", "round"])
     groups = {"first": first, "all": dev, **{k: dev[g[k]] for k in ["stable", "quiet", "changed", "other"]}}
     active = (h[: len(dev), :, :, 5] > 0).reshape(len(dev), 17, 2, 5).sum(3)
+    present = np.load(OUT / "inventory-local.npy", mmap_mode="r")[: len(dev), -1, :, 0].any(1)
+    groups["carrying"] = dev[present & (active[:, -1, 0] >= 2) & (h[: len(dev), -1, 0, 13] == 0)]
     same = active[:, :, 0] == active[:, :, 1]
     mask = same[:, -1] & (active[:, -1, 0] < 5) & (h[: len(dev), -1, 0, 13] == 0)
     groups.update(
@@ -76,6 +78,7 @@ def main():
         ("credit", 66),
         ("second", 66),
         ("shared", 66),
+        ("equipment", 112),
         ("exact", 66),
         ("resolve", 66),
         ("chain", 66),
@@ -140,6 +143,7 @@ def main():
                 "credit",
                 "second",
                 "shared",
+                "equipment",
                 "exact",
                 "resolve",
                 "chain",

@@ -63,21 +63,32 @@ def main():
         profile = "second"
     if "--shared" in sys.argv:
         profile = "shared"
+    if "--equipment" in sys.argv:
+        profile = "equipment"
+    if "--kitvalue" in sys.argv:
+        profile = "kitvalue"
+    samples = dict(all=dev, stable=dev[g["stable"]], changed=dev[g["changed"]])
+    modes = ["person", "peer", "event", "empty"]
+    if profile == "equipment":
+        modes.append("carrier")
+        n = len(dev)
+        present = np.load(OUT / "inventory-local.npy", mmap_mode="r")[:n, -1, :, 0].any(1)
+        samples["carrying"] = dev[present & (h[:n, -1, 0, 13] == 0) & ((h[:n, -1, :5, 5] > 0).sum(1) >= 2)]
     rows = []
     for split in ["teams", "maps"]:
         parts = dict(np.load(OUT / f"rebuild-{split}-parts.npz"))
         seeds = np.load(OUT / f"{profile}-{split}-parts.npz")
         p = {"base": np.load(OUT / f"rebuild-{split}-local.npz")["mix_now"], "pool": parts["pool"]}
         pairs = []
-        for key in ["person", "peer", "event", "empty"]:
+        for key in modes:
             p[key] = seeds[key].mean(0, dtype=float)
             raw = (parts["now"] + parts["early"] + parts["tree"] + p[key]) / 4
             p["mix_" + key] = raw**0.9 / (raw**0.9 + (1 - raw) ** 0.9)
             pairs.extend([("base", "mix_" + key), ("pool", key)])
         print(split, "empty deviation", np.max(np.abs(p["empty"] - p["pool"])))
-        pairs.extend([("mix_" + k, "mix_person") for k in ("peer", "event", "empty")])
+        pairs.extend([("mix_" + k, "mix_person") for k in modes[1:]])
         np.savez(OUT / f"{profile}-{split}-local.npz", **p)
-        for sample, fdata in dict(all=dev, stable=dev[g["stable"]], changed=dev[g["changed"]]).items():
+        for sample, fdata in samples.items():
             ix = fdata.index.to_numpy()
             w = weights(fdata)
             y = fdata.win.to_numpy()
@@ -100,7 +111,9 @@ def main():
                     )
                 )
     table = pd.DataFrame(rows)
-    assert len(table) == 66 and np.isfinite(table.select_dtypes("number")).all().all()
+    assert (
+        len(table) == (112 if profile == "equipment" else 66) and np.isfinite(table.select_dtypes("number")).all().all()
+    )
     np.testing.assert_allclose(table.reference - table.brier, table.gain, atol=1e-9)
     table.to_csv(OUT / f"{profile}.csv", index=False)
     print(table[table["sample"] == "all"].round(7).to_string(index=False))

@@ -771,3 +771,13 @@ Use Chimera 15 eventclock15.py's per-demo clock tables for labels only. Check th
 [The movement test](development/escort.csv) compares the carrier's displacement two to one seconds ago with each other active player's displacement in the final second. Weight alignment, motion toward the carrier and relative closing motion by distance at the shared boundary. Pool separately for each side. [Reverse the two intervals](development/reverseescort.csv) while preserving the boundary. Both models see the original features. [Paired scores](development/escortcheck.csv) show no reliable ordering advantage on held-out maps and teams. Across the 3,801 observations with all ten active, adding these features slightly worsened winner Brier on both splits. These results do not establish who responded to whom.
 
 Run plantvalue16.py then checkplantvalue16.py with matching flags for each case. Use --later alone, --later --escort, and --later --escort --reverse. Finish with checkescort16.py.
+
+## Can the winner network use inventory directly?
+
+Run equipment16.py with and without --maps, checkadapter16.py --equipment and verify16.py. Append item counts and changes for the latest five frames. Compare refits with inventory rotated among active teammates, C4 alone rotated, C4 removed and all additions zeroed. The original inventory kit channel is always zero in this test.
+
+[Winner Brier](development/equipment.csv) was 0.152648 on teams and 0.154367 on maps and teams. Both trailed the incumbent. On the 8,224 eligible carrier windows, correctly assigning C4 improved Brier by approximately 0.000016 versus rotating C4 on each split. Both paired intervals included zero. Feeding item histories directly did not recover the gain from explicitly forecasting imminent plants.
+
+## What does the bomb zone field capture?
+
+Run zones16.py for the aligned player flag. All 391 positive player flags at the scored forecast ticks belonged to the bomb carrier. Of 365 observations before a plant in five seconds, 297 had a flagged carrier. Treat this field as a carrier signal. It cannot locate all ten players relative to a site.
