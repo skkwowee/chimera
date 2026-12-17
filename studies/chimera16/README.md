@@ -1,0 +1,37 @@
+# Chimera 16 · Connecting player actions to round wins
+
+The primary outcome is the actual round winner. The [Chimera 15 winner benchmark](../chimera15/development/scorecard.csv) is 0.152640 Brier over 12,396 development observations from 16 series. Lower is better. The five-outcome score measures a different task. Validation and independent confirmation remain closed.
+
+## What would count as evidence?
+
+* Compare the same observations with teams excluded from fitting. Repeat after excluding the evaluated map as well. Compare like splits. The incumbent is only a team-fold reference.
+* Check whether the model improves when the right history is paired with the right player. Preserve team evidence where possible. Refit the controls and test the sensitivity of a fixed model separately.
+* Distinguish the first quiet visit in each of 571 rounds from the 3,207 quiet observations weighted equally. Quiet means all ten active with no sampled health or objective change or spotted flag over the last five seconds, and a linked earlier visit.
+* Compare winner forecasts five seconds apart for the same round. The earlier score is a demanding control when the state has barely changed.
+* Report paired intervals from resampling whole series. Repeated testing on these folds limits conclusions. Predictive information cannot identify the causal effect of choosing a different action.
+
+## Persistent player history
+
+[Research on hockey](https://www.ijcai.org/Proceedings/2018/478) uses recurrent game history to estimate action value. [HLTV analysis of CS2 player impact](https://www.hltv.org/news/42763/finding-the-most-impactful-cs2-players) emphasizes round context. Our first experiment tests whether persistent personal histories help forecast a win while the current state is observed.
+
+Each available five-second interval provides 18 measurements for each of the ten anonymous player slots. These capture movement, turns, health changes, event links, observed flags, posture and changes in route distances. We follow consecutive samples within a round and retain histories of players who have already left active play. The recurrent encoder has shared parameters. Each player's history is combined with current resources, status and route distances, then pooled within teams. The model also sees current aggregate state, phase, economy and map context. Training uses three seeds and four epochs per fold.
+
+Controls replace history with zeros, use the most recent block alone, share mean histories within the team, or rotate them among the five teammates. The rotation can cross active and inactive slots. Treat it as a broad disruption of alignment. We score all visits with equal weight per series and round. We use the same weighting for each subset except the uniform quiet sample.
+
+Run from the repository root with the existing Chimera 12–15 development caches and a Python environment containing PyTorch, NumPy, pandas and scikit-learn. Local outputs stay under outputs/chimera16.
+
+    python studies/chimera16/history16.py --test --maps
+    python studies/chimera16/history16.py
+    python studies/chimera16/history16.py --maps
+    python studies/chimera16/checkhistory16.py
+
+The [history comparison](development/history.csv) scored 0.171414 on held-out teams against 0.170315 with history removed and 0.152640 for the incumbent. With maps also excluded, keeping the correct histories beat rotating them by 0.001087 in aggregate (12 of 16 series), but removing history entirely scored 0.163637 versus 0.164750 with history. A model can react to mismatched inputs even when the inputs do not improve accuracy. Keep the incumbent.
+
+## Unexpected behavior
+
+For 8,869 observations without a roster change over five seconds, estimate each player's expected behavior from their earlier resources and spacing, side, clock and team state. Ridge models train on other series in three inner groups for training features. Evaluation uses only the relevant outer training set. Feed deviations, their spread within teams and their interactions with earlier health, equipment and route distances to a regularized logistic winner model. The control reassigns deviations among currently active teammates while keeping their team totals unchanged.
+
+On team folds, [unexpected behavior](development/surprise.csv) scored 0.165118 versus 0.162681 with current state alone and 0.159645 for the incumbent. Excluding the evaluated map as well, the scores were 0.169087 versus 0.163757 for current state. On quiet windows the corresponding scores were 0.236124 and 0.225585. These additional variables hurt generalization in this specification. This does not establish that the actions lack value. Some consequences of an earlier action may already be reflected in current state.
+
+    python studies/chimera16/surprise16.py
+    python studies/chimera16/verify16.py

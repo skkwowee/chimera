@@ -1,0 +1,50 @@
+"""Cross-check aggregate win scores directly from per-seed and per-window local forecasts."""
+
+import numpy as np
+import pandas as pd
+from history16 import DEST, OUT, development, load_forecasts, windows
+
+
+def main():
+    dev, _, m = load_forecasts()
+    _, h, _, _ = development()
+    prev, g = windows(dev, h)
+    first = dev[g["quiet"]].sort_values("seconds").drop_duplicates(["series", "demo", "round"])
+    groups = {"first": first, "all": dev, **{k: dev[g[k]] for k in ["stable", "quiet", "changed", "other"]}}
+    for study, count in [("history", 63), ("surprise", 28)]:
+        report = pd.read_csv(OUT / f"{study}.csv")
+        assert len(report) == count and not report.duplicated(["sample", "split", "control"]).any()
+        for split in ["teams", "maps"]:
+            suffix = "maps" if split == "maps" else ""
+            p = {
+                "incumbent": m["candidate"]["win"][:, 1].astype(float),
+                "widepool": np.load(DEST / f"widepool{suffix}-moving.npy").mean(0),
+            }
+            if study == "history":
+                for path in OUT.glob(f"history-{split}-*.npy"):
+                    p[path.stem.split("-")[-1]] = np.load(path).mean(0)
+                p["prior"] = p["person"][prev]
+            else:
+                p.update(dict(np.load(OUT / f"surprise-{split}-local.npz")))
+            for row in report[report.split == split].itertuples():
+                frame = groups[row.sample]
+                ix = dev.index.get_indexer(frame.index)
+                assert (ix >= 0).all() and len(ix) == row.windows
+                scores = []
+                for mode in [row.control, row.recipe]:
+                    v = p[mode][ix]
+                    assert v.min() >= 0 and v.max() <= 1
+                    error = frame.assign(loss=(v - frame.win.to_numpy()) ** 2)
+                    if row.sample == "quiet":
+                        scores.append(error.loss.mean())
+                    else:
+                        scores.append(
+                            error.groupby(["series", "demo", "round"]).loss.mean().groupby(level=0).mean().mean()
+                        )
+                np.testing.assert_allclose(scores, [row.reference, row.brier], atol=1e-9)
+                np.testing.assert_allclose(scores[0] - scores[1], row.gain, atol=1e-9)
+        print("Verified", study, len(report))
+
+
+if __name__ == "__main__":
+    main()
