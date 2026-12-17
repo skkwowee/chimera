@@ -473,3 +473,11 @@ Use the [recorded cross-team damage links](../chimera15/contact15.py) in half-se
 [Ensemble Brier](development/chain.csv) was 0.152644 on teams and 0.154256 on maps. Correct ownership of the ordered features beat teammate rotation by 0.000019 on maps but was effectively tied on teams. Relative to keeping only basic counts and distinct partners, gains were 0.000005 and 0.000004 with both intervals spanning zero. No reliable improvement over the incumbent.
 
 Run chain16.py with --test --maps, then without flags and with --maps. Run checkadapter16.py --chain and verify16.py.
+
+## Forecast revisions around teammate follow-ups
+
+Inspired by [Xenopoulos, Doraiswamy and Silva](https://doi.org/10.1109/BigData50022.2020.9378154), compare the reconstructed ensemble forecast with its prediction five seconds earlier. Flag a follow-up when a player damages an opponent who damaged a teammate within the preceding four half-second bins, both within the interval. Record local anonymous incoming, outgoing and follow-up counts for every slot alongside the shared forecast revision.
+
+[Of 728 follow-up windows](development/revise.csv), 696 also had roster changes. In those 696, updating the forecast improved Brier by 0.0560 on teams and 0.0536 on maps. For 2,051 other damage windows with roster changes, the gains were 0.0528 and 0.0537. These groups have different initial uncertainty. The forecast responds to the entire state, so no individual receives credit for that revision. The 32 stable follow-up windows and two changed windows without recorded cross-team damage lacked coverage across all 16 series and are omitted from the interval table.
+
+Run revise16.py after checkrebuild16.py to generate the aggregate report and local window summaries.
