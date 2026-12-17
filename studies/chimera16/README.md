@@ -549,3 +549,11 @@ Use the predicted damage probability for each active opponent pair to weight a l
 [Winner Brier](development/flow.csv) worsened from 0.154289 to 0.154496 on maps and from 0.152640 to 0.152675 on teams. The differences from the redistributed control were under 0.000003 on each split. This approach failed to convert the pairing signal into a better winner forecast. Keep the incumbent.
 
 After the spatial study, run edge16.py --flow with and without --maps, checkadapter16.py --flow and verify16.py.
+
+## Forecast damage after a recent hit
+
+For each live opposing pair A and B, forecast whether A will damage B over the next linked five seconds. Group pairs by the previous two seconds. B damaged A, B damaged a teammate of A but spared A, or B damaged neither. The first group includes mixed cases. Each group gets its own window and round weights. The sequence alone cannot establish intent or causation.
+
+[Map transfer](development/spatialreply.csv) showed the largest absolute geometry gain for damage returned to a recent attacker, reducing Brier from 0.150217 to 0.138015. After a teammate alone was hit, Brier fell from 0.076050 to 0.069267. The model still underpredicted this second outcome at 6.90% against 9.32% observed. Both gains repeated with teams excluded. These estimates condition on an available future visit.
+
+Run retaliation16.py after the spatial study.
