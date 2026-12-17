@@ -54,6 +54,7 @@ def main():
         ("wave", 73),
         ("collective", 73),
         ("rebuild", 72),
+        ("ablate", 54),
         ("transfer", 42),
         ("scale", 54),
         ("habitcheck", 270),
@@ -90,6 +91,7 @@ def main():
                 "combine",
                 "smooth",
                 "rebuild",
+                "ablate",
                 "transfer",
             ):
                 for path in OUT.glob(f"{study}-{split}-*.npy"):

@@ -383,3 +383,11 @@ Freeze each fitted snapshot model with response features. Exchange only the two 
 Across 55,691 [eligible exchanges](development/interpret.csv) in 5,020 windows, the average absolute change in round-win probability was only 0.0070 percentage points on teams and 0.0074 on maps. The three training seeds agreed on the direction in 29.8% and 28.3% of exchanges. Correct assignment showed no overall Brier advantage. This branch does not support reliable player credit.
 
 Run interpret16.py with --test --maps, then without flags and with --maps after rebuild16.py and checkrebuild16.py. Run checkinterpret16.py to verify the unchanged predictions and produce anonymous local tables for each split. For each eligible window and slot they show the largest observed exchange by absolute effect, its partner, both probabilities, sign agreement and average absolute effect across eligible partners. Selecting the largest effect exaggerates typical sensitivity. Swaps are artificial input tests, not simulated plays or additive contributions.
+
+## Which parts of the incumbent transfer?
+
+[Leave one component out](development/ablate.csv) while keeping the same 0.9 probability power. Removing noMapPool worsened Brier by 0.000669 on teams and 0.001141 on maps. Both paired intervals exclude zero. Removing earlyFull improved both point estimates, but neither interval excludes zero. Calibrated noMapPool alone reached 0.153403 on maps, with slightly higher calibration error than the four-component pool.
+
+On the reconstructed pool, first shrink reduced preplant ties halfway to 50%, then smooth recursively when health and plant state stay unchanged. This scored 0.152340 on teams and 0.153987 on maps. Calibration error dropped from 0.017440 to 0.015077 and from 0.023957 to 0.018601. Only seven and eight series improved respectively. These development results support investigating the noMapPool branch further. They do not establish a new winner.
+
+Run ablate16.py after checkrebuild16.py, then verify16.py.
