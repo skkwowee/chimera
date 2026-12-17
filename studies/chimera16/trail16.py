@@ -56,7 +56,7 @@ def run(test, maps, profile="trail", groups=None):
     acts = np.concatenate([np.load(p / "behavior.npy") for p in [ROOT, ROOT / "extra"]])
     c, x, alive = coordinate14.no_map(d.assign(win=-1), h, r, device)
     assert x.shape[-1] >= 22
-    if profile == "bind":
+    if profile in ("bind", "replica"):
         assert x.shape[-1] == 76
     if groups is None:
         groups = {k: channels(v) for k, v in GROUPS.items()}
@@ -77,7 +77,8 @@ def run(test, maps, profile="trail", groups=None):
         targets = joint14.training_targets(train, labels, actions, device)
         a, b = [torch.tensor(ix.copy(), device=device) for ix in (tr, te)]
         assert all((v[b] < 0).all() for v in targets[:3])
-        for s, seed in enumerate(joint14.SEEDS):
+        seeds = (1714, 1814, 1914) if profile == "replica" else joint14.SEEDS
+        for s, seed in enumerate(seeds):
             saved = []
 
             def factory(*args, saved=saved, **kwargs):
@@ -97,12 +98,12 @@ def run(test, maps, profile="trail", groups=None):
             )[-1, :, 0]
             assert not saved[0].training
             fitted[s, te] = p
-            if profile == "bind":
+            if profile in ("bind", "replica"):
                 torch.set_float32_matmul_precision("highest")
             v = np.concatenate([probe(saved[0], c, x[:, -5:], alive, a, ix, groups) for ix in b.split(512)])
             torch.set_float32_matmul_precision("high")
             for g, cols in enumerate(groups.values()):
-                np.testing.assert_allclose(v[:, g, 0], p, atol=0.002 if profile == "bind" else 1e-6)
+                np.testing.assert_allclose(v[:, g, 0], p, atol=0.002 if profile in ("bind", "replica") else 1e-6)
                 for k, (i, j) in enumerate(PAIRS):
                     same = (extra[te, :, i][:, :, cols] == extra[te, :, j][:, :, cols]).all((1, 2))
                     np.testing.assert_allclose(v[same, g, 0], v[same, g, k + 1], atol=1e-6)
@@ -119,7 +120,11 @@ def run(test, maps, profile="trail", groups=None):
                 return
         print(fold, name, len(te), flush=True)
     assert np.isfinite(results).all()
-    np.testing.assert_allclose(fitted.mean(0), ref, atol=1e-6)
+    if profile == "replica":
+        assert set(seeds).isdisjoint(joint14.SEEDS)
+        np.save(OUT / f"replica-{split}-fitted.npy", fitted)
+    else:
+        np.testing.assert_allclose(fitted.mean(0), ref, atol=1e-6)
     print("Maximum inference precision shift", abs(results[:, :, 0, 0] - fitted).max())
     np.save(OUT / f"{profile}-{split}-local.npy", results)
 

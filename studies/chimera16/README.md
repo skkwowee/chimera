@@ -425,3 +425,11 @@ Exchange five frames of individual health and health changes, or armor, equipmen
 [Correct economy assignment](development/bind.csv) improved Brier by about 0.000002 on both splits, with paired intervals above zero. The three seeds agreed on direction in only 33% of exchanges. Health alone and the combined block showed no clear improvement overall. The tiny economy result needs an independent seed check given the number of comparisons.
 
 Run bind16.py with --test --maps, then without flags and with --maps. Run checkbind16.py after rebuilding the pool.
+
+## Does the defender health signal survive retraining?
+
+Refit noMapPool with three new seeds, retaining the other ensemble components. [Fresh exchanges](development/replica.csv) weaken the economy result to intervals spanning zero. For defenders, correct health assignment improved Brier over exchanges by 0.000051 on teams and 0.000042 on maps. [Before the plant](development/phasebind.csv) the contributions were 0.000056 and 0.000047, using the original eligible-window weights. After the plant both contributions were slightly negative.
+
+[Direction agreement between the two three-seed averages](development/persistence.csv) reached 97.9% for 1,307 defender health exchanges on teams and 95.8% for 1,059 on maps when the original absolute shift was at least 0.1 percentage points. At a lower threshold of 0.01 percentage points, agreement fell to 77.0% and 72.6%. These are selected model sensitivities. The same development games were reused, the subgroup was identified after inspecting results, and the exchanges do not estimate causal player impact.
+
+Run replica16.py with --test --maps, then without flags and with --maps. Run checkreplica16.py and phasebind16.py after the original resource audit.

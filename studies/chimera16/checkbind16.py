@@ -14,7 +14,7 @@ from firstweight15 import interval
 from swing15 import weights
 
 
-def main():
+def main(profile="bind"):
     torch.set_num_threads(2)
     dev, _, _ = load_forecasts()
     d, h, r, _ = development()
@@ -25,11 +25,15 @@ def main():
     i, j = np.array(PAIRS).T
     rows = []
     for split in ["teams", "maps"]:
-        bank = np.load(OUT / f"bind-{split}-local.npy")
+        bank = np.load(OUT / f"{profile}-{split}-local.npy")
         assert bank.shape == (3, n, 5, 21)
         parts = np.load(OUT / f"rebuild-{split}-parts.npz")
         others = parts["tree"] + parts["now"] + parts["early"]
         ref = np.load(OUT / f"rebuild-{split}-local.npz")["mix_now"]
+        if profile == "replica":
+            fitted = np.load(OUT / f"replica-{split}-fitted.npy")
+            np.testing.assert_allclose(bank[:, :, 0, 0], fitted, atol=0.002)
+            ref = scale((fitted.mean(0) + others) / 4)
         np.testing.assert_allclose(bank[:, :, 2], bank[:, :, 3], atol=2e-6, rtol=0)
         np.testing.assert_allclose(
             bank[:, :, 4], np.broadcast_to(bank[:, :, 4, :1], bank[:, :, 4].shape), atol=2e-6, rtol=0
@@ -66,7 +70,7 @@ def main():
                 )
     table = pd.DataFrame(rows)
     assert len(table) == 18 and np.isfinite(table.select_dtypes("number")).all().all()
-    table.to_csv(OUT / "bind.csv", index=False)
+    table.to_csv(OUT / f"{profile}.csv", index=False)
     print(table[table.side == "both"].to_string(index=False))
 
 
