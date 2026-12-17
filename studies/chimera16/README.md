@@ -365,3 +365,13 @@ Following [Ibrahim et al. on group activity recognition](https://openaccess.thec
 [Win Brier](development/collective.csv) improved from 0.157104 to 0.157001 on teams and from 0.158130 to 0.158057 on maps. Both intervals span zero. Rotating responses among active teammates scored better on both splits. Keeping response order instead of just cue timing improved [turn and health-loss forecasts](development/collectiveevents.csv) on both splits, with no convincing gain for the winner.
 
 Run collective16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --collective and verify16.py.
+
+## Rebuild the incumbent and test it on unseen maps
+
+Reconstruct the [original pool](../chimera14/development/pool18.json) from three neural components and a synchrony tree, averaging equally before raising both class probabilities to power 0.9 and normalizing. Mask test labels for every fit. Maximum absolute error against archived team predictions was below 0.000000011.
+
+[Reconstructed winner Brier](development/rebuild.csv) was 0.152640 on teams and 0.154289 on maps. On maps this improves on the previous widepool reference of 0.156737 in 10 of 16 series, with a paired gain interval of −0.000214 to 0.005405. Calibration error fell from 0.027143 to 0.023957. The individual noMapPool component scored 0.154030 on maps, with worse calibration. Use the reconstructed pool as a stronger development comparison.
+
+Appending per-player five-second means of damage-response features to the snapshot component worsened pooled Brier to 0.152832 and 0.154493. The matched-width zero-input control was similar. The new inputs also change initialization, complicating comparison with the original model.
+
+Run rebuild16.py with --test --maps, then without flags and with --maps. Run checkrebuild16.py and verify16.py.
