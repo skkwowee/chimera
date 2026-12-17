@@ -71,7 +71,11 @@ def main():
         profile = "ring"
     if "--converge" in sys.argv:
         profile = "converge"
+    if "--withdraw" in sys.argv:
+        profile = "withdraw"
     samples = dict(all=dev, stable=dev[g["stable"]], changed=dev[g["changed"]])
+    if profile in ("converge", "withdraw"):
+        samples["postplant"] = dev[h[: len(dev), -1, 0, 13] > 0]
     modes = ["person", "peer", "event", "empty"]
     if profile == "equipment":
         modes.append("carrier")
@@ -116,7 +120,8 @@ def main():
                 )
     table = pd.DataFrame(rows)
     assert (
-        len(table) == (112 if profile == "equipment" else 66) and np.isfinite(table.select_dtypes("number")).all().all()
+        len(table) == ({"equipment": 112, "converge": 88, "withdraw": 88}.get(profile, 66))
+        and np.isfinite(table.select_dtypes("number")).all().all()
     )
     np.testing.assert_allclose(table.reference - table.brier, table.gain, atol=1e-9)
     table.to_csv(OUT / f"{profile}.csv", index=False)

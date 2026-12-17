@@ -16,6 +16,7 @@ def main():
     groups = {"first": first, "all": dev, **{k: dev[g[k]] for k in ["stable", "quiet", "changed", "other"]}}
     active = (h[: len(dev), :, :, 5] > 0).reshape(len(dev), 17, 2, 5).sum(3)
     present = np.load(OUT / "inventory-local.npy", mmap_mode="r")[: len(dev), -1, :, 0].any(1)
+    groups["postplant"] = dev[h[: len(dev), -1, 0, 13] > 0]
     groups["carrying"] = dev[present & (active[:, -1, 0] >= 2) & (h[: len(dev), -1, 0, 13] == 0)]
     same = active[:, :, 0] == active[:, :, 1]
     mask = same[:, -1] & (active[:, -1, 0] < 5) & (h[: len(dev), -1, 0, 13] == 0)
@@ -81,6 +82,7 @@ def main():
         ("equipment", 112),
         ("kitvalue", 66),
         ("ring", 66),
+        ("converge", 88),
         ("exact", 66),
         ("resolve", 66),
         ("chain", 66),
@@ -148,6 +150,7 @@ def main():
                 "equipment",
                 "kitvalue",
                 "ring",
+                "converge",
                 "exact",
                 "resolve",
                 "chain",
