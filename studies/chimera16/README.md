@@ -557,3 +557,11 @@ For each live opposing pair A and B, forecast whether A will damage B over the n
 [Map transfer](development/spatialreply.csv) showed the largest absolute geometry gain for damage returned to a recent attacker, reducing Brier from 0.150217 to 0.138015. After a teammate alone was hit, Brier fell from 0.076050 to 0.069267. The model still underpredicted this second outcome at 6.90% against 9.32% observed. Both gains repeated with teams excluded. These estimates condition on an available future visit.
 
 Run retaliation16.py after the spatial study.
+
+## Does recent pair geometry help beyond the current view?
+
+Hold the individual movement histories fixed. In the auxiliary pair head, compare three ordered snapshots with replacing the two older views by their average or repeating the current view three times. Averaging removes both order and variation. Repetition changes how much input capacity represents the current view.
+
+[Ordered geometry](development/chronologyevents.csv) beat averaging by 0.000016 Brier on each split, but using only the current view did better than either. On maps the current view reduced Brier from 0.027678 to 0.027553, despite a slight dip in recipient ranking from 85.3% to 85.1%. [After a recent hit](development/chronologyreply.csv) the current view also scored better on both splits, including a drop from 0.138015 to 0.134022 for returning damage on maps. [Winner scores](development/chronology.csv) were effectively unchanged. This test leaves the player history encoder intact.
+
+After the spatial runs, run edge16.py --chronology with and without --maps. Use --chronology with checkadapter16.py, checkedge16.py and retaliation16.py, then run verify16.py.

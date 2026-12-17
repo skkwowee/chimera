@@ -114,9 +114,12 @@ class Spatial(joint14.Joint):
         return torch.cat([logits[:, :1] + swing[:, None], logits[:, 1:]], 1), aux
 
 
-def run(test, maps, spatial=False, flow=False):
-    spatial = spatial or flow
+def run(test, maps, spatial=False, flow=False, chronology=False):
+    assert not (flow and chronology)
+    spatial = spatial or flow or chronology
     profile = "flow" if flow else ("spatial" if spatial else "edge")
+    if chronology:
+        profile = "chronology"
     split = "maps" if maps else "teams"
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
@@ -146,13 +149,22 @@ def run(test, maps, spatial=False, flow=False):
         c, x, alive = inputs
         ids = torch.arange(len(d), device=device, dtype=x.dtype)[:, None, None, None].expand_as(x[..., :1])
         inputs = c, torch.cat([x, ids], -1), alive
+        reuse = [("empty", "empty"), ("event", "person")]
+        if chronology:
+            # Keep the present fixed. Collapse older frames to their mean or replace both by the present.
+            now, half, earlier = lookups["person"].chunk(3, -1)
+            past = (half + earlier) / 2
+            lookups["peer"] = torch.cat([now, past, past], -1)
+            lookups["event"] = torch.cat([now, now, now], -1)
+            lookups["empty"] = lookups["person"]
+            reuse = [("empty", "empty"), ("person", "person")]
         if not test:
-            for k, src in [("empty", "empty"), ("event", "person")]:
+            for k, src in reuse:
                 del modes[k]
                 for suf, bank in [("parts", result), ("events", forecasts)]:
-                    prior = "spatial" if flow else "edge"
+                    prior = "spatial" if flow or chronology else "edge"
                     bank[k] = np.load(OUT / f"{prior}-{split}-{suf}.npz")[src]
-        else:
+        elif not chronology:
             lookups["empty"] = lookups["event"] = lookups["person"]
     for fold, name, tr, te in folds(d, maps):
         assert np.isin(nxt[tr], np.r_[tr, -1]).all()
@@ -184,7 +196,7 @@ def run(test, maps, spatial=False, flow=False):
                     **args,
                     model_factory=partial(
                         factory,
-                        additive=k == "event",
+                        additive=k == "event" and not chronology,
                         lookup=lookups.get(k),
                         flow=k if flow and k in ("person", "peer") else None,
                     ),
@@ -208,4 +220,10 @@ def run(test, maps, spatial=False, flow=False):
 
 
 if __name__ == "__main__":
-    run("--test" in sys.argv, "--maps" in sys.argv, "--spatial" in sys.argv, "--flow" in sys.argv)
+    run(
+        "--test" in sys.argv,
+        "--maps" in sys.argv,
+        "--spatial" in sys.argv,
+        "--flow" in sys.argv,
+        "--chronology" in sys.argv,
+    )

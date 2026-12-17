@@ -37,6 +37,8 @@ def rank(p, y):
 
 def main():
     profile = "spatial" if "--spatial" in sys.argv else "edge"
+    if "--chronology" in sys.argv:
+        profile = "chronology"
     dev, _, _ = load_forecasts()
     d, h, _, _ = development()
     nxt, truth = outcomes(d, h)
@@ -66,6 +68,8 @@ def main():
             uniform=(p * mask).sum(2, keepdims=True) / mask.sum(2, keepdims=True).clip(min=1) * mask,
             independent=independent(p, mask),
         ).items():
+            if profile == "chronology":
+                control = {"refit": "mean_past", "additive": "current"}.get(control, control)
             prior = mean((q - y) ** 2)
             ref, _ = rank(q, y)
             rows.append(

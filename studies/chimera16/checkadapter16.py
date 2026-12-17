@@ -29,6 +29,8 @@ def main():
         profile = "spatial"
     if "--flow" in sys.argv:
         profile = "flow"
+    if "--chronology" in sys.argv:
+        profile = "chronology"
     rows = []
     for split in ["teams", "maps"]:
         parts = dict(np.load(OUT / f"rebuild-{split}-parts.npz"))
