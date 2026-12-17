@@ -17,6 +17,8 @@ def main():
     _, h, _, _ = development()
     _, g = windows(dev, h)
     profile = "chain" if "--chain" in sys.argv else ("relief" if "--relief" in sys.argv else "adapter")
+    if "--anticipate" in sys.argv:
+        profile = "anticipate"
     if "--resolve" in sys.argv:
         profile = "resolve"
     rows = []

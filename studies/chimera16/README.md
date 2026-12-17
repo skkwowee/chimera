@@ -489,3 +489,11 @@ For each player, count distinct opponents involved in incoming, outgoing and rec
 [Ensemble Brier](development/resolve.csv) was 0.152650 on teams and 0.154284 on maps. Keeping incoming and outgoing activity counts without reciprocal and follow-up links scored 0.152642 and 0.154283. Reassigning the richer counts among teammates also scored slightly better on both splits. No clear gain from adding these features.
 
 Run resolve16.py with --test --maps, then without flags and with --maps. Run checkadapter16.py --resolve and verify16.py.
+
+## Anticipate the next five seconds of player interactions
+
+Add six training targets to noMapPool while keeping its original inputs. For currently active players with a linked observation five seconds later, forecast outgoing damage, incoming damage, following up for a teammate, receiving such a follow-up, returning damage and sharing a target with a teammate. Require strictly later half-second bins within the interval, with a two-second limit for teammate follow-ups. Missing follow-up windows are masked. These forecasts are conditional on continued observation.
+
+[Player forecasts](development/anticipateevents.csv) beat rotating the fitted probabilities for all six outcomes on both splits. Against retraining on rotated labels, outgoing and incoming damage improved in all 16 series on each split. The rarer follow-up and shared-target outcomes worsened. For example, on maps predicted follow-up frequency was 2.17% against 1.43% observed. [Winner Brier](development/anticipate.csv) reached 0.152681 on teams and 0.154230 on maps. Neither comparison with the incumbent was conclusive.
+
+Run anticipate16.py with --test --maps, then without flags and with --maps. Run checkadapter16.py --anticipate, checkanticipate16.py and verify16.py. Anonymous per-slot forecasts remain local.
