@@ -323,3 +323,11 @@ For each of 90 possible ordered pairs, multiply the first player's movement, tur
 [Win Brier](development/relay.csv) was 0.156936 on teams and 0.158025 on maps. Dropping the products scored 0.156915 and 0.158006. Correct source assignments beat exchange in just three and five of 16 series respectively. [Turn Brier](development/relayevents.csv) improved by 0.000018 and 0.000014 against exchange. The model may lose information by averaging over many irrelevant pairs.
 
 Run relay16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --relay and verify16.py.
+
+## Separate the damage event from the response
+
+Keep the selected event fixed at every half-second. Compare the player's approach, facing and distance at step end against static starting geometry, motion over the preceding step or event descriptors alone. The preceding step can itself follow the damage. This comparison tests response timing, without identifying the moment of awareness.
+
+The original [win scores](development/onset.csv) reproduced byte-for-byte at the prediction level. Compared with static geometry, [movement Brier](development/onsetevents.csv) improved by 0.000481 on teams and 0.000360 on maps. Win Brier improved by 0.000014 and 0.000033, but using the preceding step came within 0.000002 on both splits. The timing evidence is too weak to conclude that immediate reactions explain the gain.
+
+Run onset16.py with --test --maps, then without flags and with --maps. Run checkadditive16.py --onset and verify16.py.

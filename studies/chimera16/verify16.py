@@ -48,6 +48,7 @@ def main():
         ("kinetic", 73),
         ("response", 73),
         ("relay", 73),
+        ("onset", 73),
         ("scale", 54),
         ("habitcheck", 270),
         ("content", 120),

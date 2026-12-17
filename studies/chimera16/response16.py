@@ -12,7 +12,8 @@ PROFILE = "response"
 MODES = ("person", "peer", "ally", "enemy", "current", "winner")
 
 
-def response(h):
+def response(h, phase="after"):
+    assert phase in ("after", "static", "previous")
     n = len(h)
     x = np.zeros((n, 10, 10, 15), np.float32)
     loss = h[:, :-1, :, 5] - h[:, 1:, :, 5]
@@ -21,7 +22,10 @@ def response(h):
     rows = np.arange(n)[:, None]
     for i in range(6, 16):
         start = h[:, i, :, :3]
-        end = h[:, i + 1, :, :3]
+        # Select the same event for each control. Change only the receiver measurement.
+        stop = i + int(phase == "after")
+        end = h[:, stop, :, :3]
+        origin = h[:, i - 1, :, :3] if phase == "previous" else start
         active = (h[:, i + 1, :, 5] > 0) & (h[:, i, :, 5] > 0)
         x[:, :, i - 6, 14] = active
         # Most recent damage to each other player in the preceding three seconds.
@@ -37,7 +41,7 @@ def response(h):
             target = site[rows, j]
             away = target - end
             d = np.linalg.norm(away, axis=-1)
-            a = np.deg2rad(h[:, i + 1, :, 3])
+            a = np.deg2rad(h[:, stop, :, 3])
             facing = (away[:, :, 0] * np.cos(a) + away[:, :, 1] * np.sin(a)) / np.maximum(
                 1, np.linalg.norm(away[:, :, :2], axis=-1)
             )
@@ -48,7 +52,7 @@ def response(h):
                     loss[rows, t, j] / 100,
                     h[rows, t + 1, j, 5] <= 0,
                     np.exp(-d / 600),
-                    (before[rows, ids, j] - d) / 100,
+                    (np.linalg.norm(target - origin, axis=-1) - d) / 100,
                     facing,
                 ],
                 2,
