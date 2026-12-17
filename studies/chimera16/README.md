@@ -513,3 +513,13 @@ Train each rarer outcome only on training examples with the corresponding damage
 [All six player Brier scores](development/conditionalevents.csv) improved against direct training on both splits. Follow-up Brier improved in all 16 series on each split. On maps predicted frequency moved from 2.17% to 1.52% against 1.43% observed. [Within-team ranking](development/conditionalownership.csv) reached 80.0% on maps for incoming damage and 75.1% for outgoing damage. The same team mean still scored better than individual probabilities for follow-ups and shared targets. [Winner Brier](development/conditional.csv) was 0.152718 on teams and 0.154232 on maps, with no clear improvement over the incumbent.
 
 After direct training, run anticipate16.py with --conditional on both splits. Run checkadapter16.py, checkanticipate16.py and ownership16.py each with --conditional, then verify16.py.
+
+## Does the identity of the opponent matter?
+
+For each active player, forecast damage to each live opponent over the next linked five seconds. Add a sender score, recipient score and learned dot product to an auxiliary head. Train controls with rotated targets, additive scores only and no extra loss. Future links supply training labels and restrict event scoring. Winner scoring still includes all windows.
+
+[Directed damage](development/edgeevents.csv) covers 394,708 candidate pairs. In 3,827 eligible windows, compare a damaged opponent with an undamaged one for the same sender, averaging comparisons within each window. Ranking accuracy reached 77.6% on teams and 77.2% on maps. Redistributing forecasts independently while preserving both sender and recipient expected counts within each direction reached 77.4% and 77.3%. Brier gains over that control were just 0.000006 and 0.000002, with both intervals spanning zero. Most of the apparent discrimination survives removing specific pair preferences.
+
+[Winner Brier](development/edge.csv) reached 0.152645 on teams and 0.154247 on maps. The small map gain did not repeat on teams. Intervals are exploratory after repeated development comparisons.
+
+Run edge16.py with and without --maps, checkadapter16.py --edge, checkedge16.py and verify16.py.

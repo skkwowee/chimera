@@ -23,6 +23,8 @@ def main():
         profile = "resolve"
     if "--conditional" in sys.argv:
         profile = "conditional"
+    if "--edge" in sys.argv:
+        profile = "edge"
     rows = []
     for split in ["teams", "maps"]:
         parts = dict(np.load(OUT / f"rebuild-{split}-parts.npz"))
