@@ -75,13 +75,22 @@ def observations(h, links):
     return pd.concat(rows, ignore_index=True)
 
 
+def devlinks(dev):
+    names = dev.series.astype(str) + "/" + dev.demo
+    s = np.zeros((len(dev), 17, 10, 10), bool)
+    for name, ix in dev.groupby(names).indices.items():
+        file = OUT / "spots_cache" / (name.replace("/", "_") + ".npy")
+        s[ix] = np.load(file)
+    return s
+
+
 def main():
     dev, _, _ = load_forecasts()
     _, h, _, _ = development()
     n = len(dev)
     spot = "--spot" in sys.argv
     if spot:
-        links = np.load(OUT / "spots-local.npy", mmap_mode="r")[:n]
+        links = devlinks(dev)
     else:
         links = np.zeros((n, 17, 10, 10), bool)
         links[:, 1:] = np.load(DEST / "contact_local.npy", mmap_mode="r")[:n] > 0

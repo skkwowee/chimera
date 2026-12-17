@@ -1,8 +1,10 @@
 """Test whether the orientation contrast survives pretrend and concurrent-contact controls."""
 
+import sys
+
 import numpy as np
 import pandas as pd
-from cuecheck16 import observations
+from cuecheck16 import devlinks, observations
 from history16 import DEST, OUT, development, load_forecasts
 
 # isort: split
@@ -16,6 +18,9 @@ def main():
     n = len(dev)
     links = np.zeros((n, 17, 10, 10), bool)
     links[:, 1:] = np.load(DEST / "contact_local.npy", mmap_mode="r")[:n] > 0
+    spot = "--spot" in sys.argv
+    if spot:
+        links = devlinks(dev)
     z = observations(h[:n], links)
     rows = []
     for role, g in z.groupby("role"):
@@ -38,7 +43,7 @@ def main():
                 )
     t = pd.DataFrame(rows)
     print(t.round(6).to_string(index=False))
-    t.to_csv(OUT / "cuestrict.csv", index=False)
+    t.to_csv(OUT / ("spotstrict.csv" if spot else "cuestrict.csv"), index=False)
 
 
 if __name__ == "__main__":
