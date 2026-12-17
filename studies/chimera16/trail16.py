@@ -24,7 +24,7 @@ def channels(cols):
 
 
 @torch.no_grad()
-def probe(model, c, x, live, a, b, groups):
+def probe(model, c, x, live, a, b, groups, update=None):
     mean, sd = joint14.scale(c, a)
     ctx = ((c[b] - mean) / sd).clamp(-6, 6)
     z = x[b]
@@ -35,19 +35,21 @@ def probe(model, c, x, live, a, b, groups):
 
     original = predict(z)
     result = []
-    for indices in groups.values():
+    for name, indices in groups.items():
         values = [original]
         for i, j in PAIRS:
             ok = mask[:, i] & mask[:, j]
             v = z.clone()
             v[:, :, i, indices] = z[:, :, j, indices]
             v[:, :, j, indices] = z[:, :, i, indices]
+            if update is not None:
+                update(name, z, v, i, j)
             values.append(torch.where(ok, predict(v), original))
         result.append(torch.stack(values, 1))
     return torch.stack(result, 1).cpu().numpy()
 
 
-def run(test, maps, profile="trail", groups=None):
+def run(test, maps, profile="trail", groups=None, update=None):
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     device = "cpu" if test else "cuda"
@@ -56,7 +58,7 @@ def run(test, maps, profile="trail", groups=None):
     acts = np.concatenate([np.load(p / "behavior.npy") for p in [ROOT, ROOT / "extra"]])
     c, x, alive = coordinate14.no_map(d.assign(win=-1), h, r, device)
     assert x.shape[-1] >= 22
-    if profile in ("bind", "replica"):
+    if profile in ("bind", "replica", "linkedhp"):
         assert x.shape[-1] == 76
     if groups is None:
         groups = {k: channels(v) for k, v in GROUPS.items()}
@@ -98,12 +100,14 @@ def run(test, maps, profile="trail", groups=None):
             )[-1, :, 0]
             assert not saved[0].training
             fitted[s, te] = p
-            if profile in ("bind", "replica"):
+            if profile in ("bind", "replica", "linkedhp"):
                 torch.set_float32_matmul_precision("highest")
-            v = np.concatenate([probe(saved[0], c, x[:, -5:], alive, a, ix, groups) for ix in b.split(512)])
+            v = np.concatenate([probe(saved[0], c, x[:, -5:], alive, a, ix, groups, update) for ix in b.split(512)])
             torch.set_float32_matmul_precision("high")
             for g, cols in enumerate(groups.values()):
-                np.testing.assert_allclose(v[:, g, 0], p, atol=0.002 if profile in ("bind", "replica") else 1e-6)
+                np.testing.assert_allclose(
+                    v[:, g, 0], p, atol=0.002 if profile in ("bind", "replica", "linkedhp") else 1e-6
+                )
                 for k, (i, j) in enumerate(PAIRS):
                     same = (extra[te, :, i][:, :, cols] == extra[te, :, j][:, :, cols]).all((1, 2))
                     np.testing.assert_allclose(v[same, g, 0], v[same, g, k + 1], atol=1e-6)

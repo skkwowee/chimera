@@ -433,3 +433,11 @@ Refit noMapPool with three new seeds, retaining the other ensemble components. [
 [Direction agreement between the two three-seed averages](development/persistence.csv) reached 97.9% for 1,307 defender health exchanges on teams and 95.8% for 1,059 on maps when the original absolute shift was at least 0.1 percentage points. At a lower threshold of 0.01 percentage points, agreement fell to 77.0% and 72.6%. These are selected model sensitivities. The same development games were reused, the subgroup was identified after inspecting results, and the exchanges do not estimate causal player impact.
 
 Run replica16.py with --test --maps, then without flags and with --maps. Run checkreplica16.py and phasebind16.py after the original resource audit.
+
+## Is the defender signal carried by current health or health changes?
+
+Recompute the distance-weighted health and health-change summaries of all ten players in noMapPool when exchanging two active teammates' health histories. Verify the update against full recomputation on synthetic inputs. The other three ensemble components stay fixed. Compare all interventions on the same eligible pairs, preserving the original phase weights.
+
+[Before the plant](development/linkedhp.csv), matching defender health to its original player retained a Brier benefit of 0.000065 on teams and 0.000044 on maps after updating neighbors. The paired intervals exclude zero on both splits. Exchanging just health-change features reproduced nearly the entire original benefit. Exchanging only health levels or only neighbors' summaries showed little effect. These isolated feature exchanges can contradict other inputs. The result concerns prediction sensitivity in a selected subgroup.
+
+Run linkedhp16.py with --test --maps, then without flags and with --maps. Run checklinkedhp16.py after phasebind16.py.
