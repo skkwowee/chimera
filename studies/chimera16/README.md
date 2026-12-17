@@ -505,3 +505,11 @@ Run anticipate16.py with --test --maps, then without flags and with --maps. Run 
 On teams and maps, the model ranked the teammate who would take damage higher 79.6% and 79.0% of the time. For dealing damage the rates were 74.7% and 74.0%. Both tasks beat the team mean on Brier in every series. For following up, rankings reached only 59.9% and 59.5%, and probability estimates were worse than the team mean in all 16 series on each split. These rates apply to linked five-second observations and do not measure round-win accuracy.
 
 Run ownership16.py after anticipate16.py.
+
+## Forecast interactions conditional on damage
+
+Train each rarer outcome only on training examples with the corresponding damage event. At inference multiply the predicted conditional probability by the predicted chance of outgoing damage, or incoming damage for follow-up recipients. Only predicted probabilities enter this multiplication.
+
+[All six player Brier scores](development/conditionalevents.csv) improved against direct training on both splits. Follow-up Brier improved in all 16 series on each split. On maps predicted frequency moved from 2.17% to 1.52% against 1.43% observed. [Within-team ranking](development/conditionalownership.csv) reached 80.0% on maps for incoming damage and 75.1% for outgoing damage. The same team mean still scored better than individual probabilities for follow-ups and shared targets. [Winner Brier](development/conditional.csv) was 0.152718 on teams and 0.154232 on maps, with no clear improvement over the incumbent.
+
+After direct training, run anticipate16.py with --conditional on both splits. Run checkadapter16.py, checkanticipate16.py and ownership16.py each with --conditional, then verify16.py.

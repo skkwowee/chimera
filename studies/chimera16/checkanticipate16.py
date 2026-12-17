@@ -1,5 +1,7 @@
 """Evaluate future interactions only for active players with a linked five-second visit."""
 
+import sys
+
 import numpy as np
 import pandas as pd
 from anticipate16 import outcomes
@@ -27,10 +29,12 @@ def main():
     assert (y[..., 3][mask] <= y[..., 1][mask]).all()
     assert (y[..., 4:][mask] <= y[..., 0:1][mask]).all()
     peer = peer_index(h[:n, -1, :, 5] > 0)
+    conditional = "--conditional" in sys.argv
+    profile = "conditional" if conditional else "anticipate"
     rows = []
     w = weights(dev[use])
     for split in ["teams", "maps"]:
-        bank = np.load(OUT / f"anticipate-{split}-events.npz")
+        bank = np.load(OUT / f"{profile}-{split}-events.npz")
         p = bank["person"].mean(0, dtype=float)
         q = bank["peer"].mean(0, dtype=float)
         swap = p[np.arange(n)[:, None], peer]
@@ -42,7 +46,12 @@ def main():
         observed = w @ mean(y)
         predicted = w @ mean(p)
         loss = mean((p - y) ** 2)
-        for control, a in [("refit", q), ("frozen", swap)]:
+        controls = [("refit", q), ("frozen", swap)]
+        if conditional:
+            assert (p[..., 2:] <= p[..., [0, 1, 0, 0]]).all()
+            direct = np.load(OUT / f"anticipate-{split}-events.npz")["person"].mean(0, dtype=float)
+            controls.append(("direct", direct))
+        for control, a in controls:
             prior = mean((a - y) ** 2)
             for k, name in enumerate(NAMES):
                 rows.append(
@@ -63,11 +72,11 @@ def main():
         table = pd.DataFrame(p[ix, slot], columns=NAMES)
         table.insert(0, "slot", slot)
         table.insert(0, "window", ix)
-        table.to_csv(OUT / f"anticipate-{split}-players-local.csv", index=False)
+        table.to_csv(OUT / f"{profile}-{split}-players-local.csv", index=False)
     report = pd.DataFrame(rows)
-    assert len(report) == 24
+    assert len(report) == (36 if conditional else 24)
     np.testing.assert_allclose(report.reference - report.brier, report.gain, atol=1e-10)
-    report.to_csv(OUT / "anticipateevents.csv", index=False)
+    report.to_csv(OUT / f"{profile}events.csv", index=False)
     print(report.to_string(index=False))
 
 

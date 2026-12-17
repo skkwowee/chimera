@@ -21,6 +21,8 @@ def main():
         profile = "anticipate"
     if "--resolve" in sys.argv:
         profile = "resolve"
+    if "--conditional" in sys.argv:
+        profile = "conditional"
     rows = []
     for split in ["teams", "maps"]:
         parts = dict(np.load(OUT / f"rebuild-{split}-parts.npz"))

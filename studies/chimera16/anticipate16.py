@@ -55,7 +55,12 @@ def outcomes(d, h):
     return nxt, y
 
 
-def run(test, maps):
+PARENT = [0, 1, 0, 0]
+
+
+def run(test, maps, conditional=False):
+    profile = "conditional" if conditional else "anticipate"
+    split = "maps" if maps else "teams"
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     device = "cpu" if test else "cuda"
@@ -65,6 +70,10 @@ def run(test, maps):
     acts = np.concatenate([np.load(p / "behavior.npy") for p in [ROOT, ROOT / "extra"]])
     inputs = coordinate14.no_map(d.assign(win=-1), h, r, device)
     nxt, truth = outcomes(d, h)
+    if conditional:
+        parent = truth[..., PARENT]
+        assert (truth[..., 2:] <= parent).all()
+        truth[..., 2:] = np.where(parent == 1, truth[..., 2:], -1)
     peer = peer_index(h[:, -1, :, 5] > 0)
     rotated = truth[np.arange(len(d))[:, None], peer]
     np.testing.assert_array_equal(rotated.reshape(-1, 2, 5, 6).sum(2), truth.reshape(-1, 2, 5, 6).sum(2))
@@ -73,6 +82,11 @@ def run(test, maps):
     modes = dict(person=truth, peer=rotated, event=basic, empty=np.full_like(truth, -1))
     result = {k: np.full((3, n), np.nan, np.float32) for k in modes}
     forecasts = {k: np.full((3, n, 10, 6), np.nan, np.float32) for k in modes}
+    if conditional and not test:
+        for key in ("event", "empty"):
+            del modes[key]
+            for suffix, bank in [("parts", result), ("events", forecasts)]:
+                bank[key] = np.load(OUT / f"anticipate-{split}-{suffix}.npz")[key]
     for fold, name, tr, te in folds(d, maps):
         assert np.isin(nxt[tr], np.r_[tr, -1]).all()
         if test:
@@ -106,7 +120,11 @@ def run(test, maps):
                     horizon_labels=torch.tensor(masked, device=device),
                     action_output=pred,
                 )[-1, :, 0]
-                forecasts[k][s, te] = np.concatenate(pred)[..., 5:]
+                q = np.concatenate(pred)[..., 5:]
+                if conditional:
+                    q[..., 2:] *= q[..., PARENT]
+                    assert (q[..., 2:] <= q[..., PARENT]).all()
+                forecasts[k][s, te] = q
             if test:
                 baseline = joint14.fit(**args)[-1, :, 0]
                 np.testing.assert_allclose(baseline, result["empty"][s, te], atol=1e-6)
@@ -117,8 +135,8 @@ def run(test, maps):
     split = "maps" if maps else "teams"
     for suffix, bank in [("parts", result), ("events", forecasts)]:
         assert all(np.isfinite(v).all() for v in bank.values())
-        np.savez(OUT / f"anticipate-{split}-{suffix}.npz", **bank)
+        np.savez(OUT / f"{profile}-{split}-{suffix}.npz", **bank)
 
 
 if __name__ == "__main__":
-    run("--test" in sys.argv, "--maps" in sys.argv)
+    run("--test" in sys.argv, "--maps" in sys.argv, "--conditional" in sys.argv)
