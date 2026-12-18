@@ -2048,3 +2048,19 @@ Run finepose16.py with --utility to sample all 83 development demos every eight 
 [Conditional duel direction](development/fineduel.csv) holds the existing encounter probabilities fixed. Add recent speeds, stops, reversals and extra path length, then interact them with enemy steps in estimated range and distance-weighted firearm events in the preceding bin. Compare earlier and reassigned movements. Map Brier given the first pair moved from 0.199238 to 0.199158 with movement and 0.199695 with cue interactions. Winner Brier moved from 0.152406 to 0.152409 and 0.152429. Keep the incumbent.
 
 [Reversal after steps](development/stepreverse.csv) occurred 412 times versus 411 earlier in 7,144 moving listener observations. Subsequent two-second damage occurred in 62/409 reversal cases versus 51/409 matched controls. [At 833 sampled reload starts](development/reloadguard.csv), damage within two seconds occurred in 8/15 cases with a ready enemy having potential sight versus 13/818 without. Only three exposed reloaders had a nearby ready teammate with sight of the threat. Neither test identifies a protective effect.
+
+### Higher-frequency encounters and movement around cues
+
+Run fineedge16.py on one GPU, then finevalue16.py, finefire16.py, fineexit16.py and finestep16.py with --utility. All samples are development only.
+
+[First encounters](development/finevalue.csv) add torso rays projected 250 and 500 ms ahead to the previous movement grid. Compare estimates from 125 ms displacement, 500 ms displacement, reversed short displacement and both forward estimates. Preserve the existing conditional killer probabilities for each unordered pair. Map-transfer directed pair Brier moved from 0.273406 to 0.273216 with short displacement. Its interval spans zero.
+
+To isolate victim identity, preserve each side's total probability of losing a player first and the probability of no unique credited first kill. Redistribute only the victim shares within each side. Victim Brier moved from 0.261585 to 0.261380 across maps and 0.260662 to 0.260470 across teams. Both gains had positive series intervals against the original duel model. Comparisons with the longer and reversed displacement controls remained uncertain.
+
+Estimate conditional winner values using state, casualty side and the victim's health, gear, kit, bomb, grenade count and AWP relative to living teammates. Marginalize over predicted victims. Applying half the full change to the incumbent gave map Brier 0.152404 versus 0.152406 and team Brier 0.150675 versus 0.150678. Neither gain is reliable.
+
+[Shot timing](development/finefire.csv) reveals a reproducible movement pattern. In 626 living histories with exactly one firearm discharge during two seconds, mean horizontal speeds in the 125 ms intervals centered by index at −250 ms, the shot and +250 ms were 94, 52 and 125 units/s. The shot interval ends at or up to seven ticks after firing. The mean dip relative to both flanks was 58 units/s, positive in all 16 series. Nearest nonfiring teammates showed no comparable dip. This identifies movement timing without revealing inputs.
+
+[Leaving exposure](development/fineexit.csv) uses shooters surviving through cutoff with a potential observer at the end of the firing bin. In the more recent bin 27/35 moving above 100 units/s two samples after the shot interval lost all original observers by the next half-second sample, versus 10/21 others. In the earlier bin rates were 11/14 versus 16/20. Sampling order and selection preclude a causal interpretation.
+
+[Turning toward footsteps](development/finestep.csv) across 11,922 potentially in-range links blocked at onset showed an extra 0.50 degrees of yaw gain in the first 125 ms relative to the previous interval. The difference was −0.10 degrees by 250 ms. Interpolating the onset or comparing against a different opponent weakened the early contrast. Demos cannot confirm hearing.

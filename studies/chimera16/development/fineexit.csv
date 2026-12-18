@@ -1,0 +1,13 @@
+bin_id,group,action,n,clear,hit,mean_speed
+1,all,fast,14,11,2,157.03342
+1,all,other,20,16,2,54.105194
+1,slow,fast,9,7,2,155.61137
+1,slow,other,14,11,1,51.98382
+1,live,fast,13,10,2,154.20946
+1,live,other,17,13,2,54.766273
+2,all,fast,35,27,4,151.32404
+2,all,other,21,10,7,66.16212
+2,slow,fast,15,11,2,147.05444
+2,slow,other,13,7,6,64.01716
+2,live,fast,33,25,4,152.44196
+2,live,other,20,9,7,65.18407
