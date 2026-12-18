@@ -1,0 +1,5 @@
+match,changed,observations,windows,series,post,pre,net,positive_series
+nearest,False,4578,782,16,1.4200687,0.5229769,0.897092,11
+nearest,True,210,84,16,0.023623617,-0.988856,1.0124795,6
+matched,False,2567,637,16,0.68239295,-0.071119756,0.7535126,10
+matched,True,118,58,16,1.1527853,0.037707813,1.1150776,6

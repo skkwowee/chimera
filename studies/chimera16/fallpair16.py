@@ -39,9 +39,7 @@ def fit(x, mask, target, tr, te):
         return (x[te] @ beta).masked_fill(~mask[te], -100).softmax(1).cpu().numpy()
 
 
-def main():
-    d, h, _, _ = development()
-    n = len(load_forecasts()[0])
+def pair_inputs(d, h):
     valid, models = builder(h, True)
     rich = models["joint"]
     del models
@@ -64,6 +62,13 @@ def main():
             side * (count[:, 0:1] - count[:, 1:2]) / 5,
         ]
     )
+    return valid, common, rich, order
+
+
+def main():
+    d, h, _, _ = development()
+    n = len(load_forecasts()[0])
+    valid, common, rich, order = pair_inputs(d, h)
     y = labels(valid)
     print("eligible", y[:n].sum(), flush=True)
     mask = torch.as_tensor(valid, device="cuda")
