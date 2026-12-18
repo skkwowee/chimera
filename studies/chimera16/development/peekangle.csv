@@ -1,0 +1,13 @@
+sample,rival,n,distance,hit,any_hit,outgoing
+all,blocked,2912,965.5604,31,1111,1197
+all,aimed,274,756.27234,126,190,67
+all,elsewhere,6,907.781,0,2,2
+all,remaining,218,664.10516,21,78,75
+close,blocked,1733,637.15607,31,706,741
+close,aimed,218,616.3925,109,158,60
+close,elsewhere,4,825.072,0,1,2
+close,remaining,182,551.198,19,62,64
+clean,blocked,2597,974.9018,23,888,1054
+clean,aimed,225,778.435,99,145,59
+clean,elsewhere,6,907.781,0,2,2
+clean,remaining,195,659.18024,12,60,68
