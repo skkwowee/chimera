@@ -41,7 +41,7 @@ def design(d, h):
     )
 
 
-def main():
+def evaluate(design, pairs, output):
     d, h, _, _ = development()
     dev = load_forecasts()[0]
     ix, x = design(d, h)
@@ -74,11 +74,7 @@ def main():
             f = dev.iloc[idx]
             w = weights(f)
             y = label[idx].astype(float)
-            for a, b in [("routes", k) for k in x if k != "routes"] + [
-                ("peer_clock", "reserve"),
-                ("reserve", "hp"),
-                ("peer_hp", "hp"),
-            ]:
+            for a, b in [("routes", k) for k in x if k != "routes"] + pairs:
                 u = (p[a] - y) ** 2
                 v = (p[b] - y) ** 2
                 rows.append(
@@ -94,8 +90,8 @@ def main():
                         **interval(f, w, u - v),
                     )
                 )
-    pd.DataFrame(rows).to_csv(OUT / "forkreserve.csv", index=False)
+    pd.DataFrame(rows).to_csv(OUT / output, index=False)
 
 
 if __name__ == "__main__":
-    main()
+    evaluate(design, [("peer_clock", "reserve"), ("reserve", "hp"), ("peer_hp", "hp")], "forkreserve.csv")

@@ -11,14 +11,9 @@ from pairpaths16 import graph
 from scipy.sparse.csgraph import dijkstra
 
 
-def main():
-    d, h, _, _ = development()
-    n = len(load_forecasts()[0])
-    zone = np.load(OUT / "zones-local.npy", mmap_mode="r").astype(bool)
-    inv = np.load(OUT / "inventory-local.npy", mmap_mode="r")[:, -1, :5, 0]
+def regions(d, h, zone, inv):
+    """Yield objective nodes before incorporating each current round."""
     eligible = (inv.sum(1) == 1) & (h[:, -1, 0, 13] == 0)
-    source = np.zeros(len(h), int)
-    dist = np.zeros((len(h), 2, 3, 10, 2), "f")
     hashes = json.loads((Path(__file__).resolve().parents[1] / "chimera13/geometry.json").read_text())
     for name, frame in d.groupby("map"):
         path = Path.home() / ".awpy/navs" / f"de_{name}.json"
@@ -39,22 +34,30 @@ def main():
                         i, j = np.unravel_index(sep.argmax(), sep.shape)
                         if 900 < sep[i, j] < np.inf:
                             cluster = sep[i] > sep[j]
-                            xyz = h[use, -5::2, :, :3]
-                            error, node = tree.query(xyz)
-                            for k in (0, 1):
-                                roots = ids[cluster == k]
-                                paths = dijkstra(adj.T, indices=roots, min_only=True)
-                                line = tree.__class__(tree.data[roots]).query(xyz)[0]
-                                nav = paths[node]
-                                val = np.where((error < 180) & np.isfinite(nav), np.maximum(nav, line), line)
-                                dist[use, k] = np.stack([val, line], -1)
-                            source[use] = number - 1
-                # Append this round only after all its predictions are built.
+                            yield name, tree, adj, use, number, (ids[~cluster], ids[cluster])
                 if zone[ix].any():
                     points.append(h[ix, :, :, :3][zone[ix]])
                 if np.isfinite(log[number - 1]).all():
                     points.append(log[number - 1, 1:][None])
-        print(name, flush=True)
+
+
+def main():
+    d, h, _, _ = development()
+    n = len(load_forecasts()[0])
+    zone = np.load(OUT / "zones-local.npy", mmap_mode="r").astype(bool)
+    inv = np.load(OUT / "inventory-local.npy", mmap_mode="r")[:, -1, :5, 0]
+    source = np.zeros(len(h), int)
+    dist = np.zeros((len(h), 2, 3, 10, 2), "f")
+    for _name, tree, adj, use, number, groups in regions(d, h, zone, inv):
+        xyz = h[use, -5::2, :, :3]
+        error, node = tree.query(xyz)
+        for k, roots in enumerate(groups):
+            paths = dijkstra(adj.T, indices=roots, min_only=True)
+            line = tree.__class__(tree.data[roots]).query(xyz)[0]
+            nav = paths[node]
+            val = np.where((error < 180) & np.isfinite(nav), np.maximum(nav, line), line)
+            dist[use, k] = np.stack([val, line], -1)
+        source[use] = number - 1
     assert (source < d["round"].to_numpy()).all()
     np.savez(OUT / "forkpath-local.npz", dist=dist, source=source)
     r = np.flatnonzero(source[:n] > 0)
