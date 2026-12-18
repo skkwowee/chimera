@@ -7,7 +7,7 @@ from retaliatescore16 import evaluate
 from social16 import peer_index
 
 
-def audit(d, base, pre, event, pack, r, t, e, a, peer, live, view, hazard):
+def audit(d, base, pre, event, pack, r, t, e, a, peer, live, view, hazard, h=None):
     n = len(load_forecasts()[0])
     s = np.arange(10)
     b = t - 4
@@ -43,7 +43,8 @@ def audit(d, base, pre, event, pack, r, t, e, a, peer, live, view, hazard):
         total=pooled,
     ).items():
         controls[name] = np.c_[base, pack(z)]
-    evaluate(d, controls, pre, event, "focuscount.csv", sensitivity=True)
+    if h is None:
+        evaluate(d, controls, pre, event, "focuscount.csv", sensitivity=True)
     # Clip and prior discharge counts at the same half-second endpoint. No earlier fire bin for b=0.
     item, ammo, reload = np.load(OUT / "readystate-local.npy", mmap_mode="r")[r, b].transpose(2, 0, 1)
     shots = np.load(OUT / "fireclock-local.npz")["counts"][r, (b - 1).clip(min=0)]
@@ -67,6 +68,11 @@ def audit(d, base, pre, event, pack, r, t, e, a, peer, live, view, hazard):
             item[row, e] == 4,
         ),
     ]
+    if h is not None:
+        from focushealth16 import run
+
+        run(d, h, pre, event, common, pack, r, t, e, a, direct, one, hazard, other)
+        return
     tests = dict(base=base, common=common)
     for name, z in dict(
         raw=hazard,

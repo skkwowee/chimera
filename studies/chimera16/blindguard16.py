@@ -106,10 +106,10 @@ def main(parts=False):
     ).items():
         models[name] = np.c_[common, pack(z, z & danger)]
     event = np.bincount(r, minlength=len(d)) > 0
-    if parts == "focus":
+    if parts in ("focus", "health"):
         from focuscount16 import audit
 
-        audit(d, base, pre, event, pack, r, t, e, a, peer, live, view, hazard)
+        audit(d, base, pre, event, pack, r, t, e, a, peer, live, view, hazard, h if parts == "health" else None)
         return
     if parts:
         tests = dict(base=base, common=base)
@@ -166,4 +166,4 @@ def main(parts=False):
 if __name__ == "__main__":
     import sys
 
-    main("focus" if "--focus" in sys.argv else "--parts" in sys.argv)
+    main("health" if "--health" in sys.argv else "focus" if "--focus" in sys.argv else "--parts" in sys.argv)
