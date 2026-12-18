@@ -31,10 +31,10 @@ def recipes(h):
     return valid, dict(speed=base, forward=add(rays[:, :, 0]), reverse=add(rays[:, :, 1]))
 
 
-def main():
+def main(build=recipes, profile="projecthit"):
     d, h, _, _ = development()
     n = len(load_forecasts()[0])
-    valid, models = recipes(h)
+    valid, models = build(h)
     early = labels(valid, 64)
     full = labels(valid, 192)
     mask = torch.as_tensor(valid, device="cuda")
@@ -53,7 +53,7 @@ def main():
                 assert p[:, :50][~valid[:n]].max() < 1e-8
                 out[mode] = p
                 print(stage, split, mode, flush=True)
-            np.savez(OUT / f"projecthit-{stage}-{split}-local.npz", **out)
+            np.savez(OUT / f"{profile}-{stage}-{split}-local.npz", **out)
 
 
 if __name__ == "__main__":
