@@ -30,6 +30,12 @@ def main(profile="mutualmotion", controls=("cover", "motion", "event")):
             slope[te] = model.coef_[0, -4:] * ref[te, None] * (1 - ref[te, None])
         pred = dict(np.load(OUT / f"{profile}-{split}-local.npz"))
 
+        if profile == "holdlead":
+            forecasts = {
+                k: (ref + 0.5 * ((pool(p) - pool(pred["motion"])) * slope).sum(1)).clip(0, 1) for k, p in pred.items()
+            }
+            np.savez(OUT / f"holdwin-{split}-local.npz", ref=ref, **forecasts)
+
         def loss(p):
             return ((p - target) ** 2).sum(2)
 
