@@ -67,6 +67,12 @@ def features(h, live, kits, raw):
     wrong = sight.copy()
     wrong[..., -2] = (known & placebo).sum(-1)
     wrong[..., -1] = (danger & placebo).sum(-1)
+    straight = np.zeros_like(ahead)
+    straight[ix] = route["possible"][:, :, :, 1].any(-1).transpose(0, 2, 1)
+    alt = sight.copy()
+    alt[..., 4] = straight.sum(-1)
+    alt[..., -2] = (known & straight).sum(-1)
+    alt[..., -1] = (danger & straight).sum(-1)
     own = np.dstack([rich, motion])
     return dict(
         base=base,
@@ -77,6 +83,9 @@ def features(h, live, kits, raw):
         own=own,
         rotated=np.dstack([own, swap(sight)]),
         opponent=np.dstack([own, wrong]),
+        history=np.dstack([own, sight[..., [0, 1, 2, 3, 5]]]),
+        coverage=np.dstack([own, sight[..., :6]]),
+        straight=np.dstack([own, alt]),
         full=np.dstack([own, sight]),
     )
 
@@ -100,6 +109,8 @@ def main():
     for split in ("teams", "maps"):
         probs = {k: np.zeros((n, 5, 5)) for k in x}
         beta = np.zeros((n, 2))
+        all_beta = np.zeros((n, 4))
+        classes = [0, 1, 3, 4]
         for _, _, tr, te in folds(d, split == "maps"):
             tr, te = tr[keep[tr]], te[keep[te]]
             if not len(te):
@@ -112,6 +123,8 @@ def main():
                 np.c_[state[tr], pool(target[tr], tr)[:, :2]], d.win.to_numpy()[tr]
             )
             beta[te] = model.coef_[0, -2:]
+            model.fit(np.c_[state[tr], pool(target[tr], tr)[:, classes]], d.win.to_numpy()[tr])
+            all_beta[te] = model.coef_[0, -4:]
         inc = np.load(OUT / f"fallcredit-{split}-local.npz")["pred"]
         w0 = weights(dev)
         for ref, k in (
@@ -124,6 +137,10 @@ def main():
             ("rotated", "full"),
             ("opponent", "full"),
             ("base", "full"),
+            ("history", "coverage"),
+            ("coverage", "full"),
+            ("history", "full"),
+            ("straight", "full"),
         ):
 
             def loss(key, probs=probs):
@@ -151,7 +168,24 @@ def main():
                         **interval(dev.iloc[ix], w, c - e),
                     )
                 )
-            diff = pool(probs[k][ix] - probs[ref][ix], ix)[:, :2]
+            delta = pool(probs[k][ix] - probs[ref][ix], ix)
+            p = inc.copy()
+            p[ix] = expit(logit(inc[ix].clip(1e-6, 1 - 1e-6)) + (delta[:, classes] * all_beta[ix]).sum(1))
+            t = dev.win.to_numpy()
+            c, e = (inc - t) ** 2, (p - t) ** 2
+            rows.append(
+                dict(
+                    split=split,
+                    task="winner_all",
+                    control=ref,
+                    model=k,
+                    reference=w0 @ c,
+                    brier=w0 @ e,
+                    ece=score(p, t, w0)["ece"],
+                    **interval(dev, w0, c - e),
+                )
+            )
+            diff = delta[:, :2]
             p = inc.copy()
             p[ix] = expit(logit(inc[ix].clip(1e-6, 1 - 1e-6)) + (diff * beta[ix]).sum(1))
             t = dev.win.to_numpy()

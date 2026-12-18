@@ -8,9 +8,7 @@ from pathhit16 import build
 from social16 import peer_index
 
 
-def main():
-    d, h, _, _ = development()
-    n = len(load_forecasts()[0])
+def inputs(h):
     data = np.load(OUT / "approachray-local.npz")
     ix = data["ix"]
     np.testing.assert_array_equal(ix, np.flatnonzero(h[:, -1, 0, 13] > 0))
@@ -40,6 +38,13 @@ def main():
             [data[key][np.arange(len(ix))[:, None], u, v, m] for key in ("rays", "possible", "aim")], 2
         )
         variants[name] = np.dstack([core, raw, raw * direction[..., None]]).astype("f")
+    return ix, valid, variants
+
+
+def main():
+    d, h, _, _ = development()
+    n = len(load_forecasts()[0])
+    ix, valid, variants = inputs(h)
     mask = torch.as_tensor(valid[ix], device="cuda")
     y = torch.as_tensor(labels(valid, 192)[ix], device="cuda")
     for split in ("maps", "teams"):
