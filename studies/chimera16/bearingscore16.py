@@ -7,7 +7,7 @@ from firstrike16 import labels
 from history16 import OUT, development, load_forecasts
 
 
-def main():
+def main(profile="allybearing", name="bearingscore"):
     dev = load_forecasts()[0]
     n = len(dev)
     h = development()[1]
@@ -18,7 +18,7 @@ def main():
     y = dev.win.to_numpy()
     rows = []
     for split in ("teams", "maps"):
-        q = dict(np.load(OUT / f"allybearing-{split}-local.npz"))
+        q = dict(np.load(OUT / f"{profile}-{split}-local.npz"))
         q["memory"] = np.load(OUT / f"sightmemory-{split}-local.npz")["memory"]
         inc = np.load(OUT / f"fallcredit-{split}-local.npz")["pred"]
         z = np.load(OUT / f"reaction-{split}-local.npz")["conditional"]
@@ -54,7 +54,7 @@ def main():
                     )
                 )
     out = pd.DataFrame(rows)
-    out.to_csv(OUT / "bearingscore.csv", index=False)
+    out.to_csv(OUT / f"{name}.csv", index=False)
     print(out.round(6).to_string(index=False))
 
 
