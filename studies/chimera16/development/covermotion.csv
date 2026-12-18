@@ -1,0 +1,13 @@
+group,motion,pairs,windows,covered,survived,wins
+all,target,318,281,23,231,139
+all,source,307,276,19,242,162
+all,both,161,96,7,135,78
+all,joint,38,24,3,26,19
+prior_hit,target,17,17,1,10,6
+prior_hit,source,12,12,2,8,8
+prior_hit,both,7,7,1,6,3
+prior_hit,joint,2,2,0,0,1
+recent_hit,target,48,48,3,26,15
+recent_hit,source,33,33,3,22,17
+recent_hit,both,17,15,1,13,7
+recent_hit,joint,3,3,0,0,2

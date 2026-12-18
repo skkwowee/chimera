@@ -9,13 +9,13 @@ from history16 import DEST, OUT, development, folds, load_forecasts
 from social16 import peer_index
 
 
-def outcomes(valid):
+def outcomes(valid, horizon=320):
     tick = np.load(OUT / "gunlabels-local.npy")[:, I, J]
-    t = np.where(valid[..., None] & (tick > 0), tick, 999)
+    t = np.where(valid[..., None] & (tick > 0) & (tick <= horizon), tick, 999)
     first = t.min((1, 2), keepdims=True)
     tied = (t == first) & (first < 999)
     # Share mass equally across tied pairs, then across types inside each pair.
-    pooled = labels(valid, 320)
+    pooled = labels(valid, horizon)
     y = tied * pooled[:, :50, None] / tied.sum(2, keepdims=True).clip(min=1)
     np.testing.assert_allclose(y.sum(2), pooled[:, :50])
     return np.column_stack([y.reshape(len(t), 100), pooled[:, 50]]).astype("f")
@@ -79,7 +79,7 @@ def fit(x, valid, y, tr, te):
         return logits(x[te], valid[te]).softmax(1).cpu().numpy()
 
 
-def main():
+def main(horizon=320, profile="gunrace"):
     d, h, _, _ = development()
     n = len(load_forecasts()[0])
     valid, models = builder(h, True)
@@ -87,11 +87,13 @@ def main():
     del models
     assert (base[..., 0] == 1).all()
     extra, peer = features(h)
-    y = torch.as_tensor(outcomes(valid), device="cuda")
+    y = torch.as_tensor(outcomes(valid, horizon), device="cuda")
     mask = torch.as_tensor(valid, device="cuda")
     for split in ("teams", "maps"):
         saved = {}
         for name, v in (("split", None), ("hidden", extra), ("peer", peer)):
+            if horizon == 192 and name != "hidden":
+                continue
             x = torch.as_tensor(base if v is None else np.dstack([base, v]), device="cuda", dtype=torch.float32)
             p = np.full((n, 101), np.nan)
             for _, _, tr, te in folds(d, split == "maps"):
@@ -99,8 +101,13 @@ def main():
             np.testing.assert_allclose(p.sum(1), 1, atol=1e-6)
             saved[name] = p
             print(split, name, flush=True)
-            np.savez(OUT / f"gunrace-{split}-local.npz", **saved)
+            np.savez(OUT / f"{profile}-{split}-local.npz", **saved)
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    if "--early" in sys.argv:
+        main(192, "gunearly")
+    else:
+        main()
