@@ -2272,3 +2272,13 @@ In 153 pairs neither opponent fired in the preceding half second, on the shot ti
 [Rerunning the latest-shot comparison](development/bulletview.csv) with bulletview16 and Embree reduced the firing gap from 11.8 percentage points to 1.9 when matching on intervening sight, firing and survival. Conditioning on later events can also remove genuine responses and changes which cases qualify.
 
 [Adding onset angle and reply timing](development/burstracescore.csv) to latest-shot features worsened next-interaction Brier from 0.072487 to 0.072639 on maps and 0.072160 to 0.072274 on teams. Half-strength round adjustments gave 0.152400 and 0.150661. Both intervals include zero and reassigned responses performed at least as well. Keep the incumbent.
+
+### Weapon advantage and the defuse clock
+
+Run econerror16 and saveerror16 for development residuals, duelmemory16 for earlier-round damage histories, then conversion16 and conversionaudit16. All corrections here were chosen after inspecting development errors. Keep validation and confirmation closed.
+
+With equal numbers alive, [the side with more AWPs](development/econerror-summary.csv) won 50.54% by weight after any gunfire in the last two seconds, against forecasts of 59.54% on teams and 58.12% on maps (653 windows from 272 rounds). This includes shots by any player. It says little about which player heard a shot or responded. [Earlier duel records](development/duelmemory.csv) for the surviving players and specific opponent pairs worsened winner forecasts. Rotating histories within each side performed better than assigning them correctly.
+
+[Defuse time](development/saveerror-summary.csv) also matters. Across 497 windows from 139 scored rounds with no active defuse, no CT won when even the fastest estimated arrival plus defuse used up the remaining clock. Another 707 windows from 204 extra development rounds had zero CT wins. Travel at 250 units/s along the estimated route, current kits and a 40-second clock are approximations. Kit pickups, defuse range and route errors could change the result.
+
+[Reducing the AWP side's log odds by 0.15 at equal numbers and cutting CT probability by 75% in the time-limited cases](development/conversion.csv) lowered Brier from 0.150678 to 0.150134 on teams and 0.152406 to 0.152035 on maps. Both improved in 12 of 16 series. A premium weapon count placebo worsened Brier. [Gains stayed positive](development/conversionaudit.csv) after dropping any single series or map from scoring and at the first changed window per round. Both combined series bootstrap intervals include zero, even before accounting for selection. Keep the incumbent.
