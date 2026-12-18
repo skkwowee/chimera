@@ -115,11 +115,15 @@ def design(d, h, burst=False):
 
 def main(burst=False):
     d, h, _, _ = development()
+    models, pre, event = design(d, h, burst)
+    evaluate(d, models, pre, event, "burstscore.csv" if burst else "retaliatescore.csv")
+
+
+def evaluate(d, models, pre, event, filename):
     dev = load_forecasts()[0]
     n = len(dev)
     y = d.win.to_numpy()
     w = weights(dev)
-    models, pre, event = design(d, h, burst)
     use = pre[:n] & event[:n]
     rows = []
     for split in ("teams", "maps"):
@@ -154,7 +158,7 @@ def main(burst=False):
                     **interval(dev, w, gain),
                 )
             )
-    pd.DataFrame(rows).to_csv(OUT / ("burstscore.csv" if burst else "retaliatescore.csv"), index=False)
+    pd.DataFrame(rows).to_csv(OUT / filename, index=False)
 
 
 if __name__ == "__main__":
