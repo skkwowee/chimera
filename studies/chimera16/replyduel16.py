@@ -98,6 +98,7 @@ def main():
             np.testing.assert_allclose(a.sum(1), 1, atol=1e-6)
             directed[key] = a
         np.testing.assert_allclose(directed["edge"], q, atol=1e-10)
+        np.savez(OUT / f"replyduel-{split}-local.npz", value=value, **directed)
         for name, idx, y, ps in [
             ("first_pair", np.arange(n), first[:n].astype(float), directed),
             ("killer_side", ix, truth[ix, 1], {k: v[ix, :25].sum(1) / mass[ix].sum(1) for k, v in directed.items()}),
