@@ -47,16 +47,21 @@ def builder(h, state, full):
     return dict(common=common, actual=motion(a), quiet=motion(c))
 
 
-def evaluate():
+def evaluate(profile="contactorder", pairs=None):
     dev = load_forecasts()[0]
     n = len(dev)
     w = weights(dev)
     y = dev.win.to_numpy()
     rows = []
     for split in ("teams", "maps"):
-        q = dict(np.load(OUT / f"contactorder-{split}-local.npz"))
+        q = dict(np.load(OUT / f"{profile}-{split}-local.npz"))
         p, loss = forecast(split, q, np.arange(n), np.eye(8)[sequence()[:n]])
-        for ref, key in [("counts", "common"), ("counts", "actual"), ("common", "actual"), ("quiet", "actual")]:
+        for ref, key in pairs or [
+            ("counts", "common"),
+            ("counts", "actual"),
+            ("common", "actual"),
+            ("quiet", "actual"),
+        ]:
             for task, l, r in [
                 ("sequence", loss[ref], loss[key]),
                 ("winner", (p[ref] - y) ** 2, (p[key] - y) ** 2),
@@ -74,7 +79,7 @@ def evaluate():
                     )
                 )
     frame = pd.DataFrame(rows)
-    frame.to_csv(OUT / "contactorder.csv", index=False)
+    frame.to_csv(OUT / f"{profile}.csv", index=False)
     print(frame.to_string(index=False))
 
 
