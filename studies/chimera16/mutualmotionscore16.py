@@ -9,7 +9,7 @@ from order16 import context, interval, score, weights
 from sklearn.linear_model import LogisticRegression
 
 
-def main():
+def main(profile="mutualmotion", controls=("cover", "motion", "event")):
     d, h, _, _ = development()
     dev = load_forecasts()[0]
     n = len(dev)
@@ -28,7 +28,7 @@ def main():
                 continue
             model = LogisticRegression(C=0.25, max_iter=500).fit(state[tr], d.win.to_numpy()[tr])
             slope[te] = model.coef_[0, -4:] * ref[te, None] * (1 - ref[te, None])
-        pred = dict(np.load(OUT / f"mutualmotion-{split}-local.npz"))
+        pred = dict(np.load(OUT / f"{profile}-{split}-local.npz"))
 
         def loss(p):
             return ((p - target) ** 2).sum(2)
@@ -38,7 +38,7 @@ def main():
             assert p.min() >= 0 and p[:, :, 10][~live].min() > 0.999
             error = loss(p)
             dr = direction(p)
-            for name in ("cover", "motion", "event"):
+            for name in controls:
                 old = pred[name]
                 win = (ref + 0.5 * ((pool(p) - pool(old)) * slope).sum(1)).clip(0, 1)
                 gain = (loss(old) - error).sum(1) / live.sum(1).clip(min=1)
@@ -57,7 +57,7 @@ def main():
                         **interval(dev, w, (ref - y) ** 2 - (win - y) ** 2),
                     )
                 )
-    pd.DataFrame(rows).to_csv(OUT / "mutualmotionscore.csv", index=False)
+    pd.DataFrame(rows).to_csv(OUT / f"{profile}score.csv", index=False)
 
 
 if __name__ == "__main__":
