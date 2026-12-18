@@ -2106,3 +2106,17 @@ Run hurttype16.py, burnstate16.py and burnrange16.py with --utility, then burnra
 Apply half the expected winner change using fold-trained values for which side deals the first damage of a given type. Fire improved map winner Brier from 0.152406 to 0.152393 and team Brier from 0.150678 to 0.150671. Both intervals include zero. Keep the incumbent.
 
 [HE projectile audit](development/flightprobe.csv) on five maps found a unique new entity for all 372 launches using owner, throw tick and the previous tick's entity set. All 366 unambiguously matched detonations occurred 104 ticks after launch. The projectile remained in the table eight ticks later in every case. Future positions and detonation ages are diagnostics only. Future models should exclude already detonated projectiles at each cutoff.
+
+### Predicting HE blast locations from the demo prefix
+
+Run flight16.py, flightpath16.py with embreex, flightrace16.py on one GPU and burnscore16.py --flight. Separately run flight16.py --truth then flightcheck16.py for landing diagnostics. Run burnescape16.py for movement near infernos. Use --utility for development loaders.
+
+[Across 83 development demos](development/flight.csv), track consecutive HE projectile rows by entity and owner. Drop already detonated entities, tracks aged at least 104 ticks and stationary tracks without launch evidence. Eight stationary cases failed the last check. Keep the latest active grenade per player even after death. In 850 scored windows there were 967 active projectiles.
+
+Estimate velocity by backward differences through cutoff. Project the remaining fuse with gravity of 320 units/s², static map intersections and point reflections retaining 45% of velocity. This approximates collisions and omits moving obstacles. [Independent future event lookup for diagnostics](development/flightcheck.csv) found the expected detonation tick and owner for 966/967 scored grenades. Median error was 311 units using current position, 155 with free flight, 25 retaining 25% of velocity and 5 retaining 45%. The last model's 90th percentile was 20 units. Misses can still be large. No observed detonation position enters the forecast.
+
+[Within two seconds](development/flightlinks.csv), 376/465 HE damage links had an active grenade from the same owner at cutoff. A predicted explosion within 350 units of the current victim torso captured 332 of those 376, with 490 flagged pairs. [Map-transfer Brier for the first HE damage pair](development/flightscore.csv) improved from 0.044208 with release timing to 0.039225 with current location, 0.034805 with free flight and 0.029695 with bounces. Reassigning the victim to another living teammate scored 0.043718. Adding blast sightlines and short player extrapolation scored 0.026263. Team-transfer Brier improved from 0.043775 to 0.026119. All 16 series improved in each split.
+
+The same half-strength winner adjustment based on which side deals the first HE damage worsened map Brier from 0.152406 to 0.152427 and team Brier from 0.150678 to 0.150712. Keep the incumbent. Predicting any damage ignores severity, victim health and how many teammates are caught.
+
+[Movement around active fire](development/burnescape.csv) also mattered descriptively. Match within 350 units of a burn origin on distance, age, height, movement speed and prior HP loss. In the next two seconds 16/242 moving away over the preceding 250 ms took fire damage from the thrower versus 36/242 approaching. These overlapping samples and approximate origins cannot identify a causal effect.

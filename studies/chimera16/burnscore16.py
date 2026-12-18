@@ -1,5 +1,7 @@
 """Measure team, source and victim utility predictions and expected round changes."""
 
+import sys
+
 import numpy as np
 import pandas as pd
 from burnrace16 import I, J, targets
@@ -19,12 +21,14 @@ def main():
     w = weights(dev)
     state = context(d, h)[1]
     rows = []
-    for kind in (1, 2):
+    flight = "--flight" in sys.argv
+    for kind in (1,) if flight else (1, 2):
         y = targets(kind).astype(float)
         truth = by(y, I // 5)
         for split in ("maps", "teams"):
             ref = np.load(OUT / f"forkmix-{split}-local.npz")["both"]
-            data = dict(np.load(OUT / f"burnrace{kind}-{split}-local.npz"))
+            profile = "flightrace" if flight else f"burnrace{kind}"
+            data = dict(np.load(OUT / f"{profile}-{split}-local.npz"))
             value = np.full((n, 3), np.nan)
             for _, _, tr, te in folds(d, split == "maps"):
                 if not len(te):
@@ -35,6 +39,16 @@ def main():
             comparisons = [("time", "base"), ("time", "sender")]
             if kind == 2:
                 comparisons.extend([("origin", "time"), ("origin", "receiver"), ("origin", "base")])
+            if flight:
+                comparisons = [
+                    ("age", "time"),
+                    ("now", "age"),
+                    ("bounce", "now"),
+                    ("bounce", "free"),
+                    ("bounce", "peer"),
+                    ("full", "bounce"),
+                    ("full", "time"),
+                ]
             for model, key in comparisons:
                 u, v = data[key], data[model]
                 adj = (ref + 0.5 * ((by(v, I // 5) - by(u, I // 5)) * value).sum(1)).clip(0, 1)
@@ -64,7 +78,7 @@ def main():
                             **interval(dev, w, a - b),
                         )
                     )
-    pd.DataFrame(rows).to_csv(OUT / "burnscore.csv", index=False)
+    pd.DataFrame(rows).to_csv(OUT / ("flightscore.csv" if flight else "burnscore.csv"), index=False)
 
 
 if __name__ == "__main__":
