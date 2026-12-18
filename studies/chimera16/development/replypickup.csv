@@ -1,0 +1,7 @@
+family,side,timing,events,matches,multiple
+gun,ally,before,2263,0,0
+gun,ally,after,2263,21,0
+gun,opponent,before,2263,0,0
+gun,opponent,after,2263,46,0
+kit,ally,before,601,0,0
+kit,ally,after,601,1,0
