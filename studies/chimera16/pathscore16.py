@@ -1,5 +1,7 @@
 """Separate early and later hit risk and score on top of the support adjustment."""
 
+import sys
+
 import numpy as np
 import pandas as pd
 from firstrike16 import I, J, labels
@@ -10,6 +12,11 @@ from order16 import interval, score, weights
 
 
 def main():
+    learned = "--learned" in sys.argv
+    candidate = "assigned" if learned else "grid"
+    modes = ["speed", "straight", "forward", "reverse", "grid"]
+    if learned:
+        modes.extend(["assigned", "swapview", "swaptarget", "swapboth"])
     d, h, _, _ = development()
     dev = load_forecasts()[0]
     n = len(dev)
@@ -31,12 +38,14 @@ def main():
         for stage in ("early", "late"):
             z = dict(np.load(OUT / f"projecthit-{stage}-{split}-local.npz"))
             z.update(dict(np.load(OUT / f"pathhit-{stage}-{split}-local.npz")))
+            if learned:
+                z.update(dict(np.load(OUT / f"pathlearn-{stage}-{split}-local.npz")))
             data.append(z)
         start, late = data
         for stage in ("early", "late", "both"):
             forecasts = {}
             damage = {}
-            for mode in ("speed", "forward", "straight", "grid", "reverse"):
+            for mode in modes:
                 a = start["forward" if stage == "late" else mode]
                 b = late["speed" if stage == "early" else mode]
                 p = a[:, :50] + a[:, -1, None] * b[:, :50]
@@ -58,11 +67,13 @@ def main():
                 use = (early[:, -1] == 1) if stage == "late" and task == "damage" else np.ones(n, bool)
                 frame = dev[use]
                 wt = weights(frame)
-                for control in ("speed", "straight", "forward", "reverse", "incumbent"):
+                for control in [*modes, "incumbent"]:
+                    if control == candidate:
+                        continue
                     if task == "damage" and control == "incumbent":
                         continue
                     loss = damage if task == "damage" else {k: (p - y) ** 2 for k, p in forecasts.items()}
-                    a, b = loss["grid"][use], loss[control][use]
+                    a, b = loss[candidate][use], loss[control][use]
                     records.append(
                         dict(
                             split=split,
@@ -71,13 +82,13 @@ def main():
                             control=control,
                             brier=wt @ a,
                             reference=wt @ b,
-                            ece=score(forecasts["grid"], y, w)["ece"] if task == "round" else np.nan,
+                            ece=score(forecasts[candidate], y, w)["ece"] if task == "round" else np.nan,
                             **interval(frame, wt, b - a),
                         )
                     )
     table = pd.DataFrame(records)
     print(table[table.split == "maps"].to_string(index=False))
-    table.to_csv(OUT / "pathscore.csv", index=False)
+    table.to_csv(OUT / ("pathlearn.csv" if learned else "pathscore.csv"), index=False)
 
 
 if __name__ == "__main__":

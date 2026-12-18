@@ -1,0 +1,9 @@
+rule,pattern,observations,series,hit_half,hit_one
+current,stay,16,11,4,4
+current,settle,4,4,1,3
+current,return,1,1,0,0
+current,other,10,7,2,2
+continuous,stay,2,2,1,1
+continuous,settle,2,2,1,1
+continuous,return,0,0,0,0
+continuous,other,1,1,0,0
