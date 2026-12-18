@@ -8,7 +8,7 @@ from order16 import interval, weights
 from social16 import peer_index
 
 
-def main():
+def main(lane=False):
     d, h, _, _ = development()
     ix, x = inputs(d, h)
     state = h[ix, -1]
@@ -59,6 +59,25 @@ def main():
     )
     damage = np.load(OUT / "outcomes-local.npz")["damage"]
     targets = {"out": damage[ix[r], k, a] > 0, "in": damage[ix[r], a, k] > 0}
+    if lane:
+        watch = np.load(OUT / "forklane-local.npz")["watch"]
+        v = watch[ix[r], site[r], a, :, j, :]
+        alt = watch[ix[r], 1 - site[r], a, :, j, 1]
+        swap = watch[ix[r], site[r], a, :, peer[r, j], 1]
+        fields = {"base": base}
+        for key, m in [
+            ("actual", v[:, :, 1]),
+            ("peer", swap),
+            ("turn", v[:, :, 2]),
+            ("aim", v[:, :, 3]),
+            ("far", alt),
+            ("wall", v[:, :, 0]),
+        ]:
+            fields[key] = np.c_[base, m.mean(1), m[:, 0]]
+        targets = {
+            name: (delay > 0) & (delay <= 128)
+            for name, delay in [("out", damage[ix[r], k, a]), ("in", damage[ix[r], a, k])]
+        }
     ids = np.flatnonzero(ix[r] < len(load_forecasts()[0]))
     f = d.iloc[ix[r[ids]]].reset_index(drop=True)
     w = weights(f)
@@ -73,7 +92,12 @@ def main():
                     for name, v in fields.items():
                         pred[name][val] = fit(v, y, train, val)
             assert np.isfinite(list(pred.values())).all()
-            for b, m in [("base", "actual"), ("peer", "actual"), ("frozen", "actual"), ("actual", "history")]:
+            pairs = (
+                [(key, "actual") for key in fields if key != "actual"]
+                if lane
+                else [("base", "actual"), ("peer", "actual"), ("frozen", "actual"), ("actual", "history")]
+            )
+            for b, m in pairs:
                 u = (pred[b] - y[ids]) ** 2
                 v = (pred[m] - y[ids]) ** 2
                 rows.append(
@@ -89,8 +113,10 @@ def main():
                         **interval(f, w, u - v),
                     )
                 )
-    pd.DataFrame(rows).to_csv(OUT / "forkduel.csv", index=False)
+    pd.DataFrame(rows).to_csv(OUT / ("forkintercept.csv" if lane else "forkduel.csv"), index=False)
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    main("--lane" in sys.argv)
