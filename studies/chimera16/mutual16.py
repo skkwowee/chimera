@@ -123,11 +123,11 @@ def train(x, valid, y, mask, tr, te):
         return logits(x[te], valid[te]).softmax(3).cpu().numpy()
 
 
-def main():
+def main(build=features, profile="mutual"):
     torch.set_num_threads(2)
     d, h, _, _ = development()
     n = len(load_forecasts()[0])
-    valid, x, keys, mask = features(h)
+    valid, x, keys, mask = build(h)
     y = targets()
     assert not y[:, :, :10][~valid[:, EDGES]].any()
     a, b, c, m = [torch.as_tensor(v, device="cuda") for v in (x, valid, y, mask)]
@@ -138,7 +138,7 @@ def main():
                 out[te] = train(a, b, c, m, tr.copy(), te.copy())
                 print(split, fold, name, flush=True)
         np.testing.assert_allclose(out.sum(3), 1, atol=1e-6)
-        np.savez(OUT / f"mutual-{split}-local.npz", **{k: out[:, i] for i, k in enumerate(keys)})
+        np.savez(OUT / f"{profile}-{split}-local.npz", **{k: out[:, i] for i, k in enumerate(keys)})
 
 
 if __name__ == "__main__":
