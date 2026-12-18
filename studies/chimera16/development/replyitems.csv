@@ -1,0 +1,9 @@
+map,demos,rounds,item_pickup,item_pickup_demos,item_pickup_live,item_remove,item_remove_demos,item_remove_live,item_equip,item_equip_demos,item_equip_live,weapon_drop,weapon_drop_demos,weapon_drop_live,unique,late,late_primary,late_utility,late_defuser,late_c4,late_primary_silent,primary_demos,primary_rounds,near_death,near_match,near_match_friendly,near_match_enemy,near_match_unique,near_match_active,near_match_2s
+ancient,3,88,6563,3,695,0,0,0,0,0,0,0,0,0,695,439,88,230,10,97,36,3,51,33,30,6,24,27,30,16
+anubis,2,35,2321,2,261,0,0,0,0,0,0,0,0,0,261,193,38,114,2,30,12,2,19,15,14,5,9,13,13,5
+dust2,8,170,11670,8,1684,0,0,0,0,0,0,0,0,0,1684,1183,260,667,13,193,100,8,99,64,62,28,34,61,58,26
+inferno,3,65,4552,3,672,0,0,0,0,0,0,0,0,0,672,501,84,304,5,84,22,3,44,32,26,9,17,24,23,11
+mirage,8,198,13901,8,1533,0,0,0,0,0,0,0,0,0,1533,1010,201,548,17,197,60,8,105,61,60,21,39,58,53,24
+nuke,8,154,10071,8,1102,0,0,0,0,0,0,0,0,0,1102,792,156,447,9,137,42,8,78,66,62,9,53,62,59,32
+overpass,2,45,2974,2,362,0,0,0,0,0,0,0,0,0,362,250,49,142,4,47,13,2,24,17,17,4,13,16,16,3
+vertigo,1,19,1231,1,105,0,0,0,0,0,0,0,0,0,105,83,19,38,2,19,9,1,8,9,9,4,5,9,7,4

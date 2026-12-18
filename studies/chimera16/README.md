@@ -1856,3 +1856,19 @@ Train a conditional winner model on first casualties with team totals, state, vi
 Run replyequipment16.py for a [retrospective comparison](development/replyequipment.csv). In 193 matched pairs, losing someone at least 500 above the remaining teammates' average equipment value yielded a 31.6% win rate versus 32.6% after losing someone at least 500 below. The sign reversed with same-map matching.
 
 Run replypickup16.py for [possible transfers](development/replypickup.csv). Deduplicate deaths with four half-second transitions on each side of the last live snapshot. Count a nearby player gaining the same gun type within 250 units of the last living position. Across 2,263 gun observations there were 21 teammate and 46 opponent matches after the snapshot and zero in the earlier transitions. Only one of 601 kit observations had a teammate match afterward. These selected histories require continued observation. Item identities, precise death locations and actual pickups remain unknown. All evaluations use development data.
+
+### Does one well-equipped player change how a team fights?
+
+[HLTV's viewing guide](https://www.hltv.org/news/38480/how-to-watch-counter-strike) describes the hero AK setup. Here a holder is the only living teammate carrying an AK, M4 or AWP, with at least one other player alive. This broader inventory proxy includes late-round situations and teammates with other primary weapons.
+
+Run replyprotect16.py from the repository root. In [1,374 quiet preplant team windows](development/replyprotect.csv) across 198 rounds with stable live rosters and tracked team inventory over two seconds, holders and teammates traveled about 187 horizontal units each. Estimated exposure to enemy sight was similar. Holders took damage within three seconds in 6.04% of windows versus 4.69% averaged across their teammates. They also dealt the first damage more often, 3.20% versus 2.48%. This does not establish intentional protection or who should lead.
+
+Run replyscarce16.py with --utility after replyduel16.py. Hold the probability of each side scoring the first qualifying kill within three seconds fixed. On [map transfer](development/replyscarce.csv), predicting whether the holder scores that kill improved Brier from 0.005225 with uniform assignment to 0.004284 across 12,396 windows. There were only 72 positives. For a player without a tracked gun killing one with a tracked gun, the joint forecast scored 0.018898, virtually tied with multiplying separate killer and victim shares within each direction.
+
+Fit conditional winner models with team resources, player equipment and directed route distance. After identifying which teams have just one tracked gun and multiple survivors, adding whether the actual killer or victim holds that gun moved conditional map Brier from 0.124208 to 0.124151. The interval spans zero. Weight the incremental conditional prediction including matchup interactions by the difference between forecast and uniform pair probabilities. This moved prospective round Brier from 0.152406 to 0.152408 on maps and 0.150678 to 0.150682 on teams. Keep the incumbent.
+
+### Do demos report actual pickups?
+
+Run replyitems16.py after smokerays16.py. All [35 scored development demos](development/replyitems.csv) supplied item_pickup. The parser returned no item_remove, item_equip or weapon_drop events. More than ten seconds after freeze time and before round end, there were 895 primary weapon pickups in 428 rounds. The silent flag was set on 294. It cannot tell us which players heard anything.
+
+Within 175 units and five seconds of another player's death, 280 primary pickups matched the inventory of at least one nearby casualty. Choosing the most recent matching casualty gave 194 opponents and 86 teammates. The event confirms a pickup. The source remains inferred because the records lack an item instance identifier. These counts use full rounds for a retrospective audit only.
