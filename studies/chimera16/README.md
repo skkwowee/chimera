@@ -2120,3 +2120,15 @@ Estimate velocity by backward differences through cutoff. Project the remaining 
 The same half-strength winner adjustment based on which side deals the first HE damage worsened map Brier from 0.152406 to 0.152427 and team Brier from 0.150678 to 0.150712. Keep the incumbent. Predicting any damage ignores severity, victim health and how many teammates are caught.
 
 [Movement around active fire](development/burnescape.csv) also mattered descriptively. Match within 350 units of a burn origin on distance, age, height, movement speed and prior HP loss. In the next two seconds 16/242 moving away over the preceding 250 ms took fire damage from the thrower versus 36/242 approaching. These overlapping samples and approximate origins cannot identify a causal effect.
+
+### Can a victim's movement predict how much HE damage they take?
+
+Run blastlabels16, blastavoid16, blastbody16 (Embree) and blastvalue16 after the flight study. [All 83 development demos](development/blastlabels.csv) agree with the earlier HE hit timing labels. Only the outcome extractor uses future hurt and death events. The scored subset contains 465 opposing damage links in two seconds, including 376 with an active projectile and a living target at cutoff. Only 13 of those 376 were lethal.
+
+[Cross-series matching](development/blastavoid.csv) pairs players on current predicted blast distance, remaining fuse, cover, speed and prior radial trend. Across 220 pairs, 48.6% moving away took damage at predicted detonation versus 67.7% moving toward it. The scored-only comparison was 48.4% versus 62.5% over 64 pairs. Movement may reflect existing plans. These demos cannot establish awareness or deliberate evasion.
+
+[Cross-fitted severity forecasts](development/blastvalue.csv) use 48 randomized trees to predict HP loss, death and any hit for each active owner and live enemy. The timing control includes health and armor. Add estimated distance, torso cover, then the clear fraction of five crouch-adjusted body rays. Extrapolate the last 125 ms of horizontal movement for at most half a second, stopping at the current position if the center path is blocked. Reverse the same motion as a directional control. Pair errors weight each of 4,343 opportunities equally.
+
+Map-transfer HP RMSE fell from 7.63 with timing to 4.69 with stationary cover, 4.67 with reversed motion and 4.40 with continued movement. Team-transfer errors were 7.60, 4.68, 4.64 and 4.39. Including a second bounce estimate hurt both. The improvement was smaller for total damage per active window, from 10.97 to 10.77 HP on maps versus stationary cover.
+
+Fit side-specific values of summed damage, deaths and hits on training outcomes conditional on state. Apply half the resulting local probability change using only predicted differences from the timing control at inference. Round Brier worsened from 0.152406 to 0.152422 on maps and 0.150678 to 0.150690 on teams. Retain the incumbent. Validation and independent confirmation remain closed.
