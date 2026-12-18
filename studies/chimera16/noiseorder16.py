@@ -11,7 +11,7 @@ from orderparts16 import main
 from social16 import peer_index
 
 
-def make(h, events=None, proxy=False):
+def make(h, events=None, proxy=False, *, survivors=False):
     n = len(h)
     hist = h[:, -9:]
     live = hist[..., 5] > 0
@@ -67,8 +67,12 @@ def make(h, events=None, proxy=False):
         start = alignment(t)
         late = alignment(t + 1) - start
         signal = hidden * strength
+        # Preserve the original diagnostic by default. Strict tests exclude dead listeners.
+        responders = live[:, t + 1] if survivors else live[:, t]
+        if survivors:
+            signal = signal * responders[:, I]
         changed = signal * late
-        peer = peer_index(live[:, t])
+        peer = peer_index(responders)
         alt = np.take_along_axis(late, peer[:, I] * 5 + J % 5, 1)
         blocks["range"].append(np.c_[pool(valid * strength), pool(signal), pool(signal * start)])
         for name, val in (("response", changed), ("prior", signal * early), ("peer", signal * alt)):
