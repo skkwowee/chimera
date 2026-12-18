@@ -119,7 +119,7 @@ def main(burst=False):
     evaluate(d, models, pre, event, "burstscore.csv" if burst else "retaliatescore.csv")
 
 
-def evaluate(d, models, pre, event, filename):
+def evaluate(d, models, pre, event, filename, sensitivity=False):
     dev = load_forecasts()[0]
     n = len(dev)
     y = d.win.to_numpy()
@@ -146,6 +146,16 @@ def evaluate(d, models, pre, event, filename):
             np.testing.assert_array_equal(q[~use], ref[~use])
             loss = (q - y[:n]) ** 2
             gain = (ref - y[:n]) ** 2 - loss
+            extra = {}
+            if sensitivity:
+                series = pd.factorize(dev.series)[0]
+                total = np.bincount(series, weights=w * gain)
+                weight = np.bincount(series, weights=w)
+                assert len(total) == 16
+                for m in (1, 2):
+                    keep = np.argsort(total)[:-m]
+                    extra[f"omit_best_{m}"] = total[keep].sum() / weight[keep].sum()
+                extra["median_series"] = np.median(total / weight)
             rows.append(
                 dict(
                     split=split,
@@ -156,6 +166,7 @@ def evaluate(d, models, pre, event, filename):
                     ece=score(q, y[:n], w)["ece"],
                     subset=w @ gain / w[use].sum(),
                     **interval(dev, w, gain),
+                    **extra,
                 )
             )
     pd.DataFrame(rows).to_csv(OUT / filename, index=False)

@@ -15,7 +15,7 @@ def bearing(x):
     return np.degrees(np.arctan2(x[..., 1], x[..., 0]))
 
 
-def main():
+def main(check=False):
     d, h, _, _ = development()
     n = len(load_forecasts()[0])
     pulse = np.load(OUT / "pulsefeatures-local.npz")
@@ -137,6 +137,11 @@ def main():
         ),
     ]
     common = np.c_[base, pack(post[:, 0] / 90)]
+    if check:
+        from lanecheck16 import test
+
+        test(d, pre, base, common, pack, r, i, j, k, delta, u, eligible, fired, angles, yaw, post, t, view)
+        return
     models = dict(base=base, common=common)
     for name, b in [("gunner", 1), ("parallel", 2)]:
         models[name] = np.c_[common, pack(post[:, b] / 90)]
@@ -159,4 +164,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    main("--check" in sys.argv)
