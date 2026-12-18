@@ -1,0 +1,17 @@
+side,frame,group,events,windows,shared,uniform_expected
+T,start,all,215,185,129,
+T,start,feasible,70,68,47,45.33333333333333
+T,start,one_choice,6,6,3,1.3333333333333333
+T,start,both_choice,1,1,1,0.3333333333333333
+T,either,all,215,185,129,
+T,either,feasible,90,82,56,52.66666666666667
+T,either,one_choice,13,12,7,3.6666666666666665
+T,either,both_choice,2,2,1,0.6666666666666666
+CT,start,all,190,174,85,
+CT,start,feasible,56,54,27,28.166666666666668
+CT,start,one_choice,21,20,7,8.166666666666666
+CT,start,both_choice,5,5,2,2.333333333333333
+CT,either,all,190,174,85,
+CT,either,feasible,73,68,30,32.416666666666664
+CT,either,one_choice,29,26,9,11.416666666666666
+CT,either,both_choice,9,9,4,2.9166666666666665
