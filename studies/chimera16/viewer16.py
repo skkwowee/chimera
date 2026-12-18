@@ -2,6 +2,7 @@
 
 import base64
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -84,6 +85,27 @@ def main():
         seconds=d.seconds[:n].tolist(),
         codes=base64.b64encode(codes.tobytes()).decode(),
     )
+    if "--turns" in sys.argv:
+        from competition16 import degrees
+
+        z = np.load(OUT / "turnview-maps-local.npz")
+        np.testing.assert_allclose(z["base"], adjusted, atol=1e-9)
+        x = h[:n, -2].copy()
+        initial = degrees(x)[:, I, J]
+        x[:, :, 3:5] = h[:n, -1, :, 3:5]
+        frozen = degrees(x)[:, I, J]
+        current = degrees(h[:n, -1])[:, I, J]
+        delta = z["turn"] - z["precise"]
+        assert abs(delta[inactive]).max() < 1e-9
+        packed = np.stack([initial, frozen, current, delta], axis=-1).astype("<f4")
+        assert np.isfinite(packed).all()
+        raw = adjusted + z["precise"].sum(1)
+        np.testing.assert_allclose(raw.clip(0, 1), z["prior"], atol=1e-10)
+        np.testing.assert_allclose((raw + packed[..., 3].sum(1, dtype=float)).clip(0, 1), z["pred"], rtol=0, atol=1e-8)
+        data.update(
+            turns=base64.b64encode(packed.tobytes()).decode(),
+            comparison=np.column_stack([z["prior"], z["pred"]]).tolist(),
+        )
     page = Path(__file__).with_name("viewer16.html").read_text()
     (OUT / "visibility.html").write_text(page.replace("/*DATA*/null", json.dumps(data, separators=(",", ":"))))
     print(

@@ -4,8 +4,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10171d;color:#ecf2f6;font:16px system-ui}main{max-width:1050px;margin:auto;padding:32px 20px}header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:32px;margin:8px 0}small{letter-spacing:2px;color:#72dfcc}p{line-height:1.5;color:#b2c4cf}button,input{background:#1d2b36;color:inherit;border:1px solid #3b4b57;border-radius:6px;padding:8px;font:inherit;cursor:pointer}button:hover,button:focus{outline:2px solid #72dfcc}button.on,.open{background:#73e2ca;color:#10202a}input{width:96px}nav{margin:20px 0}#meta{font-weight:bold}table{width:100%;table-layout:fixed;border-spacing:4px;min-width:700px}th{font-size:13px;color:#a0ccf5}th.t{color:#ffcc83}td{padding:0}td button{border:0;width:100%;height:36px;font-size:13px;padding:0}.wall{background:#2b3a45}.outside{background:#18232c;color:#8799a7}.smoke{background:#afa1da;color:#14142a}.flash{background:#ffe294;color:#261e17}.off{background:transparent;color:#71808b}.line span{padding:5px 9px;border-radius:5px;font-size:13px}#detail{border-left:3px solid #72dfcc;background:#1b2933;padding:16px;margin-top:18px;line-height:1.6}footer{font-size:14px;color:#a1b2c2;line-height:1.6;margin-top:20px}.scroll{overflow:auto}
 #attribution{margin-top:28px;padding:22px;background:#16232c;border-radius:12px}#attribution h2{margin:0;font-size:21px}#attribution strong{font-variant-numeric:tabular-nums;color:#72dfcc;font-size:22px}#attribution input{width:150px;vertical-align:middle;accent-color:#72dfcc}#bars{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:6px 24px}.player{display:grid;grid-template-columns:38px 80px 1fr 74px;align-items:center;gap:6px;font:14px system-ui;font-variant-numeric:tabular-nums;padding:6px 0}.player i{display:block;position:relative;height:12px;background:linear-gradient(to right,#233644 49.5%,#728596 49.5%,#728596 50.5%,#233644 50.5%)}.player b{position:absolute;height:100%;border-radius:2px}.player span:last-child{text-align:right}.player span:nth-child(2){color:#9fb3c3}button:disabled{opacity:.45;cursor:default}@media(max-width:790px){#bars{display:block}#attribution{padding:12px}.player{grid-template-columns:34px 65px 1fr 62px;font-size:12px}}
-#support{margin-top:20px;padding:20px;background:#16232c;border-radius:12px}
-#support h2{margin:0;font-size:21px}#support strong{color:#72dfcc;font-variant-numeric:tabular-nums}
+#reaction,#support{margin-top:20px;padding:20px;background:#16232c;border-radius:12px}
+#reaction h2,#support h2{margin:0;font-size:21px}#support strong{color:#72dfcc;font-variant-numeric:tabular-nums}
 #pairs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}#pairs button{font-size:14px}
 #supportDetail{padding:14px;background:#10171d;border-radius:8px;line-height:1.6}
 #sightList{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
@@ -42,6 +42,11 @@
 <div id="sightList"></div>
 <p>Arrows below each time show estimated viewing directions. The model uses counts of these links. The change compares two fitted forecasts and cannot assign credit or blame to an individual. A pair can have a nonzero change even with no extra links.</p>
 </section>
+<section id="reaction" hidden>
+<header><h2>How did aim change in half a second?</h2><button id="turnNext">Next turn toward a visible opponent</button></header>
+<p id="angles"></p><p id="contrast"></p>
+<p>Angles measure aim error to the opponent's torso. Holding positions fixed isolates the change from turning. The experimental comparison adds turn features for both players to a model that already includes precise alignment, visibility and coarse turn history. Pair contributions include changes in competing risks and fitted weights. They cannot measure what would have happened if the player had turned differently.</p>
+</section>
 <footer>Open means at least one of four static rays is clear within an estimated viewport. Smoke is an approximate volume. Flash time is estimated from sampled reports. Zoom, aspect ratio, moving doors and smoke gaps can change what was visible. The spotting flag is separate evidence. No eye tracking or player-screen recording is used.</footer>
 </main>
 <script>
@@ -62,10 +67,32 @@ function extras(n,t,e){
  }
  return out;
 }
+const turns=data.turns?new DataView(Uint8Array.from(atob(data.turns),c=>c.charCodeAt(0)).buffer):null;
+const angleField=(n,e,c)=>turns.getFloat32((n*50+e)*16+c*4,true);
+el('turnNext').onclick=()=>{
+ for(let q=1;q<=N;q++){
+  const n=(k+q)%N;
+  for(let e=0;e<50;e++){
+   const [a,b]=ends(e);
+   if((code(n,0,a,b)&7)===0&&!data.flash[n][0][a]&&data.live[n][1][a]&&data.live[n][1][b]&&angleField(n,e,0)-angleField(n,e,1)>=10){f=1;show(n,e);return;}
+  }
+ }
+};
+function reaction(){
+ el('reaction').hidden=!turns||selected===undefined;
+ if(el('reaction').hidden)return;
+ const [a,b]=ends(selected), [p,q]=data.comparison[k];
+ const [start,end,current]=[0,1,2].map(c=>angleField(k,selected,c).toFixed(1)+'°');
+ const visible=(code(k,0,a,b)&7)===0&&!data.flash[k][0][a];
+ const total=Array.from({length:50},(_,e)=>angleField(k,e,3)).reduce((a,b)=>a+b,0);
+ el('angles').textContent=name(a)+' → '+name(b)+' · '+(visible?'Estimated visible':'Estimated obscured or outside view')+' at start · '+start+' initially → '+end+' with positions fixed → '+current+' at actual positions';
+ el('contrast').textContent='T win forecast with additional turn features · '+(100*p).toFixed(3)+'% → '+(100*q).toFixed(3)+'% · Selected direction '+signed(angleField(k,selected,3))+' points · All directions '+signed(total)+' points before probability limits';
+}
 function support(edge){
  const livePairs=Array.from({length:50},(_,e)=>e).filter(e=>ends(e).every(i=>data.live[k][1][i]));
  livePairs.sort((a,b)=>Math.abs(field(k,b,1))-Math.abs(field(k,a,1)));
  selected=livePairs.includes(edge)?edge:livePairs[0];
+ reaction();
  const p=data.estimates[k][1],q=data.adjusted[k];
  const total=livePairs.reduce((sum,e)=>sum+field(k,e,1),0);
  const clipping=q-p-total;
