@@ -31,7 +31,7 @@ def parts(base, other):
     return result
 
 
-def main():
+def main(tempo=False):
     dev = load_forecasts()[0]
     n = len(dev)
     w = weights(dev)
@@ -43,12 +43,20 @@ def main():
         history = np.load(OUT / f"contactpast-{split}-local.npz")["history"]
         gun = np.load(OUT / f"noiseorder-{split}-local.npz")["response"]
         step = np.load(OUT / f"steporder-{split}-local.npz")["response"]
-        for name, a, b in [
+        comparisons = [
             ("history", counts, history),
             ("gun", history, gun),
             ("step", gun, step),
             ("total", counts, step),
-        ]:
+        ]
+        if tempo:
+            z = np.load(OUT / f"tempo-{split}-local.npz")
+            comparisons = [
+                ("motion", gun, z["motion"]),
+                ("total_motion", counts, z["motion"]),
+                ("stops", z["common"], z["actual"]),
+            ]
+        for name, a, b in comparisons:
             q = parts(a, b)
             q["ref"] = a
             p, loss = forecast(split, q, np.arange(n), truth)
@@ -70,9 +78,11 @@ def main():
                         )
                     )
     out = pd.DataFrame(rows)
-    out.to_csv(OUT / "soundparts.csv", index=False)
+    out.to_csv(OUT / ("tempoparts.csv" if tempo else "soundparts.csv"), index=False)
     print(out[out.task == "winner"].round(6).to_string(index=False))
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    main("--tempo" in sys.argv)

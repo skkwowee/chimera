@@ -7,7 +7,7 @@ from firstrike16 import labels
 from history16 import OUT, development, load_forecasts
 
 
-def main(profile="allybearing", name="bearingscore"):
+def main(profile="allybearing", name="bearingscore", comparisons=None):
     dev = load_forecasts()[0]
     n = len(dev)
     h = development()[1]
@@ -28,7 +28,7 @@ def main(profile="allybearing", name="bearingscore"):
         for p in q.values():
             np.testing.assert_allclose(p.sum(1), 1, atol=1e-6)
             assert p[:, :50][~valid[:n]].max() < 1e-8
-        for ref, key in [
+        for ref, key in comparisons or [
             ("memory", "cue"),
             ("cue", "after"),
             ("before", "after"),

@@ -1,0 +1,4 @@
+mode,last,pairs,windows,series
+expiry,False,4,4,4
+movement,False,325,199,16
+movement,True,61,34,16
