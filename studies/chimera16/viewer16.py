@@ -37,7 +37,30 @@ def main():
         p = np.load(OUT / f"{profile}-maps-local.npz")[key]
         np.testing.assert_allclose(p.sum(1), 1, atol=1e-6)
         estimates.append(np.rint(p * 10000).astype(int).tolist())
+    from firstrike16 import I, J
+
+    credit = np.load(OUT / "fallcredit-maps-local.npz")
+    terms = credit["terms"]
+    left = terms[:, :, 0] @ np.eye(10)[I] + (terms[:, :, 1] + terms[:, :, 2]) @ np.eye(10)[J]
+    right = (terms[:, :, 0] + terms[:, :, 2]) @ np.eye(10)[I] + terms[:, :, 1] @ np.eye(10)[J]
+    np.testing.assert_allclose((left + right) / 2, credit["players"], atol=1e-12)
+    for value in (left, right):
+        np.testing.assert_allclose(value.sum(1) + credit["base"] + credit["clipping"], credit["pred"], atol=1e-12)
+    ready = np.load(OUT / "readystate-local.npy")[:n, -1]
+    status = ready[:, :, 0].copy()
+    status[(status >= 4) & (ready[:, :, 1] == 0)] = 6
+    status[ready[:, :, 2] == 1] = 7
+    idx = dev.set_index(["series", "demo", "round", "seconds"]).index
+
+    def adjacent(seconds):
+        return idx.get_indexer(dev.assign(seconds=dev.seconds + seconds).set_index(idx.names).index).tolist()
+
     data = dict(
+        before=adjacent(-5),
+        after=adjacent(5),
+        estimates=np.column_stack([credit["base"], credit["pred"], credit["clipping"]]).tolist(),
+        allocation=np.round(np.stack([left, right], 1) * 100, 6).tolist(),
+        status=status.tolist(),
         predictions=estimates,
         start=first,
         live=live.astype(int).tolist(),

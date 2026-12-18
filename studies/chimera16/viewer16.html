@@ -3,6 +3,7 @@
 <title>Chimera 16 · Sightlines</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10171d;color:#ecf2f6;font:16px system-ui}main{max-width:1050px;margin:auto;padding:32px 20px}header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:32px;margin:8px 0}small{letter-spacing:2px;color:#72dfcc}p{line-height:1.5;color:#b2c4cf}button,input{background:#1d2b36;color:inherit;border:1px solid #3b4b57;border-radius:6px;padding:8px;font:inherit;cursor:pointer}button:hover,button:focus{outline:2px solid #72dfcc}button.on,.open{background:#73e2ca;color:#10202a}input{width:96px}nav{margin:20px 0}#meta{font-weight:bold}table{width:100%;table-layout:fixed;border-spacing:4px;min-width:700px}th{font-size:13px;color:#a0ccf5}th.t{color:#ffcc83}td{padding:0}td button{border:0;width:100%;height:36px;font-size:13px;padding:0}.wall{background:#2b3a45}.outside{background:#18232c;color:#8799a7}.smoke{background:#afa1da;color:#14142a}.flash{background:#ffe294;color:#261e17}.off{background:transparent;color:#71808b}.line span{padding:5px 9px;border-radius:5px;font-size:13px}#detail{border-left:3px solid #72dfcc;background:#1b2933;padding:16px;margin-top:18px;line-height:1.6}footer{font-size:14px;color:#a1b2c2;line-height:1.6;margin-top:20px}.scroll{overflow:auto}
+#attribution{margin-top:28px;padding:22px;background:#16232c;border-radius:12px}#attribution h2{margin:0;font-size:21px}#attribution strong{font-variant-numeric:tabular-nums;color:#72dfcc;font-size:22px}#attribution input{width:150px;vertical-align:middle;accent-color:#72dfcc}#bars{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:6px 24px}.player{display:grid;grid-template-columns:38px 80px 1fr 74px;align-items:center;gap:6px;font:14px system-ui;font-variant-numeric:tabular-nums;padding:6px 0}.player i{display:block;position:relative;height:12px;background:linear-gradient(to right,#233644 49.5%,#728596 49.5%,#728596 50.5%,#233644 50.5%)}.player b{position:absolute;height:100%;border-radius:2px}.player span:last-child{text-align:right}.player span:nth-child(2){color:#9fb3c3}button:disabled{opacity:.45;cursor:default}@media(max-width:790px){#bars{display:block}#attribution{padding:12px}.player{grid-template-columns:34px 65px 1fr 62px;font-size:12px}}
 </style>
 <main>
 <small>CHIMERA 16 &nbsp; / &nbsp; DEVELOPMENT REPLAYS</small>
@@ -13,6 +14,15 @@
 <div class="scroll"><table id="grid"></table></div>
 <div id="detail" aria-live="polite">Select a viewer and target.</div>
 <p>Probability order is routes → static sightlines → smoke and flash estimates. Each model was evaluated with these teams and this map held out. Differences between models do not measure causal effects.</p>
+<section id="attribution">
+<header><h2>T round-win forecast</h2><strong id="prob"></strong></header>
+<p id="change"></p>
+<div id="bars"></div>
+<nav><label>Interaction share assigned to attacker <input type="range" min="0" max="100" value="50" step="5" id="share"> <output id="percent"></output></label><button id="reset">Equal split</button></nav>
+<div class="line"><button id="back">−5 s in round</button><button id="forward">+5 s in round</button><button id="large">Next shift over 1 point</button></div>
+<p>Bars show contributions in percentage points to the T forecast at the current cut. The baseline uses team readiness. The adjustment replaces equal first-elimination chances among live pairs with predicted chances, holding team risks fixed. Orange raises the T estimate and blue lowers it.</p>
+<p>Moving the slider changes how shared effects are divided. The total stays fixed. These values explain the model and cannot establish who caused a win.</p>
+</section>
 <footer>Open means at least one of four static rays is clear within an estimated viewport. Smoke is an approximate volume. Flash time is estimated from sampled reports. Zoom, aspect ratio, moving doors and smoke gaps can change what was visible. The spotting flag is separate evidence. No eye tracking or player-screen recording is used.</footer>
 </main>
 <script>
@@ -25,8 +35,33 @@ const code=(n,t,i,j)=>bytes.charCodeAt(((n*2+t)*10+i)*10+j);
 function forecast(index){
  return data.predictions.map(a=>(a[k][index]/100).toFixed(2)+'%').join(' → ');
 }
+function explain(){
+ const [base,p,clip]=data.estimates[k], frac=Number(el('share').value)/100;
+ const v=data.allocation[k][0].map((a,i)=>a*(1-frac)+frac*data.allocation[k][1][i]);
+ const fmt=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(3);
+ el('prob').textContent=(base*100).toFixed(2)+'% → '+(p*100).toFixed(2)+'%';
+ el('change').textContent='Window '+k+' · '+data.seconds[k]+' s · '+fmt(100*(p-base))+' percentage points'+(Math.abs(clip)>1e-6?' including '+fmt(100*clip)+' from probability limits':'');
+ el('percent').textContent=el('share').value+'%';
+ const bars=el('bars'), ceiling=Math.max(.1,...v.map(Math.abs));
+ bars.replaceChildren();
+ v.forEach((x,i)=>{
+ const line=document.createElement('div'),width=Math.abs(x)*50/ceiling;
+ line.className='player';
+ const item=data.live[k][1][i]?['Unknown','Knife','Utility','C4','Scoped gun','Other','Empty','Reload'][data.status[k][i]]:'Dead';
+ line.innerHTML='<span>'+name(i)+'</span><span>'+item+'</span><i><b style="width:'+width+'%;left:'+(x<0?50-width:50)+'%;background:'+(x<0?'#a0ccf5':'#ffcc83')+'"></b></i><span>'+fmt(x)+'</span>';
+ bars.append(line);
+ });
+ el('back').disabled=data.before[k]<0;
+ el('forward').disabled=data.after[k]<0;
+}
+el('share').oninput=explain;
+el('reset').onclick=()=>{el('share').value=50;explain()};
+el('back').onclick=()=>show(data.before[k]);
+el('forward').onclick=()=>show(data.after[k]);
+el('large').onclick=()=>{for(let q=1;q<=N;q++){const n=(k+q)%N,a=data.estimates[n];if(Math.abs(a[1]-a[0])>.01){show(n);return}}};
 function show(n){
  k=Math.min(N-1,Math.max(0,Math.round(n)||0));
+ explain();
  el('win').value=k;el('win').max=N-1;
  el('meta').textContent=data.maps[k].toUpperCase()+' · '+data.seconds[k]+' s';
  el('now').className=f?'on':'';el('early').className=f?'':'on';

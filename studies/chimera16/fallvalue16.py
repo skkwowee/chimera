@@ -9,10 +9,7 @@ from order16 import context, interval, score, weights
 from sklearn.linear_model import LogisticRegression
 
 
-def main():
-    d, h, _, _ = development()
-    dev, _, _ = load_forecasts()
-    n = len(dev)
+def value_inputs(d, h):
     valid, feat = design(h)
     r, e = np.where(labels(valid))
     state = context(d, h)[0]
@@ -23,6 +20,15 @@ def main():
     near = np.exp(-np.linalg.norm(h[:, -1, ally, :3] - h[:, -1, I, None, :3], axis=-1) / 600) * live[:, ally]
     support = seen[:, ally, I[:, None]].sum(2)
     extra = np.dstack([z, near.max(2), support, support * z[..., 1]])
+    return valid, r, e, state, extra
+
+
+def main():
+    d, h, _, _ = development()
+    dev, _, _ = load_forecasts()
+    n = len(dev)
+    valid, r, e, state, extra = value_inputs(d, h)
+    live = h[:, -1, :, 5] > 0
     sign = np.where(I < 5, 1.0, -1.0)
     features = np.concatenate(
         [
@@ -75,6 +81,9 @@ def main():
         np.savez(
             OUT / f"fallcredit-{split}-local.npz",
             players=players,
+            value=value,
+            joint=q,
+            uniform=uniform,
             terms=terms,
             base=p,
             pred=forecast,
