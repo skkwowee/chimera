@@ -74,6 +74,7 @@ def main():
                 torso[:, 2] += 45
                 rays[r, a, c, m, s] = clear(scene, eye, torso)
         del mesh, scene, tri
+    np.save(OUT / "approachpoints-local.npy", points)
     flash = np.load(OUT / "pastview-local.npz")["flash"][ix, -1, :5]
     scope = np.load(DEST / "observed_local.npy", mmap_mode="r")[ix, -1, :, 2] > 0
     possible = np.zeros_like(rays)
