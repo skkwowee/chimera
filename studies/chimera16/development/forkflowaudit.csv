@@ -1,0 +1,13 @@
+model,scope,pairs,positive,exposed,hits,unexposed_hits
+actual,all,24813,244,143,54,190
+actual,hidden,24726,199,91,29,170
+reverse,all,24813,244,60,21,223
+reverse,hidden,24726,199,41,11,188
+aim,all,24813,244,65,26,218
+aim,hidden,24726,199,41,16,183
+wall,all,24813,244,286,74,170
+wall,hidden,24726,199,231,48,151
+fixed,all,24813,244,114,54,190
+fixed,hidden,24726,199,57,24,175
+guard,all,24813,244,93,43,201
+guard,hidden,24726,199,40,15,184

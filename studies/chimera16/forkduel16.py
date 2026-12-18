@@ -8,7 +8,7 @@ from order16 import interval, weights
 from social16 import peer_index
 
 
-def main(lane=False):
+def main(lane=False, flow=False):
     d, h, _, _ = development()
     ix, x = inputs(d, h)
     state = h[ix, -1]
@@ -78,6 +78,32 @@ def main(lane=False):
             name: (delay > 0) & (delay <= 128)
             for name, delay in [("out", damage[ix[r], k, a]), ("in", damage[ix[r], a, k])]
         }
+    if flow:
+        raw = np.load(OUT / "forkflow-local.npy", mmap_mode="r")
+        v = raw[ix[r], k * 5 + a]
+        swap = raw[ix[r], (peer[r, j] + 5) * 5 + a]
+        common = np.c_[
+            base,
+            fields["actual"][:, -2:],
+            np.linalg.norm(state[r, a, :2] - h[ix[r], -2, a, :2], axis=1) / 125,
+            np.linalg.norm(state[r, k, :2] - h[ix[r], -2, k, :2], axis=1) / 125,
+        ]
+        fields = {"lane": common}
+        for name, m in [
+            ("actual", v[:, 2, :, 1]),
+            ("fixed", v[:, 0, :, 1]),
+            ("guard", v[:, 1, :, 1]),
+            ("wall", v[:, 2, :, 0]),
+            ("aim", v[:, 2, :, 2]),
+            ("reverse", v[:, 3, :, 1]),
+            ("peer", swap[:, 2, :, 1]),
+        ]:
+            fields[name] = np.c_[common, m[:, :2]]
+        grid = np.load(OUT / "pathgrid-local.npy", mmap_mode="r")[ix[r], k * 5 + a, :, :2]
+        fields["grid"] = np.c_[common, grid[:, 0].mean((2, 3))]
+        fields["back_grid"] = np.c_[common, grid[:, 1].mean((2, 3))]
+        fields["combined"] = np.c_[fields["wall"], v[:, 2, :2, 1]]
+        fields["mixed"] = np.c_[fields["grid"], v[:, 2, :2, 1]]
     ids = np.flatnonzero(ix[r] < len(load_forecasts()[0]))
     f = d.iloc[ix[r[ids]]].reset_index(drop=True)
     w = weights(f)
@@ -97,6 +123,17 @@ def main(lane=False):
                 if lane
                 else [("base", "actual"), ("peer", "actual"), ("frozen", "actual"), ("actual", "history")]
             )
+            if flow:
+                pairs.extend(
+                    [
+                        ("lane", "wall"),
+                        ("wall", "combined"),
+                        ("wall", "grid"),
+                        ("lane", "grid"),
+                        ("grid", "mixed"),
+                        ("back_grid", "grid"),
+                    ]
+                )
             for b, m in pairs:
                 u = (pred[b] - y[ids]) ** 2
                 v = (pred[m] - y[ids]) ** 2
@@ -113,10 +150,12 @@ def main(lane=False):
                         **interval(f, w, u - v),
                     )
                 )
-    pd.DataFrame(rows).to_csv(OUT / ("forkintercept.csv" if lane else "forkduel.csv"), index=False)
+    pd.DataFrame(rows).to_csv(
+        OUT / ("forkflowhit.csv" if flow else "forkintercept.csv" if lane else "forkduel.csv"), index=False
+    )
 
 
 if __name__ == "__main__":
     import sys
 
-    main("--lane" in sys.argv)
+    main("--lane" in sys.argv or "--flow" in sys.argv, "--flow" in sys.argv)
