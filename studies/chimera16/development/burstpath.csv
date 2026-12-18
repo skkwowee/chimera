@@ -1,0 +1,13 @@
+group,case,hits,fire,continued,early,returned,first_damage
+scored,all,1183,831,256,555,411,233
+scored,quiet,529,267,0,129,118,68
+scored,due,286,265,256,237,154,89
+scored,strict,202,185,183,170,103,67
+scored,continued,256,256,256,237,153,88
+scored,broken,30,9,0,0,1,1
+extra,all,1590,1071,369,730,544,312
+extra,quiet,699,332,0,155,157,95
+extra,due,411,391,369,348,231,133
+extra,strict,280,266,256,243,150,91
+extra,continued,369,369,369,346,221,126
+extra,broken,42,22,0,2,10,7

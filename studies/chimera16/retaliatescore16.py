@@ -9,7 +9,7 @@ from sklearn.linear_model import LogisticRegression
 from social16 import peer_index
 
 
-def design(d, h):
+def design(d, h, burst=False):
     cache = np.load(OUT / "retaliate-local.npz")
     event = cache["event"]
     r, j = np.where((event[..., 0] > 0) & (event[..., 3] > 0) & (event[..., 5] == 0))
@@ -72,6 +72,26 @@ def design(d, h):
         ),
     ]
     common = np.c_[base, timing(j, 3), helper(3)]
+    if burst:
+        first, count, due, strict, follows = np.load(OUT / "burstpath-local.npy")[r, j].T
+        np.testing.assert_array_equal(first, a[:, 0])
+        any_hit = hit | (a[:, 2] > 0)
+        earliest = np.where(a[:, 1:3] > 0, a[:, 1:3], 33).min(1)
+        context = np.c_[common, pack(count / 5, due > 0, strict), helper(0)]
+        control = np.c_[context, pack(any_hit, any_hit & (earliest > 6))]
+        models = dict(
+            base=context,
+            common=control,
+            target=np.c_[control, pack(hit)],
+            target_peer=np.c_[control, pack((peer != j) & (ans[row, peer, 1] > 0))],
+            target_with_peer=np.c_[control, pack((peer != j) & hit)],
+            cadence=np.c_[control, pack(follows)],
+            fresh=np.c_[control, pack((first > 6) & quiet)],
+            uninterrupted=np.c_[control, pack(hit & (follows > 0))],
+            outside=np.c_[control, pack(hit & (follows == 0))],
+            restart=np.c_[control, pack(hit & quiet & (first > 6))],
+        )
+        return models, pre, np.bincount(r, minlength=len(d)) > 0
     models = dict(
         base=base,
         common=common,
@@ -93,13 +113,13 @@ def design(d, h):
     return models, pre, np.bincount(r, minlength=len(d)) > 0
 
 
-def main():
+def main(burst=False):
     d, h, _, _ = development()
     dev = load_forecasts()[0]
     n = len(dev)
     y = d.win.to_numpy()
     w = weights(dev)
-    models, pre, event = design(d, h)
+    models, pre, event = design(d, h, burst)
     use = pre[:n] & event[:n]
     rows = []
     for split in ("teams", "maps"):
@@ -134,8 +154,10 @@ def main():
                     **interval(dev, w, gain),
                 )
             )
-    pd.DataFrame(rows).to_csv(OUT / "retaliatescore.csv", index=False)
+    pd.DataFrame(rows).to_csv(OUT / ("burstscore.csv" if burst else "retaliatescore.csv"), index=False)
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    main("--burst" in sys.argv)
