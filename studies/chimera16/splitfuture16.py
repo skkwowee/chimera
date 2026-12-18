@@ -47,6 +47,15 @@ def main():
         chosen = np.where((score == top[:, None]).sum(1) == 1, score.argmax(1), 10)
         labels[use] = chosen
         if threshold == 300:
+            ordered = dist[use][np.arange(len(use))[:, None], order]
+            np.savez(
+                OUT / "splitall-local.npz",
+                use=use,
+                before=ordered[:, :, 0],
+                after=ordered[:, :, 1],
+                live=live,
+                shift=valid,
+            )
             np.save(OUT / "splitfuture-local.npy", labels[ix])
         g = labels[ix[ix < n]]
         rows.append(
