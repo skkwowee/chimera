@@ -134,6 +134,11 @@ def main():
                 m = min(320, len(x) - cut - 1)
                 np.testing.assert_array_equal(active[cut + 1 : cut + m + 1], flags[i, :m])
                 checks += 1
+            gaps = np.flatnonzero((x == 0).all((1, 2)))
+            assert ((gaps > 0) & (gaps < len(x) - 1)).all() and (np.diff(gaps) > 1).all()
+            # Carry pose across isolated missing ticks. Bridge only uninterrupted flags.
+            x[gaps] = x[gaps - 1]
+            x[gaps, :, 1] *= x[gaps + 1, :, 1]
             for kind, row in episodes(x, e, scene):
                 records.append(dict(series=series, demo=demo, round=k, kind=kind, **row))
     assert checks == 1692, checks

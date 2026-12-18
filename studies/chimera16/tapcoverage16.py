@@ -49,6 +49,13 @@ def main():
             live[off + t] = alive
             seen[off + t] = True
             windows.append((k, starts[r], alive[0, :5].any(), not active[r].any(), z))
+        row = dev.iloc[ix[0]]
+        key = str(row.series) + "_" + row.demo + ".npz"
+        with np.load(OUT / "tapclock_v2_local" / key) as cache:
+            episode = cache[f"x{row['round']}"]
+        gaps = np.flatnonzero((episode == 0).all((1, 2))) + size - len(episode)
+        gaps = gaps[(gaps > 0) & (gaps < size - 1)]
+        flags[gaps] |= flags[gaps - 1] & flags[gaps + 1] & seen[gaps, None]
         intervals += np.bincount(live[1:, :5].any(1)[seen[:-1] & seen[1:]].astype(int), minlength=2)
         onset = flags[1:] & ~flags[:-1] & (seen[:-1] & seen[1:])[:, None]
         for left, c in zip(*np.where(onset), strict=True):
