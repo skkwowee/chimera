@@ -106,6 +106,19 @@ def main():
             turns=base64.b64encode(packed.tobytes()).decode(),
             comparison=np.column_stack([z["prior"], z["pred"]]).tolist(),
         )
+    if "--timing" in sys.argv:
+        from pathtrade16 import C
+
+        timed = np.load(OUT / "timedtrade-maps-local.npz")
+        clock = timed["clock"]
+        mass = credit["joint"].reshape(n, 50)
+        reply = (clock[..., None] * timed["forward"]).sum(2)
+        np.testing.assert_allclose(clock.sum(2), 1)
+        assert reply.sum(2).max() <= 1.000001 and mass.sum(1).max() <= 1.000001
+        assert reply[~live[:, 1, C]].max() < 1e-8
+        packed = np.concatenate([mass[..., None], clock, reply], axis=2).astype("<f4")
+        assert np.isfinite(packed).all()
+        data["timing"] = base64.b64encode(packed.tobytes()).decode()
     page = Path(__file__).with_name("viewer16.html").read_text()
     (OUT / "visibility.html").write_text(page.replace("/*DATA*/null", json.dumps(data, separators=(",", ":"))))
     print(
