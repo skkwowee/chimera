@@ -67,6 +67,8 @@ def main():
         profile = "equipment"
     if "--kitvalue" in sys.argv:
         profile = "kitvalue"
+    if "--zoneactor" in sys.argv:
+        profile = "zoneactor"
     if "--ring" in sys.argv:
         profile = "ring"
     if "--converge" in sys.argv:

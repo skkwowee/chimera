@@ -1,5 +1,7 @@
 """Distances to prior rounds' plant locations, available online even on unseen maps."""
 
+import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
@@ -11,10 +13,13 @@ from scipy.sparse.csgraph import dijkstra
 def main():
     d, h, _, _ = development()
     carrier = np.load(OUT / "inventory-local.npy", mmap_mode="r")[:, -1, :5, 0]
-    dist = np.zeros((len(d), 3, 10, 2), dtype="f")
+    dist = np.zeros((len(d), 5, 10, 2), dtype="f")
     source = np.zeros(len(d), int)
+    hashes = json.loads((Path(__file__).resolve().parents[1] / "chimera13/geometry.json").read_text())
     for name, rows in d.groupby("map"):
-        tree, adj = graph(Path.home() / ".awpy/navs" / f"de_{name}.json")
+        path = Path.home() / ".awpy/navs" / f"de_{name}.json"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == hashes[name]["sha256"]
+        tree, adj = graph(path)
         for (series, demo), group in rows.groupby(["series", "demo"]):
             log = np.load(DEST / "clock_local" / f"{series}_{demo}.npy")
             for number, chunk in group.groupby("round"):
@@ -27,7 +32,7 @@ def main():
                 anchors = prior[known, 1:]
                 err, ends = tree.query(anchors)
                 paths = dijkstra(adj.T, directed=True, indices=ends)
-                x = h[ix, -5::2, :, :3]
+                x = h[ix, -5:, :, :3]
                 error, nodes = tree.query(x)
                 nav = paths[:, nodes]
                 direct = np.linalg.norm(x[None] - anchors[:, None, None, None], axis=-1)
@@ -40,7 +45,7 @@ def main():
         print(name, (source[rows.index] > 0).sum(), flush=True)
     assert (source < d["round"].to_numpy()).all()
     assert np.isfinite(dist).all() and (dist[..., 0] >= dist[..., 1]).all()
-    np.savez(OUT / "priorzone-local.npz", dist=dist, source=source)
+    np.savez(OUT / "priorzone-local.npz", dist=dist[:, ::2], exact=dist, source=source)
 
 
 if __name__ == "__main__":

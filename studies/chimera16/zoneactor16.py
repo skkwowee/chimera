@@ -8,13 +8,16 @@ from history16 import OUT
 from social16 import peer_index
 
 
-def build(h):
+def build(h, exact=False):
     data = np.load(OUT / "priorzone-local.npz")
     active = data["source"] > 0
     # All distances use the same landmark chosen at the forecast cutoff.
     # Interpolate the two intervening half seconds, never beyond the cutoff.
     raw = data["dist"]
     d = np.stack([raw[:, 0], raw[:, :2].mean(1), raw[:, 1], raw[:, 1:].mean(1), raw[:, 2]], 1)
+    if exact:
+        d = data["exact"]
+        np.testing.assert_array_equal(d[:, ::2], raw)
     live = h[:, -5:, :, 5] > 0
     route = d[..., 0]
     near = np.exp(-route / 700)
@@ -51,9 +54,25 @@ def build(h):
     def pack(x):
         return np.concatenate([fixed, x], -1)
 
+    if exact:
+        # Rotate full trajectories only among surviving players who never held the bomb.
+        eligible = live.all(1) & ~inv.any(1)
+
+        def permute(team):
+            peer = peer_index(eligible & (side == team))
+            moved = np.take_along_axis(spatial, peer[:, None, :, None], axis=2)
+            moved[..., 6] = moved[..., 0] * signal * mask[..., 0]
+            moved[..., 7] = moved[..., 2] * (others > 0) * mask[..., 0]
+            np.testing.assert_allclose(moved[~live], 0)
+            np.testing.assert_array_equal(moved[:, :, :, 0][inv > 0], spatial[:, :, :, 0][inv > 0])
+            return pack(moved)
+
+        person = pack(spatial)
+        return dict(person=person, peer=permute(1), escort=permute(0), event=pack(spatial * 0), empty=person * 0)
     person = pack(spatial)
     return dict(person=person, peer=pack(moved), event=pack(spatial * 0), empty=person * 0)
 
 
 if __name__ == "__main__":
-    run("--test" in sys.argv, "--maps" in sys.argv, build, "zoneactor")
+    exact = "--exact" in sys.argv
+    run("--test" in sys.argv, "--maps" in sys.argv, lambda h: build(h, exact), "zoneexact" if exact else "zoneactor")
