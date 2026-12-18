@@ -2258,3 +2258,17 @@ Run bulletfields16 and bulletdodge16 after bulletpose16, then bulletray16 with E
 For forecasting, use only the latest exact-tick shot within two seconds for live pairs. Project the recorded axis toward each rival's estimated pre-shot torso. Check static obstruction along that axis and toward the torso separately. No penetration, spread realization or impact point is observed. Compare prior 8 Hz aim, shot angles, reassigned targets and changes in motion before or after a shot.
 
 [Across 2,785 aligned pairs without a recorded same-tick hit on that opponent](development/bulletpair.csv), predict whether the opponent's next interaction is dealing damage to the shooter, receiving it from that shooter or neither. Map Brier improved from 0.28584 with uniform path features to 0.27689 with shot fields, prior aim and firing direction. [Overall map player Brier](development/bulletracescore.csv) moved from 0.072837 to 0.072484. The post-shot movement features failed to beat pre-shot movement. The half-strength winner adjustment gave 0.152372 versus 0.152406 on maps and 0.150635 versus 0.150678 on teams. Both series intervals include zero. Keep the incumbent.
+
+### Timing replies from the opening shot
+
+[Park et al.](https://cookingfoil.github.io/paper/park2021secrets.pdf) studied first-shot latency after visual contact. To check anticipation and shared contact timing, separate same-tick and first-six-tick discharges from later responses. The first six ticks span about 94 ms. This is a diagnostic interval, not an auditory reaction threshold.
+
+Run burstpose16, bursttime16, burstrace16 on CUDA and burstscore16. A burst starts after 32 ticks without a firearm discharge by that shooter. Select onsets 64–95 ticks before forecast, regardless of later shots. [All 3,772 onsets](development/burstpose.csv) matched a firing pose. The full second of subsequent responses ends at or before forecast. For descriptive comparisons require listeners alive immediately before the shot. The forecast only scores players still alive at cutoff.
+
+[Match opponents facing the same shot](development/bursttime.csv) on preceding sampled visibility, blockage, prior firing, speed, range and aim. Arm a is within 5° of the axis and arm b is over 10° through 90°. Across 270 pairs the first discharge after onset occurred within six ticks for 11.9% versus 3.7%. That early gap suggests shared engagement or anticipation.
+
+In 153 pairs neither opponent fired in the preceding half second, on the shot tick or within six ticks, and neither took firearm damage from that shooter through one second. During ticks 7–64, 26.8% versus 11.1% fired. Using the shooter's prior aim or reflecting the firing angle around it gave similarly large gaps in separately matched samples. Direction may identify a developing fight. These comparisons cannot isolate a response to sound.
+
+[Rerunning the latest-shot comparison](development/bulletview.csv) with bulletview16 and Embree reduced the firing gap from 11.8 percentage points to 1.9 when matching on intervening sight, firing and survival. Conditioning on later events can also remove genuine responses and changes which cases qualify.
+
+[Adding onset angle and reply timing](development/burstracescore.csv) to latest-shot features worsened next-interaction Brier from 0.072487 to 0.072639 on maps and 0.072160 to 0.072274 on teams. Half-strength round adjustments gave 0.152400 and 0.150661. Both intervals include zero and reassigned responses performed at least as well. Keep the incumbent.
