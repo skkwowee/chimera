@@ -128,6 +128,18 @@ def main():
             swap = np.take_along_axis(hp, perm, 1)
             np.testing.assert_array_equal(np.sort(swap.reshape(-1, 5)), np.sort(hp.reshape(-1, 5)))
             rotations.append(torch.as_tensor(swap[:, groups], device="cuda", dtype=torch.float32))
+    if "--react" in sys.argv:
+        from duelreact16 import variants_for
+
+        assert not audit
+        profile = "duelreact"
+        variants = variants_for(h, base, own)
+    if "--injury" in sys.argv:
+        from duelreact16 import injury_variants
+
+        assert not audit
+        profile = "duelinjury"
+        variants = injury_variants(h, base, own)
     for split in ("teams", "maps"):
         predictions = {}
         for name, core, extra, aux in variants:
