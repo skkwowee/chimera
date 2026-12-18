@@ -1,0 +1,4 @@
+group,pairs,windows,initial_spot,any_spot,gun_hit,before,tie,after,absent
+near,40,17,0,0,16,0,0,0,16
+off,17,12,0,0,5,0,0,0,5
+clear,916,444,315,589,413,278,5,41,89

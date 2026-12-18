@@ -47,7 +47,7 @@ def history(h):
     return stack(counts), stack(actual), stack(control)
 
 
-def main():
+def evaluate(inputs, output, reference):
     d, h, _, _ = development()
     dev = load_forecasts()[0]
     n = len(dev)
@@ -56,7 +56,7 @@ def main():
     valid, common, rich, _ = pair_inputs(d, h)
     z = np.dstack([common, rich]).astype("f")
     del common, rich
-    count, actual, control = history(h)
+    count, variants = inputs(h)
     reverse = J * 5 + I % 5
 
     def both(v):
@@ -70,7 +70,7 @@ def main():
         data = np.load(OUT / f"fallcredit-{split}-local.npz")
         pred = data["pred"]
         mass = data["joint"].sum((2, 3)).reshape(n, 2, 1)
-        for mode, ident in (("original", None), ("counts", None), ("distinct", actual), ("shift", control)):
+        for mode, ident in [("original", None), (reference, None), *variants.items()]:
             if mode == "original":
                 p = np.load(OUT / f"fallpair-{split}-local.npz")["actual"]
             else:
@@ -91,7 +91,7 @@ def main():
                 update *= 0
             forecast = np.clip(pred + update, 0, 1)
             loss = -np.log(p[target[:n]])
-            if mode == "counts":
+            if mode == reference:
                 ref = loss
                 count_pred = forecast
             rows.append(
@@ -108,8 +108,15 @@ def main():
                 )
             )
             print(rows[-1], flush=True)
-    pd.DataFrame(rows).to_csv(OUT / "switchpair.csv", index=False)
+    pd.DataFrame(rows).rename(columns=lambda c: c.replace("vs_counts", "vs_" + reference)).to_csv(
+        OUT / output, index=False
+    )
+
+
+def witnesses(h):
+    count, actual, control = history(h)
+    return count, dict(distinct=actual, shift=control)
 
 
 if __name__ == "__main__":
-    main()
+    evaluate(witnesses, "switchpair.csv", "counts")

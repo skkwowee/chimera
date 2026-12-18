@@ -30,7 +30,7 @@ def main():
     assert gap(dummy, [0], [1], [500, 0, 0], [500, 0, 55])[0] < 2
     assert gap(dummy, [0], [1], [500, 0, 0], [100, 0, 60])[0] > 250
     d, h, _, _ = development()
-    dev = load_forecasts()[0]
+    dev = d
     n = len(dev)
     info = channels(h, True)
     x = h[:n, -1]
@@ -44,6 +44,7 @@ def main():
             recent[r] = he[(he[:, 0] >= max(start, now - 256)) & (he[:, 0] <= now)]
     delay = np.full((n, 10, 10), 999)
     distance = np.full_like(delay, np.inf, dtype=float)
+    recent_gap = np.full_like(distance, np.inf)
 
     def visit(r, t, tick, xyz, mask):
         a, b = np.where(mask)
@@ -51,12 +52,19 @@ def main():
             if when < tick or np.linalg.norm(np.asarray(xyz) + [0, 0, 60] - point) > 300:
                 continue
             u = gap(x[r], a, b, xyz, point)
+            if t - when <= 128 and np.linalg.norm(np.asarray(xyz) + [0, 0, 60] - point) <= 244:
+                recent_gap[r, a, b] = np.minimum(recent_gap[r, a, b], u)
             take = u < distance[r, a, b]
             distance[r, a[take], b[take]] = u[take]
             delay[r, a[take], b[take]] = t - when
 
     count, age = ages(dev, x, visit)
     np.testing.assert_array_equal(count > 0, info["smoke"][:n, -1])
+    assert (recent_gap <= 100).any() and ((recent_gap > 100) & np.isfinite(recent_gap)).any()
+    np.savez(OUT / "blastgeom-local.npz", count=count, age=age, delay=delay, distance=distance, recent_gap=recent_gap)
+    dev = load_forecasts()[0]
+    n = len(dev)
+    count, age, delay, distance = (v[:n] for v in (count, age, delay, distance))
     side = np.arange(10) // 5
     active = (count == 1) & (side[:, None] != side)
     available = active & info["available"][:n, -1] & (info["flash"][:n, -1, :, None] <= 0)
