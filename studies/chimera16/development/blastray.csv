@@ -1,0 +1,16 @@
+scope,blast,pairs,windows,series,spot,damage
+all,none,51150,6423,16,41,290
+all,off,1084,206,16,0,16
+all,near,620,136,16,0,20
+all,older,604,144,16,0,9
+all,near_half,125,30,15,0,0
+available,none,1185,631,16,36,118
+available,off,23,15,12,0,6
+available,near,40,17,11,0,16
+available,older,25,13,8,0,2
+available,near_half,6,2,2,0,0
+middle,none,1039,560,16,7,75
+middle,off,22,14,11,0,6
+middle,near,34,15,11,0,13
+middle,older,20,10,8,0,1
+middle,near_half,6,2,2,0,0
