@@ -1,0 +1,9 @@
+group,scope,links,observer_frames,windows,rotatable,different,capacity_swaps,changed_clip,changed_capacity
+scored,all,1708,1637,1046,1668,1545,1164,202,14
+scored,multiple,291,220,167,290,284,221,57,4
+scored,oneway,135,64,53,135,133,110,29,0
+scored,mutual,168,162,130,167,163,115,30,4
+extra,all,2417,2274,1419,2351,2223,1584,302,25
+extra,multiple,464,321,244,456,428,324,82,3
+extra,oneway,274,131,97,272,246,193,52,2
+extra,mutual,227,208,176,221,215,153,36,3
