@@ -12,7 +12,7 @@ from sklearn.linear_model import LogisticRegression
 from visionconvert16 import extra
 
 
-def main():
+def main(variants=None, profile="covervalue"):
     d, h, _, _ = development()
     dev = load_forecasts()[0]
     n = len(dev)
@@ -71,7 +71,7 @@ def main():
         old = np.load(OUT / f"firepool-{split}-local.npz")["joint"][:, :50].astype(float)
         margins = match(pair.reshape(n, 2, 5, 5), old.reshape(n, 2, 5, 5)).reshape(n, 50)
         value = np.full((n, 2, 6), np.nan)
-        for mode, more in (
+        recipes = (
             ("direct", None),
             ("support", support),
             ("rotated", rotated),
@@ -81,7 +81,10 @@ def main():
             ("latest", support[..., [2, 3, 6, 7]]),
             ("cross", np.dstack([support, expand(cross)])),
             ("symmetric", np.dstack([support, expand(cross.mean(2, keepdims=True))])),
-        ):
+        )
+        if variants is not None:
+            recipes = variants(h, support)
+        for mode, more in recipes:
             x = base if more is None else np.dstack([base, more])
             p = np.full((n, 50, 6), np.nan)
             for _, _, tr, te in folds(d, split == "maps"):
@@ -107,7 +110,7 @@ def main():
             v = (p * value[:, I // 5]).sum(2)
             if mode == "direct":
                 ref = v
-            np.savez(OUT / f"covervalue-{split}-{mode}-local.npz", change=pair * (v - ref), conditional=p)
+            np.savez(OUT / f"{profile}-{split}-{mode}-local.npz", change=pair * (v - ref), conditional=p)
             for key, q in (("actual", pair), ("matched", margins)):
                 forecast = np.clip(pred + (q * (v - ref)).sum(1), 0, 1)
                 rows.append(
@@ -127,7 +130,7 @@ def main():
             index=False
         )
     )
-    df.to_csv(OUT / "covervalue.csv", index=False)
+    df.to_csv(OUT / f"{profile}.csv", index=False)
 
 
 if __name__ == "__main__":

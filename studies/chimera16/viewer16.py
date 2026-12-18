@@ -55,7 +55,22 @@ def main():
     def adjacent(seconds):
         return idx.get_indexer(dev.assign(seconds=dev.seconds + seconds).set_index(idx.names).index).tolist()
 
+    change = np.load(OUT / "covervalue-maps-support-local.npz")["change"]
+    hit = np.load(OUT / "gunearly-maps-local.npz")["hidden"][:, :100:2]
+    assert hit.shape == change.shape == (n, 50) and np.isfinite(change).all()
+    assert (hit >= 0).all() and hit.sum(1).max() <= 1.00001
+    inactive = ~(live[:, 1, I] & live[:, 1, J])
+    assert abs(change[inactive]).max() < 1e-10
+    np.testing.assert_array_equal(5 * I + J % 5, np.arange(50))
+    np.testing.assert_array_equal((codes != 255) & ((codes & 7) == 0) & (flash[..., None] == 0), info["unimpaired"][:n])
+    packed = np.stack([hit, change], axis=-1).astype("<f4")
+    adjusted = np.clip(credit["pred"] + change.sum(1), 0, 1)
+    np.testing.assert_allclose(
+        np.clip(credit["pred"] + packed[..., 1].sum(1, dtype=float), 0, 1), adjusted, atol=1e-8, rtol=0
+    )
     data = dict(
+        cover=base64.b64encode(packed.tobytes()).decode(),
+        adjusted=adjusted.tolist(),
         before=adjacent(-5),
         after=adjacent(5),
         estimates=np.column_stack([credit["base"], credit["pred"], credit["clipping"]]).tolist(),

@@ -4,6 +4,14 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10171d;color:#ecf2f6;font:16px system-ui}main{max-width:1050px;margin:auto;padding:32px 20px}header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:32px;margin:8px 0}small{letter-spacing:2px;color:#72dfcc}p{line-height:1.5;color:#b2c4cf}button,input{background:#1d2b36;color:inherit;border:1px solid #3b4b57;border-radius:6px;padding:8px;font:inherit;cursor:pointer}button:hover,button:focus{outline:2px solid #72dfcc}button.on,.open{background:#73e2ca;color:#10202a}input{width:96px}nav{margin:20px 0}#meta{font-weight:bold}table{width:100%;table-layout:fixed;border-spacing:4px;min-width:700px}th{font-size:13px;color:#a0ccf5}th.t{color:#ffcc83}td{padding:0}td button{border:0;width:100%;height:36px;font-size:13px;padding:0}.wall{background:#2b3a45}.outside{background:#18232c;color:#8799a7}.smoke{background:#afa1da;color:#14142a}.flash{background:#ffe294;color:#261e17}.off{background:transparent;color:#71808b}.line span{padding:5px 9px;border-radius:5px;font-size:13px}#detail{border-left:3px solid #72dfcc;background:#1b2933;padding:16px;margin-top:18px;line-height:1.6}footer{font-size:14px;color:#a1b2c2;line-height:1.6;margin-top:20px}.scroll{overflow:auto}
 #attribution{margin-top:28px;padding:22px;background:#16232c;border-radius:12px}#attribution h2{margin:0;font-size:21px}#attribution strong{font-variant-numeric:tabular-nums;color:#72dfcc;font-size:22px}#attribution input{width:150px;vertical-align:middle;accent-color:#72dfcc}#bars{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:6px 24px}.player{display:grid;grid-template-columns:38px 80px 1fr 74px;align-items:center;gap:6px;font:14px system-ui;font-variant-numeric:tabular-nums;padding:6px 0}.player i{display:block;position:relative;height:12px;background:linear-gradient(to right,#233644 49.5%,#728596 49.5%,#728596 50.5%,#233644 50.5%)}.player b{position:absolute;height:100%;border-radius:2px}.player span:last-child{text-align:right}.player span:nth-child(2){color:#9fb3c3}button:disabled{opacity:.45;cursor:default}@media(max-width:790px){#bars{display:block}#attribution{padding:12px}.player{grid-template-columns:34px 65px 1fr 62px;font-size:12px}}
+#support{margin-top:20px;padding:20px;background:#16232c;border-radius:12px}
+#support h2{margin:0;font-size:21px}#support strong{color:#72dfcc;font-variant-numeric:tabular-nums}
+#pairs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}#pairs button{font-size:14px}
+#supportDetail{padding:14px;background:#10171d;border-radius:8px;line-height:1.6}
+#sightList{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#sightList div{padding:12px;background:#1d2b36;border-radius:6px;line-height:1.6}
+#sightList b{display:block;color:#a0ccf5}
+@media(max-width:600px){#sightList{grid-template-columns:1fr}#support{padding:12px}}
 </style>
 <main>
 <small>CHIMERA 16 &nbsp; / &nbsp; DEVELOPMENT REPLAYS</small>
@@ -23,13 +31,74 @@
 <p>Bars show contributions in percentage points to the T forecast at the current cut. The baseline uses team readiness. The adjustment replaces equal first-elimination chances among live pairs with predicted chances, holding team risks fixed. Orange raises the T estimate and blue lowers it.</p>
 <p>Moving the slider changes how shared effects are divided. The total stays fixed. These values explain the model and cannot establish who caused a win.</p>
 </section>
+<section id="support">
+<header><h2>What changes with additional sightlines?</h2><strong id="supportProb"></strong></header>
+<p id="supportTotal"></p>
+<p>Starting from the adjusted T estimate above, the model considers who else each player could see and which teammates could see their opponent. It estimates how both players fare in the two seconds after a possible opening firearm hit. Each pair change is weighted by the predicted chance of that hit within three seconds.</p>
+<button id="supportNext">Next example with additional sight</button>
+<p>Largest pair changes in percentage points. Select a pair here or any live opposing pair in the matrix.</p>
+<div id="pairs"></div>
+<div id="supportDetail" aria-live="polite"></div>
+<div id="sightList"></div>
+<p>Arrows below each time show estimated viewing directions. The model uses counts of these links. The change compares two fitted forecasts and cannot assign credit or blame to an individual. A pair can have a nonzero change even with no extra links.</p>
+</section>
 <footer>Open means at least one of four static rays is clear within an estimated viewport. Smoke is an approximate volume. Flash time is estimated from sampled reports. Zoom, aspect ratio, moving doors and smoke gaps can change what was visible. The spotting flag is separate evidence. No eye tracking or player-screen recording is used.</footer>
 </main>
 <script>
 const data=/*DATA*/null;
 if(data){
 const el=id=>document.getElementById(id), bytes=atob(data.codes), N=data.maps.length;
-let k=data.start,f=1;
+let k=data.start,f=1,selected=-1;
+const cover=new DataView(Uint8Array.from(atob(data.cover),c=>c.charCodeAt(0)).buffer);
+const field=(n,e,col)=>cover.getFloat32((n*50+e)*8+col*4,true);
+const ends=e=>[Math.floor(e/5),e%5+(e<25?5:0)];
+const signed=x=>(x<0?'−':'+')+Math.abs(x*100).toFixed(4);
+function extras(n,t,e){
+ const [a,b]=ends(e), out=[];
+ for(const [i,j] of [[a,b],[b,a]])for(let c=0;c<10;c++){
+   if(c===a||c===b)continue;
+   const [u,v]=(c<5)===(i<5)?[c,j]:[i,c];
+   if((code(n,t,u,v)&7)===0&&!data.flash[n][t][u])out.push(name(u)+' → '+name(v));
+ }
+ return out;
+}
+function support(edge){
+ const livePairs=Array.from({length:50},(_,e)=>e).filter(e=>ends(e).every(i=>data.live[k][1][i]));
+ livePairs.sort((a,b)=>Math.abs(field(k,b,1))-Math.abs(field(k,a,1)));
+ selected=livePairs.includes(edge)?edge:livePairs[0];
+ const p=data.estimates[k][1],q=data.adjusted[k];
+ const total=livePairs.reduce((sum,e)=>sum+field(k,e,1),0);
+ const clipping=q-p-total;
+ el('supportProb').textContent=(100*p).toFixed(3)+'% → '+(100*q).toFixed(3)+'%';
+ el('supportTotal').textContent='Window '+k+' · '+livePairs.length+' ordered pairs · '+signed(q-p)+' percentage points'+(Math.abs(clipping)>0.0000005?' including '+signed(clipping)+' from probability limits':'');
+ const pairs=el('pairs'),list=el('sightList');
+ pairs.replaceChildren();list.replaceChildren();
+ if(selected===undefined){el('supportDetail').textContent='No opposing pair is alive.';return;}
+ const top=livePairs.slice(0,5);
+ if(!top.includes(selected))top.push(selected);
+ for(const e of top){
+   const button=document.createElement('button');
+   button.textContent=ends(e).map(name).join(' → ')+'  '+signed(field(k,e,1));
+   button.className=e===selected?'on':'';
+   button.onclick=()=>support(e);
+   pairs.append(button);
+ }
+ el('supportDetail').textContent=ends(selected).map(name).join(' → ')+' · Opening hit probability '+(100*field(k,selected,0)).toFixed(3)+'% · T change '+signed(field(k,selected,1))+' points · All other pairs '+signed(total-field(k,selected,1))+' points';
+ for(const t of [0,1]){
+   const group=document.createElement('div'),title=document.createElement('b');
+   title.textContent=t?'Forecast time':'Half a second earlier';
+   group.append(title,extras(k,t,selected).join('  ·  ')||'No additional sightlines');
+   list.append(group);
+ }
+}
+el('supportNext').onclick=()=>{
+ for(let q=1;q<=N;q++){
+   const n=(k+q)%N;
+   for(let e=0;e<50;e++)if(Math.abs(field(n,e,1))>.001&&(extras(n,1,e).length||extras(n,0,e).length)){
+     f=1;show(n,e);return;
+   }
+ }
+};
 const name=i=>(i<5?'T':'CT')+(i%5+1);
 const code=(n,t,i,j)=>bytes.charCodeAt(((n*2+t)*10+i)*10+j);
 function forecast(index){
@@ -59,9 +128,9 @@ el('reset').onclick=()=>{el('share').value=50;explain()};
 el('back').onclick=()=>show(data.before[k]);
 el('forward').onclick=()=>show(data.after[k]);
 el('large').onclick=()=>{for(let q=1;q<=N;q++){const n=(k+q)%N,a=data.estimates[n];if(Math.abs(a[1]-a[0])>.01){show(n);return}}};
-function show(n){
+function show(n,edge=-1){
  k=Math.min(N-1,Math.max(0,Math.round(n)||0));
- explain();
+ explain();support(edge);
  el('win').value=k;el('win').max=N-1;
  el('meta').textContent=data.maps[k].toUpperCase()+' · '+data.seconds[k]+' s';
  el('now').className=f?'on':'';el('early').className=f?'':'on';
@@ -77,6 +146,7 @@ function show(n){
  b.className=type;b.textContent=({off:'–',wall:'Wall',outside:'Out',smoke:'Smoke',flash:'Flash',open:'Open'})[type]+(v!==255&&(v&8)?' •':'');
  b.disabled=v===255;b.setAttribute('aria-label',name(i)+' to '+name(j)+' '+b.textContent);
  b.onclick=()=>{el('detail').textContent=[name(i)+' → '+name(j),v&1?'outside estimated view':'in estimated view',(v>>4)+'/4 clear rays',v&4?'smoke intersects':'no modeled smoke',sec?'flash estimate '+sec+' s':'no estimated flash',v&8?'spotted':'no spotting flag'].join(' · ');
+ if((i<5)!==(j<5)&&data.live[k][1][i]&&data.live[k][1][j])support(i*5+j%5);
  if(f&&Math.floor(i/5)!==Math.floor(j/5))el('detail').textContent+=' │ First damage by this pair in the next second · '+forecast(i*5+j%5);
  };
  row.insertCell().append(b)
@@ -86,7 +156,7 @@ function show(n){
  el('detail').textContent=f?'No damage in the next second · '+forecast(50)+' │ Select an opposing pair for its forecast.':'Earlier frame · Select a cell to inspect the sightline.';
 }
 el('prev').onclick=()=>show(k-1);el('next').onclick=()=>show(k+1);el('win').onchange=e=>show(+e.target.value);el('sample').onclick=()=>{f=1;show(data.start)};
-el('early').onclick=()=>{f=0;show(k)};el('now').onclick=()=>{f=1;show(k)};
+el('early').onclick=()=>{f=0;show(k,selected)};el('now').onclick=()=>{f=1;show(k,selected)};
 el('find').onclick=()=>{for(let q=1;q<=N;q++){let n=(k+q)%N;if(!data.flash[n][f].some(Boolean))continue;for(let i=0;i<10;i++)for(let j=0;j<10;j++)if((i<5)!=(j<5)&&(code(n,f,i,j)&7)===4){show(n);return}}};
 show(k);
 }

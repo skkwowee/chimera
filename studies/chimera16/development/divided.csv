@@ -1,0 +1,5 @@
+scope,events,windows,series,positive_series,uncovered_error,covered_error,turn_difference,uncovered_turns,covered_turns
+all,57,43,16,10,7.2286654,9.880835,0.5010084,26,18
+angle,21,18,10,5,4.7823544,4.1669397,-0.24245678,10,7
+angle_range,13,11,7,2,4.7618237,4.3218966,-1.3189112,4,5
+separated,1,1,1,0,6.5122557,10.382164,-19.072319,0,1
