@@ -1,0 +1,17 @@
+phase,cohort,scope,links,windows,pooled,faster,changed,quiet_sight,sight,ready,hidden,new,alternate
+pre,scored,all,1708,1046,260,109,188,8,195,166,22,122,47
+pre,scored,aimed,1476,967,205,68,151,7,149,127,16,94,39
+pre,scored,multiple,1668,1016,259,108,188,8,194,165,22,121,47
+pre,scored,current,332,285,51,23,37,3,41,38,3,31,5
+pre,extra,all,2417,1419,336,156,236,13,268,213,36,166,43
+pre,extra,aimed,2107,1326,285,116,198,9,224,175,28,140,40
+pre,extra,multiple,2351,1373,330,151,236,13,261,207,35,160,43
+pre,extra,current,474,408,60,26,42,5,51,41,9,34,8
+post,scored,all,255,141,45,18,32,5,30,23,5,18,13
+post,scored,aimed,219,130,41,16,29,4,27,21,5,16,12
+post,scored,multiple,216,119,43,16,32,0,24,21,5,17,13
+post,scored,current,52,46,9,3,5,1,4,3,0,3,2
+post,extra,all,437,235,102,31,70,0,56,45,10,32,40
+post,extra,aimed,392,226,87,22,64,0,47,37,10,28,36
+post,extra,multiple,396,206,99,28,70,0,53,42,9,30,40
+post,extra,current,97,76,24,8,15,0,14,10,0,6,11
