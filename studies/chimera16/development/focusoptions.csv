@@ -1,0 +1,7 @@
+group,shared,pairs,damage,enemy_loss,own_loss,expected_shared_total
+aligned,False,39,30,22,16,30.166666666666664
+aligned,True,25,19,14,9,30.166666666666664
+all,False,45,35,26,19,34.666666666666664
+all,True,28,21,15,10,34.666666666666664
+both_choice,False,6,5,3,2,5.666666666666666
+both_choice,True,7,3,3,5,5.666666666666666
