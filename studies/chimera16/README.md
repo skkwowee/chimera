@@ -2524,3 +2524,15 @@ Of the 0.000516 map-transfer improvement, 0.000373 came from round state and 0.0
 ### Is attention shifting to another enemy?
 
 [At 103 blocked step onsets](development/secondcue.csv) with a second enemy cue at least 45 degrees away, the listener turned at least 15 degrees toward the other cue and away from the step in 8 of 46 cases when a teammate with potential sight fired and 3 of 57 when silent. Matching initial angles and prior turns left only six firing cases in scored development, with no switches. The sample cannot establish intentional coordination or hearing. Run secondcue16.py, weightparts16.py and weightrange16.py after clockweights16.py with the development caches.
+
+### Does equipment explain series weighting?
+
+[Within each training fold](development/weightmix.csv), replace each window's weight by the mean equal-series weight in its equipment group, or divide by that mean to preserve the original mass of each group. The latter changes the realized series totals. Group both sides by average held equipment per living player using 1,500 and 4,000 as cutoffs. Changing the group mix alone lost 0.000022 Brier on map transfer. Preserving the original equipment mix retained a gain of 0.000521. Adding time, player-count balance and map to the grouping reduced that to 0.000381, with the interval including zero. One within-group weight shuffle gained 0.000245. These adjustments are separate refits and do not add.
+
+[At forecast time](development/weightbuy.csv), a T equipment advantage of at least 1,000 per living player accounted for 17.3% of scoring weight and 63% of the equal-series map gain. [Applying the adjustment only when T started with that advantage](development/weightgate.csv) reduced overall Brier by 0.000214 on teams and 0.000312 on maps versus the clock forecast. Omitting each split's two most favorable series left 0.000078 and 0.000182. A simple 0.025 T log-odds increase in the same windows gained 0.000095 and 0.000104. The equipment rule was selected after inspection, both calibration errors worsened slightly and the intervals omit selection uncertainty. Keep the incumbent.
+
+### A different enemy fired just before a hidden step
+
+[In 1,847 cases with bearings at least 45 degrees apart](development/cuepriority.csv), 17.7% turned at least 15 degrees toward the step and 14.1% toward the earlier shooter. Balancing initial errors, prior turns and distance left 90 cases with eight turns toward the step and ten toward the shooter. The apparent priority did not survive the comparison. The shooter's position at step onset approximates the shot origin. Neither cue establishes hearing.
+
+Run weightmix16.py, weightbuy16.py and weightgate16.py after clockweights16.py. Run cuepriority16.py after pulsefire16.py.
