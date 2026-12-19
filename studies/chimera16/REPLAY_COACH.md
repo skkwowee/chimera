@@ -25,3 +25,19 @@ With the existing development caches, run [coachspace16.py](coachspace16.py), [c
 ## Earlier coordination tests
 
 [Paired firing surprises](development/partnersync.csv) from nested series-separated action predictions reduced round Brier by 0.000021 on teams and 0.000014 on maps. Both intervals included zero. [Action calibration](development/partnercal.csv) and [shared firing targets](development/cofiretarget.csv) suggest caution. Close teammates often faced the same opponent and matching their distance left few comparisons. These results informed the emphasis on timing and specific events.
+
+## Review prompt for nearby damage
+
+> T5 just lost health nearby. Could you cover their next move?
+
+[Support check](development/coachbackup.csv) selects the first eligible snapshot per player and round. The player has neither fired nor lost health during the previous second. The nearest living teammate is within 600 straight-line units and has lost health in that second. The rule assumes access to teammate locations and health. No opponent position, damage source or future event enters the prompt.
+
+The player dealt or received enemy damage in the following five seconds in 192 of 445 scored cases (43.1%). Without requiring teammate health loss the rate was 12.3%. Extra development gave 41.9% and 9.7%. Each rule selects its own first opportunity, so these comparisons can differ in round timing. Among cases with two teammates available and only one of the closest two hurt, the rate was 43.8% for the nearest and 24.4% for the second nearest. The same comparison in extra data was 41.5% and 31.5%.
+
+Only 130 of the 445 prompts preceded contact by at least one second. There were 253 misses. The prompt remains a review question because a wall can separate nearby players, health loss need not come from an opponent, and contact does not establish a missed support opportunity.
+
+## Timing and alternatives
+
+Urgent replay prompts now use a short label such as “10s defuse · under 1s to start”. The margin is an upper bound rounded to the next whole second. The rule uses the player's own status. Another teammate may already be defusing. Do not treat this as an instruction to start.
+
+[Smoke interruption](development/smokepass.csv) left a teammate with continuous potential sight in only three strict cases across development subsets. Two first hits followed in under 0.2 seconds. [Off-bomb gunfire](development/diversion.csv) coincided with defenders approaching the shooter in 9 of 29 matched examples, the same count as quiet controls. Neither pattern supports a reliable advance call.

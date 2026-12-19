@@ -4,6 +4,7 @@ Run after coachspace16 and flightrace16. Never ship local replay rows.
 
 import numpy as np
 import pandas as pd
+from coachbackup16 import signals
 from coachclock16 import prompt
 from coachspace16 import callout
 from firstrike16 import I, J
@@ -59,8 +60,18 @@ def main():
     for idx in np.flatnonzero((risk["spacing"] >= 0.2) & (risk["gap"] >= 600)):
         r, i = risk["r"][idx], risk["i"][idx]
         add(r, i, "review", "spacing", callout(risk["gap"][idx]))
+    r0, i0, j0, rules = signals(hist)
+    for u in np.flatnonzero(rules["injury"]):
+        add(
+            r0[u],
+            i0[u],
+            "review",
+            "support",
+            f"{player(j0[u])} just lost health nearby. Could you cover their next move?",
+        )
     feed = pd.DataFrame(rows).sort_values(["series", "demo", "round", "seconds", "slot", "topic"])
     feed = feed.drop_duplicates(["series", "demo", "round", "audience", "slot", "topic"])
+    assert (feed.topic == "support").sum() == 445
     assert not feed.isna().any().any()
     assert set(feed.loc[feed.audience == "player", "topic"]) == {"prepare", "urgent"}
     for name, group in feed.groupby("audience"):

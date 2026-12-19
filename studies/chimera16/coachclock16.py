@@ -24,10 +24,12 @@ def prompt(elapsed, kit, moving, fuse=40):
     if budget <= 0:
         return "Do not count on finishing a fresh defuse with your current equipment.", budget
     if budget <= 5:
-        where = "Budget for travel." if moving else "Check whether you can reach the bomb in time."
-        return f"{where} A fresh defuse needs {5 if kit else 10}s. At most five seconds of margin remain.", budget
+        remaining = f"under {int(np.floor(budget)) + 1}s"
+        return f"{5 if kit else 10}s defuse · {remaining} to start", budget
     if budget <= 10:
-        return "Check your route and reserve time for a full defuse.", budget
+        return (
+            "Allow for travel and a full defuse." if moving else "Check your route and reserve time for a full defuse."
+        ), budget
     return None, budget
 
 
