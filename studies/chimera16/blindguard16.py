@@ -8,7 +8,7 @@ from routeeconomy16 import features
 from social16 import peer_index
 
 
-def main(parts=False):
+def main(parts=False, diagnostic=None):
     d, h, _, _ = development()
     n = len(load_forecasts()[0])
     view = np.load(OUT / "pastview-local.npz")["possible"]
@@ -109,7 +109,23 @@ def main(parts=False):
     if parts in ("focus", "health"):
         from focuscount16 import audit
 
-        audit(d, base, pre, event, pack, r, t, e, a, peer, live, view, hazard, h if parts == "health" else None)
+        audit(
+            d,
+            base,
+            pre,
+            event,
+            pack,
+            r,
+            t,
+            e,
+            a,
+            peer,
+            live,
+            view,
+            hazard,
+            h if parts == "health" else None,
+            diagnostic,
+        )
         return
     if parts:
         tests = dict(base=base, common=base)

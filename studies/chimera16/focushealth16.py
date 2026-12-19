@@ -4,7 +4,7 @@ import numpy as np
 from retaliatescore16 import evaluate
 
 
-def run(d, h, pre, event, common, pack, r, t, e, a, direct, one, hazard, other):
+def run(d, h, pre, event, common, pack, r, t, e, a, direct, one, hazard, other, diagnostic=None):
     row = np.arange(len(r))
     hp = h[r, t + 8, :, 5]
     end = h[r, -1, :, 5]
@@ -38,7 +38,8 @@ def run(d, h, pre, event, common, pack, r, t, e, a, direct, one, hazard, other):
         other=(other > 1) / one,
     ).items():
         models[name] = np.c_[fixed, pack(z)]
-    evaluate(d, models, pre, event, "focushealth.csv", sensitivity=True)
+    if diagnostic is None:
+        evaluate(d, models, pre, event, "focushealth.csv", sensitivity=True)
     # Tighter controls reveal the fate of the full visible set including mutual contacts.
     full = np.c_[fixed, pack(affected / one, kills / one, (direct * loss).sum(1) / 100 / one)]
     checks = dict(base=fixed, common=full)
@@ -51,4 +52,6 @@ def run(d, h, pre, event, common, pack, r, t, e, a, direct, one, hazard, other):
         multiple=(hazard > 1) / one,
     ).items():
         checks[name] = np.c_[full, pack(z)]
+    if diagnostic is not None:
+        return diagnostic(d, checks, pre, event, np.bincount(r[hazard > 1], minlength=len(d)) > 0)
     evaluate(d, checks, pre, event, "focusfate.csv", sensitivity=True)

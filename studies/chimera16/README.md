@@ -2492,3 +2492,13 @@ In 152 balanced scored pairs, 29% turned over 13.5 degrees toward the step in ha
 ### Calibration across sightline controls
 
 Run focuscal16.py on the archived development scores. [Compared with the clock forecast](development/focuscal.csv), counting extra targets once per observer and frame lowered Brier in all four control sets. Expected calibration error fell on maps in all four and on teams only in the two that included health changes. With full health controls, earlier frames alone reduced Brier by 0.000015 on teams and 0.000013 on maps. Cutoff sight alone slightly worsened both. These variants share the same 1,046 eligible preplant windows and do not constitute independent replications. See the [summary of replay findings](REPLAY_FINDINGS.md).
+
+### Where does the multi-target gain occur?
+
+[Round-level counts](development/multirepeat.csv) show an observer with multiple potential targets and at least one one-way sightline in 432 of 1,811 development rounds across both groups. Only 41 rounds repeated this across separate windows, six with the same observer. These whole-round summaries are descriptive only.
+
+[The local audit](development/focuslocal.csv) reproduced the historical health-controlled adjustment to the clock forecast. Only 167 of 1,046 eligible preplant windows had a nonzero extra-target count difference. Holding coefficients fixed and zeroing that term gave estimated overall gains of 0.000013 on teams and 0.000008 on maps from restoring it. Both series intervals include zero. Taking only the first active forecast in each of 154 rounds gave positive gains in 10 of 16 series on teams and 7 on maps. Direct and refit-only probability adjustments are scored separately, so their Brier gains need not sum.
+
+[The global audit](development/focusglobal.csv) instead compares paired logistic models on all 10,704 preplant forecasts. It uses raw probabilities without a clock adjustment. Giving equal training weight to series and then rounds within series produced Brier gains of 0.000079 on teams and 0.000036 on maps, with lower calibration error on both. The 167 active windows contributed 0.000031 and 0.000016 respectively. Most of the improvement came from changes in other coefficients outside those windows. With equal training weight per window, both overall gain intervals included zero. These are within-model comparisons on a different forecast population from the benchmark. Keep the incumbent.
+
+Run multirepeat16.py, focuslocal16.py and focusglobal16.py using development caches. The global table reports overall preplant Brier and calibration across each fit, with contributions by subset in gain and within-subset averages in conditional.

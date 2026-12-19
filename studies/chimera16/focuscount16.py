@@ -7,7 +7,7 @@ from retaliatescore16 import evaluate
 from social16 import peer_index
 
 
-def audit(d, base, pre, event, pack, r, t, e, a, peer, live, view, hazard, h=None):
+def audit(d, base, pre, event, pack, r, t, e, a, peer, live, view, hazard, h=None, diagnostic=None):
     n = len(load_forecasts()[0])
     s = np.arange(10)
     b = t - 4
@@ -71,7 +71,7 @@ def audit(d, base, pre, event, pack, r, t, e, a, peer, live, view, hazard, h=Non
     if h is not None:
         from focushealth16 import run
 
-        run(d, h, pre, event, common, pack, r, t, e, a, direct, one, hazard, other)
+        run(d, h, pre, event, common, pack, r, t, e, a, direct, one, hazard, other, diagnostic)
         return
     tests = dict(base=base, common=common)
     for name, z in dict(
