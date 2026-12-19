@@ -1,4 +1,4 @@
-# Chimera 16 replay findings · December 18
+# Chimera 16 replay findings · December 19
 
 **Keep the current round model.** The demos support useful predictions about who will act next. Many changes that improved those predictions barely moved the round forecast.
 
@@ -11,8 +11,11 @@ Lower Brier is better. The 12,396 scored development windows come from 16 series
 | [Retained benchmark](development/flightscore.csv) | 0.150678 | 0.152406 |
 | [Exploratory territory and player features](development/territorymix.csv) | 0.149806 | 0.151530 |
 | [Opening equipment with fixed offsets](development/freezemix.csv) | 0.148449 | 0.150816 |
+| [Opening equipment and earlier training emphasis](development/finalaudit.csv) | 0.148225 | 0.149956 |
 
-The last row uses choices informed by earlier development results. Both series intervals for adding opening equipment to the fixed offsets include zero. Repeated development comparisons also favor selecting a result that looks good by chance. [Reassigning territory contributions](development/territorymix.csv) among teammates retained much of the apparent improvement. None of these comparisons establishes how much an individual player caused the outcome to change.
+The combined candidate improved Brier on 11 of 16 series for teams and 13 of 16 for maps. Seven of eight maps improved on both splits. Mirage worsened by about 0.00284 on each. Removing the two most favorable series still left gains of 0.001047 and 0.001192. But the 95% paired series bootstrap intervals for the full gains run from −0.000466 to 0.005364 and −0.000736 to 0.005364. They omit the cost of choosing among many development experiments.
+
+[Weighting earlier snapshots more heavily](development/prefixaudit.csv) accounts for only 0.000117 and 0.000339 relative to equal series weighting in the same combination. Removing the two most favorable maps reverses those differences. [State-only refits](development/prefixdrop.csv) retain most of the improvement from changing training weights. [Reassigning territory contributions](development/territorymix.csv) among teammates retained much of the apparent improvement. None of these comparisons establishes how much an individual player caused the outcome to change.
 
 ## What the replay can explain
 
@@ -21,6 +24,12 @@ The last row uses choices informed by earlier development results. Both series i
 - **Which way players turn.** [With competing directions on opposite sides](development/cuechoice.csv), 29% turned more than 13.5 degrees in half a second toward the hidden step and 8% toward the teammate firing. Extra development gave 26% and 13%. Prior turns favored the gunner. [Controlling for repeated listeners and influential series](development/laneturn.csv) erased most of the round prediction gain from turning toward a point projected ahead of the gunner.
 - **Who is at risk from a grenade.** [Bounce, blast sightlines and short movement projections](development/flightscore.csv) reduced map-transfer Brier for the first HE damage pair from 0.044208 to 0.026263. Round Brier worsened slightly, from 0.152406 to 0.152427. The two scores measure different outcomes.
 - **How many threats are visible.** [Counting additional opponents once per observer and frame](development/focusfate.csv) after controlling for historical damage improved overall Brier by 0.000017 on teams and 0.000013 on maps. These are small exploratory changes to the clock forecast. They cannot be added to the gains above.
+
+## What sound adds
+
+- [Team activity](development/eventowner.csv) accounts for most of the round prediction gain from recent shots and footsteps. Assigning events to the correct player's estimated territory contribution adds 0.000027 on teams and 0.000026 on maps, with both intervals crossing zero.
+- [Peak movement](development/stepranking.csv) recovers all step emitters in 88% of mixed team snapshots given the true emitter count. [Adding actual step ownership alongside that estimate](development/stepmotionfit.csv) has inconsistent effects. [An early teammate shot after a blocked step](development/stepchain.csv) gives nearly the same turn pattern as a late one. Neither result establishes that players heard a step.
+- [Recent shooters](development/actorfollow.csv) deal damage first in 145 of 225 decisive comparisons against quiet teammates when both are restricted to opponents neither had sampled sight of nor damaged in four seconds. [Matching aim and range toward the same opponent](development/actoraim.csv) leaves just 11 decisive comparisons against quiet teammates and a 29–29 tie against teammates who stepped. [Adding shooter distance and aim to the round model](development/shotaccess.csv) slightly worsens both splits.
 
 ## Calibration check
 

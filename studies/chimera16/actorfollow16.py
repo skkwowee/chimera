@@ -85,8 +85,8 @@ def main():
             ("lower", hi[p] == 0),
             (
                 "no_live_history",
-                ~((history[obs, shooter] | hurt[obs, shooter]) & live[obs]).any(1)
-                & ~((history[obs, quiet] | hurt[obs, quiet]) & live[obs]).any(1),
+                ~((history[obs, shooter] | hurt[obs, shooter]) & enemy[obs, shooter]).any(1)
+                & ~((history[obs, quiet] | hurt[obs, quiet]) & enemy[obs, quiet]).any(1),
             ),
         ]:
             for split, base in [("pooled", obs >= 0), ("scored", obs < n), ("extra", obs >= n)]:
