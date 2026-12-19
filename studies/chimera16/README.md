@@ -2536,3 +2536,13 @@ Of the 0.000516 map-transfer improvement, 0.000373 came from round state and 0.0
 [In 1,847 cases with bearings at least 45 degrees apart](development/cuepriority.csv), 17.7% turned at least 15 degrees toward the step and 14.1% toward the earlier shooter. Balancing initial errors, prior turns and distance left 90 cases with eight turns toward the step and ten toward the shooter. The apparent priority did not survive the comparison. The shooter's position at step onset approximates the shot origin. Neither cue establishes hearing.
 
 Run weightmix16.py, weightbuy16.py and weightgate16.py after clockweights16.py. Run cuepriority16.py after pulsefire16.py.
+
+### How long does the opening equipment signal last?
+
+[Across 147 rounds](development/gatetime.csv) where T held at least 1,000 more equipment value per player at freeze end, the equal-series adjustment improved development Brier in all four preplant time bands. It still underestimated T after 60 seconds. In 642 windows from 96 rounds, the weighted T win rate was 61.5%, compared with forecasts of 54.2% on teams and 52.9% on maps. Later windows select rounds still in progress and retain original scoring weights.
+
+[Opening versus current equipment](development/gatecompare.csv) changed only 249 predictions across 67 rounds. The difference favored opening slightly on teams and current slightly on maps. Both intervals include zero. Sampling two seconds after freeze gave the same threshold decisions. Against a within-group weight shuffle, both gain intervals included zero. [Grouped contributions](development/gateshares.csv) assign most of the change to general round state. [Isolated coefficient tests](development/gateparts.csv) are separate adjustments and do not sum. This remains a post-hoc rule.
+
+[Teammates facing the same hidden step](development/steprank.csv) turned toward it in 8.4% of cases for the better-equipped player versus 10.5% for the less-equipped player after matching initial direction, distance and prior turn across 1,858 steps. The interval includes zero. [Interacting turns with individual equipment above or below team average](development/rankwins.csv) worsened winner forecasts on both splits for listener and emitter. Keep the incumbent.
+
+Run weightparts16.py --opening after weightgate16.py, then gatecompare16.py, gatetime16.py, steprank16.py and rankwins16.py.

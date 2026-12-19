@@ -11,13 +11,20 @@ from scipy.special import expit
 from sklearn.linear_model import LogisticRegression
 
 
-def main():
+def main(opening=False):
     d, h, _, _ = development()
     dev = load_forecasts()[0]
     n = len(dev)
     y = d.win.to_numpy()
     w = weights(dev)
     designs, pre = features(d, h)
+    gate = pre[:n].copy()
+    if opening:
+        from weightbuy16 import gear
+
+        f = np.load(OUT / "freezebuy-local.npy", mmap_mode="r")[:n, 0]
+        gate &= gear(f[:, :, 0], f[:, :, 2])[0] >= 1000
+        assert gate.sum() == 1974
     z = designs["clock_linear"]
     base = designs["base"].shape[1]
     width = z.shape[1] - base
@@ -68,6 +75,10 @@ def main():
                 parts[key][te] = (z[te][:, ix] - mean[ix]) @ delta[ix]
         full = sum(parts[k] for k in groups) + parts["center"]
         np.testing.assert_allclose(expit(raw[pre[:n]] + full[pre[:n]]), cached["series"][1, pre[:n]], atol=1e-9)
+        if opening:
+            full[~gate] = 0
+            for v in parts.values():
+                v[~gate] = 0
         parts["state"] = sum(parts[k] for k in ["counts", "health", "buy", "time"])
         # Exact Shapley allocation of the clipped score change using all subsets of six groups.
         blocks = ["center", "state", "interaction", "territory", "equipment", "shots_steps"]
@@ -113,9 +124,15 @@ def main():
                     **interval(dev, w, gain),
                 )
             )
-    pd.DataFrame(shares).to_csv(OUT / "weightshares.csv", index=False)
-    pd.DataFrame(rows).to_csv(OUT / "weightparts.csv", index=False)
+    if opening:
+        recorded = pd.read_csv(OUT / "weightgate.csv").query("gate=='opening' and model=='series'")
+        np.testing.assert_allclose(pd.DataFrame(rows).query("part=='full'").gain, recorded.gain, atol=1e-10)
+    prefix = "gate" if opening else "weight"
+    pd.DataFrame(shares).to_csv(OUT / (prefix + "shares.csv"), index=False)
+    pd.DataFrame(rows).to_csv(OUT / (prefix + "parts.csv"), index=False)
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    main("--opening" in sys.argv)
