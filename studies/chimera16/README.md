@@ -2546,3 +2546,11 @@ Run weightmix16.py, weightbuy16.py and weightgate16.py after clockweights16.py. 
 [Teammates facing the same hidden step](development/steprank.csv) turned toward it in 8.4% of cases for the better-equipped player versus 10.5% for the less-equipped player after matching initial direction, distance and prior turn across 1,858 steps. The interval includes zero. [Interacting turns with individual equipment above or below team average](development/rankwins.csv) worsened winner forecasts on both splits for listener and emitter. Keep the incumbent.
 
 Run weightparts16.py --opening after weightgate16.py, then gatecompare16.py, gatetime16.py, steprank16.py and rankwins16.py.
+
+### Equipment advantage as the clock runs down
+
+[Fold-trained tests](development/buytempo.csv) added opening equipment advantage, elapsed time and surviving-player balance interactions above phase, pistol, loadout and corresponding pairwise controls. The opening threshold interaction lost 0.000019 Brier on teams and 0.000031 on maps with equal window training weights. Equal-series training gave a 0.000023 gain and a 0.000009 loss. Both intervals include zero. Keep the incumbent.
+
+[At 60 seconds](development/latebuy.csv), CT started with at least 1,000 more equipment value per player and both sides still had equal numbers in 90 preplant rounds. T won 36 of those 90. Giving each series equal weight yields 45.3% versus clock forecasts of 29.8% on teams and 30.5% on maps. [Repeating at fixed times](development/lateparity.csv) shows the team gap was also about 15 points at 40 seconds. It fell to 3.5 points by 80 seconds and reversed at 90 seconds with only 16 rounds left. Each time selects a different population. This subgroup was discovered during development and needs a separate test.
+
+[Matched listeners at the same hidden CT step](development/carrierstep.csv) showed no consistent difference between the bomb carrier and teammates in turning toward the source. Before 60 seconds carriers slowed progress toward the nearest estimated site more than peers, but started faster. The comparison cannot distinguish a step response from ordinary changes in pace. Run buytempo16.py before lateparity16.py, plus latebuy16.py and carrierstep16.py.
