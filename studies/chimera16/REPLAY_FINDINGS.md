@@ -4,7 +4,7 @@
 
 ## Round winner
 
-Lower Brier is better. The 12,396 scored development windows come from 16 series. The team split excludes the evaluated teams from fitting. The map split also excludes the evaluated map. Validation and independent confirmation stayed closed.
+Brier is the mean squared error of the predicted T win probability. Each series gets equal weight, divided equally among its rounds and then among the snapshots within each round. Lower is better. The 12,396 scored development windows come from 16 series. The team split excludes the evaluated teams from fitting. The map split also excludes the evaluated map. Validation and independent confirmation stayed closed.
 
 | Development forecast | Teams | Maps |
 | --- | ---: | ---: |
@@ -17,6 +17,12 @@ The combined candidate improved Brier on 11 of 16 series for teams and 13 of 16 
 
 [Weighting earlier snapshots more heavily](development/prefixaudit.csv) accounts for only 0.000117 and 0.000339 relative to equal series weighting in the same combination. Removing the two most favorable maps reverses those differences. [State-only refits](development/prefixdrop.csv) retain most of the improvement from changing training weights. [Reassigning territory contributions](development/territorymix.csv) among teammates retained much of the apparent improvement. None of these comparisons establishes how much an individual player caused the outcome to change.
 
+## Why Mirage lost ground
+
+[Tracing each forecast change](development/miragestage.csv) points to the fixed adjustment that reduces the forecast for the side holding more AWPs when both sides have equal survivors. This first adjustment alone worsened Mirage Brier by 0.001984 on teams and 0.002494 on maps. It helped across the other seven maps pooled. The 499 Mirage snapshots where CT held more AWPs at equal survivors accounted for 16% of Mirage evaluation weight and most of the combined loss. Emphasizing earlier training examples recovered 0.002207 on the Mirage map split but cost 0.000072 on teams.
+
+[Removing the five most damaging rounds](development/mirageleverage.csv) still left a loss on Mirage. Removing the two most damaging series reversed it. The [separate shot and footstep adjustment](development/eventmaps.csv) improved Mirage slightly, including in snapshots without recorded activity because refitting changes other coefficients too. These diagnostics use outcomes to locate errors. They do not justify a map-specific exception.
+
 ## What the replay can explain
 
 - **Which teammate responds.** [When one teammate had a potential sightline sampled within eight ticks](development/helprank.csv), that player damaged the attacker in all 30 cases where a helper replied. In 54 other cases nobody replied. The 30 replies include 12 scored and 18 extra development cases. Both fitted models identified 11 of those 12 scored responders. Across all 96 scored replies, adding sight to geometry and prior engagement cost one correct pick on each split.
@@ -27,11 +33,13 @@ The combined candidate improved Brier on 11 of 16 series for teams and 13 of 16 
 
 ## What sound adds
 
-- [Team activity](development/eventowner.csv) accounts for most of the round prediction gain from recent shots and footsteps. Assigning events to the correct player's estimated territory contribution adds 0.000027 on teams and 0.000026 on maps, with both intervals crossing zero.
+- [Team activity](development/eventowner.csv) accounts for most of the round prediction gain from recent shots and footsteps. With uniform window training, assigning events to the correct player's estimated territory contribution adds 0.000027 on teams and 0.000026 on maps, with both intervals crossing zero.
 - [Peak movement](development/stepranking.csv) recovers all step emitters in 88% of mixed team snapshots given the true emitter count. [Adding actual step ownership alongside that estimate](development/stepmotionfit.csv) has inconsistent effects. [An early teammate shot after a blocked step](development/stepchain.csv) gives nearly the same turn pattern as a late one. Neither result establishes that players heard a step.
-- [Recent shooters](development/actorfollow.csv) deal damage first in 145 of 225 decisive comparisons against quiet teammates when both are restricted to opponents neither had sampled sight of nor damaged in four seconds. [Matching aim and range toward the same opponent](development/actoraim.csv) leaves just 11 decisive comparisons against quiet teammates and a 29–29 tie against teammates who stepped. [Adding shooter distance and aim to the round model](development/shotaccess.csv) slightly worsens both splits.
+- [Recent shooters](development/actorfollow.csv) deal firearm damage first within two seconds in 145 of 225 decisive comparisons against quiet teammates when both are restricted to opponents neither had sampled sight of nor damaged in four seconds. This pools scored and extra development data and allows overlapping pairs. Scored data alone gave 67 of 108. [Matching aim and range toward the same opponent](development/actoraim.csv) leaves just 11 decisive comparisons against quiet teammates and a 29–29 tie against teammates who stepped. [Adding shooter distance and aim to the round model](development/shotaccess.csv) slightly worsens both splits.
 
 ## Calibration check
+
+[The combined candidate](development/finalaudit.csv) reduced ten-bin expected calibration error from 0.017984 to 0.010871 on teams and from 0.022556 to 0.015282 on maps. Both paired intervals for the improvement include zero.
 
 [Expected calibration error](development/focuscal.csv) fell from 0.016466 to 0.016265 on teams and from 0.017048 to 0.016985 on maps when the extra-target adjustment controlled for health changes across all visible opponents. These comparisons use the exploratory clock forecast. Historical sightlines alone retained most of the Brier gain. The cutoff snapshot alone slightly worsened Brier on both splits. Team calibration worsened under two simpler control sets. These changes are too small and inconsistent to justify replacing the benchmark.
 
