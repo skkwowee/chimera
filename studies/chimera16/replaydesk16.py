@@ -1,0 +1,73 @@
+"""Export local, outcome-blind commentary for scored development snapshots.
+Run after coachspace16 and flightrace16. Never ship local replay rows.
+"""
+
+import numpy as np
+import pandas as pd
+from coachclock16 import prompt
+from coachspace16 import callout
+from firstrike16 import I, J
+from history16 import DEST, OUT, development, load_forecasts
+
+
+def player(i):
+    return ("T" if i < 5 else "CT") + str(int(i) % 5 + 1)
+
+
+def main():
+    dev = load_forecasts()[0]
+    n = len(dev)
+    hist = development()[1][:n]
+    h = hist[:, -1]
+    rows = []
+
+    def add(r, i, mode, topic, line):
+        d = dev.iloc[r]
+        rows.append(
+            dict(
+                series=d.series,
+                demo=d.demo,
+                round=d["round"],
+                seconds=d.seconds,
+                map=d["map"],
+                audience=mode,
+                slot=player(i),
+                topic=topic,
+                text=line,
+            )
+        )
+
+    age = np.load(OUT / "flight-local.npy", mmap_mode="r")[:n, I, 0]
+    p = np.load(OUT / "flightrace-maps-local.npz")["full"][:, :50]
+    ranks = np.where((age > 0) & (105 - age >= 64), p, -1)
+    for r in np.flatnonzero(ranks.max(1) >= 0.50):
+        edge = ranks[r].argmax()
+        i, j = I[edge], J[edge]
+        add(r, i, "spectator", "grenade", f"{player(i)}'s HE could catch {player(j)}.")
+    assert len(rows) == 94
+    ongoing = np.load(DEST / "observed_local.npy", mmap_mode="r")[:n, -1, :, 3] > 0
+    elapsed = np.load(DEST / "clock_local.npy", mmap_mode="r")[:n, 0]
+    kit = np.load(OUT / "kits-local.npy", mmap_mode="r")[:n, -1]
+    moving = np.linalg.norm(h[:, :, :2] - hist[:, -3, :, :2], axis=2) >= 100
+    for r, i in zip(*np.where((h[:, :, 13] > 0) & (h[:, :, 5] > 0) & ~ongoing & (np.arange(10) >= 5)), strict=True):
+        if kit[r, i] not in (0, 1):
+            continue
+        line, budget = prompt(float(elapsed[r]), bool(kit[r, i]), bool(moving[r, i]))
+        if line and budget > 0:
+            add(r, i, "player", "prepare" if budget > 5 else "urgent", line)
+    risk = np.load(OUT / "coachspace-maps-local.npz")
+    for idx in np.flatnonzero((risk["spacing"] >= 0.2) & (risk["gap"] >= 600)):
+        r, i = risk["r"][idx], risk["i"][idx]
+        add(r, i, "review", "spacing", callout(risk["gap"][idx]))
+    feed = pd.DataFrame(rows).sort_values(["series", "demo", "round", "seconds", "slot", "topic"])
+    feed = feed.drop_duplicates(["series", "demo", "round", "audience", "slot", "topic"])
+    assert not feed.isna().any().any()
+    assert set(feed.loc[feed.audience == "player", "topic"]) == {"prepare", "urgent"}
+    for name, group in feed.groupby("audience"):
+        group.to_csv(OUT / f"replaydesk-{name}-local.csv", index=False)
+        print(name, len(group))
+        print(group.drop_duplicates("topic")[["topic", "text"]].to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

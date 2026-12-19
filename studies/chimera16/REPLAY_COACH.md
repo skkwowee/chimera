@@ -1,0 +1,27 @@
+# Chimera replay desk · December 19
+
+This offline prototype separates spectator predictions, player timing prompts and private review questions. It uses the scored development demos. It has no connection to a live game. The predictions have not been tested with players or on the independent confirmation set.
+
+## First run
+
+| Audience | Example emitted at the replay timestamp | Evaluation |
+| --- | --- | --- |
+| Spectator | T3's HE could catch CT3. | [60 of 94](development/castalert.csv) named the thrower and a first opponent damaged within two seconds. |
+| CT player | Check your route and reserve time for a full defuse. | [323 preparation prompts](development/coachclock.csv) across 175 scored rounds. |
+| Post-round review | You are separated from the team. Check for support before your next peek. | [106 of 322](development/coachspace.csv) preceded a death without a quick trade. Keep this out of the player feed. |
+
+### What the numbers mean
+
+**Spectator.** The map-transfer model requires a score of at least 0.5 and at least 64 ticks remaining on the estimated HE flight clock. It issued 94 calls across 88 rounds. Counting ties fractionally reduces precision from 63.8% to 58.3%. Correct calls led damage by a median 1.27 seconds. On the same snapshots, the release-time model got 46 right, the current-position model 47 and the bounce model 58. The last comparison is close. The average forecast score was 0.77, so the prototype avoids reading probabilities aloud. A whole spoken sentence could outlast the available warning.
+
+**Player.** The clock rule assumes a 40-second fuse and five seconds to defuse with a kit or ten without. It uses the plant timestamp and the player's own equipment, movement and status. It has no estimate of route length. The preparation band leaves five to ten seconds beyond the nominal defuse duration. Across 237 additional urgent player-round prompts with at most five seconds of margin, only two players started a defuse within five seconds. A tap need not be a commitment. These counts cannot establish that the advice helps. The two prompt bands can occur in the same round.
+
+**Review.** The model uses own state, recent fire and teammate spacing without opponent positions. It flags the first snapshot per player per round with a map-transfer score of at least 0.20 and nearest living teammate at least 600 straight-line units away. The outcome is an enemy kill within three seconds without another teammate killing that enemy in the next two seconds. Of 322 alerts, 216 missed and just 45 hits gave at least one second of lead. The simpler baseline had 102 hits in 316 alerts under the same distance gate. The replay cannot tell us whether a different peek would have worked.
+
+## Reproduce locally
+
+With the existing development caches, run [coachspace16.py](coachspace16.py), [coachclock16.py](coachclock16.py), [castalert16.py](castalert16.py) and [replaydesk16.py](replaydesk16.py) from the repository root. The exporter writes three local CSV files in outputs/chimera16 named replaydesk-player-local.csv, replaydesk-spectator-local.csv and replaydesk-review-local.csv. Filter by series, demo, round and seconds. Slots T1–T5 and CT1–CT5 follow each side's round roster order. Keep spectator information separate from player prompts. All example lines are generated without consulting future outcomes.
+
+## Earlier coordination tests
+
+[Paired firing surprises](development/partnersync.csv) from nested series-separated action predictions reduced round Brier by 0.000021 on teams and 0.000014 on maps. Both intervals included zero. [Action calibration](development/partnercal.csv) and [shared firing targets](development/cofiretarget.csv) suggest caution. Close teammates often faced the same opponent and matching their distance left few comparisons. These results informed the emphasis on timing and specific events.

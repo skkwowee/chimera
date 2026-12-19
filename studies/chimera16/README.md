@@ -2634,3 +2634,7 @@ Under uniform window training, shared features improve full Brier by 0.000183 on
 [Matched movement](development/partnerbrake.csv) showed a speed reduction of at least 75 units/s in 166 of 689 cases after the closest teammate slowed compared with 132 controls after enemy fire. A similar pattern appeared without enemy fire. These comparisons use short-term speed and require survival.
 
 [Fold-local ridge models](development/partnerpolicy.csv) instead predict half-second actions among players with at least two living teammates. Shooting requires silence during the previous half second. Braking means horizontal displacement falls from at least 60 to below 30 units across adjacent half seconds among survivors. Team summaries beyond own state, distances and opponent context improve braking Brier by 0.000097 on held teams and 0.000094 on held maps. Adding the nearest teammate's features provides no consistent further gain. After enemy fire, adding those features to predict a new shot gains 0.000064 and 0.000027 with both series intervals crossing zero. These are action scores, separate from round-win Brier. Repeated players and common fights limit interpretation.
+
+### Replay commentary and advice pilot
+
+See [Replay desk](REPLAY_COACH.md) for the separate spectator, player and review outputs, their evaluation, and the paired action experiments from the previous session. The round benchmark remains unchanged.
