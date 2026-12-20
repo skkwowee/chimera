@@ -9,6 +9,7 @@ from coachclock16 import prompt
 from coachspace16 import callout
 from firstrike16 import I, J
 from history16 import DEST, OUT, development, load_forecasts
+from supportline16 import barriers
 
 
 def player(i):
@@ -61,13 +62,20 @@ def main():
         r, i = risk["r"][idx], risk["i"][idx]
         add(r, i, "review", "spacing", callout(risk["gap"][idx]))
     r0, i0, j0, rules = signals(hist)
-    for u in np.flatnonzero(rules["injury"]):
+    ix = np.flatnonzero(rules["injury"])
+    blocked, detour = barriers(r0[ix], i0[ix], j0[ix])
+    for u, wall, long_path in zip(ix, blocked, detour, strict=True):
+        message = f"{player(j0[u])} just lost health nearby. Could you cover their next move?"
+        if wall and long_path:
+            message = f"{player(j0[u])} took damage. The direct route looks blocked. Where could you regroup?"
+        elif wall:
+            message = f"{player(j0[u])} took damage nearby. The direct line looks blocked. Which angle could you cover?"
         add(
             r0[u],
             i0[u],
             "review",
             "support",
-            f"{player(j0[u])} just lost health nearby. Could you cover their next move?",
+            message,
         )
     feed = pd.DataFrame(rows).sort_values(["series", "demo", "round", "seconds", "slot", "topic"])
     feed = feed.drop_duplicates(["series", "demo", "round", "audience", "slot", "topic"])
