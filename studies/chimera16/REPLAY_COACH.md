@@ -655,3 +655,15 @@ Run gaptemp16.py, gapwatch16.py and gapduowatch16.py after gaplatent16.py. The l
 At the original 502 map alerts, projected movement found only one extra correct pair over current features, 166 versus 165. [Adding both players' distance-weighted aim scores](development/gapdualbase.csv) found 159 versus 119 for nearest opponents. [Counting the actual encounters](development/gapdualcount.csv) showed why picking a single pair misses so much. Only 269 alerts had opposing firearm damage at all. Of those, 121 involved more than one pair.
 
 Letting the projected model choose its own first 30% crossing gave 545 map calls in 772 rounds. Of these, 239 were right and 306 were false alarms. Mean confidence was 54.1% against 43.9% observed. Median lead to pair damage among successes was 0.70 seconds. Only 114 calls were correct with at least half a second before the next shot anywhere. The extra hits come from a different alert policy and do not establish better player selection. Run gapdual16.py, gapdualbase16.py and gapdualcount16.py after gaplatent16.py.
+
+### Can nonlinear forecasts cut false alarms?
+
+[Boosted trees](development/gaptree.csv) used the same pair features, training exclusions and three-second outcome as logistic regression. [On the same 163,806 map pair examples](development/gaptreeaudit.csv), Brier with movement projections fell from 0.010496 to 0.010338. The series bootstrap gain was 0.000036–0.000313. Both models named 166 correct pairs at the original 502 alerts.
+
+At each model's first 30% crossing, the trees gave 240 correct and 247 false map alerts, compared with 239 correct and 306 false for logistic regression. Mean tree confidence was 49.0% against 49.3% observed. Coverage fell from 70.6% to 63.1% of eligible rounds. These calls occur at different times. Only 109 tree successes had half a second before the next shot, down from 114. Raising the threshold to 50% gave 165 correct out of 256 but only 47 with that much warning.
+
+[Of the 306 logistic misses](development/gapdualmiss.csv), 118 had no shot and 99 had shots without opposing damage. In 61 a named player fought somebody else and in 28 the damage involved other players. Predicting whether any damage follows remains important.
+
+[Connected fights](development/gaplinked.csv) give a second replay exercise. At the original map alerts, asking which two pairs share a player found both pairs in 35 of 96 cases where this was possible. Taking the two highest scores without that constraint found 27 connected fights. Coverage of at least one correct pair fell from 206 to 203 of 502. This does not establish that either player was trying to help a teammate.
+
+Run gaptree16.py and gaptreeaudit16.py after gapdual16.py. gaplinked16.py and gapdualmiss16.py audit the original logistic model.

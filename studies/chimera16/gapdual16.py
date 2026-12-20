@@ -34,7 +34,7 @@ def design():
     return d, r, e, i, j, models, delay, reciprocal, shot.min(1)
 
 
-def main():
+def main(estimator=fit, profile="gapdual"):
     d, r, e, i, j, models, delay, both, shot = design()
     y = delay <= 192
     test = r < len(load_forecasts()[0])
@@ -59,9 +59,9 @@ def main():
             assert not set(d.series.iloc[r[e[a]]]) & set(d.series.iloc[r[e[b]]])
             for key, x in models.items():
                 assert np.isnan(pred[key][b]).all()
-                pred[key][b] = fit(x, y, a, b)
+                pred[key][b] = estimator(x, y, a, b)
         np.savez(
-            OUT / f"gapdual-{split}-local.npz",
+            OUT / f"{profile}-{split}-local.npz",
             r=r[test],
             e=e[test[e]],
             i=i[test[e]],
@@ -115,7 +115,7 @@ def main():
                 )
         print(split, flush=True)
     df = pd.DataFrame(rows)
-    df.to_csv(OUT / "gapdual.csv", index=False)
+    df.to_csv(OUT / f"{profile}.csv", index=False)
     print(df.query("policy=='fixed' or policy=='0.3'").round(6).to_string(index=False))
 
 
