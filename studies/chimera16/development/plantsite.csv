@@ -1,0 +1,13 @@
+scope,unit,demos,parsed,aligned,two_ids,total,prior_both,distinct,xyz_correct,anchored_correct,changed,floor_correct,route_site_correct,min_floor_gap
+all,windows,8,67,66,8,182,166,166,151,166,15,166,147.0,344.9375
+all,rounds,8,67,66,8,47,43,43,39,43,4,43,,344.9375
+trusted,windows,8,67,66,8,123,115,115,115,115,0,115,106.0,344.9375
+trusted,rounds,8,67,66,8,32,30,30,30,30,0,30,,344.9375
+ambiguous,windows,8,67,66,8,59,51,51,36,51,15,51,41.0,353.0
+ambiguous,rounds,8,67,66,8,15,13,13,9,13,4,13,,353.0
+far,windows,8,67,66,8,31,30,30,17,30,13,30,13.0,344.9375
+far,rounds,8,67,66,8,15,14,14,10,14,4,14,,344.9375
+far_trusted,windows,8,67,66,8,9,9,9,9,9,0,9,0.0,344.9375
+far_trusted,rounds,8,67,66,8,6,6,6,6,6,0,6,,344.9375
+distinct,windows,8,67,66,8,166,166,166,151,166,15,166,147.0,344.9375
+distinct,rounds,8,67,66,8,43,43,43,39,43,4,43,,344.9375

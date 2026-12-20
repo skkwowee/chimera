@@ -1,0 +1,9 @@
+split,scope,assignment,calls,hits,wrong_region,no_plant,early,precision
+teams,all,original,291,219,4,68,177,0.7525773195876289
+teams,all,floor,291,222,1,68,180,0.7628865979381443
+teams,outside,original,247,179,4,64,163,0.7246963562753036
+teams,outside,floor,247,182,1,64,166,0.7368421052631579
+maps,all,original,291,216,3,72,172,0.7422680412371134
+maps,all,floor,291,219,0,72,175,0.7525773195876289
+maps,outside,original,245,175,3,67,158,0.7142857142857143
+maps,outside,floor,245,178,0,67,161,0.726530612244898

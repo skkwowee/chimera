@@ -1,0 +1,7 @@
+split,scope,windows,rounds,stacked,compatible,ambiguous,changed,changed_rounds,changed_trusted,old_far,new_far,new_far_rounds
+scored,all,919,241,225,225,59,15,4,0,38,27,20
+scored,nuke,182,47,182,182,59,15,4,0,31,20,13
+scored,other,737,194,43,43,0,0,0,0,7,7,7
+extra,all,1493,393,0,0,0,0,0,0,11,11,9
+extra,nuke,0,0,0,0,0,0,0,0,0,0,0
+extra,other,1493,393,0,0,0,0,0,0,11,11,9
