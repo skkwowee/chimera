@@ -23,9 +23,9 @@ def outcomes(d, h, r, j):
     return ok, np.c_[delta >= 60, delta <= -60]
 
 
-def inputs(d, h, r, j):
+def inputs(d, h, r, j, pose_cache="finepose"):
     z = signals(d, h, r, j)
-    pose = np.load(OUT / "finepose-local.npy", mmap_mode="r")[r, -9:, j, :2]
+    pose = np.load(OUT / f"{pose_cache}-local.npy", mmap_mode="r")[r, -9:, j, :2]
     np.testing.assert_allclose(pose[:, ::4], h[r, -3:, j, :2], atol=0.01)
     speed = np.linalg.norm(np.diff(pose, axis=1), axis=2) * 8
     z["fine"] = np.c_[speed, speed**2, speed[:, -1, None] >= np.array([15, 70, 120, 160, 210])]
@@ -67,14 +67,14 @@ def inputs(d, h, r, j):
     return x, {k: np.concatenate([indices["base"]] + [indices[i] for i in l]) for k, l in specs.items()}
 
 
-def main():
+def main(pose_cache="finepose", report="paceall"):
     d, h, _, _ = development()
     n = len(load_forecasts()[0])
     ix = np.flatnonzero(np.load(OUT / "forkpath-local.npz")["source"] > 0)
     i, j = np.where(h[ix, -1, :, 5] > 0)
     r = ix[i]
     ok, y = outcomes(d, h, r, j)
-    x, specs = inputs(d, h, r, j)
+    x, specs = inputs(d, h, r, j, pose_cache)
     scored = r < n
     count = scored.sum()
     print(x.shape, count, ok[scored].sum(), flush=True)
@@ -102,7 +102,7 @@ def main():
                 beta = np.linalg.solve(gram[np.ix_(k, k)], rhs[k])
                 pred[key][b] = np.clip(avg + v[:, k] @ beta, 0, 1)
         assert all(np.isfinite(p).all() for p in pred.values())
-        np.savez(OUT / f"paceall-{split}-local.npz", r=r[scored], j=j[scored], **pred)
+        np.savez(OUT / f"{report}-{split}-local.npz", r=r[scored], j=j[scored], **pred)
         for group, g in dict(all=j >= 0, carrier=inv, other_t=(j < 5) & ~inv, ct=j >= 5).items():
             take = np.flatnonzero(g & scored & ok)
             f = d.iloc[r[take]].reset_index(drop=True)
@@ -145,7 +145,7 @@ def main():
                         )
                     )
     out = pd.DataFrame(rows)
-    out.to_csv(OUT / "paceall.csv", index=False)
+    out.to_csv(OUT / f"{report}.csv", index=False)
     print(out.query("group=='all' or (model=='own' and control=='base')").round(6).to_string(index=False))
 
 
