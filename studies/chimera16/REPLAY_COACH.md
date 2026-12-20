@@ -451,3 +451,19 @@ The first map-split forward-only crossing in archive order scored 0.632 versus 0
 [Separate projections](development/gaprole.csv) moved the observer's eye, the opponent's torso or both for every directed line on both teams. On held-out development maps, the three versions improved first-damage Brier over current geometry by 0.000561, 0.000495 and 0.000816 respectively. Both single-end projections beat reversed motion. Series intervals overlapped zero for the difference between the two roles. The exploratory round-win correction gained 0.000030, 0.000005 and 0.000058 respectively. Projecting both ends gave the largest point estimate. These are model comparisons and cannot assign individual credit.
 
 [Extreme shifts](development/gapextreme.csv) show why a handful of exposures deserve review. Among the 89 largest absolute changes in the map-split directional score, the side favored by the change hit first 52 times and took the first hit 14 times. No one hit in 23 windows. Reversed motion picked 33 of the same 66 decisive cases. Those 89 snapshots accounted for about 98% of the round-win gain. The [concentration audit](development/gapdrop.csv) found that dropping any single map or series kept the gain positive, and those snapshots spanned 82 rounds. This retrospective ranking cannot trigger a real-time alert. Run gaprole16.py with embreex after gaprace16.py and run gapdrop16.py and gapextreme16.py with the gapshift16.py inputs. Joint projections were verified against the existing cache.
+
+### A first-crossing rule for replay commentary
+
+[Directional alert](development/gapcall.csv) uses the first eligible snapshot each round where projection changes the T minus CT first-damage score by at least 0.15 in either direction. The threshold was fixed for this development pass after earlier exploratory work. Favor the side gaining ground. The change itself is a score, and the favored side can still trail.
+
+Across held-out maps, 51 of 83 calls were right (10.8% coverage of 772 eligible rounds, 11 opposite, 21 without damage). The selected side averaged 51.6% predicted versus 61.4% observed. At the same moments current geometry got 44 right, reversed motion 43 and the higher projected probability 53. Across teams those counts were 58 of 91, 47, 48 and 57. The paired map interval for the change rule versus current geometry touched zero. On maps, [opening geometry](development/gapedge.csv) identified a new potential line on 65 calls. One of those lines matched the first damage pair 37 times. Naming only the best aligned pair matched 32 times.
+
+[Speaking time](development/gapvoice.csv) was the larger constraint. Only eight correct map calls had a full second before any shot. The first two map examples in archive order illustrate both outcomes.
+
+> **70 seconds** — The CTs may land the next hit.
+
+CT firearm damage followed 0.656 seconds later.
+
+> **45 seconds in another round** — The Ts may land the next hit.
+
+Neither side dealt firearm damage in the next three seconds. Keep these as spectator replay annotations. Run gapcall16.py, gapvoice16.py and gapedge16.py after gaprace16.py with nextfire and demosound data.
