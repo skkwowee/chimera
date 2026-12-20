@@ -12,7 +12,7 @@ from history16 import OUT, development, folds, load_forecasts
 from impactoccur16 import fit
 
 
-def main():
+def dataset():
     d = development()[0]
     r, ev, k, start, rev, lag, keep, y, models = extract(d, "alltrain")
     z = dict(np.load(OUT / "alltrain-local.npz"))
@@ -46,9 +46,14 @@ def main():
         old=np.column_stack([impact, *aim[2:]]),
         aim=np.column_stack([impact, *aim]),
     )
+    return d, r, ev, keep, labels, xs, alive, (duel, back, lag, loss)
+
+
+def main():
+    d, r, ev, keep, labels, xs, alive, (duel, back, lag, loss) = dataset()
     scored = r < len(load_forecasts()[0])
     use = keep & scored
-    assert use.sum() == 4434 and ally[use].sum() == 176
+    assert use.sum() == 4434 and labels["ally"][use].sum() == 176
     frame = d.iloc[r[use]]
     group = pd.factorize(frame.series)[0]
     boot = np.random.default_rng(16).multinomial(
