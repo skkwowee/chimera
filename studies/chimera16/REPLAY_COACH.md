@@ -477,3 +477,11 @@ Neither side dealt firearm damage in the next three seconds. Keep these as spect
 At the first 20% crossing per round, the short two-stage model covered 58.3% of eligible map-split rounds. It predicted 26.8% on average and got 132 of 450 calls right (29.3%). Median correct lead to the first shot was 1.55 seconds. Of 318 false calls, 120 had gunfire too early. Naming a side at a 10% threshold got only 74 of 534 calls right. Keep the spoken prediction disabled in the prototype.
 
 [Step cues](development/gapwait.csv) offer another test. With an enemy inside the estimated step radius, 450 of 3,254 windows qualified versus 162 of 3,193 with steps only outside estimated reach. Movement, distance and utility could explain the difference. Run gaplong16.py with embreex, gapdecay16.py and gapwait16.py using gaprace16.py inputs, nextfire and demosound.
+
+### Can estimated step reach screen out false calls?
+
+[Filtering the first call](development/gapfalse.csv) for an in-radius step in each of the preceding two half seconds cut map-split false alerts from 318 to 211. Hits fell from 132 to 101. Precision rose from 29.3% to 32.4%, with coverage dropping from 58.3% to 40.4% of eligible rounds. This exploratory filter allows different sources and listeners and never retries a suppressed call. Across teams it retained 107 of 135 hits and left 203 false alerts.
+
+[Matched windows](development/gapmatch.csv) illustrate the role of distance. With similar movement, nearest opposing distance, map, plant phase, utility and time, 162 of 1,463 in-range examples met the timing and damage target versus 90 outside. But the step source itself was about 681 units closer on average. Restricting that distance difference to 100 units left 18 versus 14 successes in 187 pairs. No inference about actual hearing follows.
+
+[Refits](development/gaplisten.csv) compared estimated listeners with cyclically reassigned living teammates and earlier step cues. Neither comparison showed a clear gain. Adding just repeated step reach or smoke and flash indicators to the short two-stage baseline produced small, uncertain Brier changes. The full movement and sound model worsened map Brier by 0.000981. Retain the original baseline. Run gaplisten16.py, gapmatch16.py and gapfalse16.py after gaplong16.py with demosound and pastview data.
