@@ -1,0 +1,5 @@
+group,n,prior,action,deal,take,anyhit,same
+miss,4904,1290,170,53,40,61,3
+blocked,1497,446,132,50,21,53,6
+obscured,287,77,57,10,10,13,2
+clear,554,171,120,40,22,46,11
