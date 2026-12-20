@@ -63,3 +63,11 @@ The analysis follows all ten replay slots. A step-marked player_sound message su
 A simpler calculation using distance and aim in both directions captured most of the improvement. Its gap to the learned model was uncertain. Shuffling scores among pairs within each snapshot removed the gain. Applying a fresh adjustment at every quiet snapshot slightly worsened both scores. Keeping the first adjustment to round end had a larger point estimate but both intervals crossed zero.
 
 [Matched rounds](development/gappersist.csv) showed a declining association with the current concentration by the third quiet snapshot. [Removing influential groups](development/gapstrength.csv) weakened the opening association. These exploratory tests followed inspection of development residuals. Intervals do not account for selecting a feature or duration. Keep the retained model unchanged. Run gapcarry16.py, gappersist16.py and gapstrength16.py after gappool16.py and territorymix16.py.
+
+### Does it matter who is aiming where?
+
+[Orientation controls](development/gapyaw.csv) preserve the ten-second opening rule. Actual aim and distance improved map Brier by 0.000235. Giving each living player another teammate's horizontal view angle reduced the gain to 0.000124 for one cyclic shift and 0.000115 averaging four shifts. The paired interval against that average barely excluded zero, while the interval against one shift included zero. Vertical angle swaps left most of the gain intact.
+
+Keeping current positions but using aim from half a second earlier gave gains of 0.000294 on teams and 0.000312 on maps. Taking both positions and aim from that earlier frame gave 0.000265 and 0.000282. Both tests keep the players alive at the current cutoff. Neither showed a clear advantage over current aim. These angles describe geometry and can point through walls.
+
+[Formation and equipment controls](development/gapshape.csv) explained about 44% of learned concentration variance on maps. Adding explicit aim and distance concentration explained about 65% and left an uncertain association with win residuals. [Separating outgoing and incoming aim](development/gapaxis.csv) gave different conclusions depending on normalization. The results do not identify which side caused the advantage. Run gapyaw16.py, gapshape16.py and gapaxis16.py after gapcarry16.py.
