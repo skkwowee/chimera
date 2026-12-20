@@ -10,10 +10,11 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
 
-def main():
+def main(repaired=False):
+    tag = "prior" if repaired else ""
     d, h, _, _ = development()
     n = len(load_forecasts()[0])
-    r, j, lab, x = data(d, h)
+    r, j, lab, x = data(d, h, repaired)
     t, src, num, own, ally, other = np.load(OUT / "delayreply-local.npy")[r, j].T
     np.testing.assert_array_equal(t > 0, lab > 0)
     hit = num == 1
@@ -25,7 +26,7 @@ def main():
     variants = {"base": base, **{key: np.c_[base, v] for key, v in z.items()}}
     rows = []
     for split in ("teams", "maps"):
-        cache = np.load(OUT / f"delayrisk-{split}-local.npz")
+        cache = np.load(OUT / f"delayrisk{tag}-{split}-local.npz")
         np.testing.assert_array_equal(cache["r"], r[scored])
         np.testing.assert_array_equal(cache["j"], j[scored])
         risk = 1 - cache["long"][:, 0]
@@ -79,9 +80,9 @@ def main():
                                 **interval(dev, w, (truth - q) ** 2 - loss),
                             )
                         )
-        np.savez(OUT / f"delayanswer-{split}-local.npz", **archive)
+        np.savez(OUT / f"delayanswer{tag}-{split}-local.npz", **archive)
     out = pd.DataFrame(rows)
-    out.to_csv(OUT / "delayanswer.csv", index=False)
+    out.to_csv(OUT / f"delayanswer{tag}.csv", index=False)
     print(out.query("split=='maps' and model=='actual'").round(7).to_string(index=False))
 
 

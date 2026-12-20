@@ -321,3 +321,19 @@ Distance-weighted context improved Brier over the player baseline by 0.000275 ac
 [First alerts](development/materacecalls.csv) at 20% on held maps produced 224 hits and 604 false alarms, versus 142 and 483 without teammate actions. Median lead on hits was 0.39 seconds. The mean score was 29.0% against 27.1% observed.
 
 [At equal review volume](development/matebudget.csv), the top 500 held-map player windows contained 162 hits with nearby actions, 151 with team counts, 151 with rotated histories and 135 without teammate actions. On held teams the counts were 165, 158, 156 and 133. This ranking selects across the full development replay set and can repeat players or rounds. Intervals compare weighted hit counts per eligible observation with rankings fixed. These are offline clip suggestions. Run quietmate16.py, materace16.py and matebudget16.py after quietrace16.py.
+
+### Rechecking delayed injury alerts
+
+These repaired results supersede the original delayed injury numbers. After poseprior16.py run delayrefit16.py three times with arguments risk, inner and bridge in order. Then run delaycheck16.py and delayreports16.py. Separate inner and outer files carry the same fingerprint of the long model inputs. [Independent comparison](development/delaycheck.csv) found changes only to mean and variability of speed in 20 training slots on Dust2. All 11,563 held-out Dust2 predictions stayed identical. Elsewhere the refit changed which alerts crossed the threshold.
+
+[Delayed injury Brier](development/delayriskprior.csv) improved over motion by 0.000823 across teams and 0.000963 across maps with the long projected paths. [First alerts](development/delayalertprior.csv) at 20% covered 394 of 518 held-map rounds. Of these, 108 had a first firearm injury from 0.5 through 2 seconds, 38 were too early and 248 had no hit. Median lead on timely hits was 1.10 seconds. Mean forecast was 34.2% against 27.4% observed. [At the same moments](development/delaycastprior.csv), the short model found 100 timely hits and motion alone found 85.
+
+[Refitting round outcomes](development/delaybridgeprior.csv) with nested injury forecasts worsened Brier by 0.000243 on teams and 0.000398 on maps versus direct features. [Fixed adjustments](development/delayresidprior.csv) and [unanswered damage](development/delayanswerprior.csv) are separate diagnostics. The winner benchmark stays unchanged.
+
+### Are two teammates looking toward the same place?
+
+[Converging aim](development/focusrace.csv) uses the minimum distance between two 3D aim segments from 100 to 2,000 units ahead. In 7,242 quiet player windows a living teammate had fired in the last half second. The model combines segment separation, relative orientation and proximity. It uses replay teammate aim, ignores walls and smoke, and cannot establish a shared target or communication.
+
+The quiet player fired, dealt firearm damage or took firearm damage within one second in 479 windows. Adding convergence improved action Brier by 0.001446 across teams and 0.001423 across maps over teammate position, recent activity and focal facing. It beat rotating ally orientations and using parallelism alone on both splits. Using the firing player's orientation from half a second earlier was competitive. Across 246 windows with a clear first damage direction, we could not establish who would hit first more accurately.
+
+[First spectator calls per player-round](development/focusracecalls.csv) at 20% on held maps caught 155 actions with 321 false alarms versus 123 and 286 for the position baseline. Mean score was 30.8% against 32.6% observed. Median lead was 0.44 seconds. A replay prompt could read “Their aim lines are coming together. Watch whether the second player joins the fight.” Use only when the lines actually converge. Run quietfocus16.py and focusrace16.py after quietrace16.py.

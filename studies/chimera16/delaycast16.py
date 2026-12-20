@@ -7,12 +7,13 @@ from order16 import interval
 from replaydesk16 import player
 
 
-def main():
+def main(repaired=False):
+    tag = "prior" if repaired else ""
     dev = load_forecasts()[0]
     gun = np.load(OUT / "gunlabels-local.npy", mmap_mode="r")
     rows = []
     for split in ("teams", "maps"):
-        data = np.load(OUT / f"delayrisk-{split}-local.npz")
+        data = np.load(OUT / f"delayrisk{tag}-{split}-local.npz")
         r, j = data["r"], data["j"]
         f = dev.iloc[r].reset_index(drop=True)
         rd = f.groupby(["series", "demo", "round"]).ngroup().to_numpy()
@@ -25,7 +26,7 @@ def main():
             local["slot"] = [player(k) for k in j[first]]
             local["audience"] = "spectator"
             local["text"] = [f"Keep an eye on {s}. They could take a hit in the next two seconds." for s in local.slot]
-            local.to_csv(OUT / "delaycast-local.csv", index=False)
+            local.to_csv(OUT / f"delaycast{tag}-local.csv", index=False)
         scores = {key: data[key][:, 2] for key in ("move", "short", "long", "reverse")}
         scores["any"] = 1 - data["long"][:, 0]
         hits = gun[r, :, j, 0]
@@ -54,7 +55,7 @@ def main():
                 )
             )
     out = pd.DataFrame(rows)
-    out.to_csv(OUT / "delaycast.csv", index=False)
+    out.to_csv(OUT / f"delaycast{tag}.csv", index=False)
     print(out.round(5).to_string(index=False))
 
 

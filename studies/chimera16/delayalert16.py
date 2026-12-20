@@ -70,17 +70,18 @@ def alerts(split, data, dev, gun, stop):
     return rows
 
 
-def main():
+def main(repaired=False):
+    tag = "prior" if repaired else ""
     dev = load_forecasts()[0]
     stop = round_limits(dev)
     gun = np.load(OUT / "gunlabels-local.npy", mmap_mode="r")
     rows = []
     for split in ("teams", "maps"):
-        with np.load(OUT / f"delayrisk-{split}-local.npz") as cache:
+        with np.load(OUT / f"delayrisk{tag}-{split}-local.npz") as cache:
             rows.extend(alerts(split, cache, dev, gun, stop))
     out = pd.DataFrame(rows)
     assert (out.calls == out.too_early + out.delayed + out.no_hit).all()
-    out.to_csv(OUT / "delayalert.csv", index=False)
+    out.to_csv(OUT / f"delayalert{tag}.csv", index=False)
     print(out.round(4).to_string(index=False))
 
 

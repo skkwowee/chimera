@@ -10,14 +10,15 @@ from history16 import OUT, load_forecasts
 from order16 import interval, weights
 
 
-def main():
+def main(repaired=False):
+    tag = "prior" if repaired else ""
     dev = load_forecasts()[0]
     n = len(dev)
     w = weights(dev)
     y = dev.win.to_numpy()
     rows = []
     for split in ("teams", "maps"):
-        cache = np.load(OUT / f"delayrisk-{split}-local.npz")
+        cache = np.load(OUT / f"delayrisk{tag}-{split}-local.npz")
         base = np.load(OUT / f"territorymix-{split}-local.npz")["incumbent"].astype(float)
         assert base.shape == (n,)
         r, j = cache["r"], cache["j"]
@@ -71,7 +72,7 @@ def main():
                                 )
                         rows.append(row)
     out = pd.DataFrame(rows)
-    out.to_csv(OUT / "delayresid.csv", index=False)
+    out.to_csv(OUT / f"delayresid{tag}.csv", index=False)
     print(
         out.query("scope=='all' and scale==.1")[["split", "target", "model", "gain", "lower", "upper", "vs_move_gain"]]
         .round(7)

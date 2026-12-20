@@ -1,5 +1,7 @@
 """Competing timing of incoming firearm damage. All currently hidden live slots."""
 
+import hashlib
+
 import numpy as np
 import pandas as pd
 from delaypath16 import features
@@ -9,7 +11,7 @@ from pacethreat16 import context
 from sklearn.ensemble import HistGradientBoostingClassifier
 
 
-def data(d, h):
+def data(d, h, repaired=False):
     ix = np.flatnonzero(np.load(OUT / "forkpath-local.npz")["source"] > 0)
     i, j = np.where(h[ix, -1, :, 5] > 0)
     r = ix[i]
@@ -19,7 +21,7 @@ def data(d, h):
     gun = np.load(OUT / "gunlabels-local.npy", mmap_mode="r")[r, :, j, 0]
     first = np.where(gun > 0, gun, 999).min(1)
     lab = np.select([first < 32, first <= 128], [1, 2], default=0)
-    pose = np.load(OUT / "finepose-local.npy", mmap_mode="r")[r, -9:, j, :2]
+    pose = np.load(OUT / ("poseprior-local.npy" if repaired else "finepose-local.npy"), mmap_mode="r")[r, -9:, j, :2]
     speed = np.linalg.norm(np.diff(pose, axis=1), axis=2) * 8
     steps = np.load(OUT / "demosound-local.npz")["events"][r, -2:, j, 1, 0]
     x = h[r, -1, j]
@@ -38,6 +40,10 @@ def data(d, h):
     return r, j, lab, design
 
 
+def signature(x):
+    return hashlib.sha256(np.ascontiguousarray(x["long"]).tobytes()).hexdigest()
+
+
 def fit(x, y, a, b):
     model = HistGradientBoostingClassifier(
         max_iter=45,
@@ -52,9 +58,10 @@ def fit(x, y, a, b):
     return model.fit(x[a], y[a]).predict_proba(x[b])
 
 
-def main():
+def main(repaired=False):
+    tag = "prior" if repaired else ""
     d, h, _, _ = development()
-    r, j, lab, design = data(d, h)
+    r, j, lab, design = data(d, h, repaired)
     n = len(load_forecasts()[0])
     count = (r < n).sum()
     assert count == 48153
@@ -76,7 +83,9 @@ def main():
             print(split, fold, name, flush=True)
         for p in pred.values():
             np.testing.assert_allclose(p.sum(1), 1)
-        np.savez(OUT / f"delayrisk-{split}-local.npz", r=r[:count], j=j[:count], **pred)
+        np.savez(
+            OUT / f"delayrisk{tag}-{split}-local.npz", r=r[:count], j=j[:count], signature=signature(design), **pred
+        )
         for target, k in [("early", 1), ("delayed", 2), ("any", 0)]:
             y = truth[:, k] if k else 1 - truth[:, 0]
             for key, ctrl in [("short", "move"), ("long", "move"), ("long", "short"), ("long", "reverse")]:
@@ -96,7 +105,7 @@ def main():
                     )
                 )
     out = pd.DataFrame(rows)
-    out.to_csv(OUT / "delayrisk.csv", index=False)
+    out.to_csv(OUT / f"delayrisk{tag}.csv", index=False)
     print(out.round(6).to_string(index=False))
 
 

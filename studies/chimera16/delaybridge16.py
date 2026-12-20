@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 from delaypool16 import context
-from delayrisk16 import data
+from delayrisk16 import data, signature
 from eventowner16 import designs
 from history16 import OUT, development, folds, load_forecasts
 from order16 import interval, weights
@@ -20,13 +20,14 @@ def raw_features(i, j, n, design):
     return np.c_[v.sum(2).reshape(n, -1) / 5, v.max(2).reshape(n, -1)]
 
 
-def main():
+def main(repaired=False):
+    tag = "prior" if repaired else ""
     d, h, _, _ = development()
     dev = load_forecasts()[0]
     ix = np.flatnonzero(np.load(OUT / "forkpath-local.npz")["source"] > 0)
     use = ix[ix < len(dev)]
     f = d.iloc[ix].reset_index(drop=True)
-    r, j, _, design = data(d, h)
+    r, j, _, design = data(d, h, repaired)
     i = ix.searchsorted(r)
     np.testing.assert_array_equal(ix[i], r)
     eligible = np.zeros((len(ix), 10), bool)
@@ -38,9 +39,12 @@ def main():
     y = dev.win.to_numpy()
     w = weights(dev)
     rows = []
+    sig = signature(design)
     for split in ("teams", "maps"):
         pred = {}
-        with np.load(OUT / f"delayrisk-{split}-local.npz") as cache:
+        with np.load(OUT / f"delayrisk{tag}-{split}-local.npz") as cache:
+            if repaired:
+                assert cache["signature"].item() == sig
             np.testing.assert_array_equal(cache["r"], r[r < len(dev)])
             np.testing.assert_array_equal(cache["j"], j[r < len(dev)])
             check = {key: cache[key][:, 1:] for key in ("move", "long")}
@@ -53,7 +57,9 @@ def main():
             train = np.flatnonzero(np.isin(i, a))
             test = np.flatnonzero(np.isin(i, b))
             variants = dict(state=state, direct=direct)
-            with np.load(OUT / f"delayinner-{split}-{num}-local.npz") as inner:
+            with np.load(OUT / f"delayinner{tag}-{split}-{num}-local.npz") as inner:
+                if repaired:
+                    assert inner["signature"].item() == sig
                 for key, arr in dict(a=train, b=test, r=r[train], j=j[train]).items():
                     np.testing.assert_array_equal(inner[key], arr)
                 for key in ("move", "long"):
@@ -74,7 +80,7 @@ def main():
                 assert np.isnan(dst[b]).all()
                 dst[b] = predict(z, f.win.to_numpy(), a, b)[:, 1]
         assert all(np.isfinite(p).all() for p in pred.values())
-        np.savez(OUT / f"delaybridge-{split}-local.npz", **pred)
+        np.savez(OUT / f"delaybridge{tag}-{split}-local.npz", **pred)
         ref = np.load(OUT / f"territorymix-{split}-local.npz")["incumbent"]
         pairs = [
             ("direct", "state"),
@@ -102,7 +108,7 @@ def main():
                 )
             )
     out = pd.DataFrame(rows)
-    out.to_csv(OUT / "delaybridge.csv", index=False)
+    out.to_csv(OUT / f"delaybridge{tag}.csv", index=False)
     print(out.round(6).to_string(index=False))
 
 

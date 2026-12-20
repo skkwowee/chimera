@@ -2,17 +2,21 @@
 
 import numpy as np
 import pandas as pd
-from delayrisk16 import data, fit
+from delayrisk16 import data, fit, signature
 from history16 import OUT, development, folds, load_forecasts
 
 
-def main():
+def main(repaired=False):
+    tag = "prior" if repaired else ""
     d, h, _, _ = development()
-    r, j, y, x = data(d, h)
+    r, j, y, x = data(d, h, repaired)
     n = len(load_forecasts()[0])
     ix = np.flatnonzero(np.load(OUT / "forkpath-local.npz")["source"] > 0)
+    sig = signature(x)
     for split in ("teams", "maps"):
-        with np.load(OUT / f"delayrisk-{split}-local.npz") as cache:
+        with np.load(OUT / f"delayrisk{tag}-{split}-local.npz") as cache:
+            if repaired:
+                assert cache["signature"].item() == sig
             np.testing.assert_array_equal(cache["r"], r[r < n])
             np.testing.assert_array_equal(cache["j"], j[r < n])
         for num, (_, _, tr, te) in enumerate(folds(d, split == "maps")):
@@ -31,7 +35,7 @@ def main():
                 for key, p in preds.items():
                     p[groups == k] = fit(x[key], y, train, test)[:, 1:]
             assert all(np.isfinite(p).all() for p in preds.values())
-            np.savez(OUT / f"delayinner-{split}-{num}-local.npz", a=a, b=b, r=r[a], j=j[a], **preds)
+            np.savez(OUT / f"delayinner{tag}-{split}-{num}-local.npz", a=a, b=b, r=r[a], j=j[a], signature=sig, **preds)
             print(split, num, len(a), len(b), flush=True)
 
 
