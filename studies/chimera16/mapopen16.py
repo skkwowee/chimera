@@ -9,7 +9,7 @@ from pairpaths16 import graph
 from sight16 import clear
 
 
-def probe(scene, tree, pose, delta):
+def probe(scene, tree, pose, delta, history=None):
     body = pose[:, :3].copy()
     body[:, 2] += 45 - 14 * pose[:, 11]
     step = delta.copy()
@@ -46,6 +46,15 @@ def probe(scene, tree, pose, delta):
 
     now = ray(body)
     out = [np.c_[keep.sum(1), stats(now)]]
+    if history is not None:
+        previous = now
+        for old in history:
+            center = old[:, :3].copy()
+            center[:, 2] += 45 - 14 * old[:, 11]
+            seen = ray(center)
+            out.append(np.c_[stats(previous & ~seen), stats(seen & ~previous)])
+            previous = seen
+        return np.column_stack(out)
     for sign in (1, -1):
         end = body + sign * step
         moving = np.linalg.norm(step, axis=1) > 1
