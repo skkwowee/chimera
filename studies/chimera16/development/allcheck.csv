@@ -1,0 +1,4 @@
+subset,old,matched,missing,shooter_diff,slots,reply_diff,incoming_diff,fresh_diff,pose_events,pose1_diff,pose17_diff,helper_set_change,eligible_change,positive_change
+scored,1594,1594,0,0,4437,0,0,0,207,0,0,7,2,0
+scored_fresh,1049,1049,0,0,3315,0,0,0,137,0,0,2,0,0
+scored_hits,45,45,0,0,147,0,0,0,4,0,0,0,0,0
