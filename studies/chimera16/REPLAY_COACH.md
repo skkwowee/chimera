@@ -1,4 +1,4 @@
-# Chimera replay desk · December 19
+# Chimera replay desk · December 20
 
 This offline prototype separates spectator predictions, player timing prompts and private review questions. It uses the scored development demos. It has no connection to a live game. The predictions have not been tested with players or on the independent confirmation set.
 
@@ -589,3 +589,15 @@ On held maps, the first forward early forecast above or equal to 30% flagged 60 
 [Broader replay alerts](development/gapquiet.csv) allow prior damage. With two seconds free of firearm discharges, the first forward score reaching 0.60 gave 171 hits within three seconds in 225 map calls. Only 69 left half a second before the next shot as well. [At identical moments](development/gapcallsplit.csv) selected by the original forward rule without that extra silence filter, projected sightlines improved map Brier by 0.02761 over current state. The improvement shrank to 0.01082 with an interval crossing zero when current state selected the moments. The forward score overestimated the hit rate by 5.2 points on its own calls even after clipping. Avoid quoting it as a probability.
 
 Run gapopening16.py, gapquiet16.py and gapcallsplit16.py after gaprace16.py, gapalert16.py and nextfire16.py. All are spectator tests.
+
+### A warning before the next shot
+
+The [warning experiment](development/gapwarning.csv) starts after 32 ticks without a firearm discharge, with at least two players alive per side. A successful warning requires at least 32 more ticks before the next discharge anywhere and opposing firearm damage by 192 ticks from the forecast, at or after that discharge. Different players can produce the two events. The rule does not require an opening fight. Earlier damage in the round is allowed.
+
+A four-way model separates a timely hit, an untimely hit, shots without opposing damage and no recorded gunfire or damage. On the same 8,854 scored development windows, this reduced map Brier from 0.093798 to 0.092360 versus a binary model using identical current features. Series bootstrap gain was 0.00114–0.00177. Team Brier fell from 0.093404 to 0.091898. Adding projected sightlines, recent shots and step counts to the four-way model gave no clear further gain. The damage model targets a different event and serves only as a check on using a damage score directly for advance warnings.
+
+At the first 30% crossing per round, the four-way current-state model made 502 map calls in 772 eligible rounds. Of those, 211 met both requirements. Another 58 included damage but missed the timing rule, 94 had shots only and 139 had neither. The model averaged 42.4% against 42.0% observed. Median leads among successes were 1.17 seconds to the shot and 1.48 seconds to damage. The binary model made 462 calls and 186 successes. These thresholds select different moments. Use this as a replay question given the 291 misses.
+
+Run gapwarning16.py after nextfire16.py and the gaprace16.py prerequisites. Run warningdesk16.py after dueldesk16.py and gapwarning16.py. The local index then links to warnings.html. In the first example at tick 5088, the forecast is 48.6%. The next shot follows 1.594 seconds later and damage follows at 1.672 seconds.
+
+[Round advantage](development/gapadvantage.csv) separately models each side landing first damage with long or short notice. Tied hits carry no direction. Add 0.1 times the change in T minus CT probability from projecting movement to the retained benchmark. The timely component improved full-development Brier by 0.000050 on teams and 0.000044 on maps. Reversing motion gave no gain. Leaving the benchmark unchanged for entire rounds containing the largest 1% of timely shifts reduced gains to 0.000007 and 0.000014. The team interval now includes zero. Run gapadvantage16.py after the same prerequisites and territorymix16.py. This exploratory correction remains disabled.

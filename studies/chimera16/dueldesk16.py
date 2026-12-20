@@ -114,7 +114,8 @@ def main():
         intro = f"""<h1>Duel review · {names[n - 1]}</h1>
         <p>Offline spectator view · development only. Pause at the listed demo tick.
         Both forecasts cover firearm damage in the next 32 ticks. They can both happen.
-        The support percentage covers any teammate. The watch pick ranks teammates separately.</p>
+        The support percentage covers any teammate. The watch pick ranks teammates separately.
+        Flags use unrounded probabilities.</p>
         <p>Slots use round-start side and ID order. A tied exchange counts for neither side. Round can end early.</p>
         <details><summary>Switch demo</summary>{nav}</details>
         <input type=checkbox id=only checked> <label for=only>Flagged moments (duel ≥40% or support ≥20%)</label>"""

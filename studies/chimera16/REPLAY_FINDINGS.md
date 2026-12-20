@@ -1,6 +1,15 @@
-# Chimera 16 replay findings · December 19
+# Chimera 16 replay findings · December 20
 
 **Keep the current round model.** The demos support useful predictions about who will act next. Many changes that improved those predictions barely moved the round forecast.
+
+## What to use in replay review
+
+Open the [replay guide](REPLAY_COACH.md) for reproduction instructions. The local deck covers 35 development demos. It separates spectator forecasts using hidden positions from a private question about the player's own crosshair and visible cover.
+
+- **Before a fight**, [502 spectator forecasts](development/gapwarning.csv) gave 211 correct warnings with at least half a second before the next shot and damage within three seconds. Median lead to the shot was 1.17 seconds among successes. The other 291 calls missed at least one condition.
+- **At impact**, [aim improved return-fire prediction](development/allcompete.csv) from 0.17095 to 0.15202 Brier on held maps among 3,211 surviving hits. Most of the gain concerned exchanges within six ticks. [Only 15 of 332 flags](development/alllead.csv) were right with 200 ms to spare. Use the pause and reveal exercise for these fast duels.
+- **For the round winner**, [three forecasts about the next half second](development/allvalue.csv) added only 0.00014 Brier improvement over direct aim at impact, with uncertainty spanning zero. [Projecting movement before gunfire](development/gapadvantage.csv) gave a small, concentrated gain on the full benchmark. The evidence does not support attributing a win to a specific reaction.
+
 
 ## Round winner
 
