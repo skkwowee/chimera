@@ -7,9 +7,10 @@ from history16 import OUT, development
 from sight16 import TriangleMesh, clear, rtcore_scene
 
 
-def project(d, h):
+def project(d, h, separate=False):
     assert len(d) == len(h)
     result = np.zeros((len(d), 10, 10, 2, 2), bool)
+    parts = np.zeros(result.shape + (2,), bool) if separate else None
     side = np.arange(10) // 5
     for name, ix in d.groupby("map").indices.items():
         tri = np.fromfile(Path.home() / ".awpy/tris" / f"de_{name}.tri", dtype="<f4").reshape(-1, 3, 3)
@@ -36,8 +37,12 @@ def project(d, h):
                     use[use] = ok
                 shift *= use[:, :, None]
                 result[ix[r], a, b, direction, j] = clear(scene, (eye + shift)[r, a], (body + shift)[r, b])
+                if separate:
+                    # Project only the firing eye or only the opposing torso.
+                    parts[ix[r], a, b, direction, j, 0] = clear(scene, (eye + shift)[r, a], body[r, b])
+                    parts[ix[r], a, b, direction, j, 1] = clear(scene, eye[r, a], (body + shift)[r, b])
         del mesh, scene, tri
-    return result
+    return (result, parts) if separate else result
 
 
 if __name__ == "__main__":

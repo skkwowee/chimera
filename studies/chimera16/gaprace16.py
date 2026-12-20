@@ -10,7 +10,7 @@ from duocall16 import fit
 from history16 import OUT, development, folds, load_forecasts
 
 
-def design(h):
+def design(h, parts=None):
     fire = np.load(OUT / "fireclock-local.npz")["counts"]
     alive = h[:, -1, :, 5] > 0
     r = np.flatnonzero((alive.reshape(-1, 2, 5).sum(2) >= 2).all(1) & ~fire[:, -1].any(1))
@@ -69,6 +69,11 @@ def design(h):
         blocks = [*base, utility(short), utility(long)]
         models[key] = combine(*blocks)
         models[key + "_gap"] = combine(*blocks, gap(short), gap(long))
+    if parts is not None:
+        assert parts.shape == rays.shape + (2,)
+        for k, prefix in enumerate(["", "reverse_"]):
+            for j, role in enumerate(["eye", "torso"]):
+                models[prefix + role] = combine(*base, *(utility(parts[:, :, :, k, t, j] & valid) for t in range(2)))
     gun = np.load(OUT / "gunlabels-local.npy", mmap_mode="r")[r, :, :, 0]
     tick = np.where((gun > 0) & (gun <= 192), gun, 193).reshape(len(r), 2, -1).min(2)
     return r, models, tick
