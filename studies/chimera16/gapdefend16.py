@@ -17,8 +17,6 @@ def main():
     ix = age == 0
     r = r[ix]
     base = state[ix]
-    y = d.win.to_numpy()[r]
-    use = r < n
     h = development()[1]
     x = h[r, -1].copy()
     x[:, :, 3:5] = h[r, -2, :, 3:5]
@@ -52,11 +50,32 @@ def main():
         both_axes=np.c_[ts - cs, tt - ct],
         separate=np.c_[ts, cs, tt, ct],
     )
+    out = evaluate(d, n, r, base, signals)
+    out.to_csv(OUT / "gapdefend.csv", index=False)
+    print(
+        out.query(
+            "split=='maps' or (archive=='expanded' and model in ['mixed','T_only','CT_only','shooters','targets'])"
+        )
+        .round(6)
+        .to_string(index=False)
+    )
+
+
+def evaluate(d, n, r, base, signals):
+    """Paired opening refits. The mixed feature must reproduce the cached lag1 model."""
+    y = d.win.to_numpy()[r]
+    use = r < n
     group = pd.factorize(d.series.to_numpy()[r[use]])[0]
     boot = np.random.default_rng(16).multinomial(16, np.ones(16) / 16, size=5000)
     mass = boot @ np.bincount(group)
     rows = []
     for split in ["teams", "maps"]:
+        partition = []
+        for _, _, tr, te in folds(d, split == "maps"):
+            a, b = np.isin(r, tr), np.isin(r, te)
+            if b.any():
+                assert not set(d.series.iloc[r[a]]) & set(d.series.iloc[r[b]])
+                partition.append((a, b))
         for archive in ["expanded", "extra"]:
             cache = np.load(OUT / f"gaprefit-{split}-first-{archive}-local.npz")
             np.testing.assert_array_equal(cache["r"], r[use])
@@ -67,13 +86,8 @@ def main():
                 z = np.c_[base, s]
                 p = np.full(len(r), np.nan)
                 coef = p.copy()
-                for _, _, tr, te in folds(d, split == "maps"):
-                    a, b = np.isin(r, tr), np.isin(r, te)
-                    if archive == "extra":
-                        a &= ~use
-                    if not b.any():
-                        continue
-                    assert not set(d.series.iloc[r[a]]) & set(d.series.iloc[r[b]])
+                for train, b in partition:
+                    a = train & ~use if archive == "extra" else train
                     sc = StandardScaler().fit(z[a], sample_weight=np.ones(a.sum()))
                     fit = LogisticRegression(C=0.03, max_iter=500).fit(
                         sc.transform(z[a]), y[a], sample_weight=np.ones(a.sum())
@@ -106,15 +120,7 @@ def main():
                         delta_high=hi,
                     )
                 )
-    out = pd.DataFrame(rows)
-    out.to_csv(OUT / "gapdefend.csv", index=False)
-    print(
-        out.query(
-            "split=='maps' or (archive=='expanded' and model in ['mixed','T_only','CT_only','shooters','targets'])"
-        )
-        .round(6)
-        .to_string(index=False)
-    )
+    return pd.DataFrame(rows)
 
 
 if __name__ == "__main__":

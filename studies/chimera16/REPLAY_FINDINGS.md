@@ -99,3 +99,31 @@ Run gapfilter16.py, gaptransfer16.py, gapshrink16.py and gaplagswap16.py after g
 [Location-matched controls](development/gaptypical.csv) replaced horizontal angles using nearby same-side players from other training series on the same map. Current positions and prior vertical angles remained fixed. The nearest donor was a median 19.6 game units away. On 718 supported openings across six maps, replacing both sides with the mean alignment from five donors worsened Brier by 0.00106. Replacing only T angles cost 0.00087 and only CT angles cost 0.00052, with the latter interval spanning zero. This test excludes held teams. Excluding the map as well would remove all donors. The two swap methods change different aspects of the formation.
 
 Run gapwall16.py, gapdefend16.py and gaptypical16.py after gaprefit16.py.
+
+## Can the opening forecast travel to other matches?
+
+**Keep the existing model.** Combining both teams’ facing with the overlap on individual defenders improved full-replay forecasts on the usual 16 development series. [Testing the opening model in the opposite direction](development/gapreverse.csv) removed the apparent advantage on a further 45 development series. Both pools have contributed to research. Neither is an independent confirmation set.
+
+[Full replay](development/gaplift.csv) compares two opening logistic regressions trained inside each team or map exclusion. The difference in their T-win log odds updates the earlier equipment and time-weighted candidate for ten seconds, starting at the first quiet sample. It changes 2,308 of 12,396 snapshots. All snapshots contribute under the original weighting.
+
+| Development Brier | Teams excluded | Teams and map excluded |
+| --- | ---: | ---: |
+| Earlier candidate | 0.148225 | 0.149956 |
+| Plus mixed facing | 0.147731 | 0.149400 |
+| Plus mixed facing and CT overlap | 0.147663 | 0.149289 |
+
+The joint update improved 11 of 16 series on teams and 13 on maps. Brier gains were 0.000562 and 0.000668. Its edge over mixed facing alone remained uncertain on both splits. Ten-bin calibration error worsened by 0.00208 on teams and improved by 0.00135 on maps.
+
+To check transfer, we fit **only on the other pool**, excluding both teams of the test series and, separately, its map. This test scores just the first quiet moment against simple state. On maps, the joint feature gained 0.00168 when scoring the usual 772 openings and lost 0.00092 when scoring the other 1,037. In the latter direction the average alignment with forecast errors was positive but uncertain. The squared cost of the probability shifts exceeded it. Halving the shifts left an uncertain 0.00025 gain. Training on both pools with the same team and map exclusions across all 1,809 openings gave a gain of 0.00021 (95% series interval −0.00162 to +0.00191). Giving each series equal weight changed the estimate to −0.00042. These are exploratory fixed-prediction intervals after repeated comparisons.
+
+### What the overlap measures
+
+[The decomposition](development/gapcross.csv) separates concentration within each direction of aim from overlap on the same players. Each defender receives a share of T-facing weight and supplies a share of CT-facing weight. Subtract the uniform living-defender share from each and multiply the two deviations. A high total CT overlap associated with fewer T wins. Reassigning the reverse shares among living teammates reduced the mixed feature's map gain from 0.00204 to 0.00040. [Pair and three-player terms](development/gaptriad.csv) both contributed. The data do not clearly distinguish a reciprocal pair from two attackers linked to the same defender.
+
+[Sign check](development/gapsign.csv) rules out narrating the largest positive term as the most contested defender. Both shares were **below** average for 365 of 758 positive maxima. [First shooter](development/gapdefender.csv) confirms the risk. Ranking by overlap picked 63 of 212 CTs who fired first within three seconds. Ranking by pooled aim weight picked 86. Neither test establishes what players perceived.
+
+- [Same match and half](development/gapwithin.csv) controls for team, side, map, equipment and a linear round trend. Across 716 regulation openings a one-standard-deviation increase in CT overlap corresponded to T wins 4.11 percentage points below the held-map forecast. Removing pistol rounds weakened this to 2.57 points with an interval spanning zero.
+- [First available snapshot](development/gapstart.csv) retained the mixed feature's gain without a quiet-window requirement. [Teammate packing and movement](development/gappack.csv) tested an idea from [Snappi’s description of group openings](https://www.hltv.org/news/36807/snappi-were-probably-in-a-mentally-stronger-place-than-we-were-one-year-ago). Adding mixed facing after these controls still gained 0.00239 on maps. Team shape alone left the mechanism unresolved.
+- [Next damaging side](development/gapnextside.csv) worsened by 0.00128 in three-class Brier on maps. Only 87 of 772 openings had firearm damage within three seconds. [Plant forecasts](development/gapconvert.csv) showed no clear benefit. [Removing currently clear and projected opening lanes](development/gapapproach.csv) from the aim calculation preserved the round signal.
+
+Run gapcross16.py, gaptriad16.py, gapsign16.py, gapstart16.py, gappack16.py, gapwithin16.py, gapdefender16.py, gapconvert16.py, gapnextside16.py, gapapproach16.py, gaplift16.py and gapreverse16.py with the development caches from gaprefit16.py, pathgrid16.py, gapyaw16.py and finalaudit16.py. Per-window data stay local.
