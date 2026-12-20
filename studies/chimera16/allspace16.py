@@ -10,8 +10,8 @@ from history16 import OUT, development, folds, load_forecasts
 from impactoccur16 import fit
 
 
-def extract(d):
-    z = dict(np.load(OUT / "allhit-local.npz"))
+def extract(d, archive="allhit"):
+    z = dict(np.load(OUT / f"{archive}-local.npz"))
     row, j, i, tick = (z[a] for a in ("r", "j", "i", "tick"))
     pose = z["pose"]
     slots = np.arange(10)
@@ -21,7 +21,7 @@ def extract(d):
     take = ok & (pool.sum(1) >= 2) & (~pool | z["fresh"]).all(1)
     u, k = np.where(take[:, None] & pool)
     ev, start, rev = np.unique(u, return_index=True, return_inverse=True)
-    assert len(ev) == 9391
+    assert (row[ev] < len(load_forecasts()[0])).sum() == 9391
     a = z["reply"][u, k]
     b = z["incoming"][u, k]
     lag = np.minimum.reduceat(a, start)
