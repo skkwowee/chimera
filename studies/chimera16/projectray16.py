@@ -7,7 +7,8 @@ from history16 import OUT, development
 from sight16 import TriangleMesh, clear, rtcore_scene
 
 
-def project(d, h, separate=False):
+def project(d, h, separate=False, scales=(0.5, 1.0)):
+    assert len(scales) == 2
     assert len(d) == len(h)
     result = np.zeros((len(d), 10, 10, 2, 2), bool)
     parts = np.zeros(result.shape + (2,), bool) if separate else None
@@ -28,7 +29,7 @@ def project(d, h, separate=False):
         length = np.linalg.norm(step, axis=2)
         step *= np.minimum(1, 125 / length.clip(min=1))[:, :, None]
         for direction, sign in enumerate((1, -1)):
-            for j, scale in enumerate((0.5, 1.0)):
+            for j, scale in enumerate(scales):
                 shift = sign * scale * step
                 # Freeze both points of a player if either path would cross static geometry.
                 use = live & (length > 0)

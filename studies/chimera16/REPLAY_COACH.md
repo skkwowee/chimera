@@ -467,3 +467,13 @@ CT firearm damage followed 0.656 seconds later.
 > **45 seconds in another round** — The Ts may land the next hit.
 
 Neither side dealt firearm damage in the next three seconds. Keep these as spectator replay annotations. Run gapcall16.py, gapvoice16.py and gapedge16.py after gaprace16.py with nextfire and demosound data.
+
+### Forecasting with time to speak
+
+[Historical motion checks](development/gapdecay.csv) favored tapering velocity. Among survivors, mean horizontal error at one second fell from 63.59 to 58.73 units using 1.6 times the preceding half-second displacement. At 1.5 seconds, doubling displacement reduced error from 102.70 to 89.13. This position check omits wall collisions.
+
+[Longer sightline projections](development/gaplong.csv) used those scales with static collision checks. A successful warning requires no discharge before one second and firearm damage within three seconds. Only 771 of 8,854 quiet snapshots qualified. Earlier shots stay in the denominator. Longer projections gave no clear improvement over quarter- and half-second projections. Separating the probability of staying quiet from subsequent damage improved Brier over direct short-range prediction by 0.000800 across teams and 0.000705 across maps. Each stage uses predicted probabilities at evaluation.
+
+At the first 20% crossing per round, the short two-stage model covered 58.3% of eligible map-split rounds. It predicted 26.8% on average and got 132 of 450 calls right (29.3%). Median correct lead to the first shot was 1.55 seconds. Of 318 false calls, 120 had gunfire too early. Naming a side at a 10% threshold got only 74 of 534 calls right. Keep the spoken prediction disabled in the prototype.
+
+[Step cues](development/gapwait.csv) offer another test. With an enemy inside the estimated step radius, 450 of 3,254 windows qualified versus 162 of 3,193 with steps only outside estimated reach. Movement, distance and utility could explain the difference. Run gaplong16.py with embreex, gapdecay16.py and gapwait16.py using gaprace16.py inputs, nextfire and demosound.
