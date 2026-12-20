@@ -605,3 +605,11 @@ Run gapwarning16.py after nextfire16.py and the gaprace16.py prerequisites. Run 
 ### Does the first shooter land the first damage?
 
 [Identity audit](development/gapidentity.csv) of the frozen 30% current-state alerts found that among 211 timely map successes, 146 had the same unambiguous first shooter and first damage dealer. A teammate landed the first damage in 18 cases, an opponent in 42 and five had ties among shooters or damage dealers. Only 87 of the 146 matched on the same tick. The original forecast predicts timing anywhere on the map. It cannot tell a commentator which player will connect or whether two events belong to the same duel. Run gapidentity16.py after gapwarning16.py.
+
+### Can commentary name the pair in advance?
+
+[Ranking every living opposing pair](development/gapname.csv) at the same 502 map alerts got 52 exact shooter and victim calls right, with 0.94 seconds median lead to the shot. The shooter had to fire first and deal the first firearm damage, with a unique victim. Only 145 events qualified after excluding one multi-victim tie. The model identified 66 shooters among those 145 and got 52 victims right within those 66. Aim alone got 23 pairs, nearest distance with aim breaking ties got 39, and multiplying aim and distance scores got 44. The eight additional successes over that combination were uncertain across series. Forward and reversed movement projections also got 52. Keep names out of these warnings.
+
+[Giving the model the true shooter](development/gaporacle.csv) as a diagnostic let distance identify 97 victims and aim identify 93 across 146 cases including the tied victim event. This suggests more room to improve shooter selection. [Retrospective team results](development/gapwho.csv) show 91 wins in 146 rounds when the first shooter dealt first damage and 19 in 42 when an opponent did. Restricting to equal living counts and at most 50 HP difference reduced that comparison to 37/57 versus 11/18. Small groups and selection by future outcomes rule out a recommendation to shoot first.
+
+Run gapname16.py, gaporacle16.py and gapwho16.py after gapwarning16.py. The pair model trains on attributable events in other series and ranks candidates on all fixed calls. Scores are conditional rankings.
