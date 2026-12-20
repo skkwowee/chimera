@@ -14,9 +14,11 @@ from order16 import interval, weights
 from sight16 import clear
 
 
-def geometry(d, h, r, j, idx, k):
+def geometry(d, h, r, j, idx, k, incoming=False):
     row = r[idx]
     age, i = np.load(OUT / "retaliate-local.npz")["event"][row, j[idx], :2].T
+    if incoming:
+        k, i = i, k
     t = 15 - age // 8
     pose = np.load(OUT / "poseprior-local.npy", mmap_mode="r")
 
