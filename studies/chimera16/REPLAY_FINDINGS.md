@@ -89,3 +89,13 @@ Keeping current positions but using aim from half a second earlier gave gains of
 [Swapping only the defenders' horizontal view angles](development/gaplagswap.csv) from half a second earlier while preserving current positions and prior vertical angles worsened Brier by 0.00167 on maps and 0.00121 on teams when averaging four cyclic shifts before fitting. Swapping only attackers gave a small uncertain improvement. The result suggests testing what defenders cover. It cannot tell us what they perceived or intended.
 
 Run gapfilter16.py, gaptransfer16.py, gapshrink16.py and gaplagswap16.py after gaprefit16.py. The comparisons reuse the same 772 scored openings.
+
+### What does the opening aim feature measure?
+
+[Visibility audit](development/gapwall.csv) found potential sight in only 12 of 19,027 living opposing pairs at either of the two opening samples. Restricting the feature to pairs with no clear static ray in either direction at either sample retained 0.00191 of the 0.00204 map Brier gain. This supports interpreting the feature as formation and facing geometry. It does not establish that players saw opponents, defended a specific angle or reacted to each other.
+
+[Directional refits](development/gapdefend.csv) gained 0.00087 on maps using only CT orientation and 0.00010 using only T orientation. Combining both directions before normalization gave 0.00204. The defender-only interpretation from the earlier teammate swaps is too narrow.
+
+[Location-matched controls](development/gaptypical.csv) replaced horizontal angles using nearby same-side players from other training series on the same map. Current positions and prior vertical angles remained fixed. The nearest donor was a median 19.6 game units away. On 718 supported openings across six maps, replacing both sides with the mean alignment from five donors worsened Brier by 0.00106. Replacing only T angles cost 0.00087 and only CT angles cost 0.00052, with the latter interval spanning zero. This test excludes held teams. Excluding the map as well would remove all donors. The two swap methods change different aspects of the formation.
+
+Run gapwall16.py, gapdefend16.py and gaptypical16.py after gaprefit16.py.
