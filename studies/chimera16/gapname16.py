@@ -10,14 +10,11 @@ from history16 import OUT, development, folds, load_forecasts
 from impactoccur16 import fit
 
 
-def main():
+def dataset():
     d, h, _, _ = development()
     fire = np.load(OUT / "fireclock-local.npz")["counts"]
     alive = h[:, -1, :, 5] > 0
     r = np.flatnonzero((alive.reshape(-1, 2, 5).sum(2) >= 2).all(1) & ~fire[:, -1].any(1))
-    test = r < len(load_forecasts()[0])
-    frame = d.iloc[r[test]]
-    rd = frame.groupby(["series", "demo", "round"]).ngroup().to_numpy()
     shot = np.load(OUT / "nextfire-local.npy")[r]
     shot = np.where(shot > 0, shot, 193)
     hit = np.load(OUT / "gunlabels-local.npy", mmap_mode="r")[r, :, :, 0]
@@ -74,6 +71,15 @@ def main():
 
     features = dict(state=base, forward=projected(0), reverse=projected(1))
     label = (actor[e] == i) & (victim[e] == j)
+    return d, h, r, shot, target, actor, victim, e, i, j, aim, near, features, label
+
+
+def main():
+    d, _, r, shot, target, actor, _, e, i, j, aim, near, features, label = dataset()
+    first = shot.min(1)
+    test = r < len(load_forecasts()[0])
+    frame = d.iloc[r[test]]
+    rd = frame.groupby(["series", "demo", "round"]).ngroup().to_numpy()
     rows = []
     for split in ("teams", "maps"):
         z = np.load(OUT / f"gapwarning-{split}-local.npz")

@@ -621,3 +621,11 @@ Run gapname16.py, gaporacle16.py and gapwho16.py after gapwarning16.py. The pair
 [Prior discharges](development/gaprepeat.csv) offer little help here. Among the 145 map events meeting the strict pair criteria, nine first shooters had fired in the preceding two seconds versus 8.8 expected from randomly choosing a living player on their side. [Movement](development/gapmove.csv) was more informative in this selected subset. Only 33 of 145 covered at least 160 units per second over the previous half second, versus 35.7% of candidates under uniform selection. This describes movement before these events and cannot establish a benefit from slowing down.
 
 Run gaptrigger16.py, gaprepeat16.py and gapmove16.py after gapname16.py. The pair and next-shot approaches differ in features and training examples, so their difference cannot isolate the effect of including misses.
+
+### Do missed shots teach the model who is about to engage?
+
+[Holding pair features fixed](development/gapsupervise.csv), the original model identified 134 next shooters on 502 map warnings. Keeping true pair labels where available and filling in the most aligned nearby enemy for other unique shots reduced that to 124, with 47 exact pairs versus 52. These are guessed targets. The result leaves open whether unlabeled shots can help without assigning an enemy. Adding other opponents' aim and mutual alignment to the original model gave 54 exact pairs on maps and 53 on teams. Both improvement intervals include zero.
+
+[Speed matching](development/gapbrake.csv) narrowed the apparent movement difference. Among 112 qualifying map shooters with alternatives within 25 units per second of current speed, 7.1% slowed by at least 75 units per second versus 6.6% of matched alternatives. The evidence does not distinguish braking from already moving slowly. [Aim geometry](development/gapthreat.csv) showed stronger alignment toward the victim than the reverse in 101 of 145 qualifying map exchanges. The advantage in maximum outgoing versus incoming alignment was concentrated in the half second to one second before gunfire. Geometry includes blocked angles. These retrospective comparisons cannot establish perception.
+
+Reproduce with gapsupervise16.py, gapbrake16.py and gapthreat16.py after gapname16.py. Movement uses displacement over successive half seconds.
