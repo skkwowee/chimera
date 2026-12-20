@@ -29,7 +29,9 @@ def targets(d, h, r, j, ok):
     )
 
 
-def main():
+def main(repaired=False):
+    source = "paceprior" if repaired else "paceall"
+    report = "pacedangerprior" if repaired else "pacedanger"
     d, h, _, _ = development()
     n = len(load_forecasts()[0])
     ix = np.flatnonzero(np.load(OUT / "forkpath-local.npz")["source"] > 0)
@@ -39,14 +41,14 @@ def main():
     r = ix[i]
     scored = r < n
     ok, y = outcomes(d, h, r, j)
-    x, specs = inputs(d, h, r, j)
+    x, specs = inputs(d, h, r, j, "poseprior" if repaired else "finepose")
     targets_by_name = targets(d, h, r, j, ok)
     threat = context(d, h, r, j)
     peer = peer_index(live)[i, j]
     motion = x[:, specs["total8"]]
     rows = []
     for split in ("teams", "maps"):
-        with np.load(OUT / f"paceall-{split}-local.npz") as cache:
+        with np.load(OUT / f"{source}-{split}-local.npz") as cache:
             check = {key: cache[key] for key in ("base", "fine", "total8", "exposure")}
             np.testing.assert_array_equal(cache["r"], r[scored])
             np.testing.assert_array_equal(cache["j"], j[scored])
@@ -100,7 +102,7 @@ def main():
                     assert np.isnan(dst[test]).all()
                     dst[test] = np.clip(avg + v[:, k] @ np.linalg.solve(gram[np.ix_(k, k)], rhs[k]), 0, 1)
         assert all(np.isfinite(t).all() for t in pred.values())
-        np.savez(OUT / f"pacedanger-{split}-local.npz", r=r[scored], j=j[scored], **pred)
+        np.savez(OUT / f"{report}-{split}-local.npz", r=r[scored], j=j[scored], **pred)
         for task, (eligible, truth) in targets_by_name.items():
             take = np.flatnonzero(scored & eligible)
             dev = d.iloc[r[take]].reset_index(drop=True)
@@ -132,7 +134,7 @@ def main():
                         )
                     )
     out = pd.DataFrame(rows)
-    out.to_csv(OUT / "pacedanger.csv", index=False)
+    out.to_csv(OUT / f"{report}.csv", index=False)
     print(out.query("split=='maps'").round(6).to_string(index=False))
 
 

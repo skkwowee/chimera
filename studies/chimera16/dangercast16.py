@@ -6,13 +6,15 @@ from history16 import OUT, load_forecasts
 from replaydesk16 import player
 
 
-def main():
+def main(repaired=False):
+    source = "pacedangerprior" if repaired else "pacedanger"
+    report = "dangercastprior" if repaired else "dangercast"
     dev = load_forecasts()[0]
     sight = np.load(OUT / "pastview-local.npz")["possible"][: len(dev), -1]
     gun = np.load(OUT / "gunlabels-local.npy", mmap_mode="r")
     rows = []
     for split in ("teams", "maps"):
-        cache = np.load(OUT / f"pacedanger-{split}-local.npz")
+        cache = np.load(OUT / f"{source}-{split}-local.npz")
         r, j = cache["r"], cache["j"]
         hidden = ~(sight[r, :, j] & (np.arange(10) // 5 != j[:, None] // 5)).any(1)
         f = dev.iloc[r].reset_index(drop=True)
@@ -36,7 +38,7 @@ def main():
                     local["text"] = [
                         f"Watch {slot} here. They could take fire in the next second." for slot in local.slot
                     ]
-                    local.to_csv(OUT / "dangercast-local.csv", index=False)
+                    local.to_csv(OUT / f"{report}-local.csv", index=False)
 
                 def ticks(idx, r=r, j=j):
                     t = gun[r[idx], :, j[idx], 0]
@@ -62,7 +64,7 @@ def main():
                     )
                 )
     out = pd.DataFrame(rows)
-    out.to_csv(OUT / "dangercast.csv", index=False)
+    out.to_csv(OUT / f"{report}.csv", index=False)
     print(out.round(4).to_string(index=False))
 
 

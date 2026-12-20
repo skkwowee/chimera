@@ -12,7 +12,9 @@ from paceall16 import outcomes
 from value16 import future
 
 
-def main():
+def main(repaired=False):
+    source = "paceprior" if repaired else "paceall"
+    report = "pacealertprior" if repaired else "pacealert"
     d, h, _, _ = development()
     n = len(load_forecasts()[0])
     ix = np.flatnonzero(np.load(OUT / "forkpath-local.npz")["source"][:n] > 0)
@@ -26,7 +28,7 @@ def main():
     assert not (ok & ~linked).any()
     rows = []
     for split in ("maps", "teams"):
-        cache = np.load(OUT / f"paceall-{split}-local.npz")
+        cache = np.load(OUT / f"{source}-{split}-local.npz")
         np.testing.assert_array_equal(cache["r"], r)
         np.testing.assert_array_equal(cache["j"], j)
         for model in ("base", "fine", "total8"):
@@ -68,7 +70,7 @@ def main():
                 )
     out = pd.DataFrame(rows)
     assert (out.missing == out.unlinked + out.linked_dead).all()
-    out.to_csv(OUT / "pacealert.csv", index=False)
+    out.to_csv(OUT / f"{report}.csv", index=False)
     print(out.round(4).to_string(index=False))
 
 

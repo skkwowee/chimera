@@ -38,19 +38,22 @@ def nested(f, i, j, x, specs, ok, y, a, b, check):
     return scores
 
 
-def main():
+def main(repaired=False):
+    source = "paceprior" if repaired else "paceall"
+    report = "pacebridgeprior" if repaired else "pacebridge"
+    pose_cache = "poseprior" if repaired else "finepose"
     d, h, _, _ = development()
     dev = load_forecasts()[0]
     ix = np.flatnonzero(np.load(OUT / "forkpath-local.npz")["source"] > 0)
     i, j = np.where(h[ix, -1, :, 5] > 0)
     r = ix[i]
     ok, y = outcomes(d, h, r, j)
-    x, specs = inputs(d, h, r, j)
+    x, specs = inputs(d, h, r, j, pose_cache)
     f = d.iloc[ix].reset_index(drop=True)
     use = ix[ix < len(dev)]
     base = designs(d, h)[0]["step"][ix]
     pool = context(d, h, ix)
-    pose = np.load(OUT / "finepose-local.npy", mmap_mode="r")[r, -9:, j, :2]
+    pose = np.load(OUT / f"{pose_cache}-local.npy", mmap_mode="r")[r, -9:, j, :2]
     speed = np.linalg.norm(np.diff(pose, axis=1), axis=2) * 8 / 250
     raw = np.zeros((len(ix), 10, 2))
     raw[i, j] = np.c_[speed[:, -1], speed.mean(1)].clip(0, 1)
@@ -59,7 +62,7 @@ def main():
     win = dev.win.to_numpy()
     rows = []
     for split in ("teams", "maps"):
-        with np.load(OUT / f"paceall-{split}-local.npz") as cache:
+        with np.load(OUT / f"{source}-{split}-local.npz") as cache:
             check = {key: cache[key] for key in ("base", "fine", "total8", "exposure")}
             np.testing.assert_array_equal(cache["r"], r[r < len(dev)])
             np.testing.assert_array_equal(cache["j"], j[r < len(dev)])
@@ -84,7 +87,7 @@ def main():
                 dst[b] = predict(z, f.win.to_numpy(), a, b)[:, 1]
         assert all(np.isfinite(p).all() for p in pred.values())
         np.testing.assert_allclose(pred["base"], np.load(OUT / f"plantfactor-{split}-local.npz")["base_w"])
-        np.savez(OUT / f"pacebridge-{split}-local.npz", **pred)
+        np.savez(OUT / f"{report}-{split}-local.npz", **pred)
         ref = np.load(OUT / f"territorymix-{split}-local.npz")["incumbent"]
         for key, ctrl in [
             ("direct", "base"),
@@ -114,7 +117,7 @@ def main():
                 )
             )
     out = pd.DataFrame(rows)
-    out.to_csv(OUT / "pacebridge.csv", index=False)
+    out.to_csv(OUT / f"{report}.csv", index=False)
     print(out.round(6).to_string(index=False))
 
 

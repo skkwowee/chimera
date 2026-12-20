@@ -9,7 +9,9 @@ from defuseaudit16 import round_limits
 from history16 import OUT, development, load_forecasts
 
 
-def main():
+def main(repaired=False):
+    source = "paceprior" if repaired else "paceall"
+    report = "pacecastdangerprior" if repaired else "pacecastdanger"
     dev = load_forecasts()[0]
     h = development()[1]
     stop = round_limits(dev)
@@ -19,7 +21,7 @@ def main():
     enemy = slots[:, None] // 5 != slots // 5
     rows = []
     for split in ("teams", "maps"):
-        data = np.load(OUT / f"paceall-{split}-local.npz")
+        data = np.load(OUT / f"{source}-{split}-local.npz")
         r, j = data["r"], data["j"]
         f = dev.iloc[r].reset_index(drop=True)
         rd = f.groupby(["series", "demo", "round"]).ngroup().to_numpy()
@@ -28,7 +30,7 @@ def main():
         eligible = order[p[order] >= 0.4]
         first = eligible[np.unique(rd[eligible], return_index=True)[1]]
         r, j = r[first], j[first]
-        assert len(r) == (450 if split == "maps" else 451)
+        assert len(r) == ((447 if split == "maps" else 452) if repaired else (450 if split == "maps" else 451))
         live = h[r, -1, :, 5] > 0
         i = np.arange(len(j))
         assert live[i, j].all()
@@ -70,7 +72,7 @@ def main():
                         )
                     )
     out = pd.DataFrame(rows)
-    out.to_csv(OUT / "pacecastdanger.csv", index=False)
+    out.to_csv(OUT / f"{report}.csv", index=False)
     print(out.query("scope=='all' and split=='maps'").round(4).to_string(index=False))
 
 

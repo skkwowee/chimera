@@ -7,12 +7,15 @@ from paceall16 import outcomes
 from replaydesk16 import player
 
 
-def main():
+def main(repaired=False):
+    source = "paceprior" if repaired else "paceall"
+    report = "pacecastprior" if repaired else "pacecast"
+    pose_cache = "poseprior" if repaired else "finepose"
     d, h, _, _ = development()
     dev = load_forecasts()[0]
     rows = []
     for split in ("teams", "maps"):
-        data = np.load(OUT / f"paceall-{split}-local.npz")
+        data = np.load(OUT / f"{source}-{split}-local.npz")
         r, j = data["r"], data["j"]
         assert r.max() < len(dev)
         f = dev.iloc[r].reset_index(drop=True)
@@ -21,7 +24,7 @@ def main():
         sort = np.lexsort((j, -p, f.seconds.to_numpy(), rd))
         eligible = sort[p[sort] >= 0.4]
         first = eligible[np.unique(rd[eligible], return_index=True)[1]]
-        pose = np.load(OUT / "finepose-local.npy", mmap_mode="r")[r, -9:, j, :2]
+        pose = np.load(OUT / f"{pose_cache}-local.npy", mmap_mode="r")[r, -9:, j, :2]
         speed = np.linalg.norm(np.diff(pose, axis=1), axis=2) * 8
         prior = np.linalg.norm(np.diff(h[r, -3:, j, :2], axis=1), axis=2).sum(1)
         scores = dict(fine=p, coarse=data["base"][:, 0], total8=data["total8"][:, 0], burst=speed[:, -1] - prior)
@@ -37,7 +40,7 @@ def main():
             out["audience"] = "spectator"
             out["slot"] = [player(k) for k in j[first]]
             out["text"] = [f"Watch {s} for a burst of speed in the next second." for s in out.slot]
-            out.to_csv(OUT / "pacecast-local.csv", index=False)
+            out.to_csv(OUT / f"{report}-local.csv", index=False)
         ok, y = outcomes(d, h, r, j)
         for key, b in choices.items():
             valid = ok[first] & ok[b]
@@ -58,7 +61,7 @@ def main():
             )
     out = pd.DataFrame(rows)
     print(out.to_string(index=False))
-    out.to_csv(OUT / "pacecast.csv", index=False)
+    out.to_csv(OUT / f"{report}.csv", index=False)
 
 
 if __name__ == "__main__":

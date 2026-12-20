@@ -1,0 +1,9 @@
+split,model,calls,observed,hits,paired,different,fine_only,other_only
+teams,fine,452,440,281,440,0,0,0
+teams,coarse,452,440,258,440,71,29,6
+teams,total8,452,440,279,440,13,3,1
+teams,burst,452,443,264,439,86,30,13
+maps,fine,447,434,273,434,0,0,0
+maps,coarse,447,434,259,434,67,22,8
+maps,total8,447,434,273,434,9,1,1
+maps,burst,447,438,259,433,89,31,16
