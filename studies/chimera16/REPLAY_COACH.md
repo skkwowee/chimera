@@ -683,3 +683,11 @@ Run gaptree16.py and gaptreeaudit16.py after gapdual16.py. gaplinked16.py and ga
 [When the strongest alternative shared a player](development/gapother.csv), 86 of 328 map alerts succeeded versus 29 of 145 when neither player overlapped. Directly adding maxima from pairs sharing a player barely improved Brier over using disjoint pairs. Neither comparison establishes coordination. Global summaries can also encode how many players are alive and how close the next shot is anywhere.
 
 [Requiring a full second](development/gapsecond.csv) gave 63 successes for the earlier two-stage model versus 58 for the direct pair-only model. On the 368 rounds where both alerted, the counts were 59 and 56. Run gapcontext16.py and gapcontextcheck16.py after gaptimely16.py. gapother16.py and gapsecond16.py audit the earlier policies.
+
+### Is the model picking better pairs or better times?
+
+[Holding the 437 map alert times fixed](development/gapswap.csv), the model using all pairs gave 127 timely successes. Substituting the original pair-only ranking still gave 125, up from 105 at its own times. [Of the 76 rounds where the global model alerted later](development/gapwhen.csv), it was a median 15 seconds later and picked the same pair only eight times. It found 29 successes versus 12. These are usually different encounters within a round. The 236 rounds with identical alert times gave 71 successes each.
+
+[Feature controls](development/gappool.csv) show that simply including living counts on each side, ordered by size, recovered 126 map successes but only 110 on teams. Summing features across pairs recovered 129 on maps and 126 on teams. Using only maxima recovered 111 and 112. Counts alone explained about 60% of the map Brier gain and 45% on teams. [Shots by players outside the pair](development/gapoutside.csv) in the first 31 ticks without either named player firing accounted for just 9% and 6% of the respective gains, with intervals spanning zero. This evidence supports selecting useful replay moments. It does not establish that the model recognizes coordination.
+
+Run gappool16.py after gapcontext16.py, then gapswap16.py. gapwhen16.py and gapoutside16.py audit the earlier context forecasts.
