@@ -79,3 +79,13 @@ Keeping current positions but using aim from half a second earlier gave gains of
 [The two development pools](development/gapdomain.csv) have similar opening timing, but the extra 1,037 rounds cover just four maps. [After adjusting for state](development/gaplagdomain.csv), the association per standard deviation of lagged concentration was 4.34 percentage points in the scored pool and 0.04 in the extra pool. Training on the extra pool alone still improved first-window map Brier by 0.00180 when evaluated on the scored pool. All three training strategies reuse the same evaluation rounds. The discrepancy warrants checking how regularization and equipment affect the feature before using it elsewhere.
 
 [Excluding likely pistol rounds](development/gapbuy.csv) left a positive contribution from the fixed lagged correction on both splits. That diagnostic is separate from the refits. Run gaprefit16.py, gapdomain16.py, gaplagdomain16.py and gapbuy16.py after gapyaw16.py.
+
+### Why did the extra training pool help?
+
+[Training exclusions change the sample](development/gapfilter.csv). The adjusted association with opening aim was 0.04 percentage points per standard deviation across all 1,037 extra rounds. After excluding evaluated teams and maps, a typical training fold had 483 extra rounds and the average association was 2.04 points, weighting folds by evaluation size. The standardized logistic coefficient ranged from −0.121 to +0.184. The pooled association therefore describes a different fit. [Transfer by map](development/gaptransfer.csv) also shows that the larger gain under map exclusion partly reflects a weaker baseline. Absolute Brier worsened from 0.22027 to 0.22183 with the feature.
+
+[Removing the part of lagged aim predictable from state](development/gapshrink.csv) within training folds retained 0.00195 of the 0.00204 map Brier gain at the first quiet moment in the expanded model. The predictable part alone had no clear benefit. The sign of the full feature gain persisted across four regularization settings.
+
+[Swapping only the defenders' horizontal view angles](development/gaplagswap.csv) from half a second earlier while preserving current positions and prior vertical angles worsened Brier by 0.00167 on maps and 0.00121 on teams when averaging four cyclic shifts before fitting. Swapping only attackers gave a small uncertain improvement. The result suggests testing what defenders cover. It cannot tell us what they perceived or intended.
+
+Run gapfilter16.py, gaptransfer16.py, gapshrink16.py and gaplagswap16.py after gaprefit16.py. The comparisons reuse the same 772 scored openings.
