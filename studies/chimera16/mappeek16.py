@@ -8,7 +8,7 @@ from maprisk16 import inputs
 from order16 import interval, weights
 
 
-def features(d, h, r, j, x):
+def features(d, h, r, j, x, mask_missing=True):
     z = np.load(OUT / "mapopen-local.npz")
     np.testing.assert_array_equal(z["x"][:, :4], x[:, :4])
     assert (h[r, -3:, j, 5] > 0).all()
@@ -17,7 +17,7 @@ def features(d, h, r, j, x):
     delta = np.diff(pos, axis=1)
     step = np.linalg.norm(delta[:, :, :2], axis=2)
     height = delta[:, :, 2]
-    motion = np.c_[inputs(d, h, r, j), x[:, :4], step, height, abs(height), step > 1, z["x"][:, [4, 11]]]
+    motion = np.c_[inputs(d, h, r, j, mask_missing), x[:, :4], step, height, abs(height), step > 1, z["x"][:, [4, 11]]]
     return dict(
         motion=motion,
         recent=np.c_[motion, x[:, 4:10]],

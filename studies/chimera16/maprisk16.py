@@ -7,7 +7,7 @@ from impactoccur16 import fit
 from order16 import interval, weights
 
 
-def inputs(d, h, r, j):
+def inputs(d, h, r, j, mask_missing=True):
     x = h[r, -1, j]
     mates = j[:, None] // 5 * 5 + (j[:, None] + np.arange(1, 5)) % 5
     other = h[r[:, None], -1, mates]
@@ -17,6 +17,10 @@ def inputs(d, h, r, j):
     pose = np.load(OUT / "finepose-local.npy", mmap_mode="r")[r, -9:, j]
     speed = np.linalg.norm(np.diff(pose[:, :, :2], axis=1), axis=2)
     yaw = np.abs((np.diff(pose[:, :, 3], axis=1) + 180) % 360 - 180)
+    if mask_missing:
+        missing = (pose[:, :, 5] <= 0).any(1)
+        speed[missing] = 0
+        yaw[missing] = 0
     fire = np.load(OUT / "fireclock-local.npz")["counts"][r, -2:, j]
     loss = h[r, -3:-1, j, 5] - x[:, 5, None]
     ready = np.load(OUT / "readystate-local.npy", mmap_mode="r")[r, -1, j]
