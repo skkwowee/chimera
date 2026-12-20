@@ -61,3 +61,11 @@ The review feed now asks a different question when the map obstructs the direct 
 [Testing an earlier cue](development/backupshot.csv), the nearest teammate started firing after half a second of silence while neither player had lost health for one second. The other player had damage contact in 345 of 1,055 matched cases versus 160 quiet controls. Only 153 cases provided two to five seconds of lead. A replay discharge does not establish that a player could identify the shooter.
 
 [Weapon-specific checks](development/backupweapon.csv) found a common opponent in firearm damage events in 98 of the original 115 shared contacts. In just 26 cases both teammates actually inflicted firearm damage on the same opponent. This distinction matters when grading a player's decision to help.
+
+## Can a teammate help in time?
+
+[Matching on distance within 50 units](development/supportmatch.csv), plus map, side, phase, time, motion and health, left 145 pairs across scored and extra development. Both teammates had damage contact with the same opponent within five seconds in 36 clear-line cases versus 20 blocked-line cases. Requiring at least two seconds before the quiet player's relevant contact reduced that difference to 11 versus 10. Static geometry helps describe a fight but offers little evidence for an early warning here.
+
+[Ranking helpers by route distance to the attacker](development/supportpath.csv) correctly picked the first teammate to deal firearm damage in 69 of 734 scored opportunities over three seconds, compared with 63 by straight-line distance. Neither rule identified more than 35 with one second of lead. In 636 opportunities nobody else hit the attacker. This comparison requires the attacker's position and belongs in spectator analysis.
+
+[Round-winner refits](development/supportround.csv) tested whether players who took damage, fired or stepped in the last second had a nearby teammate with a loaded gun, no reload and no estimated flash impairment. After controlling for straight-line support, the team-level route, static line and smoke-adjusted line features worsened full Brier by 0.000370 on teams and 0.000392 on maps. Pairing individual activity with the actual support scores performed similarly to rotating them among living teammates. Only preplant forecasts changed. The round model and player prompts remain unchanged.
