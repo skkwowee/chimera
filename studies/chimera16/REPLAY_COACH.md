@@ -433,3 +433,15 @@ The top 400 step-model scores per split (a retrospective ranking) yielded 129 an
 Of the top 400 forecasts per split (4.5% coverage), 219 and 216 were correct versus 202 and 198 with current geometry. The model averaged about 59% confidence and still made 181 and 184 false calls. Only 106 and 104 correct calls led by at least half a second. [Conditional direction](development/gapdirection.csv) improved by 0.00338 and 0.00257 Brier among 1,443 snapshots where exactly one side hit first. That subset depends on future events. Among hits delayed at least half a second, the map interval included zero.
 
 [Historical projection checks](development/gappose.csv) found lower position error in all 16 series, yet only 357 of 858 new torso rays were predicted with 426 false openings. Separately, [projected return coverage](development/gapreturn.csv) found a teammate hit the shooter within one second in 4 of 12 newly exposed first-hit cases with a projected return angle versus 9 of 134 without. Sparse selected samples and static geometry limit interpretation. These are spectator estimates. Run gaprace16.py then gapdirection16.py and gapreturn16.py with projectray16.py data and quiet-side prerequisites. Run gappose16.py with embreex.
+
+### Exposure shifts and round wins
+
+[Nested preplant refits](development/gapwin.csv) trained first-damage models inside each outer split, with three inner folds grouped by series. Projected first-damage scores improved winner Brier over current-position scores by 0.000032 across teams and 0.000042 across maps. Neither projected contact nor its direction clearly helped over the formation and site baseline alone. Postplant scores stayed unchanged here.
+
+[Residual analysis](development/gapresid.csv) suggested testing a [fixed adjustment](development/gapshift.csv) in both phases. Add one tenth of the change in the T minus CT first-damage forecast from projecting movement to the incumbent T-win probability. This exploratory choice improved development Brier by about 0.000058 in both splits, positive in 13 of 16 series each. Reversing motion gave little benefit. Leaving predictions unchanged for rounds containing the largest 1% of absolute shifts erased nearly all the improvement. Keep the incumbent pending further study.
+
+[First alert per eligible round](development/gapalert.csv) at a summed score of 0.60 flagged damage within three seconds in 262 of 334 map-split calls (72 false alarms, 43.3% coverage). The clipped mean score of 0.836 exceeded the observed 0.784. Only 92 correct alerts led by a second versus 99 using current geometry alone. The sum can exceed one and should stay out of commentary.
+
+> **Spectator replay, 70 seconds into the round** — Both sides have held fire for half a second. Watch for contact in the next three seconds.
+
+The first map-split forward-only crossing in archive order scored 0.632 versus 0.294 for current positions. The first gun damage followed 0.656 seconds later. This is too little time to deliver the spoken line. Run gapalert16.py, gapresid16.py, gapshift16.py and gapwin16.py after gaprace16.py with incumbent and formdefense16.py inputs.
