@@ -55,3 +55,11 @@ The combined candidate improved Brier on 11 of 16 series for teams and 13 of 16 
 ## Limits of the evidence
 
 The analysis follows all ten replay slots. A step-marked player_sound message supplies a source and radius. Weapon discharges indicate possible sound cues. Neither tells us who heard them. Potential sight uses map geometry, field of view, smoke and estimated flash effects at sampled times. Communication and attention remain unknown. Some analyses require survival through a response window. Several players and frames can describe the same fight. The [research log](README.md) records the individual controls, timing rules and negative results.
+
+## Remembering the opening formation
+
+[Opening concentration test](development/gapcarry.csv) uses the first eligible quiet snapshot. For each side, measure how much predicted fight risk falls on a few players, subtracting the minimum concentration implied by the number alive. Add 0.1 times the T minus CT difference to the benchmark T win probability, clipped to the unit interval. Keeping that adjustment for ten seconds changed 2,308 of 12,396 development windows. Full benchmark Brier fell from 0.150678 to 0.150426 on teams and from 0.152406 to 0.152108 on maps. Series bootstrap gain intervals were 0.000071–0.000468 and 0.000106–0.000516. Excluding the two best series left gains of 0.000115 and 0.000170.
+
+A simpler calculation using distance and aim in both directions captured most of the improvement. Its gap to the learned model was uncertain. Shuffling scores among pairs within each snapshot removed the gain. Applying a fresh adjustment at every quiet snapshot slightly worsened both scores. Keeping the first adjustment to round end had a larger point estimate but both intervals crossed zero.
+
+[Matched rounds](development/gappersist.csv) showed a declining association with the current concentration by the third quiet snapshot. [Removing influential groups](development/gapstrength.csv) weakened the opening association. These exploratory tests followed inspection of development residuals. Intervals do not account for selecting a feature or duration. Keep the retained model unchanged. Run gapcarry16.py, gappersist16.py and gapstrength16.py after gappool16.py and territorymix16.py.
