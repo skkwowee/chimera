@@ -10,7 +10,7 @@ from gaptree16 import trees
 from history16 import OUT, folds, load_forecasts
 
 
-def main():
+def main(variant=None):
     d, r, e, i, j, models, delay, _, shot = design()
     x = models["forward"].astype(np.float32)
     start = np.r_[0, np.cumsum(np.bincount(e))[:-1]]
@@ -24,6 +24,12 @@ def main():
     # potential vision and aim along either projected ray.
     danger = peak[:, [0, 16, 13, 24, 27]]
     extras = dict(count=counts, danger=danger, peak=peak, total=total)
+    profile = "gappool"
+    refs = ("forward", "pooled", "danger")
+    if variant is not None:
+        extras = variant(d, r, x, start, total, counts)
+        profile = "gapphase"
+        refs = ("forward", "count", "phase", "total")
     use = r < len(load_forecasts()[0])
     test = use[e]
     frame = d.iloc[r[use]]
@@ -40,6 +46,10 @@ def main():
             np.testing.assert_array_equal(prev[key], v)
         np.testing.assert_array_equal(old["forward"], prev["forward"])
         pred = {k: old[k] for k in ("forward", "pooled")}
+        if variant is not None:
+            bank = np.load(OUT / f"gappool-{split}-local.npz")
+            np.testing.assert_array_equal(bank["forward"], pred["forward"])
+            pred.update({k: bank[k] for k in ("count", "total")})
         for key, extra in extras.items():
             f = np.c_[x, extra[e].astype(np.float32)]
             p = np.full(len(e), np.nan)
@@ -53,14 +63,14 @@ def main():
             assert np.isfinite(p[test]).all()
             pred[key] = p[test]
             print(split, key, flush=True)
-        np.savez(OUT / f"gappool-{split}-local.npz", **pred)
+        np.savez(OUT / f"{profile}-{split}-local.npz", **pred)
         for key, p in pred.items():
             err = (p - y[test]) ** 2
             idx = np.lexsort((j[test], i[test], -p, e[test]))[start[use]]
             assert np.array_equal(e[test][idx], np.arange(len(frame)))
             calls = choose(rd, frame.seconds.to_numpy(), p[idx] >= 0.2)
             pick = idx[calls]
-            for ref in ("forward", "pooled", "danger"):
+            for ref in refs:
                 diff = (pred[ref] - y[test]) ** 2 - err
                 boot = w @ np.bincount(group, diff) / (w @ np.bincount(group))
                 rows.append(
@@ -80,7 +90,7 @@ def main():
                     )
                 )
     df = pd.DataFrame(rows)
-    df.to_csv(OUT / "gappool.csv", index=False)
+    df.to_csv(OUT / f"{profile}.csv", index=False)
     print(df.query("ref=='forward'").round(7).to_string(index=False))
 
 

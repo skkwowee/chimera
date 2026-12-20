@@ -691,3 +691,13 @@ Run gaptree16.py and gaptreeaudit16.py after gapdual16.py. gaplinked16.py and ga
 [Feature controls](development/gappool.csv) show that simply including living counts on each side, ordered by size, recovered 126 map successes but only 110 on teams. Summing features across pairs recovered 129 on maps and 126 on teams. Using only maxima recovered 111 and 112. Counts alone explained about 60% of the map Brier gain and 45% on teams. [Shots by players outside the pair](development/gapoutside.csv) in the first 31 ticks without either named player firing accounted for just 9% and 6% of the respective gains, with intervals spanning zero. This evidence supports selecting useful replay moments. It does not establish that the model recognizes coordination.
 
 Run gappool16.py after gapcontext16.py, then gapswap16.py. gapwhen16.py and gapoutside16.py audit the earlier context forecasts.
+
+### Round phase and concentration of fight risk
+
+[Adding averages across opposing pairs](development/gapphase.csv) to the named pair, elapsed time and living counts improved timely pair Brier by 0.000031 on maps and 0.000040 on teams. The first 20% crossing yielded 131 timely successes in 445 map calls, 78 with at least one second before the next shot. The time and count control gave 116 in 435. [For summed features versus counts alone](development/gapstage.csv), most of the improvement came after at least one elimination. Full 5v5 gains over counts were uncertain.
+
+[Round outcome diagnostic](development/gapexposure.csv) assigns each player the sum of predicted timely fight risks involving them. Within each side, divide each sum by the team total and add the five squared shares. Higher values mean fewer players account for most predicted fights. At the first eligible quiet moment of each round, larger T relative to CT concentration was associated with more T wins than the benchmark predicted.
+
+[Adjusting for living counts, health, equipment, elapsed time, map, benchmark probability and total fight risk](development/gapadjust.csv) left a 3.1 percentage point association on maps and 3.3 on teams per standard deviation of remaining concentration difference. In 735 full 5v5 rounds the map estimate was 3.4 points. Omitting one series and refitting the controls gave 2.8 to 4.0 points. These are exploratory correlations on the same 16 series, with bootstrap intervals holding controls fixed. They do not measure a forecast improvement or justify advice to concentrate players.
+
+Run gapphase16.py, gapstage16.py and gapexposure16.py after gappool16.py. gapadjust16.py also uses the retained round forecasts from territorymix16.py.
