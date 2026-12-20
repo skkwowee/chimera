@@ -1,0 +1,7 @@
+ticks,role,n,first_only,all_events,recovered
+64,self,1125,227,324,97
+64,ally,1125,106,113,7
+64,either,1125,314,413,99
+128,self,1125,238,335,97
+128,ally,1125,192,198,6
+128,either,1125,398,493,95
