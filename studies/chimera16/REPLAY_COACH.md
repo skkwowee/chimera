@@ -667,3 +667,11 @@ At each model's first 30% crossing, the trees gave 240 correct and 247 false map
 [Connected fights](development/gaplinked.csv) give a second replay exercise. At the original map alerts, asking which two pairs share a player found both pairs in 35 of 96 cases where this was possible. Taking the two highest scores without that constraint found 27 connected fights. Coverage of at least one correct pair fell from 206 to 203 of 502. This does not establish that either player was trying to help a teammate.
 
 Run gaptree16.py and gaptreeaudit16.py after gapdual16.py. gaplinked16.py and gapdualmiss16.py audit the original logistic model.
+
+### Separating time to react from the chance of a fight
+
+[Timing audit](development/gaptreelag.csv) attributes 60% of the projected tree model's map Brier gain to shots less than half a second away and another 21% to shots in the next half second. For shots one to three seconds away, the gain was uncertain. [Timing against the two named players](development/gaptreeshot.csv) instead of the first shot anywhere recovered just five successes among the 487 map calls. Other players firing early explain little of the problem.
+
+[Two-stage forecasts](development/gaptimely.csv) multiply the probability of no discharge in the next 31 ticks by the chance of damage between the named pair within three seconds given that quiet period. Both models use only information available at the cutoff. The evaluation includes early shots as failures. On maps, timely pair Brier improved from 0.008307 with a direct current-state model to 0.008291 with projected motion and 0.008219 with two stages. The latter also includes pooled features across all players, so the difference cannot be attributed to splitting the task alone.
+
+[First alerts per round](development/gaptimepolicy.csv) at a 20% two-stage threshold produced 115 timely successes in 473 map calls, including 40 newly successful rounds and 34 lost relative to the 30% damage rule. The median successful lead was 1.02 seconds before the next shot. The team split improved from 109 to 127. Both paired intervals for extra successes include zero. The 358 unsuccessful map calls still preclude live recommendations. Run gaptreelag16.py, gaptreeshot16.py, gaptimely16.py and gaptimepolicy16.py after gaptree16.py.
