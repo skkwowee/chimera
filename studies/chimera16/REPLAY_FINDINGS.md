@@ -1446,3 +1446,15 @@ After the tide studies run bayzone16.py, baymix16.py, baydirect16.py and baytail
 [Shared threats](development/covetail.csv) improved joint casualty scores over distance alone in some tests but opponent reassignment matched count Brier. Given the actual opening pair, the most threatened ally accounted for 484 of 700 later trades versus 447 for nearest ally. With at least one second until the opening these figures narrowed to 294 versus 292. This is retrospective.
 
 After bay run covejoint16.py before coveflow16.py, covecall16.py before covedeck16.py and covetime16.py, covetail16.py and coveview16.py separately. Development only. Series intervals fix forecasts and omit model selection.
+
+### Who covers the shooter?
+
+[Across 9,675 injuries](development/reefhelp.csv), pause half a second later and select the victim's likely helper. Can another opponent hit the helper before the helper hits the shooter and before the shooter dies? This happened 925 times within two seconds. Brier progressed from .077700 direct to .072003 with pooled geometry, .068239 with correctly linked angles and .065302 projecting movement. Projection gained .002937 [.001805, .004091] over current links. Helper death improved from .052520 to .046117. The three-second casualty deficit score improved from .169279 to .165808. Trade gain was uncertain and round odds worsened. Smoke and flash adjustments alone remained uncertain.
+
+[After an opening kill](development/reefrole.csv), tracking gunfire and damage through the next half second improved four-way trade, repeat, other loss or survival Brier from .279016 frozen to .261200 on 5,427 surviving pairs. The improvement persisted with no intervening damage between those two players. Rotating teammate fire while keeping health fixed cost .002730 [.000445, .004939]. Additional step reports gave no clear improvement.
+
+[After an anonymous step cue](development/reefview.csv), updating movement and horizontal room ahead improved contact Brier .087258 to .086289 across 16,387 quiet players surviving to the half-second forecast. Among 672 still personally quiet with a wall ray going from under 150 units to at least 600, 79 dealt damage first and 43 received it first. Holding yaw fixed while moving was competitive. Rays ignore smoke and pitch. Neither perception nor a causal benefit follows.
+
+[Pricing timed trades within identical victim sets](development/reefprice.csv) gave .168004 round Brier versus .168000 previously. Future training-state teachers also failed to help. [Checking slot continuity](development/reefgrid.csv) across 83 demos enabled an [earlier-round test](development/reefform.csv). Carrying raw frag balances forward worsened duel direction .199844 to .203995. Earlier wins above expectation improved round Brier to .167573 but the gain interval spanned zero and held maps reversed. Keep the prior forecast.
+
+After cove run reefprice16.py and reefgrid16.py before reefform16.py. Run reefhelp16.py before reefdeck16.py. Separate studies are reefview16.py and reefrole16.py. Development only. Intervals resample series holding forecasts fixed.

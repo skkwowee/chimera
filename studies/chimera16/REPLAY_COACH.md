@@ -1334,3 +1334,11 @@ The lists overlap. Both underestimate how often at least two Ts and no CT will b
 A separate [direct model](development/covecall.csv) learns a probability adjustment from first alerts in held training events. The 40% raw trigger selected 477 of 1,811 rounds. Its mean estimate changed from 56.7% to 51.7% against 246 hits (51.6%). The Brier gain remained uncertain. Of [231 misses](development/covedeck.csv), 130 had at least one CT nearby, 82 had too few attackers with no CT nearby and 19 lacked a sample. The 20% list had 355 hits and 566 misses. The five seconds measure time to the count check.
 
 On Inferno, Aurora vs FURIA round 11 at 65s, T3 killed CT5 after 0.22s. CT1 killed T2 at 4.81s. That second kill left the opening killer alive through the exchange. Three Ts and one CT were nearby, so the formation call missed despite the T win. Check whether CT1 could have reached the opening killer.
+
+### Can the helper return fire?
+
+[Open the spectator replay](../../outputs/chimera16/dueldesk_local/reef.html) and scrub the first half second after injury. Select a player to compare height and heading. The score uses the half-second mark. Review both sides only offline.
+
+[At 40%](development/reefdeck.csv), 240 of 406 first alerts in 1,787 eligible rounds were right. The model forecast 63.1% against 59.1% observed. Of 166 misses and 240 hits, only 35 hits offered a full second of warning. The 20% list without an aligned covering player had 198 hits, 298 misses and 63 hits at least one second early.
+
+On Dust2, MOUZ vs Vitality round 14 at 68.48s, CT2 had hit T5. CT5 was covering T1's route and hit T1 after 0.30s, then killed T1. On Mirage, Falcons vs The MongolZ round 8 at 99.45s, the same 63% estimate missed. No CT teammate intercepted T4 in time. Check the angle before explaining either outcome.
