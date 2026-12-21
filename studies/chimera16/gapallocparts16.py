@@ -98,6 +98,10 @@ def main():
             np.testing.assert_array_equal(src[r < n], dst)
         blocks = contributions(d, n, r, x, tick, split)
         refs = references(split, y, w)
+        # Local per-pair components allow earlier snapshots to be matched by player.
+        np.savez_compressed(
+            OUT / f"gapallocpair-{split}-local.npz", r=z, i=u, j=v + 5, **dict(zip(BLOCKS, blocks.T, strict=True))
+        )
         # Reweight the same conditional model for the round-level controls.
         selected = sum(
             blocks[:, k] for k, name in enumerate(BLOCKS) if name not in ("resources", "state", "item", "switch")

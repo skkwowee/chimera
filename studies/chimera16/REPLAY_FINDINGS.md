@@ -198,3 +198,45 @@ The combined gain over the candidate was 0.000179 on teams (0.000043 to 0.000329
 - [Cue audit](development/gapconcue.csv) attributed about 0.000060 of the map gain to 536 windows with an in-radius step and no sampled pair sight, recent gunfire or HP loss among projected participants. Substituting another living listener did not establish listener specificity. This partitions the earlier gain and cannot show players heard or reacted to footsteps.
 
 Reproduce after the earlier lane studies with gapconmix16.py, gapconlift16.py, gapconsource16.py, gapconcarry16.py, gapcondomain16.py and gapconcue16.py. Then run gapallocation16.py, gapallocevent16.py, gapallocside16.py, gapallocparts16.py and gapallocmix16.py. Only summary tables are tracked.
+
+## Who follows the first kill?
+
+The strongest evidence here concerns the other players. On held maps a model of the remaining fights reduced five-way follow-up Brier by **0.01516** (95% series interval 0.00784 to 0.02222). It also improved unconditional sequence prediction. The extra information has yet to establish an advantage in predicting the round winner.
+
+The experiment adapts the distinction between player movement and discrete event transitions in [Cervone and colleagues’ basketball possession model](https://arxiv.org/abs/1408.0777). Every living T–CT matchup can generate the first qualifying kill in either direction. The opening must be the unique first death within three seconds of the snapshot, by a living opponent. This can happen in the middle of a round. A valid follow-up must be the unique next death, within two seconds of that opening, by a surviving opponent. All causes count. A tied or invalid second kill or an earlier end with no further kill enters the no-follow-up class.
+
+[Opening identity](development/gapopener.csv) uses a model of event occurrence, a distribution over pairs and a prediction of which player wins the exchange. On 16,862 extra development snapshots, the model predicted 18.14% openings and observed 18.11%. It selected the correct directed pairing for 43.8% of the 3,053 actual openers. Compared with normalizing the three-second damage forecasts, Brier for the exact opening identity improved 0.00158.
+
+[Five possible replies](development/gapreplychain.csv) are scored for every hypothetical opener. Only training uses the realized opener to fit the conditional model. For this diagnostic, select the prediction corresponding to the actual opener at evaluation. The baseline already includes the opening players’ aim, gear, sight and spacing around the victim. Additional features describe the angular separation of potential targets and the other living players’ sight, readiness, distance and aim against one another.
+
+| Next outcome | Core count | Extra count | Held-map Brier gain by outcome |
+| --- | ---: | ---: | ---: |
+| No strict follow-up | 1,566 | 2,122 | 0.00712 |
+| Same killer again | 135 | 192 | −0.00015 |
+| Killer’s teammate gets another kill | 174 | 212 | 0.00463 |
+| Opponent trades the killer | 244 | 346 | 0.00153 |
+| Opponent kills a different teammate | 145 | 181 | 0.00203 |
+
+Conditional gains over the baseline were 0.01570 on held teams, 0.01516 on held maps and 0.01221 on the 45 extra development series. Reassigning the additional features to another living teammate while retaining the original target cost 0.00860, 0.00951 and 0.00759 respectively. All six paired intervals excluded zero. The [same-killer angle test](development/gapcascade.csv) and [unconditional double-kill test](development/gapdouble.csv) gave no reliable advantage to narrow angles or extrapolating motion.
+
+### Forecasting before the first death
+
+[Average over all possible opening pairs](development/gapreplymix.csv) and both directions to predict eleven outcomes, including no opening. This evaluation includes all snapshots. The [direct classifier](development/gapreplydirect.csv) sees pooled player and pair features. For the comparison below, remove cases impossible at the current roster sizes and renormalize its output. Brier sums squared errors across eleven classes. It has a different scale from round Brier.
+
+| Development split | Direct classifier | Two stages | Gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Held teams | 0.246534 | 0.244701 | 0.001834 (0.000573 to 0.002841) |
+| Held maps | 0.247478 | 0.245416 | 0.002062 (0.000859 to 0.003041) |
+| Extra series | 0.242791 | 0.239867 | 0.002924 (0.001883 to 0.003989) |
+
+The wrong-player control also lost on all three splits, with a smaller difference of 0.000259 on the extra series. Keeping each player’s opening share but breaking pair identity had an uncertain effect there. The direct opener model’s improved identity score did not consistently carry into the sequence score. On the two core splits, normalized damage forecasts gave slightly better sequence Brier.
+
+[Round test](development/gapreplyvalue.csv) estimates T win probability for each hypothetical sequence using only training rounds, then averages with the held sequence probabilities. Relative to a simple state model, this gained about 0.0004 on each split. Compared with modeling the first side alone, gains were −0.000071, −0.000076 and 0.000019, all uncertain. Adding just the change arising from the other players’ engagements to the earlier involvement candidate gained 0.000016 on teams and 0.000013 on maps, with both intervals crossing zero. Keep the sequences for replay research. Leave the round model unchanged.
+
+### Timing and ownership checks
+
+- [Crossed five-second histories](development/gapalloctime.csv) kept the same living players in 8,869 paired windows. Substituting both previous weights and previous actions had almost no effect on round Brier. Giving the current CT weights to other living defenders instead cost 0.000108 on teams and 0.000088 on maps. This supports identifying who is exposed, with weak evidence about when a particular action mattered.
+- [Robustness](development/gapallocaudit.csv) found no clear incremental gain in 7,801 windows with no recent combat or sampled sight. [Cue interactions](development/gapallocreact.csv) tested turning toward an opponent’s fixed bearing during the half second following a sampled cue. Conditional first-hit Brier worsened by 0.00050, 0.00046 and 0.00087 when these interactions were added. Approaching the opponent gave uncertain changes. These samples cannot identify individual hearing or intent.
+- [Extra-series ranking](development/gapallocx.csv) included the first firearm exchange in the top three 77.5% of the time across 1,537 windows with two or more alive per side, no current potential sight and damage one to three seconds ahead. Preserving the player shares alone reached 70.6%. Backward projection reached 76.5%, within sampling uncertainty.
+
+Run gapallocparts16.py, gapallocx16.py, gapallocplayer16.py, gapalloclead16.py, gapalloctime16.py, gapallocaudit16.py and gapallocreact16.py after the earlier studies. Then run gapcascade16.py, gapopener16.py, gapdouble16.py, gapreplychain16.py, gapreplydirect16.py, gapreplymix16.py, gapreplyvalue16.py and gapreplycal16.py. Development only. Intervals resample series and keep predictions fixed. They do not correct for repeated screening.
