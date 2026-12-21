@@ -2314,3 +2314,35 @@ Use [Spruceblend center](development/spruceblend.csv) as the next exploratory sp
 Strict review improved in 43/61 series. Accuracy rose from 76.08% to 76.64%, log loss fell from .46190 to .45683 and ten-bin calibration error rose from .01083 to .01217. The gain was .002439 at 10s and .001608 excluding Dust2. Overpass regressed .000722 across two series. Review weights series, then rounds, then pauses. These are repeated preplant predictions across 1,811 rounds in 83 demos. All development panels overlap. The 10,000 paired series draws hold forecasts fixed and omit refitting and extensive model selection. Both reserves remain closed.
 
 After Maple run sprucegrid16, sprucenet16, sprucescore16 and spruceprice16. Run sprucestart16 and spruceflow16 before spruceblend16. Run spruceview16 before sprucedeck16.
+
+## Beech · Does the opener get a second kill?
+
+### Predicting the round
+
+Use [Beechblend Simple](development/beechblend.csv) as the next exploratory spectator reference. Across 24,968 development preplant pauses in 1,811 rounds from 83 demos, it reduced strict review T-win Brier by .001460. Accuracy rose from 76.64% to 76.98% with an interval for the change that includes zero. Log loss fell from .45683 to .45330. Ten-bin calibration error worsened from .01217 to .01435. Of 708 unweighted changes to the favorite, 406 were correct.
+
+| Brier | Spruce Center | Beech Simple | Gain with paired 95% interval |
+| --- | ---: | ---: | ---: |
+| Strict review | .152339 | .150879 | .001460 [.000632, .002305] |
+| Strict equal clocks | .160556 | .158714 | .001843 [.000971, .002670] |
+| Maps review | .156121 | .155451 | .000670 [−.000447, .001715] |
+| Teams review | .156342 | .155686 | .000656 [−.000413, .001673] |
+| Extra review | .152227 | .150999 | .001228 [.000380, .002140] |
+
+Strict excludes the map, both clubs and event. Review balances series, rounds and then clocks. Gains appeared in 39 of 61 strict series, with .002798 on close forecasts, .001010 at 10s and .001144 excluding Dust2. Ancient lost .001472 with a wide interval. Simple combines two shifts within existing resolution bounds.
+
+- [Earlier performance and equipment](development/beechstart.csv) alone reached .151248. In each outer training fold fit a ridge T-win model on the first available pause of each round with score, HP, numbers, equipment, cash and recent results. Fit again adding one variable measuring earlier deaths with an AK, M4 or AWP, low-gear survival and the overlap between recent low damage with those weapons and deaths last round. The last term compares a player's count with the team mean. Use up to four completed rounds, resetting each half and overtime block. Transfer the change in the two models' predictions as a round adjustment scaled by 4p(1−p). The isolated overlap term beat rotating the recipients by .000653 [.000016, .001261] at equal clocks. The review interval crosses zero. Adding repeated weapon types and restricting to newly armed players gave .150884 with routes, essentially tied. There is no evidence here that dying or deliberately saving a weapon helps.
+- [Route detours](development/beechflow.csv) alone reached .151969. At 55s or later with at least two CTs and either side at three or fewer, compare each CT's nearest surviving ally and enemy. Use the difference of their distances divided by 1,200 and apply tanh. Subtract the result using directed travel toward that CT from the result using straight 3D distances. Average over CTs and add a quarter of that difference times 4p(1−p). This changed the favorite on 102 pauses, 66 correctly. The sign is surprising. A longer enemy detour can raise the T estimate. Timing and wrong-defender controls weakened the signal. Reassigning the next shot or kill to specific players did little. A graph error on stacked floors can also change the estimate. In G2–Spirit on Nuke, round 13 at 55s, two CTs were only 227 units apart but nearest ally routes exceeded 4,000. T fell from 67.4% to 46.4% and still won.
+
+### Trading against a second kill
+
+The [GPU experiment](development/beechscore.csv) fixes Birch's opening law, then evaluates each possible first shooter and victim in both time windows. For every surviving opponent estimate a contest between trading the opener and dying to the opener. Split the predicted contest mass by direction. An extra loss on fast contests and an estimate that the first unique gun damage also killed by tick 192 supplement Larch's reply and survival model. Keep unrelated kills and no reply as alternatives. Sum over openers at inference. Only the retrospective diagnostics reveal the actual opener or contest.
+
+A fast contest requires the second unique opposing gun kill by five seconds from pause and within two seconds of the first. [HLTV's discussion of trade denials](https://www.hltv.org/news/42485/introducing-rating-30) motivates separating repeat kills from trades. Our narrower window and order rule are specific to this study.
+
+- There were 976 such contests. The opener's team won 300/357 rounds with a repeat and 290/619 when traded. These are selected situations. The second victim may have had no chance to trade.
+- Full scored .069865 for participant pair and direction including no contest, compared with .069932 for direct logits. Gain .000067 [−.000071, .000202]. Wrong observers cost .000193 [.000032, .000365], but repeated pose, muted cues and removing the direction loss were competitive. Maps and teams improved slightly, extra regressed.
+- At the first 20% call per round, trades occurred on 86/341 alerts against 26.3% forecast, with 54 exact pairs. Median lead on hits was 1.35s. Repeats occurred on 28/75 against 29.5% forecast, with 18 exact pairs. The 29-state score with 10% Wake was .328440 versus Birch .328383. Trade Brier was .022162 versus .022136 and opener death .031562 versus .031483.
+- In a separate [winner regression](development/beechpay.csv) fit within each outer fold, direct context scored .176515, integrating first side and time .176169, adding all replies and survival .176223, then fast repeats .176221 and immediate lethal damage .176227. Transferring the repeat increment to Simple improved only .000003 with an interval spanning zero. Keep the round reference independent of this experiment.
+
+All panels overlap. Whole-series intervals hold predictions fixed. They exclude training variation and selection over thousands of candidate adjustments. Both reserves remain closed. After Spruce run beechnet16, beechscore16 and beechpay16. Run beechstart16 and beechflow16 before beechblend16. Run beechview16 before beechdeck16.

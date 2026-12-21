@@ -1830,3 +1830,22 @@ The [lists](development/sprucedeck.csv) overlap. Follow the helper through two s
 - MOUZ–Vitality on Dust2, round 8 at 22.78 s. T2 also had both sound markers after T1 took damage. The later exchange forecast rose from 37.6% to 44.3%. T2 neither fired nor exchanged damage in the window. T won. A nearby sound alone is a poor reason to swing.
 
 Adding anonymous sounds reduced contact Brier from .091489 to .090665 [.000500, .001159 gain]. Using the helper's own cue history beat another teammate's by .000454. Across 369 pairs of comparable helpers at the same injury, those with recent step markers exchanged damage 20.6% of the time versus 11.9% without. They were still 38 units closer on average. Differences in turning were already visible before impact. Among 8,455 injuries with multiple choices, the selected helper exchanged damage 24.08% of the time with sound and 24.23% without. The result supports reviewing a risky moment. It cannot establish who heard a cue or whether a particular response would win.
+
+## Beech · Can you trade and get back to cover?
+
+Open the [local replay](../../outputs/chimera16/dueldesk_local/beech.html) one to eight ticks after a teammate dies. Scrub the friendly paths. Check the angle you would have to cross, when support could arrive and where you could stop after one shot. The replay assumes shared friendly information, including the fallen player's last possible view. It hides enemy positions. No estimated sight in the last three samples and no gunfire from the helper over 24 ticks are required. Gold and blue marks are possible steps and gun reports. Perception remains unknown.
+
+The [alert lists](development/beechdeck.csv) take their first qualifying call in each of 1,778 eligible rounds. Follow until two seconds after the death or round end. Lists overlap. A trade requires killing the original killer with a gun and living through that tick. Later exchange requires first gun damage taken or dealt beyond tick 32 with no shot through tick 16. Delays start at the pause. For trade and live, lead measures time to the trade.
+
+| Call | Hits / calls | Misses | Forecast / observed | Median lead on hits | Hits over .5s before first shot or damage |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fire then die without trade ≥15% | 125 / 591 | 466 | 20.4% / 21.2% | 1.00 s | 62 |
+| Trade ≥20% | 116 / 384 | 268 | 28.4% / 30.2% | .76 s | 41 |
+| Trade and live ≥20% | 83 / 300 | 217 | 27.1% / 27.7% | .72 s | 29 |
+| Later exchange ≥30% | 354 / 864 | 510 | 36.6% / 41.0% | .98 s | 315 |
+
+In [20,401 helper situations](development/beechview.csv), predicting the chance of firing and then what followed improved three-way Brier for surviving trade, firing then dying without trading, or neither from .10526 to .10370 [.00119, .00195 gain]. The first case per round improved .21236 to .20914. Personal sound proxies improved contact Brier from .09617 with team counts to .09525. Their gain for predicting who fired then died was uncertain.
+
+Compare two Monte–paiN Dust2 pauses. In round 3 at 26.83s, CT4's estimated chance of trading and surviving was 26.2%. CT4 fired at +48, hit the killer at +54 and traded at +67, surviving a CT win. In round 18 at 34.59s, CT5 had a 45.8% chance of firing then dying without a trade. CT5 took damage at +21, fired at +48 and died at +52. T won. Both helpers fired after the same delay. Check when each was first exposed.
+
+The helper's team won 330/613 after a surviving trade, 14/54 after a trade followed by death and 95/664 after firing then dying without trading. Only 382 of those 664 exchanged gun damage with the original killer. A shot may belong to another fight. The estimates cannot establish an attempted trade or whether pushing would have been better.
