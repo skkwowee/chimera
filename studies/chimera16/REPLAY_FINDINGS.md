@@ -140,3 +140,27 @@ Run gapcross16.py, gaptriad16.py, gapsign16.py, gapstart16.py, gappack16.py, gap
 [Round test](development/gappairvalue.csv) sums the expected difference between T-first and CT-first damaging pairs at each snapshot. A fixed update of 0.1 times the change in that difference, including weapon history, improved the equipment and time-weighted candidate by 0.000006 on teams and 0.000024 on maps. The map interval ran from −0.000113 to +0.000143. We retain the current round model. A first hit can be minor, followed by a trade, or occur after another fight.
 
 Run gappairside16.py, gapreadyfirst16.py, gappairvalue16.py and gapcueturn16.py after gaplanes16.py using the existing development caches.
+
+## How much does teammate support change a fight?
+
+[Forecasts before the fight](development/gapconsequence.csv) assigned probabilities to three outcomes in projected openings. Either the T or the CT kills the other in three seconds without a swift trade, or neither outcome occurs. A trade requires another living teammate of the victim to kill the killer in the next two seconds. Round end stops the clock. The scorer excludes posthumous kills and requires the killer and any responder to survive their own kill ticks.
+
+On 2,534 quiet projected pair snapshots, adding teammates’ distances to player and weapon features reduced the three-class held-map Brier from 0.31127 to 0.30734. [Breaking down the gain](development/gapconaudi.csv) attributed about 91% to forecasting whether any kill would go untraded. The benefit survived restricting the retrospective analysis to at least two living players per side and five seconds remaining. Adding teammate facing and sight improved conditional side Brier by 0.00476 on held maps among the 523 untraded kills. The estimate was only 0.00102 on the extra development pool with an interval spanning zero.
+
+[Given the actual killer and victim](development/gaplanetrade.csv), the ally coverage model improved trade Brier by 0.00311 over distance on held maps. Changing the opponent being covered hurt by 0.00503. Reversing projected motion barely changed the forecast. This is a conditional diagnostic. [What happened to each camera choice](REPLAY_COACH.md#which-teammate-should-the-spectator-watch) is available for replay review.
+
+### Connecting a projected fight to the round winner
+
+[Fixed adjustments](development/gapconvalue.csv) based on expected net kills gave no clear gain over the existing round candidate. A second test [fit round-win probabilities for each hypothetical outcome](development/gapconmix.csv) on the training folds, then averaged them using only held-out forecasts of those outcomes. Multiple projected pairs share one timestamp’s weight.
+
+| Round forecast on projected timestamps | Teams excluded | Teams and map excluded | Extra development, teams excluded |
+| --- | ---: | ---: | ---: |
+| State | 0.17676 | 0.17484 | 0.16751 |
+| State plus direct features | 0.18078 | 0.17849 | 0.16973 |
+| State plus outcome probabilities using teammate angles | 0.17603 | 0.17400 | 0.16689 |
+
+A 20% blend softened the direct model’s errors. The advantage of the outcome model over this blend was uncertain. Predicting which side benefits mattered more than the exact teammate features. Holding the event probability fixed and splitting its mass equally between the sides cost 0.00079 on maps and 0.00089 in the extra pool. Removing the teammate features alone cost only 0.00003 and 0.00006.
+
+[Full-replay test](development/gapconlift.csv) transferred only that direction-dependent change in log odds to the earlier equipment and time-weighted candidate at 2,234 of 12,396 snapshots. Map Brier improved from 0.149956 to 0.149837, a gain of 0.000119 (95% series interval 0.000012 to 0.000234). The team gain was 0.000084 (−0.000008 to 0.000186). Both are exploratory after repeated development tests. Keep the existing round model.
+
+Run gaplanefate16.py, gaplanetrade16.py, gaplaneally16.py, gapconsequence16.py, gapconaudi16.py, gapconalert16.py, gapconvalue16.py, gapconmix16.py and gapconlift16.py after the earlier lane and weapon studies. The three-way outcome scores cannot be compared directly to binary round Brier.

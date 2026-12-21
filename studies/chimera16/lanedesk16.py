@@ -1,5 +1,5 @@
 """Offline spectator exercise from gaplanes16 development forecasts.
-All 50% calls, including misses. Only reveal uses subsequent damage.
+All 50% calls, including misses. Only reveal uses future outcomes.
 The diagram shows measured motion and yaw. It does not draw future paths.
 """
 
@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from gapconsequence16 import labels
 from gaplanes16 import calls
 from gapvoice16 import steps
 from history16 import OUT, development, load_forecasts
@@ -49,6 +50,25 @@ def main():
         if len(new):
             assert np.isfinite(context[union]).all()
             scores = np.c_[scores, context[union]]
+    switch_file = OUT / "gaplaneally-maps-local.npz"
+    alternatives = {}
+    if len(new) and switch_file.exists():
+        with np.load(switch_file) as cam:
+            ids = list(zip(cam["r"], cam["i"], cam["j"], strict=True))
+            assert set(ids) == set(zip(rows[revised], i[revised], j[revised], strict=True))
+            alternatives = {
+                key: (int(a), int(b))
+                for key, a, b, used in zip(ids, cam["alt_i"], cam["alt_j"], cam["switched"], strict=True)
+                if used
+            }
+        assert len(alternatives) == 34
+    kill, traded, lead = labels(rows, i, j, history[:, -1, :, 5] > 0)
+    assert (kill[original] > 0).sum() == 188 and traded[original].sum() == 25
+    if len(new):
+        assert (kill[revised] > 0).sum() == 198 and traded[revised].sum() == 28
+    with np.load(OUT / "outcomes-local.npz") as events:
+        deaths = events["when"][rows]
+        killers = events["who"][rows]
     grid = np.load(OUT / "pathgrid-local.npy", mmap_mode="r")
     rays = np.load(OUT / "sight-local.npy", mmap_mode="r")
     assert not rays[rows, -1, i, j].any() and not rays[rows, -1, j, i].any()
@@ -137,6 +157,29 @@ def main():
                     hp=int(x[-1, slot, 5]),
                 )
             )
+        result = None
+        if kill[k]:
+            winner, loser = (t, c) if kill[k] == 1 else (c, t)
+            result = dict(
+                killer=winner, victim=loser, delay=int(lead[k]), full_window=bool(now + int(lead[k]) + 128 <= end)
+            )
+            if traded[k]:
+                result.update(trader=int(killers[k, winner]), lag=int(deaths[k, winner] - lead[k]))
+        other = None
+        if (r, t, c) in alternatives:
+            a, b = alternatives[(r, t, c)]
+            assert (a == t) != (b == c)
+            observer, enemy = (a, b) if a != t else (b, a)
+            assert potential[k, -1, observer, enemy]
+            hits = [int(gun[r, a, b, 0]), int(gun[r, b, a, 0])]
+            other = dict(
+                pair=[a, b],
+                observer=observer,
+                opponent=enemy,
+                distance=round(float(np.linalg.norm(x[-1, a, :3] - x[-1, b, :3]))),
+                height=round(float(x[-1, a, 2] - x[-1, b, 2])),
+                reveal=[v if 0 < v <= 192 else 0 for v in hits],
+            )
         cards.append(
             dict(
                 order=int(ordering[r]),
@@ -154,8 +197,14 @@ def main():
                 distance=round(float(np.linalg.norm(x[-1, t, :3] - x[-1, c, :3]))),
                 height=round(float(x[-1, t, 2] - x[-1, c, 2])),
                 reveal=hit[k].tolist(),
+                outcome=result,
+                alternate=other,
             )
         )
+    if alternatives:
+        switched = [v for v in cards if v["alternate"]]
+        assert sum(any(v["alternate"]["reveal"]) for v in switched) == 27
+        assert sum(any(v["reveal"]) for v in switched) == 13
     # Keep series and demo order independent of future outcomes.
     cards.sort(key=lambda v: (v["order"], v["tick"]))
     folder = OUT / "dueldesk_local"

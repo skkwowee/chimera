@@ -81,7 +81,7 @@ details p{font-size:.93rem;margin:10px 0;max-width:85ch}
 <div class="badges"><span id="distance"></span><span id="height"></span><span id="alive"></span></div></div>
 </section>
 <section class="panel" aria-label="Forecast">
-<small>Three-second pair forecast</small>
+<small id="headline">Three-second pair forecast</small>
 <div class="row"><h2><span id="t" class="t"></span> <small>vs</small> <span id="c" class="ct"></span></h2><b id="prob"></b></div>
 <p id="reason"></p>
 <p id="checks"></p>
@@ -100,10 +100,12 @@ details p{font-size:.93rem;margin:10px 0;max-width:85ch}
 <footer><span><b id="total"></b> calls across 774 rounds</span><span><b id="good"></b> correct pairs</span><span><b id="early"></b> correct with ≥1 s lead</span><span><b id="miss"></b> misses</span></footer>
 <details><summary>How to interpret these calls</summary>
 <p>Offline development replays only. Each prediction excludes the evaluated teams and map from training. Positions include hidden opponents. This spectator exercise cannot tell what a player saw, heard or intended.</p>
-<p>At the sampled time all eight tested sightlines between the pair are blocked. The projection holds one observer still and moves the other player straight or at a 45° turn using the previous half second of motion. It tests static geometry at half-second intervals through 1.5 seconds. The movement could stop or change. Smoke, looking away and changes in elevation can prevent an encounter.</p>
+<p>For the original and revised route forecasts all eight tested sightlines between the pair are blocked at the sampled time. The projection holds one observer still and moves the other player straight or at a 45° turn using the previous half second of motion. It tests static geometry at half-second intervals through 1.5 seconds. The movement could stop or change. Smoke, looking away and changes in elevation can prevent an encounter.</p>
 <p>The model selects the highest-scoring eligible pair at the first sampled time reaching 50% each round. The pair has no recent recorded contact and neither player fired in the last half second. The two comparison models omit projected lanes or reverse motion for that projection. The totals above cover all maps. A hit by a third player does not count.</p>
 <p id="which" hidden>The second model trains on projected openings and includes weapon class, clip and reload state, aim at current positions and aim at the earliest clear point on each tested path. It uses the same cutoff rule. A model change can select a different pair, a different time or another round. The comparison scores use the displayed moment.</p>
 <p>Potential sight uses static rays, estimated field of view, smoke and an estimated flash timer at each interval end. Smoke indicates that a ray toward the named opponent crosses a modeled cloud. A wall can also block it. Steps use the last recorded event per opponent in each half second and an interpolated listener position. Only opponents alive at forecast time enter the step check. These cues are descriptive. A turn after a cue does not prove a reaction.</p>
+<p id="aboutSwitch" hidden>Alternate camera replays only the 34 switches. One original player lacked sampled sight of the opponent over two seconds. A teammate has a potential line at the call. The alternate pair may already be fighting. We compare the two cameras at exactly the same tick without moving the forecast earlier.</p>
+<p>Only gun damage between the selected pair counts toward the call score. The outcome also reports kills by any means within three seconds for the route forecasts. A quick trade requires a teammate of the victim to kill the killer within the next two seconds. Same-tick deaths and kills after death do not count.</p>
 <p>Keyboard shortcuts use the left and right arrows to move between calls. Press R to reveal or hide the result.</p>
 </details>
 </main>
@@ -119,6 +121,10 @@ let items=cards.filter(c=>c.original), at=0, all=false;
 const hasContext=cards.some(c=>c.revised);
 el('recipeLabel').hidden=!hasContext;
 el('which').hidden=!hasContext;
+if (cards.some(c=>c.alternate)) {
+  el('recipe').add(new Option('Alternate camera','alternate'));
+  el('aboutSwitch').hidden=false;
+}
 for (const map of Array.from(new Set(cards.map(c=>c.map))).sort()) {
   el('filter').add(new Option(map.charAt(0).toUpperCase()+map.slice(1),map));
 }
@@ -180,7 +186,18 @@ function toggle(show) {
   if (!show) return write('answer','');
   const [a,b]=c.reveal, tick=Math.min(a||Infinity,b||Infinity);
   const first = a===b?'Both landed hits on the same tick':label(c.pair[Number(b===tick)])+' hit '+label(c.pair[Number(a===tick)]);
-  write('answer',Number.isFinite(tick)?first+' after '+(tick/64).toFixed(2)+' s. '+(tick>=64?'At least one second of warning.':'Under one second of warning.'):'Miss. Neither dealt gun damage to the other within three seconds.');
+  let text=Number.isFinite(tick)?first+' after '+(tick/64).toFixed(2)+' s. '+(tick>=64?'At least one second of warning.':'Under one second of warning.'):'Miss. Neither dealt gun damage to the other within three seconds.';
+  if(c.routeCall) {
+    const times=c.routeCall.reveal;
+    const lag=Math.min(times[0]||Infinity,times[1]||Infinity);
+    text+=' The original pair '+(Number.isFinite(lag)?'exchanged gun damage after '+(lag/64).toFixed(2)+' s.':'had no gun damage between them in three seconds.');
+  } else if (c.outcome) {
+    const v=c.outcome;
+    text+=' '+label(v.killer)+' killed '+label(v.victim)+' at +'+(v.delay/64).toFixed(2)+' s.';
+    if(v.trader!==undefined) text+=' '+label(v.trader)+' traded the kill '+(v.lag/64).toFixed(2)+' s later.';
+    else text+=v.full_window?' No trade in the next two seconds.':' The round ended before a two-second trade window elapsed. No trade was recorded.';
+  } else text+=' Neither player killed the other within three seconds while alive through the kill tick.';
+  write('answer',text);
 }
 function details(c) {
   const slots=el('slots');
@@ -232,7 +249,7 @@ function details(c) {
     btn.onclick=()=>inspect(p);
     slots.appendChild(btn);
   }
-  inspect(find(c.pair[0]));
+  inspect(find(c.observer??c.pair[0]));
 }
 function render() {
   const c=items[at];
@@ -244,10 +261,18 @@ function render() {
   el('next').disabled=at===items.length-1;
   write('t',label(c.pair[0]));write('c',label(c.pair[1]));
   const revised=el('recipe').value==='revised';
+  write('headline',c.routeCall?'Alternate spectator camera':'Three-second pair forecast');
+  if(c.routeCall) {
+    const orig=c.routeCall.pair, replaced=orig[c.observer<5?0:1];
+    write('prob','');
+    write('reason',label(c.observer)+' has potential sight of '+label(c.opponent)+'. '+label(replaced)+' had no sampled sight of that opponent in the last two seconds.');
+    write('checks','Compare with '+orig.map(label).join(' vs ')+' at this same tick. The fight may already be underway.');
+  } else {
   write('prob',pct(c.scores[revised?3:0]));
   write('reason',reason(c));
   const extra=hasContext?(revised?'Original routes '+pct(c.scores[0]):'With weapon and aim '+pct(c.scores[3]))+' · ':'';
   write('checks',extra+'Without projection '+pct(c.scores[1])+' · Reversed motion '+pct(c.scores[2]));
+  }
   write('distance',c.distance+' units apart');
   write('height',Math.abs(c.height)+' units vertically');
   write('alive',c.players.filter(x=>x.id<5).length+' T · '+c.players.filter(x=>x.id>=5).length+' CT alive');
@@ -257,7 +282,10 @@ el('next').onclick=()=>{if(at<items.length-1){at++;render();}};
 el('prev').onclick=()=>{if(at>0){at--;render();}};
 function filterCalls(){
   const recipe=el('recipe').value, map=el('filter').value;
-  const cohort=cards.filter(c=>c[recipe]);
+  const cohort=cards.filter(c=>c[recipe]).map(c=>recipe==='alternate'?{...c,...c.alternate,routeCall:c}:c);
+  for (const option of el('filter').options) {
+    option.disabled=!!option.value&&!cohort.some(c=>c.map===option.value);
+  }
   const correct=cohort.filter(c=>c.reveal.some(Boolean));
   write('total',cohort.length);write('good',correct.length);write('miss',cohort.length-correct.length);
   write('early',correct.filter(c=>c.reveal.every(t=>!t||t>=64)).length);
