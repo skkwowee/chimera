@@ -2346,3 +2346,33 @@ A fast contest requires the second unique opposing gun kill by five seconds from
 - In a separate [winner regression](development/beechpay.csv) fit within each outer fold, direct context scored .176515, integrating first side and time .176169, adding all replies and survival .176223, then fast repeats .176221 and immediate lethal damage .176227. Transferring the repeat increment to Simple improved only .000003 with an interval spanning zero. Keep the round reference independent of this experiment.
 
 All panels overlap. Whole-series intervals hold predictions fixed. They exclude training variation and selection over thousands of candidate adjustments. Both reserves remain closed. After Spruce run beechnet16, beechscore16 and beechpay16. Run beechstart16 and beechflow16 before beechblend16. Run beechview16 before beechdeck16.
+
+## Alder · Who gets the first shot after losing a teammate?
+
+### Forecasting the round
+
+Use [Alderblend Both](development/alderblend.csv) as the next exploratory spectator reference. History supplies most of the improvement. Adding routes to history contributes .000481 [.000111, .000859] in strict review. Use the same 24,968 development pauses in 1,811 rounds from 83 demos as Beech. Review balances series, rounds and clocks. Strict training excludes the event, both clubs and the map.
+
+| T-win Brier | Beech Simple | Alder Both | Gain with 95% series interval |
+| --- | ---: | ---: | ---: |
+| Strict review | .150879 | .148462 | .002417 [.000947, .003920] |
+| Strict equal clocks | .158713 | .156326 | .002387 [.000946, .003844] |
+| Maps review | .155451 | .153592 | .001859 [.000315, .003416] |
+| Teams review | .155686 | .154070 | .001616 [.000023, .003227] |
+| Extra review | .150999 | .148744 | .002256 [.000547, .004136] |
+
+Strict improved in 40 of 61 series. Log loss fell from .45330 to .44748. Accuracy rose from 76.98% to 77.46% with an interval spanning zero. Of 1,133 unweighted changes to the favorite, 610 were correct. Brier gains were .005054 within ten points of even, .003230 at 10s and .002231 excluding Dust2. Ancient lost .000759 with a wide interval.
+
+- [Player history](development/alderbuy.csv) uses up to four earlier rounds within the same side block. Combine recent deaths with premium weapons, current premium holders’ earlier single-source firearm injuries and the number of different opponents hurt by last round’s casualties. The latter two compare a player with their teammates. Fit a slope on training rounds 1–12 controlling for score, resources, prior outcomes and Beech history. Center on training data and disable on match point. With routes fixed, rotating both player assignments cost .001924 [.000424, .003443]. Lagging the histories cost .001602 [.000326, .002927]. Excluding occasional zero-HP hurt events gave .148423. The association may reflect buying patterns, player roles or round outcomes.
+- [Routes](development/alderway.csv) use 160 fixed nodes per map. Track the nearest T’s route to each node over one second, the gap between straight and navigable arrival advantages and how readily another CT could arrive compared with a T when one team has three or fewer survivors. Apply each study’s shift to Beech, sum changes and clip within the resolution bounds. Reversing T motion cost .000313 but swapping movers was uncertain. Using straight distances just for the T movement term tied at .148464. Transferring route adjustments to planting or upcoming damage and kill forecasts failed. The negative weight on T expansion cannot establish that taking space is harmful.
+- Ten-bin calibration error rose from .01435 to .01827. The Sharp sensitivity moves p away from half by .12 × (p − .5) × 4p(1−p), then clips. It improved strict Brier to .148039 and calibration error to .01034. Applying the same correction to Beech still left a gain of .002579 [.000995, .004196]. Sharpening worsened both map and team review scores relative to Both. Keep it separate pending a training-only calibration study.
+
+### Forecasting a helper’s exposure
+
+The [GPU study](development/alderscore.csv) starts one to eight ticks after a teammate dies. Predict a shot first or incoming gun damage first, within 32 ticks or later, or neither. Ties count as firing first. Given each possible start, forecast six endings through two seconds from death or round end. These cover no gun damage, damage only with others, involvement of the killer without a trade split by survival and trades split by survival. Estimate the round given each ending and average over possibilities. Raw predicts all three targets in parallel. Context uses the conditional model with the same inputs, including extrapolated sightlines and public casualty timing.
+
+- For 20,401 quiet helpers without recent estimated sight, six-way Brier improved from .221684 to .220893 [.000194, .001442 gain]. Team and event exclusion improved .000596 but map-only exclusion lost .000398. Taking one early helper per round gave no reliable strict gain. Omitting sound proxies cost .001714 and swapping listeners cost .000809. In the smaller model, replacing motion with a teammate’s cost .001917. Sharing the conditional branch across time bins was competitive.
+- Context improved round Brier by only .000126 [−.000460, .000708] over Raw. The simpler kit control beat Context by .001321. Acoustic estimates helped forecast contact but hurt the round forecast. In the [linear study](development/cedarviewlink.csv), individual gun reports improved killer contact over team totals by .000736 while steps alone lost .000100. These are demo cues. Perception remains unknown.
+- Among 1,642 actual damage exchanges involving the killer, the helper’s team won 103/395 after the helper took gun damage before shooting and 476/1,247 when firing first or tying. First damage can involve another opponent. Surviving trades coincided with 330/613 wins and linked deaths without trading with 78/497. These comparisons condition on later events. They cannot price a choice to swing.
+
+From Beech run alderbuy16 and alderway16 before alderblend16. Run cedarviewlink16, aldernet16, alderscore16 and alderdeck16 in order. The GPU models use three seeds. Series intervals hold predictions fixed. Panels overlap. Thousands of development comparisons informed these choices. Neither reserve was opened.

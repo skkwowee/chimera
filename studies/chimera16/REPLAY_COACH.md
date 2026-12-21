@@ -1849,3 +1849,24 @@ In [20,401 helper situations](development/beechview.csv), predicting the chance 
 Compare two Monte–paiN Dust2 pauses. In round 3 at 26.83s, CT4's estimated chance of trading and surviving was 26.2%. CT4 fired at +48, hit the killer at +54 and traded at +67, surviving a CT win. In round 18 at 34.59s, CT5 had a 45.8% chance of firing then dying without a trade. CT5 took damage at +21, fired at +48 and died at +52. T won. Both helpers fired after the same delay. Check when each was first exposed.
 
 The helper's team won 330/613 after a surviving trade, 14/54 after a trade followed by death and 95/664 after firing then dying without trading. Only 382 of those 664 exchanged gun damage with the original killer. A shot may belong to another fight. The estimates cannot establish an attempted trade or whether pushing would have been better.
+
+## Alder · Can you shoot before you take damage?
+
+Open the [local drill](../../outputs/chimera16/dueldesk_local/alder.html) and pause just after a teammate falls. Scrub back to see how your aim and spacing changed. Where is the first place you would have to cross an exposed angle? Could you stop there, take one shot and get out? Reveal the result and check which happened first, your shot or taking damage. The display shows friendly paths and anonymous estimates of possible footsteps and shots. It assumes teammates share their information, including the victim’s last estimated view. It cannot establish what anyone perceived.
+
+[Four lists](development/alderdeck.csv) take their first qualifying call in each of 1,778 eligible rounds. No personal shot for 24 ticks or estimated sight at any of three samples. Lists overlap. Lead is time to the named event on hits. For the last list, measure to death. A trade must kill the original killer by firearm. Follow the helper until two seconds after the teammate’s death or round end.
+
+| Call | Hits / calls | False alarms | Forecast / observed | Median lead | Hits over .5s before first shot or damage |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Take gun damage before firing ≥15% | 115 / 595 | 480 | 18.5% / 19.3% | .45 s | 57 |
+| Gun damage with the same opponent ≥40% | 321 / 591 | 270 | 52.9% / 54.3% | .59 s | 136 |
+| Trade and live ≥20% | 104 / 342 | 238 | 27.5% / 30.4% | .75 s | 40 |
+| Same opponent involved, die without trading ≥15% | 113 / 575 | 462 | 22.0% / 19.7% | .84 s | 45 |
+
+The first bar uses a model of shot timing. The second combines separate estimates for firing and staying silent. The last two estimate any damage exchange, whether the original killer is involved and then the outcome. These forecasts can disagree. Check two Falcons rounds at 64 ticks per second.
+
+- Against NAVI on Inferno, round 9 at 27.75 s. T3 took damage at +37, fired at +39 and traded at +72. T3 survived the window but CT won.
+- Against Vitality on Anubis, round 5 at 22.77 s. T4 had 16 HP, fired first at +46, hit the killer at +65 and died at +70. T won. Compare how long each helper had to move after the first shot.
+- A false alarm in FaZe–NAVI on Mirage, round 27 at 67.39 s. T5 had step and gun markers in all three bins and an 86.7% estimated chance of damage involving the original killer. T5 took no gun damage and never shot during the window.
+
+[Projected sightlines](development/cedarviewlink.csv) are useful for finding review moments. Start with nine points across the fallen teammate’s last estimated line of sight. In 215 matched pairs with all lines blocked, projecting at least one opening in a quarter second corresponded to 27.4% contact with the killer versus 14.4%. Both surviving trades and linked deaths without trading rose by 3.7 percentage points. The opening group was faster, closer and better aligned. The contact difference shrank to 7.4 points [−1.5, 17.1] in 148 tighter pairs. Use this to review exposure. It gives no clear reason to push.
