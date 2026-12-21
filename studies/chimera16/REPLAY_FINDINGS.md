@@ -1899,3 +1899,34 @@ The largest improvement came in the 5,173 pauses with at most two survivors on a
 - Using navigation timing, Pine assignments and an equal average of Larch and Tarn responses with 10% Guard improved the 29-state score from .367702 to .366991 [.000140, .001293 gain]. Map, team and extra gains were .001006, .000698 and .000749. Strict trade .024579 to .024570 and shooter death .036254 to .036245 remain uncertain. Transferring this change through the old prices slightly worsened winner Brier to .164892. The winner improvement above uses the earlier Shoal law. Test the combined model separately.
 
 On the existing development caches run tarnroute16, tarnnet16 then tarnscore16, tarnwave16 then tarnmass16. Run tarnearly16 separately with --split for each panel followed by --score. The two GPU sweeps each used three seeds per configuration. The angle probe was evaluated separately from the GPU route features. All tests are predictive. The demo cannot establish what a player heard or what a different move would have caused.
+
+## Umber · Which firing lanes can open around smoke?
+
+For each living player sample eight directions at 48, 112 and 224 units. Check the floor, approximate access and a ray from the displaced eye to the stationary opponent. Check each ray against the current smoke estimate. Measure aim from both ends, firearm readiness including estimated flash impairment and recent motion toward those endpoints. Repeat in the other direction. This is spectator geometry. It gives potential firing lanes, with no guarantee of a feasible peek, future smoke coverage or perception.
+
+[Single-pair timing](development/umberline.csv) improved from .176423 to .173032 on the 24,968 fixed Tarn nominations, gain .003392 [.002476, .004277]. With matched feature counts, screening individual rays for smoke improved .174717 to .173335. Reversing approach still scored .173318. Geometry and smoke coverage explain more than the movement sign. Among 1,021 first blocked-pair calls above .35, 623 matched and 261 gave a second or more of warning.
+
+### All ten players
+
+The [route sweep](development/umberscore.csv) first added distance to openings along the longer navigation route. The three-model mean improved Brier for the first unique gun kill's ordered pair and time from .382189 to .381577. Cycling the focal player's probe among living allies cost .000462 against Assist. Assigning the helper measurements to another opponent cost .000347. A control without shared actor messages cost .001227. Replacing the latest approach speed with the preceding interval was competitive.
+
+The [nearby openings sweep](development/umbereval.csv) improved this to .380538, gain over Tarn .001651 [.001185, .002117], better in 51/61 series. Smoke screening alone improved .381991 to .381517 with three fractions per direction. The Drive model scored .380820 versus .381779 with the displaced player's probe reassigned. Direct training on the kill target alone reached .380531. With auxiliary supervision Drive improved first gun damage timing and identity from .304046 to .302542. Adding movement conditioned on possible earlier sight, step, shot or damage cues failed to separate reliably from stale or reassigned cues.
+
+For the 29 outcomes, average first-kill timing across Scan, Drive and Direct. Keep Pine's assignment of players inside one-second and later windows, the equal Tarn/Larch reply blend and 10% Guard. Compare with Tarn navigation timing. Each gain interval resamples whole series with forecasts fixed. All panels use development games, overlap and exclude selection uncertainty.
+
+| Panel | Tarn | Umber | Series improved | 95% gain interval |
+|---|---:|---:|---:|---:|
+| Strict | .366991 | .365903 | 46/61 | .000644 to .001551 |
+| Maps | .385406 | .384369 | 13/16 | .000414 to .001597 |
+| Teams | .384478 | .382719 | 15/16 | .001200 to .002298 |
+| Extra | .357586 | .356276 | 34/45 | .000706 to .001923 |
+
+Strict trade improved .024570 to .024531, gain .000039 [.000023, .000055]. Opener death improved .036245 to .036169, gain .000076 [.000045, .000109]. Both gained on every refit. Moving the exact participants within each side gave .365848 on the sequence. Replacing side probabilities too gave .366388. The benefit depends on how timing and assignment are combined.
+
+[Round transition controls](development/umberflow.csv) update the projected 15-second distribution and separately transfer a stronger plant adjustment into winner odds. Resolve the two estimates within feasible probabilities. With Tarn navigation this scored .183719 for resolution and .164773 for winner. With the nearby openings blend these became .183700 and .164769 against Tarn curve's .183944 and .164803. Both strict gain intervals against curve include zero. Most of the small winner change comes from plant odds. Wipe constraints helped resolution. Substituting training frequencies for predicted opener survival within engagement strata had little effect.
+
+### Does forecasting joint involvement help the winner?
+
+[Pair value check](development/umberpair.csv) selects one quiet nearest pair by step proxy counts then spacing at 24,363 pauses. Model early activity, neither, one, both or a shared opponent within two seconds. Cross with zero, one or two deaths in eight seconds. In hindsight, giving the winner model both outcomes improved .171383 to .165916, including .001079 over knowing losses alone. In advance, averaging over predicted branches scored .171373, gain .000010 [−.000234, .000270]. This failed to improve reliably on the matched direct model. Future branch information stays out of all prospective forecasts.
+
+Run umberline16, umbernet16 and umberpeek16 on the Tarn caches. Run umberflow16 and umberpair16 with --split for each panel, then aggregate with --score for flow and no arguments for pair. Pair also needs umberview16. Run umberscore16, umbereval16 and umbercall16 in order. No external confirmation or validation games entered the experiments.

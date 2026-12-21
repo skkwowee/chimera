@@ -1567,3 +1567,23 @@ Open the [local paired replay](../../outputs/chimera16/dueldesk_local/tarn.html)
 
 - FaZe vs MOUZ, Ancient round 22 at 100 seconds. CT4 and CT5 closed from 897 to 662 units. The no-answer alert missed. CT5 was hit 2.08 seconds later and died 0.17 seconds after impact. CT4 traded at 0.70 seconds and CT won. Check what angle was already available to CT4.
 - G2 vs MOUZ, Inferno round 2 at 50 seconds. The gap stayed over 2,300 units. CT5 took damage after 4.05 seconds and returned fire almost immediately. CT1 fired two seconds after impact. No teammate damaged the attacker in that window and T won. Distance by itself cannot tell us whether help was feasible.
+
+## Umber · Are both players in the fight?
+
+[Open the local replay](../../outputs/chimera16/dueldesk_local/umber.html) after umberview16 and umberdeck16. Scrub the paired paths and check weapon readiness. Ask who could reach the next angle in time. A shot or taking or dealing gun damage counts as involvement. The display uses friendly tracks, approximate step reports and shared team information. It cannot tell whether either player heard a sound. Look for the first actual shot from each player after reveal.
+
+[First calls in 1,811 eligible rounds](development/umberdeck.csv) require one second of lead and use up to eight seconds of follow-up. Lists overlap. Lead is the median time to first tracked activity on matches.
+
+| Target | Matches / alerts | Misses | Expected | Observed | Lead |
+|---|---:|---:|---:|---:|---:|
+| Both involved | 196 / 558 | 362 | 35.5% | 35.1% | 2.30 s |
+| Only one | 128 / 311 | 183 | 42.6% | 41.2% | 3.22 s |
+| Either exchanges gun damage | 420 / 872 | 452 | 49.2% | 48.2% | 2.84 s |
+| Same opponent within two seconds | 123 / 1,092 | 969 | 13.0% | 11.3% | 3.05 s |
+
+[Assignment checks](development/umberview.csv) show a small improvement when step reports are assigned to the correct players. In the 196 true joint cases only 140 pairs both fired and 88 exchanged gun damage with the same opponent within two seconds. Of the 56 pairs where at least one never fired, 42 already had a death by the second player's involvement. Treat the win-rate difference as strongly confounded by survival.
+
+- MOUZ vs Spirit, Dust2 round 15 at 85 seconds. T5 took a hit at +2.34 and T1 at +2.44 from the same opponent. Only T1 fired. Both died by +3.62. Check whether the spacing put both in danger at once.
+- G2 vs Spirit, Nuke round 15 at 90 seconds. The gap shrank from 113 to 77 units. A 57% joint forecast missed. Only T3 was involved, took damage at +5.34 and died at +5.55. T won. The short gap alone says little about access to the same line.
+
+**Spectator only.** [Opening kill calls](development/umbercall.csv) reached 1,325/1,702 at the 50% threshold with median lead 1.22 seconds. Requiring the first kill to come after at least one second gave 871/1,586 at the 40% threshold, including 489 with at least two seconds of lead. Predicting a subsequent direct trade at the 5% threshold yielded only 118/1,275. Avoid announcing an imminent trade. In G2 vs Spirit on Nuke, round 10 tick 72007, smoke screened all 17 candidate rays and the nominated pair never exchanged damage within five seconds. In NAVI vs PARIVISION on Mirage, round 9 tick 75002, all 12 were screened yet the pair exchanged damage 47 ticks later. Keep those opposing positions off player cards.
