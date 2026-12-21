@@ -2443,3 +2443,41 @@ In a mechanical retrospective search, flip the sign of winner residuals together
 [Turning toward an older friendly smoke](development/ebonycue.csv) gave a small adjustment from .144903 to .144773 on strict review. Ten-bin error fell from .01659 to .01613. The advantage over another player’s yaw or an earlier turn remained uncertain. Predicting the next kill or damage side showed no clear transfer. Multiple overlapping smokes can amplify a shift.
 
 All results use development data. Paired series intervals hold fitted predictions and choices fixed. Panels overlap. Both reserves remain closed. After Sumac run ebonybuy16 and ebonycue16, ebonynet16 before ebonyscore16, and ebonyview16 before ebonydeck16. Each GPU configuration averages three seeds.
+
+## Teak · Forecast the next loss and the recovery
+
+### Winner prediction after a teammate dies
+
+Use [Chain](development/teakscore.csv) as an exploratory **spectator** reference at Ebony’s second pause. The prespecified comparison improved round Brier by .001206 [.000634, .001779] over Roster. The model saw both sides across five frames, including geometry the players could not know. This is a different population and clock from Sumac’s preplant forecasts.
+
+| Victim’s side winning | Deaths | Roster | Chain | Paired Brier gain |
+| --- | ---: | ---: | ---: | ---: |
+| Strict | 7,593 | .138442 | .137236 | .001206 [.000634, .001779] |
+| Teams and tournament excluded | 7,593 | .136263 | .134905 | .001357 [.000804, .001924] |
+| Map excluded | 7,593 | .137784 | .136541 | .001243 [.000663, .001809] |
+| Strict, first eligible pause per round | 1,777 | .185737 | .185063 | .000675 [−.000945, .002285] |
+| Strict, equal numbers alive | 1,434 | .245506 | .243246 | .002260 [.000334, .004038] |
+
+Roster uses current resources, public deaths, plant and clock. Chain models all ten slots and predicts which living player dies next, within half a second or later, or nobody. For each possible next death it predicts which side loses more players through two seconds from the original death or round end. A shared roster network estimates round win with an offset for each ending. Average over every possibility at inference. Auxiliary predictions include shooting, gun damage, survival and trades. During training each held series and map has a separate strict model excluding those teams, tournament and map.
+
+- Strict Brier was .140910 for a direct winner network with actor features, .139189 with parallel tactical predictions and .137236 with the sequence. The four-way ending score improved from .375618 to .364707 versus parallel prediction. Sharing recovery probabilities across early and late deaths was competitive. The comparisons also change how player features enter the win forecast.
+- Chain improved log loss from .42228 to .41883 over Roster, with worse ten-bin error (.01347 to .01407) and almost unchanged accuracy (79.63% to 79.57%). Brier improved in 42 of 61 series.
+- Actual victim-side win rates were 9.9% when that side lost more players, 27.5% when both lost equally with further deaths, 31.4% with no new deaths and 56.2% when the opponent lost more. These outcomes are retrospective. They cannot establish a benefit from taking a fight.
+- Swapping movement with a teammate cost .001924 in predicting the next casualty and timing. Removing estimated visual contacts cost .012146 and shuffling the samples cost .016903. But repeating only the latest sample improved this score by .003109 and did about as well for winning. Full history helped predict firing. Removing sound alone showed no clear win penalty. Omitting the spectator geometry block cost .000402 on round Brier.
+
+### What the friendly model could infer
+
+Mask opponent kit, geometry and private activity. For 19,071 helpers without recent personal fire or estimated sight, removing all sound proxies cost .000411 on contact with the original killer. Steps added little over gun reports alone. Substituting another helper’s movement cost .001036 for contact and .000382 for trade. Ebony’s simpler contact estimate still won .049135 to .050559.
+
+In [715 matched pairs](development/teakview.csv), possible gunfire preceded a .7 percentage point difference [−3.9, 5.2] in the change in advancing over 20 units toward the fallen ally’s last estimated contact or gaze. The groups still differed in distance, prior cues and predicted risk. Turning over 10° toward the marker increased 5.3 points, shrinking to an uncertain 2.3 points without earlier gun cues. The emitter and marker often aligned. Another quarter second of observed movement and access to the lane improved contact Brier from .041518 to .040694 among 17,406 still quiet helpers. The balance of surviving trades against linked deaths showed no clear gain.
+
+### A better signal for an impending fight
+
+In [1,785 preplant pair observations](development/teakcue.csv), exactly one active smoke crossed the pair and at least one nominal sightline passed the static wall, view and flash checks before accounting for smoke. Add a linear increase from smoke age 15 to 18 seconds to a model with geometry, movement, alignment, recent fire and a buildup indicator. The target is firearm damage between these players in either direction within three seconds.
+
+- Strict Brier improved from .180543 to .175891 [.001473, .007717 gain]. Log loss fell from .54446 to .53518. Gains were .006775 on maps, .005425 on teams and .004135 [−.000133, .008293] on extra development. Starting five seconds earlier cost .003097. Substituting another smoke’s age when available cost .004999.
+- At 18 seconds or older 98/153 pairs exchanged damage. At 15 to under 18 seconds the forecast overshot at 35.9% against 28.4%. Among 1,066 quiet pairs with both directions crossing and no recent estimated view, the exploratory gain was .008018. Smoke age cannot establish visibility or the exact clearing time.
+- Requiring at least one second of lead reduced the gain to .000229 [−.000690, .001115]. A later exploratory split at 18 and 20 seconds improved this target by .002697. The [fixed win adjustment](development/teakvalue.csv) using the age-driven forecast change and relative aim worsened T-win Brier from .150781 to .150864 on 1,369 affected pauses.
+- A separate [eight-term history](development/teakbuy.csv) using shots and support damage after an ally’s first injury in earlier rounds gave .152394 versus .152308 on strict equal clocks. Keep Sumac Average unchanged.
+
+Run teakbank16 after Ebony, teaknet16 normally and with `--extra`, then teakscore16. Run teakview16 and teakbuy16 separately. Run teakcue16 before teakdeck16 and teakvalue16. GPU fits average three seeds. All studies use development data. Series intervals condition on fixed fits. Overlapping panels and past feature selection limit generalization. Validation and independent confirmation remain closed.

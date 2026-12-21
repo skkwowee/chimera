@@ -1902,3 +1902,20 @@ Open the [local replay](../../outputs/chimera16/dueldesk_local/ebony.html). Scru
 | Fire after another helper fires ≥50% | 78 / 714 | 45 | 33 | 57.2% / 57.7% | .75 s |
 
 Compare round 5 on Inferno at 64 ticks per second. In Aurora–FURIA at 85.84 s, the later-contact forecast for CT1 rose from 20.8% to 37.4%. CT1 fired at +72, traded at +79 and survived. CT won. In Falcons–Vitality at 69.78 s, the same estimate for T1 rose from 17.3% to 50.7%. T1 hit someone else at +34 and died at +47. CT won. Both forecasts compare earlier and updated inputs for the remaining time. The models also differ. Use the change to locate moments to review. It cannot tell you whether swinging was best.
+
+## Teak · Through the smoke
+
+The [spectator replay](../../outputs/chimera16/dueldesk_local/teak.html) shows both sides, including hidden positions. Use it only for offline commentary. Scrub back two seconds and compare the arrows with the 3D aim errors. Watch which crosshair settles first. Check for a different fight before revealing whether these two opponents exchanged gun damage within three seconds.
+
+| First call per round | Calls / eligible | Hits | Misses | Forecast / observed | Median lead | Hits with ≥1 s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pair ≥50% | 295 / 891 | 192 | 103 | 69.5% / 65.1% | .44 s | 55 |
+| Neither fired in two seconds, ≥50% | 123 / 648 | 80 | 43 | 64.1% / 65.0% | .91 s | 37 |
+| Quiet, smoke 18 to under 20 s, any score | 51 / 51 | 30 | 21 | 47.8% / 58.8% | 1.84 s | 21 |
+| Recent fire, ≥50% | 201 / 458 | 128 | 73 | 72.3% / 63.7% | .23 s | 24 |
+
+The [lists](development/teakdeck.csv) overlap. The narrow age range was chosen after inspection. Only 33 of the 295 general calls gave at least a second and preceded any other pairing’s gun damage. Treat these as replay prompts. For a player-facing drill use Ebony’s friendly tracks.
+
+- FURIA–Vitality, Overpass round 11 at 80 s. The smoke was 18.14 s old. Neither had fired recently. T4 hit CT5 for 23 HP at +1.97 s. CT5 answered for 27 at +2.78 s. CT won.
+- MOUZ–Spirit, Mirage round 4 at 75 s. CT3 hit T3 at +1.22 s and killed T3 at +1.52 s. Both aim errors had increased during the prior second.
+- FaZe–MOUZ, Ancient round 20 at 30 s. Both crosshairs moved closer to the opposing torso. Even with a 79% estimate, T3 and CT1 exchanged no gun damage. A crossing alone gives no proof either player saw the other.
