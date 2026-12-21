@@ -2550,3 +2550,47 @@ When T lost the first player without a trade, T won 20.7% of 2,325 cases. After 
 - On [1,785 pairs behind smoke](development/irokocue.csv), letting the line open over seconds 20–21 improved one-second damage Brier from .106578 with a fixed 22.0625 s expiry to .101043 [.002643, .008405 gain]. An abrupt 20.5 s rule scored .100998. Calibration error rose from .0210 to .0286. Only eight of 122 calls at 50% preceded other pair damage and gave at least half a second of warning. The earlier clock is useful for estimating imminent fights. The shape of visibility and actual perception remain unresolved.
 
 Run irokobank16 and irokostock16 with the existing Estuary, Isle, Sumac and Balsa archives, then irokonet16, irokoscore16 and irokodeck16. Run irokoview16 and irokocue16 separately after North and Teak. Each GPU configuration averages three seeds. Intervals resample whole series with forecasts held fixed. Refits overlap and map-only can share series. Secondary tests are exploratory. Both reserved panels remain closed.
+
+## Jarrah · Can the killer get a second?
+
+**The model needs the right teammate’s position. Explicitly teaching it the trader’s identity added little once both models had the same geometry.** We froze Iroko’s distribution over first casualties, killers and timing at 24,968 preplant pauses. Each proposed kill has up to four possible responders. Each gets its own estimate of sight, sound, aim, projected lines, spacing from the victim, angular separation at the killer and exposure to other opponents. Only the training losses and retrospective diagnostics use the actual first kill.
+
+### Separating identification from geometry
+
+The [primary test](development/jarrahscore.csv) gives Role and Pool the same architecture, legal players and supervision on firing, damage and death after the first kill. Role learns which teammate traded and whether that player survived. Pool trains on trade and survival after summing over possible traders. The deadline is three seconds from the pause.
+
+| Strict development outcome | Reference | Role | Brier gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Trade vs Pool | .015718 | .015735 | −.000017 [−.000096, .000059] |
+| Trade vs Iroko Sequence | .015842 | .015735 | .000107 [−.000054, .000268] |
+| Trader identity vs Pool | .032795 | .032752 | .000042 [−.000082, .000168] |
+| Trader identity vs rotated teammates | .033457 | .032752 | .000705 [.000400, .001025] |
+
+The trade comparison with Pool remained uncertain with teams and event held out and with map held out. On the 449 realized trades, forced first choices matched 232 for Role, 231 for Pool, 220 for Iroko and 98 after rotating responder features among living teammates. The identity Brier includes no trade. Iroko’s previous comparison changed access to geometry along with supervision. It cannot isolate the value of naming the trader.
+
+### Giving the second fight a full five seconds
+
+[HLTV’s guide](https://www.hltv.org/news/38480/how-to-watch-counter-strike) describes a five-second trade window. We used that length to study a different question. If a death occurs by three seconds, follow the killer for five more seconds or to round end. Count only firearm kills between the killer and the remaining teammates of the first victim. Stop means a teammate kills the killer first. Repeat means the killer gets another kill first, even if traded later. Intervening fights can happen elsewhere.
+
+| First victim’s side | Neither, cases and side win rate | Stop | Repeat |
+| --- | ---: | ---: | ---: |
+| T | 1,696 · 18.9% | 533 · 48.4% | 384 · 11.2% |
+| CT | 1,303 · 34.5% | 326 · 64.4% | 168 · 25.0% |
+
+The other 20,558 pauses had no death in three seconds. Five deaths without a known live opposing killer count under neither. These are observed associations. Position, numbers and equipment also influence the opportunity to answer.
+
+Chain integrates over which teammate exchanges gun damage with the killer first and in which direction. Direct learns that same auxiliary task but predicts the continuation separately. Seven-way Brier was .231414 vs .231318 for Direct [−.000239, .000045 gain]. Team and map refits also favored Direct slightly. Removing responder features worsened Chain to .234307. Rotating them gave .233216, with 49/61 series worse. The first damage partner and direction matched 398 of 1,669 actual encounters versus 201 with rotated features. Removing estimated listener cues improved continuation Brier by .000089. Removing projected movement or reversing it gave uncertain changes. The rotation test changes multiple features together.
+
+### How much carries through to the winner?
+
+[Conditional round probabilities](development/jarrahvalue.csv) averaged over Iroko’s seven branches improved a matched logistic model using clock, resources, site and optical pressure from .181660 to .181144 [.000266, .000772 gain]. Just identifying the victim’s side captured .000438. Adding the remaining detail gained .000078 [−.000021, .000182]. Transferring the log-odds adjustment to the selected Sumac Average hurt by .000138, with uncertainty spanning zero.
+
+For the longer follow-up, Chain improved a simpler roster model from .180025 to .179386. Gains were .000510 under team and event exclusion and .000575 under map exclusion. The earlier three-second forecast with the same roster design reached .179376. Sumac Average remains ahead at .152308. Most of the useful winner signal comes from anticipating the first loss.
+
+### What did the player react to?
+
+In the [smoke study](development/jarrahcue.csv), 120 of 432 silent players facing a smoke-screened opponent who had recently fired shot within a second. Of those, 95 aimed within ten degrees of the opponent’s pause position. Only 19 crossed into that range after the pause. Forty-two dealt damage to the named opponent within a second. Across 3,274 silent player observations, adding source gunfire and aim changed shot Brier from .116885 to .116432 [−.000332, .001287 gain]. Hearing, tracer visibility and intent are unknown.
+
+[Exact footstep cadence](development/jarrahview.csv) scored .036294 against .036270 for counts on 83,410 quiet player observations. An exploratory shared-step gain for kills weakened when the choice of reporting teammate changed. Keep the counts baseline.
+
+Run jarrahvalue16, jarrahnet16 and jarrahrace16 after Iroko, then jarrahscore16 and jarrahdeck16. Jarrahbank builds the common GPU features. Run jarrahview16 separately. For jarrahcue16 use arguments 0, 1, 2 and repair in separate sequential calls to prepare local event poses, then run without arguments. All comparisons use development data. Strict excludes both teams, event and map. Map-only may share series. Intervals resample series at fixed predictions. Secondary analyses overlap. Both reserves remain closed.

@@ -1961,3 +1961,21 @@ Of 168 correct trade calls, 126 came at least a second before the return kill. O
 ### Player review using friendly information
 
 After an estimated footstep, check your spacing and whether a teammate could cover your next move. In the [friendly-only test](development/irokoview.csv), first calls at 25% covered 202 of 1,758 eligible rounds. There were 78 timely exchanges and 124 misses, with a mean forecast of 30.4% and an observed rate of 38.6%. On hits the median lead was 2.48 s to damage and 2.09 s to activity. The exercise assumes shared teammate information. Actual hearing, communication and the benefit of changing position are unknown.
+
+## Jarrah · Watch the second angle
+
+[Open the spectator replay](../../outputs/chimera16/dueldesk_local/jarrah.html). Watch the players outside the rings. Which teammate could engage the first killer? Reveal the action and compare the first player exchanging damage with the one who finished the fight. Both teams are visible, including opponents who might be unseen. Keep this view for spectator review.
+
+The [four lists](development/jarrahdeck.csv) overlap and take the first qualifying pause per round from 1,811 rounds. Lead is measured on hits. A named contact must match both the player and the damage direction.
+
+| Call | Hits / calls | Misses | Predicted / observed | Median to first death | Median to target |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Killer stopped ≥20% | 186 / 635 | 449 | 27.8% / 29.3% | .55 s | 1.95 s |
+| Killer repeats ≥15% | 116 / 467 | 351 | 21.4% / 24.8% | .48 s | 2.13 s |
+| Teammate deals first damage ≥12% | 89 / 510 | 421 | 18.9% / 17.5% | .33 s | 1.19 s |
+| Teammate takes first damage ≥10% | 66 / 412 | 346 | 15.7% / 16.0% | .27 s | 1.37 s |
+
+- NAVI–Spirit, Ancient round 23 at 50 s. T4 took CT5 at +1.05 s. CT3 landed the first answering damage at +2.11 s. CT4 finished T4 at +2.47 s. CT won.
+- PARIVISION–Vitality, Inferno round 22 at 85 s. Despite a 60.8% stop forecast, T2 took three kills before CT2 answered at +4.28 s. Even a trade inside five seconds can come too late to prevent two more losses.
+
+For friendly-only review, check who could support your next move after a shared footstep estimate. At 20%, partner alerts matched 49 of 203 timely damage exchanges, with 154 misses. The model predicted 24.2% against 24.1% observed. Median lead on hits was three seconds. These are prompts for reviewing spacing. A shared estimate cannot establish that either teammate heard anything.
