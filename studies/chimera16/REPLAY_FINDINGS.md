@@ -799,3 +799,40 @@ The independent physical displacement check showed a much smaller difference. Am
 [Integrating movement outcomes](development/startvalue.csv) gave full benchmark Brier .148546 on held maps and .146941 on held teams, gains of .000079 and .000100 whose series intervals both cross zero. Feeding raw route summaries directly into the win update hurt both. [The same-clock audit](development/startaudit.csv) isolates the transfer gap. Under identical strict exclusions the movement improvement was .01664 on core and .01530 on additional series. Win Brier improved by .000387 on core preplants and worsened by .000230 on additional preplants. Keep the earlier half-step blend. The next question is whether the movement opens a damaging angle or leaves someone exposed. Validation and independent confirmation remain closed.
 
 After the stage studies run startgrid16.py, startfocus16.py, startpair16.py, startlane16.py, startatlas16.py, startmove16.py, startwave16.py, startvalue16.py, startaudit16.py and startcall16.py. The two companion scripts are startcue16.py and startcover16.py. [Review the pairs](REPLAY_COACH.md#paired-starts).
+
+## Who will hit whom next?
+
+**The first-hit model improved preplant round forecasts in both development pools.** The strongest tactical result was predicting whether a fight would happen at all. Correctly assigning the potential shooter and target helped as well. There is still limited evidence that the exact identities matter for round wins beyond the first damaging side.
+
+### Forecasting all 50 directions
+
+[Every preplant snapshot](development/edgeboard.csv) has up to 25 living opposing pairs, each with two possible first shooters. A separate outcome covers no opposing firearm damage in the next three seconds. There were 5,385 first hits among 24,968 snapshots, including 82 first ticks with multiple links. Split the unit score target across tied links. Each strict refit removes both test teams, the tournament and map. The comparisons below use equal snapshots and resample whole tournaments at fixed predictions.
+
+1. [Will there be a hit?](development/edgehazard.csv) Starting with positions, aim, equipment and sampled visibility gave .10269 binary Brier. Projecting movement gave .09519. Recent activity and estimated cues brought it to .09454. Testing possible side steps of 64 and 144 units gave .09251. Splitting the hazard at one second hurt accuracy.
+2. [Which pair?](development/edgepick.csv) Rank living pairs conditional on a hit. Projecting movement improved pair Brier from .53004 to .49948. Side steps improved it to .49260. On 3,160 damage clocks with no clear static line between any opponents, the extra gain was .00807 [.00576, .01040].
+3. [Which direction?](development/edgeaim.csv) On the 5,303 untied first hits, given the correct pair, the model named the shooter 67.3% of the time. Correct equipment assignment beat using another living teammate's by .00674 Brier. Side-step information alone added little once the pair was specified.
+
+[The full 51-outcome forecast](development/edgejoint.csv) improved from .26888 to .26548 with lateral tests. The gain was .00340 [.00270, .00417], positive on 54/61 series and 25/27 events. Holding pair ranking and direction at the motion baseline still captured most of the gain. Correct identities and direction contributed another .00062 [.00031, .00094]. The full model also beat longitudinal steps, a one-second-old lateral axis and permuting opportunity assignments among living opponents. When reduced to first side or no hit, it beat fitting direction from pooled team features by .00116 [.00050, .00172].
+
+### The round forecast
+
+[Average across all possible first hits](development/edgevalue.csv) using the shooter and recipient's cutoff HP, gear, C4 status and manpower. Only training sees which event occurred. Against the state and travel fit on strict preplants, win Brier fell from .169739 to .169314. The gain was .000414 on core series and .000429 on additional series. Compared with conditioning only on side using the same probabilities, the gain of .000139 had an event interval of −.000017 to .000279. Against a direct win fit with the pooled exposure features, the difference was also inconclusive.
+
+[Full benchmark updates](development/edgeblend.csv) add half of each held log-odds change to the frozen benchmark, leaving terminal and postplant forecasts fixed. Movement refers to the five-second group approach model.
+
+| Development comparison | Held maps | Held teams |
+|---|---:|---:|
+| Frozen benchmark | .148626 | .147041 |
+| First damage | .148513 | .146974 |
+| Movement | .148546 | .146941 |
+| Both updates | .148432 | .146872 |
+
+The combined gains were .000194 [.000024, .000377] on maps and .000168 [.000022, .000338] on teams under pointwise series resampling. A shared series sign check across the six benchmark comparisons gave adjusted probabilities .159 and .185. This check omits earlier searches. On strict additional preplants adding movement actually worsened the first-damage update by .000082. Keep the combined update as a research candidate. The frozen reference stays in place. Validation and independent confirmation remain closed.
+
+### Limits and controls
+
+- [Facing after an opponent fires](development/edgeturn.csv) improved five-outcome contact Brier by .00993 over earlier context on 13,601 listener observations. The measured half-second turn added only .00010 [−.00013, .00032] after accounting for both current headings. The demos establish a shot and body orientation. They cannot establish hearing.
+- [Crossfire](development/edgecross.csv) was uncommon under a strict same-position, wide-angle definition. Single lateral exposure helped forecast incoming injury and first death. Requiring multiple angles added no reliable gain. A potential line can exist without a shot.
+- [Projecting travel to a site](development/edgepath.csv) helped the preceding destination study but worsened incoming-damage forecasts over continued motion and short turns. Matching route agreement against a motion model trained for one-second lead produced 49 versus 40 early correct calls in 451 comparisons. Both event and series intervals included zero.
+
+After the start studies run edgeboard16.py, edgepick16.py, edgehazard16.py, edgeaim16.py, edgejoint16.py, edgevalue16.py, edgeblend16.py and edgecall16.py. The companion scripts are edgeturn16.py, edgecross16.py and edgepath16.py. [Review a predicted fight](REPLAY_COACH.md#first-firearm-hit).

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First contact · Chimera 16</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b23;color:#f5f1e6;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(100%,940px);margin:auto;padding:clamp(12px,3vw,28px)}
+nav,header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}nav{padding:12px 0;border-bottom:1px solid #374e5a}
+select,button{background:#1d3343;border:1px solid #4b6574;border-radius:6px;font:inherit;padding:.4rem .7rem;cursor:pointer;color:inherit}button:hover{border-color:#abdacc}
+button:focus-visible,select:focus-visible{outline:2px solid #efbe82}header,footer{margin:20px 0}
+small,label,p{color:#b9cad3;font-size:14px}h1{font-size:clamp(21px,3.8vw,34px);margin:0}#question{font-size:1.25em;margin:.55rem 0}
+#estimate{color:#a0e7c5}#bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:.9rem}#bar span:nth-child(1){background:#efb875}#bar span:nth-child(2){background:#7dc8fa}#bar span:nth-child(3){background:#91a6b5}#bar span:nth-child(4){background:#364a55}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{background:#192934;border-radius:10px;border:1px solid #354e5d;padding:.9rem}h2{font-size:1.06rem;margin:0;color:#ffca83}article+article h2{color:#95d4ff}
+dl{margin:.6rem 0}dl>div{display:flex;justify-content:space-between;font-size:.93em;border-top:1px solid #364751;padding:5px 0}dd{margin-left:5px;color:#a0e7c5}
+#reveal{background:#a0e7c5;color:#102623;font-weight:650}#result{flex:1;min-width:190px}#count{min-width:66px;text-align:center}
+@media(max-width:720px){section{grid-template-columns:1fr}article{padding:.65rem}nav{font-size:14px}.row{gap:6px}}
+</style>
+<main>
+<nav><small>CHIMERA 16 / OFFLINE SPECTATOR</small><div class="row"><select id="mode" aria-label="Opportunity"><option value="0">All calls</option><option value="1">Quiet and blocked</option></select><button id="prev" aria-label="Previous">←</button><span id="count"></span><button id="next" aria-label="Next">→</button></div></nav>
+<header><div><small id="meta"></small><h1 id="match"></h1></div><label><input type="checkbox" id="miss"> Show wrong pairs only</label></header>
+<div id="question"></div><div id="estimate"></div>
+<div id="bar" aria-hidden="true"></div><p id="mass"></p>
+<section id="actors"></section>
+<footer><button id="reveal">Reveal first hit</button><div id="result" aria-live="polite"></div></footer>
+<p>Only firearm damage to an opponent counts. The clock starts at the cutoff and ends after three seconds or when the round ends. The first pair with the highest probability at or above 25% is selected once per round. The two directions below the matchup sum to its probability.</p>
+<p>Quiet and blocked means no living shooter in the model fired during the latest half second and no opposing pair had a sampled clear line. A lateral test shifts the observer 64 or 144 units while others stay fixed. It does not check whether a player would choose or complete the move.</p>
+<p>Review each player's own view and comms before drawing conclusions. Angles and step radii are estimates. The spectator can use positions that a player may never have known.</p>
+</main>
+<script>
+const [cases,answers]=__EDGES__,el=id=>document.getElementById(id),pct=v=>(v*100).toFixed(1)+'%',slot=j=>(j<5?'T':'CT')+(j%5+1);
+let list=[],at=0;
+function render(){
+ const c=cases[list[at]];
+ el('result').textContent='';
+ el('count').textContent=(at+1)+' / '+list.length;
+ el('meta').textContent=c.map+' · Round '+c.rnd+' · '+c.sec+'s after freeze';
+ el('match').textContent=c.match;
+ el('question').textContent='Will '+c.actors.map(x=>slot(x.slot)).join(' and ')+' be the first pair involved in firearm damage?';
+ el('estimate').textContent=pct(c.forecast)+' for this pair · '+pct(c.base)+' before the lateral test';
+ const mass=[...c.actors.map(v=>v.mass),1-c.blank-c.forecast,c.blank];
+ el('bar').innerHTML=mass.map(v=>'<span style="width:'+100*v+'%"></span>').join('');
+ el('mass').textContent='Other pairs '+pct(mass[2])+' · No hit '+pct(c.blank)+' · T round forecast '+pct(c.win);
+ el('actors').innerHTML=c.actors.map(p=>{
+ const tags=[['Estimated view now',p.sight],['Clear line now',p.line],['Line with continued motion',p.move],['Line after a lateral step',p.side],['Opponent step in range',p.step],['Opponent fired recently',p.shot]];
+ return '<article><h2>'+slot(p.slot)+' deals the first hit · '+pct(p.mass)+'</h2><p>'+p.hp+' HP · '+p.speed+' units in 0.5s · '+(p.ready?'Gun appears ready':'Readiness uncertain')+'</p><dl>'+tags.map(([tag,v])=>'<div><dt>'+tag+'</dt><dd>'+(v?'Yes':'No')+'</dd></div>').join('')+'</dl></article>';
+ }).join('');
+}
+function reset(){list=cases.map((c,i)=>i).filter(i=>cases[i].mode===+el('mode').value&&(!el('miss').checked||!answers[i].hit));at=0;render()}
+el('mode').onchange=el('miss').onchange=reset;
+el('prev').onclick=()=>{at=(at+list.length-1)%list.length;render()};
+el('next').onclick=()=>{at=(at+1)%list.length;render()};
+el('reveal').onclick=()=>{
+ const a=answers[list[at]];
+ const answer=a.a.length?a.a.map((v,i)=>slot(v)+' hit '+slot(a.b[i])).join(' and ')+' at '+(a.tick/64).toFixed(2)+'s. ':'No firearm hit in the interval. ';
+ el('result').textContent=answer+(a.won?'T':'CT')+' won the round.';
+};
+reset()
+</script>
+</html>

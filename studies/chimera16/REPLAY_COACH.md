@@ -994,3 +994,15 @@ Open the [local paired replay drill](../../outputs/chimera16/dueldesk_local/pair
 - **Monte vs paiN, Dust2 round 3, 20 seconds.** Choose **Show misses only**. T1 and T4 missed the two-second cutoff despite 82% pair odds. Adding route options cut the T group estimate for the left site from 55% to 26%. CT2, CT3 and CT4 approached and CT won.
 
 At a 50% group threshold the new route model caught 565 of 870 T calls, versus 479 of 775 previously. Two players were already advancing in 834 of the new calls. Restricting selection to earlier clocks yielded 50 hits in 95 calls at a mean 64.3% prediction. Avoid declaring a planned execute.
+
+### First firearm hit
+
+In the [spectator matchup viewer](../../outputs/chimera16/dueldesk_local/matchup.html), compare the pair's chances with and without a lateral check. Read each direction separately. A likely fight can still be a toss-up between shooters. Use **Quiet and blocked** to review an encounter before any sampled clear line, with no living player's gun discharge in the latest half second. Check what each player actually saw or heard on their own recording. Keep opponent positions and model odds in spectator review.
+
+[First calls at 25%](development/edgecall.csv) covered 1,677 of 1,811 rounds. The pair was right 899 times against a 51.9% mean forecast, and the direction was also right 622 times. There were 357 other pairs and 421 intervals without a hit. Median lead on correct pairs was 0.45 seconds. Only 198 correct calls gave at least a second.
+
+The quiet and blocked filter selected 943 of 1,808 eligible rounds. It had 421 correct pairs, 44.6% observed against 44.4% forecast. Of the 522 misses, 351 had no firearm hit and 171 had a different pair. Median lead on correct pairs rose to 0.92 seconds. There were 188 correct calls at least one second early and 50 at least two seconds early.
+
+- **FURIA vs Vitality, Inferno round 12, 105 seconds after freeze.** Both lateral projections opened a line. Continuing current movement gave neither one. CT2 hit T3 after 1.31 seconds. CT won.
+- **FaZe vs MOUZ, Nuke round 5, 95 seconds.** With the filter on, choose **Show wrong pairs only**. The model gave T4 and CT4 a 91.4% chance of the first hit. No firearm damage occurred in the interval. T won.
+- **FURIA vs Vitality, Overpass round 7, 50 seconds.** The model gave the pair 99% and favored CT4 as shooter. T1 hit CT4 two ticks later. This was already an active fight and offered little useful warning.
