@@ -2082,3 +2082,24 @@ The blend underestimates delayed deaths on its first calls. In a [matched compar
 - Aurora–PARIVISION, Dust2 round 3 at 50 s. The 61.2% T4 death forecast misses. T4 neither fires nor exchanges gun damage for three seconds. T5 kills CT2 instead.
 
 For player review, ask what cover the player and nearby teammates could use from their own information. In the separate friendly-only test, the personal model made 191 first calls at 25% after recent possible step cues. It caught 71 qualifying exchanges, with 120 misses including 42 that started too early. The evidence is insufficient for a live instruction to move based on a step alone.
+
+## Pecan · Before the first shot
+
+[Open the offline spectator replay](../../outputs/chimera16/dueldesk_local/pecan.html). Follow the diamond through the last four sightline samples. The other ring marks a possible opponent. Every call needs a full second without a personal shot, opposing gun damage either way or death. The event must then happen in the next four seconds.
+
+[First calls](development/pecandeck.csv) cover 1,811 eligible development rounds. Lists overlap. Both lead columns are medians among hits. Activity means the earliest personal shot, gun damage or death.
+
+| Call | Hits / calls | Misses | Forecast / observed | To activity | To event |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Death ≥25% | 320 / 987 | 667 | 29.7% / 32.4% | 2.12 s | 2.79 s |
+| Direct death ≥25% | 296 / 898 | 602 | 29.9% / 33.0% | 2.13 s | 2.72 s |
+| Death after possible steps without an incoming line ≥20% | 286 / 1,000 | 714 | 25.7% / 28.6% | 2.01 s | 2.87 s |
+| Gun damage ≥40% | 667 / 1,310 | 643 | 46.6% / 50.9% | 2.22 s | 2.39 s |
+| Takes damage first ≥25% | 267 / 882 | 615 | 29.2% / 30.3% | 2.31 s | 2.52 s |
+| Deals first and survives ≥20% | 168 / 673 | 505 | 23.0% / 25.0% | 2.37 s | 2.59 s |
+
+- Natus Vincere–Spirit, Dust2 round 14 at 90 s. T5 takes damage at +4.09 s and falls at +4.44 s. The possible step cue does not establish hearing.
+- FURIA–Vitality, Overpass round 14 at 70 s. T2 dies at +3.61 s but fires at +0.98 s. The 51.9% call misses the warning requirement.
+- Spirit–Vitality, Mirage round 23 at 95 s. CT5 deals first at +1.14 s and gets two kills, then dies at +3.88 s. T win despite the exchange.
+
+For 172 of the 320 correct death calls, even the first personal activity was at least two seconds away. The selected player's side won just 29 of those 320 rounds. Those calls can select already disadvantaged players. For private review, pause before the first shot and ask which teammate could cover the move from the information available then. Keep opposing positions and spectator predictions out of player advice.

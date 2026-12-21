@@ -2789,3 +2789,39 @@ The [Counter-Strike action valuation paper](https://arxiv.org/pdf/2011.01324) di
 - The [friendly-only test](development/osierview.csv) covered 83,410 quiet full-health 5v5 player pauses. On 1,646 with a fresh estimated footstep, adding teammate angle coverage improved the chance-of-contact score by only .000060 [−.000008, .000128]. The outcome requires gun damage after a second without earlier personal firing, gun damage, killing or death. The test uses static map geometry and friendly state.
 
 Run osierbank16 after Nyssa and Estuary, then osiernet16, osierscore16, osierprice16, osierpolicy16 and osierdeck16. The blend uses Wake Site Readout. The viewer uses Kauri exchange probabilities for the opposing ring. Run osiercue16 after Nyssa Cue, osierview16 and osiervalue16 separately. Both reserves remained closed.
+
+## Pecan · Can we name the player before their first shot?
+
+**Nearby firing angles changed which player the model picked.** At the first pause either forecast reached 25%, adding possible openings to the same player model found 340 qualifying deaths vs 316 in 1,057 rounds. On the 150 disagreements the score was 54 vs 30. [Matched calls](development/pecanpolicy.csv) improved by 2.27 percentage points overall [1.04, 3.52].
+
+### A second without personal contact
+
+The [GPU model](pecannet16.py) uses 50 directed opposing pairs. Each player pools the strongest opponent signal in each learned channel and shares a summary with teammates. The first second has four possible outcomes in priority order — death, opposing gun damage either way, a shot or none. The last means quiet for this target. A nearby grenade, another player shooting or footsteps can still occur. For each surviving branch, predict the first gun damage direction across ticks 65–320 and whether the player survives through five seconds. Ties count as dealing first. Training also covers kills, trades, deaths and round results. At the pause every branch is unknown.
+
+The primary event is a quiet second followed by death by five seconds. It occurred 6,218 times. Score all 24,968 development clocks equally, averaging over living players within each. Earlier activity and early endings without the event count as negatives. Compare the joint forecast to a direct binary head in the same network. [Brier results](development/pecanscore.csv) use three seeds.
+
+| Held out | Direct | Sequence | Gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Both teams, event and map | .029541 | .029414 | .000127 [.000091, .000164] |
+| Both teams and event | .029430 | .029334 | .000096 [.000053, .000138] |
+| Map | .029512 | .029345 | .000167 [.000124, .000213] |
+
+The strict gain was positive in 49 of 61 series. Starting with delayed death and then estimating whether the first second was quiet scored .029463. However, at common first calls the direct head got 338 correct vs 335 for Sequence. The improvement in average probability error did not establish better player selection against that head. Map folds can share series. All intervals condition on fitted forecasts and exclude model search. Both reserves remain closed.
+
+### What makes an angle dangerous?
+
+- Removing the Umber and Vale openings raised strict Brier to .029853. Removing the extra site routes alone gave .029415. For gun damage in either direction after the quiet second, removing openings raised .061852 to .063599. Reassigning opponents within each opener's set of opportunities gave .062458. The identity of the opponent matters here.
+- Follow-up refits with just the three opening fractions for the extra angle inputs scored .029613. Accounting for smoke gave .029519. Adding proximity and ready aim gave .029424. Replacing the helper's readiness and aim with another teammate's produced .029410 in the full model. This provides little evidence for precise helper attribution. Removing the tactical and round auxiliary losses gave .029482.
+- Reversing the main motion projections gave .029463. Removing estimated listener cues gave .029402 and assigning them to teammates gave .029417. Other firing and movement inputs remain. These results do not establish a benefit from knowing who might have heard a sound.
+- In a [separate test](development/pecancue.csv) 14,546 hidden recipients had at least two opponents within 800 units. Predict who deals the first incoming gun damage at 64–192 ticks, with early, tied, distant and absent hits in a sixth class. Probing both players' possible paths improved strict summed Brier from .137648 to .136761. Equal direction weights scored .136396. The evidence favors exploring possible openings, with little support for extrapolating the current heading. Only 76 of 334 first calls at 25% identified the right attacker in time.
+- The [friendly information study](development/pecanview.csv) covered 83,410 quiet, full-health player observations in 5v5. Adding personal smoke estimates to teammate reports improved gun damage Brier from .036207 to .036149. Estimated immersion accounted for most of the signal. At the same pause, 28 of 190 immersed players and 27 matched teammates outside smoke had a qualifying exchange. Nearby players may share the danger. This test starts at tick 64 and excludes other early activity as detailed in [the protocol](pecanview16.py).
+
+### What changes the winner forecast?
+
+Delayed death regardless of activity reached .035396 vs .035578 for the prior Wake and Osier blend. Imposing Osier's seven team outcomes on Pecan worsened this to .035580. Overall five-second mortality still favored the earlier blend slightly, .038325 vs .038381.
+
+The [win test](development/pecanprice.csv) estimates who will deal or take first damage after the quiet second and survive. Average over possible casualty counts, approximating contacts by their conditional means. Strict Brier edged from .179232 to .179181 [.000005, .000101 gain]. Rotating contact rates among teammates scored .179176. Team and map refit intervals included zero. Applying the change to Sumac yielded .152309 vs .152308. Keep Sumac unchanged.
+
+[Early pair history](development/pecanvalue.csv) also failed to improve Sumac, scoring .152324. When both opponents returned close to their earlier ten-second positions, 43 of 473 pairs exchanged damage again. Matching on demo, lag and current and earlier geometry risk left 291 comparisons. Both the previously connected pairs and controls had 13 exchanges each.
+
+Run pecanbank16 after Osier, Wake Route, Umber and Vale. Run pecannet16 normally then with `--detail`, then pecanscore16, pecanprice16, pecanpolicy16 and pecandeck16. The desk also uses Kauri. Run pecancue16, pecanview16 and pecanvalue16 separately. All estimates are exploratory.
