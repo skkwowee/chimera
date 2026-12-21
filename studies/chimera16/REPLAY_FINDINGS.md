@@ -899,3 +899,22 @@ When one side scored both kills it won 548/604 times with two shooters and 385/4
 [Ranking all 200 possible sets of two duels](development/cascadepick.csv) identified both pairs on 403/1,083 actual four-player events, versus 375 for projected geometry and 399 for the product of first-hit pair probabilities. The learned ranking lost to that last control on first alerts. See the [two-fight review](REPLAY_COACH.md#two-fights-in-five-seconds).
 
 All tests used development data. Strict refits excluded both teams, tournament and map. Intervals hold fitted forecasts fixed and are exploratory after repeated testing. Run cascadegrid16.py, cascadefit16.py and cascadevalue16.py after the cost studies. Run cascadepath16.py before cascadedirect16.py, cascadepick16.py and cascadecall16.py. The opening-kill studies cascadehelp16.py and cascadesound16.py use the earlier exact-tick caches.
+
+## Forecasting the first two gun kills
+
+**The largest tactical gain came from predicting the side that gets a lone kill.** On 24,968 preplant clocks, the five-class T kill difference for the first two opposing firearm kills within five seconds scored .28827 versus .29380 with a [direct eleven-state softmax](development/volleydirect.csv). The gain was .00553 [95% event interval .00459, .00664]. It persisted on held teams, held maps and extra series. Both methods use cutoff geometry, with different representations. This outcome excludes later and non-firearm deaths.
+
+[Averaging all six replacement orders](development/volleyshare.csv) attributed .00295 to who got the lone kill, .00140 to how two kills divided between sides and .00117 to the count. These are contributions to predictive accuracy. They do not measure causal effects.
+
+The [labels](development/volleygrid.csv) include 18,582 clocks with no qualifying kill, 4,078 with one and 2,308 with at least two. Seven first ties share mass over possible orders. Three ties for the second spot use stable victim order with a separate sensitivity excluding ties.
+
+- [First kill](development/volleyfirst.csv) forecasts combine occurrence, pair and direction. Given the pair, correctly assigned loadout and support scored .20274 against .20584 with reassignment.
+- [Another kill](development/volleyfollow.csv) depends on which links remain after losing that player. Before the first kill is known, Brier fell from .05734 with pooled exposure to .05648.
+- [Second shooter and target](development/volleyorder.csv) improved from .82693 reusing the first-kill ranking to .80589 with role and cross-pair geometry, given the first link and two kills. After [integrating all 2,051 possibilities](development/volleyjoint.csv), that advantage disappeared for kill difference. The reused ranking scored .28814 against .28827.
+- [Round-win Brier](development/volleyvalue.csv) with named casualties was .169038 versus .169039 for the previous wider exchange model, gain interval [−.000242, .000218]. The complete benchmark scored .148525 on held maps and .146984 on held teams. Keep the frozen model.
+
+[Modeling the time of the first death](development/volleypath.csv) also improved calibration. On the previous 895 calls above 50% for two kills, the mean estimate fell from 71.6% to 66.3% against 66.1% observed. Distant fights remain difficult to calibrate.
+
+At the opening kill, [four possible movement directions](development/volleyrace.csv) reduced nine-player next-casualty Brier from .53265 to .52683. Only .00030 of that gain came from identifying the losing side, with uncertainty spanning zero. [Projecting current motion](development/volleyreact.csv) improved prediction of the first teammate exchanging damage with the killer from .31432 to .30325 across 1,776 openings. Demo cues cannot establish what a player heard.
+
+Development only. Strict fits excluded both teams, event and map. Bootstrap intervals hold fitted predictions fixed. Run volleygrid16.py, volleyfirst16.py, volleyfollow16.py, volleyorder16.py, volleyjoint16.py, volleydirect16.py, volleyshare16.py and volleyvalue16.py after the cascade studies. Run volleypath16.py before volleycall16.py. The opening studies are volleyreact16.py and volleyrace16.py. [Review the alerts](REPLAY_COACH.md#two-kills-for-one-side).

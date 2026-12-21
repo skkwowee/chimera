@@ -1028,3 +1028,12 @@ Open the [two-fight spectator viewer](../../outputs/chimera16/dueldesk_local/two
 - **FaZe vs MOUZ, Nuke round 5, 15 seconds.** The third card named both pairs correctly. CT5 killed T2 after 0.05 seconds and T1 killed CT3 after 0.34. CT won. This makes a useful replay pause, with little time for advice.
 
 [After the first kill](development/cascadesound.csv), a separate movement forecast correctly named the next teammate to exchange damage with the killer on 249 of 451 calls at 20%. Only 68 gave half a second of lead and 20 gave a full second. Inspect whether the teammate was already moving toward an opening when the kill happened.
+
+### Two kills for one side
+
+In the [spectator viewer](../../outputs/chimera16/dueldesk_local/volley.html), call the side before naming individuals. Check the player's own recording for when support became available. Keep the opponent positions and spectator forecasts out of player advice.
+
+[At the first 20% call](development/volleycall.csv), 226 of 714 calls in 1,811 rounds got the side right, with 488 misses. Forecast 29.0%, observed 31.7%. Only 54 named both kills in order and 80 correct side calls came at least one second early. The early drill at 10% got 115 of 792 right with a full second of lead, 14.5% against 14.7% predicted.
+
+- **MOUZ vs Spirit, Dust2 round 15, 85 seconds.** CT3 killed T4 and then T3. The top forecast had CT4 making the second kill. The side was right.
+- **Falcons vs Spirit, Mirage round 5, 30 seconds.** The first early card got both CT5 kills right but missed the required lead by one tick. The first kill came at 63/64 seconds.
