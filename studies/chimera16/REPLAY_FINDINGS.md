@@ -1805,3 +1805,30 @@ After North, run northnet16.py --model quiet across the four splits. Run oakgrid
 The simpler correction that switched implausible changes to straight-line motion made site prediction slightly worse (.202242 versus .201823 retaining the raw rates). Preserve the graph measurement alongside physical features. Route changes can reflect a one-way ledge. Neither timing nor the outcome establishes why anyone moved.
 
 After Oak run pineearly16.py with --part 0 through 3 separately, then without arguments. Run pinegrid16.py, pinenet16.py, pinehand16.py, pineprice16.py and pinescore16.py. Run pineroute16.py separately and pineview16.py before pinedeck16.py. Three seeds per GPU refit. These overlapping development panels were used for exploration. Intervals hold forecasts fixed. Both reserves remain closed.
+
+## Quay · What can we predict before the C4 comes out?
+
+**Separate preparation from progress.** In [Pine refits](development/quayhand.csv), removing C4 selection cost .004446 in five-second site Brier. Removing recent pickup cost only .000016. At 8 Hz we checked HP, C4 selection and zone against the earlier samples and FIRE and USE against the button mask. A live player with C4 selected inside a zone holding either button counted as active. Of 897 five-second completions, [625 already had that signal](development/quaygrid.csv) at the pause. That is 69.7%. The remaining 24,304 pauses contained 272 completions.
+
+Two consecutive future samples captured all 272 and flagged 1,033 inactive pauses in total. A gap requires two subsequent missing samples while alive and 32 ticks clear of a plant or round end after the last active sample. There were 116 such gaps in 106 rounds. A teammate or the same player planted within ten seconds of the pause in 33 cases. These are sampled inputs. We cannot verify an attempted plant, an abort or a deliberate fake.
+
+**All ten players.** Keep Pine's raw navigation features. Add motion toward the site, height, obstacles and personal equipment, zone and input history. Train the five-second joint distribution of first kill side, shooter survival and site state with player targets for proximity, death, sustained input and a gap. [Review weights](development/quayscore.csv) equalize series, rounds and pauses. Lower Brier is better. Intervals are paired 95% series resamples of fixed forecasts.
+
+| Five-second site state | Pauses | Pine | Quay | Gain interval |
+|---|---:|---:|---:|---:|
+| Strict | 24,964 | .202242 | .198694 | .002451 to .004744 |
+| Strict, nobody holding FIRE or USE with C4 selected in zone | 24,300 | .206576 | .203153 | .002240 to .004705 |
+| Strict, C4 unselected | 23,813 | .203398 | .200549 | .001727 to .004067 |
+| Map refit | 10,700 | .210160 | .207034 | .000949 to .005082 |
+| Team refit | 10,700 | .204875 | .200875 | .002520 to .005469 |
+| Extra | 14,264 | .200902 | .198384 | .001000 to .003832 |
+
+Quay improved 46 of 61 strict series. Giving geometry to a different teammate cost .001417, delaying it one second cost .000704 and removing it cost .001054. Swapping personal histories cost .001000. Removing button channels alone cost an uncertain .000343. Restoring opener and trade auxiliaries cost an uncertain .000271. Even the sustained input target scored better without the added input history. With C4 unselected, the gain for predicting a completed plant alone was uncertain (.000198, interval −.000009 to .000408). Most evidence concerns broader site pressure.
+
+[Individual movement](development/quayroute.csv) confirms this pattern. Predict reaching 650 route units of the fixed site alive in continuing preplant play within the five-second forecast, scored at its endpoint. Among players starting farther away, physical geometry improved CT Brier from .034805 to .033677 over 86,443 examples and T from .035437 to .034902 over 93,766. Both beat displaced motion. The first CT score above the .60 threshold was overconfident, averaging .713 with 207 of 367 hits. Keep the target in spectator review.
+
+**Round outcome.** On the same inputs the joint model beat direct-only training on 15-second resolution (.192637 vs .194839). Its advantage over its own direct head was uncertain (.000259). Its standalone round-winner Brier worsened against Pine (.174548 vs .173343). Keep the [phase correction](development/quayearly.csv) for winner odds. After 30 seconds it applies half the difference between late-only and all-pause estimates of support around both sites. Its review gain over Pine wait was .000148, with little gain in the extra panel. Older poses and reassigned support gave similar results.
+
+Replacing Pine with Quay alongside Oak for resolution and keeping phase winner odds within feasible bounds improved 15-second resolution from .187672 to .187192 (44/61 series, gain .000245 to .000713). The combined winner change from .165287 to .165094 remains uncertain (−.000051 to .000445). No claim of a round-win breakthrough or causal effect.
+
+After Pine run quayread16.py with --part 0 through 3 separately, quaygrid16.py, quayroute16.py, quayhand16.py, quaynet16.py, quayearly16.py and quayscore16.py. Run quayview16.py before quaydeck16.py. Three seeds per GPU refit. All panels are overlapping development data. Selection uncertainty is excluded. Both reserves stay closed.

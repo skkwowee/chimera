@@ -1507,3 +1507,16 @@ The card separates two questions. How likely are you to get a kill in the next t
 * **MOUZ vs Vitality, Dust2 round 13 at 35s.** CT3 had an aligned teammate. A 37.7% incoming estimate missed. CT3 got a kill at +1.91s without taking gun damage. Check whether a return shot was possible from the ally's angle.
 * **Falcons vs MOUZ, Dust2 round 18 at 95s.** CT4 also had an aligned teammate, with the nearest ally only 228 units away. CT4 died at +4.34s. Look for the first moment their lines diverged.
 * **B8 vs MIBR, Ancient round 13 at 30s.** CT3 took gun damage at +2.59s, fired one tick later and died at +2.73s. Review the position before contact. The first hit left very little time to react.
+
+## Quay · Who can cover you before you draw the C4?
+
+Open the [local carrier replay](../../outputs/chimera16/dueldesk_local/quay.html). Pause outside the zone with C4 in inventory and a different item selected. Trace the nearest teammate's movement. If you switch now, who could respond to a shot? Check the actual angle in the demo. The trail omits walls and elevation. Anonymous step marks estimate possible exposure. They cannot tell us what the player heard. The card assumes friendly telemetry and withholds opponent locations.
+
+Each list takes its first qualifying pause per round. [Across 1,791 eligible rounds](development/quaydeck.csv), 254 crossed the 50% personal plant threshold. The original holder completed 157 timely plants with median lead 6.64s, against a mean forecast of 63.1% and observed 61.8% (55.3–68.3%). Of 97 misses, 13 still planted but had activity in the first second. The ten-second clock starts at the pause. An early shot, damage exchange, personal kill, death or plant fails the lead requirement. The [carrier tests](development/quayview.csv) found no clear extra benefit from individual step timing or matching the escort's activity to the right player. These are offline development prompts.
+
+* **NAVI vs PARIVISION, Inferno round 1 at 70s.** T4 fired at +1.33s and planted at +7.61s. Look for when the carrier was free to switch.
+* **Aurora vs The MongolZ, Inferno round 17 at 50s.** The 88.6% forecast missed. T3 fired at +1.67s and died at +3.94s. Was anyone close enough to take the next fight?
+* **G2 vs Spirit, Mirage round 6 at 35s.** T4 had a 63.1% estimate. Another player planted at +9.73s. Review the handoff separately from whether the team reached site.
+* **G2 vs MOUZ, Vertigo round 7 at 70s.** T4 fired after just .05s, planted at +5.22s and died at +5.36s. The forecast came too late to count. Rewind before evaluating cover.
+
+The other three lists overlap. Gun damage matched 227 of 558 alerts, firing 407 of 812 and death 112 of 328. Median lead on matches was about four seconds. Inspect misses before using any pattern in review.
