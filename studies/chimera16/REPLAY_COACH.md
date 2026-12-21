@@ -1587,3 +1587,21 @@ Open the [local paired replay](../../outputs/chimera16/dueldesk_local/tarn.html)
 - G2 vs Spirit, Nuke round 15 at 90 seconds. The gap shrank from 113 to 77 units. A 57% joint forecast missed. Only T3 was involved, took damage at +5.34 and died at +5.55. T won. The short gap alone says little about access to the same line.
 
 **Spectator only.** [Opening kill calls](development/umbercall.csv) reached 1,325/1,702 at the 50% threshold with median lead 1.22 seconds. Requiring the first kill to come after at least one second gave 871/1,586 at the 40% threshold, including 489 with at least two seconds of lead. Predicting a subsequent direct trade at the 5% threshold yielded only 118/1,275. Avoid announcing an imminent trade. In G2 vs Spirit on Nuke, round 10 tick 72007, smoke screened all 17 candidate rays and the nominated pair never exchanged damage within five seconds. In NAVI vs PARIVISION on Mirage, round 9 tick 75002, all 12 were screened yet the pair exchanged damage 47 ticks later. Keep those opposing positions off player cards.
+
+## Vale · What changes half a second after a teammate is hit?
+
+[Open the replay](../../outputs/chimera16/dueldesk_local/vale.html) after valeview16 and valedeck16. Scrub the last second, then advance half a second before revealing the outcome. The update shows your movement, turn and teammate status if you are still eligible. It assumes shared friendly information. Step marks estimate possible sounds. Neither hearing nor intent is known.
+
+[First calls per round](development/valedeck.csv) cover 1,784 eligible rounds. Look ahead three seconds or until round end. The observer had no gun discharge during the preceding half second. Each list can select a different teammate or injury.
+
+| Target | Hits / calls | Misses | Forecast | Observed | Median lead |
+|---|---:|---:|---:|---:|---:|
+| Fire before taking gun damage or dying | 674 / 1,075 | 401 | 64.1% | 62.7% | .42 s |
+| Same with half a second to act | 515 / 1,444 | 929 | 36.5% | 35.7% | 1.27 s |
+| Take gun damage before firing | 123 / 496 | 373 | 24.1% | 24.8% | .36 s |
+| Damage original attacker before being hit or dying | 306 / 1,375 | 1,069 | 22.3% | 22.3% | .67 s |
+
+[The half-second update](development/valeview.csv) improved predicting a first shot beyond current status and estimated sight by .000273 [.000066, .000479] across 26,418 eligible observations. The gain for damaging the attacker was concentrated after the ally died. With the ally still alive the change was inconclusive. Only 124 of 306 matching return-damage alerts involved damage before the ally died within the window or an ally surviving the window.
+
+- Falcons vs Vitality, Mirage round 14 at 68.50 seconds. T1 moved 115 units and turned 63° in half a second, fired at +.66 and hit the attacker at +.86. CT won.
+- G2 vs Vitality, Dust2 round 11 at 44.28 seconds. T4 died at +.30. T5 moved 91 units and turned only 4°. The firing estimate rose from 51% to 56%, yet T5 died without firing at +.67. Check which movement actually opened a line to help.
