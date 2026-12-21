@@ -2407,3 +2407,39 @@ The [GPU study](development/sumacscore.csv) considers all surviving allies toget
 - Direct roster win Brier was .143518. Averaging Solo and Flat win forecasts reached .143103 [.000067, .000761 gain]. The first eligible death per round showed .198463 versus .198330 with an interval spanning zero. Allowing direct learned player effects alongside conditional prices worsened strict performance to .144914. These helper-side forecasts cover different moments from the preplant spectator model.
 
 All comparisons are exploratory. Series intervals hold predictions fixed, refits overlap and large development searches informed the choices. Validation and independent confirmation remain closed. After Alder run sumacbuy16 and sumaccal16 before sumacblend16, sumacnet16 before sumacscore16 and sumacview16 before sumacdeck16.
+
+## Ebony · Which teammates reach the same fight?
+
+### The next quarter second matters for contact
+
+[Update each helper](development/ebonyview.csv) 16 ticks after the first pause. Keep ongoing rounds where the helper and the teammate’s killer are alive. Among 19,071 cases the helper has no shot in 40 ticks and no estimated sight at five samples eight ticks apart. Both fits predict the same remaining window ending two seconds after the death or at round end. Both first predict any gun damage dealt or taken and then whether it involves that killer.
+
+- Updating the inputs cut strict contact Brier from .052457 to .049135, a gain of .003322 [.002715, .003937] across 54 of 61 series with improvement. The updated direct model scored .049766. Extrapolating movement toward possible lines of sight improved on static geometry by .000491. Reversing velocity cost .000410 and substituting a teammate’s path cost .000412.
+- In the simpler movement model, adding possible gun reports gained .000980 [.000716, .001235]. Earlier gunfire and a different listener cost .000441 and .000582 respectively. Steps alone lost .000024 with an interval spanning zero. These are estimates from demo emissions and distances. They cannot establish what a player perceived.
+- In 514 pairs matched on initial state, helpers fired after the update in 23.2% of cases where another helper fired between checks versus 16.7% otherwise. The initial filter allows new sight during the update. Trade rates were 4.1% and 3.9%. Neither turning nor winning showed a clear difference. On the quiet cohort, updating roster and resources improved round Brier from .166686 to .165833. Adding the individual updates worsened it to .166319.
+
+### Predicting the entire group
+
+The [GPU experiment](development/ebonyscore.csv) starts at the original pause after 7,896 deaths. Assign mass to all 16 possible subsets of four helpers including nobody. Across each possible set, integrate first responder, timing, damage direction, trade and first helper survival to forecast the round. Only 289 deaths had multiple responders. Pair adds interactions between helpers to independent logits. Pulse uses separate contact estimates for firing and staying silent in place of the pair interactions.
+
+| Strict target | Baseline | Alternative | Brier gain with series interval |
+| --- | ---: | ---: | ---: |
+| Exact set, Product to Pair | .329774 | .327633 | .002142 [.001167, .003070] |
+| Exact set, Direct to Pulse | .327222 | .326492 | .000730 [−.000330, .001741] |
+| Exact set, independent to dependent at fixed individual rates | .326544 | .326057 | .000487 [.000044, .000883] |
+| Multiple helpers at fixed rates | .029800 | .029662 | .000138 [.000023, .000241] |
+| Round win at fixed rates | .143012 | .143006 | .000006 [−.000004, .000016] |
+
+Use iterative proportional fitting to impose identical Pulse probabilities for each helper on both joint distributions. Rotating the dependencies among living players before restoring these probabilities cost .000533 on the exact set, .000595 on teams and .000438 on maps. All three intervals excluded zero. For predicting multiple helpers the rotation was competitive. So was initializing from subset size alone on exact-set Brier. The dependence gain over independence was uncertain on strict log loss. Removing sound from Pulse cost .002576 on exact sets and swapping listeners cost .000818.
+
+Averaging individual probabilities with Cedar Fire and then restoring Pair dependence reached .323206 against .326959 for independent Fire. Averaging alone reached .323659. At the first call per round above or equal to 20% for multiple helpers, 110 of 329 involved multiple helpers. The most likely multiple-helper set matched exactly in 78 cases. Median time to the second contact on the 110 hits was .92 s. Only 27 exact calls preceded even the first contact by over half a second.
+
+### How much apparent progress can a large search produce?
+
+Keep Sumac Average as an exploratory reference. The [history audit](development/ebonybuy.csv) found an apparent .003802 improvement on strict equal-clock winner Brier after screening 3,564 histories on those outcomes. A separate rule selecting eight terms inside training folds worsened .152308 to .153600. Increasing to 32 or 128 terms also hurt. A fixed test using past damage between the nearest opponents lost .000192.
+
+In a mechanical retrospective search, flip the sign of winner residuals together within each series and repeat selection. In 925 of 1,000 draws, the search matched or exceeded the observed .003264 gain. An approximation to the earlier Sumac search did so in 668 draws out of 1,000. Neither recreates the manual choices. These frequencies measure sensitivity to selection and have no calibrated significance interpretation. Treat earlier history gains as provisional even where ordinary intervals look strong.
+
+[Turning toward an older friendly smoke](development/ebonycue.csv) gave a small adjustment from .144903 to .144773 on strict review. Ten-bin error fell from .01659 to .01613. The advantage over another player’s yaw or an earlier turn remained uncertain. Predicting the next kill or damage side showed no clear transfer. Multiple overlapping smokes can amplify a shift.
+
+All results use development data. Paired series intervals hold fitted predictions and choices fixed. Panels overlap. Both reserves remain closed. After Sumac run ebonybuy16 and ebonycue16, ebonynet16 before ebonyscore16, and ebonyview16 before ebonydeck16. Each GPU configuration averages three seeds.

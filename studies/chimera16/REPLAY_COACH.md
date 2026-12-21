@@ -1887,3 +1887,18 @@ Contact means taking or dealing firearm damage involving the original killer. Th
 Compare round 15 on Dust2 in two series. At 24.05 s in Falcons–MOUZ, T2 took damage and died at +28 ticks. T4 fired at +64, hit the killer at +90 and survived without a trade. T won. At 21.61 s in The MongolZ–Vitality, T5 took damage at +26 and died at +43. T4 took damage at +61, traded at +63 and survived. CT won. The two T4s fired a tick apart relative to the pause. Check what happened before the shot. For a false alarm see Falcons–FURIA on Mirage, round 21 at 77.69 s. T4 traded at +29 before T2 ever made contact despite a 52.8% forecast for both.
 
 The [pair study](development/sumacview.csv) found 268 cases where the first helper died to the same killer within one second and both another ally and the killer were still alive. During the next second or until round end, 120 teams fired, 80 exchanged gun damage with that killer, 56 damaged the killer and 25 traded [5.9%, 12.9%]. The shot could be unrelated. Matching on individual risk and geometry left only 27 versus 26 follow-up shots in 205 pairs with and without projected overlap. Both groups traded three times. Treat the forecasts as prompts to review spacing. They cannot establish an advantage from following.
+
+## Ebony · What changed in a quarter second?
+
+Open the [local replay](../../outputs/chimera16/dueldesk_local/ebony.html). Scrub from frame three to five. Your ally has fallen. Watch how your heading changes and check whether another teammate fires. Before revealing the outcome, identify cover you could reach after a shot. The gold and blue bars estimate possible footsteps and gunfire. The drill assumes shared friendly information. The demo cannot establish hearing or intent.
+
+[Each list](development/ebonydeck.csv) takes the first call per round. Lead is measured from the updated pause on hits. Contact means gun damage dealt or taken involving the same opponent. Later contact requires over half a second to contact and a quarter second without a shot or damage exchange. The window ends two seconds after the teammate dies or at round end.
+
+| Call | Calls / eligible rounds | Hits | False alarms | Forecast / observed | Median lead |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Same opponent ≥40% | 352 / 1,777 | 201 | 151 | 49.8% / 57.1% | .48 s |
+| Later contact ≥20% | 719 / 1,777 | 182 | 537 | 24.9% / 25.3% | .88 s |
+| Trade ≥20% | 250 / 1,777 | 75 | 175 | 25.3% / 30.0% | .70 s |
+| Fire after another helper fires ≥50% | 78 / 714 | 45 | 33 | 57.2% / 57.7% | .75 s |
+
+Compare round 5 on Inferno at 64 ticks per second. In Aurora–FURIA at 85.84 s, the later-contact forecast for CT1 rose from 20.8% to 37.4%. CT1 fired at +72, traded at +79 and survived. CT won. In Falcons–Vitality at 69.78 s, the same estimate for T1 rose from 17.3% to 50.7%. T1 hit someone else at +34 and died at +47. CT won. Both forecasts compare earlier and updated inputs for the remaining time. The models also differ. Use the change to locate moments to review. It cannot tell you whether swinging was best.
