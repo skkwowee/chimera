@@ -860,3 +860,14 @@ When the carrier releases C4 alive, freeze the replay before showing the pickup.
 At the [first named call of at least 80% per round](development/tossaudit.csv), the model spoke in 169 of 511 held-map rounds containing a release. It correctly named 163 receivers (96.4%, series interval 93.9–98.6%, mean forecast 94.3%). Three other teammates collected and three releases had no fast transfer. The named player still held C4 at five seconds in 147 of the 163 hits. Additional series had 232 hits from 243 calls in 649 rounds. Median warning was only 0.19 seconds on maps and 0.17 in additional series. Just four and eight correct calls respectively preceded pickup by more than half a second. Use this to annotate replays. Avoid calling for a live pass based on these results.
 
 For carrier deaths, run recoverdesk16.py after the recovery studies. Open outputs/chimera16/dueldesk_local/recovery.html offline. Use the two featured rounds above, choose a teammate and press R to reveal the result. Try the first-call and miss filters at 40%. The spectator schematic includes both teams and omits walls and floor geometry. A straight line on screen cannot establish what a player saw.
+
+### Pause when the plant completes
+
+Ask which defender is already moving toward the site, who can join and where they could cover each other. At a [40% threshold for two CTs closing together](development/fusepush.csv), 45 of 78 held-map calls were correct, 33 missed and 30 had first crossings within a second of each other. Both CTs had to be at least 250 units closer at the same moment within five seconds. A pair can meet that test while taking separate routes.
+
+For spectator review, [average the compact and detailed five-second casualty models](development/fusecheck.csv). At a 65% CT win threshold the model flagged 47 of 365 held-map plants, caught 42 of 96 wins and made five false calls. It predicted 78% on average for those calls versus 89% observed. Median time until the first defuse attempt on correct calls was 12.9 seconds. In additional series it caught 54 of 138 wins with 13 false calls and 82% forecast versus 81% observed.
+
+- **MOUZ–FaZe, Overpass round 20, tick 173950.** Four defenders faced one attacker. The model gave CT 97%. The last T died 1.63 seconds later. CT3 started defusing after 5.09 seconds and CT won.
+- **PARIVISION–Vitality, Inferno round 25, tick 256366.** Three defenders faced one attacker. The model gave CT 93%. The defenders died 5.92, 8.19 and 11.41 seconds later without starting a defuse. Replay the gaps between the fights from each defender's view. Could a teammate have covered the first contact?
+
+Keep opponent locations and model odds in spectator commentary. In a player review, ask what the player could see or hear before moving. A logged step near a defuse and a turn toward C4 do not establish what prompted the turn.

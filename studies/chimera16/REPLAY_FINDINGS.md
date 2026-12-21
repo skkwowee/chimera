@@ -452,3 +452,23 @@ Across [83 development demos](development/tossgrid.csv), all 1,823 releases show
 [Does forecasting a transfer help predict wins?](development/tossvalue.csv) Averaging over possible recipients improved on a direct forecast of a different holder at five seconds by .00533 [.00237, .00833] on maps, .00609 on teams and .00773 in additional series. Equal weighting of eligible recipients at the same transfer probability performed similarly. Progress toward a site had mixed results. There was no reliable improvement in planting within 20 seconds. Round Brier worsened by .00093 [.00025, .00158] in additional series. Keep the direct round forecast.
 
 Run tossgrid16.py, tossfuture16.py, tosschoice16.py, tossaudit16.py and tossvalue16.py in order. Run tossrisk16.py for earlier clocks and tossaim16.py after also preparing the death recovery data. Future snapshots supply evaluation labels only.
+
+## Which defenders commit after the plant?
+
+At [897 completed plants](development/fuseclock.csv) in 83 development demos, both sides had survivors. The two pools contain 365 and 532 plants. All ten player slots, health, kit and motion histories stop at plant. [Full-tick outcomes](development/fusefield.csv) include early round endings. Logged begin-defuse events are extremely sparse. The first live defusing flag identifies 283 attempts, including all 234 CT wins. A short flag does not prove a fake. [Kit assignment](development/fusekit.csv) helped name the first defuser in some cases but added no reliable gain over kit counts. Detailed kit geometry worsened CT win forecasts across splits.
+
+**Defender movement survived the controls.** A [five-second approach](development/fusepush.csv) means getting at least 250 units closer to the planter's recorded location while alive. Using each CT's recent movement reduced individual Brier from .17439 to .15097 on held maps. The gain over substituting another living CT's movement was .01562 [.00914, .02274] on maps, .01430 [.00793, .02119] on held teams and .01392 [.00989, .01789] in additional series. Teamwide motion also fell short. An independence approximation combining player probabilities scored .09823 on maps for two CTs approaching simultaneously versus .10655 for a direct team model. The approximation ignores the exact overlap in time. These data show predictability of movement, without establishing coordination.
+
+**Does this translate to winning?** Estimate each survivor's [five-second risk of death](development/fuserisk.csv), then [average the CT win forecast](development/fusevalue.csv) over the 36 possible pairs of casualty counts. The model learns from observed counts in training only. It assumes that individual deaths are conditionally independent. The comparison below uses the same aggregate roster, location, movement and exposure information for the direct outcome model. Positive gains favor averaging. Intervals resample series at fixed predictions.
+
+| Development split | Direct Brier | Averaged Brier | Gain and 95% interval |
+| --- | ---: | ---: | ---: |
+| Held maps | .11076 | .10679 | .00397 [.00107, .00691] |
+| Held teams | .10912 | .10596 | .00316 [−.00014, .00670] |
+| Additional series | .11806 | .11480 | .00326 [.00113, .00567] |
+
+[Stress tests](development/fusecheck.csv) narrow the claim. On additional series a compact resource model alone scored .11417. Averaging the compact and detailed forecasts with casualty counts scored .11096 there. On maps the detailed model's gain over a less regularized direct fit was uncertain. Even a casualty forecast using simple roster features captured much of the improvement. The incremental round benefit of assigning sight and activity to the correct player remains unclear.
+
+[Gunfire, damage and footsteps](development/fusecue.csv) in the preceding half-second added no consistent casualty gain over poses, readiness, static sight lines, estimated smoke blockage and recorded flash state. Seventeen additional plants lacked a player sound stream. These are demo proxies. [At first defuse](development/fuseturn.csv), 103 rounds still had a T alive. In 96 matched pairs, the closest T fired within a second 24 times versus 27 at comparable non-defuse moments. From +0.25 to +1 second the extra turn toward the original C4 bearing was 0.66° [−5.43°, 6.06°]. The small positive result on core series reversed in additional series. Restricting controls to a CT within 63 units left just 22 pairs. Neither analysis establishes a reaction to sound.
+
+Run fuseclock16.py, fusekit16.py, fusefield16.py, fuserisk16.py, fusevalue16.py and fusecheck16.py. Run fusepush16.py before fusecue16.py. The onset comparison uses fuseturn16.py. All results are exploratory.
