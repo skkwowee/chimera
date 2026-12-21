@@ -1472,3 +1472,15 @@ The card separates two questions. How likely are you to get a kill in the next t
 
 * **Dust2, Natus Vincere vs Spirit, round 8 at 45s.** As CT3, your closest teammate was 1,347 units away. The step-presence model put the full sequence at 3.05% and trade risk given a kill at 25.4%. You got the kill at +2.30s. The later estimate rose to 27.6% at +2.59s. You died at +3.41s. Check which route back to cover was available before firing.
 * **Mirage, FURIA vs Spirit, round 23 at 85s.** CT5 got a kill at +1.77s. Conditional risk fell from 24.0% to 19.8%. CT5 died at +4.88s, outside the trade window. That later death still deserves review.
+
+### North · Is there time to get cover?
+
+[Open A second to prepare](../../outputs/chimera16/dueldesk_local/north.html) locally. Before revealing the answer, trace the friendly paths. Could your teammate cover your next move? Where could you stop safely? The diagram omits walls and elevation. Gold marks show possible steps with no nearby friendly match. Missing reports look like silence. We cannot tell what you heard.
+
+[Across 196,265 quiet player pauses](development/northview.csv), personal step counts helped predict shooting or exchanging gun damage with one to five seconds of lead. A shot can miss. Any earlier personal shot, opposing damage exchange, kill or death spoils the warning. Personal counts improved Brier over squad counts by .000605 and over older counts by .000135. Predicting who dealt damage first got slightly worse.
+
+[First 40% warnings](development/northdeck.csv) covered 692 of 1,811 rounds. The average forecast was 45.6% and 277 warnings succeeded (40.0%, series interval 37.1–43.4%). Median lead was 2.45 seconds. Of those 277, 180 gave at least two seconds and 235 involved gun damage. Among 415 misses, 157 had early activity and 258 had no gun activity within five seconds. Use these for replay practice only.
+
+* **Mirage, Natus Vincere vs Spirit, round 15 at 90s.** CT1's nearest ally closed from 784 to 710 units in half a second. The estimate was 60.7%. CT1 dealt damage at +2.36s, took damage at +3.48s, then got a kill at +4.11s. CT won. Check whether both players could actually cover the same angle.
+* **Ancient, G2 vs Natus Vincere, round 15 at 20s.** CT5's gap grew from 524 to 777 units in two seconds. The estimate was 54.4%. CT5 fired at +0.38s. Review the earlier decision to separate. The warning came too late.
+* **Nuke, Spirit vs Vitality, round 6 at 70s.** CT2's estimate was 55.2%. No personal gun activity followed within five seconds. A forecast alone gives no reason to reveal your position.
