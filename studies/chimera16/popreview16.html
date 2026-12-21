@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Flash review · Chimera 16</title>
+<style>
+:root{color-scheme:dark;--bg:#091317;--line:#294047;--mint:#99efd6;--muted:#acc1c7;--t:#ffc67a;--ct:#88cfff;--card:#102128}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f0f8fa;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1190px;margin:auto;padding:24px clamp(12px,3vw,40px)}
+header,.bar,.row,.steps{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.row{justify-content:space-between}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3.3vw,34px);font-weight:630;letter-spacing:-.04em}
+h2{font-size:clamp(16px,2vw,22px);line-height:1.3}h3{font-weight:600;font-size:16px}
+small,.tag,#id{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.06em;color:var(--mint)}
+p,.minor{color:var(--muted);font-size:14px}.tag{text-transform:uppercase}
+select,button{font:inherit;font-size:14px;color:inherit;border:1px solid #3c565e;padding:9px 12px;background:#152930;border-radius:7px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--mint)}button:focus-visible,select:focus-visible{outline:3px solid var(--t)}
+button.on,.action{background:var(--mint);border-color:var(--mint);color:#062b24;font-weight:650}
+.bar{margin:20px 0 10px}.steps{gap:6px}.steps button{flex:auto}#count{min-width:66px;letter-spacing:0;text-align:center}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin:18px 0}
+article,aside{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:clamp(12px,2vw,22px);min-width:0}
+canvas{display:block;width:100%;background:#09171d;aspect-ratio:1.25;border-radius:9px;margin:15px 0 10px}
+aside>*+*,article>*+*{margin-top:12px}
+.warm{color:var(--t)}.blue{color:var(--ct)}.mint{color:var(--mint)}
+#call{font-size:22px;letter-spacing:-.02em;line-height:1.26}
+.score{display:grid;grid-template-columns:72px 1fr 58px;align-items:center;gap:10px;margin:7px 0;font:14px ui-monospace,monospace}
+.track{background:#243a43;height:7px;border-radius:5px;overflow:hidden}.track i{display:block;height:100%;border-radius:5px;background:#7d9eaa}
+.score b{text-align:right;font-weight:500}#stats{font-size:13px}hr{border:none;border-top:1px solid var(--line);margin:16px 0}
+#result{border-left:3px solid var(--mint);padding-left:12px}#result p{margin-top:5px}
+li{font:13px/1.85 ui-monospace,monospace;color:#d2e3e9}ul{padding-left:0;list-style:none;margin:6px 0}
+details{padding:12px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:550}
+details p{margin:8px 0;max-width:85ch}.block{display:grid;gap:8px}#note{margin-left:auto}
+@media(max-width:780px){.grid{grid-template-columns:1fr}main{padding-top:14px}.bar{gap:7px}#note{margin:0}.steps button{padding:9px}.bar button,.bar select{font-size:13px}}
+</style></head>
+<body><main>
+<header><div><div class="tag">Chimera 16 &nbsp; / &nbsp; Film room</div><h1>Who follows the flash?</h1></div>
+<div><div class="tag">Offline spectator view</div><p>Includes hidden positions · development only</p></div></header>
+<div class="bar">
+<select id="pool" aria-label="Evaluation group"><option value="maps">Held maps &amp; teams</option><option value="extra">Additional series</option></select>
+<select id="mode" aria-label="Review mode"><option value="all">All flashes</option><option value="calls">First calls per round</option><option value="miss">Missed calls</option><option value="later">Half-second calls</option></select>
+<select id="cut" aria-label="Minimum player probability"><option value=".1">10% or more</option><option value=".25" selected>25% or more</option><option value=".5">50% or more</option></select>
+<div class="row" id="note"><button id="prev" aria-label="Previous clip">←</button><small id="count"></small><button id="next" aria-label="Next clip">→</button></div>
+</div>
+<p id="stats"></p>
+<div class="grid">
+<article>
+<div class="row"><small id="id"></small><button id="zoom">Show full map</button></div>
+<h2 id="match"></h2>
+<canvas id="map" width="1000" height="800" aria-label="Overhead spectator positions and aim directions"></canvas>
+<div class="row minor"><span><span class="warm">● T</span> &nbsp; <span class="blue">● CT</span> &nbsp; ◯ New flash report</span><span class="mint">✦ Detonation</span></div>
+<p id="reports"></p>
+<p><span id="when"></span>Numbers follow each side’s starting ID order. Lines show yaw. Floors overlap in this view.</p>
+</article>
+<aside>
+<div class="steps"><button id="pop">Detonation</button><button id="half">+0.50 s</button><button id="show">Reveal</button></div>
+<hr>
+<div class="tag" id="time"></div>
+<h2 id="call" aria-live="polite"></h2>
+<p id="detail"></p><div id="scores"></div>
+<div id="result" hidden></div>
+<button id="advance" class="action">Advance 32 ticks</button>
+</aside></div>
+<div class="row"><h3>Review moments</h3><div class="steps"><button id="trade">Nuke · R21</button><button id="open">Nuke · R1</button><button id="other">Inferno · R9</button></div></div>
+<hr>
+<details open><summary>Private player review · use only your own recording</summary><p>Pause on the cue. What cover could you see? Where was your crosshair when you turned back? Check what you could hear on your own track and which teammate you were ready to support. Keep the spectator map and rankings out of this exercise.</p></details>
+<details><summary>Reading the forecast</summary>
+<p>Each clip starts at a unique preplant detonation with all ten alive and at least one new enemy flash report. A report means the demo field changed from zero to positive. Its duration does not measure what a player saw.</p>
+<p>The score covers the first player on the throwing side to deal firearm damage to any newly affected enemy by +2 seconds. “No pick” includes no hit and ties across first shooter–target pairs. The update needs all ten HP values unchanged, no prior gun damage and no plant through +32 ticks. Both forecasts end at +128 ticks. They may overstate confidence.</p>
+<p>Call filters select the first eligible player score at or above the threshold per round. A wrong player, no hit or a tie counts as a miss. The half-second filter uses the updated score only. Lead is measured to damage. Press ← or → to change clips, or R to reveal.</p>
+</details>
+</main>
+<script>
+"use strict"
+const data=__FLASH_DATA__
+const $=id=>document.getElementById(id)
+const tag=i=>i<0?"—":(i<5?"T":"CT")+(i%5+1)
+const pc=p=>(p*100).toFixed(1)+"%"
+const bestScore=p=>Math.max(...p.slice(0,5))
+const pick=(c,p)=>5*Math.floor(c.who/5)+p.indexOf(bestScore(p))
+let list=[],cursor=0,stage=0,full=false
+const deck=()=>data.decks[$("pool").value]
+function select(tick){
+ const {cards,answers}=deck()
+ const mode=$("mode").value,later=mode==="later",threshold=+$("cut").value
+ $("cut").disabled=mode==="all"
+ let calls=0,hits=0,lead=0,total=0
+ const seen=new Set()
+ list=[]
+ cards.forEach((c,i)=>{
+   if(mode==="all"){list.push(i);return}
+   const a=answers[i],p=later?a.update:c.p
+   if(!p||bestScore(p)<threshold||seen.has(c.r))return
+   seen.add(c.r)
+   const right=pick(c,p)===a.helper
+   calls++;hits+=Number(right);total+=bestScore(p)
+   if(right&&a.delay>=(later?64:32))lead++
+   if(mode!=="miss"||!right)list.push(i)
+ })
+ $("stats").textContent=mode==="all"?cards.length+" detonations · "+new Set(cards.map(c=>c.r)).size+" rounds · one or more new enemy reports":calls+" calls · "+hits+" correct · "+(calls-hits)+" missed · "+lead+" correct with ≥0.5 s lead · "+pc(total/calls)+" mean score"
+ cursor=Math.max(0,list.findIndex(i=>cards[i].tick===tick))
+ reset()
+}
+function reset(){stage=$("mode").value==="later"?1:0;render()}
+function move(by){cursor=(cursor+by+list.length)%list.length;reset()}
+function draw(c,x){
+ const ctx=$("map").getContext("2d")
+ ctx.clearRect(0,0,1000,800)
+ const pts=x.filter(p=>p[5]>0).concat([c.xyz])
+ let mx=c.xyz[0],my=c.xyz[1],scale=.39
+ if(full){
+   const xs=pts.map(v=>v[0]),ys=pts.map(v=>v[1])
+   const dx=Math.max(...xs)-Math.min(...xs),dy=Math.max(...ys)-Math.min(...ys)
+   mx=Math.min(...xs)+dx/2;my=Math.min(...ys)+dy/2
+   scale=Math.min(.39,864/(dx+1),650/(dy+1))
+ }
+ const X=u=>500+(u-mx)*scale,Y=u=>400-(u-my)*scale
+ for(const [z,b,a,w] of data.areas[c.map]){
+   ctx.fillStyle=Math.abs(z*64-c.xyz[2])<220?"#273e47":"#192c35"
+   ctx.fillRect(X(a*32),Y((b+1)*32),w*32*scale+.6,32*scale+.6)
+ }
+ const ring=(a,b,r,color,width)=>{ctx.beginPath();ctx.arc(a,b,r,0,Math.PI*2);ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()}
+ const cx=X(c.xyz[0]),cy=Y(c.xyz[1])
+ ctx.fillStyle="#99efd6";ctx.font="46px system-ui";ctx.textAlign="center";ctx.textBaseline="middle"
+ ctx.fillText("✦",cx,cy);ring(cx,cy,29,"#99efd690",2)
+ const marks=[]
+ x.forEach(([u,v,,yaw,,hp],i)=>{
+  if(hp<=0)return
+  const a=X(u),b=Y(v),theta=-yaw*Math.PI/180,col=i<5?"#ffc67a":"#88cfff"
+  if(a<0||a>1000||b<0||b>800)return
+  ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(a+68*Math.cos(theta),b+68*Math.sin(theta));ctx.stroke()
+  ctx.beginPath();ctx.arc(a,b,10,0,2*Math.PI);ctx.fillStyle=col;ctx.fill()
+  if(c.onset.some(e=>e[0]===i))ring(a,b,16,"#ffffff",3)
+  let lx,ly
+  for(let j=0;j<32;j++){
+   const ang=(j%8)*Math.PI/4-Math.PI/2,r=33+Math.floor(j/8)*26
+   lx=a+r*Math.cos(ang);ly=b+r*Math.sin(ang)
+   if(lx>24&&lx<976&&ly>18&&ly<782&&marks.every(m=>Math.abs(lx-m[0])>54||Math.abs(ly-m[1])>32))break
+  }
+  marks.push([lx,ly,a,b,col,i])
+ })
+ for(const [lx,ly,a,b,col,i] of marks){
+  ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(a,b);ctx.strokeStyle=col;ctx.stroke()
+  ctx.fillStyle="#0b161b";ctx.fillRect(lx-24,ly-14,48,28);ctx.fillStyle=col;ctx.font="bold 22px monospace";ctx.fillText(tag(i),lx,ly)
+ }
+ $("zoom").textContent=full?"Focus on flash":"Fit all players"
+}
+function render(){
+ const i=list[cursor],c=deck().cards[i],a=deck().answers[i]
+ const updated=stage>=1&&a.update,p=updated?a.update:c.p
+ const who=pick(c,p),elapsed=updated?32:0
+ $("count").textContent=(cursor+1)+" / "+list.length
+ $("match").textContent=c.match
+ $("id").textContent=c.map.toUpperCase()+" · R"+c.round+" · TICK "+c.tick
+ $("time").textContent=(updated?"Updated at +0.50 s":"Detonation forecast")+" · "+tag(c.who)+" threw"
+ $("reports").textContent="New reports at pop · "+c.onset.map(([k,v])=>tag(k)+" "+v.toFixed(2)+" s").join("  /  ")
+ $("call").textContent=stage===1&&!updated?"No update for this clip":"Watch "+tag(who)+" · "+pc(bestScore(p))
+ $("detail").textContent=stage>=1&&!updated?"The unchanged-HP preplant check failed. The scores below are from detonation.":"First to damage a newly affected enemy by +2.00 s. The player scores include the chance nobody connects."
+ $("scores").replaceChildren()
+ p.forEach((v,j)=>{
+   const el=document.createElement("div");el.className="score"
+   const name=j===5?"No pick":tag(5*Math.floor(c.who/5)+j)
+   el.innerHTML="<span>"+name+"</span><div class='track'><i style='width:"+pc(v)+";background:"+(j<5&&name===tag(who)?"#99efd6":"#668895")+"'></i></div><b>"+pc(v)+"</b>"
+   $("scores").append(el)
+ })
+ $("result").hidden=stage!==2
+ $("result").replaceChildren()
+ if(stage===2){
+  const hit=a.helper>=0
+  const answer=hit?tag(a.helper)+" hit "+tag(a.target)+" at +"+(a.delay/64).toFixed(2)+" s":(a.delay>128?"No qualifying hit":"Tied first contacts")
+  const status="At pop · "+tag(pick(c,c.p))+(pick(c,c.p)===a.helper?" correct":" missed")+(updated?"<br>At +0.50 s · "+tag(who)+(who===a.helper?" correct · "+((a.delay-elapsed)/64).toFixed(2)+" s lead":" missed"):"")
+  $("result").innerHTML="<h3>"+answer+"</h3><p>"+status+" · "+(a.win?"T":"CT")+" won the round</p><p>Firearm events · ticks from flash</p><ul>"+a.events.map(([t,i,j,kind,dmg])=>"<li>+"+t+"  "+tag(i)+(kind?" killed ":" hit ")+tag(j)+(kind?"":" · "+dmg+" HP")+"</li>").join("")+"</ul>"
+ }
+ $("advance").textContent=["Advance 32 ticks","Reveal outcome","Next flash →"][stage]
+ ;["pop","half","show"].forEach((k,j)=>$(k).classList.toggle("on",j===stage))
+ $("when").textContent=stage===0?"Positions at detonation. ":"Positions at +0.50 s. "
+ draw(c,stage===0?c.initial:a.later)
+}
+for(const k of ["pool","mode","cut"])$(k).onchange=()=>select()
+for(const [k,t] of [["trade",182198],["open",7839],["other",67864]])$(k).onclick=()=>{$("mode").value="all";$("pool").value="maps";select(t)}
+$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1)
+$("zoom").onclick=()=>{full=!full;render()}
+$("advance").onclick=()=>{if(stage===2)move(1);else{stage++;render()}}
+;["pop","half","show"].forEach((k,j)=>$(k).onclick=()=>{stage=j;render()})
+document.addEventListener("keydown",e=>{
+ if(e.target.tagName==="SELECT"||e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.key==="ArrowLeft")move(-1)
+ if(e.key==="ArrowRight")move(1)
+ if(e.key.toLowerCase()==="r"){stage=2;render()}
+})
+select(182198)
+</script></body></html>

@@ -909,3 +909,9 @@ Pause at detonation, then advance 16 and 32 ticks. For the player's review use t
 - **FURIA–Vitality, Inferno round 9, tick 67864.** The held-map model gave CT1 a 69% chance of following CT2's flash. CT3 landed the qualifying hit at +91 ticks. Check the other teammates before naming the likely responder.
 
 [One camera call per round](development/popcall.csv) at a 25% threshold gave 47 correct and 57 false calls in 604 eligible rounds on held maps. In 33 correct calls the impact was at least half a second away, and 29 gave that much warning before the chosen player's next recorded shot. Additional series gave 57 correct and 85 false calls in 803 rounds, with 34 and 24 meeting those lead times. Raising the threshold to 50% produced 26 correct of 56 in additional series despite a mean forecast of 66%. Use this to find clips. Avoid presenting the probabilities as dependable live advice.
+
+### Flash review desk
+
+Run popfollow16.py again to save the updated forecasts, then popreview16.py. Open [the local flash viewer](../../outputs/chimera16/dueldesk_local/flash.html). The 3,039 clips include the three examples above. Choose a player at detonation, advance 32 ticks, then reveal the first hit and the rest of the firearm sequence. Damage numbers are raw demo reports and can include overkill. The map stops at +0.5 seconds. Use the event list for later ticks.
+
+[At a 25% player cutoff](development/popreview.csv), the half-second update gave 48 correct in 84 calls on held maps and 47 in 94 calls in additional series. Only 11 and 13 respectively left at least half a second before impact. The updated scores have a shorter remaining window and exclude early fights. On Nuke round 21 the model picked CT5 twice. The second call left only eight ticks. For a commentary exercise, make the pick at the pause and explain the trade after the reveal.

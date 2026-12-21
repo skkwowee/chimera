@@ -561,3 +561,24 @@ Run fuseload16.py, fusebank16.py, fusegear16.py, fusewho16.py, fusechance16.py a
 **Round value remains unresolved.** [At all live detonations](development/popwin.csv), adding current aim over motion, resources, position and cues improved three-way first-damage Brier by .01989, .01767 and .01410. Current aim beat one-second-old and teammate aim. Adding flash duration over aim was uncertain. Integrating the first-damage distribution into a compact resource-based T win model improved binary Brier by only .00009, .00017 and .00015 over resources alone. All three intervals crossed zero. With identical full inputs, integration versus direct win fitting gained .00015 or less. These early 5v5 cuts have a different mix from the full-round benchmark.
 
 One observation per detonation, with first-per-round sensitivity checks. Series intervals use fixed predictions and omit model selection uncertainty. Validation and independent confirmation remain closed. Run popgrid16.py, popfield16.py and popfire16.py in order after preparing replay caches. Then run popturn16.py, popguide16.py, popwin16.py, popfollow16.py and popcall16.py. See [review examples](REPLAY_COACH.md#following-a-flash).
+
+## Does the follow-up survive the trade?
+
+[Across 844 rounds](development/poptrade.csv) with an opening firearm kill within three seconds after a qualifying flash, 150 saw another player shoot the killer dead within two seconds. The victim's side won 62/150 traded rounds (41.3%) and 193/694 others (27.8%). Support was often nearer in traded cases. Matching on earlier state left considerable uncertainty. These comparisons cannot establish how many rounds the trade caused the team to win. Fourteen of 45 traders with a fresh flash report killed the opener before its nominal duration ended.
+
+[Forecasting each player's death](development/poprisk.csv) helped separate risks before the first loss of HP after a flash. We waited 32 ticks, excluding plants, firearm damage and changed HP. Of 6,481 eligible windows, the held-map refit covered 2,682 and the additional series covered 3,799. Each player's target was any death by five seconds after detonation or round end, whichever came first.
+
+| Brier per player | Held maps | Held teams | Additional series |
+| --- | ---: | ---: | ---: |
+| Detonation poses | .03572 | .03530 | .03010 |
+| Updated poses, frozen aim | .03455 | .03417 | .02882 |
+| Updated poses, teammate movement | .03407 | .03371 | .02854 |
+| Updated poses, own movement | .03371 | .03339 | .02814 |
+
+Own movement and current aim both beat the respective controls on each split with 95% paired series intervals above zero. Net losses were harder to forecast. [Integrating all 36 possible casualty counts](development/popvalue.csv) under conditional independence worsened round Brier versus the direct opening equipment model by .00071, .00048 and .00002. [Predicting the leading side directly](development/popbalance.csv) helped in additional series by .00064 at five seconds but lost ground in the core team split. Keep the existing round model.
+
+[Separating the contact and player forecasts](development/popsplit.csv) revealed how ranking can mislead. When one player's conditional share reached 80% on held maps, that player was correct on 27/30 unique contacts. Only 30 of 72 opportunities produced one. The separate models did not consistently improve over the joint forecast.
+
+[Sound timing](development/popnoise.csv) also gave a misleading first impression. Flashed players often turned toward a nearby emitter in the second quarter-second. Matching another opponent with similar range, angle and cover left only 0.24° more correction toward the step source across the full half-second. An apparent change around a 1,100-unit sound radius weakened after balancing prior movement. A recorded sound cannot prove hearing. The geometric occlusion analysis in [IFOS 2026 abstract OP-086](https://ifosistanbul2026.org/en/IFOS_2026_Istanbul_Abstract_Book_second%20edition.pdf#page=179) motivated this comparison.
+
+Run poprisk16.py, popvalue16.py and popbalance16.py in order after the previous flash studies and freezebuy16.py. The separate experiments are poptrade16.py, popsplit16.py and popnoise16.py. Scores use development series only. Windows can share events. Intervals resample series at fixed predictions.

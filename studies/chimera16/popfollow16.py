@@ -61,6 +61,14 @@ def main():
             for k, v in forms.items():
                 p = fit(v.reshape(len(g), -1), label[:, :5].reshape(-1, 1), g, a, b).reshape(-1, 5)
                 prob[k][b] = np.c_[p, 1 - p.sum(1)]
+        np.savez_compressed(
+            OUT / f"popfollow-{split}-local.npz",
+            sel=sel2[use],
+            r=r[use],
+            tick=t["tick"][use],
+            current=prob["current"][use],
+            before=prob["before"][use],
+        )
         quiet = (t["emit"][:, :, 0] > 32).all(1)
         for scope, m in (("all", use), ("quiet", use & quiet), ("first", use & np.r_[True, r[1:] != r[:-1]])):
             diff = setup(d, r[m])
