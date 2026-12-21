@@ -915,3 +915,16 @@ Pause at detonation, then advance 16 and 32 ticks. For the player's review use t
 Run popfollow16.py again to save the updated forecasts, then popreview16.py. Open [the local flash viewer](../../outputs/chimera16/dueldesk_local/flash.html). The 3,039 clips include the three examples above. Choose a player at detonation, advance 32 ticks, then reveal the first hit and the rest of the firearm sequence. Damage numbers are raw demo reports and can include overkill. The map stops at +0.5 seconds. Use the event list for later ticks.
 
 [At a 25% player cutoff](development/popreview.csv), the half-second update gave 48 correct in 84 calls on held maps and 47 in 94 calls in additional series. Only 11 and 13 respectively left at least half a second before impact. The updated scores have a shorter remaining window and exclude early fights. On Nuke round 21 the model picked CT5 twice. The second call left only eight ticks. For a commentary exercise, make the pick at the pause and explain the trade after the reveal.
+
+## After the opening kill
+
+Pause half a second after the first death, with nine alive. Ask whether the lead will grow, hold or shrink by the five-second mark. In [held-map development](development/exactflat.csv), a score of at least 50% for growth or shrinkage triggered 77 calls in 657 rounds. Of those, 44 were right, 22 kept the original margin and 11 moved the opposite way. Additional series gave 85 right from 130 calls in 916 rounds. Average scores were about 61% in both pools.
+
+**Spectator review · Vitality–MOUZ on Nuke.** Use the demo ticks below as the opening kill. Advance 32 ticks to see the forecast state. Slots are numbered from one within each team.
+
+- **Round 15, tick 136104.** The forecast gave CT an 89% chance of extending the lead. CT4 opened and CT1 followed against T1 at +68 ticks. The CT margin grew by three more players and CT won.
+- **Round 18, tick 158003.** CT5 opened and killed T1 at +37 ticks. The model gave CT a 66% chance of extending the lead at five seconds. The margin returned to one and CT lost the round. Stop after the double and look for the next trade.
+
+The [named trade forecast](development/exacttrade.csv) at or above 20% at +32 ticks was correct on 31/73 held-map calls and 40/108 additional calls. No correct held-map call and only three additional calls left half a second before the helper’s first recorded shot since the opening. Use the pause for review.
+
+**Player review.** Start with the player's recording alone. Where was their crosshair before the first kill? When did the next teammate come into supporting range? Check what they could see and whether a call or footsteps are actually audible. Switch to spectator positions only afterward.

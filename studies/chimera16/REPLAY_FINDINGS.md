@@ -582,3 +582,30 @@ Own movement and current aim both beat the respective controls on each split wit
 [Sound timing](development/popnoise.csv) also gave a misleading first impression. Flashed players often turned toward a nearby emitter in the second quarter-second. Matching another opponent with similar range, angle and cover left only 0.24° more correction toward the step source across the full half-second. An apparent change around a 1,100-unit sound radius weakened after balancing prior movement. A recorded sound cannot prove hearing. The geometric occlusion analysis in [IFOS 2026 abstract OP-086](https://ifosistanbul2026.org/en/IFOS_2026_Istanbul_Abstract_Book_second%20edition.pdf#page=179) motivated this comparison.
 
 Run poprisk16.py, popvalue16.py and popbalance16.py in order after the previous flash studies and freezebuy16.py. The separate experiments are poptrade16.py, popsplit16.py and popnoise16.py. Scores use development series only. Windows can share events. Intervals resample series at fixed predictions.
+
+## Will a 5v4 lead survive the next fight?
+
+**The model can forecast a change in the player advantage more reliably when it first predicts who fights next.** We took the [first unique opposing firearm kill](development/exactgrid.csv) in 1,776 rounds. There were 657 core and 916 additional rounds [still at 5v4 half a second later](development/exactfield.csv). At that moment, predict whether the opening team's one-player lead will shrink, hold or grow by five seconds after the kill. An exchange that leaves the same margin counts as holding. The count stops at round end.
+
+| Three-class Brier at +0.5 seconds | Held maps and teams | Held teams | Additional series |
+| --- | ---: | ---: | ---: |
+| Resources and clock | .58313 | .57939 | .56931 |
+| Direct, all four role feature groups, C = .0003 | .51679 | .51403 | .51591 |
+| Two stages, opening geometry and updated activity | .52206 | .52169 | .51349 |
+| Two stages, updated geometry and activity | **.50762** | **.50613** | **.49267** |
+
+The first stage groups 40 possible directed matchups among nine survivors into four outcomes. The opening killer scores again, another teammate scores, an opponent trades the killer, or an opponent equalizes elsewhere. A fifth outcome covers no qualifying second death, including ties and other causes. [Updating the geometry](development/exactrole.csv) while keeping the same activity, equipment and HP features reduced five-way Brier for the next kill through +2 seconds from .39087 to .33239 on held maps, .39360 to .33334 on held teams and .38098 to .32897 in additional series. The map gain appeared in all 16 series.
+
+The [second stage](development/exactchain.csv) estimates the distribution of the net change given each outcome. Only training uses the observed outcome. Held forecasts average over all five branches. [Direct controls](development/exactflat.csv) used the same four role feature groups at three regularization strengths. Against C = .0003, gains were .00917 [.00142, .01769], .00790 [.00093, .01611] and .02325 [.01359, .03312]. These are paired series intervals for fixed development predictions. The model variants were explored on this pool.
+
+**How much is directional?** The improvement over frozen geometry was .01444 on maps. Only .00214 came from distinguishing growth from loss, with an interval spanning zero. The rest helped distinguish a changed margin from the original margin. The directional component was stronger in additional series at .00856 [.00237, .01466].
+
+**Does it help predict the winner?** Using the five-second margin forecast, opening-side win Brier improved from .18561 to .18237 in additional series, a gain of .00324 [.00115, .00529]. The same comparison gained only .00020 on maps and .00019 on teams, both uncertain. [Conditioning directly on the next kill](development/exactvalue.csv) gained .00269 in additional series. The extra step added .00055 in that pool and cost .00021 on maps. Keep the current round model. This comparison uses a local opening-state reference and a selected game phase.
+
+### Whose reaction carries information?
+
+- [Potential traders](development/exacttrade.csv) mattered more than the killer's own turn. At +32 ticks, keeping current geometry but rewinding helper orientation cost .01336 in five-way trade Brier on maps. Rewinding the killer's orientation cost .00192. This separate forecast requires the killer and at least one potential trader still alive. Other players may already be dead.
+- [On intact teams with unchanged HP](development/exactescape.csv), updating both sides' geometry over activity alone improved binary trade Brier from .07584 to .06471 on maps and .06130 to .05351 in additional series. Rewinding just the four opponents' aim cost .00352 and .00283 respectively. A player turning toward a blocked line could already be anticipating a peek.
+- [For a distant CT](development/exactshift.csv), we tested the rotation timing discussed in [f0rest's CS:GO guide](https://dignitas.gg/articles/news/CSGO/14633/improve-your-rotations-a-csgo-guide-with-f0rest). With the opening result and prior movement included, seeing T positions and motion reduced Brier from .14750 to .13023 on 630 additional cases for a 120-unit route shift toward the fight-side site within two seconds. The fit here transfers from the entire core pool. Most strong signals involved players already moving. Hidden attacker pressure is spectator information.
+
+Run exactgrid16.py after popfire16.py and gaplivecache16.py. Then run exactfield16.py, exactrole16.py, exactvalue16.py, exactchain16.py and exactflat16.py in order. The separate analyses are exacttrade16.py, exactescape16.py and exactshift16.py. The role and value fits share training data across four observation times within training series. No validation or independent confirmation data entered these fits.
