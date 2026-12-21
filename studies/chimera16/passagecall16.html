@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant or round end? · Chimera 16</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b23;color:#f5f1e6;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(100%,980px);margin:auto;padding:clamp(12px,3vw,28px)}
+nav,header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}nav{padding:12px 0;border-bottom:1px solid #374e5a}select,button{background:#1d3343;border:1px solid #4b6574;border-radius:6px;font:inherit;padding:.4rem .7rem;cursor:pointer;color:inherit}
+button:hover{border-color:#abdacc}button:focus-visible,select:focus-visible{outline:2px solid #efbe82}header,footer{margin:20px 0}small,label,p{color:#b9cad3;font-size:14px}h1{font-size:clamp(20px,3.8vw,32px);margin:0}h2{margin:.6rem 0;font-size:1.18rem}#readout{color:#a0e7c5}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{background:#192934;border-radius:10px;border:1px solid #354e5d;padding:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 3px;text-align:right;border-bottom:1px solid #364751}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#bbcfdf;font-weight:500}td:last-child{width:40%}strong{color:#a0e7c5}td i{width:100%;height:6px;background:#344853;display:flex;margin-top:3px;border-radius:3px;overflow:hidden}
+i b:first-child{background:#eebb80}i b:last-child{background:#8fc5fa}.taken{color:#eebb80}.dealt{color:#8fc5fa}
+#reveal{background:#a0e7c5;color:#102623;font-weight:650}#result{flex:1;min-width:190px}#count{min-width:66px;text-align:center}
+@media(max-width:740px){section{grid-template-columns:1fr}td{font-size:13px}article{padding:.6rem}nav{font-size:14px}.row{gap:6px}}
+.pair{padding:5px 0;color:#c2d3df;font-size:.9rem}.pair b{display:inline-block;min-width:45px}#diagram{width:100%;background:#101f29;border-radius:7px;display:block}#readout{font-size:1.1rem}#meta{line-height:2}.notes{display:grid;gap:10px}.notes article{align-content:center}#result{font-size:.95rem}#count{min-width:61px}select{max-width:100%}footer{border-top:1px solid #354e5d;padding-top:16px}h2{margin:0 0 6px}p{margin:8px 0 12px}small{font-size:.8rem;letter-spacing:.04em}
+</style>
+<main>
+<nav><small>CHIMERA 16 / SPECTATOR REVIEW</small><div class="row"><select id="mode" aria-label="Cases"><option value="0">Plant within 15s</option><option value="1">No-plant finish</option></select><button id="prev" aria-label="Previous">←</button><span id="count"></span><button id="next" aria-label="Next">→</button></div></nav>
+<header><div><small id="meta"></small><h1 id="match"></h1></div><label><input type="checkbox" id="miss"> Show misses only</label></header>
+<h2 id="question"></h2>
+<p id="readout"></p>
+<section id="cards"></section>
+<p>Score a plant first, even if the round also ends. Otherwise score a round finish by winner or an ongoing preplant at 15 seconds.</p>
+<footer><button id="reveal">Reveal play</button><div id="result" aria-live="polite"></div></footer>
+<p>Plant calls start with a live carrier over 600 route units from either site. Finish calls need over 15 seconds on the clock to exclude automatic timeouts. Each list takes its first 50% forecast per round. Lists can overlap.</p>
+<p>Offline spectator review only. Check the player's own angle, sounds and team calls separately before discussing decisions.</p>
+</main>
+<script>
+const [cases,answers]=__DATA__,el=id=>document.getElementById(id),pct=x=>(x*100).toFixed(1)+'%';
+const outcomes=['Still preplant','Plant','CT finish without plant','T finish without plant'];
+let list=[],at=0;
+function render(){
+ const c=cases[list[at]];
+ el('count').textContent=(at+1)+' / '+list.length;el('result').textContent='';
+ el('meta').textContent=c.map+' · Round '+c.rnd+' · '+c.sec+'s after freeze · '+pct(c.win)+' T win forecast';
+ el('match').textContent=c.match;
+ el('question').textContent=c.mode?'Will the round end without a plant in 15 seconds?':'Will the T side plant within 15 seconds?';
+ el('readout').textContent='With five-second forecast · '+pct(c.mode?c.p[2]+c.p[3]:c.p[1])+'   /   Direct estimate · '+pct(c.direct);
+ el('cards').innerHTML='<article><h2>Next 15 seconds</h2>'+c.p.map((q,k)=>'<div class="row">'+outcomes[k]+'<b>'+pct(q)+'</b></div><div style="margin:4px 0 10px;background:#314858;height:5px"><div style="height:100%;width:'+100*q+'%;background:'+((c.mode?k>1:k===1)?'#a0e7c5':'#79a6ca')+'"></div></div>').join('')+'</article><article><h2>At the pause</h2><p>'+c.live[0]+' T vs '+c.live[1]+' CT · '+(115-c.sec)+'s left</p><h2>'+(c.slot?'T'+c.slot+' carries the C4':'No live carrier')+'</h2><p>'+(c.slot?'Nearest site is '+c.dist+' route units away.':'Pickup location uncertain.')+'</p><p>Chance of an open approach or a completed plant by the five-second check</p><h2>'+pct(c.open)+'</h2></article>';
+}
+function reset(){list=cases.map((c,i)=>i).filter(i=>cases[i].mode===+el('mode').value&&(!el('miss').checked||!answers[i].ok));at=0;render()}
+el('mode').onchange=el('miss').onchange=reset;
+el('prev').onclick=()=>{at=(at+list.length-1)%list.length;render()};
+el('next').onclick=()=>{at=(at+1)%list.length;render()};
+el('reveal').onclick=()=>{
+ const a=answers[list[at]];
+ const plant=a.delay===null?'No later plant. ':'Plant at +'+a.delay.toFixed(2)+'s. ';
+ el('result').textContent=(a.ok?'Correct. ':'Miss. ')+outcomes[a.state]+'. '+plant+(a.won?'T':'CT')+' won at +'+a.end.toFixed(2)+'s.';
+};
+reset();
+</script>
+</html>

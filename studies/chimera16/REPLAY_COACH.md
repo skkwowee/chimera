@@ -1095,3 +1095,20 @@ In the [C4 viewer](../../outputs/chimera16/dueldesk_local/breach.html), select *
 [For a different pause](development/breachturn.csv), look for a recent defender death near a site with the carrier outside the zone and at least 400 route units away. In this selected subset, 81 of 91 first 60% alerts predicted a plant at that site within fifteen seconds, with 76 correct at least five seconds early. Ten were false alarms. The mean estimate was only 77.2% against 89.0% observed. The rule spoke in 91 of 388 eligible rounds.
 
 Keep these forecasts in spectator review. On the player's recording, identify the first visible or audible cue, when cover became available and whether the crossing had already begun. Avoid disclosing unseen defenders.
+
+### Plant or finish?
+
+Open [the 15-second review](../../outputs/chimera16/dueldesk_local/passage.html). Choose a plant or a finish without a plant. Before revealing the answer, predict the event and separately predict who wins. A plant counts even if a defuse follows quickly. Each list takes the first 50% call per round and ranks by confidence. The lists can overlap.
+
+| [First call](development/passagecall.csv) | Calls | Hits | Misses | Forecast | Observed | Median lead on hits | Hits at least 5s early |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Plant, carrier over 600 route units away | 520 | 371 | 149 | 70.0% | 71.3% | 10.05s | 367 |
+| Finish without plant, over 15s left | 621 | 437 | 184 | 66.5% | 70.4% | 4.00s | 186 |
+
+The plant calls caught 371 of 702 eligible positive rounds and finish calls caught 437 of 791. For a longer warning on finishes, lowering the cutoff to 35% caught 269 at least five seconds early but raised false alarms to 378 in 851 calls.
+
+- **Falcons vs PARIVISION, Mirage round 1, 55 seconds.** T3 still had 1,179 route units to travel. The five-second estimate gave a 96% chance of an open approach or plant. The 15-second model gave a 99% chance of planting. The plant came at +8.58 seconds.
+- **Spirit vs Vitality, Mirage round 8, 70 seconds.** Select misses on the plant list. With five Ts against two CTs, the model gave the plant 97% and a T win 98%. There was no plant and CT won 33 seconds later.
+- **PARIVISION vs Spirit, Ancient round 5, 95 seconds.** The first finish miss called a CT finish without a plant at 95%. A plant came at +9.03 seconds. CT still won.
+
+Use the odds and positions for offline spectator review only. On a player's own recording, mark when they first saw a lane open, heard a cue or received a call. Was the move already in progress? Check whether a teammate could cover the crossing using only information available to that player. Demo cues cannot establish what they heard.

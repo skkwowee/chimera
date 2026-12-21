@@ -1028,3 +1028,34 @@ Strict fits exclude the event, map and both teams. Intervals condition on fitted
 [The combined forecast](development/breachvalue.csv) scored .168443 against .168786 from the previous pressure model. Gain .000344 [series .000027, .000634] but [event −.000075, .000627]. Using independent casualty and C4 probabilities with the same marginals scored .168419. The win evidence does not require coupling those outcomes. On the full core benchmark, held maps moved from .148449 to .148435 and held teams from .146910 to .146912. Keep the frozen model.
 
 Strict training excludes both teams, event and map. Resampling conditions on the exploratory fits and omits repeated selection uncertainty. Development only. After the reply studies run breachgrid16.py, breachlane16.py, breachturn16.py, breachdrop16.py, breachfield16.py, breachflow16.py, breachroute16.py, breachrisk16.py, breachvalue16.py and breachcall16.py. [Try the C4 review](REPLAY_COACH.md#will-the-carrier-get-through).
+
+## Fifteen seconds to plant or finish
+
+Across [24,968 preplant pauses](development/passagegrid.csv) in 1,811 development rounds, 2,691 led to a plant within 15 seconds. Of the remainder, 2,322 ended in CT wins, 416 in T wins and 19,539 continued. Plant takes precedence even if the round ends inside the window. In 974 of 1,219 cases with open access at five seconds, the C4 was planted by fifteen. With a nearby defender the count was 389 of 1,024. These are retrospective frequencies.
+
+### What can we predict before the play?
+
+[The staged forecast](development/passageflow.csv) enumerates 56 possible sets of up to two firearm casualties and four C4 states five seconds ahead. It then estimates the chance of a plant, a finish without a plant and the winner of that finish. Training uses observed intermediate states. At held pauses the forecast averages over all 224 possibilities, using the clock deadline and team elimination constraints. Rows marked diagnostic or known_labels reveal future states and are excluded from the comparisons.
+
+| Four-outcome Brier, lower is better | Strict | Held maps | Held teams | Extra |
+|---|---:|---:|---:|---:|
+| Direct regression | .164331 | .171096 | .168126 | .161484 |
+| Direct boosted trees | .164322 | .172545 | .166042 | .161703 |
+| Staged | .159020 | .164558 | .162313 | .157183 |
+| Equal mixture of trees and staged | .157548 | .164074 | .160254 | .154551 |
+
+Strict refits exclude both teams, map and event. The staged gain over regression was positive in 53 of 61 series, 27 of 27 events and all eight maps. The 95% series interval was [.004350, .006267]. Plant Brier alone fell from .038212 to .036582. [The tree mixture](development/passagetree.csv) improved the tactical forecast again. Using the alternative attack distribution for the first death also helped (.158197). Breaking the dependence between casualty and C4 forecasts cost just .000055 with an event interval spanning zero.
+
+### Does it help pick the winner?
+
+[Round-win Brier](development/passagevalue.csv) improved from .168443 with the five-second model to .168000 with both horizons. Gain .000443 [series .000024, .000889] [event .000015, .000731]. Dropping the early state from the residual win model gave .168643. Using the tree mixture for that late-only variant scored .169000. The best tactical forecast does not automatically give the best round odds. Breaking the link between early and late branches while retaining their probabilities cost .000050 [series −.000103, .000203].
+
+[Timing controls](development/passageaudit.csv) found a .000485 gain over five seconds alone with more than 15 seconds left. With unchanged survivors and carrier, adding the current adjustment beat reusing the previous adjustment by .000208 [series −.000036, .000448]. Evidence for precise reaction timing remains weak. The full core benchmark with a half log-odds update changed from .148435 to .148330 on held maps and .146912 to .146697 on held teams. The held-map interval includes zero. Resampling fixes exploratory predictions and excludes repeated model selection. Keep the frozen benchmark and both reserved sets closed.
+
+### What the ten players add
+
+- [Reinforcement race](development/passagerace.csv) improved 15-second plant Brier from .039465 to .038844 with static access. Adding movement and cue delays scored .038917. Cycling those inputs among teammates or removing cue delays had no clear cost. Using the race directly for wins made Brier worse.
+- [Two defending angles](development/passagecross.csv) added only .000007 to plant prediction over existing route coverage. Among 1,716 hidden attacker opportunities with two defenders covering a common projected point, both damaged that attacker within five seconds just 39 times. The geometry estimates a possible crossfire.
+- [Site changes](development/passageswitch.csv) were more useful over 30 seconds. Among live-carrier pauses with at least two CTs, dividing the same plant probability between sites using the new site model improved three-way Brier from .227604 to .225895 [series gain .001102, .002322] against the focus rule. Against a movement model the gain was .000174 [−.000142, .000481]. A separate 20% opposite-site alert caught 24 of 116 eligible positive rounds in 78 calls. Two planted at the original focus and 52 had no plant in time. Six correctly identified defender shifts on the hits were already underway. Intent and perception remain unknown.
+
+After the breach studies run passagegrid16.py, passagerace16.py, passagecross16.py, passageswitch16.py, passageflow16.py, passagevalue16.py, passagetree16.py, passageaudit16.py and passagecall16.py. [Review the calls](REPLAY_COACH.md#plant-or-finish).
