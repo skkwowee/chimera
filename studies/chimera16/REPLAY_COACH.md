@@ -973,3 +973,13 @@ Use the [offline spectator viewer](../../outputs/chimera16/dueldesk_local/approa
 
 - **G2 vs Vitality, Anubis round 13, ten seconds after freeze.** The model gave 98.8% for a group approach to the right site. T3, T4 and T5 advanced along with CT3. T won.
 - **FaZe vs MOUZ, Nuke round 2, 45 seconds.** Select **Show misses only**. Despite a 96.3% group estimate toward lower, only T3 qualified. CT1, CT2 and CT5 advanced. T won anyway. Review the floor changes before interpreting an apparent lack of support.
+
+### First steps
+
+Open the [local spectator drill](../../outputs/chimera16/dueldesk_local/start.html). Pause before reveal. Compare the chance of a large displacement with the chance of heading to the selected site. Check the player's own view for a reason to leave cover. Spectator estimates cannot tell you what the player heard or knew.
+
+[First calls at 50%](development/stagecall.csv) selected 766 of 1,798 eligible T rounds and 503 of 1,801 CT rounds. Attackers had 437 hits and 329 misses, 57.0% observed versus 60.0% forecast. Defenders had 281 hits and 222 misses, 55.9% versus 61.6%. Among hits the first sampled displacement of 100 units came a median 1.5 seconds later for T and 1.0 for CT. Most misses stayed below 300 throughout. [At the same clocks](development/stagemiss.csv) without equipment, the model picked 427 and 278 correct players. Across all 9,763 clocks with multiple slow attackers, equipment identified 100 more movers, a gain of 1.02 percentage points [.71, 1.42] by event.
+
+- **Falcons vs MOUZ, Mirage round 22, 35 seconds.** T5 switched to a knife as utility inventory fell. The estimate rose from 61% without equipment to 90% with it. T5 displaced 905 units toward the left site and CT won.
+- **Spirit vs Vitality, Nuke round 21, 80 seconds.** Select **Show misses only**. T4 switched to a knife and reached 399 units from the start at two seconds. At five seconds T4 was only 276 units away. The 82% call missed even though the player moved. T won.
+- **FaZe vs MOUZ, Overpass round 23, 95 seconds.** CT3 moved 942 units without qualifying for the left site. Review the route before calling this a rotation.

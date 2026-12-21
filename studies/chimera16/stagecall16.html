@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First steps · Chimera 16</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101c25;color:#f3eedf;font:16px/1.5 system-ui,sans-serif}main{max-width:920px;padding:4vh 5%;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem;border-bottom:1px solid #56717b;padding-bottom:1rem}label,small{font-size:.87rem;color:#b8cbd3}small{letter-spacing:.1em;text-transform:uppercase}
+h1{font-size:clamp(1.6em,4vw,2.6em);margin:.3em 0;line-height:1.18}h2{font-weight:500;font-size:1.15em}section{border:1px solid #425965;background:#162933;padding:1.2rem;margin:1rem 0;border-radius:12px}p{margin:.6rem 0}
+select,button{border-radius:6px;background:#243e4b;color:inherit;border:1px solid #587481;font:inherit;padding:.45rem .72rem;cursor:pointer}button:hover{border-color:#9cdebd}button:focus-visible,select:focus-visible{outline:3px solid #f5c679}
+#reveal{background:#99e0bf;color:#13292a;font-weight:700}nav,.rates{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}nav{justify-content:space-between}b{display:block;font-size:2rem;color:#99e0bf;font-variant-numeric:tabular-nums}.rates>div{flex:1 1 130px}
+#result{margin-top:1rem;color:#facb83}#result:empty{display:none}.track{display:flex;align-items:end;gap:3px;height:116px;border-bottom:1px solid #68808b;margin:8px 0}.bar{flex:1;background:#85b7c9;border-radius:3px 3px 0 0}.over{background:#99e0bf}.muted{color:#a9c2cc;font-size:.92em}
+</style>
+<main>
+<header><small>Chimera 16 · spectator drill</small><select id="mode" aria-label="Side"><option value="0">Attackers</option><option value="1">Defenders</option></select><label><input type="checkbox" id="miss"> Show misses only</label></header>
+<h1 id="match"></h1>
+<div id="when"></div>
+<section>
+<small id="player"></small>
+<h2 id="story"></h2>
+<p>Will this player be alive and at least 300 units from here in five seconds?</p>
+<div class="rates"><div><b id="run"></b>With equipment</div><div><b id="base"></b>Without equipment</div><div><b id="site"></b>Site approach</div></div>
+<p class="muted" id="explain"></p>
+</section>
+<nav><button id="prev">Previous</button><span id="count"></span><button id="next">Next</button><button id="reveal">Reveal replay</button></nav>
+<section id="result" aria-live="polite"></section>
+<p class="muted">First forecast at or above 50% per round for this side, among slow players with room to advance. The site uses spectator positions. Equipment changes are sampled one second apart. Review the player's own recording and comms before inferring a reason.</p>
+</main>
+<script>
+const [cases,answers]=__START__;
+const el=id=>document.getElementById(id),pct=x=>(100*x).toFixed(1)+'%';
+let ids=[],pos=0;
+function paint(){
+ const c=cases[ids[pos]];
+ el('match').textContent=c.match;
+ el('when').textContent=c.arena+' · Round '+c.rnd+' · '+c.clock+'s after freeze';
+ el('count').textContent=(pos+1)+' / '+ids.length;
+ el('player').textContent=c.slot+' · '+c.distance+' units moved in the last second';
+ el('story').textContent=[c.drew?'Switched to a knife.':'',c.lost?'Utility count fell.':'',c.utility?'Utility in hand.':''].filter(Boolean).join(' ')||'Watch the next change of pace.';
+ el('run').textContent=pct(c.forecast);el('base').textContent=pct(c.baseline);el('site').textContent=pct(c.site);
+ el('explain').textContent='The last estimate also requires a clear approach to the '+c.where+' site. Consider other routes this player could take.';
+ el('result').replaceChildren();
+}
+function reset(){ids=cases.map((c,i)=>i).filter(i=>cases[i].side===Number(el('mode').value)&&(!el('miss').checked||!answers[i].hit));pos=0;paint()}
+el('mode').onchange=el('miss').onchange=reset;
+el('prev').onclick=()=>{pos=(pos+ids.length-1)%ids.length;paint()};
+el('next').onclick=()=>{pos=(pos+1)%ids.length;paint()};
+el('reveal').onclick=()=>{
+ const a=answers[ids[pos]],out=el('result');
+ out.textContent=(a.hit?'Hit':'Miss')+' · '+(a.approach?'Site approach':'No qualifying site approach')+' · '+(a.won?'T':'CT')+' won';
+ if(!a.dist.length){out.append(' · No five-second snapshot');return}
+ const tr=document.createElement('div');tr.className='track';
+ const scale=Math.max(300,...a.dist);
+ for(const d of a.dist){const b=document.createElement('div');b.className='bar'+(d>=300?' over':'');b.style.height=Math.max(1,100*d/scale)+'%';tr.append(b)}
+ out.append(tr);
+ const detail=document.createElement('div');detail.className='muted';
+ detail.textContent='Distance from start every 0.5s through 5s · '+a.dist.map(d=>d===null?'out':d).join(' · ');out.append(detail);
+};
+reset();
+</script>
+</html>

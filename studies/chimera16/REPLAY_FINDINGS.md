@@ -737,3 +737,30 @@ A T group requires two advancing attackers. A CT approach requires one advancing
 - [Previously observed descents](development/commitclock.csv) shortened the Nuke round 6 exception from 2,172 to 1,031 route units. A defender traversed the missing downward connection in round 5. At an assumed pace of 250, the revised rule issued 124 warnings with no plants and one T win. It caught 75 clock-end proxies at least ten seconds early against 52 when ranking by CT odds with matched inventory status, pool, time and coverage. The correction was developed after seeing the exceptions and has limited evidence beyond them.
 
 Run commitgrid16.py, commitpath16.py, commitwave16.py, commitjoint16.py, commitstrict16.py, commitvalue16.py and commitcall16.py after the earlier development studies. The companion scripts are commitfire16.py, commitpair16.py and commitclock16.py. [Review the group forecasts](REPLAY_COACH.md#five-second-approaches).
+
+## Predicting a start from near rest
+
+**The item change helps most with whether a player moves. Where they go remains much harder.** Score living players with at least 300 route units remaining to the cutoff site and under 60 units of travel over the last second. Require survival and at least 300 units of straight-line displacement at five seconds, counting absent endpoints as misses. The [two-stage model](development/stagelaunch.csv) multiplies that forecast by the probability of a qualifying site approach given movement. Both predictions use cutoff information only. Exclude the test event, teams and map on every refit. Score equal player observations over 61 development series. Intervals below resample whole events at fixed predictions.
+
+| Sample | Observed displacement | Without equipment | With equipment | Brier gain and 95% interval |
+|---|---:|---:|---:|---:|
+| All eligible T | 7,941/33,451 | 24.0% | 23.9% | .00380 [.00329, .00453] |
+| All eligible CT | 6,396/38,964 | 16.7% | 16.6% | .00134 [.00094, .00164] |
+| CT newly holding knife | 241/437 | 23.0% | 47.4% | .10116 [.07672, .12416] |
+| T utility count fell | 526/952 | 30.4% | 49.9% | .06175 [.05065, .07565] |
+
+The last two rows are exploratory subsets. Inventory can fall after a drop. A knife switch compares two snapshots one second apart. Only 93 of the 241 moving defenders in the knife subset qualified for the selected site. Among all actual movers, the conditional destination gain was .00014 for T and .00009 for CT, both intervals spanning zero. Integrating movement barely changed site accuracy versus a direct fit with equipment.
+
+- [Direct player approach](development/stagekit.csv) improved for CT when using their equipment instead of a living teammate's by .000229 [.000152, .000283] or their own one second earlier by .000204 [.000133, .000262]. T timing was inconclusive.
+- [Joint approach](development/stagegroup.csv) improved from .480995 to .479325 on 24,968 preplants, gaining .00167 [.00044, .00266]. The CT component drove this. Neither assignment nor timing controls clearly separated on the joint score. On 2,201 clocks with nobody gaining over 62.5 units toward the site, the gain was −.00004.
+- [Round wins](development/stagevalue.csv) worsened on the full half-step benchmark to .148837 on maps and .147095 on teams. Integrating the four movement possibilities gave .148858 and .147103. Retain the existing .148626 and .147041 blend. Validation and independent confirmation remain closed.
+
+### Timing checks
+
+[Flash inventory](development/stageflash.csv) gave a possible earlier cue. With another T losing a flash in the preceding second, 111/961 slow teammates approached within two seconds against 7.61% forecast on held teams. Additional series gave 164/1,690 against 7.41%. These are exploratory residuals. The overall predictive gain remained uncertain. Only 85 of 2,634 eligible five-on-five detonations preceded two qualifying slow teammates approaching. Naming the thrower did not reliably help.
+
+[Linking smoke ownership to the pressured site](development/stagesmoke.csv) improved 20-second plant Brier from .063565 to .063251 [.000145, .000450 gain]. At a 60% threshold, first calls got 775/958 right against 778/953 without smoke. Round wins deteriorated. Smoke geometry cannot establish what anyone perceived.
+
+[Prior-round traversals](development/stageroute.csv) cut implausibly long routes on 1,005 stable-carrier zone arrivals from 37 to 10, against 21 with reversed links. This diagnostic conditions on arrival. Reversed links scored better on the prospective all-player entry task. Keep the original graph for win forecasts.
+
+After the commit studies and inventory caches, run stagekit16.py, stagelaunch16.py, stagecall16.py and stagemiss16.py in order. Run stagegroup16.py and stagevalue16.py for transfer. The companion scripts are stageflash16.py, stageroute16.py and stagesmoke16.py. Prime stagesmoke16.py with arguments 0 and 1 separately before scoring without arguments. [Review individual starts](REPLAY_COACH.md#first-steps).
