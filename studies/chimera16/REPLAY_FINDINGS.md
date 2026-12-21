@@ -1832,3 +1832,30 @@ Quay improved 46 of 61 strict series. Giving geometry to a different teammate co
 Replacing Pine with Quay alongside Oak for resolution and keeping phase winner odds within feasible bounds improved 15-second resolution from .187672 to .187192 (44/61 series, gain .000245 to .000713). The combined winner change from .165287 to .165094 remains uncertain (−.000051 to .000445). No claim of a round-win breakthrough or causal effect.
 
 After Pine run quayread16.py with --part 0 through 3 separately, quaygrid16.py, quayroute16.py, quayhand16.py, quaynet16.py, quayearly16.py and quayscore16.py. Run quayview16.py before quaydeck16.py. Three seeds per GPU refit. All panels are overlapping development data. Selection uncertainty is excluded. Both reserves stay closed.
+
+## Reed · Who responds when the carrier is under pressure?
+
+**What preceded a break in input?** [Following the first two sampled C4 inputs](development/reedgap.csv) beyond the original five-second cutoff resolved 1,033 runs that started after an inactive pause. There were 847 nearby personal completions, 41 deaths, 18 early round ends, seven single-sample breaks and 120 live gaps in 111 rounds. The gap definition requires two missing samples while alive, with no plant or end through half a second after the final active sample. The active-at-pause group overlaps these runs.
+
+For each gap compare up to three other rounds in the series still holding input at the same elapsed duration. In the final half second through the last active sample, CTs fired in 28.3% versus 12.8% of cases (difference 8.0 to 22.7 percentage points). A teammate took opposing gun damage in 10% versus 2.5% and died in 7.5% versus 1.1%. Only one operator took gun damage. Much of the excess gunfire was already present half a second earlier. The change relative to that earlier window was uncertain. Operators also had about 15 less HP on average. Global step messages showed no clear excess. Matching leaves major differences in pressure.
+
+Of those still in zone one sample later, 31/78 who deselected the C4 fired over the next two seconds compared with 2/38 who kept it selected. Three versus 22 resumed sustained input. Neither the gap nor the switch establishes intent or what the player perceived. The win difference was uncertain.
+
+**Ten-player GPU test.** Combine the first kill's timing and side, the next kill and opener survival into 29 states. Cross them with seven concurrent site states, then marginalize the 203 paths to forecast resolution within 15 seconds and the winner. Eight player targets include giving and taking firearm damage within three seconds, proximity, death, C4 inputs, opening and being traded. A trade requires the next unique opposing gun kill on the opener within two seconds, all inside the five-second horizon.
+
+[Guard](development/reedcover.csv) adds weapon availability, aim, possible sight through smoke and flash checks, extrapolated firing lines and whether a teammate can cover the same opponent. Turn measurements follow possible step, shot, sight and damage cues. Against a network with these channels zeroed, outgoing gun damage Brier improved from .042206 to .041778 across 51/61 series. Incoming improved from .039909 to .039583. Reversing projected motion cost .000234 on incoming. Removing ally support cost .000150, but assigning that support to the wrong opponent cost only .000007. Exact enemy matching remains unproven.
+
+Removing earlier Oak and Pine cue blocks together cost .002575 on sequence Brier. Shifting those blocks one second cost .000765 and rotating them among teammates cost .001110. Muting the newer turn features had no clear cost. Guard alone scored .386672, behind Pine's directed forecast. [Mixing 10% Guard into Pine](development/reedscore.csv) improved all four refits.
+
+| Development panel | Pine | Blend | Series improved | 95% gain interval |
+|---|---:|---:|---:|---:|
+| Strict | .371876 | .371286 | 47/61 | .000333 to .000834 |
+| Maps | .391592 | .390878 | 15/16 | .000317 to .001042 |
+| Teams | .390744 | .389957 | 14/16 | .000494 to .001074 |
+| Extra | .363139 | .362308 | 35/45 | .000531 to .001132 |
+
+**Does this predict the winner?** Guard and direct-only training were almost tied (.173950 and .173962). Giving Guard 25% improved the strict sequence score slightly further to .371264 but the interval for the gain over Pine included zero. Trade alone moved from .024658 to .024639. The 15-second blend barely moved from .187192 to .187174.
+
+The clearest winner gain came from [short-handed calibration](development/reedearly.csv). With at most two survivors on either side multiply win log odds by 1.2. Holding Quay's resolution probabilities fixed within feasible bounds improved strict review winner Brier from .165094 to .164895 (gain .000016 to .000378). All three transfer estimates improved. Equal-pause change from .173030 to .172937 was uncertain. Also transferring the 25% blend's winner adjustment reached .164855 but that incremental gain was uncertain and reversed on extra. Use the simpler correction for the next comparison. The role-based correction gave similar results with teammates swapped or earlier poses.
+
+After Quay run reedgap16.py and reedcover16.py. Run reednet16.py then reedguard16.py on GPU. Run reedearly16.py before reedscore16.py, and reedview16.py before reeddeck16.py. Three seeds per GPU refit. Review scores equalize series, rounds and pauses. Intervals resample series with forecasts fixed. Choices followed inspection of overlapping development panels. Both reserves remain closed.

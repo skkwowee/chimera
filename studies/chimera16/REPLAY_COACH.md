@@ -1520,3 +1520,19 @@ Each list takes its first qualifying pause per round. [Across 1,791 eligible rou
 * **G2 vs MOUZ, Vertigo round 7 at 70s.** T4 fired after just .05s, planted at +5.22s and died at +5.36s. The forecast came too late to count. Rewind before evaluating cover.
 
 The other three lists overlap. Gun damage matched 227 of 558 alerts, firing 407 of 812 and death 112 of 328. Median lead on matches was about four seconds. Inspect misses before using any pattern in review.
+
+## Reed · Who makes first contact beside the carrier?
+
+Use the [local escort replay](../../outputs/chimera16/dueldesk_local/reed.html). Before revealing the outcome, trace the carrier's aim and your own route. Would turning leave the carrier without cover? Inspect walls and elevation in the demo. The card shows only friendly trails and estimated anonymous steps. It assumes friendly telemetry. Missing signals can look like silence.
+
+Here contact means giving or taking gun damage within ten seconds before a plant. The carrier is outside the zone with C4 unselected. The first-contact list requires at least two other Ts within 900 units. The first second must pass without a plant, gunfire by those candidates, their damage exchange, kill or death. A tie misses.
+
+[Among 2,969 pauses with one qualifying first participant](development/reedview.csv), using how teammates face and move relative to each other plus both routes identified 59.7%, versus 57.6% for the shortest route to the carrier's nearer site. Across all 29,828 eligible player observations including no event, Brier improved from .086126 for fitted distance to .084460. Recent personal step timing gave a small improvement over shifted or reassigned timing for any contact.
+
+[First alerts at 35%](development/reeddeck.csv) covered 408 of 1,673 eligible rounds. The player named was correct 170 times (41.7% versus 40.7% forecast, 4.26s median lead). Of 238 misses another candidate was first 60 times, 77 failed the lead requirement and 101 had no unique qualifying event. On those exact alerts shortest route tied the model within uncertainty. The less specific any-contact list matched 355/689 with 4.20s median lead.
+
+* **Falcons vs Vitality, Inferno round 1 at 50s.** T2 was farther by route but advancing faster. T2 dealt gun damage at +4.50s. Check where the two paths separated.
+* **Falcons vs NAVI, Inferno round 4 at 55s.** T3 was the 49.6% pick. A teammate made first contact. T3 fired at +7.38s without exchanging gun damage. Watch the angle while the gap widens.
+* **G2 vs NAVI, Dust2 round 16 at 105s.** T4 took damage at +1.44s and died at +1.70s. A teammate planted at +6.31s. Review the time available to support T4.
+
+**Spectator replay.** In MOUZ vs Vitality, Mirage round 6, a teammate died at tick 44175. T4's last active C4 input was 44189, the C4 was deselected by 44197 and T4 killed the same opponent at 44278, then planted at 44734. Review the trade and the later plant separately. The sequence cannot tell us what prompted the switch.
