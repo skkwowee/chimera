@@ -1393,3 +1393,23 @@ Run crestcount16.py after pulsewin16.py, then crestdir16.py. Run cresttail16.py 
 [Second kill roles](development/shoretail.csv) distinguish trades, repeat kills, disjoint kills by either team and no second gun kill in the modeled two-to-four casualty branches. Reusing the earlier ranking of individual follow-ups took all-pause role Brier from .082417 to .081752, gain .000666 [.000400, .000929]. The change helped on all three refits. It did not improve casualty direction over the earlier pooled continuation.
 
 After the crest studies run shoreview16.py then shorefold16.py and shorecall16.py. Run shorerace16.py before shoreprice16.py and shorequiet16.py. Separate studies are shoretail16.py and shorehelp16.py. Development only. Series intervals hold forecasts fixed and omit model selection uncertainty.
+
+### Which teammates will reach a site together?
+
+**Allowing teammates to arrive or stay together helped forecast local numbers across all four refits.** Before each play, choose one site by current T proximity and C4 travel. Count each side's living players within 900 route units of that region five seconds later. Early endings and missing samples count as no recorded presence. The proximity rule cannot establish who controls a crossing.
+
+* [Predicting each player](development/tidezone.csv) across 207,968 living slots improved Brier from .058733 for direct regression to .057552 using the earlier survival model, gain .001182 [.000996, .001363]. Holding survival fixed, replacing recent movement, heading and cues with earlier ones scored .059187. Reassigning cues alone among teammates actually scored slightly better. The evidence supports movement and shared activity more clearly than individual sound response.
+* [Enumerating all 1,024 loss sets](development/tideroster.csv) and drawing each survivor's presence independently gave .554050 Brier for the exact pair of local counts versus .560476 using direct player probabilities. Rotating the local presence probabilities among live teammates while keeping casualty forecasts fixed scored .560554.
+* [Sharing a random threshold within each team](development/tidepace.csv) on half the draws and keeping independent decisions on the other half scored **.546901**. Every player's probability stayed fixed. Gain .007148 [.005775, .008458], positive in 53 of 61 series. Map, team and extra refit gains were .009301, .009044 and .005287. Sharing on every draw hurt. Splitting teammates into two spatial groups beat shuffling their memberships by .001465, but using one group worked better. This dependence could reflect common game state or shared forecast errors.
+* [Requiring a sampled endpoint for evaluation](development/tidecall.csv) retained a .005088 gain on 24,007 clocks. At the first eligible pause per round the gain reversed to −.002800 [−.008946, .003255]. The model needs a different early-round check.
+* [Integrating 36 loss counts and 36 local counts](development/tidevalue.csv) with the 25% shared model improved round-win Brier from .169739 direct to .168698. The gain over casualty counts alone was uncertain at .000049 [−.000470, .000550]. The earlier C4 and 15-second forecast scored .168000. Keep that comparison in future tests.
+
+### Trading near the objective
+
+[Among 823 one-for-one windows](development/tidetail.csv), the opening killer's team won 5.97 percentage points less often when the opening killer fell next than when a different teammate fell. The existing player model expected a 9.18-point gap. Incorporating kill roles, site and carrier exposure prospectively gave just .000008 round Brier gain [−.000013, .000029]. Actual death coordinates were reserved for retrospective checks.
+
+[Forecasting helper responses](development/tidehelp.csv) 375 ms after 8,463 injuries helped three-second casualty deficit Brier, .180203 to .179049. The added gain over forecasting casualty balance alone disappeared on first injuries per round. At a 25% trade threshold, 260 of 630 first calls succeeded against a mean forecast of 41.35%. We found no clear plant or round gain.
+
+[Reparsing all 83 development demos](development/tideview.csv) restored 36,171 earlier step messages in the preceding second. Only 937 of 196,265 quiet observations changed their excess activity flag. Personal injury Brier was .017821 versus .017815 retaining the latest steps. Actual hearing remains unknown.
+
+Run tidezone16.py, tideroster16.py, tidepace16.py, tidevalue16.py and tidecall16.py in order. Separate studies are tideview16.py, tidehelp16.py and tidetail16.py. All results are exploratory. Series intervals hold forecasts fixed and omit repeated model selection.

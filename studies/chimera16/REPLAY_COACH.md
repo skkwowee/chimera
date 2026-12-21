@@ -1301,3 +1301,14 @@ Compare two MOUZ vs Spirit pauses with a new step cue and possible flash impairm
 Two examples involve a possible flash and recorded steps. In Falcons vs FURIA on Mirage, round 13 at 25s, T1 took damage 1.12s after a 33.5% forecast. In FURIA vs Vitality on Ancient, round 17 at 20s, T4 had a 45.0% forecast and took no firearm damage within two seconds. Rewind your camera and check how much cover you had during the flash. Could teammates account for the sound? Even at the higher threshold most calls are false alarms.
 
 For spectator review only, the separate helper model named a successful trade in 115 of 348 first calls at 20% when the sampled line was blocked at impact and 375 ms later. It forecast 32.1% against 33.0% observed, with 233 false alarms and 37 hits at least one second early. Keep these opponent-specific forecasts out of player advice.
+
+### Who will be nearby in five seconds?
+
+[Open the spectator exercise](../../outputs/chimera16/dueldesk_local/tide.html) after running tidecall16.py. Look for at least two Ts and no CT within 900 route units of the model's chosen site five seconds later. Each list takes the first qualifying call per round while this formation is absent. Lists can overlap. Player probabilities use both teams' state and belong only in spectator review.
+
+| [Threshold](development/tidecall.csv) | Calls / rounds | Hits | False alarms | Forecast / observed |
+|---|---:|---:|---:|---:|
+| 20% | 754 / 1,811 | 350 | 404 | 35.3% / 46.4% |
+| 40% | 293 / 1,811 | 190 | 103 | 54.1% / 64.8% |
+
+The first calls underestimated the frequency of this formation. On Inferno, PARIVISION vs Vitality round 23 at 85s, one T was nearby and three were there five seconds later. On Dust2, Spirit vs The MongolZ round 1 at 55s, the model gave a similar 86% chance. The Ts won, but there was no five-second sample. The formation forecast scored a miss. Check whether the approaching players could actually support each other from their angles.
