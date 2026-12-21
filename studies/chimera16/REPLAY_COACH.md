@@ -1065,3 +1065,20 @@ Only 226 of the 621 correct unrestricted calls had a full second of lead. With t
 - **G2 vs Vitality, Dust2 round 10, 60 seconds.** The first unrestricted miss gave CT1 a 95.1% chance to kill T5. T5 killed CT1 after 0.375 seconds. CT still won the round.
 
 For player review, replay the player's own view with audio. Mark the first cue they could verify, when they committed to the angle and whether a teammate could respond. Keep hidden positions and spectator probabilities out of player advice.
+
+### Trade or repeat?
+
+In the [spectator viewer](../../outputs/chimera16/dueldesk_local/reply.html), call the pattern first. Then pick the likely helper and compare the odds of that exact sequence. The round estimate uses the earlier pressure forecast with the updated follow-up model. The pattern uses the newer five-second forecast. Only the first two opposing gun kills count.
+
+[At the first 15% forecast per pattern per round](development/replycall.csv), there were 1,811 eligible rounds.
+
+| Pattern | Correct / calls | Misses | Mean forecast | Observed | Both kills named | Correct ≥1s before first kill |
+|---|---:|---:|---:|---:|---:|---:|
+| Trade | 228 / 1,024 | 796 | 23.6% | 22.3% | 110 | 80 |
+| Repeat | 94 / 454 | 360 | 22.4% | 20.7% | 43 | 35 |
+
+- **Aurora vs The MongolZ, Dust2 round 5, 95 seconds.** CT1 killed T4 after two ticks. T2 traded CT1 at +1.234 seconds. The first trade card called the pattern but expected T1 to answer.
+- **Spirit vs Vitality, Nuke round 7, 85 seconds.** The first repeat card favored CT2 killing T1 and then T5. T5 killed CT2 five ticks after T1 fell.
+- **Aurora vs The MongolZ, Inferno round 17, 50 seconds.** The second repeat card called both CT2 kills correctly. The CTs won despite a 74% T win forecast.
+
+[Starting at an observed death](development/replyturn.csv) gives a different drill. At 40%, 222 of 405 named trade calls were correct with 183 misses. Forecast 58.9%, observed 54.8%. Just 86 hits left half a second and 28 left a full second. Review the helper's own recording for the first cue they could verify, their angle and whether they had already committed. Keep unseen positions and spectator odds out of player advice.

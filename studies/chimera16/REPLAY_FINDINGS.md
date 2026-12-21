@@ -962,3 +962,37 @@ Time still mattered for a narrower question. For a first kill **one to five seco
 The prior model for the second kill and the value of casualties stayed fixed. Strict preplant round-win Brier moved from .168977 to .169052 with the pooled forecast, gain −.000076 [−.000144, .000009]. The timed forecast scored .169081. The direct round model scored .169234 and the earlier pressure and geometry variant .168920. Full core pooled scores were .148498 on held maps and .146967 on held teams. Keep the frozen round model. Next test whether time left to reply, site access and the survivor's ability to keep fighting alter the value of a first kill.
 
 Development only. Strict fits excluded the event, map and both teams. Intervals resample events unless labeled by series, condition on fitted predictions and omit repeated selection uncertainty. These associations cannot establish what a different action would have caused. After the reticle studies run triggergrid16.py, triggerpath16.py, triggerteam16.py and triggercue16.py, then triggertime16.py, triggerrank16.py, triggeraim16.py, triggerjoint16.py and triggercall16.py.
+
+## Who answers the first kill?
+
+**The next two kills became easier to predict. Round odds improved slightly when we kept the earlier first-kill forecast.** The two tasks prefer different estimates of how soon a fight begins. On 24,968 development preplant pauses, [the round model](development/replyscale.csv) kept the earlier pressure and geometry forecast for the first kill, then used new estimates of follow-up fights and the impact of losses on small squads. Strict round-win Brier improved from .168920 to .168786. The gain was .000134 [95% event interval .000069, .000222], positive in 43 of 61 series, 23 of 27 events and seven of eight maps.
+
+| Preplant refit | Earlier pressure model | Updated follow-up and payoff | Gain |
+|---|---:|---:|---:|
+| Strict | .168920 | .168786 | .000134 |
+| Held maps | .171314 | .171141 | .000173 |
+| Held teams | .169979 | .169797 | .000182 |
+| Extra series | .166493 | .166347 | .000146 |
+
+On the full core benchmark, the fixed half-logit update scored .148449 on held maps and .146910 on held teams. Both gain intervals against the earlier pressure model include zero. The gain over the direct preplant round forecast was also uncertain. Keep the frozen model.
+
+### Mechanics and position
+
+- [Who could answer?](development/replypath.csv) Remove the hypothetical first victim and check the remaining opponents' spacing and angles relative to the shooter and casualty. Given the first kill, trade, repeat or neither scored .279946 previously, .274300 with two distance measures and .272843 with projected paths. At all pauses, the extra benefit of projecting movement over distances and shared angle remained uncertain.
+- [Will another kill fit in the window?](development/replyhazard.csv) Fit on the first kill's interval, predict all four intervals at the pause, then average with the forecast delay for each candidate. Given the first killer and victim, follow-up Brier improved from .170955 to .165348. Reversing motion scored .165976. Reassigning the shooter scored .165961 with an inconclusive gap. Giving the model the wrong order of interval weights scored .179873.
+- [Who fights next?](development/replyorder.csv) Blend 40% of the log probability of a first kill, discounting immediate fights, into the second-kill ranking while retaining roles and crossfire features. Among 2,298 resolved double kills, Brier fell from .805890 to .796604 and exact second-kill picks rose from 746 to 761. Gains were clearest when the second fight involved two new players. Repeats remained difficult. Blend weights were explored on development.
+- [Across all clocks](development/replymix.csv), the net kill difference through the first two gun kills scored .285157 against .294060 for a [direct eleven-way model](development/replydirect.csv) and .285997 for the same first forecast with the old follow-up. The latter gain was .000840 [.000492, .001206]. Held maps, teams and extra series gained .000813, .000756 and .001093 respectively.
+
+### Why timing matters
+
+[The observation window](development/replywindow.csv) explains much of the apparent urgency. If the first kill happened before half a second, another followed before the five-second deadline 53.0% of the time. For first kills at 2.5 to 5 seconds this fell to 20.8%. Give both groups one second after the first death, excluding late cases with less than a second left to observe, and the rates are 18.5% and 17.5%.
+
+In [a separate two-second test](development/replyturn.csv) starting at 4,620 sampled firearm deaths with a surviving helper, we scored the first direct contest between killer and helper, allowing other fights in between. Naming the helper and direction or no contest improved from .274582 to .263409 [series gain .006199, .015701]. Most of the gain came from checking nearby firing lanes. Movement added .001745 [−.000693, .004052] over those checks. Changes in aim and movement aligned with gunfire, footsteps, possible sight or damage added no clear benefit. Restricting to one death per round also left the overall gain uncertain. Demo events and static geometry cannot establish hearing, sight or intent.
+
+### From a fight to a round
+
+At equal starting numbers the first killer's team won 75.2% of 1,571 single-kill windows, 90.0% of 200 repeats and 53.7% of 315 trades. The traded group's average pre-fight forecast was already 53.2%. These retrospective comparisons cannot measure what a different play would have caused.
+
+[Allowing for squad size](development/replypayoff.csv) improved strict round Brier from .169027 to .168941 with the newer first forecast. Adding broader site and isolation features worsened it to .169311. Substituting the earlier pressure forecast yielded .168786. Feeding the realized first two kills to the value model would score .159250, a retrospective diagnostic only. Next test whether a site becomes uncontested, who retains a usable route to C4 and whether a surviving player can hold that space after the exchange.
+
+Strict fits exclude the event, map and both teams. Intervals condition on fitted predictions and omit selection uncertainty. Development only. After the trigger studies run replywindow16.py, replydirect16.py, replypath16.py, replyturn16.py, replyorder16.py, replyhazard16.py, replymix16.py, replypayoff16.py, replyscale16.py and replycall16.py. [Review the calls](REPLAY_COACH.md#trade-or-repeat).
