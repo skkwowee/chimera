@@ -1722,3 +1722,40 @@ Both 15-second gains had positive series intervals (.000350 to .002536 and .0004
 **Ancient, MIBR vs B8, round 1.** T3 and T4 both stepped at tick 2400. CT4 wounded T3 at 2413. By 2429 CT2 had reduced aim error toward T3 from 18.4° to 6.4°. The forecast moved from 10.6% to 32.8%. CT2 hit T3 at 2466. Multiple players made noise and the geometry was sampled. Neither hearing nor the reason for the turn can be established.
 
 After Keel run larchnet16.py, larchscore16.py, larchearly16.py and larchstake16.py. Run larchcover16.py separately and larchview16.py before larchdeck16.py. Three seeds per GPU refit. Intervals resample series with predictions fixed and omit search uncertainty. Both reserves remain closed.
+
+### How much does the first fight tell us about the reply?
+
+[The strongest five-second forecast](development/marshmix.csv) averaged two estimates of the next gun kill before scoring every legal reply. One came from Keel's round-weighted network. The other used Trigger's four time windows and a blend of Trigger and Jetty for the pair and the shooting side. We pooled these into Larch's two time windows and evaluated its seven follow-ups for each possible opener. The 29 outcomes include no unique opening, the opening side and timing, the reply and whether the opener survives.
+
+| Development result | Larch | Equal blend | Series improved |
+| --- | ---: | ---: | ---: |
+| Full sequence, 24,968 pauses | .379274 | .372904 | 55/61 |
+| First two gun losses by side | .356179 | .349301 | 58/61 |
+| Full sequence, map refit | .401227 | .393235 | 15/16 |
+| Full sequence, team refit | .399028 | .391604 | 16/16 |
+| Full sequence, extra series | .371436 | .364753 | 42/45 |
+
+These are Brier scores with equal weight per series, round within series and pause within round. The strict full sequence gain was .006370 (95% series interval .005130 to .007564). Giving every pause equal weight also helped, .341586 to .334933. The refits overlap. Series resampling holds fitted predictions fixed and omits selection uncertainty.
+
+**Which player matters?** Replacing only opening incidence already reached .374820. Using the entire new first-kill distribution without averaging scored .374628. Rotating its probabilities among living teammates kept opening time and side fixed but worsened that score to .378977 in aggregate. Correct assignment won in 60 of 61 series. Keeping the earlier plausible identities with the new time and side gave .374667. So assigning a fight to the wrong person hurts the follow-up forecast. Distinguishing between two reasonable assignments is much harder.
+
+**How far does timing carry?** [A separate GPU model](marshnet16.py) estimated the rate of each possible reply in the first half second, the next 1.5 seconds and the remaining time. It accounted for the time left after each hypothetical kill and whether a nearby helper could respond. [When supplied the actual first pair and timing](development/marshscore.csv), its seven-way reply Brier improved from .501094 to .492555, and next pair Brier from .536516 to .529634. Those diagnostic results benefit from knowing the first tick. Before either kill, keeping the original coarse first distribution, the sequence score worsened to .379915. Integrating two times per window gave .380011. Removing explicit spacing or reassigning cue features did not reliably hurt trade prediction. Keep the simpler reply model.
+
+**Does that change who wins?** The blend moved the sequence-only winner score from .167807 to .167743 (gain −.000037 to .000165). Passing its predicted casualty mix through the 15-second outcome model worsened the stronger round forecast from .166013 to .166047. Keep the improved fight prediction separate from that forecast.
+
+#### When a push speeds up
+
+[Eight seconds of recent movement and contact](development/marshearly.csv) helped distinguish an unresolved preplant from a plant or a round ending without a plant within 15 seconds. We averaged adjustments from pace and cue history, keeping the earlier winner estimates within each outcome. Scored equally per pause, four-way Brier improved from .158324 to .157842 (gain .000159 to .000796). Pace alone reached .157992. The added cue effect was uncertain, and assigning reactions to individual players failed to beat teammate controls consistently. Several players moving fast at once need not be coordinating.
+
+Round-balanced joint Brier for resolution and winner improved from .474872 to .474233. Winner Brier alone moved from .166013 to .165944 (gain .000006 to .000134). At the first pause that same review forecast worsened from .219713 to .219948. The separate equal-pause winner score went from .174168 to .174141. These estimates reflect development choices. Both reserves remain closed.
+
+* **MOUZ vs FaZe, Nuke round 2 at 80 seconds.** In a 4v4 the movement and contact update increased the 15-second plant probability from 16.7% to 21.6%. The plant came 13.52 seconds later. T won.
+* **Aurora vs The MongolZ, Mirage round 18 at 65 seconds.** In a 5v5 neither side had exceeded the sampled movement threshold of 145 units per second. The chance of continued preplant rose from 56.2% to 67.9%. CT won 5.16 seconds later.
+
+#### A teammate can rescue either side of a duel
+
+[At 8,909 nonlethal injuries](development/marshcover.csv) we forecast which participant would kill the other and whether a teammate would kill that winner, both within two seconds of impact. This improved trade Brier from .087925 for direct prediction to .087136 (gain .000088 to .001546). The first-injury-only interval included zero. Rotating teammate headings worsened the direct score to .089434. Of 420 first warnings at 30%, 144 were trades. In 102 the model also identified the helper. Only 72 of those gave half a second before the second kill.
+
+In Spirit vs MOUZ on Nuke, round 11, T5 wounded CT4 at tick 100324. CT4 killed T5 twelve ticks later and T4 traded CT4 at +41. On first injuries the model pricing both directions improved winner Brier from .199048 to .198665 over a first-kill-only estimate. A broader casualty model scored .197216.
+
+Run marshnet16.py, marshscore16.py and marshmix16.py after Larch. Run marshearly16.py and marshcover16.py separately. Run marshview16.py before marshdeck16.py. The GPU comparisons use three seeds each. Player-level and model archives stay local.

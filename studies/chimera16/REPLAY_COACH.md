@@ -1457,3 +1457,18 @@ Across all calls, 239 of 305 became plants. In 34 misses T still won without pla
 * **Inferno, Natus Vincere vs Vitality, round 3 at 26.91s.** CT5 had 37 HP, moved 38 units and turned 80°. The 38% warning missed. CT5 avoided the trade. The turn alone cannot explain why.
 
 The second menu option in the earlier Isle, Jetty and Keel pages now displays the correct group name. The cases and scores are unchanged.
+
+### Before the next fight
+
+[Open Before the next fight](../../outputs/chimera16/dueldesk_local/marsh.html) locally. The pause comes before the player's next shot. No personal gunfire, health decline or sampled opponent on screen occurred in the preceding second. Two or more opponents remain. The gold marks show possible step activity in eighths of a second. Missing messages can look like silence. The demo does not reveal what the player heard.
+
+The card separates two questions. How likely are you to get a kill in the next three seconds and survive that tick? If that happens, how likely is a different opponent to kill you within two seconds of your kill? Multiplying those probabilities gives the chance of both events. A high conditional risk can coexist with a low chance of the whole sequence.
+
+[Before the fight](development/marshview.csv), 458 of 189,478 eligible player pauses led to that sequence. Across 8,957 team pauses with differing step estimates, players with a possible cue got a kill 7.40% of the time versus 1.73% for their quiet teammates without that cue. The full trade sequence occurred in 1.45% versus 0.16%. Location, spacing and the chance of contact can explain part of that difference. Counting recent intervals with activity helped mainly in predicting the kill. The advantage over older activity or team counts remained uncertain.
+
+[The step count list](development/marshdeck.csv) takes the highest qualifying forecast at the first 2% crossing per round. It covered 1,192 of 1,811 rounds. The average estimate was 3.04% and the observed rate was 3.61% (43 successes, 1,149 false alarms). Only 19 successes had at least a second before firing, exchanging damage or getting the kill. Median lead to a first personal firearm event or kill was 0.88 seconds. Use these to review pre-fight decisions. The false alarm rate makes this unsuitable for live warnings.
+
+**Watch the forecast update after reveal.** In 695 matched cases with both a kill and a later injury review, conditional trade Brier improved from .130543 to .119260 after a median 2.13 seconds. The improvement was uncertain in the 643 cases with no estimated opponent on the later screen. This comparison selects only cases that reached both stages after the fact.
+
+* **Dust2, Natus Vincere vs Spirit, round 8 at 45s.** As CT3, your closest teammate was 1,347 units away. The step-presence model put the full sequence at 3.05% and trade risk given a kill at 25.4%. You got the kill at +2.30s. The later estimate rose to 27.6% at +2.59s. You died at +3.41s. Check which route back to cover was available before firing.
+* **Mirage, FURIA vs Spirit, round 23 at 85s.** CT5 got a kill at +1.77s. Conditional risk fell from 24.0% to 19.8%. CT5 died at +4.88s, outside the trade window. That later death still deserves review.
