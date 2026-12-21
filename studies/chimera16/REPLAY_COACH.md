@@ -701,3 +701,31 @@ Run gappool16.py after gapcontext16.py, then gapswap16.py. gapwhen16.py and gapo
 [Adjusting for living counts, health, equipment, elapsed time, map, benchmark probability and total fight risk](development/gapadjust.csv) left a 3.1 percentage point association on maps and 3.3 on teams per standard deviation of remaining concentration difference. In 735 full 5v5 rounds the map estimate was 3.4 points. Omitting one series and refitting the controls gave 2.8 to 4.0 points. These are exploratory correlations on the same 16 series, with bootstrap intervals holding controls fixed. They do not measure a forecast improvement or justify advice to concentrate players.
 
 Run gapphase16.py, gapstage16.py and gapexposure16.py after gappool16.py. gapadjust16.py also uses the retained round forecasts from territorymix16.py.
+
+## Around the corner
+
+Run [gaplanes16.py](gaplanes16.py), [gapcue16.py](gapcue16.py), [gaplead16.py](gaplead16.py) and [lanedesk16.py](lanedesk16.py) from the repository root with the local development caches. The exporter uses the [viewer template](lanedesk16.html) and writes `outputs/chimera16/dueldesk_local/lanes.html`. All 332 forecasts stay on this computer. Open the file directly. The left and right arrows navigate, and R reveals the replay outcome.
+
+The exercise asks which two opponents might exchange firearm damage within three seconds. Pause at the recorded tick and compare the three probabilities. The route model projects the last half second of movement straight and through 45° turns, checking static rays every half second up to 1.5 seconds. One player holds position during each projection. The other models use the same current information without projected lanes or reverse movement in the projection.
+
+**Example from the first card.** On Nuke, round 2, tick 15123, the tested rays between T2 and CT2 are blocked. Continuing T2’s movement could open a line to a stationary CT2 in half a second. Projected routes raised the model estimate from 40.6% to 75.7%. CT2 hit T2 0.42 seconds later. T2 had other potential cues, including a step by CT1 within the reported radius a quarter second before the forecast. The demo cannot establish what T2 heard or why they turned.
+
+Select any living player to inspect four half-second intervals of movement, changes in facing, shots, health loss, potential sight, smoke, possible flash effects and opposing footstep events within the recorded radius. The display uses information available through the cutoff. Only the outcome reveal uses later damage. The diagram shows top-down movement without wall or floor geometry. The spectator can inspect both teams’ hidden positions. Keep the forecast out of player advice.
+
+### What worked
+
+[Pair-level evaluation](development/gaplanes.csv) covered 201,238 living T–CT pair snapshots with 4,121 damage events. Each pair counts once per snapshot, including when both players deal damage. The two snapshots nearest each other in a round are at least five seconds apart. The base model includes current distance, facing, closing speed, phase, sight, smoke, prior contact and recent gunfire.
+
+| Three-second pair Brier | Teams excluded | Teams and map excluded |
+| --- | ---: | ---: |
+| Base | 0.014685 | 0.014732 |
+| Reversed projection | 0.014648 | 0.014700 |
+| Forward projection | 0.014056 | 0.014095 |
+
+Forward projections improved Brier over both controls in all 16 series on both splits. The held-map gain over base was 0.000637 (95% paired series interval 0.000551 to 0.000728). Average precision rose from 0.436 to 0.473. This is a different target and prevalence from round wins.
+
+For the exercise, all eight current rays between the two players are blocked, the pair has no recent recorded contact, neither has fired in half a second and a projection opens at least one line. Take the highest-scoring eligible pair at the first 50% crossing per round. Among 774 scored rounds across 35 demos, 708 had an eligible pair and 332 triggered. Of those, 216 were correct with a median 0.89 seconds to first damage. Another pair can fight earlier.
+
+[Timing test](development/gaplead.csv) combines the probability of damage by three seconds with a second estimate for damage first arriving one to three seconds ahead. Retrospectively matching 332 alerts improved timely calls from 97 to 109, while misses rose from 116 to 124. A fixed 0.40 cutoff on the average score produced 317 alerts. Of 103 timely hits, another pair took damage first in 34 and only 53 left a full second before anyone fired. Use the score to prioritize a camera. A spoken prediction can arrive late.
+
+[Footstep review](development/gapcue.csv) selects the first qualifying call separately within each subgroup. With a one-way step in range, no sampled prior sight between the pair and no shots from either in the preceding two seconds, 85 of 125 calls were correct. The potential listener hit first in 55 cases and took damage first in 30. With a current modeled smoke intersection, only 21 of 51 calls were correct. Projections also helped without any of the measured cues. The sound event records a radius. Occlusion, masking and actual receipt are unresolved.

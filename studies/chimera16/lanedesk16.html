@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Chimera 16 · Around the corner</title>
+<style>
+:root{color-scheme:dark;--muted:#a7b6c6;--line:#304153;--ice:#7dd9ef;--gold:#ffbf72;--mint:#95eac9}
+*{box-sizing:border-box}
+body{margin:0;background:#0c121b;color:#eff4f7;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:38px 24px}
+header,nav,.row,.pager,footer,.badges{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,label,footer,p,.meta,summary{color:var(--muted)}
+small,.tag{font:600 .75rem/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.tag{color:var(--mint)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,4vw,2.85rem);letter-spacing:-.045em}
+h2{font-size:1.3rem}
+header p{max-width:40ch;font-size:.93rem}
+nav{margin:28px 0 16px;border-top:1px solid var(--line);padding-top:20px}
+button,select{font:inherit;font-size:.93rem;border-radius:8px;padding:9px 14px;color:#edf4fb;background:#182636;border:1px solid #3a526b;cursor:pointer}
+button:hover,select:hover{border-color:var(--ice)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+.pager span{font-size:.93rem;color:var(--muted);width:84px;text-align:center}
+.grid{display:grid;grid-template-columns:1.32fr 1fr;gap:16px;align-items:stretch}
+section{background:#141e2b;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.scene{display:flex;flex-direction:column}
+.scene .row{padding:16px 18px}
+.scene p,.meta{font-size:.86rem;overflow-wrap:anywhere}
+.scene .info{padding:14px 18px 18px}
+#map{font-weight:650;text-transform:capitalize}
+svg{width:100%;flex:1;min-height:230px;background:#0b1622;display:block}
+.legend{font-size:.84rem;color:#a4b9cd}
+.panel{display:flex;flex-direction:column;padding:24px;gap:13px}
+.panel h2{font-size:clamp(1.9rem,4vw,2.4rem);letter-spacing:-.04em}
+.t{color:var(--gold)}.ct{color:var(--ice)}
+#prob{color:var(--mint);font-size:2.3rem;letter-spacing:-.035em}
+#reason{color:#e4edf6;min-height:3em}
+#checks{border-top:1px solid var(--line);padding-top:12px;font-size:.87rem;line-height:1.7}
+#reveal{background:var(--mint);border:none;color:#0c2b25;font-weight:700;padding:12px 14px;margin-top:auto}
+#answer{font-size:.95rem;padding:11px 14px;background:#0c1622;border-radius:8px;color:#eaf2f9}
+#answer[hidden]{display:none}
+.badges{font-size:.87rem;color:var(--muted);padding-top:6px}
+.badges span{color:#e8eef4}
+footer{margin:20px 0;border-bottom:1px solid var(--line);padding-bottom:20px;font-size:.9rem}
+footer b{font-size:1.08rem;color:#f3f6fa}
+summary{cursor:pointer}
+details p{font-size:.93rem;margin:10px 0;max-width:85ch}
+.review{padding:20px;margin-top:18px}
+#slots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:14px 0}
+#slots button{padding:7px 0}
+#slots button[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor;background:#223649}
+#slots button:disabled{opacity:.4}
+#slots small{font-size:.69rem;letter-spacing:0;display:block}
+#log{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+#log div{border-radius:8px;padding:12px;background:#0d1723;font-size:.88rem}
+#log b{display:block;margin:6px 0;color:#e2eaf3;font-weight:550}
+#log p{margin-top:4px}
+#summary{font-size:.91rem;color:#d1ddea}
+@media(max-width:780px){main{padding:20px 14px}.review{padding:14px}#slots{grid-template-columns:repeat(5,1fr)}#log{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}nav{margin:16px 0}.panel{padding:18px}.pager{width:100%}.scene .row{padding:12px 14px}.scene .info{padding:12px 14px}svg{max-height:360px}.panel h2,#prob{font-size:1.85rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="tag">Chimera 16 &nbsp; / &nbsp; Spectator review</div><h1>Around the corner</h1></div>
+<p>Pause at the demo tick. Will either of the two highlighted players deal gun damage to the other in the next three seconds?</p>
+</header>
+<nav aria-label="Choose a forecast">
+<label>Map &nbsp;<select id="filter"><option value="">All maps</option></select></label>
+<div class="pager"><button id="prev">← Previous</button><span id="count"></span><button id="next">Next →</button></div>
+</nav>
+<div class="grid">
+<section class="scene" aria-label="Positions at forecast time">
+<div class="row"><div><div id="map"></div><p id="tick"></p></div><button id="scope" aria-pressed="false">Show team positions</button></div>
+<svg id="plot" viewBox="0 0 560 340" role="img" aria-label="Top-down positions, movement and facing"></svg>
+<div class="info"><div class="legend">Trails show the last second. Wedges show facing. Walls and floors are omitted.</div>
+<div class="badges"><span id="distance"></span><span id="height"></span><span id="alive"></span></div></div>
+</section>
+<section class="panel" aria-label="Forecast">
+<small>Three-second pair forecast</small>
+<div class="row"><h2><span id="t" class="t"></span> <small>vs</small> <span id="c" class="ct"></span></h2><b id="prob"></b></div>
+<p id="reason"></p>
+<p id="checks"></p>
+<div class="meta" id="demo"></div><p id="summary"></p>
+<button id="reveal" aria-expanded="false" aria-controls="answer">Reveal what happened</button>
+<div id="answer" aria-live="polite" hidden></div>
+</section>
+</div>
+<section class="review">
+<div class="row"><h2>Two seconds before the call</h2><span class="meta" id="inspect"></span></div>
+<p class="meta">Pick a living player to inspect the demo. The highlighted pair appears in the forecast above.</p>
+<div id="slots" role="group" aria-label="Player history"></div>
+<div id="log" aria-live="polite"></div>
+<p class="meta">Each interval shows 3D displacement, change in horizontal facing and shots by this player. The last line lists opposing footsteps within the recorded radius. Times are relative to the call. A step in range does not establish hearing.</p>
+</section>
+<footer><span><b>332</b> calls across 774 rounds</span><span><b>216</b> correct pairs</span><span><b>97</b> correct with ≥1 s lead</span><span><b>116</b> misses</span></footer>
+<details><summary>How to interpret these calls</summary>
+<p>Offline development replays only. Each prediction excludes the evaluated teams and map from training. Positions include hidden opponents. This spectator exercise cannot tell what a player saw, heard or intended.</p>
+<p>At the sampled time all eight tested sightlines between the pair are blocked. The projection holds one observer still and moves the other player straight or at a 45° turn using the previous half second of motion. It tests static geometry at half-second intervals through 1.5 seconds. The movement could stop or change. Smoke, looking away and changes in elevation can prevent an encounter.</p>
+<p>The model selects the highest-scoring eligible pair at the first sampled time reaching 50% each round. The pair has no recent recorded contact and neither player fired in the last half second. The two comparison models omit projected lanes or reverse motion for that projection. The totals above cover all maps. A hit by a third player does not count.</p>
+<p>Potential sight uses static rays, estimated field of view, smoke and an estimated flash timer at each interval end. Smoke indicates that a ray toward the named opponent crosses a modeled cloud. A wall can also block it. Steps use the last recorded event per opponent in each half second and an interpolated listener position. Only opponents alive at forecast time enter the step check. These cues are descriptive. A turn after a cue does not prove a reaction.</p>
+<p>Keyboard shortcuts use the left and right arrows to move between calls. Press R to reveal or hide the result.</p>
+</details>
+</main>
+<script id="data" type="application/json">__CARDS__</script>
+<script>
+'use strict';
+const cards = JSON.parse(document.getElementById('data').textContent);
+const el = id => document.getElementById(id);
+const write = (id,value) => el(id).textContent = value;
+const label = id => (id < 5 ? 'T' : 'CT') + (id%5 + 1);
+const pct = s => (100*s).toFixed(1) + '%';
+let items=cards, at=0, all=false;
+for (const map of Array.from(new Set(cards.map(c=>c.map))).sort()) {
+  el('filter').add(new Option(map.charAt(0).toUpperCase()+map.slice(1),map));
+}
+function plot(c) {
+  const active = p => c.pair.includes(p.id);
+  const players = c.players.filter(p=>all || active(p)).sort((a,b)=>Number(active(a))-Number(active(b)));
+  const pts = players.flatMap(p=>p.xy);
+  const limits = dim => [Math.min(...pts.map(v=>v[dim])),Math.max(...pts.map(v=>v[dim]))];
+  const [left,right]=limits(0), [low,high]=limits(1);
+  const scale=Math.min(2,442/Math.max(1,right-left),222/Math.max(1,high-low));
+  const coord = ([x,y])=>[280+scale*(x-(left+right)/2),170-scale*(y-(low+high)/2)];
+  let svg='<defs><pattern id="mesh" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28V0H28" fill="none" stroke="#1a2c3e"/></pattern></defs><rect width="560" height="340" fill="url(#mesh)"/>';
+  const positions=players.map(p=>coord(p.xy[2]));
+  for (const [k,p] of players.entries()) {
+    const [x,y]=positions[k], color=p.id<5?'#ffbf72':'#7dd9ef';
+    const path=p.xy.map(v=>coord(v).join(',')).join(' ');
+    svg+='<g opacity="'+(active(p)?1:.62)+'"><polyline points="'+path+'" fill="none" stroke="'+color+'" stroke-opacity=".6" stroke-linecap="round" stroke-width="4"/>';
+    for (const v of p.xy.slice(0,2)) {
+      const [a,b]=coord(v);
+      svg+='<circle cx="'+a+'" cy="'+b+'" r="3.5" fill="'+color+'"/>';
+    }
+    svg+='<g transform="translate('+x+' '+y+') rotate('+(-p.yaw)+')"><path d="M0 0 L45 -13 Q50 0 45 13 Z" fill="'+color+'" fill-opacity=".22"/><path d="M9 0 H40" stroke="'+color+'" stroke-width="2"/></g></g>';
+  }
+  const used=players.map((p,k)=>{
+    const [x,y]=positions[k], angle=-p.yaw*Math.PI/180;
+    return [x+32*Math.cos(angle),y+32*Math.sin(angle)];
+  });
+  for (const [k,p] of players.entries()) {
+    const [x,y]=positions[k], color=p.id<5?'#ffbf72':'#7dd9ef';
+    const r=active(p)?9:5;
+    svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="#0b1622" stroke-width="2" fill="'+color+'"/>';
+    if (!active(p)) continue;
+    const candidates=[[0,-27],[0,28],[36,0],[-36,0],[30,-24],[-30,24],[0,-45],[0,45]];
+    const cost=([dx,dy])=>[...positions,...used].reduce((sum,[a,b])=>{
+      const gap=Math.hypot((x+dx-a)/37,(y+dy-b)/23);
+      return sum+Math.max(0,1-gap);
+    },0);
+    const best=candidates.sort((a,b)=>cost(a)-cost(b))[0];
+    const [dx,dy]=best;
+    used.push([x+dx,y+dy]);
+    svg+='<text x="'+(x+dx)+'" y="'+(y+dy)+'" text-anchor="middle" dominant-baseline="middle" fill="'+color+'" font-family="system-ui" font-weight="700" font-size="17" stroke="#0b1622" stroke-width="5" paint-order="stroke">'+label(p.id)+'</text>';
+  }
+  el('plot').innerHTML=svg;
+  el('plot').setAttribute('aria-label',players.length+' positions. Highlighted '+c.pair.map(label).join(' and ')+'.');
+}
+function reason(c) {
+  const times=c.routes.map(r=>r?r[0]:Infinity);
+  const first=Math.min(...times), k=times.indexOf(first);
+  const mover=label(c.pair[k]), other=label(c.pair[1-k]);
+  const motion=['keeps moving straight','turns 45° left','turns 45° right'][c.routes[k][1]];
+  if (times[0]===times[1]) return 'The sampled lines are blocked. Either player could open a line in '+first.toFixed(1)+' s if the other holds position.';
+  return 'The sampled lines are blocked. If '+other+' holds and '+mover+' '+motion+', a line could open in '+first.toFixed(1)+' s.';
+}
+function toggle(show) {
+  const c=items[at];
+  el('answer').hidden=!show;
+  el('reveal').setAttribute('aria-expanded',String(show));
+  write('reveal',show?'Hide result':'Reveal what happened');
+  if (!show) return write('answer','');
+  const [a,b]=c.reveal, tick=Math.min(a||Infinity,b||Infinity);
+  const first = a===b?'Both landed hits on the same tick':label(c.pair[Number(b===tick)])+' hit '+label(c.pair[Number(a===tick)]);
+  write('answer',Number.isFinite(tick)?first+' after '+(tick/64).toFixed(2)+' s. '+(tick>=64?'At least one second of warning.':'Under one second of warning.'):'Miss. Neither dealt gun damage to the other within three seconds.');
+}
+function details(c) {
+  const slots=el('slots');
+  slots.replaceChildren();
+  const find=id=>c.players.find(p=>p.id===id);
+  const summary=[];
+  for (const id of c.pair) {
+    const rival=c.pair.find(a=>a!==id);
+    const history=find(id).log;
+    const steps=history.flatMap(v=>v.step).filter(([s])=>s===rival);
+    if(steps.length)summary.push(label(id)+' was in range of a step by '+label(rival)+' '+(steps.at(-1)[1]/64).toFixed(2)+' s ago.');
+    if(history.at(-1).flashed)summary.push(label(id)+' may still be flashed.');
+  }
+  write('summary',summary.join(' ')||'No recent step from this pair registered within range of the other player.');
+  function inspect(p) {
+    write('inspect',label(p.id)+' · '+p.hp+' HP at cutoff');
+    Array.from(slots.children).forEach((b,id)=>b.setAttribute('aria-pressed',String(id===p.id)));
+    el('log').replaceChildren();
+    for(const [k,v] of p.log.entries()) {
+      const block=document.createElement('div');
+      function line(tag,txt){
+        const elem=document.createElement(tag);
+        elem.textContent=txt;
+        block.appendChild(elem);
+      }
+      const from=(4-k)/2,to=(3-k)/2;
+      line('small','−'+from.toFixed(1)+' → '+(to?'−'+to.toFixed(1)+' s':'now'));
+      line('b',v.move+' units · '+Math.abs(v.turn)+'°'+(v.turn>0?' left':v.turn<0?' right':''));
+      line('p',v.shots+' shot'+(v.shots===1?'':'s')+(v.lost?' · −'+v.lost+' HP':''));
+      line('p',v.possible.length?'Possible sight of '+v.possible.map(label).join(', '):'No sampled sight');
+      if(v.smoke.length)line('p','Smoke toward '+v.smoke.map(label).join(', '));
+      if(v.flashed)line('p','Possible flash effect');
+      line('p',v.step.length?'Steps in range · '+v.step.map(([id,age])=>label(id)+' (−'+(age/64).toFixed(2)+' s)').join(', '):'No step in range');
+      el('log').appendChild(block);
+    }
+  }
+  for(let id=0;id<10;id++) {
+    const p=find(id),btn=document.createElement('button');
+    btn.className=id<5?'t':'ct';
+    btn.textContent=label(id);
+    const hp=document.createElement('small');
+    hp.textContent=p?p.hp+' HP':'out';
+    btn.appendChild(hp);
+    btn.disabled=!p;
+    btn.onclick=()=>inspect(p);
+    slots.appendChild(btn);
+  }
+  inspect(find(c.pair[0]));
+}
+function render() {
+  const c=items[at];
+  write('map',c.map+' · Round '+c.round);
+  write('tick','Demo tick '+c.tick+' · '+c.seconds+' s into round');
+  write('demo',c.demo);
+  write('count',(at+1)+' / '+items.length);
+  el('prev').disabled=at===0;
+  el('next').disabled=at===items.length-1;
+  write('t',label(c.pair[0]));write('c',label(c.pair[1]));
+  write('prob',pct(c.scores[0]));
+  write('reason',reason(c));
+  write('checks','Without projection '+pct(c.scores[1])+' · Reversed motion '+pct(c.scores[2]));
+  write('distance',c.distance+' units apart');
+  write('height',Math.abs(c.height)+' units vertically');
+  write('alive',c.players.filter(x=>x.id<5).length+' T · '+c.players.filter(x=>x.id>=5).length+' CT alive');
+  plot(c);details(c);toggle(false);
+}
+el('next').onclick=()=>{if(at<items.length-1){at++;render();}};
+el('prev').onclick=()=>{if(at>0){at--;render();}};
+el('filter').onchange=event=>{items=cards.filter(c=>!event.target.value||c.map===event.target.value);at=0;render();};
+el('scope').onclick=()=>{all=!all;el('scope').setAttribute('aria-pressed',String(all));write('scope',all?'Show pair only':'Show team positions');plot(items[at]);};
+el('reveal').onclick=()=>toggle(el('answer').hidden);
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='SELECT')return;
+  if(e.key==='ArrowRight')el('next').click();
+  if(e.key==='ArrowLeft')el('prev').click();
+  if(e.key.toLowerCase()==='r')el('reveal').click();
+});
+render();
+</script>
+</body>
+</html>
