@@ -729,3 +729,25 @@ For the exercise, all eight current rays between the two players are blocked, th
 [Timing test](development/gaplead.csv) combines the probability of damage by three seconds with a second estimate for damage first arriving one to three seconds ahead. Retrospectively matching 332 alerts improved timely calls from 97 to 109, while misses rose from 116 to 124. A fixed 0.40 cutoff on the average score produced 317 alerts. Of 103 timely hits, another pair took damage first in 34 and only 53 left a full second before anyone fired. Use the score to prioritize a camera. A spoken prediction can arrive late.
 
 [Footstep review](development/gapcue.csv) selects the first qualifying call separately within each subgroup. With a one-way step in range, no sampled prior sight between the pair and no shots from either in the preceding two seconds, 85 of 125 calls were correct. The potential listener hit first in 55 cases and took damage first in 30. With a current modeled smoke intersection, only 21 of 51 calls were correct. Projections also helped without any of the measured cues. The sound event records a radius. Occlusion, masking and actual receipt are unresolved.
+
+### Compare two camera choices
+
+The viewer has a **Routes + weapon and aim** option after running [gaplanesmoke16.py](gaplanesmoke16.py) and [gaplanehold16.py](gaplanehold16.py) before [lanedesk16.py](lanedesk16.py). It includes the held item, clip count and reload flag for each living player across four half-second intervals. These are coarse demo fields. Weapon equip animations and recoil can affect the next shot.
+
+The new model trains specifically on blocked pairs with projected openings. It tests whether a player holding their aim would cover the opponent at the first clear point on each path. It also uses recent fire, estimated flash impairment and the equipment of both players. Both options keep the first 50% crossing rule. The viewer shows the other score for that same moment, even if the other model chose a different call.
+
+| Held-map development replay | Original routes | Routes + weapon and aim |
+| --- | ---: | ---: |
+| Brier on 2,534 quiet projected pairs | 0.18631 | 0.17504 |
+| Correct pair calls | 216 / 332 | 230 / 338 |
+| Correct with at least a second to spare | 97 | 102 |
+| Misses | 116 | 108 |
+| Mean probability on selected calls | 65.2% | 64.7% |
+
+[Paired comparison](development/gaplanecompare.csv) shows the same call in 232 rounds. The two models picked different pairs in 58 of the 292 rounds where both issued a call. The Brier improvement was 0.01127 with a 95% series interval of 0.00639 to 0.01592. The difference in precision was less certain at +3.0 percentage points with an interval from −0.3 to +6.5. The original model remains the default.
+
+[Refitting on projected openings](development/gaplanehold.csv) with the original inputs alone reached 0.17793. The other features improved that by 0.00289. [Smoke comparison](development/gaplanesmoke.csv) found that keeping the modeled smoke crossing in a refit that also controls for fire and flash improved Brier by 0.00633. Smoke can overlap an already blocked ray. Treat it as context only.
+
+[Transfer to 45 additional development series](development/gaplanetransfer.csv) trained the original models using only the usual 16 series, excluding both team names in each test series. Forward projections beat both controls on all 45 series across 280,804 pair snapshots. In the quiet projected subset the original route model called 309 correct pairs in 490 attempts. The base model called 109 in 160 attempts. The route model covered more rounds with somewhat lower precision. The revised model scored 0.16728 Brier on 3,663 quiet projected pairs and called 319 of 477 correctly. The extra value of projecting aim beyond measuring current aim was unclear in this pool. Maps and events can overlap between pools.
+
+**Name the pair, leave the first hit open.** [Calling the shooter](development/gapnamefirst.csv) on the 332 original held-map calls got 122 right, 93 wrong, one tie and 116 without damage. Only 52 correctly identified the shooter at least one second early. Run gaplanecompare16.py and gaplanetransfer16.py for the camera comparisons, then gappairside16.py and gapnamefirst16.py for the directional test.

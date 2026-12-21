@@ -128,3 +128,15 @@ To check transfer, we fit **only on the other pool**, excluding both teams of th
 - [Next damaging side](development/gapnextside.csv) worsened by 0.00128 in three-class Brier on maps. Only 87 of 772 openings had firearm damage within three seconds. [Plant forecasts](development/gapconvert.csv) showed no clear benefit. [Removing currently clear and projected opening lanes](development/gapapproach.csv) from the aim calculation preserved the round signal.
 
 Run gapcross16.py, gaptriad16.py, gapsign16.py, gapstart16.py, gappack16.py, gapwithin16.py, gapdefender16.py, gapconvert16.py, gapnextside16.py, gapapproach16.py, gaplift16.py and gapreverse16.py with the development caches from gaprefit16.py, pathgrid16.py, gapyaw16.py and finalaudit16.py. Per-window data stay local.
+
+## Does knowing who hits first help predict a round?
+
+[The directional model](development/gappairside.csv) estimates which member of a pair will deal the first firearm damage, conditional on an untied hit in three seconds. The test excludes 17 simultaneous hits from conditional scoring. It splits their mass equally across the two sides when scoring three outcomes with the frozen probability of any damage. All 201,238 pair snapshots receive forecasts. Among 789 quiet projected encounters with an untied hit, adding in-radius footsteps gave almost exactly the same map Brier as assigning them to a different living teammate when available (0.23038 in both cases).
+
+[Turning after a step](development/gapcueturn.csv) gave an apparent advantage of 7.43 percentage points in first hits for the potential listener across 538 one-way step cases. The excess over no-step controls was just 1.59 points after tighter motion and aim matching on 126 cases, with a series interval of −15.04 to +20.24. Turning toward the source increased by about 3° after the step relative to before, with uncertainty spanning zero. Selection required survival and quiet through the cutoff. This cannot establish hearing.
+
+[Weapon state](development/gapreadyfirst.csv) proved more informative. Adding the held item, ammunition, reload flag and recent item history improved conditional map Brier from 0.22988 to 0.22233 on those 789 encounters. Current equipment accounted for most of the improvement. Swapping equipment histories to a living teammate erased most of it. On first alerts the model still picked only 122 of the 215 untied first hitters correctly. The [replay guide](REPLAY_COACH.md#compare-two-camera-choices) explains the two forecast options.
+
+[Round test](development/gappairvalue.csv) sums the expected difference between T-first and CT-first damaging pairs at each snapshot. A fixed update of 0.1 times the change in that difference, including weapon history, improved the equipment and time-weighted candidate by 0.000006 on teams and 0.000024 on maps. The map interval ran from −0.000113 to +0.000143. We retain the current round model. A first hit can be minor, followed by a trade, or occur after another fight.
+
+Run gappairside16.py, gapreadyfirst16.py, gappairvalue16.py and gapcueturn16.py after gaplanes16.py using the existing development caches.

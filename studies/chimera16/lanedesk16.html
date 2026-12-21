@@ -69,6 +69,7 @@ details p{font-size:.93rem;margin:10px 0;max-width:85ch}
 <p>Pause at the demo tick. Will either of the two highlighted players deal gun damage to the other in the next three seconds?</p>
 </header>
 <nav aria-label="Choose a forecast">
+<label id="recipeLabel" hidden>Calls &nbsp;<select id="recipe"><option value="original">Original routes</option><option value="revised">Routes + weapon and aim</option></select></label>
 <label>Map &nbsp;<select id="filter"><option value="">All maps</option></select></label>
 <div class="pager"><button id="prev">← Previous</button><span id="count"></span><button id="next">Next →</button></div>
 </nav>
@@ -94,13 +95,14 @@ details p{font-size:.93rem;margin:10px 0;max-width:85ch}
 <p class="meta">Pick a living player to inspect the demo. The highlighted pair appears in the forecast above.</p>
 <div id="slots" role="group" aria-label="Player history"></div>
 <div id="log" aria-live="polite"></div>
-<p class="meta">Each interval shows 3D displacement, change in horizontal facing and shots by this player. The last line lists opposing footsteps within the recorded radius. Times are relative to the call. A step in range does not establish hearing.</p>
+<p class="meta">Each interval shows 3D displacement, turns, shots and the held item at the end of the interval. The clip and reload flags cannot tell when an equip animation finishes. The last line lists opposing footsteps within the recorded radius. Times are relative to the call. A step in range does not establish hearing.</p>
 </section>
-<footer><span><b>332</b> calls across 774 rounds</span><span><b>216</b> correct pairs</span><span><b>97</b> correct with ≥1 s lead</span><span><b>116</b> misses</span></footer>
+<footer><span><b id="total"></b> calls across 774 rounds</span><span><b id="good"></b> correct pairs</span><span><b id="early"></b> correct with ≥1 s lead</span><span><b id="miss"></b> misses</span></footer>
 <details><summary>How to interpret these calls</summary>
 <p>Offline development replays only. Each prediction excludes the evaluated teams and map from training. Positions include hidden opponents. This spectator exercise cannot tell what a player saw, heard or intended.</p>
 <p>At the sampled time all eight tested sightlines between the pair are blocked. The projection holds one observer still and moves the other player straight or at a 45° turn using the previous half second of motion. It tests static geometry at half-second intervals through 1.5 seconds. The movement could stop or change. Smoke, looking away and changes in elevation can prevent an encounter.</p>
 <p>The model selects the highest-scoring eligible pair at the first sampled time reaching 50% each round. The pair has no recent recorded contact and neither player fired in the last half second. The two comparison models omit projected lanes or reverse motion for that projection. The totals above cover all maps. A hit by a third player does not count.</p>
+<p id="which" hidden>The second model trains on projected openings and includes weapon class, clip and reload state, aim at current positions and aim at the earliest clear point on each tested path. It uses the same cutoff rule. A model change can select a different pair, a different time or another round. The comparison scores use the displayed moment.</p>
 <p>Potential sight uses static rays, estimated field of view, smoke and an estimated flash timer at each interval end. Smoke indicates that a ray toward the named opponent crosses a modeled cloud. A wall can also block it. Steps use the last recorded event per opponent in each half second and an interpolated listener position. Only opponents alive at forecast time enter the step check. These cues are descriptive. A turn after a cue does not prove a reaction.</p>
 <p>Keyboard shortcuts use the left and right arrows to move between calls. Press R to reveal or hide the result.</p>
 </details>
@@ -113,7 +115,10 @@ const el = id => document.getElementById(id);
 const write = (id,value) => el(id).textContent = value;
 const label = id => (id < 5 ? 'T' : 'CT') + (id%5 + 1);
 const pct = s => (100*s).toFixed(1) + '%';
-let items=cards, at=0, all=false;
+let items=cards.filter(c=>c.original), at=0, all=false;
+const hasContext=cards.some(c=>c.revised);
+el('recipeLabel').hidden=!hasContext;
+el('which').hidden=!hasContext;
 for (const map of Array.from(new Set(cards.map(c=>c.map))).sort()) {
   el('filter').add(new Option(map.charAt(0).toUpperCase()+map.slice(1),map));
 }
@@ -204,6 +209,10 @@ function details(c) {
       const from=(4-k)/2,to=(3-k)/2;
       line('small','−'+from.toFixed(1)+' → '+(to?'−'+to.toFixed(1)+' s':'now'));
       line('b',v.move+' units · '+Math.abs(v.turn)+'°'+(v.turn>0?' left':v.turn<0?' right':''));
+      const [kind,clip,reload]=v.item;
+      const gear=['Item unknown','Knife','Utility','Bomb','Scoped weapon','Other item'];
+      const held=kind===5 && clip>0?'Gun':gear[kind];
+      line('p',held+(kind>=4 && clip>=0?' · '+clip+' in clip':'')+(reload===1?' · reloading':''));
       line('p',v.shots+' shot'+(v.shots===1?'':'s')+(v.lost?' · −'+v.lost+' HP':''));
       line('p',v.possible.length?'Possible sight of '+v.possible.map(label).join(', '):'No sampled sight');
       if(v.smoke.length)line('p','Smoke toward '+v.smoke.map(label).join(', '));
@@ -234,9 +243,11 @@ function render() {
   el('prev').disabled=at===0;
   el('next').disabled=at===items.length-1;
   write('t',label(c.pair[0]));write('c',label(c.pair[1]));
-  write('prob',pct(c.scores[0]));
+  const revised=el('recipe').value==='revised';
+  write('prob',pct(c.scores[revised?3:0]));
   write('reason',reason(c));
-  write('checks','Without projection '+pct(c.scores[1])+' · Reversed motion '+pct(c.scores[2]));
+  const extra=hasContext?(revised?'Original routes '+pct(c.scores[0]):'With weapon and aim '+pct(c.scores[3]))+' · ':'';
+  write('checks',extra+'Without projection '+pct(c.scores[1])+' · Reversed motion '+pct(c.scores[2]));
   write('distance',c.distance+' units apart');
   write('height',Math.abs(c.height)+' units vertically');
   write('alive',c.players.filter(x=>x.id<5).length+' T · '+c.players.filter(x=>x.id>=5).length+' CT alive');
@@ -244,7 +255,18 @@ function render() {
 }
 el('next').onclick=()=>{if(at<items.length-1){at++;render();}};
 el('prev').onclick=()=>{if(at>0){at--;render();}};
-el('filter').onchange=event=>{items=cards.filter(c=>!event.target.value||c.map===event.target.value);at=0;render();};
+function filterCalls(){
+  const recipe=el('recipe').value, map=el('filter').value;
+  const cohort=cards.filter(c=>c[recipe]);
+  const correct=cohort.filter(c=>c.reveal.some(Boolean));
+  write('total',cohort.length);write('good',correct.length);write('miss',cohort.length-correct.length);
+  write('early',correct.filter(c=>c.reveal.every(t=>!t||t>=64)).length);
+  items=cohort.filter(c=>!map||map===c.map);
+  if(!items.length){el('filter').value='';items=cohort;}
+  at=0;render();
+}
+el('recipe').onchange=filterCalls;
+el('filter').onchange=filterCalls;
 el('scope').onclick=()=>{all=!all;el('scope').setAttribute('aria-pressed',String(all));write('scope',all?'Show pair only':'Show team positions');plot(items[at]);};
 el('reveal').onclick=()=>toggle(el('answer').hidden);
 document.addEventListener('keydown',e=>{
@@ -253,7 +275,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')el('prev').click();
   if(e.key.toLowerCase()==='r')el('reveal').click();
 });
-render();
+filterCalls();
 </script>
 </body>
 </html>

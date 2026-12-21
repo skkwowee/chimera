@@ -25,13 +25,30 @@ def route(grid, r, edge):
 def main():
     d = load_forecasts()[0]
     history = development()[1]
+    extra = OUT / "gaplanehold-maps-local.npz"
     with np.load(OUT / "gaplanes-maps-local.npz") as z:
         r = z["r"]
         rd = d.groupby(["series", "demo", "round"]).ngroup().to_numpy()[r]
         pick = calls(rd, d.seconds.to_numpy()[r], z["forward"], z["quiet_forward"], 0.5)
         assert len(pick) == len(np.unique(rd[pick])) == 332
-        rows, i, j = (z[k][pick] for k in ("r", "i", "j"))
-        scores = np.c_[z["forward"][pick], z["base"][pick], z["reverse"][pick]]
+        new = np.empty(0, dtype=int)
+        context = np.full(len(r), np.nan)
+        if extra.exists():
+            with np.load(extra) as candidate:
+                mask = z["quiet_forward"]
+                for key in ("r", "i", "j"):
+                    np.testing.assert_array_equal(z[key][mask], candidate[key][candidate["quiet"]])
+                context[mask] = candidate["both"][candidate["quiet"]]
+                new = calls(rd, d.seconds.to_numpy()[r], context, mask, 0.5)
+                assert len(new) == len(np.unique(rd[new])) == 338
+        union = np.union1d(pick, new)
+        original = np.isin(union, pick)
+        revised = np.isin(union, new)
+        rows, i, j = (z[k][union] for k in ("r", "i", "j"))
+        scores = np.c_[z["forward"][union], z["base"][union], z["reverse"][union]]
+        if len(new):
+            assert np.isfinite(context[union]).all()
+            scores = np.c_[scores, context[union]]
     grid = np.load(OUT / "pathgrid-local.npy", mmap_mode="r")
     rays = np.load(OUT / "sight-local.npy", mmap_mode="r")
     assert not rays[rows, -1, i, j].any() and not rays[rows, -1, j, i].any()
@@ -39,11 +56,17 @@ def main():
     tick = np.c_[gun[rows, i, j, 0], gun[rows, j, i, 0]]
     hit = np.where((tick > 0) & (tick <= 192), tick, 0)
     first = np.where(hit > 0, hit, 999).min(1)
-    assert (first <= 192).sum() == 216 and ((first >= 64) & (first <= 192)).sum() == 97
+    success = first <= 192
+    timely = success & (first >= 64)
+    assert success[original].sum() == 216 and timely[original].sum() == 97
+    if len(new):
+        assert success[revised].sum() == 230 and timely[revised].sum() == 102
+        check = pd.read_csv(OUT / "gaplanehold.csv").query("split=='maps' and model=='both'")
+        np.testing.assert_allclose(check.iloc[0][["calls", "hits", "early"]].astype(float), [len(new), 230, 102])
     check = pd.read_csv(OUT / "gaplanes.csv").query(
         "split=='maps' and model=='forward' and scope=='quiet_forward' and level==0.5"
     )
-    np.testing.assert_allclose(check.iloc[0][["calls", "hits", "at_least_1s"]].astype(float), [len(rows), 216, 97])
+    np.testing.assert_allclose(check.iloc[0][["calls", "hits", "at_least_1s"]].astype(float), [len(pick), 216, 97])
     # Build the audit trail from the four half-second bins before the
     # forecast. The viewer keeps these separate from the future reveal.
     with np.load(OUT / "demosound-local.npz") as a:
@@ -55,9 +78,13 @@ def main():
         flash = a["flash"][rows, -4:]
     fire = np.load(OUT / "fireclock-local.npz")["counts"][rows]
     assert reach.shape == potential.shape == smoke.shape == (len(rows), 4, 10, 10)
+    gear = np.load(OUT / "readystate-local.npy", mmap_mode="r")[rows, -4:]
+    assert gear.shape == (len(rows), 4, 10, 3)
+    assert np.isin(gear[..., 0], np.arange(6)).all()
     assert fire.shape == flash.shape == (len(rows), 4, 10)
     assert not potential[np.arange(len(rows)), -1, i, j].any()
     assert not potential[np.arange(len(rows)), -1, j, i].any()
+    ordering = d.groupby(["series", "demo", "round"]).ngroup().to_numpy()
     cards = []
     clocks = {}
     for k, r in enumerate(rows):
@@ -93,6 +120,7 @@ def main():
                         step=[[int(v), int(sound[v])] for v in np.flatnonzero(sound > 0)],
                         possible=np.flatnonzero(potential[k, b, slot] & enemies).tolist(),
                         smoke=np.flatnonzero(smoke[k, b, slot] & enemies & (history[r, b - 4, :, 5] > 0)).tolist(),
+                        item=gear[k, b, slot].tolist(),
                         flashed=bool(flash[k, b, slot] > 0),
                         shots=int(fire[k, b, slot]),
                         move=round(float(movement[b])),
@@ -111,6 +139,9 @@ def main():
             )
         cards.append(
             dict(
+                order=int(ordering[r]),
+                original=bool(original[k]),
+                revised=bool(revised[k]),
                 map=str(frame["map"]),
                 demo=demo,
                 round=rnd,
@@ -125,6 +156,8 @@ def main():
                 reveal=hit[k].tolist(),
             )
         )
+    # Keep series and demo order independent of future outcomes.
+    cards.sort(key=lambda v: (v["order"], v["tick"]))
     folder = OUT / "dueldesk_local"
     folder.mkdir(exist_ok=True)
     data = json.dumps(cards, ensure_ascii=True, allow_nan=False, separators=(",", ":")).replace("<", r"\u003c")
@@ -133,8 +166,12 @@ def main():
     path = folder / "lanes.html"
     path.write_text(template.replace("__CARDS__", data))
     index = folder / "index.html"
+    if index.exists() and "lanes.html" in index.read_text():
+        index.write_text(
+            index.read_text().replace("Around the corner · 332 pair forecasts", "Around the corner · Pair forecasts")
+        )
     if index.exists() and "lanes.html" not in index.read_text():
-        link = '<p><a href="lanes.html">Around the corner · 332 pair forecasts</a></p>'
+        link = '<p><a href="lanes.html">Around the corner · Pair forecasts</a></p>'
         content = index.read_text()
         assert "<nav>" in content
         index.write_text(content.replace("<nav>", link + "<nav>", 1))
