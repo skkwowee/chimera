@@ -1,0 +1,5 @@
+split,lag,n,preplant,unique,multiple,unheld,missing_inventory,post_carrier,in_zone,noncarrier_zone,prior_unheld,new_unheld_alive,pickup,changed_holder,equipped,planting_proxy,unheld_after_death,carrier_died
+scored,1,2264,1879,1474,0,405,0,0,113,0,,,,,104,74,,
+scored,0,2264,1878,1279,0,599,0,0,87,0,405.0,0.0,0.0,0.0,91,61,194.0,194.0
+extra,1,3053,2465,1996,0,469,0,0,139,0,,,,,121,84,,
+extra,0,3053,2464,1672,0,792,0,0,104,0,469.0,0.0,0.0,0.0,95,63,323.0,323.0

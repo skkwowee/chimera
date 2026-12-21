@@ -337,3 +337,27 @@ The [controlled comparisons](development/gapobjectaudit.csv) point to the actual
 [Timing the two players in each possible fight](development/gapracetime.csv) improved 11-class Brier for naming a killer one to two seconds ahead from .24942 to .24638 on maps and .23073 to .22525 on additional series versus assigning timing by role. The conditional model trains on actual follow-ups and estimates timing for every possible pair at inference. [Advancing the clock](development/gaptimedvalue.csv) by each forecast interval's midpoint changed postplant round Brier by less than .0001. That test freezes movement and defuse status.
 
 Run gapopenrisk16.py, gapbombclock16.py, gapobject16.py, gapobjectaudit16.py, gapracetime16.py, gapracecam16.py, gaptimedvalue16.py and cornerdesk16.py after the corner studies. Use gapbombclock16.py --refresh to rebuild kit records from the development demos. All results reuse development outcomes. The replay viewer contains hidden player state and stays local.
+
+### Can the attackers get the bomb planted in 20 seconds?
+
+Start at the end of a sampled opposing kill tick with the bomb unplanted and survivors on both teams. Keep cases with no visible inventory holder. Predict any recorded plant in the next 20 seconds. These 1,715 core and 2,243 additional development windows have 400 and 614 positives respectively. This is a new target at a specific clock.
+
+[Map-only estimates](development/gapradar.csv) use the orange outlines on the local AWPy radar layers to define two approximate boxes. We use distinct floors on Nuke and filter out the Overpass underpass. Measure each survivor's path to each box using the directed navigation mesh, falling back to straight-line distance when needed. The boxes were defined before checking replay positions. All 242 in-zone readings at the corresponding earlier anchors and 975 sampled postplant planter locations were within 200 units of a box's navigation points. Some observations repeat the same plant. These are coarse regions, not the exact volume where planting is legal.
+
+[Current inventory](development/gapcarrier.csv) identifies a live C4 carrier on 2,951 of 4,342 preplant kill ticks before the both-sides-alive restriction. Only carriers produced a positive zone flag. Equipping C4 in the zone does not establish an active plant attempt. [Carrier reconstruction](development/gapc4drop.csv) found 517 deaths on the current tick and 851 verified prior carrier positions before a recorded drop. Of the latter, 370 were over ten seconds old. Another 23 had no observation. [Comparing team access to the last carrier point](development/gaprecovery.csv) did not establish a gain in plant or win probabilities. The item can move after leaving a player's inventory.
+
+[Direct plant model](development/gapmarch.csv) starts with time, side of the kill, survivors, health, armor and equipment. Add C4 status, all survivors' proximity to each objective and the carrier's support and opposition at the same site. [Casualty scenarios](development/gapmarchvalue.csv) recompute those features for each possible next death and no reply, then average over the held two-second fight probabilities. A plant can occur before the next death. The model estimates their joint distribution without asserting an order.
+
+| Development split | Roster | Plus C4 state | Plus routes | Average over next casualty | Gain over roster and 95% series interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Teams | .15091 | .13919 | .10874 | .10657 | .04434 [.03512, .05484] |
+| Teams and map | .15237 | .14126 | .11132 | .10910 | .04328 [.03427, .05370] |
+| Additional series | .17002 | .16111 | .12884 | .12338 | .04665 [.03812, .05552] |
+
+[Checks on timing and attribution](development/gapmarchcheck.csv) show a .02771 gain over roster in 447 held-map 5v4 cases and .03285 in 604 additional cases. The improvement remained when giving each round one vote. On held maps, current team locations with C4 status already reached .11391. Straight-line features reached .11120. Recent movements and assigning sensory cues to specific players did not show consistent gains beyond those positions. Averaging over a possible casualty improved over direct routes by .00222 [.00045, .00409] on maps and .00546 [.00366, .00731] in additional series. Replacing the exact victim by a uniform teammate had an uncertain cost on maps. More work is needed to show individual reactions are responsible.
+
+**Round odds remain harder.** Averaging over both a possible casualty and a plant gave round Brier .14970 on maps versus .15058 for the previous phase-based estimate. The difference was .00089 [−.00101, .00262]. Additional series improved from .14041 to .13883 with an interval also spanning zero. Keep the prior model.
+
+[A separate test](development/gapsitedirection.csv) used only [regions learned from previous rounds](development/gapsitegrid.csv) and an observed current carrier. Of the 241 held-map plants in this subset, 231 occurred at the nearer region by route. In additional series, 399 of 401 did. With so few switches it is easy to be accurate about the destination without learning a rotation.
+
+Run gapcarrier16.py, gapc4drop16.py, gapsitegrid16.py, gapsitedirection16.py, gapradar16.py, gapmarch16.py, gapmarchvalue16.py, gapmarchcheck16.py and gaprecovery16.py after the previous kill-tick studies. Only aggregate comparisons and source code are versioned.
