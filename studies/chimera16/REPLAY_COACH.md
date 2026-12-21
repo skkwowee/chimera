@@ -928,3 +928,14 @@ Pause half a second after the first death, with nine alive. Ask whether the lead
 The [named trade forecast](development/exacttrade.csv) at or above 20% at +32 ticks was correct on 31/73 held-map calls and 40/108 additional calls. No correct held-map call and only three additional calls left half a second before the helper’s first recorded shot since the opening. Use the pause for review.
 
 **Player review.** Start with the player's recording alone. Where was their crosshair before the first kill? When did the next teammate come into supporting range? Check what they could see and whether a call or footsteps are actually audible. Switch to spectator positions only afterward.
+
+### Opening review desk
+
+Run exactdesk16.py after the [site and sequence studies](REPLAY_FINDINGS.md#where-are-the-other-players-when-the-opener-falls). Open [the local viewer](../../outputs/chimera16/dueldesk_local/opening.html). The 1,573 clips all have nine survivors at +32 ticks. **At kill** rewinds the same clips for context. All forecasts use the half-second mark. Use **Fit all players** and compare the projected pressure at the opening CT's nearer site with the other site. The weights summarize proximity, health, equipment and movement. They are neither headcounts nor evidence of a called strategy.
+
+**Two Inferno rounds show why it helps to pause.** Both examples are from round 7. Use the spectator view only after reviewing the player's own recording.
+
+- **Vitality–NAVI, tick 70070.** The opening CT's nearer site had estimated T/CT pressure of 0.16/1.62. Across the map it was 3.17/0.47. The combined forecast gave T 93.3% versus 62.3% using the opening state. T kept the lead over five seconds and won.
+- **FURIA–Vitality, tick 53685.** Estimated pressure of 3.50/0.71 supported a 93.7% T forecast. CT4 killed three attackers at +1.67, +3.13 and +4.91 seconds. CT won. Review the spacing between those fights and check when the next attacker could actually help.
+
+At a 75% threshold the [win-call filter](development/exactdesk.csv) selected 592 rounds. The opening side won 496 and lost 96. Mean score was 83.7%, observed frequency 83.8%. This single threshold cannot establish calibration throughout the range. Use **Missed calls** to examine every exception.

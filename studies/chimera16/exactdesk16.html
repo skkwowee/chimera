@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Opening review · Chimera 16</title>
+<style>
+:root{color-scheme:dark;--bg:#091317;--line:#294047;--mint:#99efd6;--muted:#acc1c7;--t:#ffc67a;--ct:#88cfff;--card:#102128}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f0f8fa;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1190px;margin:auto;padding:24px clamp(12px,3vw,40px)}
+header,.bar,.row,.steps{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.row{justify-content:space-between}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3.3vw,34px);font-weight:630;letter-spacing:-.04em}
+h2{font-size:clamp(16px,2vw,22px);line-height:1.3}h3{font-weight:600;font-size:16px}
+small,.tag,#id{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.06em;color:var(--mint)}
+p,.minor{color:var(--muted);font-size:14px}.tag{text-transform:uppercase}
+select,button{font:inherit;font-size:14px;color:inherit;border:1px solid #3c565e;padding:9px 12px;background:#152930;border-radius:7px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--mint)}button:focus-visible,select:focus-visible{outline:3px solid var(--t)}
+button.on,.action{background:var(--mint);border-color:var(--mint);color:#062b24;font-weight:650}
+.bar{margin:20px 0 10px}.steps{gap:6px}.steps button{flex:auto}#count{min-width:66px;letter-spacing:0;text-align:center}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin:18px 0}
+article,aside{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:clamp(12px,2vw,22px);min-width:0}
+canvas{display:block;width:100%;background:#09171d;aspect-ratio:1.25;border-radius:9px;margin:15px 0 10px}
+aside>*+*,article>*+*{margin-top:12px}
+.warm{color:var(--t)}.blue{color:var(--ct)}.mint{color:var(--mint)}
+#call{font-size:22px;letter-spacing:-.02em;line-height:1.26}
+.score{display:grid;grid-template-columns:72px 1fr 58px;align-items:center;gap:10px;margin:7px 0;font:14px ui-monospace,monospace}
+.track{background:#243a43;height:7px;border-radius:5px;overflow:hidden}.track i{display:block;height:100%;border-radius:5px;background:#7d9eaa}
+.score b{text-align:right;font-weight:500}#stats{font-size:13px}hr{border:none;border-top:1px solid var(--line);margin:16px 0}
+#result{border-left:3px solid var(--mint);padding-left:12px}#result p{margin-top:5px}
+li{font:13px/1.85 ui-monospace,monospace;color:#d2e3e9}ul{padding-left:0;list-style:none;margin:6px 0}
+details{padding:12px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:550}
+details p{margin:8px 0;max-width:85ch}.block{display:grid;gap:8px}#note{margin-left:auto}
+@media(max-width:780px){.grid{grid-template-columns:1fr}main{padding-top:14px}.bar{gap:7px}#note{margin:0}.steps button{padding:9px}.bar button,.bar select{font-size:13px}}
+</style></head>
+<body><main>
+<header><div><div class="tag">Chimera 16 &nbsp; / &nbsp; Film room</div><h1>Can the five keep their lead?</h1></div>
+<div><div class="tag">Offline spectator view</div><p>Includes hidden positions · development only</p></div></header>
+<div class="bar">
+<select id="pool" aria-label="Evaluation group"><option value="both">All 61 series</option><option value="maps">Core series</option><option value="extra">Additional series</option></select>
+<select id="mode" aria-label="Review filter"><option value="all">All opening kills</option><option value="away">Pressure across map</option><option value="calls">Win calls</option><option value="miss">Missed calls</option></select>
+<select id="cut" aria-label="Opening side win threshold"><option value=".65">65% or more</option><option value=".75" selected>75% or more</option><option value=".85">85% or more</option></select>
+<div class="row" id="note"><button id="prev" aria-label="Previous clip">←</button><small id="count"></small><button id="next" aria-label="Next clip">→</button></div>
+</div>
+<p id="stats"></p>
+<div class="grid">
+<article>
+<div class="row"><small id="id"></small><button id="zoom">Show full map</button></div>
+<h2 id="match"></h2>
+<canvas id="map" width="1000" height="800" aria-label="Overhead spectator positions and aim directions"></canvas>
+<div class="row minor"><span><span class="warm">● T</span> &nbsp; <span class="blue">● CT</span> &nbsp; ◯ Opening killer</span><span class="mint">× First casualty</span></div>
+<p id="reports"></p>
+<p><span id="when"></span>Numbers follow each side’s starting ID order. Lines show yaw. Floors overlap in this view.</p>
+</article>
+<aside>
+<div class="steps"><button id="pop">At kill</button><button id="half">+0.50 s</button><button id="show">Reveal</button></div>
+<hr><div class="tag" id="time"></div>
+<h2 id="call" aria-live="polite"></h2><p id="detail"></p>
+<div id="scores"></div>
+<p id="summary"></p>
+<div id="result" hidden></div>
+<button id="advance" class="action">Reveal exchange</button>
+</aside></div>
+<div class="row"><h3>Two sides of the same read</h3><div class="steps"><button id="away">Vitality–NAVI · Inferno 7</button><button id="counter">FURIA–Vitality · Inferno 7</button><button id="double">Nuke · R18</button></div></div>
+<hr>
+<details open><summary>Private player review · your recording only</summary>
+<p>Pause after the first kill. What angle can you cover without losing sight of a teammate? Is anyone already committed to the other site? Use only the radar, sightlines and calls you had at the time. Review the spectator read separately.</p></details>
+<details><summary>Timing, coverage and limits</summary>
+<p>Every opening here still had nine players alive half a second later. “At kill” rewinds those same clips for context. All scores are issued at +32 ticks. Matchups use both teams’ hidden positions. Win estimates exclude the event, teams and map from training. Development only.</p>
+<p>Each site’s pressure sums the nine players’ approximate access based on projected route distances, health and equipment. The comparison uses the site nearest the opening CT and the other site. These values are weighted estimates. The site term switches off after plant. Recorded shots and steps cover ticks 1 through 32. Missing step recordings and silence look alike. The demo cannot tell us what anyone heard.</p>
+<p>The lead can grow, stay the same or shrink by five seconds after the opening. The event list stops at the earlier of five seconds or round end. The round result is separate. Arrow keys switch clips and R reveals the exchange.</p></details>
+</main>
+<script>
+"use strict"
+const data=__OPEN_DATA__
+const $=id=>document.getElementById(id)
+const tag=i=>i<0?"—":(i<5?"T":"CT")+(i%5+1)
+const pc=p=>(p*100).toFixed(1)+"%"
+let list=[],cursor=0,stage=1,full=false
+function select(tick){
+ const pool=$("pool").value,mode=$("mode").value,threshold=+$("cut").value
+ $("cut").disabled=mode==="all"||mode==="away"
+ list=[]
+ let calls=0,hits=0,sum=0
+ data.cards.forEach((c,i)=>{
+   if(pool!=="both"&&c.core!==(pool==="maps"))return
+   if(mode==="away"&&(c.plant||c.attack[1]<=c.attack[0]))return
+   if(mode==="calls"||mode==="miss"){
+     if(c.win<threshold)return
+     calls++;sum+=c.win
+     if(data.answers[i].won){hits++;if(mode==="miss")return}
+   }
+   list.push(i)
+ })
+ $("stats").textContent=calls?calls+" calls · "+hits+" correct · "+(calls-hits)+" missed · "+pc(sum/calls)+" mean score":list.length+" rounds · 5v4 at +32 ticks · held teams, event and map"
+ cursor=Math.max(0,list.findIndex(i=>data.cards[i].tick===tick))
+ stage=1;render()
+}
+function move(by){cursor=(cursor+by+list.length)%list.length;stage=1;render()}
+function draw(c,x){
+ const ctx=$("map").getContext("2d")
+ ctx.clearRect(0,0,1000,800)
+ const pts=x.filter(p=>p[5]>0).concat([c.xyz])
+ let mx=c.xyz[0],my=c.xyz[1],scale=.39
+ if(full){
+   const xs=pts.map(v=>v[0]),ys=pts.map(v=>v[1])
+   const dx=Math.max(...xs)-Math.min(...xs),dy=Math.max(...ys)-Math.min(...ys)
+   mx=Math.min(...xs)+dx/2;my=Math.min(...ys)+dy/2
+   scale=Math.min(.39,864/(dx+1),650/(dy+1))
+ }
+ const X=u=>500+(u-mx)*scale,Y=u=>400-(u-my)*scale
+ for(const [z,b,a,w] of data.areas[c.map]){
+   ctx.fillStyle=Math.abs(z*64-c.xyz[2])<220?"#273e47":"#192c35"
+   ctx.fillRect(X(a*32),Y((b+1)*32),w*32*scale+.6,32*scale+.6)
+ }
+ const ring=(a,b,r,color,width)=>{ctx.beginPath();ctx.arc(a,b,r,0,Math.PI*2);ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()}
+ const cx=X(c.xyz[0]),cy=Y(c.xyz[1])
+ ctx.fillStyle="#99efd6";ctx.font="46px system-ui";ctx.textAlign="center";ctx.textBaseline="middle"
+ ctx.fillText("×",cx,cy);ring(cx,cy,29,"#99efd690",2)
+ const marks=[]
+ x.forEach(([u,v,,yaw,,hp],i)=>{
+  if(hp<=0)return
+  const a=X(u),b=Y(v),theta=-yaw*Math.PI/180,col=i<5?"#ffc67a":"#88cfff"
+  if(a<0||a>1000||b<0||b>800)return
+  ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(a+68*Math.cos(theta),b+68*Math.sin(theta));ctx.stroke()
+  ctx.beginPath();ctx.arc(a,b,10,0,2*Math.PI);ctx.fillStyle=col;ctx.fill()
+  if(c.who===i)ring(a,b,16,"#ffffff",3)
+  let lx,ly
+  for(let j=0;j<32;j++){
+   const ang=(j%8)*Math.PI/4-Math.PI/2,r=33+Math.floor(j/8)*26
+   lx=a+r*Math.cos(ang);ly=b+r*Math.sin(ang)
+   if(lx>24&&lx<976&&ly>18&&ly<782&&marks.every(m=>Math.abs(lx-m[0])>54||Math.abs(ly-m[1])>32))break
+  }
+  marks.push([lx,ly,a,b,col,i])
+ })
+ for(const [lx,ly,a,b,col,i] of marks){
+  ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(a,b);ctx.strokeStyle=col;ctx.stroke()
+  ctx.fillStyle="#0b161b";ctx.fillRect(lx-24,ly-14,48,28);ctx.fillStyle=col;ctx.font="bold 22px monospace";ctx.fillText(tag(i),lx,ly)
+ }
+ $("zoom").textContent=full?"Focus on fight":"Fit all players"
+}
+function render(){
+ const i=list[cursor],c=data.cards[i],side=c.who<5?"T":"CT"
+ $("count").textContent=(cursor+1)+" / "+list.length
+ $("match").textContent=c.match
+ $("id").textContent=c.map.toUpperCase()+" · R"+c.round+" · TICK "+c.tick
+ $("time").textContent=tag(c.who)+" killed "+tag(c.lost)+(stage?" · +32 ticks":" · opening tick")
+ $("call").textContent=stage?side+" win estimate · "+pc(c.win):"Will the opening side extend its lead?"
+ $("detail").textContent=stage?"With equipment, clock and health alone, the estimate was "+pc(c.base)+".":"Check the other site before following the next fight."
+ $("scores").replaceChildren()
+ if(stage){
+   const title=document.createElement("h3");title.textContent="Player advantage at +5 seconds"
+   $("scores").append(title)
+   c.lead.forEach((p,j)=>{
+     const el=document.createElement("div");el.className="score"
+     el.innerHTML="<span>"+["Shrinks","Holds","Grows"][j]+"</span><div class='track'><i style='width:"+pc(p)+";background:"+["#ffab97","#91aab4","#99efd6"][j]+"'></i></div><b>"+pc(p)+"</b>"
+     $("scores").append(el)
+   })
+   const info=document.createElement("p")
+   info.textContent="Next kill by +5 s · "+tag(c.who)+" again "+pc(c.roles[0])+" · teammate "+pc(c.roles[1])+" · trade "+pc(c.roles[2])+" · equalizer elsewhere "+pc(c.roles[3])+" · no qualifying kill "+pc(c.roles[4])
+   $("scores").append(info)
+ }
+ const num=(v,j)=>v[j].toFixed(2)
+ const site=j=>"T "+num(c.attack,j)+" / CT "+num(c.defense,j)
+ $("summary").textContent=!stage?"":c.plant?"Already planted · site estimate off.":"Projected pressure near the opening CT’s site · "+site(0)+". Other site · "+site(1)+"."
+ const names=q=>q.map(tag).join(", ")||"none recorded"
+ $("reports").textContent=stage?"Shots · "+names(c.fire)+"    /    Steps · "+names(c.step):"At the opening kill"
+ $("when").textContent=stage?"Positions at +0.50 s. ":""
+ $("result").hidden=stage!==2
+ $("result").replaceChildren()
+ if(stage===2){
+   const a=data.answers[i],change=a.net
+   $("result").innerHTML="<h3>"+side+" lead "+(change>0?"grew by "+change:change<0?"shrank by "+(-change):"held")+" · "+(a.won?side:(side==="T"?"CT":"T"))+" won the round</h3><ul>"+(a.deaths.map(([t,u,v,gun])=>"<li>+"+(t/64).toFixed(2)+" s   "+tag(u)+" → "+tag(v)+(gun?"":" · other cause")+"</li>").join("")||"<li>No further deaths by +5 s</li>")+"</ul>"
+ }
+ $("advance").textContent=["Advance 32 ticks","Reveal exchange","Next round →"][stage]
+ ;["pop","half","show"].forEach((k,j)=>$(k).classList.toggle("on",j===stage))
+ draw(c,c.pose[stage?1:0])
+}
+for(const k of ["pool","mode","cut"])$(k).onchange=()=>select()
+for(const [k,t] of [["away",70070],["counter",53685],["double",158003]])$(k).onclick=()=>{$("mode").value="all";$("pool").value="both";select(t)}
+$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1)
+$("zoom").onclick=()=>{full=!full;render()}
+$("advance").onclick=()=>{if(stage===2)move(1);else{stage++;render()}}
+;["pop","half","show"].forEach((k,j)=>$(k).onclick=()=>{stage=j;render()})
+document.addEventListener("keydown",e=>{
+ if(e.target.tagName==="SELECT"||e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.key==="ArrowLeft")move(-1)
+ if(e.key==="ArrowRight")move(1)
+ if(e.key.toLowerCase()==="r"){stage=2;render()}
+})
+select(70070)
+</script></body></html>

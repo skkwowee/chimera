@@ -72,7 +72,13 @@ def main():
                 win = {key_: (v * value[use]).sum(1) for key_, v in pred.items()}
                 win.update(economy=base, single2=single[:, 0], single5=single[:, 1])
         np.savez_compressed(
-            OUT / f"exactchain-{split}-local.npz", r=r[use], age=age[use], tick=t["tick"][use], net=net[use], **pred
+            OUT / f"exactchain-{split}-local.npz",
+            r=r[use],
+            age=age[use],
+            tick=t["tick"][use],
+            net=net[use],
+            **pred,
+            **{"win_" + name: p for name, p in win.items()},
         )
         for scope, mask in (("all", use), ("at_kill", age == 0), ("half", age == 32), ("second", age == 64)):
             m = use & mask

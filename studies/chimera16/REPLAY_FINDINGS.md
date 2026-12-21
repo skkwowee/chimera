@@ -609,3 +609,39 @@ The [second stage](development/exactchain.csv) estimates the distribution of the
 - [For a distant CT](development/exactshift.csv), we tested the rotation timing discussed in [f0rest's CS:GO guide](https://dignitas.gg/articles/news/CSGO/14633/improve-your-rotations-a-csgo-guide-with-f0rest). With the opening result and prior movement included, seeing T positions and motion reduced Brier from .14750 to .13023 on 630 additional cases for a 120-unit route shift toward the fight-side site within two seconds. The fit here transfers from the entire core pool. Most strong signals involved players already moving. Hidden attacker pressure is spectator information.
 
 Run exactgrid16.py after popfire16.py and gaplivecache16.py. Then run exactfield16.py, exactrole16.py, exactvalue16.py, exactchain16.py and exactflat16.py in order. The separate analyses are exacttrade16.py, exactescape16.py and exactshift16.py. The role and value fits share training data across four observation times within training series. No validation or independent confirmation data entered these fits.
+
+## Where are the other players when the opener falls?
+
+**Check which site the attackers can reach in strength, then check defender coverage at that same site.** At half a second after the opener, the fight can draw attention away from a lightly covered route. [HLTV's discussion of anchors and rotations](https://www.hltv.org/news/38480/how-to-watch-counter-strike) motivated the test. All estimates below concern an intact 5v4 at that moment.
+
+[The simplest useful estimate](development/exactspace.csv) weights each living player by exp(−route distance / 1,200) for each site, using straight distance when the route lookup fails. Pick the site with greater total T weight. Subtract CT weight there, orient the result toward the opener's side and weight it more when round time runs low. The preplant multiplier is exp(−estimated seconds left / 30). It switches off after plant. This uses no future plant information.
+
+| Opening-side win Brier | Held maps and teams | Held teams | Additional series |
+| --- | ---: | ---: | ---: |
+| Five-second lead model | .19491 | .19440 | .18237 |
+| Add the simple site estimate | .19263 | .19224 | .17945 |
+| Gain | .00228 | .00217 | .00292 |
+| Paired series 95% interval | .00008–.00465 | .00005–.00444 | .00117–.00484 |
+
+Swapping the sites for CT coverage cost .00259, .00248 and .00250. Looking only at the site nearer the opening CT cost .00104, .00110 and .00173. The evidence favors matching attacker presence to defender coverage. Adding health, equipment and projected movement to each route weight gave no reliable improvement. The simple estimate was selected after trying several variants. The intervals omit that search.
+
+### A common test across both development pools
+
+Earlier results used different training pools. We [retrained for each series](development/exactbridge.csv) on other development games excluding both teams, the event and, in the strictest comparison, the evaluated map. Each eligible round contributed once to the score. In this comparison the opening-side model includes health, equipment, side, plant state and clock. The site variant projects one second of route progress and weights nearby players by HP and equipment. The sequence forecasts the next kill role, then the five-second change in margin.
+
+| [Common map exclusion](development/exactmix.csv) | Core · 657 | Additional · 916 | All · 1,573 |
+| --- | ---: | ---: | ---: |
+| Opening state | .19370 | .18379 | .18793 |
+| State and site pressure | .19125 | .17997 | .18468 |
+| State and sequence | .19342 | .18041 | .18584 |
+| State, sequence and site pressure | .19138 | .17712 | .18308 |
+
+[The combined gain of .00485](development/exactdesk.csv) over opening state was positive on 50/61 series, 22/27 events and 7/8 maps. Resampling whole events gives a 95% interval of .00227 to .00709. Omitting any one event leaves at least .00400. Giving each event equal weight gives .00367. Against the stronger site-only comparison the incremental gain was .00161 with an event interval of −.00042 to .00336. The sequence contribution remains uncertain in core series. These numbers apply only to this early 5v4 comparison. Keep the existing full-round benchmark. Validation and independent confirmation remain closed.
+
+### Why the win gain differed
+
+[The original team split audit](development/exactgap.csv) found a concentration in 72 CT openers whose estimated win probability fell at least five points after adding the sequence. Their margin shrank in 15/28 core cases and 25/44 additional cases. CT nevertheless won 10 of the 15 versus 7 of the 25. These are retrospective subsets. The overall gap interval includes zero after accounting for the 18 audited contrasts. Changing the training pool alone did not erase the difference.
+
+[Giving the possible next shooter credit for health and equipment](development/exactduel.csv) improved five-second margin Brier by .00099 on maps and .00035 in additional series. The core gain concentrated in windows with new damage. [Using a training-only state evaluator at five seconds](development/exactreturn.csv) as a softer target produced uncertain win gains. The direct site estimate remains the useful comparison for future sequence work.
+
+Run exactchain16.py again to save the local win arrays, then exactgap16.py, exactduel16.py, exactspace16.py, exactbridge16.py, exactreturn16.py, exactmix16.py and exactdesk16.py. The [opening desk](REPLAY_COACH.md#opening-review-desk) uses the common event, team and map exclusion above.
