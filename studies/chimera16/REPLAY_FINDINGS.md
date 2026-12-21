@@ -680,3 +680,30 @@ The two splits reuse rounds. An exhaustive series sign flip across 21 variants a
 - [Forecasting site and plant timing](development/pressplant.csv) gave 20-second plant Brier .06828 with carrier features, .06083 with formation and .05886 with both on held maps. Integrating seven predicted branches into T win odds worsened .17931 to .18041 against a matching direct fit. Use the tactical forecast for review.
 
 After radargrid16.py and the existing benchmark, run pressgrid16.py, presswin16.py, pressmatch16.py, pressmove16.py, presscover16.py, pressplant16.py, pressaudit16.py and pressdesk16.py. [Open the review guide](REPLAY_COACH.md#two-site-review).
+
+## Can the C4 still reach a site?
+
+[The travel estimate](development/leanclock.csv) uses the shorter of two directed routes from the carrier. For an unresolved drop, include the distance from the nearest living T to the release position, then travel from there. The release position can differ materially from where the bomb lands. Allow 3.2 seconds for planting and assume 220 units per second. The clock model abstains from estimating travel for 198 samples without a recorded post-freeze origin.
+
+### Round forecasts
+
+[The site choice model](development/leanforce.csv) softens the two-site pressure difference when T presence is similar and tilts the choice toward the shorter C4 route. It adds estimated time pressure, route length and the relative distances of both teams to a drop. One variant learns a separate pressure slope with at most three survivors per side. A second weights each player's contribution by health, equipment and readiness. Average the two held log-odds changes equally.
+
+| [Full benchmark](development/leanscale.csv) · 12,396 windows | Teams | Teams and map |
+| --- | ---: | ---: |
+| Before site pressure | .148225 | .149956 |
+| Smoothed site pressure | .147301 | .148946 |
+| Travel and pressure, half update | .147041 | .148626 |
+| Travel and pressure, three-quarter update | .146883 | .148446 |
+
+The half update improved 13/16 series and all eight maps in each split against the pre-pressure candidate. Gain on maps was .00133 [.00071, .00200] and on teams .00118 [.00054, .00187]. The three-quarter update scored better on average but improved only 11 series in each split. It was selected after inspecting scales. Joint series sign flips over 84 comparisons gave adjusted tail fractions .030 maps and .063 teams for that setting. They omit prior searches, training dependence and event correlations. Keep the half step as a development comparison. Validation and independent confirmation remain closed.
+
+[Direct event, team and map refits](development/leanfield.csv) provide a more cautious reading. Across 24,968 preplant samples, site choice scored .17031 versus .17270 before site pressure, a gain of .00239 [.00157, .00329] by event. The gain against smoothed pressure alone was .00010 [−.00015, .00040], only .000005 in the additional pool. Simulating defenders moving while C4 travels made performance worse. The incremental value of the C4 details remains uncertain.
+
+### Which movements can we predict?
+
+- [Recovery](development/leanbomb.csv) covers all 5,199 snapshots without a carrier, including 198 with drops before freeze end. Five-second pickup Brier improved from .16730 to .11769 on maps and .16019 to .11132 in additional series versus formation and recency. Predicting the future collector's location helped over using the release origin. Among actual pickups the model identified 419/504 and 552/671 collectors, compared with 395 and 506 by nearest teammate. Win scores worsened.
+- [Defender movement](development/leanreply.csv) covers 106,677 CT forecasts. Assigning cue estimates to individual players helped over team totals. After accounting for nearby T movement, the held-map gain was only .000034 [−.000092, .000178]. Gunfire position was more consistent than estimated step range. Actual five-second responses added no reliable win signal over updated site pressure.
+- [Blocked sightlines](development/leanexit.csv) gave 592 damaging contacts within three seconds across 14,769 living CT-to-T pairs in small preplant situations. Assigning activity to the correct teammates improved damage Brier by .000412 [.000165, .000721]. Sound cues alone beyond movement and readiness were uncertain. Projecting CT aim along possible routes hurt round forecasts.
+
+Run leanclock16.py, leanforce16.py, leanfield16.py, leanscale16.py, leanbomb16.py, leanreply16.py, leanexit16.py, leanwarn16.py and leandesk16.py after the prior development caches. [Review the exceptions](REPLAY_COACH.md#c4-clock-warnings).

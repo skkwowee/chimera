@@ -952,3 +952,15 @@ Then compare the two sites. **Rewind** using the position selector. Only distanc
 [The first five-point change](development/pressdesk.csv) flagged 234/774 rounds. The side whose estimate rose won 143 and lost 91, compared with a mean forecast of 56.4%. It could still be the underdog. Median time to round end was 38.2 seconds.
 
 [The separate plant alert](development/pressplant.csv) required at least 60% for one site within 20 seconds and no carrier reported in a plant zone. The first alert per round hit 271/382 times with 9.5 seconds median lead on hits. Mean forecast was 78.2%, observed 70.9%. All 111 misses were timing or occurrence errors. There were 22 later plants, 39 T wins without planting and 50 CT wins without planting. A useful commentary question is whether the attack has time to finish the plant.
+
+### C4 clock warnings
+
+In the [local clock desk](../../outputs/chimera16/dueldesk_local/clock.html), compare the recovery, travel and plant segments with the dashed deadline. Varying [assumed pace](development/leandesk.csv) changes the travel estimate for the same situations. Watch the player's recording first and check when the team last confirmed bomb control.
+
+[The first warning](development/leanwarn.csv) flagged 140/1,811 development rounds. CT won 138, compared with a mean forecast of 97.2%. Median lead to round end was 10 seconds, with at least five seconds in 116 cases. The warning covered 95 of 103 CT wins without a plant ending exactly at 115 seconds. That timestamp is a proxy for a timeout. Two rounds still had a plant. A travel estimate alone cannot establish that saving was the best choice.
+
+Select **Exceptions** for three distinct cases.
+
+- **MOUZ vs Spirit, Nuke round 6.** Ten seconds remained. The route estimate plus plant allowance was 13.1 seconds. T planted in 8.2 seconds and CT won.
+- **PARIVISION vs Vitality, Mirage round 18.** With 35 seconds left, the estimated recovery and site route exceeded 7,690 units. T planted after 29.5 seconds and won. Check how far the pickup occurred from the release position.
+- **Falcons vs MOUZ, Dust2 round 16.** The clock warning came with 20 seconds left. T won 9.2 seconds later without planting. Review the fights still available before interpreting the clock.

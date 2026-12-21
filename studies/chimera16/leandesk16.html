@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can they plant? · Chimera 16</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10181f;color:#f4f2e8;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(890px,100%);padding:clamp(12px,3vw,36px);margin:auto}nav,header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{border-bottom:1px solid #3c505e;padding-bottom:14px;color:#94e4cb;font-size:13px;letter-spacing:.07em}
+header{margin:22px 0}h1{margin:4px 0;font-size:clamp(21px,4vw,34px);letter-spacing:-.04em}small,p,label{font-size:14px;color:#bdcdd7}
+select,button{appearance:auto;background:#1e303d;color:#f5f6ef;font:inherit;cursor:pointer;border:1px solid #576874;border-radius:6px;padding:8px}
+select:focus-visible,button:focus-visible{outline:2px solid #93efcd}button:hover{border-color:#aceedb}
+article{background:#182732;padding:clamp(12px,3vw,26px);border-radius:12px;border:1px solid #354857}
+#time{color:#ffc48a;font-weight:650;font-size:26px}#gap{font-size:19px;font-weight:600}
+.track{margin-top:8px;display:flex;height:18px;background:#10181f;position:relative;border-radius:4px}
+.track i{display:block}.track b{position:absolute;height:30px;top:-6px;border-left:2px dashed white}
+.route{margin:24px 0}.grab{background:#ffb772}.trip{background:#8ebeff}.plant{background:#a2e7ce}
+footer{margin-top:18px}#key{background:#9dedce;color:#0c2722;font-weight:650;padding:9px 14px}
+#outcome{flex:1;min-width:190px;color:#abf2da}#count{text-align:center;min-width:65px}
+@media(max-width:500px){.row{gap:6px}nav{font-size:12px}.route{margin:18px 0}}
+</style>
+<main><nav><strong>CHIMERA 16 / CLOCK REVIEW</strong>
+<div class="row"><select id="pool" aria-label="Case filter"><option value="all">All alerts</option><option value="held">Held C4</option><option value="drop">Dropped C4</option><option value="miss">Exceptions</option></select><button id="prev" aria-label="Previous">←</button><span id="count"></span><button id="next" aria-label="Next">→</button></div></nav>
+<header><div><small id="label"></small><h1 id="match"></h1><span id="status"></span></div><div><small>Time remaining</small><div id="time"></div></div></header>
+<article><div class="row"><span id="gap"></span><label>Assumed pace <select id="pace"><option>180</option><option selected>220</option><option>250</option></select> units/s</label></div>
+<div id="tracks"></div><small id="legend"></small>
+<p>The dashed line marks the deadline. Each route assumes continuous travel to a site. For a drop, the route starts with the nearest living attacker reaching the release position. The C4 may have moved.</p></article>
+<footer><button id="key">Reveal outcome</button><div id="outcome" aria-live="polite"></div></footer>
+<p>Offline spectator review · 140 first alerts at 220 units/s. CT won 138. Two plants and two T wins make three exceptions because one round had both. Changing pace recalculates travel only. Match selection and CT forecasts stay fixed.</p>
+</main>
+<script>
+const {cases,answers}=__CLOCK_DATA__, $=id=>document.getElementById(id)
+let i=0,ids=[]
+function draw(){
+ const a=cases[ids[i]],pace=+$('pace').value,pick=a.origin/pace,times=a.legs.map(v=>v/pace+pick+3.2)
+ const total=1.07*Math.max(a.left,...times),gap=a.left-Math.min(...times)
+ $('gap').textContent=Math.abs(gap).toFixed(1)+' s '+(gap<0?'over time':'to spare')+' on shorter route'
+ const names=a.map==='Nuke'?['Upper','Lower']:['Left','Right']
+ const bar=(s,c)=>'<i class="'+c+'" style="width:'+100*s/total+'%"></i>'
+ $('tracks').innerHTML=times.map((t,k)=>'<div class="route"><div class="row"><strong>'+names[k]+' site</strong><span>'+t.toFixed(1)+' s</span></div><div class="track">'+bar(pick,'grab')+bar(a.legs[k]/pace,'trip')+bar(3.2,'plant')+'<b style="left:'+100*a.left/total+'%"></b></div></div>').join('')
+ $('legend').innerHTML='<span style="color:#ffb772">Recovery '+pick.toFixed(1)+' s</span> · <span style="color:#8ebeff">Travel to site</span> · <span style="color:#a2e7ce">Plant 3.2 s</span>'
+}
+function show(){
+ const a=cases[ids[i]]
+ $('count').textContent=(i+1)+' / '+ids.length
+ $('outcome').textContent=''
+ $('label').textContent=a.map+' · Round '+a.rnd+' · T '+a.t+' vs '+a.ct+' CT'
+ $('match').textContent=a.match
+ $('status').textContent=(a.owner?'T'+a.owner+' carries C4':'C4 dropped')+' · CT forecast '+(100*a.pred).toFixed(1)+'%'
+ $('time').textContent=a.left+' seconds'
+ draw()
+}
+$('pool').onchange=()=>{
+ const k=$('pool').value
+ ids=cases.map((a,j)=>j).filter(j=>k==='all'||(k==='miss'?answers[j].plant!==null||answers[j].winner==='T':(k==='held')===!!cases[j].owner))
+ i=0;show()
+}
+$('pace').onchange=draw
+$('next').onclick=()=>{i=(i+1)%ids.length;show()}
+$('prev').onclick=()=>{i=(i+ids.length-1)%ids.length;show()}
+$('key').onclick=()=>{const a=answers[ids[i]]
+ $('outcome').textContent=a.winner+' won after '+a.end+' s. '+(a.plant===null?'No plant.':'Plant at +'+a.plant+' s.')+(a.clock?' Round ended at the deadline.':'')}
+$('pool').onchange()
+</script></html>
