@@ -1,0 +1,11 @@
+scope,model,n,clocks,early,later
+open,forward,4372,2993,1638,503
+closed,forward,4279,3132,722,785
+open,reverse,4166,2860,1479,478
+closed,reverse,2958,2288,216,303
+open,other,4274,2932,1566,496
+closed,other,4246,3039,432,722
+open,lateral,4693,3171,1673,538
+closed,lateral,13052,7696,1037,1880
+open,all,4779,3230,1702,542
+closed,all,15900,8748,1153,2254

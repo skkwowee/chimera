@@ -1250,3 +1250,19 @@ Lead is measured on hits to the named exchange or the earliest matched exchange 
 The jump from 71% to 80% named accuracy mostly reflects which pauses triggered calls. At the [first crossing by either model](development/latticeaudit.csv), the old and new methods got 945 and 947 of 1,336 correct. Hits with a full second of warning fell from 163 to 158. Neither difference was decisive.
 
 On Mirage, Falcons vs Spirit round 3 at 100s, CT1 hit T3 just .06s after a 99% forecast. On Ancient, PARIVISION vs Spirit round 1 at 80s, the model gave T1 and CT5 a 94% chance of meeting. No pair formed. For player review, replay a turn from the player's own view. Ask which angle they left, whether a teammate could cover it, and what cue they can actually identify. Keep the full grid and enemy locations in spectator review.
+
+### Separating time to react from immediate contact
+
+[Open the timing grid](../../outputs/chimera16/dueldesk_local/apex.html) after running [apexcall16.py](apexcall16.py). Select a live pair to see the chances of a mutual first exchange in each interval. The first alert per round must identify both the pair and the interval. The lists overlap.
+
+| [Spectator call](development/apexcall.csv) | Calls / eligible | Hits | False alarms | Right pair, wrong time | Forecast / observed | Median hit lead |
+|---|---:|---:|---:|---:|---:|---:|
+| 1–3s at 20% | 1,143 / 1,811 | 282 | 861 | 229 | 27.0% / 24.7% | 1.59s |
+| 1–3s without an open static line at 15% | 1,239 / 1,810 | 285 | 954 | 209 | 23.4% / 23.0% | 1.58s |
+| Under 1s at 60% | 824 / 1,811 | 651 | 173 | 32 | 76.7% / 79.0% | 0.16s |
+
+The constant-rate model got 196 of 1,452 one-to-three-second calls right at 20%. On the same 1,143 pauses selected by the new model it got 270 right, just 12 fewer. Most of the apparent improvement came from selecting different pauses. On Mirage, FUT vs Vitality round 19 at 90s, T1 hit CT5 at +1.766s as forecast. In PARIVISION vs Vitality round 9 at 45s, the model picked T2 and CT4. CT4 hit T5 at +1.969s.
+
+[Trade warnings](development/apexhelp.csv) need an explicit deadline. With a second before the initial kill, only 23 of 403 first trade alerts at 5% were correct. Allowing the first kill earlier and requiring a second before the response gave 89 of 1,009 against 88 expected. Only 31 of those hits also left a second before the first kill.
+
+In spectator review of FUT vs Astralis on Mirage round 10 at 65s, CT5 damaged T4 at +2.81s, killed T4 at +3.17s and died to T3 at +4.63s. T won. For player review, pause before the engagement using the player's own view. Ask what support was available, how quickly a teammate could reach the same angle, and where the first shooter could take cover. Keep the opponent grid out of that discussion.
