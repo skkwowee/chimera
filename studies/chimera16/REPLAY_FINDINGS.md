@@ -2124,3 +2124,31 @@ Birch still predicts the 29 fight outcomes better with equal clock weight, .3283
 Review gains were .000399 on maps, .000186 on teams and .000088 on extra. The latter two intervals include zero, as does the gain without Mirage. Rotating entrants' motion in the pressure correction gave .163513. The simpler body control scored .163507. The model benefits from estimating coverage, but these tests cannot establish how responses to a cue change the winner. The overlapping development panels informed many choices. Paired 95% series intervals hold forecasts fixed and omit selection uncertainty. Validation and independent confirmation stayed closed.
 
 After Birch, run cedargrid16, cedarnet16 and cedarscore16. Run cedarstart16 before cedarpaths16 and cedarroute16, then cedarflow16 and cedarblend16. Run cedarview16 before cedardeck16. All 25 three-seed GPU archives reproduced byte for byte.
+
+## Aspen · Who reaches the bombsite and who survives the trade?
+
+### What improved the winner forecast
+
+Keep **Travel** from [attacker possession](development/aspenflow.csv) as the next development reference. Strict round-win Brier fell from .163512 to .163121 under review weights across 24,968 preplant pauses. The gain was .000391 [.000163, .000627], positive in 43 of 61 series. Equal-clock Brier fell from .171875 to .171522. With Mirage and Ancient both omitted the review gain remained .000431 [.000136, .000726]. Gains in the overlapping map, team and extra refits were .000381, .000342 and .000478 under review weights. Each of those three pointwise intervals excluded zero.
+
+There is a cost. Ten-bin calibration error rose from .01407 to .01518. Only 155 of 309 changed picks were correct. The intervals for log loss and classification error include zero. Review weighting balances series, rounds and pauses. Strict training excludes tournament, both teams and map. These are development results after searching over 500 adjustments. Paired 95% series intervals condition on selected forecasts. Validation and independent confirmation remain closed.
+
+Travel asks whether a player who can get the C4 to the focus site has support. While carried, compare predicted five-second possession there with the best other attacker's current access. When loose, estimate access to the last observed release point and compare the resulting possession forecast with Wake. This point can differ from where the C4 came to rest. Add a correction that dampens the change from static to movement-based win estimates. The negative coefficient is predictive. It gives no reason to tell players to stop moving. Using the opposite site for support hurt, but two-second-old escort positions nearly tied current ones.
+
+In FaZe versus MOUZ on Nuke, round 2 at 85 seconds, T4 began 697 route units away. Five seconds later T1, T3 and T4 were inside 650 with no CT there. T won. The forecast rose from 67% to 79%, mostly from the static correction. In The MongolZ versus Vitality on Mirage, round 5 at 100 seconds, T4 was 120 units away in a 1v1. T retained possession nearby but lost. The missing escort accounted for most of the drop from 54% to 40%. Both examples use spectator information.
+
+### Forecasting one defender among five
+
+[GPU results](development/aspenscore.csv) combine reachable destinations for all ten players with per-defender distance distributions at five seconds. Given continued play before a plant, each CT can die, be outside or occupy one of four bands ending at 175, 325, 475 and 650 route units. Integrate the probability each is closest using independent positions and uniform ordering inside each band. The learned network can correct this prior. Three-point quadrature matched explicit enumeration of all 7,776 assignments for each of 15 roster and starting-defender combinations.
+
+On 24,964 known clocks, direct supervision with the new distance prior reduced eight-state Brier from .379586 to .365498 [.011067, .017043 gain]. Gains in map, team and extra refits were .013929, .011887 and .011256. Joint fight training with identical inputs scored .366892. Its static destination, wrong teammate and reversed controls scored .371437, .372388 and .372717. Swapping, lagging or removing the selected cue histories had little effect. The nearest-player score fell from .325857 to .312955. Mixing individual probabilities half and half with Cedar's previous blend improved CT presence from .055052 to .053172 in 60 of 61 series.
+
+[Opening histories](development/aspenstart.csv) give a separate online test. Remember the anonymous defender and physical site across earlier completed rounds of the same demo. This improved prediction of sustained CT presence by .003131 [.001645, .004764]. At the 80% threshold, 308 of 350 top calls were correct, versus 266 of 312 after reassigning the history. Team coverage across both sites and round outcomes showed no reliable benefit.
+
+### What happens when the first gun kill removes the closest CT?
+
+The [combined estimate](development/aspenjoin.csv) multiplies Birch's ordered first-kill, timing, response and survival law by the estimated probability of continued play and replacement given death. Treating those factors separately is an approximation. There were 192 pauses where that CT died first and another CT covered the focus at five seconds before a plant or round end. In 16 cases the next gun kill directly traded the opener within 128 ticks. In 160 cases the opener lived through five seconds. Replacement need not involve a trade or even new movement.
+
+Above 5% risk, 89 of 800 pauses matched, near the predicted 11.1%. Swapping victims, shooters or the replacement candidate hurt their respective forecasts. Changing only the coverage model from Cedar produced an uncertain .000028 event gain. [Winner comparisons](development/aspenprice.csv) found no clear incremental value for a predicted handoff. Adding the change in the entire neural continuation estimate hurt Brier by .000345. An opening equipment correction reached .163009 but reversed direction without Mirage and Ancient.
+
+With Cedar available run aspennet16, aspenscore16 and aspenjoin16. Run aspenstart16 and aspenflow16 before aspenprice16. The player review runs aspenview16 then aspendeck16.
