@@ -1112,3 +1112,14 @@ The plant calls caught 371 of 702 eligible positive rounds and finish calls caug
 - **PARIVISION vs Spirit, Ancient round 5, 95 seconds.** The first finish miss called a CT finish without a plant at 95%. A plant came at +9.03 seconds. CT still won.
 
 Use the odds and positions for offline spectator review only. On a player's own recording, mark when they first saw a lane open, heard a cue or received a call. Was the move already in progress? Check whether a teammate could cover the crossing using only information available to that player. Demo cues cannot establish what they heard.
+
+### Will anyone try to defuse?
+
+Open the [preplant spectator drill](../../outputs/chimera16/dueldesk_local/anchor.html). Call a plant within 15 seconds and predict whether a CT will ever begin defusing. Even a brief tap counts. The ten slots show death risk **given a timely plant**. A last survivor has zero risk under that condition in these data. No attempt can reflect elimination, withdrawal or a lost race against time.
+
+[First calls per round](development/anchorcall.csv) at 50% for a plant without an attempt caught 500 of 614 positive rounds with 241 false alarms. Forecast 67.7%, observed 67.5%, median plant lead 7.75 seconds. At 25% for a plant with an attempt the model caught 198 of 283 with 343 false alarms. Forecast 37.1%, observed 36.6%, median lead 6.34 seconds to plant and 25.45 to first attempt. Raising the latter cutoff to 60% gave 65 hits and 25 misses.
+
+- **Magic vs MOUZ, Mirage round 4, 55 seconds.** One T faced four CTs. The model put the plant and subsequent attempt at 80%. The plant came at +2 seconds and the first attempt at +20.63. CT won.
+- **Natus Vincere vs Vitality, Dust2 round 20, 60 seconds.** The first miss on that list gave the same sequence 71%. The plant came at +4.11 seconds. No CT attempted a defuse and T won.
+
+For player review, rewind to the first teammate withdrawal visible on the player's radar or communicated by the team. Did their own motion change before the shot, after it or only after a teammate moved? Use their recording and communications. Keep opponent forecasts on the spectator screen.

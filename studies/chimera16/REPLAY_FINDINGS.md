@@ -1059,3 +1059,37 @@ Strict refits exclude both teams, map and event. The staged gain over regression
 - [Site changes](development/passageswitch.csv) were more useful over 30 seconds. Among live-carrier pauses with at least two CTs, dividing the same plant probability between sites using the new site model improved three-way Brier from .227604 to .225895 [series gain .001102, .002322] against the focus rule. Against a movement model the gain was .000174 [−.000142, .000481]. A separate 20% opposite-site alert caught 24 of 116 eligible positive rounds in 78 calls. Two planted at the original focus and 52 had no plant in time. Six correctly identified defender shifts on the hits were already underway. Intent and perception remain unknown.
 
 After the breach studies run passagegrid16.py, passagerace16.py, passagecross16.py, passageswitch16.py, passageflow16.py, passagevalue16.py, passagetree16.py, passageaudit16.py and passagecall16.py. [Review the calls](REPLAY_COACH.md#plant-or-finish).
+
+## Which players reach the plant?
+
+[At the exact plant tick](development/anchorgrid.csv), the T side won 471 of 502 rounds with a numbers advantage, 156 of 228 at parity and 36 of 167 when outnumbered. Three earlier pauses per plant cover all 897 development plants. Of the 897 pauses 10–15 seconds before the plant, 648 had at least one death before or at planting. No held forecast sees the future plant time.
+
+### Forecasting each player's survival
+
+[Player-level models](development/anchorloss.csv) estimate losses for two possible futures. If the bomb is planted within 15 seconds, measure survival at the plant tick. If the round is still preplant at 15 seconds, measure it then. Score each conditional forecast on the matching cases. Five continuing pauses lacked a final sample. Keep all 24,968 pauses for round scoring, including rounds that end before a plant.
+
+| Death Brier, strict refits | At plant | Still preplant |
+|---|---:|---:|
+| Roster and clock | .103925 | .095296 |
+| Add location and motion | .081834 | .087625 |
+| Add line of sight, aim and projected angles | .077371 | .083240 |
+| Add recent step, shot, sight and damage signals | .077403 | .083112 |
+| Reassign movement, angles and cues among live teammates | .080990 | .087192 |
+
+Using the correct player improved the plant score by .003588 [95% series interval .002978, .004239] over reassignment. Held teams, held maps and extra series all improved. The separate cue gain was clear only for continuing preplant. There the gain over shifting just the cues among live teammates was .000087 [.000020, .000159]. Demo signals estimate opportunities to react. This does not identify what someone perceived.
+
+[Retake and round odds](development/anchorvalue.csv) sum over predicted loss counts, assuming independent player deaths before requiring a survivor on either side. Conditional on a timely plant, CT-win Brier improved from .138018 to .135844 over direct regression [gain .000204, .004135]. Predicting both a timely plant and CT win across every pause gained only .000120 [−.000044, .000282]. Full preplant round Brier worsened from .168000 to .169115. Getting the individual risks right leaves open how often teammates die together.
+
+### Using future states to teach the value model
+
+[Within each training fold](development/anchorteach.csv), a second model estimates round odds from the future roster, health, equipment and objective position. It learns on two blocks of series and labels the third. Mixing those probabilities equally with the actual winner for unresolved cases scored .167232 against .168000 for the previous model [series gain −.000368, .001862]. A direct student with the same targets scored .168451.
+
+[The gain reversed across pools](development/anchorshrink.csv). Strict preplant scores went from .167262 to .165900 on extra series and .170074 to .170977 on core. A smaller change gave .167368 overall, but still hurt core. Neither fourfold regularization nor reducing log odds by 10% replicated the overall improvement. Full core Brier worsened from .148330 to .149079 on held maps and .146697 to .147338 on held teams. Keep the previous model. Strict refits exclude both teams, event and map. Resampling treats fitted predictions as fixed and omits repeated selection uncertainty.
+
+### Three tests after planting
+
+- [Following a withdrawal](development/anchorpeel.csv) used an earlier shot or health loss, then an ally moving away while a defender stayed at roughly the same radius. Eight of 50 defenders followed within three seconds versus four of 150 matched controls with reuse. The behavior also appeared without recent combat. Nearest and farthest teammate controls gave similar scores.
+- [A lateral peek](development/anchorangle.csv) improved five-second defuse-start Brier with attackers alive from .018238 to .017556 over range and clock controls. The series interval against static coverage crossed zero. In 100 actual starts without an initially clear attacker line, the defuser took firearm damage within two seconds in 6 of 20 with a projected lateral opening versus 8 of 80 without one. Damage can follow release.
+- [First steps and shots](development/anchorcue.csv) yielded 138 correct pair warnings in 561 calls when targeting firearm damage 0.5–3 seconds later, versus 109 in 568 calls from the immediate model. The difference depended on the cutoffs. Of 423 false alarms, 75 named the right pair too late to give half a second of warning. Turning toward the emitter added no clear value after motion controls.
+
+After the passage and fuse studies run anchorgrid16.py, anchorloss16.py, anchorvalue16.py, anchorteach16.py, anchorshrink16.py and anchorcall16.py. The three postplant checks are anchorpeel16.py, anchorangle16.py and anchorcue16.py. [Review the cases](REPLAY_COACH.md#will-anyone-try-to-defuse).
