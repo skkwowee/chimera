@@ -645,3 +645,38 @@ Earlier results used different training pools. We [retrained for each series](de
 [Giving the possible next shooter credit for health and equipment](development/exactduel.csv) improved five-second margin Brier by .00099 on maps and .00035 in additional series. The core gain concentrated in windows with new damage. [Using a training-only state evaluator at five seconds](development/exactreturn.csv) as a softer target produced uncertain win gains. The direct site estimate remains the useful comparison for future sequence work.
 
 Run exactchain16.py again to save the local win arrays, then exactgap16.py, exactduel16.py, exactspace16.py, exactbridge16.py, exactreturn16.py, exactmix16.py and exactdesk16.py. The [opening desk](REPLAY_COACH.md#opening-review-desk) uses the common event, team and map exclusion above.
+
+## How far does the defense lean toward the attack?
+
+The opening study suggested counting players near the site with the most T pressure. In the full replay test, pressure at the quieter site also predicted the outcome, with the opposite sign. This prompted a second comparison. **How much more heavily does each side favor one site over the other?**
+
+At cutoff, [each surviving player](development/pressgrid.csv) contributes exp(−route distance / 1,200) to each site. Choose the site with more T weight as the focus. For each side take the difference between focus and other site. Subtract the CT difference from the T difference and multiply by exp(−seconds remaining / 30). A positive score can arise when CTs are still covering the other site. This is a spectator estimate. The calculation uses no future plant or inferred destination.
+
+### Full development benchmark
+
+[Matched logistic refits](development/presswin.csv) use economy, roster, geometry, activity, freeze purchases, route control and clock interactions. Apply half the held log-odds difference with and without the feature to the frozen candidate. Keep all 1,692 postplant probabilities and exact endpoints fixed. All 12,396 windows retain their original series, round and window weights.
+
+| T win Brier, lower is better | Held teams | Held teams and map |
+| --- | ---: | ---: |
+| Retained | .150678 | .152406 |
+| Previous development candidate | .148225 | .149956 |
+| Add focus site only | .147753 | .149361 |
+| Add difference between sites | .147362 | .149007 |
+| Reverse the defensive assignment | .148198 | .149909 |
+| Downweight ambiguous T focus | .147301 | .148946 |
+
+The difference between sites improved 12/16 series and 6/8 maps in each split. The gain over the previous candidate was .000864 [.000306, .001464] and .000949 [.000396, .001545] in paired series resampling. Removing the two most favorable series still left .000564 and .000638. The extra benefit of softening ambiguous choices is small. Ten-bin calibration error worsened from .01087 to .01261 on teams and stayed near .01525 on maps. Keep the incumbent.
+
+[The audit](development/pressaudit.csv) separates the 2,473 preplant windows at 70 seconds or later. They carried 16.2% of total benchmark weight but contributed over half the map gain. The map gain there was .00318, versus .00135 with all ten alive at any clock. When both sides had at most three survivors the estimate reversed to −.00058 with a wide interval. These slices overlap.
+
+The two splits reuse rounds. An exhaustive series sign flip across 21 variants and both splits gave two-sided adjusted tail fractions .115 on teams and .067 on maps for the difference between sites. This assumes symmetric series effects and does not account for earlier searches or shared training. Treat the result as exploratory. Validation and independent confirmation remain closed.
+
+### Common refit and tactical controls
+
+[Holding out the event, both teams and the map together](development/pressmatch.csv), the direct model scored .17270 before adding pressure, .17086 with one site and .17060 with both across 24,968 preplant samples. Each series and each round within it had equal weight. The two-site gain over state was .00210 [.00113, .00317] by event, positive on 22/27 events and 8/8 maps. The gain over one site was uncertain at .00026 [−.00019, .00076]. Two seconds of movement and a lagged CT adjustment to T progress failed to improve the result. A static imbalance alone cannot identify a rotation or its cause.
+
+- [Mover controls](development/pressmove.csv) supported matching CT coverage to attacker locations. Projecting individual progress and conditioning on recent cue estimates failed to transfer consistently.
+- [Threats near the site](development/presscover.csv) improved a simpler direct forecast from .15490 to .14887 in 1,575 windows with potential opposing sight after smoke, flash and viewing checks. The separate contribution of allied cover was uncertain. Adding this update to the full candidate with focus pressure gained only .000023 on maps.
+- [Forecasting site and plant timing](development/pressplant.csv) gave 20-second plant Brier .06828 with carrier features, .06083 with formation and .05886 with both on held maps. Integrating seven predicted branches into T win odds worsened .17931 to .18041 against a matching direct fit. Use the tactical forecast for review.
+
+After radargrid16.py and the existing benchmark, run pressgrid16.py, presswin16.py, pressmatch16.py, pressmove16.py, presscover16.py, pressplant16.py, pressaudit16.py and pressdesk16.py. [Open the review guide](REPLAY_COACH.md#two-site-review).

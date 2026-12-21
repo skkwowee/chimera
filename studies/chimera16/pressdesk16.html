@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-site pressure · Chimera replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10181f;color:#edf3ee;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:990px;margin:auto;padding:26px 22px}
+nav,header,footer,.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+nav{border-bottom:1px solid #34424b;padding-bottom:16px}label,small,#clock,p{color:#b4c5ce;font-size:14px}header{margin:20px 0}h1{font-size:clamp(21px,4vw,32px);letter-spacing:-.03em;line-height:1.25;margin:3px 0 8px}b{font-size:18px}
+button,select{font:inherit;cursor:pointer;color:inherit;background:#1e303d;border:1px solid #425866;border-radius:6px;padding:7px 12px}button:hover,select:hover{border-color:#b3e5db}button:focus-visible,select:focus-visible{outline:2px solid #94ebd7}
+#reveal{background:#a4f1d0;color:#0c2822;font-weight:700}#value{font-size:27px;font-weight:650}.t{color:#ffbf78}.ct{color:#84ceff}
+article{background:#17232c;border-radius:12px;padding:18px 22px;border:1px solid #314551}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 32px}.head,.person{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px;align-items:center}
+.head{color:#b4c5ce;margin-top:14px;font-size:13px}.person{height:57px;border-bottom:1px solid #2e3f4b}
+small{display:block;font-size:12px}.person small{font-size:11px}.bar{background:#35444f;height:5px;margin-top:4px;border-radius:5px}.bar div{background:currentColor;height:100%;border-radius:inherit}footer{margin-top:15px}#answer{color:#c7efdb;font-weight:600;flex:1;min-width:180px}
+#focus{font-size:18px;font-weight:600}p{margin:14px 0 0}#count{min-width:68px;text-align:center}#brand{text-transform:uppercase;letter-spacing:.13em;color:#9cdeca;font-size:12px;font-weight:650}
+@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding:16px 12px}article{padding:14px}.row,nav{gap:6px}.person{height:54px}button,select{padding:6px 9px}#answer{min-width:100%}}
+</style>
+<main><nav><span id="brand">Chimera 16 / Spectator review</span><div class="row">
+<select id="pool" aria-label="Replay group"><option value="all">All rounds</option><option value="T">T up</option><option value="CT">CT up</option><option value="miss">Misses</option></select>
+<button id="prev" aria-label="Previous round">←</button><span id="count"></span><button id="next" aria-label="Next round">→</button></div></nav>
+<header><div><div id="clock"></div><h1 id="match"></h1><label>First change of at least five points in this round</label></div><div><small>T win estimate at cutoff</small><span id="value"></span></div></header>
+<article><div class="row"><div><div id="focus"></div><small>Site order fixed at cutoff</small></div>
+<select id="age" aria-label="Show positions"><option value="2">At cutoff</option><option value="1">1 s earlier</option><option value="0">2 s earlier</option></select></div>
+<div class="grid" id="teams"></div>
+<p>Each survivor contributes more when their route is shorter. Compare the gap between sites for each side. Rewind changes the distances only. HP, C4 and cues stay at cutoff. A dash marks an eliminated slot.</p></article>
+<footer><button id="reveal">Reveal outcome</button><div id="answer" aria-live="polite"></div></footer>
+<p>Replay only. Shot and step mark emissions in the last two seconds. Ray marks possible enemy sight at cutoff. None confirms perception. Review the player's own recording before drawing conclusions about a rotation.</p>
+<p>234 of 774 rounds qualified. The side whose estimate rose won 143 and lost 91. These development forecasts use both teams’ positions and cannot guide a player live.</p></main>
+<script>
+const {cards,answers}=__CASES__, $=id=>document.getElementById(id),pct=x=>(100*x).toFixed(1)+'%'
+let at=0,ids=[]
+function bars(c){
+ const i=+$('age').value
+ $('teams').innerHTML=['T','CT'].map((team,k)=>{
+ const m=c.mass.map(s=>s[i].slice(k*5,k*5+5)),tot=m.map(v=>v.reduce((a,b)=>a+b,0))
+ const bar=v=>v>0?v.toFixed(2)+'<div class="bar"><div style="width:'+pct(v)+'"></div></div>':'—'
+ return '<div class="'+team.toLowerCase()+'"><div class="head"><span>Survivors</span><span>Focus</span><span>Other</span></div><div class="person"><b>'+team+'</b><b>'+tot[0].toFixed(2)+'</b><b>'+tot[1].toFixed(2)+'</b></div>'+m[0].map((v,j)=>{
+ const slot=k*5+j
+ return '<div class="person"><span>'+team+(j+1)+(c.hp[slot]?' · '+c.hp[slot]:'')+'<small>'+ (c.hp[slot]?c.note[slot]:'—')+'</small></span><span>'+bar(v)+'</span><span>'+bar(m[1][j])+'</span></div>'
+ }).join('')+'</div>'
+ }).join('')
+}
+function render(){
+ const c=cards[ids[at]]
+ $('answer').textContent=''
+ $('age').value='2'
+ $('count').textContent=(at+1)+' / '+ids.length
+ $('match').textContent=c.match
+ $('clock').textContent=c.map+' · Round '+c.rnd+' · '+c.sec+' s after freeze'
+ $('focus').textContent=c.site+' site has more T pressure'
+ $('value').textContent=pct(c.p)+' → '+pct(c.q)
+ $('value').className=c.q>c.p?'t':'ct'
+ bars(c)
+}
+$('pool').onchange=()=>{
+ const k=$('pool').value
+ ids=cards.map((c,i)=>i).filter(i=>{const up=cards[i].q>cards[i].p
+ return k==='all'||(k==='miss'?up!==answers[i].t:up===(k==='T'))})
+ at=0;render()
+}
+$('prev').onclick=()=>{at=(at+ids.length-1)%ids.length;render()}
+$('next').onclick=()=>{at=(at+1)%ids.length;render()}
+$('age').onchange=()=>bars(cards[ids[at]])
+$('reveal').onclick=()=>{const a=answers[ids[at]]
+ $('answer').textContent=(a.t?'T':'CT')+' won the round '+a.end+' s later. '+(a.plant===null?'No plant.':'Plant at +'+a.plant+' s.')}
+$('pool').onchange()
+</script></html>

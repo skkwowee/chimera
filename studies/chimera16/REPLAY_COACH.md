@@ -939,3 +939,16 @@ Run exactdesk16.py after the [site and sequence studies](REPLAY_FINDINGS.md#wher
 - **FURIA–Vitality, tick 53685.** Estimated pressure of 3.50/0.71 supported a 93.7% T forecast. CT4 killed three attackers at +1.67, +3.13 and +4.91 seconds. CT won. Review the spacing between those fights and check when the next attacker could actually help.
 
 At a 75% threshold the [win-call filter](development/exactdesk.csv) selected 592 rounds. The opening side won 496 and lost 96. Mean score was 83.7%, observed frequency 83.8%. This single threshold cannot establish calibration throughout the range. Use **Missed calls** to examine every exception.
+
+### Two-site review
+
+Open the [local spectator desk](../../outputs/chimera16/dueldesk_local/pressure.html) after pressdesk16.py. Review the player's own recording first. When was the last reliable teammate call? Which angle could they cover as they moved? Check the actual audio before attributing a turn to a footstep.
+
+Then compare the two sites. **Rewind** using the position selector. Only distances change. The roster, focus site, HP, C4 and recent emissions stay fixed at cutoff. A ray indicates possible sight. A step or shot marks an emission. These cannot establish what a player noticed.
+
+- **G2 vs Vitality, Anubis round 2, 75 seconds.** The right site showed T/CT pressure of 4.12/0.16 against 0.15/1.55 on the left. T win odds rose from 49.2% to 71.8%. The plant followed 4.3 seconds later and T won.
+- **MOUZ vs Vitality, Nuke round 9, 85 seconds.** Select **Misses**. Upper and lower T weights were close at 0.87 and 0.75. T fell from 42.8% to 30.1% but planted 22.7 seconds later and won. Compare both floors before calling the intended finish.
+
+[The first five-point change](development/pressdesk.csv) flagged 234/774 rounds. The side whose estimate rose won 143 and lost 91, compared with a mean forecast of 56.4%. It could still be the underdog. Median time to round end was 38.2 seconds.
+
+[The separate plant alert](development/pressplant.csv) required at least 60% for one site within 20 seconds and no carrier reported in a plant zone. The first alert per round hit 271/382 times with 9.5 seconds median lead on hits. Mean forecast was 78.2%, observed 70.9%. All 111 misses were timing or occurrence errors. There were 22 later plants, 39 T wins without planting and 50 CT wins without planting. A useful commentary question is whether the attack has time to finish the plant.
