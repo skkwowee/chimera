@@ -1655,3 +1655,25 @@ Demanding half a second of lead and calling the best later window at 5% gave jus
 - Falcons vs MOUZ, Dust2 round 7 at 33.06 seconds. CT5 fired at tick 9 and hit the attacker at tick 16. Both fell inside the predicted 9–16 tick window. T won.
 - FURIA vs NAVI, Mirage round 13 at 31.06 seconds. CT3 fired at tick 22. The 9–16 tick window missed, while the broader half-second call matched. CT won.
 - FURIA vs MOUZ, Mirage round 11 at 59.86 seconds. The forecast gave T5 a 53% chance of shooting within eight ticks. The ally died at tick 13. T5 never fired. Check whether the weapon and angle offered a shot before the loss.
+
+## Zephyr · Was the return shot available?
+
+[Open the replay](../../outputs/chimera16/dueldesk_local/zephyr.html) after zephyrdeck16. Start at a possible screen contact after an ally takes gun damage. Check the friendly spacing and where you were already aiming. Select any of the 16 bars for the probability of firing in that window before taking gun damage or dying. Advance 125 ms to see how the forecast changes, or reveal the outcome. The replay assumes shared friendly observations and shows no opposing positions.
+
+[First calls per round](development/zephyrdeck.csv) cover 1,131 eligible rounds. Lists overlap. A trade requires the original attacker to kill the ally, then the observer to kill that attacker after the pause and within two seconds of the ally's death. The hit-back target requires gun damage to the original attacker before personal gun damage or death. Each forecast looks ahead two seconds or until round end.
+
+| Target | Hits / calls | Misses | Mean forecast | Observed | Median lead |
+|---|---:|---:|---:|---:|---:|
+| Exact 125 ms window | 438 / 975 | 537 | 44.0% | 44.9% | .16 s |
+| Fire within 125 ms | 466 / 751 | 285 | 58.1% | 62.1% | .06 s |
+| Fire after 125 ms through .5 s | 518 / 1,050 | 532 | 49.9% | 49.3% | .22 s |
+| Trade | 152 / 420 | 268 | 38.4% | 36.2% | .45 s |
+| Hit back | 204 / 413 | 209 | 51.5% | 49.4% | .19 s |
+
+[Shared sight](development/zephyrview.csv) helps explain which target receives damage. In 81 matched pairs of situations with one possible opponent per player, return damage occurred 29 times with a shared target and six with distinct targets. The observer's possible contact was the actual attacker in 75 versus six. Damage to any opponent occurred 35 versus 39 times, and observer deaths were tied at 21. Shared sight tells us a lot about likely target identity. These data do not establish deliberate coordination. Visibility uses estimated view angles, map rays, smoke and flash fields.
+
+- MOUZ vs Vitality, Nuke round 1 at 25.05 seconds. CT1's half-second forecast covered the shot 11 ticks later. Advancing eight ticks put the same shot just three ticks away. CT1 hit the attacker shortly before taking damage.
+- Round 2 at 13.36 seconds. T5 missed the predicted 9–16 tick window and fired at tick 36. The trade landed at tick 90. CT won.
+- Round 7 at 30.47 seconds. T4 fired in three ticks and hit the attacker at tick 12 but died at tick 22 without a trade. T won. Check whether the teammate had a line to continue the fight.
+
+These short leads suit replay review. A shot only a few ticks away may already have been planned.

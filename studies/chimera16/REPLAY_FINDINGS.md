@@ -2002,3 +2002,37 @@ Strict clock Brier improved .172661 to .172535. All eight point estimates and th
 [Carrier recovery](development/yarncarry.csv) covered 19,028 pauses with another T alive. The five-way forecast of release or death followed by successful replacement or failure scored .149839 against .150244 with Wake risk alone. Among 548 known living releases with a surviving replacement, we identified 412 recipients versus 391 by nearest teammate. Before knowing any release happened, the first 20% calls identified 59/114 correctly, with 21 giving a second of lead before pickup. After a prospective carrier death, only 19/451 calls at 2.5% matched the specific replacement. Winner gains remained uncertain.
 
 Run yarnnet16 on the Wake caches, then yarnscore16. Run yarnpay16 before yarnvalue16 and yarnflow16 before yarncheck16. Yarncarry16 uses the earlier held Wake predictions. All models and comparisons use development games.
+
+## Zephyr · Can we predict the return shot and the trade?
+
+[Specializing the forecast](development/zephyrfit.csv) helped most at a player's first possible screen contact after an ally was hit. Predict one of sixteen 125 ms windows or no qualifying shot, then a response including a possible trade, then survival and round winner. This gives 340 combinations. At each update, sum over future events and compare with direct estimates of the same outcomes. The broad model trains on eligible helpers including those with no apparent contact. The specialists train only where the screen estimate is positive. Average three specialists using current aim, shared observations and tracking.
+
+| First eligible screen contact per round | Broad timing Brier | Specialists | 95% gain interval |
+|---|---:|---:|---:|
+| Strict · 1,131 rounds | .750589 | .727372 | .013697 to .032937 |
+| Maps | .746190 | .722601 | .013059 to .034067 |
+| Teams | .753304 | .717899 | .023484 to .049888 |
+| Extra | .756454 | .730130 | .007631 to .044670 |
+
+Against Yarn's strict .766121, the timing gain was .038749 [.028247, .049518]. At those same pauses the specialists improved trade Brier from .109937 to .102920 and damage to the original attacker from .202819 to .186326 against the broad network. Adding shared teammate sight and fire to individual aim alone improved return damage .189590 to .185248. The gain for trading from that addition alone was uncertain.
+
+[The broader comparison](development/zephyrscore.csv) spans 238,905 updates, including 5,507 with estimated contact. Among those 5,507 the broad network's timing Brier went from .780675 with basic flags to .737069 with geometry. For the specialists, using another teammate's prior sight flag cost .021861 versus the observer's own flag. Doubling its age cost .020047. Immediate shot prediction was competitive with ridge regression. The specialist's win Brier of .182678 was worse than ridge at .166646. Averaging the predicted paths also failed to beat the direct trade estimate reliably. Keep the specialized models for replay timing and response.
+
+### What predicts the round?
+
+[Opening routes](development/zephyrstart.csv) offered a useful control for the apparent footstep signal. Exactly ten seconds after freeze end, measure a defender's two-second progress toward the current focus site if a different living defender was within 1,100 units of a living attacker at one of four recent samples. Discount exposure to a ready angle. This version uses proximity and movement without requiring a step. It improved on Yarn early but lost at 15 seconds. Against no step term, the remaining predictive value of Yarn's step term after projecting from equipment, map and spawn was .000501 [.000034, .001023]. Including formation and movement reduced the residual gain to .000282 [−.000140, .000762].
+
+[At later clocks](development/zephyrflow.csv), the spectator model discounts access for players facing within 25° of a recent opposing step with at most 128 units of vertical separation. It credits a different teammate of the emitter outside the opponent's 45° arc, and gives extra weight to allied progress when the emitter made none. Requiring an actual change of aim weakened the result. Distributing the eligibility counts equally over the corresponding side retained much of the benefit. This leaves hearing and the role of a specific player unresolved.
+
+[Combining the two rules](development/zephyrblend.csv) improved winner probabilities. At ten seconds replace Yarn's step term with the defender rule. Use the later-clock model elsewhere. We tried both .08 and .16 for the movement coefficient.
+
+| Strict development | Review Brier | Equal-clock Brier |
+|---|---:|---:|
+| Yarn | .164425 | .172535 |
+| Facing and teammate adjustment throughout | .164214 | .172421 |
+| Opening rule at .08 | .164204 | .172413 |
+| Opening rule at .16 | .164109 | .172369 |
+
+The .16 version gained .000316 [.000128, .000521] for review and .000166 [.000042, .000294] per clock over Yarn. Review gains were .000200 on maps, .000166 on teams and .000409 on extra. The first two intervals include zero. The facing adjustment alone reduced review calibration error across ten bins but increased equal-clock error from .01459 to .01541. These are exploratory results after over 600 related variations. Series intervals condition on selected fits. Development panels overlap and neither reserved pool was opened.
+
+Run zephyrgrid16 and zephyrview16 after Yarn, then zephyrnet16 and zephyrlens16 sequentially on the GPU. Run zephyrscore16 and zephyrfit16. Separately run zephyrstart16 and zephyrflow16 before zephyrblend16. All detailed replay records remain local.
