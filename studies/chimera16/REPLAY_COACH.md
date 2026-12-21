@@ -1536,3 +1536,16 @@ Here contact means giving or taking gun damage within ten seconds before a plant
 * **G2 vs NAVI, Dust2 round 16 at 105s.** T4 took damage at +1.44s and died at +1.70s. A teammate planted at +6.31s. Review the time available to support T4.
 
 **Spectator replay.** In MOUZ vs Vitality, Mirage round 6, a teammate died at tick 44175. T4's last active C4 input was 44189, the C4 was deselected by 44197 and T4 killed the same opponent at 44278, then planted at 44734. Review the trade and the later plant separately. The sequence cannot tell us what prompted the switch.
+
+## Shoal · Can the other player take the next shot?
+
+Use the [local paired replay](../../outputs/chimera16/dueldesk_local/shoal.html). Scrub both friendly trails before revealing the result. At the current spacing, could the other player reach the angle without crossing the carrier's path? Check the walls and levels in the demo. Readiness is estimated at pause and may change before contact. Gold marks indicate possible nearby steps. A demo cannot tell us what the player heard.
+
+[Contact](development/shoalview.csv) means either player deals or receives gun damage before a plant and within ten seconds. Both need the first second free of their own gunfire, damage exchanged with opponents, personal kill, death or team plant. Predicting this lead first and contact second improved Brier from .161237 to .159908 on 34,493 nearby pairs. Predicting a follow-up shot showed a smaller, uncertain gain.
+
+[Across 1,764 eligible rounds](development/shoaldeck.csv), 765 crossed 50% for contact. Of these, 418 matched (54.6% versus 56.3% forecast) with median lead 4.44s. Of 347 misses, 118 failed the one-second requirement. There were 95 partner shots within one second of a clear first exchange, 70 without a preceding partner shot in the second through contact. Only 30 involved partner damage to the same opponent and six were trades. The separate 15% follow-up list had 115 hits and 551 misses. The misses are a reason to check whether help was possible.
+
+* **G2 vs MOUZ, Inferno round 16 at 80s.** T3 made contact at +8.42s and died four ticks later. The carrier fired 48 ticks after contact and killed the same opponent at +61 ticks. Review how long it took to get a shot.
+* **The MongolZ vs Vitality, Dust2 round 4 at 75s.** T3 dealt damage at +4.78s. The carrier hit the same opponent three ticks later. The shots could already have been underway. T3 survived the exchange.
+* **FURIA vs Vitality, Overpass round 14 at 105s.** T5 was only 51 units from the carrier. The carrier took damage at +2.81s and died .34s later. T5 did not fire in the follow-up window. Check whether both had an angle despite their proximity.
+* **NAVI vs Spirit, Dust2 round 16 at 90s.** The 71% call missed. Neither paired player exchanged gun damage in the window. Look for a reason they could safely stay out of the fight.
