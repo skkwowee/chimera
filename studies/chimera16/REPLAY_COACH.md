@@ -1046,3 +1046,22 @@ Open the [duel viewer](../../outputs/chimera16/dueldesk_local/reticle.html) and 
 
 - **Falcons vs Vitality, Inferno round 7, 45 seconds.** The first disagreement card favored T2 to fire first and CT2 to win the duel. T2 fired after 0.05 seconds. CT2 dealt damage at 0.17 and killed T2 at 0.56.
 - **FUT vs Vitality, Mirage round 4, 35 seconds.** The second unfiltered card favored T4 against a 17 HP opponent. T4 fired first, but CT4 landed the killing shot after 0.06 seconds. The timing leaves little room for a warning.
+
+### How early is the call?
+
+In the [timing viewer](../../outputs/chimera16/dueldesk_local/trigger.html), select **One to five seconds**. Before revealing the result, decide whether the fight is already too far underway to call it early. The bars separate opposite directions of the same duel. A different first gun kill invalidates the call.
+
+[First calls per round](development/triggercall.csv) illustrate the difference between useful timing and recognizing a fight in progress.
+
+| Spectator forecast | Rounds covered | Correct | Misses | Mean forecast | Observed | Median lead on hits |
+|---|---:|---:|---:|---:|---:|---:|
+| Within five seconds, 20% threshold | 1,645 / 1,811 | 621 | 1,024 | 39.7% | 37.8% | 0.69s |
+| One to five seconds, 10% threshold | 1,688 / 1,811 | 261 | 1,427 | 17.7% | 15.5% | 1.88s |
+
+Only 226 of the 621 correct unrestricted calls had a full second of lead. With the one-second requirement, 149 misses named the right killer and victim but the kill came too soon, and 596 saw no opposing gun kill. At those same pauses, picking the pooled model's favorite would have scored 273 hits. Use the timing estimates to discuss uncertainty.
+
+- **Astralis vs The MongolZ, Ancient round 8, 40 seconds.** The fourth one-to-five card gave CT3 a 45.5% chance to kill T3 in that window. The kill came 4.47 seconds later.
+- **PARIVISION vs The MongolZ, Dust2 round 15, 90 seconds.** The first card gave CT3 a 61.1% chance against T5 in that window. The kill came after 0.875 seconds, eight ticks short of the required lead.
+- **G2 vs Vitality, Dust2 round 10, 60 seconds.** The first unrestricted miss gave CT1 a 95.1% chance to kill T5. T5 killed CT1 after 0.375 seconds. CT still won the round.
+
+For player review, replay the player's own view with audio. Mark the first cue they could verify, when they committed to the angle and whether a teammate could respond. Keep hidden positions and spectator probabilities out of player advice.

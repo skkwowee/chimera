@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How soon will the duel resolve? · Chimera 16</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b23;color:#f5f1e6;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(100%,980px);margin:auto;padding:clamp(12px,3vw,28px)}
+nav,header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}nav{padding:12px 0;border-bottom:1px solid #374e5a}select,button{background:#1d3343;border:1px solid #4b6574;border-radius:6px;font:inherit;padding:.4rem .7rem;cursor:pointer;color:inherit}
+button:hover{border-color:#abdacc}button:focus-visible,select:focus-visible{outline:2px solid #efbe82}header,footer{margin:20px 0}small,label,p{color:#b9cad3;font-size:14px}h1{font-size:clamp(20px,3.8vw,32px);margin:0}h2{margin:.6rem 0;font-size:1.18rem}#readout{color:#a0e7c5}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{background:#192934;border-radius:10px;border:1px solid #354e5d;padding:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 3px;text-align:right;border-bottom:1px solid #364751}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#bbcfdf;font-weight:500}td:last-child{width:40%}strong{color:#a0e7c5}td i{width:100%;height:6px;background:#344853;display:flex;margin-top:3px;border-radius:3px;overflow:hidden}
+i b:first-child{background:#eebb80}i b:last-child{background:#8fc5fa}.taken{color:#eebb80}.dealt{color:#8fc5fa}
+#reveal{background:#a0e7c5;color:#102623;font-weight:650}#result{flex:1;min-width:190px}#count{min-width:66px;text-align:center}
+@media(max-width:740px){section{grid-template-columns:1fr}td{font-size:13px}article{padding:.6rem}nav{font-size:14px}.row{gap:6px}}
+.pair{padding:5px 0;color:#c2d3df;font-size:.9rem}.pair b{display:inline-block;min-width:45px}#diagram{width:100%;background:#101f29;border-radius:7px;display:block}#readout{font-size:1.1rem}#meta{line-height:2}.notes{display:grid;gap:10px}.notes article{align-content:center}#result{font-size:.95rem}#count{min-width:61px}select{max-width:100%}footer{border-top:1px solid #354e5d;padding-top:16px}h2{margin:0 0 6px}p{margin:8px 0 12px}small{font-size:.8rem;letter-spacing:.04em}
+</style>
+<main>
+<nav><small>CHIMERA 16 / SPECTATOR REVIEW</small><div class="row"><select id="mode" aria-label="Cases"><option value="0">Within five seconds</option><option value="1">One to five seconds</option></select><button id="prev" aria-label="Previous">←</button><span id="count"></span><button id="next" aria-label="Next">→</button></div></nav>
+<header><div><small id="meta"></small><h1 id="match"></h1></div><label><input type="checkbox" id="miss"> Show misses only</label></header>
+<h2 id="question"></h2>
+<p id="readout"></p>
+<section id="cards"></section>
+<p>Each bar gives the chance that this is the first opposing gun kill in the indicated interval. An earlier gun kill cancels the call. Time starts at the replay pause.</p>
+<footer><button id="reveal">Reveal play</button><div id="result" aria-live="polite"></div></footer>
+<p>Within five seconds uses the first 20% shooter and victim forecast of the round. One to five seconds requires 10% for that pair in that direction with at least one full second of lead. A miss includes the right duel happening too soon.</p>
+<p>Spectator replay only. Positions and sight lines come from the demo. Verify the player's own view and audio separately.</p>
+</main>
+<script>
+const [cases,answers]=__DATA__,el=id=>document.getElementById(id),pct=x=>(x*100).toFixed(1)+'%',slot=i=>(i<5?'T':'CT')+(1+i%5);
+let list=[],at=0;
+function render(){
+ const c=cases[list[at]];
+ el('count').textContent=(at+1)+' / '+list.length;el('result').textContent='';
+ el('meta').textContent=c.map+' · Round '+c.rnd+' · '+c.sec+'s after freeze · '+pct(c.win)+' T win forecast';
+ el('match').textContent=c.match;
+ el('question').textContent='Will '+slot(c.a)+' kill '+slot(c.b)+(c.mode?' between +1 and +5 seconds?':' in the next five seconds?');
+ el('readout').textContent='Chance of this exact call · '+pct(c.score)+'   /   No opposing gun kill within 5s · '+pct(c.none);
+ el('cards').innerHTML=c.pred.map((v,j)=>'<article><h2>'+slot(j?c.b:c.a)+' kills '+slot(j?c.a:c.b)+'</h2>'+v.map((q,k)=>{
+ return '<div style="opacity:'+(c.mode&&k<2?'.6':'1')+'"><div class="row">'+['Before 0.5s','0.5 to under 1s','1 to under 2.5s','2.5 to 5s'][k]+'<b>'+pct(q)+'</b></div><div style="margin:5px 0 14px;background:#314858;height:6px"><div style="height:100%;width:'+100*q+'%;background:'+(j?'#8fc5fa':'#eebb80')+'"></div></div></div>'
+ }).join('')+'</article>').join('');
+}
+function reset(){list=cases.map((c,i)=>i).filter(i=>cases[i].mode===+el('mode').value&&(!el('miss').checked||!answers[i].ok));at=0;render()}
+el('mode').onchange=el('miss').onchange=reset;
+el('prev').onclick=()=>{at=(at+list.length-1)%list.length;render()};
+el('next').onclick=()=>{at=(at+1)%list.length;render()};
+el('reveal').onclick=()=>{
+ const a=answers[list[at]];
+ el('result').textContent=(a.ok?'Correct. ':a.soon?'Too soon. ':'Miss. ')+(a.kills.map(([i,j])=>slot(i)+' killed '+slot(j)+' at +'+(a.tick/64).toFixed(3)+'s. ').join('')||'No opposing gun kill. ')+(a.won?'T':'CT')+' won.';
+};
+reset();
+</script>
+</html>
