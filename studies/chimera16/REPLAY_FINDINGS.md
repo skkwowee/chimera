@@ -385,3 +385,29 @@ On the [5,831 held-map snapshots shared with the previous approach](development/
 **Round outcome.** On held maps the direct movement model improved from .17926 to .17810 with casualty probabilities. [Updating the stronger full replay forecast](development/radarlift.csv) by half the log-odds change from roster to the joint casualty and plant model moved .14996 to .14957 with gain .00039 [−.00029, .00105]. Team results were also uncertain. Keep the current model.
 
 Run radargrid16.py, radarpace16.py, radarwin16.py, radarrole16.py, radartree16.py, radarlift16.py, radaralert16.py and rotatecall16.py after the prior development studies. Keep the derived player traces and per-snapshot predictions local.
+
+### Does the defender move because of nearby contact or pressure elsewhere?
+
+[Valuing Player Actions in CS:GO](https://arxiv.org/pdf/2011.01324) uses each team's minimum site distances and highlights the difficulty of assigning responsibility when a site falls. We tested which defenders begin moving and whether that forecast helps explain a win. All results below are exploratory development comparisons, with 95% intervals resampling series and fixing predictions.
+
+**Direction matters.** Start with CTs who traveled less than 60 units over the last second. Define each CT's destination as their farther site by navigation distance. [The sample](development/rotatehelp.csv) still requires a known carrier and at least two CTs. The motion model uses only CT history. [Adding potential sight, gunfire proximity, step radius, smoke and flash estimates](development/rotatesense.csv) improved held-map Brier from .025643 with squad totals to .025403 with individual cues. The same model beat rotating cues among surviving CTs by .000291 [.000104, .000499] and one-second-older cues by .000170 [.000098, .000251]. Its gain over motion alone was uncertain. Removing just the personal step signal cost .000181 on maps but had an uncertain cost in additional series.
+
+[Matching teammates at the same tick](development/rotatehear.csv) explains why this is easy to overinterpret. In 795 mixed snapshots, slow CTs inside an enemy step radius began approaching their farther site 3.31% of the time versus 5.60% for teammates outside. Requiring the same destination left 443 comparisons and a gap of just −0.66 percentage points [−2.43, 1.05]. The analogous gap in additional series shrank from −4.14 to −0.09 points. The data do not establish that hearing a step caused someone to stay.
+
+**Spectator forecasts.** [Using the carrier's nearer site](development/rotateroute.csv), require at least 150 units of displacement and progress by two seconds, with 175 more progress toward that site than the other. Discard implausible distance jumps as negatives. Among slow CTs closer to the other site, player-specific cues beat squad totals by .000195 [.000053, .000346] on maps and .000271 [.000087, .000480] in additional series. [First calls at 10%](development/rotatealert.csv) correctly named a mover just 41 times in 198 calls on maps, and 37 in 145 additional calls. This is too noisy for confident commentary.
+
+[Averaging all 32 combinations of defender movements](development/rotatevalue.csv) with independent probabilities improved forecasts of at least two movers versus motion alone on maps by .000653 but lost .000139 in additional series. Round gains over direct prediction were .000070 and −.000019 respectively, both uncertain. The movement outcome requires survival, so this experiment cannot isolate a benefit of rotating.
+
+### Is the next fight useful beyond the information in the fight model?
+
+[The stricter comparison](development/radarbridge.csv) supplies both plant models with the current state and expected changes in player counts, health, equipment and site access. Predicted casualties for training come from three inner groups of series. The direct model fits at the current roster. The alternative fits the observed training branch and averages all eleven outcomes at prediction time.
+
+| Development split | Direct plant Brier | Averaged | Gain and 95% interval |
+|---|---:|---:|---:|
+| Held maps | .05649 | .05597 | .000529 [.000149, .000919] |
+| Held teams | .05551 | .05507 | .000444 [.000084, .000804] |
+| Additional series | .06002 | .05952 | .000500 [.000183, .000858] |
+
+[Four paths over 20 seconds](development/radarend.csv) separate planting, continuing without a plant and an early win for either side without planting. Casualty averaging improved four-class Brier by .00694 on maps and .00628 in additional series. Translating those paths to round odds gained .00032 over the simpler casualty model on maps and lost .00033 in additional series. No model promotion.
+
+Run radarbridge16.py, radarend16.py, radarmiss16.py, rotateroute16.py, rotatealert16.py, rotatevalue16.py, rotatehelp16.py, rotatesense16.py and rotatehear16.py after the regular preplant studies.

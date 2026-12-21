@@ -835,3 +835,11 @@ Use the first forecast of at least 60% per round with a living carrier outside t
 **At regular preplant snapshots**, [the new forecast](development/radaralert.csv) can flag the approach without waiting for a kill. Take the first call per round with a living carrier outside the reported zone. At 60%, 275 of 370 held-map calls were correct, against mean confidence of 76.8%. There were 95 false alarms. Hits had a median 9.92 seconds of lead and 253 gave at least five seconds. This caught 76% of the 361 rounds with an eligible positive window. In the additional series, 390 of 481 calls were correct with 9.66 seconds median lead. Raising the threshold to 75% cut held-map false alarms to 47 and coverage to 65%. The two studies have different eligible rounds.
 
 For commentary, “They’re in position to try a plant” leaves room for the next fight to interrupt it. For player review, ask “Who was covering you, and which cue would have made you wait?” Use only what the player could verify from their own view and communications.
+
+### Three different endings to a likely plant
+
+[Of 95 held-map false alarms](development/radarmiss.csv), 39 ended in an attacking win by elimination, 24 had a later plant and 32 ended in a defending win without planting. Waiting for the carrier to come within 1,200 route units increased precision from 74.3% to 77.6%, while median lead fell from 9.92 to 8.52 seconds. Raising the probability threshold produced similar results at matched volume. Run `radarmiss16.py --examples` for the replay timelines.
+
+- **Vitality–Falcons, Inferno round 1, tick 8583.** Plant forecast 87%. CT2 had two HP and killed the carrier. T2 traded 0.33 seconds later and T5 planted at +8.22. For a spectator, “They lost the carrier, but the trade kept the plant alive.”
+- **Same match, round 13, tick 118362.** Plant forecast 81%. CT4 killed T1, then CT1 killed T5 and the carrier before two seconds elapsed. CT won without a plant. For private review ask “Who could trade you as you crossed, and what information did you have before committing?”
+- **MOUZ–G2, Vertigo round 10, tick 82044.** Plant forecast 95%. T1 eliminated all three remaining defenders in 1.31 seconds, ending the round before the plant. A missed plant call can still describe a strong attack. Keep the original forecast scored as a miss.
