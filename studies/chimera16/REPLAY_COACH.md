@@ -843,3 +843,12 @@ For commentary, “They’re in position to try a plant” leaves room for the n
 - **Vitality–Falcons, Inferno round 1, tick 8583.** Plant forecast 87%. CT2 had two HP and killed the carrier. T2 traded 0.33 seconds later and T5 planted at +8.22. For a spectator, “They lost the carrier, but the trade kept the plant alive.”
 - **Same match, round 13, tick 118362.** Plant forecast 81%. CT4 killed T1, then CT1 killed T5 and the carrier before two seconds elapsed. CT won without a plant. For private review ask “Who could trade you as you crossed, and what information did you have before committing?”
 - **MOUZ–G2, Vertigo round 10, tick 82044.** Plant forecast 95%. T1 eliminated all three remaining defenders in 1.31 seconds, ending the round before the plant. A missed plant call can still describe a strong attack. Keep the original forecast scored as a miss.
+
+### Reviewing a dropped bomb
+
+Pause at the carrier's death. Check the last facing direction and the space ahead, then ask which teammate could collect while someone else covered. The projected point estimates where a player might regain possession. Keep enemy positions from the spectator replay out of team advice.
+
+- **MOUZ–FaZe, Overpass round 2, tick 13102.** T4 drops C4. Projecting forward raises the chance of pickup within two seconds from 26% to 52%. T2 is the model's first choice and recovers after 0.58 seconds. CT still wins.
+- **Vitality–Spirit, Mirage round 8, tick 62876.** The projection raises the forecast from 37% to 68%, with T4 favored. T1 collects 17.81 seconds later. A nearby teammate can be busy with a more urgent fight. Review what the players could see and which routes they had covered.
+
+[At the first 40% call per round](development/recovercheck.csv), only 10 of 21 held-map calls were correct. Eight also named the right receiver. Median lead was 0.14 seconds and only one hit gave over half a second of warning. Use this in slow-motion review. Prefer “T2 collected immediately after the drop” once the pickup is visible.

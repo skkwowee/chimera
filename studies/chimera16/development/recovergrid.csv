@@ -1,0 +1,3 @@
+split,demos,death_drops,same_tick_pickup,candidate,preplant,prior_carrier,dropped,death_agrees,active,eligible,rounds,outside_anchor,same_as_gap_clock,missing_survivor_pose,simultaneous_deaths,pickups,pickup_inventory,already_held_before_pickup,within_half,within_two,within_five,median_pickup_ticks,median_pickup_separation,p90_pickup_separation,end_in_two
+scored,35,377,0,377,377,377,377,377,377,377,334,0,143,0,2,173,173,0,23,42,85,336.0,131.723,220.36546,31
+extra,48,504,0,504,504,504,504,504,504,504,442,1,236,0,3,256,256,0,30,68,151,267.0,125.886925,234.18417,32

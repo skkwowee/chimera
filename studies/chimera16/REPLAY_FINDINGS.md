@@ -411,3 +411,32 @@ Run radargrid16.py, radarpace16.py, radarwin16.py, radarrole16.py, radartree16.p
 [Four paths over 20 seconds](development/radarend.csv) separate planting, continuing without a plant and an early win for either side without planting. Casualty averaging improved four-class Brier by .00694 on maps and .00628 in additional series. Translating those paths to round odds gained .00032 over the simpler casualty model on maps and lost .00033 in additional series. No model promotion.
 
 Run radarbridge16.py, radarend16.py, radarmiss16.py, rotateroute16.py, rotatealert16.py, rotatevalue16.py, rotatehelp16.py, rotatesense16.py and rotatehear16.py after the regular preplant studies.
+
+### Where does the next player recover the C4?
+
+**The carrier's last facing direction is informative.** We matched [881 carrier deaths with a recorded bomb drop](development/recovergrid.csv) across 83 development demos. The prior tick showed that player holding C4, neither team was eliminated, and no player held C4 at the end of the death tick. All 429 later pickups agreed with the inventory change at that exact tick. We observe the **recovering player's position** there. The dropped object's exact trajectory remains unknown. Round-ending deaths without a recorded drop fall outside this study.
+
+[Geometry at death](development/recoverfield.csv) starts with the carrier's last living position. [A projection model](development/recoveraim.csv) learns a horizontal offset toward the carrier's facing direction, averaging about 120 map units. A richer version adds movement, pitch, crouch and the distance to a static wall along that heading. We explored the direction after inspecting development pickup offsets. The fitted coefficients use training series only. The downstream models also use inner series splits for their training coordinates. Distances below are mean horizontal errors, conditional on pickup.
+
+| Development split | Pickups | Last position | Teammate facing | Carrier facing one second earlier | Last facing | Richer model |
+|---|---:|---:|---:|---:|---:|---:|
+| Held maps | 173 | 135.27 | 112.89 | 100.36 | 73.92 | 66.59 |
+| Additional series | 256 | 134.04 | 116.59 | 96.23 | 73.24 | 69.77 |
+
+On held maps the richer estimate landed within 100 units of the recovering player 77% of the time, up from 29%. Its mean improvement was 68.68 units [60.47, 75.35]. Using only carrier movement gave 128.72 units of error. Series intervals keep predictions fixed and do not account for repeated development exploration.
+
+**Does this change the forecast at the death tick?** Count every eligible drop, including failures. Refit the same proximity model with distances measured from the last position or the simple facing projection. For pickup within two seconds there were 42 positives in 377 core events and 68 in 504 additional events. Lower Brier is better.
+
+| Development split | Last position | Facing projection | Gain and 95% interval |
+|---|---:|---:|---:|
+| Held maps | .08640 | .07757 | .00883 [.00444, .01363] |
+| Held teams | .08661 | .07823 | .00838 [.00367, .01352] |
+| Additional series | .09616 | .08756 | .00859 [.00087, .01700] |
+
+[The improvement held](development/recovercheck.csv) on first drops per round, with multiple surviving teammates, and outside Nuke. The six-way forecast of no pickup or a particular teammate improved by .01542 on maps and .01532 in additional series. Five-second gains remained uncertain. So did the benefit when re-scoring the two-second forecast for pickups more than half a second away. Much of the observable signal arrives too late to call live.
+
+**What does support add?** [Before the death](development/recoverrisk.csv), the chance of a death-linked drop within three seconds averaged just 2.54% on held maps. Integrating the first fight with other possible deaths improved Brier from .02167 to .01994 over direct classification. [At the drop](development/recoverrace.csv), adding site and player proximity to the roster reduced five-second pickup Brier from .16955 to .12931 on maps. In 76 actual fast pickups with multiple candidates, the straight-line model chose the recipient correctly 59 times. [One second later](development/recoverturn.csv), among 127 still-active core cases without a pickup, just 17 recovered by five seconds. Added motion, gunfire, damage and visibility estimates did not consistently beat the location baseline.
+
+[Round value](development/recovervalue.csv) remains uncertain. Integrating a recovery within 20 seconds improved over direct route-based round forecasts by .00046 on maps and .00014 in additional series, with the latter interval spanning zero. These comparisons measure conditional predictions. They cannot tell us whether sending a particular player to recover C4 would win more rounds.
+
+Run recovergrid16.py, recoverfield16.py, recoverrace16.py, recovervalue16.py, recoveraim16.py and recovercheck16.py. The earlier and later clocks use recoverrisk16.py and recoverturn16.py.
