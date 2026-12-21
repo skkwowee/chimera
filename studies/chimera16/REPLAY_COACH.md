@@ -2017,3 +2017,22 @@ Each [list](development/laureldeck.csv) takes its first call per round from 1,49
 - Aurora–PARIVISION, Dust2 round 3 at 60 s. T4 fired on the next tick. The forecast gave 79.2% to immediate damage, yet the first damage came from CT4 at +1.36 s. T4 then killed CT4. Shot timing, damage direction and duel outcome can diverge.
 
 The short clocks are useful for slow-motion analysis. At normal speed, 47 ms leaves little room for commentary. For player review, use friendly damage reports to revisit whether another teammate could cover a withdrawal. The injury history mostly identifies danger already unfolding. It cannot establish that the player heard a cue or that moving would have changed the outcome.
+
+## Meranti · Follow a trade for five seconds
+
+[Open the spectator replay](../../outputs/chimera16/dueldesk_local/meranti.html). Compare the two ringed players with the other eight slots. The rings are Kauri's most likely opening exchange. Each living player's row shows a chance of firing within three seconds and dying within five. The C4 badge marks possession at the pause. Win uses Meranti's neural roster and balance model. Use the diagrams for offline review of both teams. They include players the shooter may have no way of locating.
+
+Each [list](development/merantideck.csv) takes its first qualifying pause from 1,811 rounds. A side gains when it loses fewer players over five seconds. It can still be behind. Lead is to the first death or the plant on successful calls. The lists overlap.
+
+| Call | Hits / calls | Misses | Mean forecast / observed | Median lead |
+| --- | ---: | ---: | ---: | ---: |
+| Named side gains ≥50% | 453 / 771 | 318 | 60.8% / 58.8% | .45 s |
+| First death after one second and named side gains ≥30% | 223 / 626 | 403 | 34.5% / 35.6% | 2.22 s |
+| Equal nonzero losses ≥15% | 177 / 823 | 646 | 20.8% / 21.5% | .66 s |
+| Plant within 15 seconds ≥50% | 751 / 1,065 | 314 | 73.4% / 70.5% | 7.19 s |
+
+- MOUZ–Spirit, Mirage round 28 at 25 s. CT1 kills T2 at +.34 s. T3 trades at +.91 s and dies at +1.39 s. T5 levels the exchange at +4.52 s. The plant follows at +7.88 s and T win. Pause on the trade and ask who can support T3 next.
+- G2–Vitality, Dust2 round 10 at 60 s. CT1 hits T5 but dies to T5 at +.38 s. The 85.4% forecast that CT would gain misses. CT still win the round.
+- FaZe–MOUZ, Nuke round 12 at 90 s. A 95.4% plant forecast misses. T2 kills CT4 at +1.45 s and T win without planting.
+
+For commentary on the plant, hedge early calls. The route and support model caught 751 of 897 plants within its stated window. It gave 539 correct calls at least five seconds in advance. C4 timing alone caught 812, with 438 at least five seconds early. Of the route model's 314 misses, 114 planted later. For player review, use friendly positions and the known C4 state to ask whether the next teammate can cover the carrier or a withdrawal. A nearby step estimate alone is weak evidence that help is coming.

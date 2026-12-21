@@ -2663,3 +2663,39 @@ In [friendly-only tests](development/laurelview.csv) at 1,554 active 5v5 side pa
 A [separate history test](development/laurelvalue.csv) learned previous-round first-hit and damage advantages after adjusting for equipment inside each training fold. T-win Brier was .182649 vs .182522 without those terms. Given the pair would fight, matching the correct players beat rotated histories by .000352 [.000112, .000606]. The gain over gear alone was uncertain. The larger development gains from extensively selected histories remain unconfirmed.
 
 Run laurelbank16 after Iroko and Reticleraw, then laurelnet16, laurelscore16 after Jarrah Value, and laureldeck16. Run laurelview16 and laurelvalue16 separately. Prime laurelcue16 with arguments 0, 1, 2 and weapons in separate calls before the default run. Strict excludes both teams, event and map. Map-only can share series. Intervals hold predictions fixed. Neither reserve was opened.
+
+## Meranti · Can a trade erase the first loss?
+
+On 24,968 regular preplant pauses the [five-second model](development/merantiscore.csv) improved the forecast of which side would lose more players and when the first casualty would come. Round-win gains were small and depended on the baseline.
+
+### Follow all ten players through the exchange
+
+The primary outcome has seven classes. Nobody dies, or the first death comes by one second or later and the next five seconds cost T more players, both sides equally or CT more players. Use losses from the pause through five seconds, stopping at round end. Include all clocks, even when no contact follows.
+
+[Tree](merantinet16.py) forecasts the first victim, timing, opposing killer, teammate response and survival through three seconds. It weights the five-second forecasts by 13 possible paths through that point. Training sees the observed path in the loss. Held forecasts integrate over every path. Parallel learns the same action targets with a direct five-second head. Cas keeps first casualty side and timing and pools the trade endings. Each uses training-fold class frequencies with half a count per allowed cell. Average three seeds. Lower summed Brier is better.
+
+| Development split | Parallel | Cas | Tree | Tree gain over Parallel, 95% series interval |
+| --- | ---: | ---: | ---: | ---: |
+| Strict, primary | .340973 | .334325 | .333609 | .007364 [.006074, .008579] |
+| Exclude both teams and event | .340454 | .333484 | .332649 | .007804 [.006635, .008990] |
+| Exclude map | .338301 | .333208 | .332438 | .005863 [.004869, .006882] |
+
+Strict also excludes the map. The three refits reuse development data and map-only can share series. Resample 61 series holding forecasts fixed. Tree beat Parallel in 57 strict series. The direct head initially pooled all players together, which can blur side differences. A subsequent strict test pooled players and maximum pair activations separately by victim side for both models. Tree still improved from .335783 to .332765, a smaller gain of .003018 [.001818, .004221]. This is the more demanding comparison.
+
+- Trade and survival detail contributed .000716 [.000392, .001040] over Cas in strict. Among 3,420 pauses with recent living gunfire and no opposing gun HP the gain was .001753 [.000685, .002877]. On 18,669 quiet pauses it was uncertain. The late outcome, which scores any first death in the initial second as a miss for all three later directions, improved from .291504 to .287583 over Parallel.
+- Reversing projected movement, switching motion to teammates or removing the main movement block cost .003444, .003441 and .003732. Short weapon and pose history remained. Rotating this short history separately cost .000574. Removing listener estimates or explicit sight flags changed little. Team-average listener inputs did slightly better. Smoke, flash, aim, gunfire, steps and geometry are demo proxies. These tests cannot identify what anyone perceived.
+- Of 3,961 first losses without a qualifying trade, the victim side lost more players by five seconds in 3,411 and won 27.4% of rounds. When the trader survived through three seconds, 74 of 415 lost more and 54.9% won. When the trader died, 24 of 34 lost more and 29.4% won. These are descriptive outcomes with different starting conditions.
+
+### Can the team turn pressure into a plant?
+
+The [site model](development/merantivalue.csv) uses C4 travel, estimated recovery after a drop, the deadline and both teams' projected access. The primary T-win comparison was inconclusive at .179990 vs .180025 with roster and clock alone. For a plant within 15 seconds Brier improved from .070272 to .041878. C4 timing alone scored .049102, stationary positions .042334, earlier motion .042292, rotated movement .042304, the wrong carrier .045232 and swapping defender sites .045755. Each paired strict interval favored the full model.
+
+[Exploratory win pricing](development/merantiprice.csv) fits the chance of a T win for all eight combinations of plant and five-second balance, using identical current features to the site model. It approximates the joint probabilities by multiplying held marginals. Strict Brier changed from .179990 to .179359, a .000631 gain [.000248, .000991]. The gain was .000426 excluding teams and event and .000560 excluding map. Balance alone scored .179344 strict. Adding a plant forecast brought no reliable advantage. The neural win estimate was .180317 vs .180876 with roster alone. Transferring the joint correction to the stronger Rowan Credit forecast moved .171071 to .171320. Keep the stronger baseline.
+
+### What changed around the shooter?
+
+In [1,847 exchanges](development/meranticue.csv) the primary test of lateral cover for three-second shooter death was inconclusive at .184031 vs .184168. Cover did help predict both players surviving with the sightline closed after half a second, .114382 vs .141201. Adding the other opponents' aim and sight to a duel baseline improved death prediction from .195047 to .184168, gain .010878 [.007117, .014681]. Matching each additional aim to the correct opponent was inconclusive.
+
+In [6,104 friendly injury reviews](development/merantiview.csv) half a second after impact, teammate shot order offered little for victim death within two seconds. Estimated teammate step reports improved prediction of friendly damage to any opponent before the victim died from .135227 to .134065. The gain for hitting the original attacker was only .000038 [−.000073, .000147]. Only 31 of 416 alerts correctly anticipated friendly damage at least a second in advance.
+
+Run merantibank16 after Iroko, merantinet16 after Kauri, then merantiscore16. Run merantivalue16 with Wakeroute, Leanclock, Passagegrid, Jarrah Value and Rowan Credit available, then merantiprice16 and merantideck16 with Kauri scores. Run meranticue16 with extract after Laurel and again without arguments. Run merantiview16 separately. Development only. Both reserves stayed closed.
