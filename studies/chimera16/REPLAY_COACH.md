@@ -1006,3 +1006,14 @@ The quiet and blocked filter selected 943 of 1,808 eligible rounds. It had 421 c
 - **FURIA vs Vitality, Inferno round 12, 105 seconds after freeze.** Both lateral projections opened a line. Continuing current movement gave neither one. CT2 hit T3 after 1.31 seconds. CT won.
 - **FaZe vs MOUZ, Nuke round 5, 95 seconds.** With the filter on, choose **Show wrong pairs only**. The model gave T4 and CT4 a 91.4% chance of the first hit. No firearm damage occurred in the interval. T won.
 - **FURIA vs Vitality, Overpass round 7, 50 seconds.** The model gave the pair 99% and favored CT4 as shooter. T1 hit CT4 two ticks later. This was already an active fight and offered little useful warning.
+
+### Who survives?
+
+Open the [exchange viewer](../../outputs/chimera16/dueldesk_local/exchange.html) and select **Picks differ**. The first column of probabilities asks who takes the first hit. The second asks who dies while the other member of that pair survives. A shooter can be the sole loss. Inspect the player's own recording for a possible retreat, a teammate in support and whether they had a reason to expect a reply. Spectator odds and unseen enemy locations belong only in replay analysis.
+
+[At the first 20% call](development/costcall.csv), the model named the sole loss in 580 of 1,587 calls across 1,811 rounds, with 1,007 misses. The average estimate was 35.0% versus 36.5% observed. These counts credit any correct name in a first-tick tie. [Splitting credit across ties](development/costnamed.csv) gave 578 against 552.5 for picking the most likely first target at the same clocks. When the two picks differed at the first qualifying disagreement, the survival model got 145 of 477 right and the first-target pick got 98. Median lead among these successful survival calls was 0.45 seconds.
+
+- **MOUZ vs The MongolZ, Ancient round 3, 45 seconds after freeze.** In **Picks differ**, advance to the second case. CT4 was most likely to take the first hit. The model put T2 at greatest risk of being the only loss. CT4 hit T2 after 0.44 seconds and only T2 died. CT won.
+- **FUT vs Vitality, Mirage round 6, 35 seconds.** The highest disagreement call gave T4 a 56.2% chance of being the sole loss. T4 hit CT5 after 0.06 seconds and both died. CT won.
+
+[Choosing an earlier warning](development/costlead.csv) changes which fight gets reviewed. With a target budget of half the rounds, the delayed model correctly named 220 pairs at least one second early in 886 calls, versus 63 of 895 urgency calls. Using the urgency model's picks on the delayed clocks gave 219 timely calls. The timing policy mattered far more than the change in names. Restricting the test to before the round's first firearm damage narrowed the difference to 132 of 846 against 114 of 851.

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who survives the exchange? · Chimera 16</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b23;color:#f5f1e6;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(100%,980px);margin:auto;padding:clamp(12px,3vw,28px)}
+nav,header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}nav{padding:12px 0;border-bottom:1px solid #374e5a}select,button{background:#1d3343;border:1px solid #4b6574;border-radius:6px;font:inherit;padding:.4rem .7rem;cursor:pointer;color:inherit}
+button:hover{border-color:#abdacc}button:focus-visible,select:focus-visible{outline:2px solid #efbe82}header,footer{margin:20px 0}small,label,p{color:#b9cad3;font-size:14px}h1{font-size:clamp(20px,3.8vw,32px);margin:0}h2{margin:.6rem 0;font-size:1.18rem}#readout{color:#a0e7c5}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{background:#192934;border-radius:10px;border:1px solid #354e5d;padding:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 3px;text-align:right;border-bottom:1px solid #364751}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#bbcfdf;font-weight:500}td:last-child{width:40%}strong{color:#a0e7c5}td i{width:100%;height:6px;background:#344853;display:flex;margin-top:3px;border-radius:3px;overflow:hidden}
+i b:first-child{background:#eebb80}i b:last-child{background:#8fc5fa}.taken{color:#eebb80}.dealt{color:#8fc5fa}
+#reveal{background:#a0e7c5;color:#102623;font-weight:650}#result{flex:1;min-width:190px}#count{min-width:66px;text-align:center}
+@media(max-width:740px){section{grid-template-columns:1fr}td{font-size:13px}article{padding:.6rem}nav{font-size:14px}.row{gap:6px}}
+</style>
+<main>
+<nav><small>CHIMERA 16 / SPECTATOR REVIEW</small><div class="row"><select id="mode" aria-label="Cases"><option value="0">All calls</option><option value="1">Picks differ</option></select><button id="prev" aria-label="Previous">←</button><span id="count"></span><button id="next" aria-label="Next">→</button></div></nav>
+<header><div><small id="meta"></small><h1 id="match"></h1></div><label><input type="checkbox" id="miss"> Show misses only</label></header>
+<h2 id="question"></h2><p id="readout"></p>
+<section id="teams"></section>
+<p>First target measures the chance of receiving the first firearm hit within three seconds. Sole loss means only this member of that pair dies by two seconds after the hit. Bars split that chance into <span class="taken">receiving the hit</span> and <span class="dealt">dealing it</span>. Other players can also die.</p>
+<footer><button id="reveal">Reveal exchange</button><div id="result" aria-live="polite"></div></footer>
+<p>First 20% sole-loss call per round. Picks differ uses the first such clock with different leaders. These spectator odds include positions unknown to players. Review each player's recording for the angles and calls available to them.</p>
+</main>
+<script>
+const [cases,answers]=__COST__,el=id=>document.getElementById(id),pct=v=>(v*100).toFixed(1)+'%',slot=j=>(j<5?'T':'CT')+(j%5+1);
+let list=[],at=0;
+function render(){
+ const c=cases[list[at]];
+ el('result').textContent='';
+ el('count').textContent=(at+1)+' / '+list.length;
+ el('meta').textContent=c.map+' · Round '+c.rnd+' · '+c.sec+'s after freeze · '+pct(c.win)+' T win forecast';
+ el('match').textContent=c.match;
+ el('question').textContent=slot(c.a)+' is most likely to take the first hit. Who survives the exchange?';
+ el('readout').textContent='Highest sole-loss estimate · '+slot(c.b)+' at '+pct(c.risk[c.b]);
+ el('teams').innerHTML=[0,1].map(s=>'<article><table><thead><tr><th>Slot</th><th>HP</th><th>First target</th><th>Sole loss</th></tr></thead><tbody>'+[0,1,2,3,4].map(i=>{
+ const j=5*s+i;
+ const mark=(p,k)=>j===k?'<strong>'+pct(p)+'</strong>':pct(p);
+ return '<tr><td>'+slot(j)+'</td>'+(c.hp[j]?'<td>'+c.hp[j]+'</td><td>'+mark(c.target[j],c.a)+'</td><td>'+mark(c.risk[j],c.b)+'<i><b style="width:'+100*c.recipient[j]+'%"></b><b style="width:'+100*c.shooter[j]+'%"></b></i></td>':'<td colspan="3">Out</td>')+'</tr>'
+ }).join('')+'</tbody></table></article>').join('');
+}
+function reset(){list=cases.map((c,i)=>i).filter(i=>cases[i].mode===+el('mode').value&&(!el('miss').checked||!answers[i].ok));at=0;render()}
+el('mode').onchange=el('miss').onchange=reset;
+el('prev').onclick=()=>{at=(at+list.length-1)%list.length;render()};
+el('next').onclick=()=>{at=(at+1)%list.length;render()};
+el('reveal').onclick=()=>{
+ const a=answers[list[at]];
+ const outcome=a.pairs.map(([i,j,k])=>slot(i)+' hit '+slot(j)+' at '+(a.tick/64).toFixed(2)+'s. '+['Both survived.',slot(j)+' alone died.',slot(i)+' alone died.','Both died.'][k]).join(' ');
+ el('result').textContent=(outcome||'No firearm hit in three seconds.')+' '+(a.won?'T':'CT')+' won.';
+};
+reset()
+</script>
+</html>

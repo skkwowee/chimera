@@ -836,3 +836,38 @@ The combined gains were .000194 [.000024, .000377] on maps and .000168 [.000022,
 - [Projecting travel to a site](development/edgepath.csv) helped the preceding destination study but worsened incoming-damage forecasts over continued motion and short turns. Matching route agreement against a motion model trained for one-second lead produced 49 versus 40 early correct calls in 451 comparisons. Both event and series intervals included zero.
 
 After the start studies run edgeboard16.py, edgepick16.py, edgehazard16.py, edgeaim16.py, edgejoint16.py, edgevalue16.py, edgeblend16.py and edgecall16.py. The companion scripts are edgeturn16.py, edgecross16.py and edgepath16.py. [Review a predicted fight](REPLAY_COACH.md#first-firearm-hit).
+
+## Who survives the exchange?
+
+**The model learns when a first hit leaves the shooter vulnerable.** For every preplant cutoff, model 50 possible directions of first firearm damage within three seconds. For each direction, predict the four possible survival outcomes two seconds after that hit. Average across these 200 possibilities and the no-hit outcome. The model sees only cutoff information at inference. Deaths can be from any cause. A round ending sooner stops observation. Every strict refit excludes both teams, the event and map. Intervals below resample whole events with fixed forecasts.
+
+[The observed exchanges](development/costgrid.csv) cover 5,385 of 24,968 clocks with first firearm damage. Split ties across the first links. The shooter's team won 62.6% overall. These are descriptive rates conditioned on future events.
+
+| Status two seconds after first damage | Share | Shooter's team won |
+|---|---:|---:|
+| Only the target died | 59.9% | 73.9% |
+| Only the shooter died | 13.8% | 30.3% |
+| Both survived | 16.7% | 56.8% |
+| Both died | 9.6% | 48.5% |
+
+### What teammates contribute
+
+[Conditional survival Brier](development/costfate.csv) improved from .56518 with team state to .55071 with pair geometry and activity, .53254 with health and equipment, .52773 with nearby allies and .52427 with support against the specific opponent. [Support features](development/coststate.csv) describe potential lines, aim and readiness. Rotating which opponent each helper covered cost .00348 [.00175, .00530]. Most of this difference involved forecasting the shooter's death. The difference was uncertain on first hits more than a second away.
+
+[Scoring before the first pair is known](development/costjoint.csv) reduced the effect. For predicting which team has the only survivor of that pair, or neither, the full model scored .20456 against .20488 with reassigned coverage. The improvement was .00031 [.00011, .00056]. This survives the uncertainty about who fights first, although the value is small.
+
+[Picking a particular helper](development/costsupport.csv) remains harder. Given the actual first shooter and target, a helper's own aim improved the two-second return-damage forecast by .00124. In prospective first calls using a shared lateral opportunity, the model named 70 complete replies in 591 calls against 69 for the nearest ally. Just seven correct calls came at least one second before the injury. A possible line does not imply that the player saw a threat or intended to cover it.
+
+### Severity and equipment
+
+[Exact HP lost](development/costhurt.csv) averaged 41.9 against 52.7 reported raw damage. Overkill inflates the raw field. Among actual first hits, immediate lethal Brier fell from .17701 with target health and protection to .13533 with weapon details. Range, activity and current aim brought it to .13352. This is a conditional forecast. At a 50% threshold for a named lethal first hit, 53 of 94 first calls were right and only six were a second early.
+
+[Separately modeling an instant kill](development/costweapon.csv) did little for the two-second survival forecast. Brier was .52435 against .52426 using the same detailed equipment directly. The longer horizon includes follow-up damage from other players.
+
+### Round value
+
+[Integrating both players' survival](development/costvalue.csv) gave .169077 strict preplant round-win Brier, improving on .169314 for the first hit alone by .000237 [.000053, .000429]. Most of the gain was in the additional series. Compared with the direct exposure fit at .169234, the interval on the gain ran from −.000399 to .000691. Accounting for whose HP, gear or C4 was lost moved .169077 to .169069, also uncertain.
+
+On the complete benchmark, the survival update scored .148509 on held maps and .146988 on held teams, against .148513 and .146974 for first damage alone. Keep the earlier frozen reference. No validation or independent confirmation data entered these studies.
+
+After the edge studies run costgrid16.py, coststate16.py, costfate16.py, costjoint16.py, costvalue16.py, costnamed16.py and costcall16.py. Run costhurt16.py before costweapon16.py. The companion studies are costsupport16.py and costlead16.py. [Review exchange outcomes](REPLAY_COACH.md#who-survives).
