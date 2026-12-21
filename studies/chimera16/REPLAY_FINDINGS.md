@@ -2376,3 +2376,34 @@ The [GPU study](development/alderscore.csv) starts one to eight ticks after a te
 - Among 1,642 actual damage exchanges involving the killer, the helper’s team won 103/395 after the helper took gun damage before shooting and 476/1,247 when firing first or tying. First damage can involve another opponent. Surviving trades coincided with 330/613 wins and linked deaths without trading with 78/497. These comparisons condition on later events. They cannot price a choice to swing.
 
 From Beech run alderbuy16 and alderway16 before alderblend16. Run cedarviewlink16, aldernet16, alderscore16 and alderdeck16 in order. The GPU models use three seeds. Series intervals hold predictions fixed. Panels overlap. Thousands of development comparisons informed these choices. Neither reserve was opened.
+
+## Sumac · How much does a second responder change?
+
+### A spectator forecast that remembers earlier rounds and casualties
+
+Use [Sumacblend Average](development/sumacblend.csv) as the next exploratory reference. Strict review T-win Brier fell from .148462 to .144903 and log loss from .44748 to .43901. Accuracy rose from 77.46% to 78.44%, a gain of .97 percentage points [.40, 1.56]. Ten-bin calibration error fell from .01827 to .01659. Brier improved in 45 of 61 series. Of 1,652 unweighted changes to the favorite, 954 were correct.
+
+| T-win Brier | Alder Both | Sumac Average | Gain with paired series interval |
+| --- | ---: | ---: | ---: |
+| Strict review | .148462 | .144903 | .003558 [.001612, .005444] |
+| Strict equal clocks | .156326 | .152308 | .004019 [.001904, .006150] |
+| Maps review | .153592 | .149592 | .003999 [.000762, .007328] |
+| Teams review | .154070 | .150423 | .003647 [.000400, .006893] |
+| Extra review | .148744 | .145909 | .002835 [.000569, .005060] |
+
+On 24,968 preplant pauses across 1,811 development rounds and 83 demos, strict training excludes both clubs, the tournament and map. Review balances series, rounds and clocks. The forecast combines two changes.
+
+1. [Player histories](development/sumacbuy.csv) count team step messages between the first opposing gun injury and three seconds after the first death. Include personal steps before the first death, firearm damage within two seconds after an ally dies, early low-gear damage and damage after 60s. Compare current premium weapon holders with teammates on earlier steps and late damage. The main windows span two or four completed rounds in the same side block. Remove the linear component predictable from resources, recent results and earlier history measures using only training rounds. Double the residual, scale by 4p(1−p) and respect the existing resolution bounds. Average this forecast with the analogous forecast shifting history one round earlier. The histories overlap. Neither window reliably dominated. A step event records emission and cannot establish what was heard. The step channel was empty in 36 rounds.
+2. [Roster updates](development/sumaccal.csv) use the round’s opening estimate and the first available forecast since the current survivors appeared. Increase the pull toward this second forecast just after a change and give the opening estimate more weight later. Rescue also uses a small T offset after a casualty, a quarter of the change since Beech Simple and a small sharpening adjustment. It drops Wide’s extra pull toward the previous clock on roster changes. Inputs are available at that pause. Probabilities remain within the resolution bounds.
+
+The history change alone using only the most recent window scored .146720. Wide on Alder alone scored .147165 by reducing within-round variance while slightly worsening the error of the retrospective round means. With both windows and Wide, Lag_mean scored .144886 but raised strict ten-bin error to .01991 and reduced the average shift toward a team gaining one survivor from .15088 to .13930. Average preserved .14848. Its score improvement splits into .00251 less error in the retrospective round means and .00104 less within-round variation. Future averages are diagnostic only.
+
+### One prediction per death
+
+The [GPU study](development/sumacscore.csv) considers all surviving allies together after 7,896 deaths. Predict which helper first deals or receives gun damage involving the killer, in which direction and by tick 32 or later. Allow no contact. For each candidate forecast whether another helper also exchanges damage, which helper trades if any and whether the first lives through the window. Sum over these possibilities to predict the round. Six ties for first contact use the lower slot. Estimates use public rosters and assumed shared friendly information.
+
+- In 2,257 deaths with contact, 289 involved multiple helpers. The victim’s side won 94/289 with multiple helpers and 748/1,968 with one. The first responder’s team won 514/886 when that responder traded and survived but only 79/580 when the responder died without a trade or any other helper making contact. These are selected outcomes in different situations.
+- Pooling teammates’ features reduced multiple-contact Brier from .032111 to .030767 [.000862, .001837 gain]. Treating the linear helper estimates as independent did better at .029892. Omitting sound proxies cost .003052 on the eleven final states. Substituting another listener or just using team totals gave uncertain differences. Timing and direction conditioning did not consistently improve the final state.
+- Direct roster win Brier was .143518. Averaging Solo and Flat win forecasts reached .143103 [.000067, .000761 gain]. The first eligible death per round showed .198463 versus .198330 with an interval spanning zero. Allowing direct learned player effects alongside conditional prices worsened strict performance to .144914. These helper-side forecasts cover different moments from the preplant spectator model.
+
+All comparisons are exploratory. Series intervals hold predictions fixed, refits overlap and large development searches informed the choices. Validation and independent confirmation remain closed. After Alder run sumacbuy16 and sumaccal16 before sumacblend16, sumacnet16 before sumacscore16 and sumacview16 before sumacdeck16.

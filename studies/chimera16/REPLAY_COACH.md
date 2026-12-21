@@ -1870,3 +1870,20 @@ The first bar uses a model of shot timing. The second combines separate estimate
 - A false alarm in FaZe–NAVI on Mirage, round 27 at 67.39 s. T5 had step and gun markers in all three bins and an 86.7% estimated chance of damage involving the original killer. T5 took no gun damage and never shot during the window.
 
 [Projected sightlines](development/cedarviewlink.csv) are useful for finding review moments. Start with nine points across the fallen teammate’s last estimated line of sight. In 215 matched pairs with all lines blocked, projecting at least one opening in a quarter second corresponded to 27.4% contact with the killer versus 14.4%. Both surviving trades and linked deaths without trading rose by 3.7 percentage points. The opening group was faster, closer and better aligned. The contact difference shrank to 7.4 points [−1.5, 17.1] in 148 tighter pairs. Use this to review exposure. It gives no clear reason to push.
+
+## Sumac · Can the second player reach the fight?
+
+In the [local replay](../../outputs/chimera16/dueldesk_local/sumac.html), follow your gold track, the green partner and the fallen ally in pale blue. Pause one to eight ticks after the loss. Check how far you would have to move to cover the same angle. You have no recent personal shot or estimated sight. The pulse diagram shows your possible steps and gun reports from others. Compare both players’ cues before revealing the outcome. The drill assumes shared friendly telemetry. It cannot establish hearing, communication or intent.
+
+Contact means taking or dealing firearm damage involving the original killer. The window ends two seconds after the death or at round end. The [four lists](development/sumacdeck.csv) each take their first qualifying call per round among 1,778 eligible rounds. Lead measures time from the pause to your named event on hits. The final column starts at the partner’s contact.
+
+| Call | Hits / calls | False alarms | Forecast / observed | Median lead | Median gap |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Your first shot follows partner contact ≥20% | 62 / 208 | 146 | 27.0% / 29.8% | 1.01 s | .59 s |
+| Both make contact, partner first ≥10% | 49 / 264 | 215 | 16.8% / 18.6% | 1.00 s | .58 s |
+| You trade after partner contact ≥4% | 33 / 419 | 386 | 6.4% / 7.9% | 1.11 s | .59 s |
+| Partner also dies before your trade ≥3% | 6 / 150 | 144 | 4.3% / 4.0% | 1.09 s | .91 s |
+
+Compare round 15 on Dust2 in two series. At 24.05 s in Falcons–MOUZ, T2 took damage and died at +28 ticks. T4 fired at +64, hit the killer at +90 and survived without a trade. T won. At 21.61 s in The MongolZ–Vitality, T5 took damage at +26 and died at +43. T4 took damage at +61, traded at +63 and survived. CT won. The two T4s fired a tick apart relative to the pause. Check what happened before the shot. For a false alarm see Falcons–FURIA on Mirage, round 21 at 77.69 s. T4 traded at +29 before T2 ever made contact despite a 52.8% forecast for both.
+
+The [pair study](development/sumacview.csv) found 268 cases where the first helper died to the same killer within one second and both another ally and the killer were still alive. During the next second or until round end, 120 teams fired, 80 exchanged gun damage with that killer, 56 damaged the killer and 25 traded [5.9%, 12.9%]. The shot could be unrelated. Matching on individual risk and geometry left only 27 versus 26 follow-up shots in 205 pairs with and without projected overlap. Both groups traded three times. Treat the forecasts as prompts to review spacing. They cannot establish an advantage from following.
