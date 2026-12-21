@@ -1790,3 +1790,23 @@ The open-line group was underpredicted. Its hit rate was 54.9% [42%, 68%]. Acros
 [First cases per round](development/juniperdeck.csv) use the next two seconds or round end. Shared sight identified 53 of 486 rounds with a second possible visual contact. Teammates hit that contact in 32, with 21 misses, against 53.8% predicted. Median lead was .38 seconds. The 50% incoming alert matched 220 of 327 with .18 seconds of lead. Late hit, requiring the first injury after half a second, matched 200 of 659 across 1,778 eligible rounds with 1.07 seconds of lead. First hit asks whether you damage the contact at ticks 17–64 before taking damage or an ally hitting that contact. It matched 48 of 198 against 30.1% predicted.
 
 [Separate demo audit](development/juniperview.csv) across 594 estimated second contacts found that coarse facing direction improved half-second injury Brier from .21714 to .18886. On 114 newly visible contacts the gain was uncertain. Demo orientation may differ from what a player can read on screen. It stays out of the drills. In 52 matched pairs with and without potential shared sight, allies hit the contact 31 versus eight times. Both groups won 39 rounds. Visibility, sound and facing are estimates. These examples cannot establish communication, intention or causal effects.
+
+## Maple · Can you cover the teammate who just took a hit?
+
+Open the [local replay](../../outputs/chimera16/dueldesk_local/maple.html) and pause before revealing the result. Check which angle the helper can hold, whether the hurt teammate can disengage behind cover and how quickly the helper could return fire. Compare a similar play from another series. Friendly paths and estimated contact cues are available at the pause. The drill omits rival orientation and hidden enemy positions. A sound marker cannot tell us what a player heard.
+
+The [review set](development/mapledeck.csv) checks 5,507 pauses every eight ticks through the first second after the injury. The helper has yet to fire or take gun damage since the injury. Follow the estimated visible contact closest to the crosshair. Each list takes its first qualifying pause per round. Lists overlap. Follow through two seconds or round end, at 64 ticks per second. There is no requirement that the helper survives the forecast window to enter the sample.
+
+| Question and threshold | Called / eligible | Hits | Misses | Forecast / observed | Median lead on hits | Hits over 0.5 s early |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Exchange ≥35% | 676 / 1,131 | 281 | 395 | 43.7% / 41.6% | .469 s | 127 |
+| Later exchange ≥20% | 318 / 1,131 | 62 | 256 | 25.1% / 19.5% | .945 s | 62 |
+| Who takes the hit ≥40% | 694 / 937 | 358 | 336 | 50.8% / 51.6% | .156 s | 39 |
+| Clean hit ≥40% | 401 / 1,131 | 155 | 246 | 43.9% / 38.7% | .156 s | 19 |
+
+An exchange requires the contact to be involved in the helper's first incoming or outgoing gun damage after tick 16 with no helper shot through tick 8. The later version waits beyond tick 32 with no shot through tick 16. A clean hit requires dealing gun damage to the contact and surviving without taking gun damage. The recipient question asks which teammate the contact damages first, allowing neither or a tie.
+
+- FaZe–MOUZ, Overpass round 19 at 31.83 s. With T2 and T3 in contention, T3 was the 83.1% pick and took damage seven ticks later. CT won. Rewind before the injury to see where cover was still available.
+- NAVI–Spirit, Dust2 round 14 at 86.81 s. T1 was the 78.8% pick. T4 hit the contact at +19 ticks and took damage at +20. CT won. Compare the timing of the two friendly angles before deciding whether the helper could safely commit.
+
+In a separate [spectator test](development/mapleview.csv) with both teammates alive, adding demo rival orientation improved three-way Brier from .58410 to .55654 over 3,599 pauses. The gain beyond 32 ticks was only .00013 [−.00094, .00120]. Most correct recipient calls arrive too late for a useful warning. The clips support offline review and cannot show that a different play would have won.
