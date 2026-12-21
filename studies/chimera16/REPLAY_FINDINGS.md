@@ -361,3 +361,27 @@ Start at the end of a sampled opposing kill tick with the bomb unplanted and sur
 [A separate test](development/gapsitedirection.csv) used only [regions learned from previous rounds](development/gapsitegrid.csv) and an observed current carrier. Of the 241 held-map plants in this subset, 231 occurred at the nearer region by route. In additional series, 399 of 401 did. With so few switches it is easy to be accurate about the destination without learning a rotation.
 
 Run gapcarrier16.py, gapc4drop16.py, gapsitegrid16.py, gapsitedirection16.py, gapradar16.py, gapmarch16.py, gapmarchvalue16.py, gapmarchcheck16.py and gaprecovery16.py after the previous kill-tick studies. Only aggregate comparisons and source code are versioned.
+
+### Which players can change the forecast of a plant?
+
+We can now issue a forecast **before anyone dies**. We tested all 24,968 sampled preplant snapshots, including 5,199 without a recorded C4 holder. The target is a plant anywhere within 20 seconds. The held maps and teams reuse the same 10,704 development snapshots under different training exclusions. Another 14,264 snapshots come from additional development series. All comparisons in the table use equal snapshot weights. Intervals resample series with predictions fixed and do not adjust for repeated exploration.
+
+[Site geometry](development/radargrid.csv) covers every living player at five half-second poses. It matched 1,391 common poses in the kill study exactly. Straight-line fallback accounted for 4,454 of 2,309,560 distances, mostly on Nuke. [Route controls](development/radarpace.csv) show why floors matter. On held Nuke, the direct movement model using straight lines scored .22120 versus .06397 with routes. Excluding Nuke, the difference shrank to .06181 versus .05853. Recent movement and assigning prior cue estimates to particular players were much less consistent.
+
+[Eleven scenarios](development/radarwin.csv) represent a unique first opposing kill in three seconds for each possible victim, plus a residual outcome. Each scenario recomputes the roster, carrier status and access to both sites while holding everyone else's paths fixed. Training uses the observed scenario. Prediction averages over the held fight model's probabilities. A plant can occur before the death. [The same experiment with boosted trees](development/radartree.csv) also improved on direct prediction. The table averages logistic and tree probabilities equally in both columns. Lower Brier is better.
+
+| Development split | Direct | With casualty probabilities | Gain and 95% interval |
+|---|---:|---:|---:|
+| Held maps | .05748 | .05612 | .00136 [.00102, .00173] |
+| Held teams | .05633 | .05517 | .00116 [.00086, .00149] |
+| Additional series | .05933 | .05827 | .00106 [.00056, .00158] |
+
+On the [5,831 held-map snapshots shared with the previous approach](development/radaralert.csv), Brier improved from .06720 for the competing-event model with cues to .06382, a gain of .00338 [.00106, .00556]. Training coverage and model inputs also changed. The direct comparison above better isolates the contribution of the fight forecast.
+
+**Does the identity matter?** [Spreading victim probability equally among living teammates](development/radarrole.csv) kept each side's total risk fixed. Using individual risks in the logistic model gained .000323 [.000061, .000603] on maps and .000386 [.000182, .000606] on additional series. With all ten alive the gains were .000231 and .000150. The result survived equal weighting of rounds. Restoring only the carrier's individual risk gave uncertain gains. Attacker identity mattered more on held maps, defender identity in the additional series. Tree estimates were less conclusive on maps.
+
+**Can we predict who rotates?** [The two-second movement study](development/rotatecall.csv) tracked 84,618 defender opportunities across 19,243 snapshots with a known carrier and at least two CTs. A positive requires 150 units of travel and progress toward the carrier's nearer site by straight line, with 175 units more progress toward it than toward the alternative. Deaths and early round endings count as failures. Adding individual sight, shot and step estimates to motion improved Brier by .000545 in additional series but lost .000106 on held maps. Among additional snapshots with a mover, the top pick moved in 75.98% versus 75.31% with motion. This test measures directional movement. Demo sounds cannot establish hearing or tactical intent.
+
+**Round outcome.** On held maps the direct movement model improved from .17926 to .17810 with casualty probabilities. [Updating the stronger full replay forecast](development/radarlift.csv) by half the log-odds change from roster to the joint casualty and plant model moved .14996 to .14957 with gain .00039 [−.00029, .00105]. Team results were also uncertain. Keep the current model.
+
+Run radargrid16.py, radarpace16.py, radarwin16.py, radarrole16.py, radartree16.py, radarlift16.py, radaralert16.py and rotatecall16.py after the prior development studies. Keep the derived player traces and per-snapshot predictions local.
