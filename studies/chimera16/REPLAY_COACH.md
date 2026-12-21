@@ -1719,3 +1719,15 @@ Only 119 untraded hits had more than half a second of lead. The delayed list gai
 - MOUZ vs Spirit, Nuke round 17 at 55.05 seconds. At 3 HP, CT3's forecast for dying untraded dropped from 93% to 26% over eight ticks. CT3 survived the next two seconds. T won.
 
 [Movement review](development/birchview.csv) compares projections toward and away from a wall relative to the last visible pose. With possible contact, motion of at least 60 units per second and both paths plausibly open for 16 ticks, two-second death rates were 44.3% toward cover versus 57.4% away. Delayed deaths were 14.5% in both groups. The difference appeared early. Team-win differences remain uncertain. These sampled lines cannot tell us what either player perceived or what another move would have achieved.
+
+## Cedar · Who can trade after the first loss?
+
+[Open the local replay](../../outputs/chimera16/dueldesk_local/cedar.html) and compare living teammates before revealing the outcome. Pause on the first eighth-second grid point after a friendly gun death, measured from the original injury. The killer is still alive. Check the selected player's weapon, flash state, movement and turn relative to the teammate's last living position. Was there time to cover the same angle? Use the demo to check obstructions. A player can shoot quickly without landing the necessary shot.
+
+- In FaZe versus Natus Vincere on Nuke, round 12 at 34.36 seconds, T4 had an 81% estimate, traded six ticks later and survived the window. CT still won.
+- In G2 versus Spirit on Mirage, round 7 at 35.36 seconds, CT4 had a 69% estimate and fired one tick later. CT4 died after 82 ticks without trading. T won.
+- In Falcons versus MOUZ on Dust2, round 6 at 61.19 seconds, CT2 fired after 10 ticks but traded after 109. The longer interval makes this a useful clip to inspect for a second opportunity.
+
+[First calls](development/cedardeck.csv) take at most one per round in each list. At 40%, 285 of 1,778 eligible rounds triggered. The named teammate traded in 146, another did in 26 and nobody did in 113. The observed 51.2% [46.4%, 55.8%] compares with a mean forecast of 49.3%. Median lead was 0.30 seconds on hits. The later-trade list gave 1.01 seconds but missed 813 of 987 calls. These are prompts for review. Never treat a high score as a command to swing.
+
+[Trade tests](development/cedarview.csv) cover 7,896 pauses and 22,663 living teammates. Brier for who trades or no trade fell from .22627 to .20784 [.01471, .02201 gain]. Among 1,017 actual trades with multiple options, the conditional model chose correctly 76.7% of the time versus 70.8% for nearest. That retrospective comparison excludes all cases with no trade. Updating 16 ticks later helped on still-eligible cases, mostly through aim. Swapping or delaying sound estimates made little reliable difference. Anonymous step marks and modeled sight through smoke and flash are demo estimates. We cannot know what someone noticed or what their team communicated. The spectator forecasts of pressure and site coverage are excluded from the player display.
