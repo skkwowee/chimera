@@ -1326,3 +1326,11 @@ The lists overlap. Both underestimate how often at least two Ts and no CT will b
 
 * **Natus Vincere vs Spirit, Dust2, round 30 at 85s.** One attacker nearby became four, with no defenders inside the region. The model gave 97%. Check whether the second arrival could actually trade the first.
 * **MOUZ vs Vitality, Nuke, round 18 at 35s.** The model gave 83%. Three attackers arrived or stayed, but one defender reached the region too. The Ts still won. Watch the defender's path and line of sight before calling this a free entry.
+
+### Review a five-second entry with all ten players
+
+[Open the offline spectator deck](../../outputs/chimera16/dueldesk_local/cove.html). Select a slot to inspect recent movement, possible sight, step range, firing or lost health. Reveal the first two gun kills and compare who could return fire. The deck uses both teams' positions and belongs in spectator review only.
+
+A separate [direct model](development/covecall.csv) learns a probability adjustment from first alerts in held training events. The 40% raw trigger selected 477 of 1,811 rounds. Its mean estimate changed from 56.7% to 51.7% against 246 hits (51.6%). The Brier gain remained uncertain. Of [231 misses](development/covedeck.csv), 130 had at least one CT nearby, 82 had too few attackers with no CT nearby and 19 lacked a sample. The 20% list had 355 hits and 566 misses. The five seconds measure time to the count check.
+
+On Inferno, Aurora vs FURIA round 11 at 65s, T3 killed CT5 after 0.22s. CT1 killed T2 at 4.81s. That second kill left the opening killer alive through the exchange. Three Ts and one CT were nearby, so the formation call missed despite the T win. Check whether CT1 could have reached the opening killer.
