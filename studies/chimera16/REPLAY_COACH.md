@@ -1432,3 +1432,15 @@ Across all calls, 239 of 305 became plants. In 34 misses T still won without pla
 
 * **Mirage, PARIVISION vs Vitality, round 22 at 80s.** As CT5, the gap to CT3 grew from 647 to 1,192 units. CT3 took damage 2.61 seconds after the 11% warning. Nobody returned damage within the second and T won.
 * **Dust2, Natus Vincere vs Spirit, round 12 at 105s.** As CT1, the gap to CT4 narrowed from 908 to 591. The 9% warning missed because you answered 0.11 seconds after CT4 took damage. Check whether your gunfire was already underway. CT won.
+
+### After the first hit
+
+[Open After the first hit](../../outputs/chimera16/dueldesk_local/keel.html) locally. Pause half a second after a teammate is hurt. You are their nearest living teammate. Neither of you fired during that half second. Scrub back to the hit and check how your view and spacing changed. Could you cover their next move from where you are? The diagram omits walls and floors.
+
+[The teammate-only cue](development/keelview.csv) estimates a possible footstep within 1,100 units of the injured player, excluding bins with overlapping friendly activity. This is for replay review. It cannot establish what anyone heard. Spacing differed across groups and the adjusted difference in 50 matches was uncertain.
+
+[First qualifying calls](development/keeldeck.csv) covered 97 of 1,473 eligible rounds. A success requires another gun hit on your teammate one to three seconds ahead, no ally damaging the shooter within the next second and you surviving through the hit. If you take gun damage or either of you fires before one second it misses. There were 14 successes and 83 false alarms. Mean forecast was 13.3%, observed 14.4% (series interval 8.2% to 21.1%). Median successful lead was 1.80 seconds. When both players had a possible cue, only 7 of 147 calls succeeded. These alerts are too noisy for live advice.
+
+* **Mirage, Falcons vs Vitality, round 18 at 91.70s.** As CT1, you closed the gap to CT5 from 624 units at impact to 515 at the pause. CT5 took another hit 1.19 seconds later. No ally answered within a second.
+* **Mirage, FURIA vs MOUZ, round 8 at 41.09s.** As CT4, you closed from 976 units to 941. CT5 took another hit just 0.56 seconds later. This missed the lead requirement.
+* **Dust2, MOUZ vs Spirit, round 20 at 82.66s.** As CT5, you moved from 1,873 to 1,917 units away from CT2. The 15% forecast was a false alarm. CT2 had no unique follow-up hit within three seconds.

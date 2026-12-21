@@ -1663,3 +1663,27 @@ The [new network](development/jettyscore.csv) predicts a pair ranking and a cond
 [At 8,909 nonfatal gun injuries](development/jettycover.csv), the original attacker's teammate finished the injured player within two seconds on 822 occasions. Adding projected sight and readiness improved Brier from .074855 to .064981. In 315 cases the injured player killed the original attacker before a teammate killed them. Predicting the reversal and then the reply improved .029359 to .028812. Of 353 first warnings at 15%, only 85 were correct and five allowed at least half a second before the first kill. This supports retrospective commentary. The prior round model remained stronger.
 
 After isle, run jettynet16.py followed by jettyscore16.py. Run jettyearly16.py, jettyclock16.py and then jettylength16.py. Run jettycover16.py separately and jettyview16.py before jettydeck16.py. Shared inputs, model archives and the interactive page remain local.
+
+### Predicting which fights will end the round
+
+On 24,968 development pauses across 61 series, [forecasting the next 15 seconds](development/keelearly.csv) improved when each round contributed equal total weight within a series. We kept Passage's plant probability and used a round-weighted model for the other outcomes, continued play before plant or an unplanted CT or T win. The model integrates over five-second casualty forecasts. Training weights can depend on the eventual number of pauses in a training round. Held predictions never receive that count.
+
+* Four-way Brier fell from .198727 to .193614. The gain was .005113 (95% series interval .002860 to .007527), positive in 42 of 61 series. Map, team and extra refits gained .007512, .008289 and .003013. These checks overlap.
+* Weighting every pause equally reversed the result, .159020 to .159792. At the first pause alone it went from .018864 to .019583. A short round gets more weight per pause under the first metric, so the gain depends on how we sample the replay.
+* For the winner, we scaled Jetty's round-weight adjustment by 1.25 times the smaller of one and seconds left divided by 45. We added half the change in forecast log odds from the new 15-second outcomes, keeping the prior for plants and unresolved rounds. Brier moved from .166200 to .166003 (gain −.000041 to .000444). Log loss fell from .490313 to .489580. The first pause worsened from .219277 to .219713 and the first 30 seconds from .200811 to .200935. The schedule was explored on development data. Keep the prior for comparison.
+
+#### Do trades and surviving the fight explain the gain?
+
+[The GPU model](keelnet16.py) scores 50 directed player pairs, two timing windows and seven follow-ups. A trade kills the opener within 128 ticks. For no unique second kill, another kill by the opening side or a different reversal, we separately forecast whether the opener lives to tick 320. [The payoff fit](development/keelpay.csv) prices 28 combinations of side, time and follow-up plus no unique opener. The forecast averages across possible futures before anyone fires.
+
+[Training both stages by round](development/keelvalue.csv) moved winner Brier from .169326 to .168028 (gain .000107 to .002506). First kill alone scored .167862 and adding replies without survival scored .168017. Personalized roles scored .168064 versus .167992 with players reassigned. Holding the payoff fit fixed, weighted GPU training improved same-side repeat kill Brier from .046492 to .046200, while direct trades went from .025262 to .025276. The best overall winner model still beat all of these. The full sequence score .383288 beat omitted cues .383673, reassigned cues .383683 and reversed motion .384281. That comparison concerns event prediction.
+
+[Earlier completed rounds in the same demo](development/keelform.csv) provide a separate online test. Adding a team's unexpected results to the updated model yielded .165525 versus .166003 but helped only 24 series (gain −.000232 to .001271). Tracking individual opener survival against expectation worsened the earlier .166200 to .166714. The histories reset per demo and exclude the current round. Neither test establishes individual impact on wins.
+
+#### A teammate turns after contact
+
+[At 6,927 injuries](development/keelcover.csv), 19,799 quiet attacking teammates qualified a quarter second later. Updating their aim alongside position improved Brier for hitting the victim from .022745 to .021767 over holding aim fixed (gain .000546 to .001452). At a 30% kill threshold only 88 of 210 calls identified the finisher, 36 with at least half a second of lead.
+
+**Spectator replay, MOUZ vs FaZe, Nuke round 5.** T5 wounded CT2 at tick 38869. By 38885 T2 had turned 118° and aim error to CT2 fell from 111° to 2°. The kill forecast rose from 5.9% with frozen heading to 46.1%. T2 killed CT2 at 38970, 1.33 seconds later. T2 had already aimed near CT2 half a second before the injury. The demo cannot tell us whether sound prompted the turn.
+
+After Jetty run keelnet16.py, keelpay16.py and keelvalue16.py, then keelearly16.py and keelform16.py. Run keelcover16.py independently and keelview16.py before keeldeck16.py. Development only. Series intervals describe fixed predictions after exploration. Both reserves stay closed.
