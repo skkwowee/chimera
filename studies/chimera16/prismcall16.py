@@ -25,17 +25,17 @@ def name(k):
     return f"T{k // 5 + 1} and CT{k % 5 + 1}"
 
 
-def main():
+def main(source=path, model="joint", name_prefix="prism", note=""):
     g = grid()
     z = read("strict")
     r = z["r"]
     d = development()[0].iloc[r]
     t = data()
     np.testing.assert_array_equal(r, t["r"])
-    with np.load(path("strict")) as f:
+    with np.load(source("strict")) as f:
         np.testing.assert_array_equal(r, f["r"])
         pair = f["prob"]
-        multiple = f["joint"][:, T + C >= 2].sum(1)
+        multiple = f[model][:, T + C >= 2].sum(1)
         who = f["who"]
     sec = d.seconds.to_numpy()
     rd = d.groupby(["series", "demo", "round"]).ngroup().to_numpy()
@@ -107,7 +107,7 @@ def main():
                     events.append(f"T{k // 5 + 1} {arrow} CT{k % 5 + 1} +{delay[i, k]:.2f}s")
                 answers.append(dict(ok=bool(good[i]), won=bool(row.win), desc=" · ".join(events) or "No matched pair"))
     df = pd.DataFrame(rows)
-    df.to_csv(OUT / "prismcall.csv", index=False)
+    df.to_csv(OUT / f"{name_prefix}call.csv", index=False)
     print(
         df.query("(mode==0 and cut==.25) or (mode==1 and cut==.6) or (mode==2 and cut==.35)")
         .round(5)
@@ -121,7 +121,9 @@ def main():
     dest.mkdir(exist_ok=True)
     temp = Path(__file__).with_suffix(".html").read_text()
     value = json.dumps([cards, answers], allow_nan=False, separators=(",", ":")).replace("<", r"\u003c")
-    (dest / "prism.html").write_text(temp.replace("__DATA__", value))
+    if note:
+        temp = temp.replace("<p>Offline spectator", f"<p>{note}</p><p>Offline spectator")
+    (dest / f"{name_prefix}.html").write_text(temp.replace("__DATA__", value))
 
 
 if __name__ == "__main__":

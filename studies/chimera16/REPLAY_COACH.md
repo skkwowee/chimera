@@ -1236,3 +1236,17 @@ On Dust2, Falcons vs MOUZ round 16 at 90s, CT5 and CT2 had possible views 142° 
 | Named pair without open lines at 35% | 950 / 1,810 | 506 | 444 | 62.3% / 53.3% | 0.88s | 211 |
 
 Lead is measured on hits to the named exchange or the earliest matched exchange in a multiple-pair call. On Inferno, Aurora vs The MongolZ round 13 at 75s, CT2 hit T3 at +0.17s, CT5 hit T1 at +0.36s and CT1 hit T5 at +0.45s. CT won. On Mirage, FURIA vs MOUZ round 10 at 90s, the model gave T3 and CT5 a 99% chance of meeting first. T5 hit CT5 instead. In player review check which angle each teammate had agreed to cover before the contact. Leave the spectator grid and hidden opponent information out of the advice.
+
+### Did the new forecasts give more warning?
+
+[Review the entropy model locally](../../outputs/chimera16/dueldesk_local/lattice.html) after running [latticecall16.py](latticecall16.py). Each list takes the first qualifying pause per round. Lead ends at the named damage exchange or the earliest matching exchange for multiple pairs.
+
+| [Spectator alert](development/latticecall.csv) | Calls / eligible | Hits | False alarms | Forecast / observed | Median lead | Hits ≥1s early |
+|---|---:|---:|---:|---:|---:|---:|
+| Two or more pairs at 25% | 582 / 1,811 | 310 | 272 | 43.8% / 53.3% | .33s | 42 |
+| Named pair at 60% | 1,027 / 1,811 | 823 | 204 | 75.9% / 80.1% | .25s | 83 |
+| Named pair without open lines at 35% | 876 / 1,810 | 482 | 394 | 52.0% / 55.0% | .81s | 177 |
+
+The jump from 71% to 80% named accuracy mostly reflects which pauses triggered calls. At the [first crossing by either model](development/latticeaudit.csv), the old and new methods got 945 and 947 of 1,336 correct. Hits with a full second of warning fell from 163 to 158. Neither difference was decisive.
+
+On Mirage, Falcons vs Spirit round 3 at 100s, CT1 hit T3 just .06s after a 99% forecast. On Ancient, PARIVISION vs Spirit round 1 at 80s, the model gave T1 and CT5 a 94% chance of meeting. No pair formed. For player review, replay a turn from the player's own view. Ask which angle they left, whether a teammate could cover it, and what cue they can actually identify. Keep the full grid and enemy locations in spectator review.

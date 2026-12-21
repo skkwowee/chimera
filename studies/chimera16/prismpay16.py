@@ -23,7 +23,7 @@ from strandgrid16 import grid
 from volleyfirst16 import folds
 
 
-def main():
+def main(source=path, model="joint", reference="even", name="prismpay"):
     d, h = development()[:2]
     t = data()
     r = t["r"]
@@ -38,14 +38,14 @@ def main():
     g = grid()
     for split in SPLITS:
         use, groups = folds(d, r, len(load_forecasts()[0]), split)
-        with np.load(path(split)) as f:
+        with np.load(source(split)) as f:
             np.testing.assert_array_equal(r[use], f["r"])
-            law = f["joint"]
-            neutral = f["even"]
+            law = f[model]
+            neutral = f[reference]
         z = readout(split)
         np.testing.assert_array_equal(r[use], z["r"])
         out = dict(wide=z["wide"], pressure=forecast(z["pressure"], z["values"]))
-        out.update({k: np.zeros(use.sum()) for k in ["direct", "joint", "even", "reverse"]})
+        out.update({k: np.zeros(use.sum()) for k in ["direct", "joint", reference, "reverse"]})
         for tr, te in groups:
             j = te[use]
             m = fitlog(x[tr], wins[tr])
@@ -54,17 +54,17 @@ def main():
             beta = m.coef_[0]
             logit = x[te] @ beta[: x.shape[1]] + m.intercept_[0]
             price = expit(logit[:, None, None] + fields @ beta[x.shape[1] :])
-            for k, p in [("joint", law), ("even", neutral), ("reverse", law.transpose(0, 2, 1))]:
+            for k, p in [("joint", law), (reference, neutral), ("reverse", law.transpose(0, 2, 1))]:
                 out[k][j] = (price * p[j]).sum((1, 2))
         with np.load(OUT / f"strandvalue-{split}-local.npz") as f:
             np.testing.assert_allclose(out["direct"], f["direct"][r[use]], atol=1e-7)
         out["blend"] = out["pressure"] + 0.5 * (out["joint"] - out["direct"])
         out["blend"] = out["blend"].clip(0, 1)
-        np.savez(OUT / f"prismpay-{split}-local.npz", r=r[use], **out)
+        np.savez(OUT / f"{name}-{split}-local.npz", r=r[use], **out)
         for scope, mask in dict(all=use[use], ray=~g["hidden"][r[use]], hidden=g["hidden"][r[use]]).items():
             frame = d.iloc[r[use][mask]]
             w = weights(frame)
-            for ref, key in [(v, "joint") for v in ["direct", "pressure", "even", "reverse", "wide"]] + [
+            for ref, key in [(v, "joint") for v in ["direct", "pressure", reference, "reverse", "wide"]] + [
                 ("pressure", "blend")
             ]:
                 rows.append(
@@ -77,7 +77,7 @@ def main():
                     )
                 )
     df = pd.DataFrame(rows)
-    df.to_csv(OUT / "prismpay.csv", index=False)
+    df.to_csv(OUT / f"{name}.csv", index=False)
     print(
         df.query("split=='strict' and scope!='hidden'")[
             ["scope", "ref", "model", "base", "brier", "gain", "series_low", "series_high"]
