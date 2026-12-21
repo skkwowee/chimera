@@ -1375,3 +1375,14 @@ For personal review, check whether the weapon was ready as the angle opened. Aft
 [Outside the original duel](development/estuaryalert.csv), the first 50% named kill call succeeded 465 times in 750 rounds, versus 61.8% forecast. There were 285 false calls and just 68 hits with a full second of lead. The 30% trade alert got 206 of 479, including 33 with a full second. Correct player selection alone leaves little time for advice.
 
 For personal review, check the gap between equipping a loaded weapon and being able to fire. [After possible steps](development/estuaryview.csv), none of 782 half-second windows flagged by the timer had a firearm discharge. On Anubis in round 1 at 35.5s, a CT switched from knife to USP-S with nine rounds. The estimated wait was 61 ticks and damage arrived 53 ticks later. Review whether the weapon was ready before crossing. No evidence here establishes what the player heard or whether waiting would have changed the result.
+
+### Look beyond the first two players
+
+[Open the spectator replay](../../outputs/chimera16/dueldesk_local/ford.html). Scrub the second before impact and choose a player outside the duel. Check which opponent is the strongest threat, which ally might cover them and whether a different opponent could intervene. Links and forecasts stay fixed at impact. Reveal the full two-second kill sequence before explaining who gained ground.
+
+[Across 1,791 eligible rounds](development/forddeck.csv), a first delayed-loss call at 25% reached 856 rounds. The model averaged 33.3% and 308 calls landed (36.0%). Of 548 misses, 91 players died too soon. Only 155 hits gave a full second of lead. First trade calls at 30% landed 221 times in 516 attempts, with 32 at least a second early. These are replay prompts. The model uses information from both teams.
+
+* **Dust2, NAVI vs Spirit, round 3 at 76.88s.** CT3 had a 40% trade chance and killed T3 after 1.22s. CT3 survived the window. T won the round. Check the routes left open after the return kill.
+* **Mirage, Falcons vs The MongolZ, round 23 at 62.91s.** T3 had a 40% chance to kill and survive. T2 was the strongest covering link. CT3 killed T2 after 0.09s and T3 after 0.69s. T still won. Pause on the first loss and reassess whether anyone else could cover T3.
+
+For personal review, use only your own equipment, movement and friendly information. [Check the weapon switch](development/fordview.csv) on Dust2 round 24 at 60s. T1 switched from a smoke to a Desert Eagle, had an estimated 47 ticks left to fire and took damage after 28. Compare the equip animation with when you crossed. The possible step is a demo estimate. We cannot tell whether the player heard it or whether braking would have helped.

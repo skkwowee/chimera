@@ -1518,3 +1518,38 @@ The [fold-specific training bank](development/estuarybank.csv) checks the roster
 [Forecasting a paired kill one to three seconds after an opening kill](development/estuaryrole.csv) improved .093463 static to .090302 with projected motion and .089911 with calibration on inner training folds. The highest 100 forecasts caught only 46 of 665 qualifying events. Of the missed events, 393 lacked both current and projected lines. The direction remains harder than the timing. [Personal review after a possible step](development/estuaryview.csv) found evidence for predicting immediate inability to fire and for teammate equipment as round context. Demo cues cannot establish what anyone perceived.
 
 After delta, run estuaryvalue16.py before estuaryhelp16.py. Run estuarybank16.py and estuarygun16.py before estuarynet16.py, estuaryscore16.py and estuaryarm16.py. Then run estuarylink16.py and estuaryalert16.py. Use estuarygrid16.py before estuaryclock16.py, estuaryrole16.py before estuarydeck16.py and estuaryview16.py with --pull for the initial timer extract. Raw inputs, weights and replay pages stay local.
+
+### Predict who survives the next fight before scoring the round
+
+Development only. All 11,872 impacts from 1,791 rounds remain in their original folds. The strict fit excludes both teams, the event and the map. Equal series weight, then equal rounds and impacts. Intervals resample series holding fitted models fixed. These are exploratory comparisons across repeated, overlapping clocks. Both reserved sets remain closed.
+
+#### Transfer from two seconds to the round
+
+[Integrating the predicted number of deaths on each team](development/fordvalue.csv) improved over the direct model with separate features for the original duel and the surrounding players. The payoff model learns from actual deaths on training rounds. Held predictions average over possible casualty counts using the previous GPU weapon model’s individual death probabilities. It assumes independent deaths. Each row below refits all models.
+
+| Development sample | Direct round Brier | With casualty counts | Gain and series interval |
+| --- | ---: | ---: | ---: |
+| Strict | .151012 | .149857 | .001155 [.000184, .002095] |
+| Strict, first eligible injury only | .203103 | .203053 | .000049 [−.001899, .001947] |
+| Strict, later injuries | .139529 | .138191 | .001338 [.000339, .002315] |
+| Held teams | .156009 | .153493 | .002515 [.000961, .004212] |
+| Held maps | .156319 | .154161 | .002159 [.000667, .003578] |
+| Extra demos | .150290 | .147383 | .002907 [.001653, .004125] |
+
+[Including the first supporting exchange](development/fordhelp.csv) gave .150314 with two survival forecasts and .149830 with all ten. The incremental gain of .000484 [−.000041, .001003] is uncertain. A hybrid using the earlier CPU probability for the injured player reached .149706. Pricing the losses of specific surrounding players by health, gear and coverage added little once we knew the count distribution. Rotating risks among those players on their own side changed round Brier by just .000006.
+
+At the first injury, coupling the two combatants’ survival and support while retaining all ten death probabilities improved prediction of a two-second casualty deficit from .175326 to .172046. The gain was .003280 [.001385, .005232]. First-injury round scores were almost unchanged. The next question is whether the team converts those losses into control of a site or the bomb.
+
+#### Predicting the right player at the right time
+
+[Four directed channels](development/fordedge.csv) carry information from possible targets, threats, allies covering the same opponent and enemy cue emitters. Weights use estimated lines through terrain and smoke, flash state, aim, weapon readiness and recent damage, steps and shots. The model sees both sides. These links are hypotheses about interactions.
+
+At step 224 the [GPU network](development/fordnet.csv) reduced individual death Brier from .064839 to .064546. Cycling the senders among living teammates scored .065012, distributing the same signal across their team .064883, reversing projected movement .064704 and removing the extra cue link .064731. The original actor inputs retained cue history throughout. The cue gain reversed on held maps. The new network’s direct round Brier was .152812. Using its casualty forecasts gave .150238, behind the earlier weapon model in the table.
+
+[Conditional forecasts](development/fordpath.csv) resolve early death, death from tick 32 through 128 if still alive, a gun kill conditional on survival status and a trade conditional on that kill. They reduced delayed death Brier .052850 to .052084 and trade Brier .021265 to .021121. Delayed death improved across team, map and extra-demo refits. [Outside the original duel](development/fordtime.csv), the separate heads assigned higher probability to delayed death than any death in 22,012 of 72,237 slots at tolerance .000001. The conditional model eliminated these contradictions and improved three-state Brier from .080196 after clipping to .079014. Dropping the round loss improved it further to .078709. Tactical precision alone has yet to deliver a comparable gain on round wins.
+
+#### Another opponent may get there first
+
+[After an observed kill](development/fordrole.csv), 4,592 clocks had no current or projected line for the original pair. Of 1,111 unique next gun kills one to three seconds later, just 311 involved that pairing. Forecasting all pairs and separating earlier kills reduced 26-way Brier from .386707 with static features to .378891. The 100 highest forecasts landed 35 times against 46 expected. [Personal cues](development/fordview.csv) support a narrower application. For 4,273 running players after potential steps, projecting openings improved contact Brier .098919 to .098195. The evidence was strongest for predicting the player's own fire. Round scores did not improve.
+
+After estuary, run fordedge16.py, fordnet16.py and fordnet16.py --paths. Run fordhelp16.py before fordvalue16.py. Then run fordtime16.py and forddeck16.py. The separate fordrole16.py and fordview16.py use the estuary caches. Each GPU model uses three seeds and reports all three checkpoints. Personal traces and replay pages stay local.
