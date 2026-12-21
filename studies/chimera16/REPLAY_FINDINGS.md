@@ -1687,3 +1687,38 @@ On 24,968 development pauses across 61 series, [forecasting the next 15 seconds]
 **Spectator replay, MOUZ vs FaZe, Nuke round 5.** T5 wounded CT2 at tick 38869. By 38885 T2 had turned 118° and aim error to CT2 fell from 111° to 2°. The kill forecast rose from 5.9% with frozen heading to 46.1%. T2 killed CT2 at 38970, 1.33 seconds later. T2 had already aimed near CT2 half a second before the injury. The demo cannot tell us whether sound prompted the turn.
 
 After Jetty run keelnet16.py, keelpay16.py and keelvalue16.py, then keelearly16.py and keelform16.py. Run keelcover16.py independently and keelview16.py before keeldeck16.py. Development only. Series intervals describe fixed predictions after exploration. Both reserves stay closed.
+
+### Who can trade the next kill?
+
+[The new GPU model](larchnet16.py) takes the same 24,968 preplant pauses and the same first-kill probabilities as Keel. For each of 50 possible shooter–victim pairs and two opening times, it removes the victim from play and scores every legal second pairing. A second kill within two seconds competes with a later kill and no unique second kill. A trade requires the second victim to be the opening shooter within two seconds of the first kill. All events stop at five seconds from the pause. When the opener is not the second victim, a separate head estimates their remaining risk of death.
+
+[Scoring before either kill](development/larchscore.csv), Brier for the 29 timing, reply and survival outcomes fell from .383288 to .379274. The improvement was .004014 (95% series interval .003265 to .004792), positive in 54 of 61 series. Gains on map, team and extra refits were .003358, .003621 and .004216. Each series has equal weight, then each round, then each pause. The scoring pools overlap.
+
+* **Which signals helped?** Direct trade Brier went from .025276 to .024779. Removing all links between the two pairs except timing and legality scored .024998. Reversing projected movement scored .024877. Reassigning the extra cue block across teammates gave .024729. Omitting that block gave .024767. The improvement does not establish that the network recognized a particular player's perception. Removing teammate interaction from the encoder hurt the 29-way score by .000431 (.000221 to .000641).
+* **How much can we infer once we know the first pair and its time bin?** On 6,375 unique openings the seven follow-up outcomes improved from .548075 to .501094. Opener death Brier fell from .127810 to .112663. This diagnostic supplies the first pair and time bin to both methods. No future kill enters the prospective scores above.
+* **Did the winner forecast improve?** Direct state scored .168401, opening kill alone .167862, Keel's sequence .168028 and the new sequence .167807. The gain over the opening kill alone was uncertain. Applying the log odds change to the stronger 15-second forecast moved .166003 to .165956 (gain −.000099 to .000194), improving 28 series. Map and team refits regressed slightly. [Changing only the mix of replies](development/larchstake.csv) gave .165959. Changing only survival within a reply type gave .166000. The additional round-win value remains unresolved.
+
+#### A spectator call before either kill
+
+At the first 5% crossing per round for a specific trade pair, the correct responder killed the predicted opener in 84 of 693 calls over 1,811 eligible rounds. Mean forecast was 9.90% and the observed rate was 12.12%. There were 609 misses. On successful calls the median first kill came 0.45 seconds later and the trade at 1.20 seconds. Only 16 preceded the opening kill by at least a second.
+
+**Dust2, MOUZ vs Vitality, round 8, 35 seconds after freeze.** At tick 62445 the model gave T2 an 18.2% chance to trade CT2. CT2 killed T1 nine ticks later. T2 answered at +77 ticks. T won. The sequence model had given T a 39.3% chance. Reassigning all direct trade probability in that forecast to cases where the opener survives without a second kill lowered that estimate by 8.4 percentage points. This measures how the forecast prices all such opportunities. It cannot tell us what would have happened had T2 played differently.
+
+#### Calibrating for when a replay pauses
+
+[The separate clock and round forecasts](development/larchearly.csv) use only prior training rounds to estimate how likely each outcome is to be sampled. Neither sees the held round's eventual duration. Choose the sampling policy before scoring.
+
+| Sampling | 15-second outcome Brier | Winner Brier |
+| --- | --- | --- |
+| Every sampled pause equally | .159792 → .158324 | .174568 → .174168 |
+| Every round equally within series | .193614 → .191948 | .166003 → .166013 |
+
+Both 15-second gains had positive series intervals (.000350 to .002536 and .000482 to .002893). The first-pause winner score moved from .219713 to .218143 with an interval crossing zero. Applying the clock forecast to the round-weighted target worsened 15-second Brier to .198220. Pooling schedules were explored on development. The round model uses a heuristic of one more pause on a resolution and eight on continuation. Adding the new sequence correction to the clock forecast gave .174179 for the winner.
+
+#### Turning while the target is obscured
+
+[In the injury study](development/larchcover.csv) an ally hit an opponent. The potential helper had no sampled clear ray to that target at −32, 0 or +16 ticks relative to impact. We exclude two demos missing step reports. For targets within 1,100 units who had fired, updating the helper's turn alongside movement improved next-hit Brier from .061225 to .057407 over 3,200 cases. For 1,426 cases with a target step and no target gunfire, .047671 to .045542 remained uncertain (gain −.000151 to .004694). A delayed-hit subgroup improved, but isolating cases without further enemy gunfire weakened the evidence.
+
+**Ancient, MIBR vs B8, round 1.** T3 and T4 both stepped at tick 2400. CT4 wounded T3 at 2413. By 2429 CT2 had reduced aim error toward T3 from 18.4° to 6.4°. The forecast moved from 10.6% to 32.8%. CT2 hit T3 at 2466. Multiple players made noise and the geometry was sampled. Neither hearing nor the reason for the turn can be established.
+
+After Keel run larchnet16.py, larchscore16.py, larchearly16.py and larchstake16.py. Run larchcover16.py separately and larchview16.py before larchdeck16.py. Three seeds per GPU refit. Intervals resample series with predictions fixed and omit search uncertainty. Both reserves remain closed.

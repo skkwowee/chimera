@@ -22,7 +22,9 @@ MODES = ["Wide-radius cue", "Possible step too", "Ally fired nearby", "Turned af
 def page():
     s = spacing()
     for a, b in zip(OLD, MODES, strict=True):
-        s = s.replace(a, b)
+        # An earlier label contains "Possible step" as a prefix. Match the complete option.
+        s = s.replace(f">{a}</option>", f">{b}</option>")
+    assert all(f">{label}</option>" in s for label in MODES)
     s = s.replace("CARRIER REVIEW", "PLAYER REVIEW").replace("The return shot", "Who can answer?")
     s = s.replace("Did your spacing change before the crossing?", "How did your angle and spacing change?")
     s = (

@@ -1444,3 +1444,16 @@ Across all calls, 239 of 305 became plants. In 34 misses T still won without pla
 * **Mirage, Falcons vs Vitality, round 18 at 91.70s.** As CT1, you closed the gap to CT5 from 624 units at impact to 515 at the pause. CT5 took another hit 1.19 seconds later. No ally answered within a second.
 * **Mirage, FURIA vs MOUZ, round 8 at 41.09s.** As CT4, you closed from 976 units to 941. CT5 took another hit just 0.56 seconds later. This missed the lead requirement.
 * **Dust2, MOUZ vs Spirit, round 20 at 82.66s.** As CT5, you moved from 1,873 to 1,917 units away from CT2. The 15% forecast was a false alarm. CT2 had no unique follow-up hit within three seconds.
+
+### After your kill
+
+[Open After your kill](../../outputs/chimera16/dueldesk_local/larch.html) locally. Half a second ago you took gun damage. You got a kill and are still alive. Pause before revealing the next exchange. How far is your nearest teammate? Is there cover you can reach while keeping their support? Check the actual walls and floors in the demo.
+
+[The personal forecast](development/larchview.csv) asks whether another opponent will kill you within two seconds of your last kill. Unlike the spectator sequence test, another kill can occur between those events. Adding a possible nearby footstep over the preceding half second improved Brier from .124604 to .122198 in 1,946 cases (gain .000615 to .004164). The signal survived removing two demos missing step reports. Restricting steps to those strictly after the kill gave an uncertain gain. Comparing against the previous window or a teammate's estimated cues was inconclusive at one case per round. A step report cannot tell us who heard it.
+
+[At the first eligible pause without an estimated opponent on screen](development/larchdeck.csv), 85 of 360 players with a possible step were traded (23.6% observed, 24.1% forecast), versus 81 of 799 without one (10.1% observed, 12.5% forecast). Treating every step as a warning would give 275 false alarms. Only seven of the 85 trades left a second before either a new hit, your next shot or death. At a separate 30% threshold across all 1,219 rounds, 105 of 225 warnings were correct. Median time to death was just 0.33 seconds. Use this to review how you approached the fight.
+
+* **Ancient, Natus Vincere vs Spirit, round 34 at 82.06s.** CT2 had 73 HP, stayed almost stationary and had a teammate 2,501 units away. The forecast was 24%. CT2 was hit after 1.31 seconds and died after 1.50. Check which cover was reachable before shooting again.
+* **Inferno, Natus Vincere vs Vitality, round 3 at 26.91s.** CT5 had 37 HP, moved 38 units and turned 80°. The 38% warning missed. CT5 avoided the trade. The turn alone cannot explain why.
+
+The second menu option in the earlier Isle, Jetty and Keel pages now displays the correct group name. The cases and scores are unchanged.
