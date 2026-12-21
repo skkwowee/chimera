@@ -1342,3 +1342,13 @@ On Inferno, Aurora vs FURIA round 11 at 65s, T3 killed CT5 after 0.22s. CT1 kill
 [At 40%](development/reefdeck.csv), 240 of 406 first alerts in 1,787 eligible rounds were right. The model forecast 63.1% against 59.1% observed. Of 166 misses and 240 hits, only 35 hits offered a full second of warning. The 20% list without an aligned covering player had 198 hits, 298 misses and 63 hits at least one second early.
 
 On Dust2, MOUZ vs Vitality round 14 at 68.48s, CT2 had hit T5. CT5 was covering T1's route and hit T1 after 0.30s, then killed T1. On Mirage, Falcons vs The MongolZ round 8 at 99.45s, the same 63% estimate missed. No CT teammate intercepted T4 in time. Check the angle before explaining either outcome.
+
+### Watch the second angle at impact
+
+[Open the offline spectator deck](../../outputs/chimera16/dueldesk_local/inlet.html). Scrub the half second leading up to the injury. The score and suggested covering player use the injury tick throughout. Follow the helper's heading and then inspect the highlighted matchup from the other side. The replay uses both teams' locations. Keep these names and angles out of live player advice.
+
+[Projected openings](development/inletdeck.csv) start with no estimated clear line from a covering teammate to the helper. The default trigger fired in 250 of 1,791 rounds. The forecast averaged 35.6% for a covering hit after 0.5 to 2 seconds. There were 90 timely hits (36%, median lead 0.91s), 27 hits too early and 133 other misses. Aim, distance and readiness picked the correct teammate for 74 of those 90 versus 55 by distance. Requiring a full second at the separate 8% threshold produced only 38 timely hits in 273 calls.
+
+G2 vs MOUZ, Vertigo round 4, 92.80s after freeze. CT4 injured T5. Watch CT5 while T4 moves. The 60.7% call landed with 0.02s to spare when CT5 damaged T4. Compare PARIVISION vs Spirit, Ancient round 2 at 102s. The 61.7% call missed the requested lead. CT2 hit T1 after only 0.47s. Both rounds went to CT.
+
+For player review after a possible footstep, check which new angles your own movement opened in the last quarter second. Review whether the crosshair was set before crossing. [The personal forecast](development/inletview.csv) flagged 710 first player-round cases at 25% and averaged 29.6%. There were 214 exchanges, 120 with half a second of lead, and 496 false alerts. An opening alone cannot locate an opponent or establish that moving was a mistake.
