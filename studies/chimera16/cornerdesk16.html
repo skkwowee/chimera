@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Corner watch · Chimera 16</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1016;--panel:#121b25;--border:#2b3b4c;--ink:#f1f6fc;--muted:#a5b6ca;--mint:#9df3cc;--t:#ffc27b;--ct:#8fceff;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:15px/1.44 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1200px;padding:20px 24px 36px}
+header,nav,.row,.actions,.legend,.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{padding-bottom:15px;border-bottom:1px solid var(--border)}
+nav{margin:16px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.65rem,4vw,2.15rem);font-weight:680;line-height:1.1;letter-spacing:-.05em}
+h2{font-size:1.09rem;line-height:1.35;font-weight:640;letter-spacing:-.02em}
+p,footer,small,.sub{color:var(--muted)}
+small,.eyebrow{font:600 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.eyebrow{color:var(--mint);margin-bottom:5px}
+.controls{justify-content:start;gap:7px}
+button,select{font:inherit;color:inherit;background:#192634;border:1px solid #3c4f62;cursor:pointer;border-radius:7px;padding:8px 12px;min-height:40px;max-width:100%}
+button:hover,select:hover{border-color:var(--mint)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+#jump{min-width:100px}
+#event{font-size:.88rem;margin-top:4px}
+#scene{font-size:1.18rem}
+#score{color:var(--muted);font-size:.87rem;text-align:right;margin-top:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(400px,1fr);align-items:start;gap:14px}
+.col{display:grid;gap:14px;min-width:0}
+section,.answer{background:var(--panel);border:1px solid var(--border);padding:17px 18px;border-radius:13px;min-width:0}
+#chart{width:100%;aspect-ratio:560/280;background:#0c141d;border-radius:8px;border:1px solid var(--border);margin:12px 0 9px;display:block}
+.legend{font-size:.8rem;color:var(--muted);gap:6px}
+.t{color:var(--t)}.ct{color:var(--ct)}
+.slider{display:flex;align-items:center;gap:10px;margin:12px 0 10px;font:13px var(--mono);color:var(--muted)}
+input{flex:1;min-width:50px;accent-color:var(--mint);margin:0}
+#offset{color:var(--mint);min-width:75px;text-align:right}
+#activity,#cues,#explain,#summary,.answer p{font-size:.89rem;margin-top:6px}
+#activity{color:var(--ink)}
+#trace{border-top:1px solid var(--border);padding-top:12px}
+#trace h2{color:var(--mint)}
+#tip{color:var(--mint);font-size:1.7rem;letter-spacing:-.04em;font-weight:680}
+#slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:6px 9px;margin:15px 0}
+#slots button{display:grid;grid-template-columns:35px 1fr 55px;align-items:center;padding:8px 10px;text-align:left;position:relative;min-width:0;overflow:hidden}
+#slots button span{font-size:.79rem;color:var(--muted)}
+#slots button i{font:500 .9rem var(--mono);color:var(--ink);text-align:right}
+#slots button[aria-pressed=true]{border-color:var(--mint);background:#1c3434;box-shadow:inset 0 0 0 1px var(--mint)}
+#slots button:before{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--width);background:currentColor}
+#reveal{background:var(--mint);border-color:var(--mint);color:#0f2921;font-weight:680}
+#answer{margin-top:13px;background:#1c2a36;padding:13px;border-radius:8px;border-left:3px solid var(--mint)}
+#answer strong{color:var(--mint)}
+#bins{display:grid;grid-template-columns:72px repeat(8,minmax(0,1fr));gap:4px;margin:10px 0 8px}
+#bins button,#bins>div{display:grid;grid-template-rows:repeat(3,20px);gap:3px;padding:2px;align-items:stretch;font:12px/20px var(--mono)}
+#bins>div{color:var(--muted);font-family:system-ui;padding-left:0}
+#bins button{background:none;border-color:transparent;border-radius:6px}
+#bins button:hover,#bins button[aria-pressed=true]{border-color:var(--mint)}
+#bins button i{font-style:normal;border-radius:3px;background:#1e2d3d;color:#859bae}
+#bins .fire{background:#574231;color:var(--t)}
+#bins .step{background:#1c3e57;color:var(--ct)}
+#bins .view{background:#193d34;color:var(--mint)}
+#sample{min-height:1.3em}
+#target{padding:5px 8px;font-size:.88rem;min-height:33px}
+#matrix{width:100%;border-collapse:collapse;table-layout:fixed;margin:9px 0;font-size:.86rem}
+th,td{text-align:center;padding:6px 2px;border-bottom:1px solid var(--border)}
+thead th{font:500 12px var(--mono);color:var(--muted)}
+th:first-child{width:37%;text-align:left;font-weight:540}
+td{color:#8498ae}
+td.open{background:#193d34;color:var(--mint);font-weight:620}
+#check{font-size:.82rem;margin-top:8px}
+#chance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+#chance span{font-size:.8rem;color:var(--muted)}
+#chance strong{font-size:1.23rem;color:var(--t);display:block;margin-top:3px}
+#chance i{height:4px;background:linear-gradient(to right,var(--t) var(--width),var(--border) var(--width));display:block;border-radius:5px;margin-top:6px}
+.note{font-size:.84rem}
+footer{font-size:.86rem;margin-top:16px}
+summary{cursor:pointer;color:var(--ink);margin-top:10px}
+details p{margin:7px 0;max-width:110ch}
+@media(max-width:930px){main{max-width:690px;padding:17px}.grid{grid-template-columns:minmax(0,1fr)}.col{display:contents}#mapBox{order:1}#camera{order:2}#projection{order:3}#value{order:4}}
+@media(max-width:560px){main{padding:14px 10px}section{padding:13px}header{gap:12px}#score{text-align:left}#scene{font-size:1.03rem}.controls{gap:5px}button,select{padding:7px 9px;font-size:.9rem}#slots button{grid-template-columns:32px 1fr 43px;padding:8px 5px}#slots button span{font-size:.73rem}#slots button i{font-size:.8rem}#slots{gap:6px}#chart{aspect-ratio:360/244}.legend{font-size:.76rem}#chance{gap:8px}#chance span{font-size:.73rem}#tip{font-size:1.45rem}.row,.actions{gap:6px}h2{font-size:1rem}#matrix{font-size:.79rem}small{font-size:10px}#jump{max-width:130px}}
+@media(max-width:930px){#signals{order:4}#value{order:5}}
+@media(max-width:430px){#bins{gap:2px;grid-template-columns:62px repeat(8,minmax(0,1fr))}#bins>div{font-size:11px}}
+#objective{border-top:1px solid var(--border);margin-top:14px;padding-top:12px}
+#objective strong{font:600 15px var(--mono);color:var(--mint)}
+#objective .note{margin-bottom:0}
+#bins>div span{white-space:nowrap}
+#slots button b{font-size:.9rem}
+@media(max-width:430px){#slots button{grid-template-columns:34px 1fr 41px}#slots button b{font-size:.78rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><div class="eyebrow">Chimera 16 &nbsp; / &nbsp; Spectator replay</div><h1>Corner watch</h1></div>
+ <div>
+  <select id="pool" aria-label="Development pool"><option value="maps">Held maps · 100 alerts</option><option value="extra">Extra series · 100 alerts</option></select>
+  <p id="score"></p>
+ </div>
+</header>
+<nav aria-label="Browse replays">
+ <div><h2 id="scene"></h2><p id="event"></p></div>
+ <div class="controls"><button id="prev" aria-label="Previous alert">← Back</button><select id="jump" aria-label="Jump to an alert"></select><button id="next" aria-label="Next alert">Next →</button></div>
+</nav>
+<div class="grid">
+ <div class="col">
+ <section id="mapBox">
+  <div class="row"><h2>At the kill</h2><small id="timecode"></small></div>
+  <svg id="chart" role="img" aria-label="Top-down positions of survivors and the last player killed"></svg>
+  <div class="legend"><b class="t">● T side</b><b class="ct">● CT side</b><span>Arrows show facing · Walls omitted</span></div>
+  <label class="slider"><span>−1 s</span><input type="range" id="time" min="0" max="8" value="8" aria-label="Inspect the second before the kill"><output id="offset" for="time">Kill tick</output></label>
+  <div id="trace">
+   <div class="row"><h2 id="viewname"></h2><small id="state"></small></div>
+   <p id="activity"></p><p id="cues"></p>
+  </div>
+ </section>
+ <section id="projection">
+  <div class="row"><h2 id="laneTitle">Projected openings</h2><select id="target" aria-label="Compare with opponent"></select></div>
+  <p id="explain"></p>
+  <table id="matrix" aria-label="Newly clear rays under projected movement">
+    <thead><tr><th>Who moves</th><th>+0.25 s</th><th>+0.5 s</th><th>+1 s</th></tr></thead>
+    <tbody id="rays"></tbody>
+  </table>
+  <p id="check"></p>
+ </section>
+ </div>
+ <div class="col">
+ <section id="camera">
+  <div class="row"><h2 id="choice">Follow the next killer</h2><span id="tip"></span></div>
+  <p id="summary">Pick a survivor. Each score estimates the chance they make the next kill 1–2 seconds after this one. Earlier kills count as misses.</p>
+  <div id="slots" role="group" aria-label="Select a camera"></div>
+  <div class="actions"><button id="suggest"></button><button id="reveal" aria-expanded="false" aria-controls="answer">Reveal play</button></div>
+  <div class="answer" id="answer" hidden aria-live="polite"></div>
+ </section>
+ <section id="signals">
+  <div class="row"><h2 id="signalTitle">Cue timeline</h2><small>−1 s to kill · 125 ms each</small></div>
+  <div id="bins" role="group" aria-label="Inspect a cue interval"></div>
+  <p id="sample" class="note"></p>
+ </section>
+ <section id="value">
+  <h2>T round win estimates</h2>
+  <div id="chance"></div>
+  <p class="note">The first model uses the current state. The second assumes no qualifying next kill within two seconds. The full forecast weights possible victims and no kill using projected movement and replay cues.</p>
+  <div id="objective" hidden>
+    <div class="row"><h2>At the plant site</h2><strong id="plantTime"></strong></div>
+    <p id="kits"></p><p id="adjust" class="note"></p>
+  </div>
+ </section>
+ </div>
+</div>
+<footer>
+ <p id="rates"></p>
+ <details><summary>How this replay is scored</summary>
+  <p>Each alert starts at a unique opposing kill in a sampled window. Other players may already be out. The next death must be another unique opposing kill 64–128 ticks later. The opening hit of that exchange may come sooner. Ties, invalid kills and no qualifying event count as misses.</p>
+  <p>The offline budget is 100 rounds per development pool. A single cutoff on held scores selects the first crossing in each round. The Inferno opener is a hand-picked example. All 200 alerts are available, including misses. Probabilities are estimates and can be overconfident.</p>
+ <p>The map shows survivors from above. The solid ring marks your camera and the dotted ring marks the opponent used for projection. Forecasts and path tests stay fixed at the kill while you scrub the trace. The timeline counts shots by the selected player, opponents with steps in range and opponents potentially in view at each sample. Sight uses rays, field of view, smoke and estimated flash effects. These estimates cannot establish what a player heard or saw.</p>
+  <p>Projection tests use the previous quarter-second of horizontal movement and stop at obstacles. An opening means at least one head or torso ray clears in either direction for a previously blocked pair. Future aim, utility and turns are unknown. Reversed motion is a comparison. Round estimates use separate models and cannot show the causal effect of a play.</p>
+  <p>These spectator views include hidden opponents. Use ← and → to change alerts and R to reveal or hide the outcome.</p>
+ </details>
+</footer>
+</main>
+<script type="application/json" id="data">__DECK__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("data").textContent);
+const put=(id,s)=>{el(id).textContent=s};
+const pct=p=>(100*p).toFixed(1)+"%";
+const offset=t=>(t<0?"−":"+")+(Math.abs(t)/64).toFixed(2)+" s";
+const label=i=>(i<5?"T":"CT")+(i%5+1);
+const city=m=>m==="dust2"?"Dust II":m[0].toUpperCase()+m.slice(1);
+const node=(type,s)=>{const n=document.createElement(type);n.textContent=s;return n};
+const names=ids=>ids.map(label).join(", ");
+const unique=ar=>Array.from(new Set(ar.flat()));
+let deck=data.maps,index=deck.cards.findIndex(x=>x.id===11428),camera=0,rival=0,shown=false;
+const card=()=>deck.cards[index];
+const color=i=>i<5?"#ffc27b":"#8fceff";
+
+function plot(c,t){
+  const svg=el("chart"),small=svg.clientWidth<420;
+  const width=small?360:560,height=small?244:280;
+  svg.setAttribute("viewBox","0 0 "+width+" "+height);
+  svg.replaceChildren();
+  function draw(tag,props,text){
+    const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const [k,v] of Object.entries(props))e.setAttribute(k,v);
+    if(text!==undefined)e.textContent=text;
+    svg.append(e);
+    return e;
+  }
+  const ids=[camera,rival,...c.players.map((_,i)=>i).filter(i=>i!==camera&&i!==rival&&c.players[i])];
+  const points=c.players.filter(Boolean).flatMap(p=>p.path).concat([c.fallen]);
+  const bounds=[0,1].map(k=>[Math.min(...points.map(p=>p[k])),Math.max(...points.map(p=>p[k]))]);
+  const scale=Math.min((width-88)/Math.max(220,bounds[0][1]-bounds[0][0]),(height-78)/Math.max(160,bounds[1][1]-bounds[1][0]));
+  const xy=p=>[width/2+scale*(p[0]-(bounds[0][0]+bounds[0][1])/2),height/2-scale*(p[1]-(bounds[1][0]+bounds[1][1])/2)];
+  for(let x=20;x<width;x+=24)draw("path",{d:"M"+x+" 0v"+height,stroke:"#182734"});
+  for(let y=20;y<height;y+=24)draw("path",{d:"M0 "+y+"h"+width,stroke:"#182734"});
+  const loc=i=>xy(c.players[i].path[t]);
+  const [fx,fy]=xy(c.fallen);
+  if(t===8){
+    draw("path",{d:"M-5 -5L5 5M5 -5L-5 5",transform:"translate("+fx+" "+fy+")",stroke:"#e8a4a4","stroke-width":2.5});
+    draw("text",{x:fx,y:fy+19,"text-anchor":"middle",fill:"#f4b4b4","font-size":12},label(c.opening[1]));
+  }
+  for(const i of [...ids].reverse()){
+    const [x,y]=loc(i),p=c.players[i],active=i===camera;
+    const yaw=-p.path[t][3],rot="translate("+x+" "+y+") rotate("+yaw+")";
+    const track=p.path.slice(0,t+1).map(v=>xy(v).join(",")).join(" ");
+    draw("polyline",{points:track,fill:"none",stroke:color(i),"stroke-width":active?3.5:2,
+      opacity:active?.96:.62,"stroke-linejoin":"round","stroke-linecap":"round"});
+    if(active){
+      draw("path",{d:"M0 0L57 -22Q66 0 57 22Z",transform:rot,fill:color(i),opacity:.085});
+      for(const v of p.path.slice(0,t)){
+        const [u,w]=xy(v);
+        draw("circle",{cx:u,cy:w,r:2,fill:color(i)});
+      }
+    }
+    draw("path",{d:"M0 0H23",transform:rot,stroke:color(i),"stroke-width":1.8});
+    draw("path",{d:"M26 0L18 -4L18 4Z",transform:rot,fill:color(i)});
+    if(active||i===rival)draw("circle",{cx:x,cy:y,r:12,stroke:active?"#9df3cc":color(i),
+      "stroke-dasharray":active?"none":"3 3","stroke-width":1.7,fill:"none"});
+    draw("circle",{cx:x,cy:y,r:active?7:5.5,fill:color(i),stroke:"#0c141d","stroke-width":1.7});
+  }
+  const occupied=t===8?[[fx,fy+10]]:[];
+  for(const i of ids){
+    const [x,y]=loc(i);
+    let point;
+    for(let radius=26;radius<=204&&!point;radius+=13){
+      for(let k=0;k<16;k++){
+        const xx=x+radius*Math.sin(k*Math.PI/8), yy=y-radius*Math.cos(k*Math.PI/8);
+        if(xx<23||xx>width-23||yy<14||yy>height-14)continue;
+        if(occupied.some(([u,v])=>Math.abs(u-xx)<46&&Math.abs(v-yy)<23))continue;
+        if(ids.some(j=>{const [u,v]=loc(j);return Math.abs(u-xx)<29&&Math.abs(v-yy)<19}))continue;
+        point=[xx,yy];break;
+      }
+    }
+    const [u,v]=point||[x,y-20];occupied.push([u,v]);
+    draw("line",{x1:x,y1:y,x2:u,y2:v,stroke:color(i),opacity:.42,"stroke-dasharray":"2 3"});
+    const active=i===camera;
+    draw("rect",{x:u-20,y:v-10,width:40,height:20,rx:5,fill:active?"#9df3cc":"#192939"});
+    draw("text",{x:u,y:v+5,fill:active?"#0d251e":color(i),"font-size":14,"font-weight":650,
+      "text-anchor":"middle"},label(i));
+  }
+}
+
+function interval(p,j){
+  const steps=p.steps?p.steps[j]:null,seen=p.view[j+1];
+  return [
+    p.shots[j]+" shot"+(p.shots[j]===1?"":"s"),
+    !steps?"Steps unavailable":steps.length?"Steps from "+names(steps):"No steps in range logged",
+    seen.length?"Potential sight of "+names(seen):"No sampled view"
+  ].join(" · ");
+}
+
+function signals(){
+  const p=card().players[camera];
+  put("signalTitle",label(camera)+" · Cue timeline");
+  const bins=el("bins"),legend=node("div","");
+  for(const title of ["Shots","Steps","Sight"])legend.append(node("span",title));
+  bins.replaceChildren(legend);
+  p.shots.forEach((n,j)=>{
+    const b=node("button","");
+    const counts=[n,p.steps?p.steps[j].length:null,p.view[j+1].length];
+    counts.forEach((count,k)=>{
+      const item=node("i",count===null?"?":count||"·");
+      if(count)item.className=["fire","step","view"][k];
+      b.append(item);
+    });
+    b.title=(j-7)*125+" ms · "+interval(p,j);
+    b.setAttribute("aria-label",b.title);
+    b.onclick=()=>{el("time").value=String(j+1);inspect()};
+    bins.append(b);
+  });
+}
+
+function inspect(){
+  const c=card(),p=c.players[camera],t=Number(el("time").value),pos=p.path[t];
+  plot(c,t);
+  put("offset",t===8?"Kill tick":"−"+((8-t)/8).toFixed(3).replace(/0+$/,"")+" s");
+  put("viewname",label(camera)+" · "+(t===8?"Last second":t?"Trace so far":"Start of trace"));
+  put("state",pos[4]+" HP"+(pos[6]?" · Reloading":pos[5]>0?" · "+pos[5]+" in clip":""));
+  const shots=p.shots.slice(0,t).reduce((a,b)=>a+b,0);
+  const moved=p.path.slice(1,t+1).reduce((sum,v,k)=>sum+Math.hypot(v[0]-p.path[k][0],v[1]-p.path[k][1]),0);
+  const rotation=Math.abs((pos[3]-p.path[0][3]+540)%360-180);
+  put("activity",t?Math.round(moved)+" units moved · "+rotation+"° net turn · "+shots+" shot"+(shots===1?"":"s")+
+    " · "+(p.path[0][4]-pos[4])+" HP lost":"Move the slider to inspect the next sample.");
+  const seen=unique(p.view.slice(0,t+1)),steps=p.steps?unique(p.steps.slice(0,t)):[],smoke=unique(p.smoke.slice(0,t+1));
+  const cues=[seen.length?"Potential sight of "+names(seen):"No sampled enemy view"];
+  if(!p.steps)cues.push("Step stream unavailable");
+  else if(t)cues.push(steps.length?"Steps in range from "+names(steps):"No steps in range logged");
+  if(smoke.length)cues.push("Smoke on trace to "+names(smoke));
+  if(p.flash.slice(0,t+1).some(Boolean))cues.push("Flash estimated");
+  put("cues",cues.join(". ")+".");
+  [...el("bins").children].slice(1).forEach((b,j)=>b.setAttribute("aria-pressed",String(j===t-1)));
+  put("sample",t?interval(p,t-1):"Pick a column to inspect that interval.");
+}
+
+function project(){
+  const c=card(),a=label(camera),b=label(rival),open=c.clear[camera][rival];
+  const [forward,back]=c.lanes[camera][rival];
+  const when=["0.25 s","0.5 s","1 s"];
+  const start=forward.findIndex(v=>v>0);
+  const motion=[a+" alone",b+" alone","both players"];
+  const options=start<0?[]:motion.filter((_,i)=>forward[start]&(1<<i));
+  put("laneTitle",a+" · Projected openings");
+  let text;
+  if(open)text="A ray is already clear between "+a+" and "+b+". Only blocked pairs enter this test.";
+  else if(start<0)text="The rays between "+a+" and "+b+" are blocked. None of the three movement tests opens a line in the sampled second.";
+  else text="Blocked now. The first clear ray appears at +"+when[start]+" with "+options.join(" or ")+" moving.";
+  put("explain",text);
+  el("rays").replaceChildren();
+  [a+" only",b+" only","Both"].forEach((title,i)=>{
+    const tr=node("tr",""),th=node("th",title);th.scope="row";tr.append(th);
+    forward.forEach(v=>{
+      const yes=!open&&Boolean(v&(1<<i));
+      const td=node("td",open?"n/a":yes?"Open":"—");
+      if(yes)td.className="open";
+      if(!yes&&!open)td.setAttribute("aria-label","Blocked");
+      tr.append(td);
+    });
+    el("rays").append(tr);
+  });
+  const reverse=back.findIndex(v=>v>0);
+  put("check",open?"A clear ray alone cannot establish what either player sees.":
+    reverse<0?"Reversing movement leaves every sampled ray blocked.":"Reversing movement first opens a line at +"+when[reverse]+".");
+}
+
+function reveal(visible){
+  shown=visible;
+  const box=el("answer");box.hidden=!shown;box.replaceChildren();
+  put("reveal",shown?"Hide result":"Reveal play");
+  el("reveal").setAttribute("aria-expanded",String(shown));
+  if(!shown)return;
+  const c=card(),v=deck.answers[index];
+  function verdict(i){
+    return v.lag===null?"No qualifying next kill":v.lag<64?"Too early":v.actor===i?"Correct camera":"Different killer";
+  }
+  box.append(node("strong",verdict(camera)+(v.lag!==null?" · "+offset(v.lag):"")));
+  if(v.lag===null){
+    box.append(node("p","No unique qualifying second kill followed within two seconds."));
+  }else{
+    const role=["","Same killer","Teammate follow-up","Trade","Return kill elsewhere"][v.role];
+    box.append(node("p",label(v.actor)+" killed "+label(v.target)+" · "+role+" · Tick "+(c.tick+v.lag)+"."));
+    if(v.lag<64)box.append(node("p","This kill falls before the one-second lead window."));
+    const gun=v.gun===null?"No firearm damage was recorded for this pair in the window.":
+      "First recorded firearm damage for this pair in the window "+(v.gun===0?"at the cutoff":offset(v.gun))+".";
+    box.append(node("p",gun));
+  }
+  box.append(node("p","Model pick "+label(c.pick)+" · "+verdict(c.pick)+" · "+v.won+" won the round."));
+}
+
+function select(i){
+  camera=i;
+  const c=card();
+  reveal(false);
+  put("choice","Follow "+label(i));
+  put("tip",pct(c.score[i]));
+  [...el("slots").children].forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));
+  const opponents=c.players.map((_,j)=>j).filter(j=>c.players[j]&&(j<5)!==(i<5));
+  // Order only by projected openings, then by the held next-killer score.
+  const count=j=>c.lanes[i][j][0].filter(Boolean).length;
+  opponents.sort((a,b)=>count(b)-count(a)||c.score[b]-c.score[a]||a-b);
+  rival=opponents[0];el("target").replaceChildren();
+  for(const j of opponents)el("target").append(new Option("vs "+label(j),j));
+  signals();inspect();project();
+}
+
+function render(){
+  const c=card(),[attacker,victim]=c.opening;
+  const nT=c.players.slice(0,5).filter(Boolean).length,nCT=c.players.slice(5).filter(Boolean).length;
+  el("jump").value=String(index);
+  el("prev").disabled=index===0;el("next").disabled=index===deck.cards.length-1;
+  put("scene",city(c.map)+" · Round "+c.round+"  /  "+c.teams);
+  put("event",label(attacker)+" killed "+label(victim)+"  ·  "+nT+" T vs "+nCT+" CT"+(c.planted?"  ·  Bomb planted":""));
+  put("timecode",c.clock.toFixed(2)+" s · Tick "+c.tick);
+  put("suggest","Model pick · "+label(c.pick));
+  el("slots").replaceChildren();
+  c.players.forEach((p,i)=>{
+    const b=node("button","");b.className=i<5?"t":"ct";b.disabled=!p;
+    b.append(node("b",label(i)),node("span",p?p.path[8][4]+" HP":victim===i?"just fell":"out"),node("i",p?pct(c.score[i]):"—"));
+    b.style.setProperty("--width",pct(c.score[i]));
+    if(p)b.onclick=()=>select(i);
+    el("slots").append(b);
+  });
+  const u=c.bomb;
+  el("objective").hidden=!u;
+  put("plantTime",u?u.age.toFixed(2)+" s since plant":"");
+  put("kits",u?(u.kit.length?"Kit held by "+names(u.kit):"No surviving kit holder")+
+    (u.active.length?" · Defusing now · "+names(u.active):" · No active defuse"):"");
+  put("adjust",u?"Separate round model with the same predicted fights. T win probability is "+
+    pct(u.probs[0])+" with roster and phase, "+pct(u.probs[1])+" when it also uses plant age, kit and defuse status.":"");
+  el("chance").replaceChildren();
+  ["Current state","No next kill","Full forecast"].forEach((title,i)=>{
+    const z=node("div",""),bar=node("i","");bar.style.setProperty("--width",pct(c.win[i]));
+    z.append(node("span",title),node("strong",pct(c.win[i])),bar);
+    el("chance").append(z);
+  });
+  el("time").value="8";
+  select(c.pick);
+}
+
+function loadDeck(){
+  const [hit,wrong,early,none]=deck.tally;
+  put("score",hit+" of 100 correct with 1–2 s lead");
+  put("rates","Model results over 100 alerts · "+hit+" correct · "+wrong+" different killer · "+early+" too early · "+none+" no qualifying next kill.");
+  el("jump").replaceChildren();
+  deck.cards.forEach((c,j)=>{
+    const option=new Option((j+1)+" / 100",j);
+    option.title=city(c.map)+" · Round "+c.round+" · "+c.teams;el("jump").append(option);
+  });
+  render();
+}
+
+el("pool").onchange=()=>{deck=data[el("pool").value];index=0;loadDeck()};
+el("jump").onchange=()=>{index=Number(el("jump").value);render()};
+el("prev").onclick=()=>{if(index>0){index--;render()}};
+el("next").onclick=()=>{if(index<deck.cards.length-1){index++;render()}};
+el("time").oninput=inspect;
+el("target").onchange=()=>{rival=Number(el("target").value);inspect();project()};
+el("suggest").onclick=()=>select(card().pick);
+el("reveal").onclick=()=>{
+  reveal(!shown);
+  if(shown)el("answer").scrollIntoView({block:"nearest"});
+};
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||["SELECT","INPUT"].includes(e.target.tagName))return;
+  if(e.key==="ArrowLeft")el("prev").click();
+  if(e.key==="ArrowRight")el("next").click();
+  if(e.key.toLowerCase()==="r")el("reveal").click();
+});
+window.addEventListener("resize",()=>plot(card(),Number(el("time").value)));
+el("pool").value="maps";loadDeck();
+</script>
+</body>
+</html>

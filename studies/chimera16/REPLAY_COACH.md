@@ -811,3 +811,11 @@ Use these as spectator replay bookmarks. For a successful cut, rewind and check 
 **G2–MOUZ, Inferno round 16, tick 155734.** CT3 kills T4, leaving T5 at 84 HP against two CTs. The static rays between T5 and CT3 are blocked. T5 moved about 32 units in the preceding quarter-second. Extending that motion alone opens a line at one second. The held-map camera gives T5 a 22% chance of the next kill in the one-to-two-second window. The first recorded firearm damage between them comes 1.56 seconds later. T5 trades CT3 at 1.86 seconds. The fuller round model gives T a 51% chance here, versus 45% if both teams were equally likely to lose the next player. These are estimates at the cut.
 
 A spectator can say “T5 was already moving before T4 fell. The trade came just under two seconds later.” For player review ask “What were you checking as you moved, and what changed when the kill appeared?” Keep enemy locations, potential sight lines and inferred audio out of the prompt.
+
+### Corner watch
+
+Open outputs/chimera16/dueldesk_local/corner.html after running cornerdesk16.py. The two sets of 100 spectator decisions include all the misses. The opening example is selected for illustration. Pick a surviving player and an opponent, scrub the preceding second, then compare stationary and moving projections. Select a 125 ms column to see the selected player's shots, possible sight and opposing steps in range. Reveal the recorded outcome with R.
+
+In the Inferno example above, the bomb has been planted for 23.05 seconds. CT2 carries the remaining kit and nobody is defusing. The separate compact round model moves from 46.4% to 47.3% for T when given those objective features. The 51% figure in the main panel uses a different roster model. The difference between models does not measure the value of the trade.
+
+[Testing the new clock for each pair](development/gapracecam.csv) produced 15 correct held-map calls at a budget of 100. The model forecast 24.4% on average. Eleven hits offered at least one second before that pair's first recorded firearm damage in the sampled window. Keep the previous camera choices for the exercise. For a private review, hide the spectator panel and ask “How much time did you think was left, and what information made you move?” Leave opponent inventory and hidden positions out of the prompt.
