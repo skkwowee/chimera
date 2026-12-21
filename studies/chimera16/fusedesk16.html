@@ -8,6 +8,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0b141a;--panel:#12212b;--elev:#192e3b;--ink:#f0f6fa;--text:#b0c4cf;--faded:#93a9b7;--line:#2a424f;--mint:#97ead0;--t:#ffc079;--ct:#86cbff;--coral:#ffab97;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
 *{box-sizing:border-box}
+:root{--exit:#d7bfff}
 [hidden]{display:none!important}
 body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 main{max-width:1250px;margin:auto;padding:20px 26px 40px}
@@ -27,6 +28,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 button[aria-pressed=true]{border-color:var(--mint);background:#1a3b3b;color:var(--mint)}
 .compact button,.compact select{font-size:.85rem;min-height:34px;padding:6px 10px}
 #featured{justify-content:flex-end}
+#dust18,#dust22{border-color:#695b83}
+#dust18[aria-pressed=true],#dust22[aria-pressed=true]{background:#342e49;color:var(--exit);border-color:var(--exit)}
 #featured .mini{width:100%;text-align:right}
 nav{padding:14px 0}
 #search{gap:5px;flex-wrap:nowrap}
@@ -108,6 +111,30 @@ button.actor.divider{margin-top:5px}
 #chapters .crossing{color:var(--mint);border-color:#5c978b}
 #chapters .crossing[aria-pressed=true]{background:var(--mint);color:#14242b}
 #chapters .crossing[aria-pressed=true] span{color:#14242b}
+#chapters .withdrawing,#jumpExit{color:var(--exit);background:#2a263a;border-color:#745c90}
+#chapters .withdrawing[aria-pressed=true],#jumpExit[aria-pressed=true]{color:#241b35;background:var(--exit);border-color:var(--exit)}
+#chapters .withdrawing[aria-pressed=true] span{color:#241b35}
+#chapters .pending{min-width:134px}
+#exitReview{margin-top:11px;padding:10px 12px;border:1px solid #62557e;border-radius:9px;background:#171e2b}
+#exitReview h3{color:var(--exit);font-size:.98rem}
+#exitReview .row{gap:5px}
+#exitReview p{font-size:.83rem;line-height:1.45}
+#exitBasis{margin:3px 0 8px}
+#exitNotes{margin-top:7px;justify-content:flex-start;gap:6px}
+#exitDetail{flex:1 1 155px}
+#exitShot{color:#ffe992;background:#343127;border-color:#82754d;font-size:.8rem}
+#exitShot:hover,#exitShot[aria-pressed=true]{border-color:#ffe992}
+#exitStep{color:var(--exit);background:#2a263a;border-color:#745c90;font-size:.8rem}
+#exitStep:hover,#jumpExit:hover,#chapters .withdrawing:hover{border-color:var(--exit)}
+#exitRows{display:grid;gap:3px}
+.exitRow{display:grid;grid-template-columns:.7fr 1fr 1.3fr 1.1fr 1fr;align-items:center;gap:6px;padding:4px 9px;text-align:right;font-size:.86rem}
+.exitRow span:first-child{text-align:left}
+#exitHeader{font-size:.78rem;color:var(--text)}
+button.exitRow{width:100%;background:#222c40;border-color:transparent;min-height:34px}
+button.exitRow:hover,button.exitRow[aria-pressed=true]{border-color:var(--exit);background:#2b3045;color:var(--ink)}
+button.exitRow span:first-child{font-weight:650;color:var(--ct)}
+button.exitRow span:nth-child(2){color:var(--exit)}
+#jumpExit{font:600 .77rem var(--mono);padding:5px 7px;min-height:29px}
 #observations{min-width:0;background:#0c1a23;border:1px solid #355569;border-radius:9px;padding:11px 12px}
 #observations[data-state="call"]{border-color:var(--mint)}
 #obsTop{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:30px}
@@ -140,6 +167,10 @@ button.actor.divider{margin-top:5px}
 #newAudit{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 #newReviewNote{font-size:.88rem;line-height:1.55;margin-top:6px}
 #newReviewNote strong{color:var(--ink);font-weight:620}
+#exitAudit{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+#exitAudit h2{color:var(--exit)}
+#exitAudit p{font-size:.88rem;line-height:1.55;margin-top:6px}
+#exitAudit strong{color:var(--ink);font-weight:620}
 #audit{margin-top:14px}
 #audit h2{font-size:1rem}
 #stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start;padding:13px 0;margin:12px 0;border-block:1px solid var(--line)}
@@ -149,6 +180,10 @@ button.actor.divider{margin-top:5px}
 #method{margin:13px 2px}
 summary{cursor:pointer}
 details p{margin-top:6px}
+@media(max-width:1080px){
+#featured{display:grid;grid-template-columns:repeat(3,1fr)}
+#featured .mini{display:none}
+}
 @media(max-width:1000px){
 main{padding:16px}
 .box{padding:14px}
@@ -171,6 +206,7 @@ main{padding:14px 12px;max-width:680px}
 #featured{max-width:none}
 #observations{margin-top:10px}
 #obsStrip button{min-height:57px}
+#featured{width:100%}
 #filters{width:100%}
 #filters select{flex:1}
 #search{flex:1}
@@ -202,9 +238,14 @@ nav{gap:6px}
 #zoom button{font-size:.77rem;padding:4px 7px}
 #counter{font-size:11px}
 #controls button,#speed{padding:5px 8px}
-#featured{justify-content:flex-start}
-#featured{display:grid;grid-template-columns:1fr 1fr;width:100%}
+#featured{justify-content:flex-start;grid-template-columns:1fr 1fr}
 #featured button{min-width:0;padding:6px 4px}
+#exitReview{padding:9px}
+#exitReview h3{font-size:.9rem}
+#exitReview p,#exitStep{font-size:.78rem}
+#exitStep{padding:5px 7px}
+.exitRow{font-size:.79rem;padding:4px;gap:3px}
+#exitHeader{font-size:.7rem}
 #filters #pool{flex:1 1 42%}
 #filters #mode{flex:1 1 51%}
 #filters #limit{flex:1 1 100%}
@@ -226,6 +267,11 @@ nav{gap:6px}
 #obsReadout{gap:7px}
 #obsDetail,#obsRoster{font-size:.75rem}
 #jumpCall{font-size:.69rem}
+#jumpExit{font-size:.69rem}
+#exitReview h3{font-size:.84rem}
+#exitReview .exitRow{font-size:.73rem}
+#exitHeader{font-size:.65rem!important}
+#exitStep{font-size:.72rem}
 #updateChance{font-size:1.68rem;min-width:82px}
 }
 </style>
@@ -237,12 +283,18 @@ nav{gap:6px}
 <div class="group compact" id="featured"><div class="mini">Featured plants</div>
 <button id="overpass">Overpass · R20</button><button id="inferno">Inferno · R25</button>
 <button id="mirage">Mirage · R30</button><button id="nuke">Nuke · R12</button>
+<button id="dust18">Dust2 · R18</button><button id="dust22">Dust2 · R22</button>
 </div>
 </header>
 <nav aria-label="Plant selection">
 <div class="group" id="filters">
 <select id="pool" aria-label="Development set"><option value="maps">Held maps · 365</option><option value="extra">Extra series · 532</option></select>
-<select id="mode" aria-label="Replay selection"><option value="all">All plants</option><option value="calls">Plant calls</option><option value="miss">Plant misses · open</option><option value="new">New calls · open</option><option value="newmiss">New misses · open</option></select>
+<select id="mode" aria-label="Replay selection">
+<option value="all">All plants</option><option value="calls">Plant calls</option>
+<option value="miss">Plant misses · open</option><option value="new">New calls · open</option>
+<option value="newmiss">New misses · open</option><option value="exit">CT exits · open</option>
+<option value="multi">2+ CT exits · open</option><option value="solo">1 CT exits · open</option>
+</select>
 <select id="limit" aria-label="CT win call threshold"><option value="50">Calls ≥50%</option><option value="65" selected>Calls ≥65%</option><option value="80">Calls ≥80%</option></select>
 </div>
 <form id="search" class="group"><input id="tick" type="search" inputmode="numeric" required pattern="[0-9]+" maxlength="10" aria-label="Demo tick in either sample" placeholder="Demo tick"><button type="submit">Find tick</button></form>
@@ -271,6 +323,13 @@ nav{gap:6px}
 </div>
 <div id="seek"><input type="range" min="0" step="1" id="time" aria-label="Postplant replay time"><div id="ticks"></div></div>
 <div id="now" aria-live="off"></div>
+<section id="exitReview" hidden aria-labelledby="exitTitle">
+<div class="row compact"><h3 id="exitTitle"></h3><button id="exitStep"></button></div>
+<p id="exitBasis"></p>
+<div id="exitHeader" class="exitRow"><span>CT</span><span>Farther</span><span id="exitPrice"></span><span>End</span><span>Next</span></div>
+<div id="exitRows"></div>
+<div class="row compact" id="exitNotes"><button id="exitShot" hidden></button><p id="exitDetail"></p></div>
+</section>
 <div id="chapterTitle" class="mini">Jump to an event</div><div id="chapters"></div>
 </div>
 <div id="focus"></div>
@@ -282,7 +341,7 @@ nav{gap:6px}
 <p id="signal"></p>
 <button id="reveal" aria-expanded="false" aria-controls="answer">Reveal &amp; replay <kbd>R</kbd></button>
 <div id="observations" hidden data-state="closed" aria-label="Timed CT win estimates">
-<div id="obsTop"><span class="mini">CT win updates</span><button id="jumpCall" hidden></button></div>
+<div id="obsTop"><span class="mini">CT win updates</span><button id="jumpCall" hidden></button><button id="jumpExit" hidden></button></div>
 <div id="obsReadout"><strong id="updateChance"></strong><div id="obsDetail"><div id="obsTime"></div><div id="obsDelta"></div></div></div>
 <div id="obsStrip" aria-label="Jump to a forecast time"></div>
 <p id="obsRoster"></p>
@@ -300,11 +359,19 @@ nav{gap:6px}
 <div class="row compact"><h2 id="newTitle"></h2><div class="group"><button id="shownew">Open new calls</button><button id="shownewmiss">Review new misses</button></div></div>
 <p id="newReviewNote"></p>
 </div>
+<div id="exitAudit">
+<div class="row compact"><h2>CT withdrawals with unchanged health</h2>
+<div class="group"><button id="showexits">Open exits</button><button id="showmulti">2+ CTs</button><button id="showsolo">Last CT</button></div>
+</div>
+<p id="exitReviewNote"></p>
+</div>
 </section>
 <footer id="method"><details><summary>Reading the replay</summary>
 <p>These development replays are for spectators. Keep opponent positions and forecast probabilities out of player advice. The first frame is the recorded plant tick. The opening CT win probability averages two models accounting for predicted casualties over the next five seconds. It stays visible for comparison.</p>
 <p>After reveal, select a time in CT win updates. The estimates at 3, 5, 10, 15, 20, 25 and 30 seconds average two forecasts built from that observation and predicted casualties over the next three seconds. Both sides must still have a player alive. Between observations the display dates the last reading. It clears after a death, damage or change of defuse status. Rewinding hides later readings. Dots mark times ahead and a dash means no available estimate.</p>
 <p>A new call starts below the selected threshold at plant and first reaches it on an update before any CT has begun defusing. Changes in living players and health compare each observation with the plant. The estimates come from separate models, so a shift in odds does not measure the effect of any single play.</p>
+<p>A withdrawal marks the first scheduled update when every living CT is over 200 units farther from the plant marker than at plant and no player has lost HP. We compare straight-line distances in three dimensions. Lavender trails trace CT movement from plant up to the alert. Moving away gives no direct evidence of intent. If a defender fires later, the amber button replays the first such shot and selects the shooter.</p>
+<p>Gear is the demo’s equipment value at that alert. End shows who lived to round end. Select Next opening after the round ends to inspect the same CTs at the next round’s start event, before the buy period ends. Values above $2,000 are highlighted. They cannot identify which items a player kept or acquired. The map stays on the last recorded frame of the original round.</p>
 <p>The diamond marks the planter’s position. The background approximates walkable areas on a coarse navigation grid. Fainter areas differ in elevation. Floors overlap in this overhead view. A straight line cannot establish what a player saw.</p>
 <p>Positions and facing interpolate between eight samples per second, with extra samples at health changes, defuse changes and gunfire. Death and defuse times follow the 64-tick replay. A defuse start is the first live defusing flag. Isolated missing snapshots use the previous pose. Trails show the last second. Dashed lines connect displaced labels to crowded players. The dotted line runs from the selected player to the plant marker.</p>
 <p>Use R to reveal or hide, Space to play or pause, and the arrow keys to change rounds. Search by the plant tick. If a tick occurs in two demos, search again to switch.</p>
@@ -325,7 +392,8 @@ const limit=()=>Number(el("limit").value);
 const mode=()=>el("mode").value;
 const audit=()=>deck.calls[limit()];
 const newReview=()=>mode()==="new"||mode()==="newmiss";
-const openReview=()=>mode()==="miss"||newReview();
+const exitReview=()=>["exit","multi","solo"].includes(mode());
+const openReview=()=>mode()==="miss"||newReview()||exitReview();
 const alarm=a=>a.alarms[limit()];
 const side=k=>k<5?"t":"ct";
 const color=k=>k<5?"#ffc079":"#86cbff";
@@ -333,6 +401,7 @@ const xyzDist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 const mint="#97ead0";
 let deck,list,at=0,card=null,answer=null,tracks,selected,shown=false,site=false;
 let time=0,playing=false,frameID=0,lastClock=0,clock=0,labels=[],floorKey="";
+let openingView=false,exitKey="";
 const ids=()=>card.players.map((p,k)=>p?k:-1).filter(k=>k>=0);
 function stats(){
   const a=audit(),name=el("pool").value==="maps"?"Held maps":"Extra series";
@@ -347,13 +416,20 @@ function stats(){
   el("newTitle").textContent=`First update reaching ${limit()}% before a defuse attempt`;
   el("newReviewNote").innerHTML=`Of ${b.eligible} eligible rounds starting below ${limit()}%, <strong>${b.n} crossed the threshold</strong>. CT won ${b.hits} of these rounds (${pct(b.hits/b.n)}), with ${b.n-b.hits} false alarms. The mean forecast was ${pct(b.chance)}. Median time to the first attempt on hits was ${b.lead.toFixed(2)}s. The roster had changed in ${b.n-b.same} calls and stayed the same in ${b.same}.`;
   press("shownew",mode()==="new");press("shownewmiss",mode()==="newmiss");
+  const x=deck.exits;
+  el("exitReviewNote").innerHTML=`In <strong>${x.n} of ${x.eligible} eligible rounds</strong>, every remaining CT moved over 200 units farther from the plant before any HP changed. ${x.multi} involved multiple CTs. CTs fired again in ${x.fired} rounds, began defusing in ${x.tried} and won ${x.win}. Of ${x.ct} defenders, <strong>${x.alive} survived</strong> and ${x.retained} started the next round with gear worth over $2,000. These development examples cannot establish intent.`;
+  for(const [id,name] of [["showexits","exit"],["showmulti","multi"],["showsolo","solo"]])press(id,mode()===name);
 }
 function selectPool(r,t){
   pause();
   el("note").hidden=true;
   deck=data.decks[el("pool").value];
   list=deck.cards.map((_,i)=>i);
-  if(newReview())list=list.filter(i=>alarm(deck.answers[i])!==undefined);
+  if(exitReview())list=list.filter(i=>{
+    const n=deck.answers[i].exit?.players.length||0;
+    return mode()==="solo"?n===1:mode()==="multi"?n>1:n>0;
+  });
+  else if(newReview())list=list.filter(i=>alarm(deck.answers[i])!==undefined);
   else if(mode()!=="all")list=list.filter(i=>deck.cards[i].p>=limit()/100);
   if(mode()==="miss"||mode()==="newmiss")list=list.filter(i=>!deck.answers[i].win);
   at=Math.max(0,list.findIndex(i=>same(deck.cards[i],r,t)));
@@ -363,7 +439,9 @@ function selectPool(r,t){
     return opt;
   }));
   el("warning").hidden=!openReview()||!list.length;
-  el("warning").textContent=newReview()
+  el("warning").textContent=exitReview()
+    ?"Reviewing CT withdrawals. Playback opens at the first qualifying update. Choose Round end, then Next opening to check the gear."
+    :newReview()
     ?`${mode()==="newmiss"?"False alarms":"New CT calls"} · Results open at the first update reaching ${limit()}% before a defuse attempt.`
     :"Reviewing false alarms at plant. Recorded outcomes and replay timelines are open.";
   el("empty").hidden=!!list.length;
@@ -405,6 +483,7 @@ function render(){
   el("event").textContent=`Round ${card.round} · Plant tick ${card.tick} · ${card.clock.toFixed(2)}s elapsed · ${card.event}`;
   press("overpass",same(card,10760,173950));press("inferno",same(card,21298,256366));
   press("mirage",same(card,10420,222882));press("nuke",same(card,189,100751));
+  press("dust18",same(card,26120,157136));press("dust22",same(card,6308,212127));
   el("chance").textContent=pct(card.p);
   el("model").innerHTML=`Compact <b>${pct(card.lean)}</b><br>Detailed <b>${pct(card.direct)}</b>`;
   el("ctbar").style.width=pct(card.p);
@@ -421,6 +500,7 @@ function render(){
   document.querySelectorAll("button.actor").forEach(b=>b.onclick=()=>focusPlayer(Number(b.dataset.slot)));
   reveal(openReview());
   if(newReview())seek(alarm(answer)*64);
+  if(exitReview())seek(answer.exit.age*64);
   try{history.replaceState(null,"","#"+card.r+"-"+card.tick)}catch{}
 }
 function decode(s){
@@ -477,6 +557,7 @@ function start(){
 function seek(t){
   pause();
   if(!shown)return;
+  openingView=false;
   time=Math.min(answer.end,Math.max(0,Math.round(t)));update();
 }
 function focusPlayer(k){
@@ -484,6 +565,7 @@ function focusPlayer(k){
 }
 const words={start:"starts",stop:"stops",defuse:"defuses",down:"down"};
 function eventName(kind,k){
+  if(kind==="exit")return "CT withdrawal";
   return kind==="plant"?"Plant":kind==="end"?"Round end":kind==="new"?"New ≥"+limit()+"% call":slot(k)+" "+words[kind];
 }
 const smallScreen=matchMedia("(max-width:800px)");
@@ -492,6 +574,9 @@ function positionObservations(){
   if(el("observations").nextElementSibling!==next)next.before(el("observations"));
 }
 function resetObservations(){
+  clearExit();
+  el("jumpExit").hidden=true;el("jumpExit").replaceChildren();el("jumpExit").onclick=null;
+  el("jumpExit").removeAttribute("aria-pressed");
   el("observations").hidden=true;
   el("observations").dataset.state="closed";
   for(const id of ["obsStrip","obsTime","obsDelta","updateChance","obsRoster","jumpCall"])el(id).replaceChildren();
@@ -503,6 +588,11 @@ function loadObservations(){
   positionObservations();
   const a=answer,call=alarm(a);
   el("observations").hidden=false;
+  if(a.exit){
+    el("jumpExit").hidden=false;
+    el("jumpExit").textContent=`CT exit · +${a.exit.age}s`;
+    el("jumpExit").onclick=()=>seek(a.exit.age*64);
+  }
   if(call!==undefined){
     el("jumpCall").hidden=false;
     el("jumpCall").onclick=()=>seek(call*64);
@@ -516,6 +606,60 @@ function loadObservations(){
     b.onclick=()=>seek(age*64);
     el("obsStrip").append(b);
   }
+}
+function clearExit(){
+  openingView=false;exitKey="";
+  el("exitReview").hidden=true;
+  el("exitShot").hidden=true;el("exitShot").replaceChildren();el("exitShot").removeAttribute("aria-pressed");
+  for(const id of ["exitRows","exitPrice","exitTitle","exitStep","exitBasis","exitDetail"])el(id).replaceChildren();
+}
+function showExit(){
+  const x=answer.exit;
+  if(!x)return;
+  const start=x.age*64,ended=time===answer.end;
+  press("jumpExit",time===start);
+  if(time<start){
+    if(exitKey)clearExit();
+    return;
+  }
+  if(!ended)openingView=false;
+  const shot=x.firstShot!==null&&time>=x.firstShot;
+  const key=[start===time,ended,shot,time===x.firstShot,openingView,selected].join("/");
+  if(key===exitKey)return;
+  exitKey=key;
+  el("exitReview").hidden=false;
+  el("exitTitle").textContent=`CT withdrawal · +${x.age}s`;
+  el("exitStep").textContent=openingView?"Hide opening":ended?"Next opening →":"Round end →";
+  el("exitPrice").textContent=`Gear +${x.age}s`;
+  el("exitBasis").textContent=`Tick ${x.tick} · Each CT moved over 200 units farther from the plant. All players’ HP stayed the same.`;
+  el("exitShot").hidden=!shot;
+  el("exitShot").textContent=shot?`${x.shooters.map(slot).join(" + ")} fired · +${sec(x.firstShot)}`:"";
+  press("exitShot",time===x.firstShot);
+  const dollars=n=>"$"+n.toLocaleString("en-US");
+  el("exitRows").replaceChildren(...x.players.map(p=>{
+    const button=document.createElement("button");
+    button.className="exitRow";
+    button.onclick=()=>focusPlayer(p.k);
+    button.setAttribute("aria-pressed",p.k===selected);
+    const status=ended?(p.alive?"Alive":"Down"):"—";
+    const cost=openingView?dollars(p.opening):"—";
+    const emphasis=openingView&&p.opening>2000?"mint":"";
+    button.innerHTML=`<span>${slot(p.k)}</span><span>+${p.gain.toFixed(0)}</span><span>${dollars(p.gear)}</span><span class="${ended?(p.alive?"mint":"coral"):""}">${status}</span><span class="${emphasis}">${cost}</span>`;
+    return button;
+  }));
+  const n=x.players.length;
+  const summary=[];
+  if(openingView){
+    const high=x.players.filter(p=>p.opening>2000).length;
+    summary.push(`Round ${card.round+1} · Opening tick ${x.openingTick}. ${high} of ${n} above $2,000. Map paused at prior round end.`);
+  }else{
+    if(time===start)summary.push("Lavender trails show movement since plant.");
+    if(ended){
+      if(!shot)summary.push("No further CT gunfire.");
+      summary.push(`${x.players.filter(p=>p.alive).length} of ${n} alive at round end.`);
+    }else summary.push("Check survival at round end, then compare next-round gear.");
+  }
+  el("exitDetail").textContent=summary.join(" ");
 }
 function observe(current,aliveT,aliveCT){
   const a=answer,call=alarm(a),reached=call!==undefined&&time>=64*call;
@@ -612,16 +756,36 @@ function reveal(open){
     loadObservations();
     const events=[[0,"plant",-1],...a.events,[a.end,"end",-1]];
     if(alarm(a)!==undefined)events.push([alarm(a)*64,"new",-1]);
+    if(a.exit)events.push([a.exit.age*64,"exit",-1]);
     events.sort((x,y)=>x[0]-y[0]);
     for(const [t,kind,k] of events){
       const button=document.createElement("button");
       button.dataset.t=t;
       if(kind==="new")button.className="crossing";
+      if(kind==="exit")button.className="withdrawing";
       button.style.setProperty("--color",k<0?"#f0f6fa":kind==="down"?color(k):mint);
       button.innerHTML=`<span>+${sec(t)}</span>${eventName(kind,k)}`;
       button.onclick=()=>seek(t);
       el("chapters").append(button);
-      if(k>=0||kind==="new")el("ticks").insertAdjacentHTML("beforeend",`<i style="--pct:${pct(t/a.end)};--color:${kind==="down"?color(k):kind==="new"?"#ffdf84":mint}"></i>`);
+      if(k>=0||kind==="new"||kind==="exit"){
+        const mark=document.createElement("i");
+        mark.style.setProperty("--pct",pct(t/a.end));
+        mark.style.setProperty("--color",kind==="down"?color(k):kind==="new"?"#ffdf84":kind==="exit"?"var(--exit)":mint);
+        el("ticks").append(mark);
+        // In an exit review, conceal individual deaths until playback reaches them.
+        if(a.exit&&kind==="down"){
+          button.className="pending";
+          const label=button.innerHTML;
+          button.expose=reached=>{
+            if(button.reached===reached)return;
+            button.reached=reached;
+            button.innerHTML=reached?label:`<span>+${sec(t)}</span>Event`;
+            button.style.setProperty("--color",reached?color(k):"var(--text)");
+            mark.style.setProperty("--color",reached?color(k):"var(--text)");
+          };
+          button.expose(false);
+        }
+      }
     }
     el("time").max=a.end;
   }
@@ -641,6 +805,7 @@ function update(){
   el("rosterClock").textContent=time?"+"+sec(time):"At plant";
   if(shown){
     observe(current,ts,live.length-ts);
+    showExit();
     el("counter").textContent=`${sec(time)} / ${sec(answer.end)}`;
     el("time").value=time;
     el("time").setAttribute("aria-valuetext",sec(time)+" after plant");
@@ -652,7 +817,11 @@ function update(){
     if(time===answer.end)info.push("Round end");
     if(!time)info.push("Plant complete");
     el("now").textContent=`Tick ${card.tick+time}${info.length?" · "+info.join(" · "):""}`;
-    el("chapters").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.t)===time));
+    el("chapters").querySelectorAll("button").forEach(b=>{
+      const at=Number(b.dataset.t);
+      b.setAttribute("aria-pressed",at===time);
+      if(b.expose)b.expose(at<=time);
+    });
   }
   for(const k of actors){
     const btn=el("player"+k),a=current[k];
@@ -661,9 +830,11 @@ function update(){
     btn.querySelector(".hp").textContent=a.hp===0?"Down":a.active?"Defuse":a.hp+" HP";
   }
   const p=card.players[selected],a=current[selected],m=card.marker;
-  const unit=Math.round(xyzDist(a.xyz,m));
+  const exit=answer?.exit;
+  const record=exit&&time===64*exit.age?exit.players.find(v=>v.k===selected):null;
+  const unit=record?record.distance:Math.round(xyzDist(a.xyz,m));
   const old=Math.round(xyzDist(p.xyz,m));
-  const change=old-unit;
+  const change=record?-record.gain:old-unit;
   const height=Math.round(a.xyz[2]-m[2]);
   const line=a.hp?`${unit} units to plant · ΔZ ${height>0?"+":""}${height}`:`Down at +${sec(answer.down[selected])} · Last live pose`;
   const direct=change?`${Math.abs(change)} units ${change>0?"closer to":"farther from"} the plant`:"No change in direct distance";
@@ -737,6 +908,17 @@ function draw(current,live,down){
   const marker=proj(m);
   const visible=live.filter(k=>on(proj(current[k].xyz)));
   text(site?visible.length+" / "+live.length+" in view":"+Y ↑",w-12,h-16,"#b1cbdc",11,"right");
+  if(shown&&answer.exit&&time===answer.exit.age*64){
+    for(const {k} of answer.exit.players){
+      let from=proj(card.players[k].xyz);
+      circle(from,4,"#d7bfff",1.5,"#332647");
+      for(let t=8;t<=time;t+=8){
+        const to=proj(sample(k,t).xyz);
+        line(from,to,"#d7bfffbb",k===selected?2.8:1.7);
+        from=to;
+      }
+    }
+  }
   for(const k of visible){
     const p=current[k],point=proj(p.xyz);
     if(k===selected)line(point,marker,color(k)+"8c",1.2,[4,5]);
@@ -801,6 +983,8 @@ el("overpass").onclick=()=>feature("maps",10760,173950);
 el("inferno").onclick=()=>feature("extra",21298,256366);
 el("mirage").onclick=()=>feature("maps",10420,222882);
 el("nuke").onclick=()=>feature("maps",189,100751);
+el("dust18").onclick=()=>feature("extra",26120,157136);
+el("dust22").onclick=()=>feature("maps",6308,212127);
 el("limit").onchange=()=>selectPool(card?.r,card?.tick);
 el("pool").onchange=()=>selectPool();
 el("mode").onchange=()=>selectPool();
@@ -808,6 +992,19 @@ el("showcalls").onclick=()=>switchTo("calls");
 el("showmiss").onclick=()=>switchTo("miss");
 el("shownew").onclick=()=>switchTo("new");
 el("shownewmiss").onclick=()=>switchTo("newmiss");
+el("showexits").onclick=()=>switchTo("exit");
+el("showmulti").onclick=()=>switchTo("multi");
+el("showsolo").onclick=()=>switchTo("solo");
+el("exitStep").onclick=()=>{
+  if(!shown||!answer.exit||time<answer.exit.age*64)return;
+  if(time!==answer.end)seek(answer.end);
+  else{openingView=!openingView;showExit()}
+};
+el("exitShot").onclick=()=>{
+  const x=answer?.exit;
+  if(!shown||!x||x.firstShot===null||time<x.firstShot)return;
+  selected=x.shooters[0];seek(x.firstShot);
+};
 el("reset").onclick=()=>switchTo("all");
 el("site").onclick=()=>{site=true;update()};
 el("all").onclick=()=>{site=false;update()};

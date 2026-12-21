@@ -888,3 +888,12 @@ Keep these odds in spectator review. For a player, start with their own view, te
 In **PARIVISION–MOUZ, Dust2 round 18**, find plant tick 157136 and advance ten seconds. Both remaining defenders had moved over 200 units farther from the planted position with no HP change. CTs fired again, neither started defusing, and both survived. The next round began with both above 2,000 in equipment value.
 
 An accurate spectator line at the ten-second mark is “Both defenders have pulled away from the site. Watch whether they protect their guns or turn back.” Hold off on declaring a save until their later movements confirm it. In a team review, check the remaining time, kits, available cover and the route back from each defender's viewpoint. A possible save can still involve another fight.
+
+### Compare two Dust2 exits
+
+In the Retake desk select **Dust2 · R18** or **Dust2 · R22**. Press **R**, then jump to the withdrawal. Pause before revealing **Round end** and **Next opening**. Decide which player could cover the other on the way out. The first CT shot button appears once the replay has reached that shot.
+
+- **PARIVISION–MOUZ, round 18.** CT1 fired at +29.30 seconds. Both withdrawing CTs survived. Their next opening equipment values were 5,950 and 6,400.
+- **NAVI–Spirit, round 22.** CT1 and CT2 had both pulled away by +3 seconds. CT1 still fired at +19.69 seconds. Both died and each started the next round with equipment worth 200.
+
+For player review, pause at the first turn away from site. Check teammate spacing, the exits already covered and the last cues the player could reasonably have noticed. Use the opposing view afterward to check whether the attacker was already guarding an exit. A fight on the way out does not establish a chase.

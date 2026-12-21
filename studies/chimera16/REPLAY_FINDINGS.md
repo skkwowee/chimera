@@ -515,3 +515,27 @@ On all contested cuts the first 25% pair call in a round correctly named both pa
 Intervals resample entire series with matches fixed. CTs in the withdrawal group already carried somewhat more equipment. The comparison cannot establish that leaving caused the equipment difference or that saving was the better decision. The equipment value is a snapshot, without tracking ownership of individual guns.
 
 After the prior retake studies run fuseprior16.py, fuseoffset16.py, fuseclash16.py, fuseimpact16.py, fuseform16.py, fusecarry16.py and fuseexit16.py.
+
+## Exit fights and the next buy
+
+**Position helped predict whether a defender would start the next round with equipment worth over 2,000.** We tracked [current cash, equipment and four gun types](development/fuseload.csv) between three and thirty seconds after plant. To avoid selecting rounds because of who won, we used the scoreboard before the current round. We excluded overtime, side switches and any round where either team already had twelve wins. Of [702 eligible regulation rounds](development/fusebank.csv), two lacked a complete starting observation. The 700 remaining rounds supplied 3,869 contested snapshots. The outcome is equipment value at the next round start, before freeze ends. Matching gun types cannot identify the same physical weapon.
+
+[Individual CT forecasts](development/fusegear.csv) use each living defender at each available clock. The baseline includes their cash, weapon, health, score, team resources and clock. Location adds distance and route to the plant, facing, teammate support and proximity to opponents. Lower Brier is better. Intervals resample series with predictions fixed.
+
+| Split | CT observations | Baseline | With location | Gain and 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Held maps | 3,219 | .21298 | .17958 | .03340 [.02111, .04707] |
+| Held teams | 3,219 | .21231 | .17746 | .03485 [.02372, .04696] |
+| Additional series | 5,601 | .20018 | .16566 | .03452 [.02657, .04290] |
+
+Gains were already .02349 and .02743 at the three- and five-second cuts on maps and additional series. Recent movement, shots and steps added no stable gain beyond location. [Fixing the distribution of how many CTs carry gear](development/fusewho.csv), location did not consistently improve the exact subset versus the economic baseline. The strongest result concerns individual probabilities, with considerable shared information about the team.
+
+[The first 80% forecast per CT per round](development/fusechance.csv) flagged 205 of 661 eligible defenders on held maps. Of those, 158 started the next round above 2,000 and 47 did not. The mean forecast was 86.2% versus 77.1% observed. In additional series it caught 214 of 488 positives with 38 false alarms and 84.3% predicted versus 84.9% observed. Median time before the next round began was 32.9 and 36.0 seconds. This warning includes time between rounds.
+
+**Winning the next round remains difficult.** [Averaging over 36 possible equipment counts](development/fusefund.csv) assumes conditional independence between players. At the three-second cut it scored .25821 on held maps and .24293 in additional series for the next CT win. Neither beat the corresponding direct economic forecast reliably. Predicting the next buy also showed no consistent incremental improvement. These estimates cannot determine whether attempting a retake or preserving equipment was the better decision.
+
+**Where did the danger come from?** [Among 615 defenders](development/fusehunt.csv) first observed over 200 units farther from the plant than they began, 117 took firearm damage and 97 died by gunfire before returning to their original radius. A T could already be near a likely exit without actively chasing a CT. Access to outward routes helped identify the attacker in some core comparisons. Gains were uncertain in additional series.
+
+In the narrower 117 rounds where the whole CT team withdrew without any HP loss, [42 of 211 defenders died to gunfire](development/fuseblast.csv) and none to the blast. Separately, 318 verified explosions occurred 41 seconds after the recorded plant. With one second remaining, adding health and armor to distance cut blast-death Brier by .00736 on maps and .00671 in additional series. The incremental armor effect over HP alone was uncertain in the latter. These are replay estimates from unattributed damage at the explosion tick.
+
+Run fuseload16.py, fusebank16.py, fusegear16.py, fusewho16.py, fusechance16.py and fusefund16.py after preparing the previous retake studies. The separate hazard studies are fusehunt16.py and fuseblast16.py.

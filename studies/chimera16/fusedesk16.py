@@ -4,7 +4,9 @@ The CT forecast is the exact fusecheck16 mixed score. Opening cards use
 only plant-time data. The separate local replay key contains postplant
 poses, gunfire, defuse intervals, outcomes and fuseflow16 blend updates.
 New threshold calls follow fusealarm16, using the first qualifying update
-strictly before the first defuse flag. Keep generated HTML local.
+strictly before the first defuse flag. Withdrawal review follows the
+first sampled fuseform16 all_200 signal with unchanged HP. Neither
+survival nor next-round equipment selects a case. Keep HTML local.
 """
 
 import base64
@@ -18,6 +20,7 @@ from history16 import OUT, development, load_forecasts
 
 EXAMPLES = [(10760, 173950), (21298, 256366)]
 UPDATE_EXAMPLES = [(10420, 222882, 5), (189, 100751, 15)]
+EXIT_EXAMPLES = [(6308, 212127, 3), (26120, 157136, 10)]
 AGES = [3, 5, 10, 15, 20, 25, 30]
 
 
@@ -129,6 +132,7 @@ def recordings(d, z):
             events=sorted(events),
             down=death.astype(int).tolist(),
             track=states(x, e),
+            ct_shots=np.argwhere(e[:, 5:, 4]),
             missing=len(gaps),
         )
     assert all(answers)
@@ -236,6 +240,104 @@ def attach_updates(split, cards, keys):
     return stats
 
 
+def attach_exits(split, z, use, keys):
+    """Join fuseform's motion rule separately from retrospective outcomes."""
+    plants, start = z["r"][use], z["tick"][use]
+    with np.load(OUT / "fusepulse-local.npz") as f:
+        mask = np.isin(f["r"], plants)
+        r, tick, age = [f[k][mask] for k in ("r", "tick", "age")]
+        now, line = f["x"][mask, -1], f["line"][mask, -1, 5:]
+    j = np.searchsorted(plants, r)
+    np.testing.assert_array_equal(plants[j], r)
+    np.testing.assert_array_equal(start[j] + 64 * age, tick)
+    hp = z["x"][use][j, -1, :, 5]
+    clean = (now[:, :, 5] == hp).all(1)
+    ct = hp[:, 5:] > 0
+    delta = line - z["line"][use][j, -1, 5:]
+    away = np.where(ct, delta, np.inf).min(1) > 200
+    candidate = np.flatnonzero(clean & away)
+    first = candidate[np.unique(r[candidate], return_index=True)[1]]
+    with np.load(OUT / "fuseform-flags-local.npz") as f:
+        marked = f["marked"] & np.isin(f["r"], plants)
+        np.testing.assert_array_equal((r[first], tick[first]), (f["r"][marked], f["tick"][marked]))
+    form = pd.read_csv(OUT / "fuseform.csv")
+    audit = form.query("split == @split and scope == 'first_hp' and model == 'all_200' and ref == 'flow'").iloc[0]
+    eligible = len(np.unique(r[clean]))
+    np.testing.assert_array_equal(
+        [eligible, len(candidate), len(first), np.median(age[first])],
+        [audit.eligible, audit.n, audit.rounds, audit.median_age],
+    )
+    # Retrieve actual outcomes only after all cases are fixed.
+    carry = np.load(OUT / "fusecarry-local.npy").reshape(-1, 5, 7)
+    future = {int(group[0, 0]): group for group in carry}
+    assert len(future) == len(carry)
+    for i in first:
+        a = keys[j[i]]
+        assert "exit" not in a
+        slot = np.flatnonzero(ct[i])
+        q = future[r[i]]
+        np.testing.assert_array_equal(q[:, 0], r[i])
+        np.testing.assert_array_equal(q[:, 1], np.arange(5, 10))
+        np.testing.assert_array_equal(q[:, 2], q[0, 2])
+        assert q[0, 2] > 0
+        end = ct[i] & (np.array(a["down"])[5:] < 0)
+        np.testing.assert_array_equal(end, q[:, 3])
+        shots = a["ct_shots"]
+        after = shots[shots[:, 0] > age[i] * 64]
+        first_shot = int(after[0, 0]) if len(after) else None
+        actors = (after[after[:, 0] == first_shot, 1] + 5).tolist() if len(after) else []
+        assert all(k - 5 in slot for k in actors)
+        players = [
+            dict(
+                k=int(b + 5),
+                gain=round(float(delta[i, b])),
+                distance=round(float(line[i, b])),
+                gear=int(now[i, b + 5, 7]),
+                alive=bool(end[b]),
+                late=bool(q[b, 4]),
+                opening=int(q[b, 5]),
+            )
+            for b in slot
+        ]
+        a["exit"] = dict(
+            tick=int(tick[i]),
+            age=int(age[i]),
+            firstShot=first_shot,
+            shooters=actors,
+            openingTick=int(start[j[i]] + a["end"] + q[0, 2]),
+            players=players,
+        )
+    for a in keys:
+        del a["ct_shots"]
+    rows = pd.read_csv(OUT / "fuseexit.csv").query("split == @split").set_index("scope")
+    for group, minimum in [("all", 1), ("multi", 2)]:
+        selected = [a for a in keys if "exit" in a and len(a["exit"]["players"]) >= minimum]
+        exits = [a["exit"] for a in selected]
+        people = [player for x in exits for player in x["players"]]
+        checks = dict(
+            n=len(exits),
+            ct=len(people),
+            win=sum(a["win"] for a in selected),
+            tried=sum(
+                any(t > a["exit"]["age"] * 64 and kind == "start" for t, kind, _ in a["events"]) for a in selected
+            ),
+            fired=sum(x["firstShot"] is not None for x in exits),
+            alive=sum(p["alive"] for p in people),
+            next_ct=len(people),
+            retained=sum(p["opening"] > 2000 for p in people),
+            late=sum(p["late"] for p in people),
+        )
+        for key, value in checks.items():
+            assert rows.loc[group, key] == value, (group, key, value)
+    all_cases = rows.loc["all"]
+    print(split, "withdrawals", int(all_cases.n), "eligible", eligible, "next gear >2k", int(all_cases.retained))
+    return dict(
+        eligible=eligible,
+        multi=int(rows.loc["multi", "n"]),
+        **{k: int(all_cases[k]) for k in ["n", "ct", "win", "fired", "tried", "alive", "retained"]},
+    )
+
+
 def cohort(d, split, z, use, answers, ref):
     r, t = z["r"][use], z["tick"][use]
     with np.load(OUT / f"fusevalue-{split}-local.npz") as q:
@@ -306,7 +408,8 @@ def cohort(d, split, z, use, answers, ref):
             n=int(call.sum()), hits=int(hit.sum()), chance=float(row.forecast), lead=float(row.lead_to_first_attempt)
         )
     new = attach_updates(split, cards, keys)
-    return dict(cards=cards, answers=keys, calls=stats, wins=int(y.sum()), new=new)
+    exits = attach_exits(split, z, use, keys)
+    return dict(cards=cards, answers=keys, calls=stats, wins=int(y.sum()), new=new, exits=exits)
 
 
 def main():
@@ -314,7 +417,7 @@ def main():
     n = len(load_forecasts()[0])
     ref = pd.read_csv(OUT / "fusecheck.csv")
     with np.load(OUT / "fusefield-local.npz") as field:
-        z = {k: field[k] for k in ("r", "tick", "marker", "clock", "live", "x", "kit", "route")}
+        z = {k: field[k] for k in ("r", "tick", "marker", "clock", "live", "x", "kit", "route", "line")}
     assert len(z["r"]) == len(np.unique(z["r"])) == 897
     answers = recordings(d, z)
     data = {k: cohort(d, k, z, q, answers, ref) for k, q in [("maps", z["r"] < n), ("extra", z["r"] >= n)]}
@@ -324,6 +427,9 @@ def main():
     for r, t, age in UPDATE_EXAMPLES:
         (j,) = [i for i, c in enumerate(data["maps"]["cards"]) if (c["r"], c["tick"]) == (r, t)]
         assert data["maps"]["answers"][j]["alarms"][65] == age
+    for k, (r, t, age) in zip(("maps", "extra"), EXIT_EXAMPLES, strict=True):
+        (j,) = [i for i, c in enumerate(data[k]["cards"]) if (c["r"], c["tick"]) == (r, t)]
+        assert data[k]["answers"][j]["exit"]["age"] == age
     areas = {m: footprint(m) for m in sorted(d["map"].unique())}
     template = Path(__file__).with_suffix(".html").read_text(encoding="utf-8")
     assert template.count("__RETAKE_DATA__") == 1
