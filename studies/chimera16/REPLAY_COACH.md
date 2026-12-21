@@ -871,3 +871,14 @@ For spectator review, [average the compact and detailed five-second casualty mod
 - **PARIVISION–Vitality, Inferno round 25, tick 256366.** Three defenders faced one attacker. The model gave CT 93%. The defenders died 5.92, 8.19 and 11.41 seconds later without starting a defuse. Replay the gaps between the fights from each defender's view. Could a teammate have covered the first contact?
 
 Keep opponent locations and model odds in spectator commentary. In a player review, ask what the player could see or hear before moving. A logged step near a defuse and a turn toward C4 do not establish what prompted the turn.
+
+### Replay a retake and check the call
+
+Run fusedesk16.py after the plant studies and open outputs/chimera16/dueldesk_local/retake.html offline. The desk covers 897 plants. Select a player, press **R** to reveal the timeline and **Space** to play or pause. The chapter buttons jump to kills and defuse attempts. Poses interpolate between samples on a schematic map. The desk keeps the original plant odds visible throughout. The later estimates below come from a separate study.
+
+At the [first update reaching 65%](development/fusealarm.csv) before a defuse attempt in rounds originally below 65%, the model made 35 calls in 305 eligible held-map rounds. CT won 28, with seven false alarms. The mean prediction was 79% versus 80% observed. Median lead to the first defuse flag among correct calls was 6.54 seconds. In additional series there were 50 hits and 13 misses in 455 eligible rounds, with 9.09 seconds of median lead. The roster had already changed in 30 of 35 and 59 of 63 calls respectively.
+
+- **NAVI–FaZe, Mirage round 30.** Find plant tick 222882. At +5 seconds a four-against-two T advantage had become one T against two CTs. CT odds rose from 4% to 81%. The first defuse began at +11.34 seconds and CT won.
+- **Vitality–MOUZ, Nuke round 12.** Find plant tick 100751. At +15 seconds the same one-against-two situation raised CT odds from 19% to 73%. No CT started defusing and T won. Review the approaches from each defender's view. When one turned toward the bomb, could the other still cover the route?
+
+Keep these odds in spectator review. For a player, start with their own view, teammates' positions and the time remaining. Check the replay before attributing a turn to a specific sound.

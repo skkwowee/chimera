@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Retake desk · Chimera 16</title>
+<style>
+:root{color-scheme:dark;--bg:#0b141a;--panel:#12212b;--elev:#192e3b;--ink:#f0f6fa;--text:#b0c4cf;--faded:#93a9b7;--line:#2a424f;--mint:#97ead0;--t:#ffc079;--ct:#86cbff;--coral:#ffab97;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1250px;margin:auto;padding:20px 26px 40px}
+header,nav,.row,.group,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.group,.legend{justify-content:flex-start;gap:6px}
+header{padding-bottom:15px;border-bottom:1px solid var(--line)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.8rem,3.3vw,2.25rem);font-weight:710;letter-spacing:-.048em;line-height:1.13}
+h2{font-size:1.12rem;letter-spacing:-.025em;font-weight:670}
+p,footer{color:var(--text)}
+.tag,.mini{font:600 11.5px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--text)}
+.tag{display:flex;gap:10px;align-items:center;margin-bottom:4px;color:var(--mint)}
+.tag:before{content:"";width:9px;height:9px;display:block;background:var(--mint);transform:rotate(45deg);margin-left:2px}
+button,select,input{font:inherit;color:inherit;background:#182d3a;border:1px solid #3c5668;border-radius:7px;min-height:39px;padding:7px 10px;line-height:1.3;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--mint);background:#1a3b3b;color:var(--mint)}
+.compact button,.compact select{font-size:.85rem;min-height:34px;padding:6px 10px}
+#featured{justify-content:flex-end}
+#featured .mini{width:100%;text-align:right}
+nav{padding:14px 0}
+#search{gap:5px;flex-wrap:nowrap}
+#tick{min-width:0;width:118px;cursor:text;background:#0f1e27}
+#tick::placeholder{color:var(--text)}
+#jump{min-width:112px;text-align:center}
+#prev,#next{font-size:1.2rem;line-height:1;width:41px}
+#note,#warning{margin:0 0 12px;color:var(--mint);font-size:.9rem}
+#warning{color:var(--coral)}
+.grid{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(369px,1fr);gap:14px;align-items:start}
+.box{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 18px}
+#title{font-size:1.25rem}
+#event{font-size:.86rem;margin-top:3px}
+#score{padding:5px 9px;background:var(--elev);border-radius:5px;font:600 13px var(--mono)}
+.ct{color:var(--ct)}.t{color:var(--t)}.mint{color:var(--mint)}.coral{color:var(--coral)}
+#scene{position:relative;isolation:isolate;border-radius:9px;border:1px solid #344e5d;margin-top:13px;background:#0a161f;overflow:hidden;height:clamp(350px,35vw,415px)}
+#floor,#chart{position:absolute;inset:0;width:100%;height:100%;display:block}
+#chart{touch-action:manipulation}
+#stamp,#zoom{position:absolute;z-index:2;top:10px}
+#stamp{left:11px;color:var(--mint);background:#08131be8;border:1px solid #345456;border-radius:5px;padding:6px 9px;font:600 12px var(--mono)}
+#zoom{right:10px}
+#zoom button{background:#0a161fe6;min-height:30px;padding:5px 8px;font-size:.79rem}
+#zoom button[aria-pressed=true]{background:#173736}
+.legend{justify-content:space-between;gap:7px 12px;font-size:.81rem;color:var(--text);margin:9px 0}
+.legend b{color:var(--mint);font:600 13px var(--mono)}
+#focus{font-size:.9rem;min-height:2.9em;border-top:1px solid var(--line);padding-top:10px;color:var(--text)}
+#focus strong{font-weight:650}
+#mobile{display:none}
+#emptyText{margin:7px 0 13px}
+#forecast{display:grid;gap:12px}
+#odds{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+#chance{font-size:clamp(2.95rem,5vw,3.8rem);line-height:1.05;color:var(--mint);letter-spacing:-.06em;font-weight:670}
+#forecastLabel{font-size:1.08rem}
+#model{color:var(--text);font-size:.84rem;line-height:1.55;text-align:right}
+#model b{font-weight:600;color:var(--ink)}
+#meter{height:8px;display:flex;background:var(--t);border-radius:4px;overflow:hidden}
+#meter div{background:var(--ct)}
+#signal{font-size:.88rem}
+#reveal,#quick,#play{background:var(--mint);color:#092c2b;font-weight:680;border:1px solid var(--mint)}
+#reveal{min-height:42px;width:100%}
+#reveal[aria-expanded=true],#quick[aria-expanded=true]{background:#172f37;color:var(--mint)}
+kbd{font:600 12px var(--mono);margin-left:8px;padding:2px 5px;border-radius:4px;background:#0a191f20}
+#answer{border:1px solid #40606e;border-radius:8px;padding:11px 13px;background:#0f1c25}
+#answer h3{font-size:1.05rem}
+#answer p{font-size:.88rem;margin-top:5px}
+#rosterTitle{border-top:1px solid var(--line);padding-top:12px}
+#rosterTitle .mini{font-size:11px}
+#roster{display:grid;gap:4px}
+.actor{display:grid;grid-template-columns:58px minmax(0,1fr) 67px 57px;gap:8px;text-align:right;align-items:center;padding:5px 9px}
+.actor>:first-child{text-align:left}
+.actor:first-child{color:var(--faded);font-size:11px;padding-top:0;padding-bottom:1px;white-space:nowrap}
+.actor:first-child>:nth-child(2){text-align:center}
+button.actor{min-height:33px;background:#172c39;border:1px solid transparent;font-size:.85rem;width:100%}
+button.actor:hover{border-color:var(--mint)}
+.actor b{color:var(--side);font:600 14px var(--mono)}
+.actor b i{font:600 9px var(--mono);letter-spacing:-.02em;color:var(--ct);padding:1px 2px;border-radius:3px;border:1px solid #5287a6;margin-left:4px}
+.actor .rail{height:6px;border-radius:3px;background:#304756;position:relative}
+.actor .rail i{position:absolute;left:0;top:0;height:100%;width:var(--v);background:var(--side);border-radius:inherit}
+.actor .distance{font:500 .83rem var(--mono)}
+.actor .hp{font-size:.8rem;color:var(--text)}
+button.actor.lost{opacity:.67}
+button.actor.lost .hp{color:var(--coral)}
+button.actor.active .hp{color:var(--mint)}
+button.actor.divider{margin-top:5px}
+#rosterNote{font-size:.82rem}
+#scrub{border-top:1px solid var(--line);padding-top:11px;margin-top:10px}
+#counter{font:600 12px var(--mono);color:var(--text);white-space:nowrap}
+#seek{position:relative;margin:7px 0 5px}
+#time{width:100%;padding:0;margin:0;min-height:32px;accent-color:var(--mint);background:transparent;border:0}
+#ticks{position:absolute;left:9px;right:9px;bottom:0;height:8px;pointer-events:none}
+#ticks i{position:absolute;left:var(--pct);width:2px;height:8px;top:0;background:var(--color)}
+#play{min-width:64px}
+#now{font-size:.86rem;color:var(--text);margin-top:8px}
+#chapterTitle{margin:12px 0 6px}
+#chapters{display:flex;flex-wrap:wrap;gap:5px}
+#chapters button{font-size:.78rem;min-height:32px;padding:5px 8px;color:var(--color,var(--ink));background:#152833}
+#chapters button[aria-pressed=true]{color:var(--mint);background:#143636}
+#chapters button span{color:#b7cbd6;margin-right:6px;font:500 11px var(--mono)}
+#audit{margin-top:14px}
+#audit h2{font-size:1rem}
+#stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start;padding:13px 0;margin:12px 0;border-block:1px solid var(--line)}
+#stats span{display:block;color:var(--text);font-size:.81rem}
+#stats strong{display:block;margin-top:3px;font-size:1.23rem;font-weight:630}
+#reviewNote,#method{font-size:.86rem}
+#method{margin:13px 2px}
+summary{cursor:pointer}
+details p{margin-top:6px}
+@media(max-width:1000px){
+main{padding:16px}
+.box{padding:14px}
+.grid{grid-template-columns:minmax(0,1fr) minmax(337px,.88fr)}
+#forecast{gap:10px}
+#filters select{padding:7px 6px}
+#tick{width:99px}
+.actor{grid-template-columns:56px minmax(0,1fr) 56px 51px;gap:6px}
+}
+@media(max-width:800px){
+main{padding:14px 12px;max-width:680px}
+.grid{grid-template-columns:minmax(0,1fr);gap:12px}
+#featured .mini{display:none}
+#filters{width:100%}
+#filters select{flex:1}
+#search{flex:1}
+#tick{flex:1}
+#pager{flex:auto}
+#jump{flex:1}
+#stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+#mobile{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;font-size:.95rem;color:var(--mint);font-weight:650}
+#quick{min-height:35px;font-size:.86rem;padding:5px 10px}
+#scene{height:clamp(295px,85vw,390px);margin-top:10px}
+#forecast{gap:12px}
+#event{font-size:.8rem}
+#title{font-size:1.13rem}
+#focus{font-size:.86rem}
+}
+@media(max-width:500px){
+body{font-size:14px}
+.box{padding:12px}
+nav{gap:6px}
+#pager,#search{width:100%;flex:auto}
+#search{flex:1}
+#tick{width:88px}
+#jump{min-width:90px}
+#prev,#next{width:36px}
+#stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+#filters select{padding:7px 5px}
+#stamp{left:7px;top:8px;padding:6px 7px;font-size:11px}
+#zoom{top:7px;right:6px;gap:4px}
+#zoom button{font-size:.77rem;padding:4px 7px}
+#counter{font-size:11px}
+#controls button,#speed{padding:5px 8px}
+#featured{justify-content:flex-start}
+#legend{gap:5px}
+.actor{grid-template-columns:56px minmax(0,1fr) 62px 50px}
+}
+@media(max-width:355px){
+#scene{height:275px}
+#filters select{min-width:0}
+#pool{flex-basis:100%!important}
+#stamp{font-size:10px;padding:6px}
+#zoom button{padding:4px 6px}
+#model{font-size:.78rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="tag">Chimera 16 · Spectator replay</div><h1>Retake desk</h1></div>
+<div class="group compact" id="featured"><div class="mini">Featured plants</div>
+<button id="overpass">Overpass · R20</button><button id="inferno">Inferno · R25</button>
+</div>
+</header>
+<nav aria-label="Plant selection">
+<div class="group" id="filters">
+<select id="pool" aria-label="Development set"><option value="maps">Held maps · 365</option><option value="extra">Extra series · 532</option></select>
+<select id="mode" aria-label="Replay selection"><option value="all">All plants</option><option value="calls">CT calls</option><option value="miss">Misses · open</option></select>
+<select id="limit" aria-label="CT win call threshold"><option value="50">Calls ≥50%</option><option value="65" selected>Calls ≥65%</option><option value="80">Calls ≥80%</option></select>
+</div>
+<form id="search" class="group"><input id="tick" type="search" inputmode="numeric" required pattern="[0-9]+" maxlength="10" aria-label="Demo tick in either sample" placeholder="Demo tick"><button type="submit">Find tick</button></form>
+<div class="group" id="pager"><button id="prev" aria-label="Previous plant">←</button><select id="jump" aria-label="Plant number"></select><button id="next" aria-label="Next plant">→</button></div>
+</nav>
+<div id="note" role="status" hidden></div>
+<div id="warning" hidden>Reviewing false alarms. Recorded outcomes and replay timelines are open.</div>
+<div id="empty" class="box" hidden><h2>No false alarms at this threshold</h2><p id="emptyText"></p><button id="reset">Browse all plants</button></div>
+<div id="work" class="grid">
+<section class="box" aria-labelledby="title">
+<div class="row"><h2 id="title"></h2><div id="score"></div></div>
+<p id="event"></p>
+<div id="mobile"><span id="brief"></span><button id="quick" aria-controls="answer">Reveal</button></div>
+<div id="scene">
+<canvas id="floor" aria-hidden="true"></canvas>
+<canvas id="chart" aria-label="Overhead player positions and facing direction. Choose a player in the roster for details."></canvas>
+<div id="stamp"></div>
+<div class="group compact" id="zoom"><button id="all">All players</button><button id="site">Site</button></div>
+</div>
+<div class="legend" id="legend"><span class="ct">● CT</span><span class="t">● T</span><span><b>◇</b> Plant</span><span>Arrows show facing</span><span id="symbols" hidden>× Down · <b>◎</b> Defusing · <span style="color:#ffe992">○</span> Shot</span></div>
+<div id="scrub" hidden>
+<div class="row compact" id="controls">
+<div class="group"><button id="play">Play</button><button id="back" aria-label="Back half a second">−0.5s</button><button id="forward" aria-label="Forward half a second">+0.5s</button>
+<select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<span id="counter"></span>
+</div>
+<div id="seek"><input type="range" min="0" step="1" id="time" aria-label="Postplant replay time"><div id="ticks"></div></div>
+<div id="now" aria-live="off"></div>
+<div id="chapterTitle" class="mini">Jump to an event</div><div id="chapters"></div>
+</div>
+<div id="focus"></div>
+</section>
+<section class="box" id="forecast" aria-labelledby="forecastLabel">
+<div><h2 id="forecastLabel">CT win chance at plant</h2>
+<div id="odds"><strong id="chance"></strong><div id="model"></div></div></div>
+<div id="meter"><div id="ctbar"></div></div>
+<p id="signal"></p>
+<button id="reveal" aria-expanded="false" aria-controls="answer">Reveal &amp; replay <kbd>R</kbd></button>
+<div id="answer" hidden role="status"></div>
+<div id="rosterTitle" class="row"><h2>Player watch</h2><span class="mini" id="rosterClock">At plant</span></div>
+<div id="roster"></div>
+<p id="rosterNote">Bars show each player’s chance of dying in the first five seconds, frozen at plant. K marks a kit at plant. Select a player to inspect their position.</p>
+</section>
+</div>
+<section class="box" id="audit">
+<div class="row compact"><h2 id="auditTitle"></h2><div class="group"><button id="showcalls">Browse calls</button><button id="showmiss">Review misses</button></div></div>
+<div id="stats"></div><p id="reviewNote"></p>
+</section>
+<footer id="method"><details><summary>Reading the replay</summary>
+<p>These development replays are for spectators. Keep opponent positions and forecast probabilities out of player advice. The first frame is the recorded plant tick. CT win probability averages two models that account for predicted casualties over the next five seconds. It stays fixed when the replay moves.</p>
+<p>The diamond marks the planter’s position. The background approximates walkable areas on a coarse navigation grid. Fainter areas differ in elevation. Floors overlap in this overhead view. A straight line cannot establish what a player saw.</p>
+<p>Positions and facing interpolate between eight samples per second, with extra samples at health changes, defuse changes and gunfire. Death and defuse times follow the 64-tick replay. A defuse start is the first live defusing flag. Isolated missing snapshots use the previous pose. Trails show the last second. Dashed lines connect displaced labels to crowded players. The dotted line runs from the selected player to the plant marker.</p>
+<p>Use R to reveal or hide, Space to play or pause, and the arrow keys to change rounds. Search by the plant tick. If a tick occurs in two demos, search again to switch.</p>
+</details></footer>
+</main>
+<script>
+"use strict";
+const data=__RETAKE_DATA__;
+
+const el=id=>document.getElementById(id);
+const pct=p=>(100*p).toFixed(1)+"%";
+const sec=t=>(t/64).toFixed(2)+"s";
+const slot=k=>k<5?"T"+(k+1):"CT"+(k-4);
+const titleCase=s=>s[0].toUpperCase()+s.slice(1);
+const same=(c,r,t)=>c.r===r&&c.tick===t;
+const press=(id,p)=>el(id).setAttribute("aria-pressed",p);
+const limit=()=>Number(el("limit").value);
+const mode=()=>el("mode").value;
+const audit=()=>deck.calls[limit()];
+const side=k=>k<5?"t":"ct";
+const color=k=>k<5?"#ffc079":"#86cbff";
+const xyzDist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+const mint="#97ead0";
+let deck,list,at=0,card=null,answer=null,tracks,selected,shown=false,site=false;
+let time=0,playing=false,frameID=0,lastClock=0,clock=0,labels=[],floorKey="";
+const ids=()=>card.players.map((p,k)=>p?k:-1).filter(k=>k>=0);
+function stats(){
+  const a=audit(),name=el("pool").value==="maps"?"Held maps":"Extra series";
+  el("auditTitle").textContent=`${name} · CT win calls at ${limit()}% or higher`;
+  el("stats").innerHTML=[
+    ["CT wins",a.hits+" / "+a.n],["False alarms",a.n-a.hits],["Mean forecast",pct(a.chance)],
+    ["Observed win rate",pct(a.hits/a.n)],["To first attempt",a.lead.toFixed(2)+"s"]
+  ].map(([s,v])=>`<div><span>${s}</span><strong>${v}</strong></div>`).join("");
+  el("reviewNote").textContent=`These calls caught ${a.hits} of ${deck.wins} CT wins in ${deck.cards.length} plants. Time to the first defuse attempt is the median on correct calls. Featured rounds were selected for illustration.`;
+  press("showcalls",mode()==="calls");press("showmiss",mode()==="miss");
+}
+function selectPool(r,t){
+  pause();
+  el("note").hidden=true;
+  deck=data.decks[el("pool").value];
+  list=deck.cards.map((_,i)=>i);
+  if(mode()!=="all")list=list.filter(i=>deck.cards[i].p>=limit()/100);
+  if(mode()==="miss")list=list.filter(i=>!deck.answers[i].win);
+  at=Math.max(0,list.findIndex(i=>same(deck.cards[i],r,t)));
+  el("jump").replaceChildren(...list.map((ix,i)=>{
+    const c=deck.cards[ix],opt=new Option((i+1)+" / "+list.length,i);
+    opt.title=`${titleCase(c.map)} · R${c.round} · Tick ${c.tick}`;
+    return opt;
+  }));
+  el("warning").hidden=mode()!=="miss"||!list.length;
+  el("empty").hidden=!!list.length;
+  el("work").hidden=!list.length;
+  el("pager").hidden=!list.length;
+  stats();
+  if(!list.length){
+    card=answer=tracks=null;
+    shown=false;
+    el("answer").replaceChildren();el("answer").hidden=true;
+    el("emptyText").textContent=`CT won all ${audit().n} calls in this sample. Lower the cutoff or choose another sample.`;
+    return;
+  }
+  render();
+}
+function feature(pool,r,t){
+  el("pool").value=pool;el("mode").value="all";el("limit").value="65";
+  site=false;
+  selectPool(r,t);
+}
+function switchTo(name){
+  el("mode").value=name;selectPool();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+function navigate(step){
+  if(!list.length)return;
+  at=(at+list.length+step)%list.length;render();
+}
+function render(){
+  pause();el("note").hidden=true;
+  card=deck.cards[list[at]];
+  const p=card.players,alive=ids(),cts=alive.filter(k=>k>=5).sort((a,b)=>p[a].route-p[b].route);
+  const team=[...cts,...alive.filter(k=>k<5).sort((a,b)=>p[a].route-p[b].route)];
+  selected=team[0];
+  el("jump").value=at;el("jump").title=`${card.map} · R${card.round} · Tick ${card.tick}`;
+  if(Number(el("tick").value)!==card.tick)el("tick").value="";
+  el("title").textContent=card.match+" · "+titleCase(card.map);
+  el("event").textContent=`Round ${card.round} · Plant tick ${card.tick} · ${card.clock.toFixed(2)}s elapsed · ${card.event}`;
+  press("overpass",same(card,10760,173950));press("inferno",same(card,21298,256366));
+  el("chance").textContent=pct(card.p);
+  el("model").innerHTML=`Compact <b>${pct(card.lean)}</b><br>Detailed <b>${pct(card.direct)}</b>`;
+  el("ctbar").style.width=pct(card.p);
+  const close=cts.filter(k=>p[k].progress>=50);
+  const kits=cts.filter(k=>p[k].kit).length;
+  const movers=close.length>1?close.slice(0,-1).map(slot).join(", ")+" and "+slot(close.at(-1)):slot(close[0]??0);
+  const action=close.length?movers+" closed at least 50 route units in the second before the plant.":"No CT closed 50 route units in the second before the plant.";
+  const kitLine=cts.length===1?(kits?"The last CT has a kit.":"The last CT lacks a kit."):`${kits} of ${cts.length} CTs ${kits===1?"has":"have"} a kit at plant.`;
+  el("signal").textContent=`${slot(cts[0])} is closest by route at ${p[cts[0]].route} units. ${action} ${kitLine}`;
+  el("roster").innerHTML='<div class="actor"><span>Player</span><span>5s death risk</span><span>Chance</span><span>Health</span></div>'+team.map((k,i)=>{
+    const b=p[k];
+    return `<button class="actor ${i===cts.length?"divider":""}" id="player${k}" data-slot="${k}" style="--side:${color(k)}" aria-pressed="false"><b>${slot(k)}${b.kit?"<i>K</i>":""}</b><div class="rail"><i style="--v:${pct(b.risk)}"></i></div><span class="distance">${pct(b.risk)}</span><span class="hp">${b.hp} HP</span></button>`;
+  }).join("");
+  document.querySelectorAll("button.actor").forEach(b=>b.onclick=()=>focusPlayer(Number(b.dataset.slot)));
+  reveal(mode()==="miss");
+  try{history.replaceState(null,"","#"+card.r+"-"+card.tick)}catch{}
+}
+function decode(s){
+  if(!s)return null;
+  const bytes=Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const v=new DataView(bytes.buffer);
+  const records=[];
+  for(let n=0;n<bytes.length;n+=14){
+    const get=k=>v.getInt16(n+k*2,true);
+    records.push({t:get(0),xyz:[get(1),get(2),get(3)],yaw:get(4)/10,hp:get(5),flags:get(6)});
+  }
+  return records;
+}
+function sample(k,t){
+  const a=card.players[k];
+  if(t<0){
+    const start=t< -32?0:1;
+    const b=a.past[start],end=start?a.xyz:a.past[1],w=(t+64-32*start)/32;
+    return {xyz:[b[0]*(1-w)+w*end[0],b[1]*(1-w)+w*end[1],a.xyz[2]],hp:a.hp,yaw:a.yaw};
+  }
+  if(!shown)return {xyz:a.xyz,hp:a.hp,yaw:a.yaw,active:false,shot:false};
+  const rows=tracks[k],death=answer.down[k];
+  let l=0,r=rows.length-1;
+  while(l<r){const m=Math.ceil((l+r)/2);if(rows[m].t<=t)l=m;else r=m-1}
+  const b=rows[l],c=rows[l+1]||b;
+  const w=c===b?0:(t-b.t)/(c.t-b.t);
+  const xyz=b.xyz.map((v,i)=>v+(c.xyz[i]-v)*w);
+  const yaw=b.yaw+((c.yaw-b.yaw+540)%360-180)*w;
+  const alive=death<0||t<death;
+  let shot=false;
+  for(let j=l;j>=0&&t-rows[j].t<=6;j--)if(rows[j].flags&2){shot=true;break}
+  return {xyz,yaw,hp:alive?b.hp:0,active:alive&&!!(b.flags&1),shot:alive&&shot};
+}
+function pause(){
+  playing=false;
+  cancelAnimationFrame(frameID);
+  el("play").textContent="Play";
+}
+function start(){
+  if(!shown)return;
+  if(playing){pause();return}
+  if(time>=answer.end)seek(0);
+  playing=true;clock=time;lastClock=performance.now();el("play").textContent="Pause";
+  const run=stamp=>{
+    if(!playing||!shown)return;
+    clock+=Math.max(0,Math.min(120,stamp-lastClock))*0.064*Number(el("speed").value);
+    lastClock=stamp;
+    const t=Math.min(answer.end,Math.floor(clock));
+    if(t!==time){time=t;update()}
+    if(time>=answer.end)pause();else frameID=requestAnimationFrame(run);
+  };
+  frameID=requestAnimationFrame(run);
+}
+function seek(t){
+  pause();
+  if(!shown)return;
+  time=Math.min(answer.end,Math.max(0,Math.round(t)));update();
+}
+function focusPlayer(k){
+  selected=k;update();
+}
+const words={start:"starts",stop:"stops",defuse:"defuses",down:"down"};
+function eventName(kind,k){
+  return kind==="plant"?"Plant":kind==="end"?"Round end":slot(k)+" "+words[kind];
+}
+function reveal(open){
+  pause();shown=open;time=0;
+  answer=shown?deck.answers[list[at]]:null;
+  tracks=shown?answer.track.map(decode):null;
+  el("scrub").hidden=!shown;
+  el("symbols").hidden=!shown;
+  el("answer").hidden=!shown;
+  el("answer").replaceChildren();
+  el("chapters").replaceChildren();el("ticks").replaceChildren();el("now").replaceChildren();
+  el("time").max=0;el("time").value=0;el("counter").textContent="";
+  for(const id of ["reveal","quick"]){
+    el(id).hidden=mode()==="miss";
+    el(id).setAttribute("aria-expanded",shown);
+  }
+  el("reveal").innerHTML=(shown?"Hide outcome":"Reveal &amp; replay")+" <kbd>R</kbd>";
+  el("quick").textContent=shown?"Hide":"Reveal";
+  el("brief").textContent=`${pct(card.p)} CT at plant`;
+  if(shown){
+    const a=answer,called=card.p>=limit()/100;
+    const outcome=a.win?"CT win":called?"T win · False alarm":"T win";
+    const attempt=a.wait>0?`${slot(a.who)} began defusing at +${sec(a.wait)}.`:"No defuse attempt was recorded.";
+    el("brief").textContent+=a.win?" · CT win":" · T win";
+    const gaps=a.missing?` ${a.missing} missing ${a.missing===1?"frame uses":"frames use"} the previous pose.`:"";
+    el("answer").innerHTML=`<h3 class="${a.win?"ct":"t"}">${outcome} · +${sec(a.end)}</h3><p>${attempt}${gaps}</p>`;
+    const events=[[0,"plant",-1],...a.events,[a.end,"end",-1]];
+    for(const [t,kind,k] of events){
+      const button=document.createElement("button");
+      button.dataset.t=t;
+      button.style.setProperty("--color",k<0?"#f0f6fa":kind==="down"?color(k):mint);
+      button.innerHTML=`<span>+${sec(t)}</span>${eventName(kind,k)}`;
+      button.onclick=()=>seek(t);
+      el("chapters").append(button);
+      if(k>=0)el("ticks").insertAdjacentHTML("beforeend",`<i style="--pct:${pct(t/a.end)};--color:${kind==="down"?color(k):mint}"></i>`);
+    }
+    el("time").max=a.end;
+  }
+  floorKey="";
+  update();
+}
+function update(){
+  if(!card)return;
+  const actors=ids();
+  const current=card.players.map((x,k)=>x?sample(k,time):null);
+  const live=actors.filter(k=>current[k].hp>0);
+  const down=actors.filter(k=>!current[k].hp);
+  const active=live.filter(k=>current[k].active),shots=live.filter(k=>current[k].shot);
+  const ts=live.filter(k=>k<5).length;
+  el("score").innerHTML=`<span class="ct">${live.length-ts} CT</span> · <span class="t">${ts} T</span>`;
+  el("stamp").textContent=time?"+"+sec(time):"PLANT";
+  el("rosterClock").textContent=time?"+"+sec(time):"At plant";
+  if(shown){
+    el("counter").textContent=`${sec(time)} / ${sec(answer.end)}`;
+    el("time").value=time;
+    el("time").setAttribute("aria-valuetext",sec(time)+" after plant");
+    const last=answer.events.filter(e=>e[0]===time).map(([_,kind,k])=>eventName(kind,k));
+    const info=[];
+    if(last.length)info.push(last.join(", "));
+    else if(active.length)info.push(active.map(slot).join(", ")+" defusing");
+    if(shots.length)info.push(shots.map(slot).join(", ")+" fired");
+    if(time===answer.end)info.push("Round end");
+    if(!time)info.push("Plant complete");
+    el("now").textContent=`Tick ${card.tick+time}${info.length?" · "+info.join(" · "):""}`;
+    el("chapters").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.t)===time));
+  }
+  for(const k of actors){
+    const btn=el("player"+k),a=current[k];
+    btn.setAttribute("aria-pressed",k===selected);
+    btn.classList.toggle("lost",a.hp===0);btn.classList.toggle("active",!!a.active);
+    btn.querySelector(".hp").textContent=a.hp===0?"Down":a.active?"Defuse":a.hp+" HP";
+  }
+  const p=card.players[selected],a=current[selected],m=card.marker;
+  const unit=Math.round(xyzDist(a.xyz,m));
+  const old=Math.round(xyzDist(p.xyz,m));
+  const change=old-unit;
+  const height=Math.round(a.xyz[2]-m[2]);
+  const line=a.hp?`${unit} units to plant · ΔZ ${height>0?"+":""}${height}`:`Down at +${sec(answer.down[selected])} · Last live pose`;
+  const direct=change?`${Math.abs(change)} units ${change>0?"closer to":"farther from"} the plant`:"No change in direct distance";
+  const route=p.progress?`${Math.abs(p.progress)} units ${p.progress>0?"closer":"farther away"} by route`:"No change in route distance";
+  const detail=time?`${direct} since the opening frame${!a.hp?" at last live pose":""}.`:`${p.route} route units at plant · ${route} over the prior second.`;
+  el("focus").innerHTML=`<strong class="${side(selected)}">${slot(selected)}</strong> · ${line}<br>${detail}`;
+  draw(current,live,down);
+}
+
+function context(canvas,w,h){
+  const dpi=Math.min(2,window.devicePixelRatio||1);
+  if(canvas.width!==Math.round(w*dpi)||canvas.height!==Math.round(h*dpi)){
+    canvas.width=Math.round(w*dpi);canvas.height=Math.round(h*dpi);
+  }
+  const ctx=canvas.getContext("2d");ctx.setTransform(dpi,0,0,dpi,0,0);
+  return ctx;
+}
+function terrain(w,h,X,Y,s){
+  const key=[card.r,w,h,X(0).toFixed(2),Y(0).toFixed(2),s.toFixed(7),site].join("/");
+  if(key===floorKey)return;
+  floorKey=key;
+  const bg=context(el("floor"),w,h);
+  bg.fillStyle="#09161e";bg.fillRect(0,0,w,h);
+  const bands=data.areas[card.map],z=card.marker[2];
+  for(const high of [false,true]){
+    bg.fillStyle=high?"#254455":"#162d3a";
+    for(const [floor,y,x,len] of bands){
+      if((Math.abs(floor*64-z)<=124)!==high)continue;
+      const u=X(x*32),v=Y((y+1)*32);
+      if(v>h||v+s*32<0||u>w||u+len*32*s<0)continue;
+      bg.fillRect(u,v,len*32*s+.4,32*s+.4);
+    }
+  }
+  const grid=[100,200,250,500,1000,2000,4000].find(v=>v*s>49)||4000;
+  const step=grid*s;
+  bg.strokeStyle="#85b3ce20";bg.lineWidth=1;bg.beginPath();
+  for(let a=X(0)%step;a<w;a+=step){bg.moveTo(a,0);bg.lineTo(a,h)}
+  for(let a=Y(0)%step;a<h;a+=step){bg.moveTo(0,a);bg.lineTo(w,a)}
+  bg.stroke();
+  bg.strokeStyle="#b4cbd8";bg.beginPath();
+  bg.moveTo(13,h-20);bg.lineTo(13,h-13);bg.moveTo(13,h-16);bg.lineTo(13+step,h-16);
+  bg.moveTo(13+step,h-20);bg.lineTo(13+step,h-13);bg.stroke();
+  bg.fillStyle="#bfd4e0";bg.font="600 11px monospace";bg.fillText(grid+" u",20+step,h-12);
+}
+function draw(current,live,down){
+  press("all",!site);press("site",site);
+  const canvas=el("chart"),w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
+  const ctx=context(canvas,w,h);
+  ctx.clearRect(0,0,w,h);
+  const m=card.marker;
+  const anchors=[m,...ids().map(k=>card.players[k].xyz),...ids().map(k=>current[k].xyz)];
+  const min=k=>Math.min(...anchors.map(a=>a[k])),max=k=>Math.max(...anchors.map(a=>a[k]));
+  const cx=site?m[0]:(min(0)+max(0))/2,cy=site?m[1]:(min(1)+max(1))/2;
+  const s=site?Math.min((w-48)/1300,(h-85)/1180):Math.min((w-78)/Math.max(590,max(0)-min(0)),(h-119)/Math.max(515,max(1)-min(1)));
+  const X=x=>(x-cx)*s+w/2,Y=y=>h/2+12-(y-cy)*s;
+  const proj=v=>[X(v[0]),Y(v[1])];
+  const on=([x,y])=>x>18&&x<w-18&&y>54&&y<h-33;
+  terrain(w,h,X,Y,s);
+  const text=(str,x,y,c,size=11,align="center")=>{
+    ctx.fillStyle=c;ctx.font="bold "+size+"px monospace";ctx.textAlign=align;ctx.textBaseline="middle";ctx.fillText(str,x,y);
+  };
+  const line=(a,b,c,l=1,d=[])=>{
+    ctx.strokeStyle=c;ctx.lineWidth=l;ctx.setLineDash(d);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();ctx.setLineDash([]);
+  };
+  const circle=([x,y],r,c,l=1.5,f="")=>{
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+    if(f){ctx.fillStyle=f;ctx.fill()}
+    ctx.strokeStyle=c;ctx.lineWidth=l;ctx.stroke();
+  };
+  const marker=proj(m);
+  const visible=live.filter(k=>on(proj(current[k].xyz)));
+  text(site?visible.length+" / "+live.length+" in view":"+Y ↑",w-12,h-16,"#b1cbdc",11,"right");
+  for(const k of visible){
+    const p=current[k],point=proj(p.xyz);
+    if(k===selected)line(point,marker,color(k)+"8c",1.2,[4,5]);
+    let old=null;
+    for(let t=time-64;t<=time;t+=8){
+      const xy=proj(sample(k,t).xyz);
+      if(old)line(old,xy,color(k)+(k===selected?"c9":"86"),k===selected?3:2);
+      old=xy;
+    }
+  }
+  for(const k of down){
+    const pos=proj(current[k].xyz);
+    if(!on(pos))continue;
+    const [x,y]=pos,c=color(k)+(k===selected?"ff":"aa");
+    for(const d of [-1,1])line([x-5,y+5*d],[x+5,y-5*d],c,2);
+    if(k===selected)circle(pos,10,mint,1);
+  }
+  labels=[];
+  const busy=[marker];
+  const order=visible.slice().sort((a,b)=>a===selected?-1:b===selected?1:a-b);
+  for(const k of order){
+    const a=current[k],pos=proj(a.xyz);
+    let mark=pos;
+    trial:for(const r of [0,28,40,57,75,95]){
+      for(let t=0;t<2*Math.PI;t+=Math.PI/6){
+        const q=[pos[0]+r*Math.cos(t),pos[1]+r*Math.sin(t)];
+        if(on(q)&&busy.every(b=>Math.hypot(b[0]-q[0],b[1]-q[1])>29)){
+          mark=q;break trial;
+        }
+      }
+    }
+    busy.push(mark);labels.push({k,x:mark[0],y:mark[1]});
+    const shifted=Math.hypot(mark[0]-pos[0],mark[1]-pos[1])>.1;
+    if(shifted){
+      line(pos,mark,color(k),1.1,[3,2]);
+      circle(pos,3,color(k),1.2,color(k));
+    }
+    const radius=k<5?11:12;
+    if(k===selected||a.active)circle(mark,radius+3,mint,1.6);
+    if(a.active)circle(mark,radius+6,mint+"aa");
+    if(a.shot)circle(pos,19,"#ffe992",2.5);
+    circle(mark,radius,color(k),1.5,"#0e1a22");
+    text(slot(k),mark[0],mark[1]+.6,color(k),k<5?11:10.5);
+    ctx.save();ctx.translate(...pos);ctx.rotate(-a.yaw*Math.PI/180);
+    const d=shifted?4:radius+2;
+    ctx.beginPath();ctx.moveTo(d+9,0);ctx.lineTo(d,-4.5);ctx.lineTo(d,4.5);ctx.closePath();
+    ctx.fillStyle=color(k);ctx.fill();ctx.restore();
+  }
+  ctx.save();ctx.translate(...marker);ctx.rotate(Math.PI/4);
+  ctx.fillStyle="#113334";ctx.strokeStyle=mint;ctx.lineWidth=2;
+  ctx.fillRect(-7,-7,14,14);ctx.strokeRect(-7,-7,14,14);ctx.restore();
+  circle(marker,2,mint,1,mint);
+}
+el("chart").onclick=e=>{
+  const rect=el("chart").getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+  const choice=labels.find(g=>Math.hypot(x-g.x,y-g.y)<18);
+  if(choice)focusPlayer(choice.k);
+};
+el("prev").onclick=()=>navigate(-1);el("next").onclick=()=>navigate(1);
+el("jump").onchange=e=>{at=Number(e.target.value);render()};
+el("overpass").onclick=()=>feature("maps",10760,173950);
+el("inferno").onclick=()=>feature("extra",21298,256366);
+el("limit").onchange=()=>selectPool(card?.r,card?.tick);
+el("pool").onchange=()=>selectPool();
+el("mode").onchange=()=>selectPool();
+el("showcalls").onclick=()=>switchTo("calls");
+el("showmiss").onclick=()=>switchTo("miss");
+el("reset").onclick=()=>switchTo("all");
+el("site").onclick=()=>{site=true;update()};
+el("all").onclick=()=>{site=false;update()};
+el("quick").onclick=el("reveal").onclick=()=>reveal(!shown);
+el("play").onclick=start;
+el("back").onclick=()=>seek(time-32);
+el("forward").onclick=()=>seek(time+32);
+el("time").oninput=e=>seek(Number(e.target.value));
+el("search").onsubmit=e=>{
+  e.preventDefault();
+  const tick=Number(el("tick").value);
+  const matches=Object.entries(data.decks).flatMap(([pool,d])=>d.cards.filter(c=>c.tick===tick).map(c=>({pool,c})));
+  if(!matches.length){
+    el("note").textContent="No plant at this demo tick in either sample.";el("note").hidden=false;return;
+  }
+  const i=(matches.findIndex(a=>card&&same(card,a.c.r,a.c.tick))+1)%matches.length;
+  const {pool,c}=matches[i];
+  el("pool").value=pool;el("mode").value="all";site=false;
+  selectPool(c.r,c.tick);
+  if(matches.length>1){
+    el("note").textContent=`Matching demo ${i+1} of ${matches.length}. Find again to switch demos.`;
+    el("note").hidden=false;
+  }
+  el("tick").blur();
+};
+window.addEventListener("resize",()=>{floorKey="";update()});
+window.addEventListener("keydown",e=>{
+  if(!card||e.ctrlKey||e.metaKey||e.altKey||e.target===el("tick"))return;
+  if(e.key.toLowerCase()==="r"&&mode()!=="miss")reveal(!shown);
+  if(e.target.tagName==="SELECT"||e.target===el("time"))return;
+  if(e.key==="ArrowLeft")navigate(-1);
+  if(e.key==="ArrowRight")navigate(1);
+  if(e.code==="Space"&&shown&&(e.target.tagName!=="BUTTON"||e.target===el("reveal")||e.target===el("quick"))){
+    e.preventDefault();if(!e.repeat)start();
+  }
+});
+const [initialRow,initialTick]=location.hash.slice(1).split("-").map(Number);
+if(data.decks.extra.cards.some(c=>same(c,initialRow,initialTick)))el("pool").value="extra";
+selectPool(initialRow||10760,initialTick||173950);
+</script>
+</body>
+</html>

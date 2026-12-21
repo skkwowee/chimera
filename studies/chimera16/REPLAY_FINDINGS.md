@@ -472,3 +472,23 @@ At [897 completed plants](development/fuseclock.csv) in 83 development demos, bo
 [Gunfire, damage and footsteps](development/fusecue.csv) in the preceding half-second added no consistent casualty gain over poses, readiness, static sight lines, estimated smoke blockage and recorded flash state. Seventeen additional plants lacked a player sound stream. These are demo proxies. [At first defuse](development/fuseturn.csv), 103 rounds still had a T alive. In 96 matched pairs, the closest T fired within a second 24 times versus 27 at comparable non-defuse moments. From +0.25 to +1 second the extra turn toward the original C4 bearing was 0.66° [−5.43°, 6.06°]. The small positive result on core series reversed in additional series. Restricting controls to a CT within 63 units left just 22 pairs. Neither analysis establishes a reaction to sound.
 
 Run fuseclock16.py, fusekit16.py, fusefield16.py, fuserisk16.py, fusevalue16.py and fusecheck16.py. Run fusepush16.py before fusecue16.py. The onset comparison uses fuseturn16.py. All results are exploratory.
+
+## What changes the forecast after the plant?
+
+**The most useful updates came after a casualty.** At [seven clocks](development/fuseupdate.csv) from three to thirty seconds after the plant, both teams remained alive at 1,812 core cuts and 2,774 additional cuts. All comparisons below use the same eligible cuts. Longer contested rounds contribute more samples. Series resampling keeps a round's repeated observations together. Development only.
+
+At each clock we [predict the next three seconds](development/fusebehavior.csv) for each living player and [average CT win probabilities](development/fuseflow.csv) over 36 possible pairs of casualty counts. We average the results of two models, one using side strength and clock, the other also using movement, equipment readiness, sight estimates and recent activity. The direct comparison averages the same two outcome models without casualty counts. The frozen comparison carries the original plant forecast forward.
+
+| Split | Frozen at plant | Updated direct | Updated with casualties | Gain over updated direct, 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Held maps | .10384 | .08369 | .08058 | .00311 [.00122, .00536] |
+| Held teams | .10279 | .08135 | .07862 | .00273 [.00084, .00482] |
+| Additional series | .10718 | .08157 | .08111 | .00046 [−.00100, .00190] |
+
+[Restrict to unchanged rosters](development/fusealarm.csv) and the gain over the frozen forecast falls to .00173 [−.00246, .00621] on maps and .00129 [−.00555, .00689] in additional series. With no HP change through five seconds, the frozen forecast even had a lower point estimate. The headline reduction over the frozen forecast cannot be credited to reading an impending rotation. Integrating counts of players firing, approaching or moving away separately yielded little improvement over the detailed direct model.
+
+**Approach and cover.** [At plant](development/fusejoin.csv), assigning recent movement to the right defenders improved the distribution of approach counts versus a teammate swap by .02116 on maps and .01423 in additional series. Incorporating those forecasts scarcely changed round predictions. [At the first eligible CT death](development/fusecover.csv), modeling surviving defenders against the actual killer improved predictions of firearm damage to that killer within two seconds over distance by .02179 [.00161, .04243] on maps and .01214 [.00116, .02309] in additional series. Much of the gain was within half a second. The top-ranked helper was correct in 26 of 31 held-map replies with multiple candidates versus 21 for distance, but only 28 of 44 additional replies versus 31. Naming a specific helper remains unreliable.
+
+**Ongoing fire versus new engagements.** [Logged actions](development/fusepulse.csv) helped predict another shot. On held maps, adding the latest half-second of fire, steps and damage to current sight and motion cut shooting Brier from .10139 to .09422 across 9,477 player observations. The gain was .00784 in 15,018 additional observations. [Refitting on players who had neither fired nor lost HP for two seconds](development/fusefresh.csv), the extra benefit of opponent events was .00039 [−.00051, .00114] on maps and .00110 [.00044, .00175] in additional series. Reassigning distance-weighted cues to a teammate performed similarly. A demo sound event cannot tell us who heard it.
+
+After preparing the plant studies, run fuseupdate16.py, fusepulse16.py, fusebehavior16.py, fuseflow16.py, fusealarm16.py and fusefresh16.py. The plant and first-death tests use fusejoin16.py and fusecover16.py.
