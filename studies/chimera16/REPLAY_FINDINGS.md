@@ -1121,3 +1121,33 @@ Across 24,963 scorable pauses the three-way Brier for a T lead, tie or CT lead i
 - [Lateral movement at a defuse tap](development/tandempeek.csv) favored the open side in 10 of 21 hidden pairs with a single available direction. One moved the opposite way. **All six hits followed release of the defuse.** Timing does not support claiming those shots interrupted it. Twenty of 21 had a preceding CT step, leaving little leverage to isolate a hearing response.
 
 Strict refits exclude both teams, map and event. Intervals resample series holding exploratory fits fixed. After the anchor studies run tandemgrid16.py, tandemflow16.py, tandemdirect16.py, tandemvalue16.py, tandempace16.py, tandemcontrol16.py and tandemaudit16.py. Separate checks are tandemcue16.py, tandempeek16.py and tandemshift16.py. Run tandemcall16.py for [the drill](REPLAY_COACH.md#breaking-a-tie-or-erasing-a-deficit).
+
+## Which teammates are lost together?
+
+### Separate the count from the names
+
+[The roster alternatives](development/rostergrid.csv) enumerate the possible groups of teammates who could fall by the plant or the live 15-second checkpoint. Train a conditional model to choose among legal sets of the same size. [When given the number of casualties](development/rosterpick.csv) on 14,055 side observations with a loss, it picked the exact players 52.5% of the time versus 21.8% for a uniform draw. For two or more deaths it scored 49.3% versus 15.5%. This diagnostic supplies information unavailable during a real forecast.
+
+[The prospective comparison](development/rosterjoint.csv) instead averages over every possible count and endpoint. Hold the count model fixed. For each team score the exact victim set at a plant or a continuing 15-second checkpoint, plus two no-plant round finishes. Average the two team Brier scores over 24,963 scorable pauses. Five missing rosters affect only tactical scoring.
+
+| Allocation model | Endpoint and exact set | Individual loss at checkpoint |
+|---|---:|---:|
+| Uniform among live teammates | .511797 | .085578 |
+| Earlier individual probabilities converted to subset odds | .503203 | .079767 |
+| Location and resources | .505381 | .080783 |
+| Add sight and aim | .502949 | .079532 |
+| Add current movement and demo cues | .502669 | .079367 |
+| Add interactions between possible victims | .502447 | .079371 |
+| Also track early gun victims | .501995 | .079161 |
+
+[Shared exposure and proximity](development/rostercheck.csv) improved the exact-set score by .000222 [95% series interval .000143, .000299] with essentially no change for individuals. [Tracking early victims](development/rosterpath.csv) further improved it by .000452 [.000319, .000587]. On paths where the C4 was already planted within five seconds a later gun death can occur after the checkpoint, so that death is never forced into the set. Holding count probabilities fixed, early victim tracking also helped on held maps, held teams and extra series. Shuffling early identities among living teammates worsened the strict exact-set score to .511633.
+
+### Can better player forecasts improve round odds?
+
+[The value model](development/rostervalue.csv) accounts for each potential victim's health, kit, weapon readiness, equipment, C4 and proximity relative to teammates. It keeps the joint team loss counts, then treats identities across sides as independent given those counts and endpoint. Strict preplant win Brier improved from .167874 with counts alone to .167809. The gain over the earlier .168000 model was .000191 [series −.000285, .000669]. Full core scores worsened from .148330 to .148719 on held maps and .146697 to .147003 on held teams. Keep the earlier model.
+
+- [Nonfatal damage](development/rosterhurt.csv) was easier to predict by estimating survival and then injury among survivors. At plant the score moved from .075854 to .075240. [Applying those forecasts to the predicted roster](development/rosterhealth.csv) reduced individual remaining-HP mean squared error from 952.0 to 933.9 HP². Cycling wounds between teammates gave 944.5. Team totals barely distinguished correct from shuffled assignment. This score counts no remaining HP mass on a no-plant finish. Using mean wounds in the win calculation scored .167938, a small regression.
+- [Gear recovery](development/rostergear.csv) tracked 5,500 preplant firearm deaths with survivors on both sides. A nearby opponent picked up the same gun family within three seconds in 210 cases. Accounting for the right players' inventories improved Brier from .038500 for distance to .037295. Rotating inventories gave .038593. Item identity remains unverified.
+- [Teammate cover](development/rostercover.csv) after planting was hard to call early. Among 20,326 ordered opportunities only 160 featured firearm damage back to the same shooter. Current aim helped over movement alone, but the more detailed sight model added little to heading. Just four of the top 100 projected return-fire calls were correct a second or more before the injury.
+
+Strict refits exclude both teams, map and event. Development intervals hold fitted predictions fixed and omit repeated model selection. After the tandem studies run rostergrid16.py, rosterpick16.py, rostercheck16.py, rosterpath16.py, rosterjoint16.py, rostervalue16.py, rosterhurt16.py and rosterhealth16.py. Separate checks are rostercover16.py and rostergear16.py. Run rostercall16.py for [the replay drill](REPLAY_COACH.md#which-teammates-are-at-risk).

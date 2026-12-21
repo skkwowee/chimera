@@ -1135,3 +1135,14 @@ Open [the numbers drill](../../outputs/chimera16/dueldesk_local/tandem.html). Fi
 - **MOUZ vs FaZe, Ancient round 13, first contested defuse.** The CT released after nine ticks. A sampled line opened at +20 ticks and damage arrived at +50. Describe the fight after the tap. Check the attacker's own recording for the first cue before attributing the swing to sound.
 
 Use opponent risks only in spectator review. In player feedback, ask when a teammate could cover the cross and whether that movement had already started.
+
+### Which teammates are at risk?
+
+In the [roster drill](../../outputs/chimera16/dueldesk_local/roster.html), predict which single player or pair will be lost by the plant or at the live 15-second sample. If the round finishes without a plant first, the call misses. A pair hit requires both named losses. Other deaths can occur too.
+
+[The first 40% individual call](development/rostercall.csv) reached 1,588 of 1,811 rounds with 875 hits and 713 misses. The forecast averaged 57.1% versus 55.1% observed. Median warning was 2.42 seconds on hits, with 388 at least three seconds early. The first 15% pair call reached 1,554 rounds. It hit 398 times and missed 1,156, with 26.8% predicted and 25.6% observed. Median lead to the first named death was 2.48 seconds on hits. The 50% pair cutoff overestimated risk at 57.6% versus 45.7% observed.
+
+- **B8 vs MIBR, Ancient round 3, 30 seconds.** CT1 and CT5 had a 71% joint forecast. T1 fell first. CT5 followed at +2.44 seconds and CT1 at +11.81. Both were gone at the checkpoint.
+- **Falcons vs FURIA, Mirage round 17, 75 seconds.** The highest pair forecast gave CT3 and CT5 an 82% chance of both falling. CT3 died at +0.89 seconds. CT2 fell later and CT5 survived. The team loss count alone would miss this error.
+
+Keep these names and opponent risks in spectator review. From the player's recording, mark the first hit, when they reached cover and when a teammate could return fire. A disappearing sightline might reflect the shooter turning. Avoid inferring awareness or attributing survival to a single movement.
