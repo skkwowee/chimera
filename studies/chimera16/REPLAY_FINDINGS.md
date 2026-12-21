@@ -1267,3 +1267,26 @@ Updating every pause had a larger point gain on teams but wider intervals spanni
 4. [Projecting teammates' movement and sight](development/braidcover.csv) improved Brier for the opening shooter, victim and trade responder from .062142 to .061739, including no trade. Correct top choices on 831 trades moved from 292 to 297. [Early teammate movement](development/braidcue.csv) predicted a later approach even when nobody was inside the estimated step radius. This supports coordinated movement. Evidence of relayed sound remains weak.
 
 After the strand and breach studies run braidtail16.py, braidset16.py, braidrate16.py, braidsite16.py, braidwin16.py, braidblend16.py, braidgate16.py and braidcall16.py. The cover and cue studies run separately. Strict folds exclude both teams, tournament and map. Validation and independent confirmation remain closed.
+
+### Which duel changes the round forecast?
+
+The model can assign a different round forecast to each of the 50 possible opening shooter and victim pairs and to no opposing gun kill within five seconds. For each case [average over the possible second kill and remaining ten-player rosters](development/focalprice.csv). Recombining those 51 estimates recovered the earlier tactical prediction to within .0000002. The conditional differences describe associations. They cannot establish what changing an action would have caused.
+
+**The direction of the first fight matters.** In 3,239 preplant pauses with at least one static opposing line, round-win Brier was .166100 for the direct model, .163257 if either member of each projected duel was equally likely to win, and .160429 with the learned direction and follow-up. Reversing those chances scored .171089. Removing the second gun kill scored .162202. A [stronger direct comparison](development/focalwin.csv) with the same contact features on both sides still favored projecting rosters by .004971 [.003040, .006951] across 3,795 preplant and postplant pauses.
+
+- Among the 2,263 preplant cases with an unambiguous first gun kill, [adding current facing angles](development/focalangle.csv) to equipment, motion and static geometry reduced direction Brier from .209851 to .189323. Using yaw and pitch from half a second earlier scored .201706 and using a teammate's angles .210317. This diagnostic supplies the pair being scored. The actual round forecast averages over all pairs. The smoke and flash comparison alone was inconclusive.
+- [Swapping forecast components in every order](development/focalparts.csv) explains why the best first-kill predictor differs from the best round predictor. Across all 24,968 preplant clocks the pressure model lost .005212 on the opening shooter and victim, mostly from estimating whether anyone would fall. It gained .000184 on the round. Incidence accounted for .000089, pair selection .000028 and direction .000067. The decomposition shares the same held follow-up estimates.
+- At a newly sampled opening, [other engagements](development/focalcue.csv) improved prediction of who would deal damage first from .18072 to .17897. When only one player had evidence of competing engagements, they dealt damage first in 444 of 1,142 decisive exchanges. The gain was uncertain using only the last sample. Earlier frames require the round to continue to a regular pause. Prior gunfire lost most of its value after accounting for other threats. Step evidence added little.
+
+### Updating the full development candidate
+
+[Apply half the change in log odds](development/focaltransfer.csv) between direct and tactical models at preplant pauses with an open static ray. Elsewhere before the plant, update only the estimated direction of the opening duel from the motion model to the richer support model. Keep the predicted pair, continuation and incidence fixed there. Preserve exact endpoints and all postplant odds.
+
+| Refit | Prior | Combined | Brier gain and 95% series interval | Series improved | Ten-bin calibration error |
+|---|---:|---:|---:|---:|---:|
+| Teams | .148225 | .147979 | .000246 [.000115, .000383] | 11/16 | .010871 → .010856 |
+| Maps | .149956 | .149666 | .000290 [.000141, .000446] | 13/16 | .015282 → .014737 |
+
+[Seven of eight maps improved](development/focalaudit.csv) in each refit. Omitting the five most favorable rounds left gains of .000136 and .000176. The incremental gain over updating only open lines includes zero in both splits. The same 12,396 development pauses enter both refits with equal series, round and within-round weights. The intervals hold predictions fixed and omit the cost of choosing rules from prior results. Keep this as a research candidate. Both reserved sets remain closed.
+
+After the braid studies run focalprice16.py, focalparts16.py, focalangle16.py, focaltransfer16.py and focalaudit16.py. Run focalcover16.py before focalcall16.py. Separate checks are focalcue16.py and focalwin16.py.

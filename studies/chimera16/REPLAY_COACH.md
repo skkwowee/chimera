@@ -1208,3 +1208,19 @@ Build the [offline C4 viewer](../../outputs/chimera16/dueldesk_local/braid.html)
 Open access uses the 600-unit carrier and 900-unit defender route bands at five seconds. Exclude carriers already near site from that call. Of the correct plant calls, 430 led by at least one second.
 
 On Dust2, Natus Vincere vs Spirit round 13 at 80s, the 99% plant forecast landed at +4.06s with no deaths. On Inferno, Falcons vs Natus Vincere round 17 at 35s, a 97% forecast missed. T reached open access and won, but the plant had yet to happen at five seconds. For spectator commentary distinguish reaching the site from completing the plant. In player review ask which teammate had committed to cover the carrier and what the player could verify through their own view and communications. Withhold unseen opponent positions and model probabilities.
+
+### Reading a crossfire
+
+[Open the offline angle viewer](../../outputs/chimera16/dueldesk_local/focal.html) after running [focalcall16.py](focalcall16.py). The compass rotates with the subject. It shows relative bearings and distances for all living players. The two highlighted opponents in a crossfire have estimated views and loaded guns. We measure their separation in three dimensions at the exposed player.
+
+[Of 274 exposures to multiple ready opponents](development/focalcover.csv), 36 had a second threat at least 60° from the primary threat. The exposed player died within one second in 29 of those 36 cases, versus 109 of 238 narrower cases. Adding separation to the model reduced one-second Brier from .17809 to .17034. The previous half-second's angle worked about as well. There are only 33 wide-exposure rounds.
+
+| [Spectator calls](development/focalcall.csv) | Hits / calls | False alarms | Forecast / observed | Median lead on hits | Hits with ≥0.5s |
+|---|---:|---:|---:|---:|---:|
+| Wide crossfire, all exposures | 29 / 36 | 7 | 76.7% / 80.6% | 0.34s | 9 |
+| Exact opening kill, any open line | 476 / 966 | 490 | 51.8% / 49.3% | 0.36s | 180 |
+| Exact opening kill, no open line | 344 / 1,098 | 754 | 33.1% / 31.3% | 1.21s | 318 |
+
+The kill lists use the first preplant forecast per round reaching 35% with any static opposing line or 20% without one. The named shooter and victim must produce the first opposing firearm kill within five seconds. Ties miss.
+
+On Dust2, Falcons vs MOUZ round 16 at 90s, CT5 and CT2 had possible views 142° apart. T1 fell after 0.91s and T still won. On Ancient, MOUZ vs The MongolZ round 13 at 45s, CT1 survived the one-second window despite 151° separation and a 94% risk estimate. For player review rewind before the exposure. Check the player's own view and communications for the last moment they could stay covered until a teammate was ready. Keep unseen positions, spectator angles and conditional odds out of that advice.
