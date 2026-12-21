@@ -1170,3 +1170,15 @@ In [the two-fight drill](../../outputs/chimera16/dueldesk_local/ripple.html), pa
 - **Falcons vs Vitality, Inferno round 3, tick 27788.** CT3 had 28 HP after T3 hit them. The 93.7% prediction that CT3 alone would fall missed. Both survived the window and CT won.
 
 Keep the second fight on the spectator screen. In player review, use their recording to mark when the kill feed, radar or a call first indicated a change elsewhere. Ask what they could still cover after that cue. A forecast does not establish that moving earlier would have won the round.
+
+### Three seconds, ten players
+
+Open [the exact-list drill](../../outputs/chimera16/dueldesk_local/weave.html). After the hit, pick every player who will fall within three seconds. Order does not matter. A missing or extra death counts as a miss. The bars show individual risk. Compare the listed combination's probability with the estimate under independence.
+
+[First qualifying calls](development/weavecall.csv) with one named loss at 45% covered 1,226 of 1,784 rounds. The forecast averaged 55.6% and hit 736 times (60.0%), missing 490. Median warning was .30 seconds on hits. With multiple losses at 20%, 188 of 733 calls were correct. The model overestimated success (30.0% vs 25.6%). Of the correct calls only nine gave a full second before the first death.
+
+- **G2 vs Natus Vincere, Dust2 round 10, tick 86828.** CT5 hit T3. The model gave 62% to losing exactly those two. CT5 fell first at +.06 seconds, T3 at +.66. CT won.
+- **Natus Vincere vs Spirit, Mirage round 14, tick 131509.** T5 hit CT4. Both were forecast to fall together at 57%. T5 fell at +.25 seconds and CT4 survived the window. CT won.
+- **MOUZ vs Spirit, Nuke round 1, tick 15777.** The model gave 80% to T1 being the only loss. Nobody fell in the next three seconds.
+
+For spectator commentary distinguish a return kill from a save. In player review use the player's own recording and communications. Mark the first available teammate cue and when the player could actually cover the angle. Leave hidden opponents and forecasted deaths out of the advice.

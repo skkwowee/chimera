@@ -1207,3 +1207,32 @@ Learn how the 12 combinations relate to winning inside each training fold. At te
 - [Personal activity](development/ripplesound.csv) helped identify the next shooter among 28,521 teammate opportunities with no gunfire in the prior half second through impact. With movement and lines to all opponents included, recent activity reduced next-second fire Brier from .063230 to .062876. Estimated sound exposure per listener brought only .000006 additional gain [−.000088, .000096]. The data do not support attributing teammate arrivals or wins to a heard footstep.
 
 After the refuge studies run ripplegrid16.py, ripplekit16.py, ripplepath16.py, rippleaway16.py, ripplejoint16.py, rippleaudit16.py and ripplecall16.py. Separate cue tests are rippleflash16.py and ripplesound16.py. The [spectator exercise](REPLAY_COACH.md#two-fights-at-once) includes every qualifying call.
+
+## Which of the ten players fall together?
+
+**Learning which losses go together improved the forecast of the three-second change in team numbers in all 61 development series.** The model kept every player's individual risk fixed. Exact casualty lists improved in 60 series. Round-win forecasts still favored the earlier two-fight approach.
+
+At the [10,981 injury pauses](development/weavegrid.csv) there were 84,665 living slots. In the next three seconds or through round end, 15,424 died, including 4,748 outside the initial pair. The model considers all 1,024 possible subsets of ten players, excluding slots already dead. Order and killer identity do not enter this target.
+
+The [first version](development/weavefit.csv) fit each player's conditional odds of falling given the other losses in training. Symmetric terms include shared attackers, mutual aim, teammate spacing, exposure, and who took part in the original fight. At test time the model scores all possible lists from impact features alone. The exact-list Brier fell from .780654 to .759430 but individual Brier worsened from .094423 to .095351. Delaying headings by half a second or cycling them among teammates also hurt the independent forecast.
+
+The [second version](development/weavebalance.csv) adjusted each player's intercept until the combined model reproduced the independent model's individual probabilities within 0.00000001. Below, Brier sums over mutually exclusive classes. The margin measures the difference between the teams' death counts.
+
+| Development comparison | Independent | Linked with same risks | Gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Exact list, strict | .780654 | .761080 | .019574 [.017465, .021570] |
+| Margin, strict | .704888 | .674502 | .030386 [.026815, .033844] |
+| Margin, core held maps | .712581 | .677669 | .034912 [.030397, .039643] |
+| Margin, core held teams | .711016 | .676460 | .034556 [.029818, .039614] |
+| Margin, extra series | .699867 | .672840 | .027027 [.022266, .031895] |
+
+The most likely list was exactly right 37.9% of the time versus 35.2% under independence. Cycling links among living teammates while again matching individual risks worsened exact-list Brier to .777383. This supports learning which players share a fight. It cannot tell us whether a teammate's decision caused another player to die.
+
+### Where the improvement stops
+
+- [Survivor health](development/weavehealth.csv) mattered for projecting HP. Estimating further damage lowered mean squared error from 621.0 to 586.5 HP² across all living slots, averaged within each pause. Subtracting damage messages disagreed with sampled HP in 3,295 cases. The study used exact health at three seconds or [the earlier round end](development/weaveend.csv). The alive indicators agreed with death events.
+- [Integrating every possible roster](development/weavevalue.csv) scored .150413 on winning the round versus .150721 with independent deaths and .148218 with the two-fight forecast. Omitting projected wounds scored .150124. Keep the two-fight model at injury. The stronger [direct comparison](development/weavedirect.csv) with nonlinear interactions recovered 62% of its earlier advantage. The remaining gap of .000566 [−.000303, .001444] is uncertain. On first qualifying injuries alone the direct model was slightly ahead.
+- [Linking both fights](development/weavelink.csv) at a common three-second horizon mainly helped predict whether another casualty occurred. With teammate coverage and fixed outcome probabilities for each fight, joint Brier improved from .686997 to .686491. Which side would suffer the outside loss remained difficult.
+- [Teammate intervention](development/weavetrade.csv) was predictable from sight and aim. Brier for an ally killing the shooter within three seconds improved from .105499 to .099672. Of 1,554 such episodes the wounded player survived the window in only 484. An intervention can come after the original victim falls.
+
+Strict folds exclude both teams, map and tournament. Repeated clocks may overlap. Series intervals condition on fitted predictions and omit model selection. Validation and independent confirmation remained closed. After the ripple studies run weavegrid16.py, weavefit16.py, weavebalance16.py, weaveend16.py, weavehealth16.py, weavedirect16.py, weavevalue16.py and weavecall16.py. Separate checks are weavelink16.py and weavetrade16.py. See [the three-second exercise](REPLAY_COACH.md#three-seconds-ten-players).
