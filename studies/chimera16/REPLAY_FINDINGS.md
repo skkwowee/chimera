@@ -2594,3 +2594,37 @@ In the [smoke study](development/jarrahcue.csv), 120 of 432 silent players facin
 [Exact footstep cadence](development/jarrahview.csv) scored .036294 against .036270 for counts on 83,410 quiet player observations. An exploratory shared-step gain for kills weakened when the choice of reporting teammate changed. Keep the counts baseline.
 
 Run jarrahvalue16, jarrahnet16 and jarrahrace16 after Iroko, then jarrahscore16 and jarrahdeck16. Jarrahbank builds the common GPU features. Run jarrahview16 separately. For jarrahcue16 use arguments 0, 1, 2 and repair in separate sequential calls to prepare local event poses, then run without arguments. All comparisons use development data. Strict excludes both teams, event and map. Map-only may share series. Intervals resample series at fixed predictions. Secondary analyses overlap. Both reserves remain closed.
+
+## Kauri · Can firing rhythm predict who hits back?
+
+**In the 125 ms after a pause during a fight, two previous shot intervals helped predict who fires first.** Across 7,201 fresh injuries with both players still alive a quarter second later, four-outcome Brier dropped from .447923 to .387861. This is a 13.4% reduction against a clock using role and time since last shot. The [cadence study](development/kauricue.csv) is exploratory. The planned test of whether the latest turn added information gave a much smaller result.
+
+- The four outcomes are victim first, attacker first, tied or neither by eight ticks after the pause. The training-only clock learns the distribution of each player’s next firing tick. One interval scored .395945. Adding the preceding interval gained .008083 [.006599, .009601]. When the last two gaps were six then seven ticks in the active sample, 1,596 of 1,816 next observed gaps were six. Only one was another seven. A weapon cycle can look like a fast reaction.
+- Compared with elapsed time alone the two-interval clock improved ordering in 60/61 series. Accuracy rose from 69.5% to 73.8%. Victim-first calibration error rose from .0095 to .0153. For the downstream models the timing features for each training example exclude its own series.
+- Did the victim deal the next gun damage involving them, against their attacker within one second? Adding the timing model to the firing and pose controls reached .123502 vs .124970 with elapsed time and .126423 for the base controls. Recent turning alone scored .126211, almost identical to .126186 substituting an older turn. Of 629 victims acquiring alignment within ten degrees, orientation alone sufficed for 507 who would have missed that threshold with translation alone. Neither attention nor deliberate reactions follow from these observations.
+- The cadence model worsened victim-side round Brier from .154432 to .155561. Among 764 first calls at 40%, 407 correctly anticipated an answer. Only 16 correct calls provided half a second of lead. The median was three ticks, about 47 ms.
+
+### Forecasting before the first loss
+
+On 24,968 regular preplant pauses, [Link](kaurinet16.py) predicts an opening exchange by one second or later by three seconds. It scores 50 directed opposing pairs and no exchange. The opening event was firearm damage in 5,374 cases and an attributed casualty without earlier qualifying damage in 41. Ties at death allow damage. The model also forecasts first gunshot, individual actions, return kills and survival. All these are spectator estimates. No future event selects an input.
+
+| What happened after the opening exchange | Cases | Opening side won | Trades by 3 s |
+| --- | ---: | ---: | ---: |
+| Opener kills that target first | 3,243 | 70.6% | 324 |
+| Target kills the opener first | 630 | 34.1% | 69 |
+| Another pairing gets the first kill | 532 | 55.3% | 56 |
+| No attributed kill | 1,010 | 58.3% | 0 |
+
+The table groups by realized outcomes and cannot measure the effect of initiating a duel. Link averages over the four possibilities for every potential opener. A different pairing receives the direct model’s probabilities renormalized outside the first duel. Direct learns the opening and kill tasks separately.
+
+The [primary test](development/kauriscore.csv) favored Direct. Summed first-kill Brier including no death and unknown source was .231187 vs .232114 for Link, an excess of .000927 [.000274, .001548]. Direct also won with teams and event excluded by .001064 and map excluded by .001952. The direct output trained inside Link scored .231228. Use Direct for the next kill and retain Link’s breakdown for studying failure modes.
+
+Short aim, motion and weapon history reduced first-shooter Brier from .519574 to .514845. Rotating these features among living teammates scored .519670. Removing estimated listener cues scored .523349, moving cues to the wrong teammate .516838, averaging by team .515615 and repeating the older half-second .517561. Removing movement and projected lines raised first-kill Brier to .236722. Trade Brier improved from Iroko’s .015842 to .015637 [.000036, .000378 gain]. With the same roster prices, Link’s winner Brier was .179402 vs .179349 for Direct.
+
+### Two checks on the longer game
+
+In [friendly information only](development/kauriview.csv), personal step estimates mainly identified who would enter a fight. In a three-stage decomposition, predicting involvement accounted for 94% of the gain over team step counts. The estimated contribution from converting an opening hit into a player-count lead at both five and seven seconds was slightly negative and uncertain. Adding estimated teammate aim coverage gave no reliable benefit either.
+
+The [winner audit](development/kaurivalue.csv) reproduced Sumac Average .152308 vs .180025 for a direct roster model. Rebuilding the last adjustments and erasing later history found no timing leak in those channels. The post-Credit gain of .018763 is vulnerable to repeated selection. A deliberately intensive search over synthetic histories with randomized series residual signs produced a median apparent .018854 gain on reused data and failed on excluded signs. This is a stress test, with no estimate of the actual bias. Keep Sumac exploratory.
+
+Run kauribank16 after Iroko and Reticleraw, kaurinet16 with three seeds, then kauriscore16 after Jarrah Value and kaurideck16. Run kauricue16, kauriview16 and kaurivalue16 independently. Strict excludes both teams, event and map. Map-only may share series. Intervals resample series at fixed predictions. Both reserves stayed closed.

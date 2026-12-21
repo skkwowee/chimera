@@ -1979,3 +1979,22 @@ The [four lists](development/jarrahdeck.csv) overlap and take the first qualifyi
 - PARIVISION–Vitality, Inferno round 22 at 85 s. Despite a 60.8% stop forecast, T2 took three kills before CT2 answered at +4.28 s. Even a trade inside five seconds can come too late to prevent two more losses.
 
 For friendly-only review, check who could support your next move after a shared footstep estimate. At 20%, partner alerts matched 49 of 203 timely damage exchanges, with 154 misses. The model predicted 24.2% against 24.1% observed. Median lead on hits was three seconds. These are prompts for reviewing spacing. A shared estimate cannot establish that either teammate heard anything.
+
+## Kauri · From first damage to first kill
+
+[Open the spectator replay](../../outputs/chimera16/dueldesk_local/kauri.html). Before revealing the next three seconds, identify the likely first target. Check which teammates are already facing the same area. When the first kill differs from the opening damage, look for a second shooter or an unrelated fight. These diagrams expose both sides and belong in spectator review only.
+
+Each [list](development/kaurideck.csv) takes the first qualifying pause in each of 1,811 rounds. Lists overlap. Lead measures time to the first exchange on correct calls. The rings mark the most likely opening pair. The other forecasts average over all possible pairs.
+
+| Call | Hits / calls | Misses | Predicted / observed | Median lead | Hits with ≥1 s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Exact opening pair and direction ≥45% | 576 / 1,014 | 438 | 63.4% / 56.8% | .20 s | 29 |
+| Opener takes the kill ≥60% | 473 / 705 | 232 | 69.3% / 67.1% | .22 s | 40 |
+| Target reverses the fight ≥14% | 73 / 509 | 436 | 18.2% / 14.3% | .13 s | 5 |
+| Different duel ≥12% | 71 / 452 | 381 | 16.3% / 15.7% | .20 s | 2 |
+
+- MOUZ–Vitality, Dust2 round 16 at 95 s. T1 hit CT4 at +1.44 s. CT4 answered with a kill at +2.70 s. CT won. The reversal forecast was 24.3%.
+- Aurora–The MongolZ, Mirage round 11 at 60 s. The model gave a 90.5% chance to the opener finishing the same duel. T1 hit CT3 at +.22 s, then T3 finished CT3 at +1.67 s. T won. The side was successful even though the individual forecast missed.
+- MOUZ–Spirit, Dust2 round 2 at 75 s. T4 hit CT4, CT3 killed T1 and T2 traded CT3, all in .67 s. Follow the second duel when watching the replay.
+
+For a friendly-only exercise, review who could cover the next exchange after a possible footstep. Of 413 first involvement alerts at 10%, 53 named a participant with the required lead. Of these, 35 dealt the first damage and 18 received it. Just 14 calls identified an opener whose team held the player-count advantage at both later checkpoints. Use the cue to review spacing without assuming who heard it or where an opponent was.
