@@ -2036,3 +2036,26 @@ Each [list](development/merantideck.csv) takes its first qualifying pause from 1
 - FaZe–MOUZ, Nuke round 12 at 90 s. A 95.4% plant forecast misses. T2 kills CT4 at +1.45 s and T win without planting.
 
 For commentary on the plant, hedge early calls. The route and support model caught 751 of 897 plants within its stated window. It gave 539 correct calls at least five seconds in advance. C4 timing alone caught 812, with 438 at least five seconds early. Of the route model's 314 misses, 114 planted later. For player review, use friendly positions and the known C4 state to ask whether the next teammate can cover the carrier or a withdrawal. A nearby step estimate alone is weak evidence that help is coming.
+
+## Nyssa · Follow the second casualty
+
+[Open the spectator replay](../../outputs/chimera16/dueldesk_local/nyssa.html). Start with **Two sightlines**. Each row shows the player's shot forecast for three seconds, death forecast for five and chance of going down second. Check the number of opponents who might have a view of that player. The rings indicate Kauri's leading opening pair. Use **False alarms** to see when the player survives anyway. Compare loads a similar duel from a different series.
+
+Each [list](development/nyssadeck.csv) starts with the first call per round from 1,811 rounds. Lists overlap. The model chooses the player before the outcome is known. Second requires a first death by three seconds and another by five. Lead is to the named casualty, the second if both are named, or to the plant. Carrier means the player holding C4 at the pause, including cases where they pass it on.
+
+| First call | Hits / calls | Misses | Forecast / observed | Median lead |
+| --- | ---: | ---: | ---: | ---: |
+| Named player dies ≥60% | 676 / 893 | 217 | 74.0% / 75.7% | .47 s |
+| Multiple possible sightlines, named player dies ≥50% | 126 / 166 | 40 | 76.0% / 75.9% | .43 s |
+| Named second casualty ≥15% | 104 / 523 | 419 | 20.4% / 19.9% | 1.45 s |
+| Both casualties in order ≥15% | 65 / 318 | 253 | 19.8% / 20.4% | 1.52 s |
+| Carrier dies by five and no plant by fifteen ≥20% | 204 / 452 | 248 | 33.9% / 45.1% | 1.38 s |
+| Plant within fifteen ≥50% | 764 / 1,070 | 306 | 73.1% / 71.4% | 7.19 s |
+
+Only 3 of 65 correct ordered calls came a full second before the first death. With four misses in five, use those forecasts as questions during replay. The plant calls had 546 hits at least five seconds early. The carrier-loss forecast underestimated its event rate on first calls. The replay uses the original Nyssa sequence probabilities, before the separate count adjustment. Its plant and carrier calls come from the separate C4 model.
+
+- G2–Vitality, Dust2 round 17 at 85 s. CT2 faces multiple possible lines. CT2 kills T2 at +.17 s, then T1 trades at +1.62 s. Winning the first exchange leaves CT2 exposed.
+- MOUZ–Spirit, Nuke round 14 at 40 s. The forecast puts 64.4% on T5 then T4 falling. CT3 kills T5 at +.03 s and CT4 kills T4 at +.83 s. One team loses two players to different defenders.
+- FaZe–MOUZ, Overpass round 17 at 95 s. The leading sequence has T4 then CT5 falling. CT5 instead kills both T4 and T5. The forecast picked the first casualty and missed the follow-up.
+
+For player review, keep the opponent tracks hidden. Revisit whether the player's own view changed rapidly after the first hit and whether a teammate could cover a withdrawal. The friendly-view study found 31 hits from another attacker in 45 cases where the apparent contact changed, with only two correct warnings a second ahead. That is a slow-motion review cue. Neither an estimated sightline nor a sound radius establishes what the player noticed.

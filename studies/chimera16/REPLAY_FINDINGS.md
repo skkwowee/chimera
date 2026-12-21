@@ -2699,3 +2699,54 @@ In [1,847 exchanges](development/meranticue.csv) the primary test of lateral cov
 In [6,104 friendly injury reviews](development/merantiview.csv) half a second after impact, teammate shot order offered little for victim death within two seconds. Estimated teammate step reports improved prediction of friendly damage to any opponent before the victim died from .135227 to .134065. The gain for hitting the original attacker was only .000038 [−.000073, .000147]. Only 31 of 416 alerts correctly anticipated friendly damage at least a second in advance.
 
 Run merantibank16 after Iroko, merantinet16 after Kauri, then merantiscore16. Run merantivalue16 with Wakeroute, Leanclock, Passagegrid, Jarrah Value and Rowan Credit available, then merantiprice16 and merantideck16 with Kauri scores. Run meranticue16 with extract after Laurel and again without arguments. Run merantiview16 separately. Development only. Both reserves stayed closed.
+
+## Nyssa · Who falls second?
+
+The clearest gain was in individual survival. On 24,968 regular preplant pauses, forecasting the first two casualties and the remaining risk improved five-second death Brier from .043477 to .039987. A separate adjustment for the team's likely losses brought it to .039323. The stronger round-win baselines still held up.
+
+### A second threat beyond the main duel
+
+The [primary comparison](development/nyssascore.csv) adds the next strongest opponent, angular separation, supporting teammates and reciprocal pressure to a model with each player's strongest incoming and outgoing threat. Both use all 50 directed opposing pairs for the first casualty, trade and trader survival. Top limits the extra summaries given to each player. Full adds the other relationships. [Threat estimates](nyssabank16.py) use aim, readiness, estimated sight and short projections of movement, with smoke and flash checks. They have access to both sides.
+
+[The model](nyssanet16.py) forecasts the first casualty by three seconds. For every possible first victim and time bin, it estimates which other player will die next by five seconds, or nobody. The second forecast depends on the first victim's side and timing, with the victim excluded from further deaths. Finally it scores each remaining player's risk conditional on occupying neither position. This includes deaths after three seconds when there was no qualifying first casualty. Only the training losses use realized sequence positions. Average three seeds after integrating possibilities. Six tied first and second deaths are ordered by slot.
+
+| Development split | Direct death | Top | Full | Full gain over Top with 95% series interval |
+| --- | ---: | ---: | ---: | ---: |
+| Strict, primary | .043477 | .040210 | .039987 | .000223 [.000165, .000286] |
+| Teams and event excluded | .043469 | .040097 | .039891 | .000206 [.000152, .000262] |
+| Map excluded | .043441 | .040265 | .040075 | .000190 [.000138, .000241] |
+
+Average binary Brier over living players, then equally over pauses. Strict excludes both teams, event and map. These are overlapping development refits. Map exclusion can retain series. Resample entire series with predictions fixed. Full beat Top in 52 of 61 strict series and the direct death head in all 61. Meranti's earlier split model scored .046954. The larger direct comparison includes the benefit of access to the pair-based first casualty forecast. The direct per-player head uses actor and team features without this probability.
+
+- Among 206 pauses with at least one player in two opponents' potential sightlines, Full improved over Top by .007764 [.002541, .014077] across all players. Among just the 232 exposed players, 65.5% died. Top predicted 55.5% and Full 68.2%. In the 18,669 quiet pauses the primary gain was only .000020.
+- Rotating threat summaries to a living teammate cost .000373, reversing movement .000434 and removing the main movement inputs .000479. Short aim and movement history remained. Follow-up controls removing explicit angle and support terms cost .000049 and .000044 respectively. These overlap.
+- Estimated listener cues made a small difference. Removing steps while keeping guns cost .000114 [.000035, .000194]. Removing guns while keeping steps changed error by −.000008 [−.000041, .000027]. Removing both cost .000115, assigning another teammate's estimates .000097, averaging the team .000091 and repeating the older half-second .000052. Own actions and other players' recent firing and movement remain. The listener flags use distance and discard bins with nearby friendly sources. A demo cannot establish who heard an emission or why someone moved.
+
+### What follows the opening death?
+
+Of 4,410 pauses with a death by three seconds, 1,985 had another by five. Over all pauses the eleven-class summed Brier for the second victim or no qualifying second improved from .132512 direct to .125985. Tying the two timing bins scored .125955. The extra timing distinction had uncertain value. Full improved five-second timing and balance Brier to .331150 from Meranti's .332765 and Nyssa's parallel .335016.
+
+| Observed second casualty | Pauses | First victim's side won |
+| --- | ---: | ---: |
+| None by five seconds | 2,425 | 26.2% |
+| Another teammate | 914 | 13.0% |
+| First killer | 651 | 53.0% |
+| Other opponent or unknown first killer with opposing second casualty | 420 | 52.9% |
+
+The killer going down next need not satisfy the stricter firearm trade definition. These observed groups differ in prior advantage, time and opportunities to act. They cannot establish the effect of forcing a trade.
+
+### Match individual survival to the team forecast
+
+The [follow-up](development/nyssaprice.csv) enumerates each side's 32 possible casualty sets. Start with the individual odds, then scale the mass within each of four outcomes to match the separate balance forecast. This preserves relative odds within each outcome and makes player risks sum to the team's expected loss count. It does not preserve the forecast order of deaths. The replay retains the original sequence estimates.
+
+- Death Brier improved by .000664 [.000552, .000778] strict and reached .039232 and .039320 under team and map refits. Even with at least two alive on both sides the gain was .000409. Applying the same adjustment to the direct forecasts yielded .040260 strict, leaving .000938 [.000849, .001025] in favor of the adjusted sequence. Swapping risks across teammates kept team counts unchanged while worsening player Brier to .050470.
+- T-win Brier was .179990 for Meranti Race and .179204 when integrating over the four balance outcomes. Adding the two exact casualty counts gave .179263 and adding estimated equipment loss .179243. Transfer of the balance adjustment to Rowan Credit scored .171267 vs .171071 and to Sumac Average .152488 vs .152308. These heavily explored references remain stronger.
+- A [separate carrier study](development/nyssavalue.csv) linked Meranti survival and plant forecasts. Its primary transfer to Rowan Credit scored .171080, an uncertain change. Plant within fifteen seconds improved from .041878 to .041487. The gain over assigning a teammate's mortality was .000077 [.000019, .000142]. Most improvement in carrier mortality came when the holder was the only surviving attacker.
+
+### Distinguish help from another fight
+
+In [3,694 shooter observations](development/nyssacue.csv), projecting movement did little to identify which outside opponent would kill the shooter. Strict summed Brier was .189652 vs .189216 for current geometry. Teammate coverage helped identify the first outside opponent damaged by an ally before outside damage or death to the shooter, with the shooter surviving three seconds. This scored .190213 vs .198932 omitting coverage and .199535 reassigning it. Static coverage scored .190628. Another fight elsewhere can satisfy this outcome.
+
+In [8,169 friendly injury reviews](development/nyssaview.csv), a quarter second after injury, the primary test of distinct shared contacts and spread gave an uncertain .000028 improvement for damage from a different rival. Matching individual contacts across three estimated views improved from .108067 to .106784. Using only changes in the position of a lone visible contact gave .107607. The latter beat lagged and teammate substitutions. The tracking signal did not reliably improve round wins.
+
+Run nyssabank16 after Meranti and Kauri. Run nyssanet16, nyssascore16 and nyssaprice16. Run nyssavalue16 after Meranti Value, then nyssadeck16 with Kauri scores available. Run nyssacue16 with extract once after Meranti Cue and again without arguments. Run nyssaview16 separately. Both reserves remained closed.
