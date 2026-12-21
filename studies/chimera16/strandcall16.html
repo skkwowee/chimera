@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The next five seconds · Chimera 16</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b23;color:#f5f1e6;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(100%,980px);margin:auto;padding:clamp(12px,3vw,28px)}
+nav,header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}nav{padding:12px 0;border-bottom:1px solid #374e5a}select,button{background:#1d3343;border:1px solid #4b6574;border-radius:6px;font:inherit;padding:.4rem .7rem;cursor:pointer;color:inherit}
+button:hover{border-color:#abdacc}button:focus-visible,select:focus-visible{outline:2px solid #efbe82}header,footer{margin:20px 0}small,label,p{color:#b9cad3;font-size:14px}h1{font-size:clamp(20px,3.8vw,32px);margin:0}h2{margin:.6rem 0;font-size:1.18rem}#readout{color:#a0e7c5}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{background:#192934;border-radius:10px;border:1px solid #354e5d;padding:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 3px;text-align:right;border-bottom:1px solid #364751}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#bbcfdf;font-weight:500}td:last-child{width:40%}strong{color:#a0e7c5}td i{width:100%;height:6px;background:#344853;display:flex;margin-top:3px;border-radius:3px;overflow:hidden}
+i b:first-child{background:#eebb80}i b:last-child{background:#8fc5fa}.taken{color:#eebb80}.dealt{color:#8fc5fa}
+#reveal{background:#a0e7c5;color:#102623;font-weight:650}#result{flex:1;min-width:190px}#count{min-width:66px;text-align:center}
+@media(max-width:740px){section{grid-template-columns:1fr}td{font-size:13px}article{padding:.6rem}nav{font-size:14px}.row{gap:6px}}
+.pair{padding:5px 0;color:#c2d3df;font-size:.9rem}.pair b{display:inline-block;min-width:45px}#diagram{width:100%;background:#101f29;border-radius:7px;display:block}#readout{font-size:1.1rem}#meta{line-height:2}.notes{display:grid;gap:10px}.notes article{align-content:center}#result{font-size:.95rem}#count{min-width:61px}select{max-width:100%}footer{border-top:1px solid #354e5d;padding-top:16px}h2{margin:0 0 6px}p{margin:8px 0 12px}small{font-size:.8rem;letter-spacing:.04em}
+</style>
+<main>
+<nav><small>CHIMERA 16 / SPECTATOR REVIEW</small><div class="row"><select id="mode" aria-label="Cases"><option value="0">Three or more losses</option><option value="1">A swing in numbers</option><option value="2">No open line</option></select><button id="prev" aria-label="Previous">←</button><span id="count"></span><button id="next" aria-label="Next">→</button></div></nav>
+<header><div><small id="meta"></small><h1 id="match"></h1></div><label><input type="checkbox" id="miss"> Show misses only</label></header>
+<h2 id="question"></h2>
+<p id="readout"></p>
+<section id="cards"></section>
+<p>The bars show individual five-second loss risks. Diamonds mark the highest risks. A correct call depends only on the question above. All causes of death count until round end.</p>
+<footer><button id="reveal">Reveal play</button><div id="result" aria-live="polite"></div></footer>
+<p>Each list uses its first qualifying preplant pause per round. The cutoffs are 50% for at least three losses, 70% for a swing and 40% for any loss without an open line. The last list requires no current static line, no recorded recent gunfire by a living player and no recent damage between living opponents.</p>
+<p>Offline spectator forecasts only. Estimates use both teams’ positions and cannot establish what anyone saw or heard. Keep those details out of player advice.</p>
+</main>
+<script>
+const [cases,answers]=__DATA__,el=id=>document.getElementById(id),pct=x=>(x*100).toFixed(1)+'%';
+let list=[],at=0;
+function render(){
+ const c=cases[list[at]];
+ el('count').textContent=(at+1)+' / '+list.length;el('result').textContent='';
+ el('meta').textContent=c.map+' · Round '+c.rnd+' · '+c.sec+'s after freeze · '+c.t+' T vs '+c.ct+' CT';
+ el('match').textContent=c.match;
+ el('question').textContent=c.question;
+ el('readout').textContent='Forecast '+pct(c.prob)+' · Average losses '+c.mean.toFixed(2)+' · T win forecast '+pct(c.win);
+ el('cards').innerHTML=['T','CT'].map((side,j)=>'<article><h2>'+side+' · Risk of loss</h2>'+c.risk.slice(5*j,5*j+5).map((v,i)=>{
+ const key=side+(i+1),hot=c.named.includes(key);
+ return '<div class="row"><span>'+(hot?'◆ ':'')+key+' </span><b>'+(v===null?'—':pct(v))+'</b></div><div style="height:4px;margin:3px 0 10px;background:#314858"><div style="height:100%;width:'+100*v+'%;background:'+(hot?'#eebb80':'#8fc5fa')+'"></div></div>';
+ }).join('')+'</article>').join('');
+}
+function reset(){list=cases.map((c,i)=>i).filter(i=>cases[i].mode===+el('mode').value&&(!el('miss').checked||!answers[i].ok));at=0;render()}
+el('mode').onchange=el('miss').onchange=reset;
+el('prev').onclick=()=>{at=(at+list.length-1)%list.length;render()};
+el('next').onclick=()=>{at=(at+1)%list.length;render()};
+el('reveal').onclick=()=>{
+ const a=answers[list[at]];
+ const losses=a.lost.map(([id,v])=>id+' +'+v.toFixed(2)+'s').join(' · ')||'No recorded death';
+ el('result').textContent=(a.ok?'Correct. ':'Miss. ')+losses+'. '+(a.won?'T':'CT')+' won the round.';
+};
+reset();
+</script>
+</html>

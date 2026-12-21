@@ -1182,3 +1182,15 @@ Open [the exact-list drill](../../outputs/chimera16/dueldesk_local/weave.html). 
 - **MOUZ vs Spirit, Nuke round 1, tick 15777.** The model gave 80% to T1 being the only loss. Nobody fell in the next three seconds.
 
 For spectator commentary distinguish a return kill from a save. In player review use the player's own recording and communications. Mark the first available teammate cue and when the player could actually cover the angle. Leave hidden opponents and forecasted deaths out of the advice.
+
+### Review a potential chain of losses before the plant
+
+Run [strandcall16.py](strandcall16.py) after the strand studies to build the [local replay viewer](../../outputs/chimera16/dueldesk_local/strand.html). It hides the recorded sequence until reveal and can isolate misses. Use the first qualifying pause per round for each [five-second forecast](development/strandcall.csv). Diamonds mark individual risk ranks. The forecast concerns the team outcome. All timing below measures lead to the first death on hits.
+
+| Forecast and threshold | Calls / eligible rounds | Hits | False alarms | Mean forecast / observed | Median lead | Hits with ≥1s lead |
+|---|---:|---:|---:|---:|---:|---:|
+| Three or more fall, 50% | 125 / 1,811 | 94 | 31 | 61.5% / 75.2% | 0.42s | 19 |
+| One side loses fewer, 70% | 213 / 1,811 | 175 | 38 | 77.0% / 82.2% | 0.63s | 59 |
+| Anyone falls with no open sampled line or recent tracked exchange, 40% | 1,133 / 1,807 | 721 | 412 | 62.0% / 63.6% | 1.88s | 578 |
+
+On Mirage, MOUZ vs SPIRIT round 23 at 30s after freeze, the 90% three-loss call preceded CT1, CT2 and CT5 falling at +0.42, +0.95 and +1.11s. Pause earlier to review whether teammates had a way to cover the opening fight. On Dust2, AURORA vs PARIVISION round 14 at 50s, the 71% call missed. Only T4 and T1 fell, both after four seconds. The short typical lead makes these useful replay bookmarks. The spectator model uses both teams' positions. Keep the slot rankings and hidden opposition out of player advice. Check the player's own view and available teammate cues before discussing a decision.
