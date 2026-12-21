@@ -1698,3 +1698,24 @@ The timing calls underestimated how often they would match. Even the trade calls
 - FaZe vs MOUZ, Ancient round 10 at 66.55 seconds. T5 had the highest trade forecast at 57%. T5 took damage 13 ticks later. T4 was first to fire a qualifying shot at tick 92 and hit the attacker at tick 105. No trade followed. T won.
 
 [Cover review](development/arborview.csv) adds a question for the injured player. When contact disappeared, had the player moved behind a wall relative to the last observed position? Among 518 episodes with unchanged rosters and lost contact, 54 of 241 players behind estimated cover died within two seconds, compared with 105 of 277 with a line still open. Team wins were 44.8% and 45.5%. An opponent might have moved too. Check the player's own view before crediting a save.
+
+## Birch · Will a teammate be able to trade?
+
+[Open the local replay](../../outputs/chimera16/dueldesk_local/birch.html). Start in the injured player's view. Check the friendly paths and compare the five outcomes. Advance one eighth of a second to refresh the forecast when eligible. A trade requires a surviving teammate to kill your killer within two seconds of your death. The death forecast itself covers up to two seconds from pause. The teammate drawn may differ from the eventual responder.
+
+[First calls](development/birchdeck.csv) cover 1,692 eligible rounds. Lists overlap. Lead on hits is measured to death, or to the end of observation for survival.
+
+| Forecast | Hits / calls | Misses | Forecast | Observed | Median lead |
+|---|---:|---:|---:|---:|---:|
+| Death without trade | 872 / 1,145 | 273 | 72.7% | 76.2% | .17 s |
+| Death after .5 s through 2 s | 229 / 1,050 | 821 | 23.1% | 21.8% | .95 s |
+| Death followed by trade | 202 / 612 | 410 | 29.9% | 33.0% | .19 s |
+| Survive window | 990 / 1,130 | 140 | 90.0% | 87.6% | 2 s |
+
+Only 119 untraded hits had more than half a second of lead. The delayed list gained time but 309 players died too early. The lists work best for replay review. A high score can be overconfident.
+
+- PARIVISION vs Vitality, Mirage round 7 at 70.36 seconds. T3 appeared aligned with T2's last possible contact. T2 died after 12 ticks and a trade followed five ticks later. T won.
+- G2 vs NAVI, Dust2 round 8 at 67.03 seconds. T5 appeared aligned too. T1 died after 15 ticks without a trade. T won. Check the timing and weapon state before blaming the teammate.
+- MOUZ vs Spirit, Nuke round 17 at 55.05 seconds. At 3 HP, CT3's forecast for dying untraded dropped from 93% to 26% over eight ticks. CT3 survived the next two seconds. T won.
+
+[Movement review](development/birchview.csv) compares projections toward and away from a wall relative to the last visible pose. With possible contact, motion of at least 60 units per second and both paths plausibly open for 16 ticks, two-second death rates were 44.3% toward cover versus 57.4% away. Delayed deaths were 14.5% in both groups. The difference appeared early. Team-win differences remain uncertain. These sampled lines cannot tell us what either player perceived or what another move would have achieved.

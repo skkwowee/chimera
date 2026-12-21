@@ -2069,3 +2069,22 @@ On 5,202 possible-contact updates, reassigning the added sight geometry to anoth
 [At ten seconds](development/arborstart.csv), the defender movement rule gained .000608 [.000017, .001184] over Relay on 1,808 rounds. Of this, .000561 came from 988 rounds with more defenders near the designated site at both 10 and 20 seconds. Rounds newly gaining that edge contributed about zero. These endpoints cannot establish continuous control. Future positions are used only to explain scores after prediction.
 
 All intervals resample series with fitted predictions held fixed. Development panels overlap. Selection uncertainty, perception, intent and causal effects remain unresolved. Both reserved pools stayed closed. After Zephyr, run arborgrid16, arbornet16 on CUDA, arborpool16, arborscore16 and arbordeck16 in order. Run arborflow16, arborview16 and arborstart16 separately. Detailed predictions and replay cards stay local.
+
+## Birch · How much help can the team still offer?
+
+[Combined winner forecasts](development/birchblend.csv) improve strict development review Brier from .164109 to **.163941** on 24,968 preplant pauses. The paired gain is .000168 [.000065, .000274] over Zephyr. Equal-clock Brier improved from .172369 to .172255 [.000045, .000189 gain]. This is a small improvement in probability estimates. Review log loss fell from .484105 to .483681, but classification error rose from .266170 to .266486 and ten-bin calibration error rose from .01410 to .01450. Of 76 changed picks, 38 were correct.
+
+| Development refit | Review gain | Equal-clock gain |
+|---|---:|---:|
+| Maps | .000202 | .000089 |
+| Teams | .000201 | .000091 |
+| Extra | .000119 | .000115 |
+
+The extra review interval includes zero. The panels overlap, and the intervals resample series with all fits fixed. The two rules were selected after hundreds of exploratory tests. Both reserved sets stayed closed.
+
+- [At ten seconds](development/birchstart.csv), credit a defender's access to the focus site when a different defender can still reach the other site. Compare this product with two seconds earlier, gated by danger and teammate proximity. The local winner gain of .000522 fell to .000044 without Mirage. Individual motion improved sustained site coverage prediction from .06921 to .06523. Only 46 of 117 calls at 80% matched. Evidence that step reports triggered a rotation was weak.
+- [At later pauses](development/birchflow.csv), weight site access by each player's predicted first-death risk and the change in enemy readiness and alignment between forward and reversed motion. Also weight recent progress by exposure of the most threatened other teammate. The combined gain over Zephyr remains .000152 without Mirage. A static threat score was competitive. These are spectator estimates and the directional adjustment can be negative.
+
+[After an injury](development/birchlife.csv), predict death in the first half second, then through two seconds if still alive. For each interval estimate the chance of a trade after death. Predict the winner within all five outcomes, including survival, then average. All 31,582 held updates use only estimated shared information. Trade Brier improved from .060495 with direct regression to .059695 [.000484, .001111 gain]. All four refits had positive intervals. Untraded loss improved from .178117 to .176929. Removing support geometry raised it to .178816 and dropping extra sound and fire counts raised it to .178902. Winner Brier was .159436 versus .159334 direct. This is a different sample from regular pauses.
+
+Run birchstart16 and birchflow16 after Arbor, then birchblend16. Run birchview16, birchlife16 and birchdeck16 for player review. Keep all replay data local.
