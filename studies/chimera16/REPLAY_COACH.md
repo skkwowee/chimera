@@ -1421,3 +1421,14 @@ Across all calls, 239 of 305 became plants. In 34 misses T still won without pla
 
 * **Dust2, MOUZ vs Vitality, round 11 at 85s.** As CT5, your one remaining teammate closed from 1,342 to 1,058 units. The 64% warning preceded a hit by 1.31 seconds. No ally answered within a second. You died and T won.
 * **Mirage, Falcons vs Spirit, round 6 at 15s.** As CT3, you turned 23° with two allies within 500 units. The 49% warning missed. You took damage after 0.23 seconds, an ally answered 0.83 seconds later and CT won.
+
+### Cover the crossing
+
+[Open the teammate drill](../../outputs/chimera16/dueldesk_local/jetty.html). You are the closest living teammate to the player under review. Scrub the two seconds before the warning. The arrows show both aim directions relative to yours at pause. Check the actual walls and elevation in the demo before deciding whether you could cover the same angle.
+
+[Training for advance warning](development/jettyview.csv) found 84 qualifying events per 1,000 calls versus 23 using the same inputs to predict a delayed unanswered hit alone. This budget comparison selected thresholds retrospectively. The stricter target requires a first gun hit on your teammate one to three seconds ahead with no friendly damage to that shooter in the following second. You must survive through the hit. Neither of you may fire and you cannot take gun damage before the first second passes.
+
+[At the fixed 7.5% threshold](development/jettydeck.csv), warnings covered 1,265 of 17,422 observer-rounds. Mean forecast 8.68%, observed 8.70%. There were 110 successes and 1,155 misses. Median lead was 1.91 seconds and 46 successes gave at least two seconds. Possible footsteps helped identify these moments. The demos cannot tell us who heard them. With this many false alarms, use these examples to review spacing.
+
+* **Mirage, PARIVISION vs Vitality, round 22 at 80s.** As CT5, the gap to CT3 grew from 647 to 1,192 units. CT3 took damage 2.61 seconds after the 11% warning. Nobody returned damage within the second and T won.
+* **Dust2, Natus Vincere vs Spirit, round 12 at 105s.** As CT1, the gap to CT4 narrowed from 908 to 591. The 9% warning missed because you answered 0.11 seconds after CT4 took damage. Check whether your gunfire was already underway. CT won.

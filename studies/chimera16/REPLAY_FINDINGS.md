@@ -1634,3 +1634,32 @@ Preventing a reply after elimination of the last opponent improved the seven-out
 At [9,383 carrier-present injury pauses](development/islebomb.csv), the two-second model of individual deaths, escort fire and planting scored .156104 for the round versus .156089 for casualty counts and .155985 for the previous benchmark. Adding the plant branch hurt on 479 near-site carrier injuries. Keep these detailed forecasts for review.
 
 After haven, run islegrid16.py, islenet16.py, islevalue16.py and islescore16.py. Run isleearly16.py and islestretch16.py before islemix16.py. Run islebomb16.py separately and isleview16.py before isledeck16.py. Keep local inputs, predictions and review pages private.
+
+### Why shorter rounds changed the result
+
+The [largest improvement in this cycle](development/jettyearly.csv) came from changing how the model learns from rounds of different lengths. A long preplant phase contributes more training pauses. Evaluation gives each round within a series equal weight. Fit the same direct state model twice within each training fold, first weighting every pause equally, then giving each pause the reciprocal of its round's preplant pause count, scaled to mean one. Transfer the resulting change in log odds to the previous tactical forecast. Held forecasts never use the actual length of their round.
+
+| Development refit | Prior forecast | Training correction | Plus first-kill side adjustment | Total gain and 95% series interval |
+| --- | ---: | ---: | ---: | ---: |
+| Strict | .167583 | .166325 | .166200 | .001384 [.000156, .002647] |
+| Held maps | .170348 | .169032 | .168925 | .001424 [−.001447, .004589] |
+| Held teams | .168959 | .168277 | .168215 | .000744 [−.001838, .003509] |
+| Extra demos | .165153 | .164412 | .164276 | .000878 [−.000312, .002014] |
+
+In 24,968 pauses across 61 series, the training correction alone gained .001259. The new forecast then changed how much weight it gave the combat model. Add the predicted T share of the next gun kill conditional on one occurring within five seconds, subtract .45 and clip the resulting weight to zero through one. This exploratory adjustment gained another .000125 [.000015, .000232]. Preserving the predicted killing side and reverting the player identities to their previous distribution scored .166196. Most of this tactical signal concerns which side has the advantage. Identifying individuals more precisely has yet to show an additional round benefit.
+
+The reweighted direct model scored .168401 and the reweighted longer-horizon model .166718. Under equal weight per pause, the combined forecast moved .175051 to .174641, with uncertainty spanning zero. A [GPU alternative](development/jettylength.csv) predicted the distribution of remaining pauses under each possible winner. Using the expected reciprocal lengths to adjust the odds scored .166917 from time and roster alone and .166989 with additional action features. The simpler training correction did better. Selection and refits use overlapping development samples. Series intervals hold predictions fixed. Both reserved pools remain closed.
+
+#### Separating the next pair from the winner of their duel
+
+The [new network](development/jettyscore.csv) predicts a pair ranking and a conditional winner in each of four windows. It also estimates who fires first, who hits first and who kills given either first hitter. Shots may concern other opponents. Separate specialist networks scored worse than joint training. Averaging the joint and previous predictions separately for pair and direction performed best among these comparisons.
+
+* On 6,375 unique opening kills, given the time window, pair Brier improved from .543480 to .535352. The joint network alone scored .553516. Shuffling training times gave .579881, reversing movement .558143 and reassigning cues .557335.
+* Given both pair and time, duel Brier improved from .199428 to .198462 with uncertainty spanning zero. Integrating the first hitter's predicted identity barely changed the joint network's .202797 to .202622.
+* Forecasting the actual shooter and victim at every pause with the earlier timing model, including no unique kill, improved .322901 to .321944. The mean gain was .000957 [.000586, .001350]. It remained positive on all three alternative refits. The round score with this blend and the training correction was .166391.
+
+#### When another attacker finishes the fight
+
+[At 8,909 nonfatal gun injuries](development/jettycover.csv), the original attacker's teammate finished the injured player within two seconds on 822 occasions. Adding projected sight and readiness improved Brier from .074855 to .064981. In 315 cases the injured player killed the original attacker before a teammate killed them. Predicting the reversal and then the reply improved .029359 to .028812. Of 353 first warnings at 15%, only 85 were correct and five allowed at least half a second before the first kill. This supports retrospective commentary. The prior round model remained stronger.
+
+After isle, run jettynet16.py followed by jettyscore16.py. Run jettyearly16.py, jettyclock16.py and then jettylength16.py. Run jettycover16.py separately and jettyview16.py before jettydeck16.py. Shared inputs, model archives and the interactive page remain local.
