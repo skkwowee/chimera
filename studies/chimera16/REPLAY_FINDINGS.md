@@ -996,3 +996,35 @@ At equal starting numbers the first killer's team won 75.2% of 1,571 single-kill
 [Allowing for squad size](development/replypayoff.csv) improved strict round Brier from .169027 to .168941 with the newer first forecast. Adding broader site and isolation features worsened it to .169311. Substituting the earlier pressure forecast yielded .168786. Feeding the realized first two kills to the value model would score .159250, a retrospective diagnostic only. Next test whether a site becomes uncontested, who retains a usable route to C4 and whether a surviving player can hold that space after the exchange.
 
 Strict fits exclude the event, map and both teams. Intervals condition on fitted predictions and omit selection uncertainty. Development only. After the trigger studies run replywindow16.py, replydirect16.py, replypath16.py, replyturn16.py, replyorder16.py, replyhazard16.py, replymix16.py, replypayoff16.py, replyscale16.py and replycall16.py. [Review the calls](REPLAY_COACH.md#trade-or-repeat).
+
+## Will the C4 get through?
+
+**Forecasting which players might die improved the five-second C4 forecast across every refit.** On 24,968 development preplant pauses, [integrating 56 possible casualty sets](development/breachflow.csv) improved four-outcome Brier from .106539 to .101684. The gain was .004855 [95% event interval .004078, .005668], positive in 56 of 61 series and 26 of 27 events. There is less evidence that this helps predict the round.
+
+[The four outcomes](development/breachgrid.csv) were a plant within five seconds (897), a live carrier near a site at five seconds with no nearby defender (1,219), a nearby carrier with at least one defender (1,024), or none of these (21,828). We used 600 route units for the carrier and 900 for defenders at that site. These bands describe position. A distant defender can still cover a crossing. The last class includes early endings without a plant and 108 missing endpoints. Excluding those missing samples gave a similar .004905 gain.
+
+| C4 forecast | Strict Brier |
+|---|---:|
+| Clock, resources and C4 travel | .124055 |
+| Add positions along both site routes | .110264 |
+| Add movement | .107724 |
+| Add direction of view | .107505 |
+| Add coverage along possible routes | .106539 |
+| Include team casualty counts, elimination and lost resources | .103131 |
+| Include which players and positions are lost | .101684 |
+| Rotate the lost positions among living teammates | .103006 |
+
+[The route models](development/breachroute.csv) order the sites by current T presence and C4 travel. [The exchange model](development/breachfield.csv) compresses the first two opposing gun kills into no losses, ten single losses or 45 pairs of losses. At each pause, average over the probabilities of those sets. The gain over the direct route forecast was .004876 on held maps, .004827 on held teams and .005600 on extra series. It was largest with the carrier already near a site (.034914). With the carrier farther away or absent, the gain was .001888 and identifying the particular losses over counts alone was inconclusive. The C4 movement and deaths can happen in either order.
+
+### What a defender can cover
+
+- [Looking beyond the current corner](development/breachlane.csv) improved five-second attacker death Brier from .088031 to .086835 over current angles and collision-limited motion across 23,000 player and site observations. With no current sightline and an attacker moving toward the site, 74 of 231 died when a ready defender covered a projected waypoint, versus 296 of 2,235 without that coverage. The probes used up to 300 and 550 route units with smoke and flash estimates. A player can contribute to both routes. These selected cases cannot establish perception or the effect of taking a different path.
+- [Changing which players are forecast to die](development/breachrisk.csv) while preserving the number of casualties on each side improved summed player Brier from .254204 to .253894. The extra C4 gain of .000043 had an event interval crossing zero.
+- [After a CT fell near a site](development/breachturn.csv), remote defenders increased progress toward it by 20.6 units per second more than nearby teammates in 409 comparisons. Similar acceleration followed nonfatal hits. The movement does not isolate a response to the death.
+- [After 881 carrier deaths](development/breachdrop.csv), a projected C4 pickup segment and defender sightlines improved five-second recovery Brier from .15031 to .13951 [series gain .00571, .01579]. Moving the teammates through the projection gave little advantage over holding them still. The win effect remained uncertain.
+
+### Round odds
+
+[The combined forecast](development/breachvalue.csv) scored .168443 against .168786 from the previous pressure model. Gain .000344 [series .000027, .000634] but [event −.000075, .000627]. Using independent casualty and C4 probabilities with the same marginals scored .168419. The win evidence does not require coupling those outcomes. On the full core benchmark, held maps moved from .148449 to .148435 and held teams from .146910 to .146912. Keep the frozen model.
+
+Strict training excludes both teams, event and map. Resampling conditions on the exploratory fits and omits repeated selection uncertainty. Development only. After the reply studies run breachgrid16.py, breachlane16.py, breachturn16.py, breachdrop16.py, breachfield16.py, breachflow16.py, breachroute16.py, breachrisk16.py, breachvalue16.py and breachcall16.py. [Try the C4 review](REPLAY_COACH.md#will-the-carrier-get-through).

@@ -1082,3 +1082,16 @@ In the [spectator viewer](../../outputs/chimera16/dueldesk_local/reply.html), ca
 - **Aurora vs The MongolZ, Inferno round 17, 50 seconds.** The second repeat card called both CT2 kills correctly. The CTs won despite a 74% T win forecast.
 
 [Starting at an observed death](development/replyturn.csv) gives a different drill. At 40%, 222 of 405 named trade calls were correct with 183 misses. Forecast 58.9%, observed 54.8%. Just 86 hits left half a second and 28 left a full second. Review the helper's own recording for the first cue they could verify, their angle and whether they had already committed. Keep unseen positions and spectator odds out of player advice.
+
+### Will the carrier get through?
+
+In the [C4 viewer](../../outputs/chimera16/dueldesk_local/breach.html), select **Over 600 units away**. Pause before the reveal and separate two possibilities. Can the carrier reach the site with no nearby defender? Will the team actually plant by then?
+
+[The first 60% call](development/breachcall.csv) covered 920 of 1,811 rounds. It was right 757 times and missed 163 times. Of the hits, 342 were plants by five seconds and 415 were open approaches at the five-second mark. Mean forecast was 80.5% versus 82.3% observed. The distant drill uses 35% and covered 467 of 1,792 eligible rounds. It scored 282 hits and 185 misses, with 57.2% predicted and 60.4% observed. Only four of those calls had a plant within five seconds. In 331 cases the plant came five to fifteen seconds after the call.
+
+- **Falcons vs PARIVISION, Mirage round 1, 55 seconds.** T3 was 1,179 route units away. The first distant card gave open access 93% and an immediate plant 3%. The carrier got through and the plant came at +8.58 seconds.
+- **G2 vs MOUZ, Inferno round 8, 100 seconds.** The first unrestricted miss had T1 only 36 units away. A defender was still nearby at five seconds. The plant came five ticks after the deadline.
+
+[For a different pause](development/breachturn.csv), look for a recent defender death near a site with the carrier outside the zone and at least 400 route units away. In this selected subset, 81 of 91 first 60% alerts predicted a plant at that site within fifteen seconds, with 76 correct at least five seconds early. Ten were false alarms. The mean estimate was only 77.2% against 89.0% observed. The rule spoke in 91 of 388 eligible rounds.
+
+Keep these forecasts in spectator review. On the player's recording, identify the first visible or audible cue, when cover became available and whether the crossing had already begun. Avoid disclosing unseen defenders.
