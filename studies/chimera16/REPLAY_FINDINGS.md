@@ -2036,3 +2036,36 @@ Against Yarn's strict .766121, the timing gain was .038749 [.028247, .049518]. A
 The .16 version gained .000316 [.000128, .000521] for review and .000166 [.000042, .000294] per clock over Yarn. Review gains were .000200 on maps, .000166 on teams and .000409 on extra. The first two intervals include zero. The facing adjustment alone reduced review calibration error across ten bins but increased equal-clock error from .01459 to .01541. These are exploratory results after over 600 related variations. Series intervals condition on selected fits. Development panels overlap and neither reserved pool was opened.
 
 Run zephyrgrid16 and zephyrview16 after Yarn, then zephyrnet16 and zephyrlens16 sequentially on the GPU. Run zephyrscore16 and zephyrfit16. Separately run zephyrstart16 and zephyrflow16 before zephyrblend16. All detailed replay records remain local.
+
+## Arbor · Who follows up on a hit?
+
+[At regular preplant pauses](development/arborflow.csv), start with a gun hit in the past second. The attacker is still alive and the victim has at least one living teammate. Forecast the first exchange of gun damage between that attacker and any of those teammates over three seconds. There are eight directed pair slots and a no-event outcome. Other fights may happen first. This is a spectator model.
+
+On 2,295 strict development pauses the static model scored .363392 Brier. Projecting both players a quarter and half second forward with wall and smoke tests improved it to .356242, a gain of .007150 [.001677, .012646]. Reversing movement scored .362243 and moving the tactical features to a different helper scored .363236. Gains over static were .011519 on maps, .011851 on teams and .009783 on extra, with positive series intervals. Adding longer probes with either actor held still scored .354391 but those probes omit smoke and helped less on kills. The short projection's first gun kill gain was .003655 [−.000099, .007420]. Feeding the change in net predicted kills into Zephyr's winner model worsened review Brier from .164109 to .164134. Keep Zephyr for round wins.
+
+For example, Aurora vs FURIA on Inferno, round 11 at 70 seconds. A CT killed a T 12 ticks earlier. A second T had no estimated view in either direction with that CT at the pause. Projected lines opened at 16 and 32 ticks. The predicted chance of that T hitting first rose from 32.9% to 57.3%. Damage arrived at tick 18 and the trade at tick 28. T won. Just 12 of 180 calls above the 40% threshold were correct with a full second of lead.
+
+### Competition among eligible teammates
+
+[The player forecasts](development/arborscore.csv) use 88,609 injury updates from impact through one second later. One to four eligible helpers had been quiet for half a second through impact and remained alive without shooting or taking opposing gun damage. Predict the next two seconds or through round end. The first qualifying shot can target anyone. It must precede personal gun damage and death. Identify a unique helper in ticks 1–8, 9–32, 33–64 or 65–128, with ties and absent shots in the outside class. Counterdamage to the attacker also requires a unique first qualifying helper. Trade requires killing the attacker after that attacker kills the ally and within two seconds of the loss.
+
+The pool combines individual Zephyr clocks under independence, substituting specialists for helpers with possible sight. Joint trains a team model for the 17 shot states and nine responses, prioritizing trades over return hits, then any eligible helper death and round winner. It averages over all 153 paths. We score its direct forecasts separately. Mix gives equal weight to the pool and joint model. After inspecting contact results we also tried Switch. It keeps the pool when any helper has estimated sight and otherwise averages it with a direct model that averages helper representations and omits feedback from the group to individual scores.
+
+| Strict development Brier | Pool | Joint direct forecasts | Mix | Switch |
+|---|---:|---:|---:|---:|
+| Shooter and time | .459327 | .459173 | .457526 | .456995 |
+| Shooter | .398109 | .396150 | .395274 | .395004 |
+| Counterdamage | .153166 | .153603 | .152718 | .152518 |
+| Trade | .079006 | .078968 | .078470 | .078493 |
+| Any helper death | .089699 | .091394 | .089879 | .089852 |
+| Round winner | .161616 | .167690 | .162936 | .161775 |
+
+Switch improved shooter and time by .002331 [.001741, .002899] over the pool. The refit gains were .002110 on maps, .002302 on teams and .002716 on extra. Trade gains were less certain on maps and teams. The replay uses the original Mix. Among 3,773 pauses with multiple helpers, possible contact and a subsequent unique shooter, Mix identified that shooter 85.8% of the time versus 62.2% for nearest to the ally at injury and 85.7% for the pool. This conditional accuracy excludes non-events.
+
+On 5,202 possible-contact updates, reassigning the added sight geometry to another eligible player where possible worsened Joint's shot score by .013492 [.009594, .017526]. Across all updates, blocking team messages improved the shot score by .000552. Linking shooter and responder improved prediction of the same person doing both by .000822 over removing that link. Collapsing the four time windows in the link helped further. Integrating over the chain improved joint death and winner Brier from .455494 to .454306 versus direct multitask training, but the model trained only on the end state scored .453913. The pool still led on winner alone. Results here use different observations from the regular clock forecasts above.
+
+[Cover and gunfire](development/arborview.csv) give a separate test of movement. With 3,971 unchanged rosters, obstruction from the injured player's current eye to a target's last observed pose improved two-second death prediction by .003532 [.001871, .005108] over mirroring that player's horizontal movement. After refreshing contact geometry, the extra gain was .000704 [−.000044, .001485]. In 608 matched pairs, quiet helpers returned damage 33 times each whether the injured player had just fired or stayed quiet. See the [replay notes](REPLAY_COACH.md) for missed calls and lead times.
+
+[At ten seconds](development/arborstart.csv), the defender movement rule gained .000608 [.000017, .001184] over Relay on 1,808 rounds. Of this, .000561 came from 988 rounds with more defenders near the designated site at both 10 and 20 seconds. Rounds newly gaining that edge contributed about zero. These endpoints cannot establish continuous control. Future positions are used only to explain scores after prediction.
+
+All intervals resample series with fitted predictions held fixed. Development panels overlap. Selection uncertainty, perception, intent and causal effects remain unresolved. Both reserved pools stayed closed. After Zephyr, run arborgrid16, arbornet16 on CUDA, arborpool16, arborscore16 and arbordeck16 in order. Run arborflow16, arborview16 and arborstart16 separately. Detailed predictions and replay cards stay local.

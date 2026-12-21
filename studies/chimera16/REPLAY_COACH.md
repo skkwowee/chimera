@@ -1677,3 +1677,24 @@ Demanding half a second of lead and calling the best later window at 5% gave jus
 - Round 7 at 30.47 seconds. T4 fired in three ticks and hit the attacker at tick 12 but died at tick 22 without a trade. T won. Check whether the teammate had a line to continue the fight.
 
 These short leads suit replay review. A shot only a few ticks away may already have been planned.
+
+## Arbor · Which teammate can answer?
+
+[Open the local replay](../../outputs/chimera16/dueldesk_local/arbor.html) and use **Compare eligible teammates** before revealing the result. Look first at which helper could shoot before taking damage. Then check whether the same helper hit the attacker or traded the loss. The injured ally and selected helper are the only two paths drawn. The model assumes shared friendly telemetry, including possible sight and nearby step cues. Actual hearing, attention and calls are unknown.
+
+[First alerts](development/arbordeck.csv) span 1,783 eligible development rounds with at least two quiet helpers. Lists overlap. The two-second horizon begins at the pause and stops at round end. Shots can be aimed anywhere. The first return hit requires gun damage to the original attacker. Shots and return hits must precede personal gun damage and death, with a unique first helper. Trades require a kill within two seconds after the same attacker kills the ally.
+
+| Call | Hits / calls | False alarms | Mean forecast | Observed | Median lead on hits | Hits with ≥1 s |
+|---|---:|---:|---:|---:|---:|---:|
+| Shooter | 830 / 1,246 | 416 | 63.3% | 66.6% | .24 s | 66 |
+| Shooter and timing interval | 527 / 1,044 | 517 | 42.9% | 50.5% | .20 s | 0 |
+| First return hit | 335 / 1,119 | 784 | 27.4% | 29.9% | .33 s | 36 |
+| Trade | 215 / 1,085 | 870 | 17.7% | 19.8% | .75 s | 85 |
+
+The timing calls underestimated how often they would match. Even the trade calls missed four times in five. Use these as replay prompts. Many shots were already only a few ticks away.
+
+- Falcons vs The MongolZ, Mirage round 10 at 39.28 seconds. T3 fired one tick later and took damage on tick seven. T3 hit the attacker on tick 13. The shooter forecast matched, but the return hit came too late to qualify. T3 died and T won.
+- Monte vs paiN, Dust2 round 12 at 28.44 seconds. T4 fired, landed the first return hit and completed the trade in three ticks. With that little lead, check whether T4 was already holding the angle.
+- FaZe vs MOUZ, Ancient round 10 at 66.55 seconds. T5 had the highest trade forecast at 57%. T5 took damage 13 ticks later. T4 was first to fire a qualifying shot at tick 92 and hit the attacker at tick 105. No trade followed. T won.
+
+[Cover review](development/arborview.csv) adds a question for the injured player. When contact disappeared, had the player moved behind a wall relative to the last observed position? Among 518 episodes with unchanged rosters and lost contact, 54 of 241 players behind estimated cover died within two seconds, compared with 105 of 277 with a line still open. Team wins were 44.8% and 45.5%. An opponent might have moved too. Check the player's own view before crediting a save.
