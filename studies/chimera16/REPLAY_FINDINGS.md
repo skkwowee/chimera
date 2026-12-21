@@ -871,3 +871,31 @@ After the start studies run edgeboard16.py, edgepick16.py, edgehazard16.py, edge
 On the complete benchmark, the survival update scored .148509 on held maps and .146988 on held teams, against .148513 and .146974 for first damage alone. Keep the earlier frozen reference. No validation or independent confirmation data entered these studies.
 
 After the edge studies run costgrid16.py, coststate16.py, costfate16.py, costjoint16.py, costvalue16.py, costnamed16.py and costcall16.py. Run costhurt16.py before costweapon16.py. The companion studies are costsupport16.py and costlead16.py. [Review exchange outcomes](REPLAY_COACH.md#who-survives).
+
+## When an exchange spreads beyond two players
+
+### Looking forward after an opening kill
+
+At half a second after a unique opening gun kill, [projecting movement](development/cascadesound.csv) helped identify which teammate would next deal or receive firearm damage against the killer by two seconds. The outcome set was four surviving teammates and no unique exchange. Across 1,573 eligible rounds, Brier fell from .23510 with current movement, two-way aim, wall and smoke indicators to .22760 with projected lines. The paired gain was .00750 [95% series interval .00111, .01395]. In the comparison without the extra wall and smoke controls, moving forward scored .22779, backward .23996 and borrowing a teammate's movement .23656. This measures the value of a possible future angle.
+
+That test excludes rapid trades because all nine had to be alive at the forecast. Among 956 side-on observations matched to earlier intervals in other rounds, the estimated extra turn toward the killer was .038 in yaw cosine [−.001, .077]. An emitted shot or step need not have been heard. The data leave open the role of shared movement and communication.
+
+Starting on the death tick instead, [a joint forecast](development/cascadehelp.csv) assigned probability to each of nine possible next casualties or none within three seconds. Brier fell from .54706 with normalized independent estimates to .53347 with joint training, gain .01359 [.00740, .01939] across 1,776 rounds. Transforming nine marginal death probabilities into competing constant rates scored .53612, close to the joint fit. Naming the top casualty barely changed. Lost sole cover added no reliable injury or next-death signal.
+
+### Forecasting from the preplant clock
+
+On 24,968 preplant clocks, start a two-second window at the first opposing firearm hit within three seconds. Clocks without such a hit score as no event. [Count a casualty outside the pair](development/cascadegrid.csv) from any cause including on that first tick. Split ties across first pairs. For each possible pair, distinguish a rival who can engage another player from a separate fight among the remaining players. A single fit estimates each side's chance of an additional casualty given the pair and both participants' survival. The two additional indicators are assumed conditionally independent when computing joint probabilities.
+
+[Integrating over the first pair and its fate](development/cascadefit.csv) scored .03231 Brier for any outside casualty, against .03329 with pooled opportunities and .03323 after rotating the two duel identities within their living teams for the extra exposure features. The gain over rotation was .00092 [95% event interval .00065, .00124]. [Direct logistic and boosted tree fits](development/cascadedirect.csv) using overlapping fight geometry scored .03314 and .03321. These fits use different summaries, so the advantage cannot be assigned entirely to staging.
+
+[Round-win transfer](development/cascadevalue.csv) was small and uncertain. Integrating 800 possible fight states plus no hit scored .169039 against .169077 for pair survival alone, gain .000038 [−.000032, .000109]. Against direct exposure the gain was .000195 [−.000366, .000723]. On the complete core benchmark the wider model slipped to .148535 on held maps and .146992 on held teams from .148509 and .146988. Keep the frozen model.
+
+### Identifying two different fights
+
+A distinct five-second test asks whether the first two opposing firearm kills involve four different players. [Joint exposure geometry](development/cascadepath.csv) reduced Brier from .03520 to .03386 across 1,083 positive clocks and 23,885 others. Requiring at least 650 units between the pair midpoints at cutoff gave .01907 to .01707, gain .00200 [.00151, .00236]. Separate binary fits can disagree about nested events. These numbers describe different endpoints and should not be combined as a probability tree.
+
+When one side scored both kills it won 548/604 times with two shooters and 385/460 times with one. The gap after subtracting pre-fight win forecasts was 2.4 points [−0.8, 6.1]. Stronger starting positions may explain the observed difference.
+
+[Ranking all 200 possible sets of two duels](development/cascadepick.csv) identified both pairs on 403/1,083 actual four-player events, versus 375 for projected geometry and 399 for the product of first-hit pair probabilities. The learned ranking lost to that last control on first alerts. See the [two-fight review](REPLAY_COACH.md#two-fights-in-five-seconds).
+
+All tests used development data. Strict refits excluded both teams, tournament and map. Intervals hold fitted forecasts fixed and are exploratory after repeated testing. Run cascadegrid16.py, cascadefit16.py and cascadevalue16.py after the cost studies. Run cascadepath16.py before cascadedirect16.py, cascadepick16.py and cascadecall16.py. The opening-kill studies cascadehelp16.py and cascadesound16.py use the earlier exact-tick caches.

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two fights in five seconds · Chimera 16</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b23;color:#f5f1e6;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(100%,980px);margin:auto;padding:clamp(12px,3vw,28px)}
+nav,header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}nav{padding:12px 0;border-bottom:1px solid #374e5a}select,button{background:#1d3343;border:1px solid #4b6574;border-radius:6px;font:inherit;padding:.4rem .7rem;cursor:pointer;color:inherit}
+button:hover{border-color:#abdacc}button:focus-visible,select:focus-visible{outline:2px solid #efbe82}header,footer{margin:20px 0}small,label,p{color:#b9cad3;font-size:14px}h1{font-size:clamp(20px,3.8vw,32px);margin:0}h2{margin:.6rem 0;font-size:1.18rem}#readout{color:#a0e7c5}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{background:#192934;border-radius:10px;border:1px solid #354e5d;padding:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 3px;text-align:right;border-bottom:1px solid #364751}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#bbcfdf;font-weight:500}td:last-child{width:40%}strong{color:#a0e7c5}td i{width:100%;height:6px;background:#344853;display:flex;margin-top:3px;border-radius:3px;overflow:hidden}
+i b:first-child{background:#eebb80}i b:last-child{background:#8fc5fa}.taken{color:#eebb80}.dealt{color:#8fc5fa}
+#reveal{background:#a0e7c5;color:#102623;font-weight:650}#result{flex:1;min-width:190px}#count{min-width:66px;text-align:center}
+@media(max-width:740px){section{grid-template-columns:1fr}td{font-size:13px}article{padding:.6rem}nav{font-size:14px}.row{gap:6px}}
+.pair{padding:5px 0;color:#c2d3df;font-size:.9rem}.pair b{display:inline-block;min-width:45px}#diagram{width:100%;background:#101f29;border-radius:7px;display:block}#readout{font-size:1.1rem}#meta{line-height:2}.notes{display:grid;gap:10px}.notes article{align-content:center}#result{font-size:.95rem}#count{min-width:61px}select{max-width:100%}footer{border-top:1px solid #354e5d;padding-top:16px}h2{margin:0 0 6px}p{margin:8px 0 12px}small{font-size:.8rem;letter-spacing:.04em}
+</style>
+<main>
+<nav><small>CHIMERA 16 / SPECTATOR REVIEW</small><div class="row"><select id="mode" aria-label="Cases"><option value="0">All calls</option><option value="1">Picks differ</option></select><button id="prev" aria-label="Previous">←</button><span id="count"></span><button id="next" aria-label="Next">→</button></div></nav>
+<header><div><small id="meta"></small><h1 id="match"></h1></div><label><input type="checkbox" id="miss"> Show misses only</label></header>
+<h2>Will four different players make up the first two gun kills in five seconds?</h2>
+<p id="readout"></p>
+<section>
+<article><svg id="diagram" role="img" aria-label="Cutoff player positions and facing directions. Dashed lines join forecast pairs." viewBox="0 0 420 334"></svg>
+<p><span class="taken">T</span> and <span class="dealt">CT</span> at the cutoff. Short strokes show yaw. Dashed lines join picks, even through walls. This overhead sketch omits terrain and height.</p></article>
+<div class="notes" id="pairs"></div>
+</section>
+<p id="alt"></p>
+<footer><button id="reveal">Reveal kills</button><div id="result" aria-live="polite"></div></footer>
+<p>First 20% call per round, sorted by the chance of naming both pairs. Order and kill direction are open. Picks differ filters these calls by disagreement with the first-hit ranking. A miss includes any incorrect pair.</p>
+<p>Use each recording to check who had a line or heard a cue. Sight, smoke, flash and footstep range are demo estimates. A shot is recent activity by that player. Neither replay geometry nor these odds establish awareness.</p>
+</main>
+<script>
+const [cases,answers]=__DATA__,el=id=>document.getElementById(id),pct=x=>(x*100).toFixed(1)+'%',slot=i=>(i<5?'T':'CT')+(1+i%5),name=x=>x.map(slot).join(' × ');
+let list=[],at=0;
+function draw(c){
+ const live=c.pos.map(([x,y,yaw,hp],j)=>({x,y:-y,yaw,hp,j})).filter(v=>v.hp>0);
+ const ext=k=>[Math.min(...live.map(q=>q[k])),Math.max(...live.map(q=>q[k]))];
+ const [a,b]=ext('x'),[u,v]=ext('y'),s=Math.min(354/(b-a||1),264/(v-u||1));
+ const nodes=[],labels=[];
+ for(const p of live){
+  p.x=210+s*(p.x-(a+b)/2);p.y=167+s*(p.y-(u+v)/2);nodes[p.j]=p;
+ }
+ const line=(x,y,w,h,color,style)=>'<line x1="'+x+'" y1="'+y+'" x2="'+w+'" y2="'+h+'" stroke="'+color+'" '+style+'/>';
+ let html=c.picks.map(([i,j])=>line(nodes[i].x,nodes[i].y,nodes[j].x,nodes[j].y,'#c5f5d2','stroke-width="2" stroke-dasharray="4 4"')).join('');
+ for(const p of live){
+  const ang=-p.yaw*Math.PI/180,col=p.j<5?'#eebb80':'#8fc5fa';
+  html+=line(p.x,p.y,p.x+16*Math.cos(ang),p.y+16*Math.sin(ang),col,'stroke-width="3"')+'<circle cx="'+p.x+'" cy="'+p.y+'" r="5" fill="'+col+'" stroke="#10212b"/>';
+  let x,y;
+  for(let k=0;k<180;k++){
+   const q=k*2.4,d=22+Math.floor(k/10)*9;
+   x=p.x+Math.cos(q)*d;y=p.y+Math.sin(q)*d;
+   if(x>=20&&x<=400&&y>=13&&y<=320&&labels.every(([h,g])=>Math.abs(x-h)>36||Math.abs(y-g)>17)&&live.every(n=>Math.abs(x-n.x)>19||Math.abs(y-n.y)>10))break;
+  }
+  labels.push([x,y]);
+  html+=line(p.x,p.y,x,y,col,'opacity=".35"')+'<text x="'+x+'" y="'+(y+5)+'" fill="'+col+'" stroke="#101f29" paint-order="stroke" stroke-width="4" font-weight="700" font-size="14" text-anchor="middle">'+slot(p.j)+'</text>';
+ }
+ el('diagram').innerHTML=html;
+}
+function render(){
+ const c=cases[list[at]];
+ el('count').textContent=(at+1)+' / '+list.length;el('result').textContent='';
+ el('meta').textContent=c.map+' · Round '+c.rnd+' · '+c.sec+'s after freeze · '+pct(c.win)+' T win forecast';
+ el('match').textContent=c.match;
+ el('readout').textContent='Any four players '+pct(c.event)+'  ·  Both pairs below '+pct(c.chance);
+ el('pairs').innerHTML=c.picks.map((duel,m)=>{
+  const f=c.link[m];
+  return '<article><h2>'+name(duel)+'</h2>'+duel.map((j,i)=>{
+    let cues=[f[i]?'possible sight':'no estimated sight',f[2+i]?'step in range':'',f[5+i]?'flashed':'',f[7+i]?'shot':''].filter(Boolean);
+    return '<div class="pair"><b class="'+(i?'dealt':'taken')+'">'+slot(j)+'</b>'+c.pos[j][3]+' HP · '+cues.join(' · ')+'</div>'
+  }).join('')+(f[4]?'<small>Smoke along the line</small>':'')+'</article>'
+ }).join('');
+ el('alt').textContent='First-hit ranking chooses '+c.ref.map(name).join(' and ')+'.';
+ draw(c)
+}
+function reset(){list=cases.map((c,i)=>i).filter(i=>(!+el('mode').value||cases[i].conflict)&&(!el('miss').checked||!answers[i].ok));at=0;render()}
+el('mode').onchange=el('miss').onchange=reset;
+el('prev').onclick=()=>{at=(at+list.length-1)%list.length;render()};
+el('next').onclick=()=>{at=(at+1)%list.length;render()};
+el('reveal').onclick=()=>{
+ const a=answers[list[at]];
+ el('result').textContent=(a.ok?'Both pairs correct. ':'Miss. ')+(a.tie?'Second kill tied with another. ':(a.kills.map(([i,j,t])=>slot(i)+' killed '+slot(j)+' at +'+(t/64).toFixed(2)+'s. ').join('')||'No opposing gun kills. '))+(a.won?'T':'CT')+' won.';
+};
+reset();
+</script>
+</html>

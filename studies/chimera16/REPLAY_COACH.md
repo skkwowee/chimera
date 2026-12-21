@@ -1017,3 +1017,14 @@ Open the [exchange viewer](../../outputs/chimera16/dueldesk_local/exchange.html)
 - **FUT vs Vitality, Mirage round 6, 35 seconds.** The highest disagreement call gave T4 a 56.2% chance of being the sole loss. T4 hit CT5 after 0.06 seconds and both died. CT won.
 
 [Choosing an earlier warning](development/costlead.csv) changes which fight gets reviewed. With a target budget of half the rounds, the delayed model correctly named 220 pairs at least one second early in 886 calls, versus 63 of 895 urgency calls. Using the urgency model's picks on the delayed clocks gave 219 timely calls. The timing policy mattered far more than the change in names. Restricting the test to before the round's first firearm damage narrowed the difference to 132 of 846 against 114 of 851.
+
+### Two fights in five seconds
+
+Open the [two-fight spectator viewer](../../outputs/chimera16/dueldesk_local/twolanes.html). Before revealing the kills, compare the two highlighted pairs. Check each player's own recording for any reason to turn, hold or move. The lines join predicted pairs through any intervening walls. Keep opponent positions, estimated angles and win odds in spectator review. A useful question for the player is “Which teammate could still cover your next step, and what information did you have when you moved?”
+
+[First 20% calls](development/cascadecall.csv) covered 913 of 1,811 rounds. The first two opposing firearm kills involved four different players 354 times, 38.8% observed against 39.5% forecast. Naming both pairs succeeded 145 times with 768 misses, 15.9% observed against 17.0% forecast. Only 51 correct calls came a second before the first kill. Median lead was 0.70 seconds to the first kill and 1.98 to the second. Where the two ranking methods disagreed, the new ranking got 9/162 right against 17 for the first-hit ranking. Among 133 calls giving the exact pairs at least 30%, only 33.1% succeeded against a mean estimate of 42.7%.
+
+- **MOUZ vs Spirit, Mirage round 18, 75 seconds after freeze.** The first card assigned 73.7% to both pairs. Both lines had smoke flags. T3 killed CT2 after 0.09 seconds and the second gun kill never came in the window. T won.
+- **FaZe vs MOUZ, Nuke round 5, 15 seconds.** The third card named both pairs correctly. CT5 killed T2 after 0.05 seconds and T1 killed CT3 after 0.34. CT won. This makes a useful replay pause, with little time for advice.
+
+[After the first kill](development/cascadesound.csv), a separate movement forecast correctly named the next teammate to exchange damage with the killer on 249 of 451 calls at 20%. Only 68 gave half a second of lead and 20 gave a full second. Inspect whether the teammate was already moving toward an opening when the kill happened.
