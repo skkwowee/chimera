@@ -1484,3 +1484,14 @@ The card separates two questions. How likely are you to get a kill in the next t
 * **Mirage, Natus Vincere vs Spirit, round 15 at 90s.** CT1's nearest ally closed from 784 to 710 units in half a second. The estimate was 60.7%. CT1 dealt damage at +2.36s, took damage at +3.48s, then got a kill at +4.11s. CT won. Check whether both players could actually cover the same angle.
 * **Ancient, G2 vs Natus Vincere, round 15 at 20s.** CT5's gap grew from 524 to 777 units in two seconds. The estimate was 54.4%. CT5 fired at +0.38s. Review the earlier decision to separate. The warning came too late.
 * **Nuke, Spirit vs Vitality, round 6 at 70s.** CT2's estimate was 55.2%. No personal gun activity followed within five seconds. A forecast alone gives no reason to reveal your position.
+
+### Oak · A shot or a hit?
+
+[Open the local replay cards](../../outputs/chimera16/dueldesk_local/oak.html). Follow the friendly trails and decide where you could break contact. Gold bars mark possible steps. Missing reports resemble silence and the demo cannot tell what you heard. The plot lacks walls and elevation.
+
+[The damage list](development/oakdeck.csv) requires a gun hit in either direction one to five seconds ahead with no earlier personal shot, opposing damage exchange, kill or death. At 40% it covered 97 of 1,811 rounds. There were 44 successes against a mean forecast of 42.4%. Of the 53 misses, five had timely fire without damage, 17 had early activity and 31 had no gun activity. Successful warnings gave a median 2.31 seconds before first gun activity. These are replay exercises.
+
+[Recalibrating the same 692 North activity calls](development/oakview.csv) lowered the mean forecast from 45.6% to 42.3% against 40.0% observed. Brier improved from .243777 to .240250. Previous quiet pauses helped across all player forecasts, with no reliable increase in first-warning precision.
+
+* **Dust2, FURIA vs The MongolZ, round 8 at 70s.** CT5's closest ally closed from 1,199 units to 943. The revised damage estimate was 52%. CT5 fired at +2.00s and died at +4.92s. Check the route to cover after the first shot.
+* **Dust2, Monte vs paiN, round 5 at 80s.** CT5 fired at +0.30s, dealt damage at +0.59s and died at +0.89s. The warning came too late. Rewind to the decision to take the angle.
