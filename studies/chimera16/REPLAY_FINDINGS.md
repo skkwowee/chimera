@@ -1093,3 +1093,31 @@ Using the correct player improved the plant score by .003588 [95% series interva
 - [First steps and shots](development/anchorcue.csv) yielded 138 correct pair warnings in 561 calls when targeting firearm damage 0.5–3 seconds later, versus 109 in 568 calls from the immediate model. The difference depended on the cutoffs. Of 423 false alarms, 75 named the right pair too late to give half a second of warning. Turning toward the emitter added no clear value after motion controls.
 
 After the passage and fuse studies run anchorgrid16.py, anchorloss16.py, anchorvalue16.py, anchorteach16.py, anchorshrink16.py and anchorcall16.py. The three postplant checks are anchorpeel16.py, anchorangle16.py and anchorcue16.py. [Review the cases](REPLAY_COACH.md#will-anyone-try-to-defuse).
+
+## Predicting which side will have the numbers
+
+Across 24,963 scorable pauses the three-way Brier for a T lead, tie or CT lead improved from .343546 to .338505. The gain was positive in 55 of 61 series [95% series interval .003973, .006113]. Check survivors when the C4 is planted or at 15 seconds, whichever comes first. An earlier finish without a plant credits the winning side. Five missing rosters were excluded from this score. All 24,968 pauses count for round prediction.
+
+### Why model the two teams together?
+
+[After a quiet gun exchange](development/tandemgrid.csv) with no recorded opposing firearm deaths in five seconds, both teams went on to lose players in 11.34% of 15,965 continuing preplant cases. Multiplying the two observed loss rates gives just 4.64%. This gap includes variation in how dangerous the situation was. Among 897 plants within five seconds, 155 had more early firearm deaths on at least one side than deaths by plant time. The code allows those deaths to come after planting.
+
+[The model](development/tandemflow.csv) first estimates five-second casualty sets and C4 access, then whether a plant or round end follows. For unresolved branches, estimate one side's additional losses and then the other's given the first count. Average the two orderings. This factorization does not assume which side fired first. [A direct fit](development/tandemdirect.csv) shares the endpoint probabilities and skips the early branches when estimating counts.
+
+| Strict development model | Joint checkpoint Brier | Lead Brier |
+|---|---:|---:|
+| Independent player risks | .646695 | .365166 |
+| Direct count fit | .617907 | .343546 |
+| Separate sides with identical final marginals | .618308 | .348236 |
+| Joint counts through the five-second branches | .610615 | .339581 |
+| Joint counts with movement toward opponents | .609415 | .338505 |
+
+[Joint scoring](development/tandemvalue.csv) distinguishes every feasible pair of casualty counts at plant or continued play and the two no-plant finishes. The joint model improved lead Brier over the direct fit by .00446 on held maps, .00432 on held teams and .00350 on extra series. [Closing speed](development/tandempace.csv) helped further under strict exclusions, though its incremental gain reversed on held maps. [Controls](development/tandemcontrol.csv) shifted velocities back one second or reassigned them among living teammates. Both lost ground to the current assignments. [The full improvement](development/tandemaudit.csv) over direct was .00813 after a recent shot or HP loss, .00365 without any of the six recent signals and .00522 at the first scorable round pauses.
+
+### Limits for round prediction and player interpretation
+
+- Strict winner Brier moved from .168000 to .167874 [series gain −.000347, .000601]. The full core benchmark worsened from .148330 to .148719 on held maps and .146697 to .146992 on held teams. Keep the previous model. [A separate audit](development/tandemshift.csv) traced most of the earlier teacher's core loss to four maps absent in the extra pool. Restricting teaching to plants or casualty transitions reduced the harm but still failed to improve the benchmark.
+- [All-cause player death by 15 seconds](development/tandemcue.csv) improved from .097660 to .096861 when both players' movement toward each other was included. Once movement was modeled, adding in-radius step reports provided no reliable extra gain. The first pause alone showed no clear improvement.
+- [Lateral movement at a defuse tap](development/tandempeek.csv) favored the open side in 10 of 21 hidden pairs with a single available direction. One moved the opposite way. **All six hits followed release of the defuse.** Timing does not support claiming those shots interrupted it. Twenty of 21 had a preceding CT step, leaving little leverage to isolate a hearing response.
+
+Strict refits exclude both teams, map and event. Intervals resample series holding exploratory fits fixed. After the anchor studies run tandemgrid16.py, tandemflow16.py, tandemdirect16.py, tandemvalue16.py, tandempace16.py, tandemcontrol16.py and tandemaudit16.py. Separate checks are tandemcue16.py, tandempeek16.py and tandemshift16.py. Run tandemcall16.py for [the drill](REPLAY_COACH.md#breaking-a-tie-or-erasing-a-deficit).

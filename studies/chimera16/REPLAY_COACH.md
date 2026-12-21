@@ -1123,3 +1123,15 @@ Open the [preplant spectator drill](../../outputs/chimera16/dueldesk_local/ancho
 - **Natus Vincere vs Vitality, Dust2 round 20, 60 seconds.** The first miss on that list gave the same sequence 71%. The plant came at +4.11 seconds. No CT attempted a defuse and T won.
 
 For player review, rewind to the first teammate withdrawal visible on the player's radar or communicated by the team. Did their own motion change before the shot, after it or only after a teammate moved? Use their recording and communications. Keep opponent forecasts on the spectator screen.
+
+### Breaking a tie or erasing a deficit
+
+Open [the numbers drill](../../outputs/chimera16/dueldesk_local/tandem.html). First name who looks exposed, then predict which side will have more players at the plant or in 15 seconds. If the round ends without a plant first, credit the winner. Compare the checkpoint with the final round result.
+
+[First forecasts](development/tandemcall.csv) from equal numbers at 45% covered 763 of 1,787 eligible rounds. Of those, 423 were correct and 340 missed, including one missing checkpoint. Mean forecast was 54.6% versus 55.4% observed. On 421 hits with a death the first death came a median 1.81 seconds later. Only 88 gave at least five seconds. From one down, the 35% call to recover to at least even reached 418 of 1,488 rounds. It hit 173 times and missed 245 times, with 44.2% predicted and 41.4% observed.
+
+- **FURIA vs The MongolZ, Dust2 round 3, 30 seconds.** From 5v5 the CT lead forecast was 85%. T5 had the highest estimated five-second gun risk. T1 fell first at +3.64 seconds. CT led 4v2 at the checkpoint and won.
+- **FUT vs Vitality, Mirage round 4, 35 seconds.** From 4v5 the model gave T a 71% chance to recover. T4 fell almost immediately. It was 2v2 at 15 seconds and CT won the round.
+- **MOUZ vs FaZe, Ancient round 13, first contested defuse.** The CT released after nine ticks. A sampled line opened at +20 ticks and damage arrived at +50. Describe the fight after the tap. Check the attacker's own recording for the first cue before attributing the swing to sound.
+
+Use opponent risks only in spectator review. In player feedback, ask when a teammate could cover the cross and whether that movement had already started.
