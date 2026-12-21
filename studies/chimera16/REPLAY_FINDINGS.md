@@ -1946,3 +1946,32 @@ Strict review winner Brier improved from .164769 to .164717, gain .000052 [.0000
 - [Specific guard links](development/valefit.csv) adjust the odds of K killing I and I killing K separately for both response times. Remove J from play. Compare these links with pooled coverage, wrong guards and earlier readiness. Exact links scored .050987 for the ordered trade against .050931 for Drive. Pooling scored .050976. Only substituting pooled assignments scored .050920, an uncertain improvement. Among 571 known trades with multiple possible respondents, pooled top-choice error was 22.15% against 23.92% with reassigned guard cues and 22.23% with the extra channels zeroed. Keep the simpler prospective model.
 
 Run valeline16 on the existing development caches, then valenet16 and valerelay16, followed by valescore16 and valefit16. Run valeflow16 with --split for each panel then --score, followed by valecheck16.
+
+## Wake · Who will survive near the objective in five seconds?
+
+[Forecasting each living player](development/wakefit.csv) improved the team's five-second position forecast. At the pause we freeze the focus site. For each of the ten slots the model predicts five alternatives for a living player. They die, survive a plant or round end, stay alive away from both sites, survive within 650 route units of the focus, or survive near the other site. Death takes precedence. Feed the expected counts for both teams and the carrier's probabilities into the team model. Integrate over the opening kill, timing, follow-up and survival branches. Future positions supply training labels only.
+
+| Review panel | Original joint model | With player forecasts | Series improved | 95% gain interval |
+|---|---:|---:|---:|---:|
+| Strict | .198476 | .195501 | 53/61 | .002276 to .003708 |
+| Maps | .203863 | .201649 | 15/16 | .001349 to .003113 |
+| Teams | .200431 | .198068 | 14/16 | .000838 to .003613 |
+| Extra | .196996 | .194378 | 36/45 | .001598 to .003648 |
+
+These are **seven-state site Brier scores**. Four continuing pauses had no usable future pose. On 24,964 strict pauses, route smoothing alone scored .198356. Training on the five player alternatives scored .197570. Feeding those estimates forward without allowing team errors to update the link scored .195713. Training the entire network together scored .195501, including a plant Brier improvement from .007818 to .007463 versus the original joint model. There was a cost to predicting individual trajectories. Their five-way score worsened from .257126 to .257685 when we fed the estimates forward. In the version with separate outputs, averaging the two estimates of focus proximity helped (.053104 to .052954), but averaging death estimates hurt (.044191 to .044292).
+
+[Engagement sequence](development/wakescore.csv) improved when we replaced the Guard component of Umber with a model using potential openings, teammate counterfire and changes in access. This component carries 10% of the probability. The strict 29-state score improved from .365903 to .365698, gain .000204 [.000097, .000312]. Map, team and extra gains were .000430, .000271 and .000036. The last interval crosses zero. Giving each player another teammate's opening opportunities cost .000090 [.000036, .000146]. Shifting access back one second, removing historical cue blocks or changing training weights had little effect. Second-kill incidence improved .063139 to .063007. Trade and opener survival gains remain uncertain. Adding the five-second player forecasts changed the combined sequence score only slightly, to .365679.
+
+### What carried through to winning?
+
+The new network scored .173785 for the winner against .173931 for a matched model trained only on terminal outcomes. The gain interval spans −.001213 to .001579. Applying a quarter of the change in log probabilities for the six continuation outcomes to Vale worsened .164717 to .164803. A better intermediate forecast alone did not solve the round.
+
+[Exposure and access](development/wakeflow.csv) gave a smaller but more consistent win improvement. Keep Vale's projected losses. Give extra weight to a player's recent change in access when a nearby move could enter a ready opponent's line of fire. Estimate exposure over 24 smoke-filtered offsets. Skip both adjustments when the carrier is in a plant zone without the current C4 input proxy. This exception was selected during exploration. The score uses spectator positions. It cannot tell a player where someone is waiting.
+
+- Review win Brier improved from .164717 to .164623 across 24,968 strict pauses, gain .000094 [.000033, .000156]. Clock Brier improved from .172741 to .172661. Review gains across map, team and extra refits were .000134, .000132 and .000059. The extra interval includes zero.
+- Removing the zone exception still gained .000071. Limiting the incremental change to one percentage point retained .000044. Rotating the entire access term across teammates cost .000090. Rotating only exposure or using older motion was inconclusive. Accounting for a further casualty in the branch on its own did little. Of 36 changes to the predicted winner at 50%, the new model got 16 right.
+- In PARIVISION vs Vitality on Inferno, round 18 at 110 seconds, T went from 53.8% to 63.6%. T2 killed CT1 just under a second later and T won. In Falcons vs Spirit on Mirage, round 16 at 45 seconds, T fell from 94.2% to 85.2%. There was no unique opening gun kill in five seconds and T won. Both are retrospective examples.
+
+[Route test](development/wakeroute.csv) used 18,846 preplant pauses with a carrier outside the zone. Forecast the first zone flag for that same carrier in three time windows through five seconds or no flag. Averaging nearby reachable navigation centers improved .060867 to .059859 [.000533, .001512 gain]. Filtering across time gave back .000642 of that gain. Combining raw, straight-line and filtered distances scored .059278 overall but regressed on Nuke from .058129 to .063418 in all eight series. Separate floors can be close in space.
+
+Run wakeroute16 on the existing Vale caches. Run wakenet16 and wakesite16 in sequence on one GPU, then wakescore16 and wakefit16. Run wakeflow16 separately. These are overlapping development panels, with series resampling conditional on the chosen fits. Intervals omit model selection. Both reserved pools remained closed.

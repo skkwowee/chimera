@@ -1605,3 +1605,23 @@ Open the [local paired replay](../../outputs/chimera16/dueldesk_local/tarn.html)
 
 - Falcons vs Vitality, Mirage round 14 at 68.50 seconds. T1 moved 115 units and turned 63° in half a second, fired at +.66 and hit the attacker at +.86. CT won.
 - G2 vs Vitality, Dust2 round 11 at 44.28 seconds. T4 died at +.30. T5 moved 91 units and turned only 4°. The firing estimate rose from 51% to 56%, yet T5 died without firing at +.67. Check which movement actually opened a line to help.
+
+## Wake · Could you still help when you fired?
+
+[Open the replay](../../outputs/chimera16/dueldesk_local/wake.html) after wakeview16 and wakedeck16. Select a list, scrub through the first hit and advance to the next estimate before revealing the result. The pause falls ⅛, ¼, ½ or one second after impact. You have yet to shoot, take gun damage or die since the hit. A downed teammate's marker stays at impact. The viewer assumes shared friendly telemetry. Anonymous footstep marks estimate possible sounds. Neither perception nor a call from a teammate is recorded.
+
+[First alerts per round](development/wakedeck.csv) start from 1,774 eligible rounds with the ally still up and 1,664 with the ally already down. Lists overlap. Count shots before taking gun damage or dying, through three seconds after impact or round end. A shot can be at anyone. Hit back requires gun damage to the original attacker.
+
+| Target | Hits / calls | Misses | Forecast | Observed | Median lead from pause |
+|---|---:|---:|---:|---:|---:|
+| Fire while ally lives | 495 / 1,117 | 622 | 44.4% | 44.3% | .27 s |
+| Same with at least .5 s lead | 140 / 629 | 489 | 22.3% | 22.3% | 1.21 s |
+| Fire after losing ally | 403 / 538 | 135 | 74.1% | 74.9% | .22 s |
+| Hit back after losing ally | 232 / 771 | 539 | 27.6% | 30.1% | .43 s |
+
+Among the first list's 1,117 calls, just 128 damaged the attacker before losing the ally and before being hurt or dying. Another 148 observers fired first only after losing the ally. Teams won 293/495 when the observer fired while the ally lived and 58/148 when firing came after the loss. Grouping by a subsequent death already separates teams by a major disadvantage. This comparison cannot show what firing sooner would have changed.
+
+[Updating the estimate](development/wakeview.csv) showed where a turn helped prediction beyond displacement, status, estimated sight, steps and gunfire. One second after impact with the ally still up, adding the observer's yaw change improved firing Brier by .000160 [.000058, .000251]. It beat the previous turn and another helper's turn. Half a second after impact with the ally already down, it improved hitting back by .000174 [.000048, .000293]. Reversing the turn and refitting was inconclusive. There is no basis for recommending a direction. At one second, updating health, roster, equipment and friendly activity improved team win Brier from .190718 to .169757. Additional movement and individualized sound estimates did not consistently improve that win forecast.
+
+- FaZe vs MOUZ, Overpass round 8 at 83.91 seconds. T5 fired eight ticks after the pause, hit the attacker at +.53 s and killed them at +.62 s while the ally still lived. CT won.
+- G2 vs Vitality, Dust2 round 17 at 82.23 seconds. T2 had a 67% chance of shooting before the loss. The ally died at +.38 s. T2 fired at +.72 s and killed the attacker at +.91 s. T won. Check the angle at impact and again when T2 fired. Was a shot available while both were alive?
