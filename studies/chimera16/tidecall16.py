@@ -29,6 +29,11 @@ def main():
     with np.load(roster("strict")) as z:
         now = z["now"].reshape(-1, 2, 5).sum(2)
         prob = z["prob"]
+    review(d, g, t, a, b, y, now, prob, "tide")
+
+
+def review(d, g, t, a, b, y, now, prob, prefix):
+    r = t["r"]
     rd = d.groupby(["series", "demo", "round"]).ngroup().to_numpy()[r]
     sec = d.seconds.to_numpy()[r]
     ok = STACK[y]
@@ -102,7 +107,7 @@ def main():
             result = f"{L[y[k]]} T and {R[y[k]]} CT nearby" if t["after"][k] >= 0 else "No sampled endpoint"
             answers.append(dict(ok=bool(ok[k]), desc=result + " · " + ("T" if f.win else "CT") + " won"))
     df = pd.DataFrame(rows)
-    df.to_csv(OUT / "tidecall.csv", index=False)
+    df.to_csv(OUT / f"{prefix}call.csv", index=False)
     print(df.query("task=='alert'").dropna(axis=1).round(5).to_string(index=False))
     for hit in [True, False]:
         j = next(j for j, c in enumerate(cards) if c["mode"] == 1 and answers[j]["ok"] == hit)
@@ -145,7 +150,7 @@ reset();</script></html>"""
     value = json.dumps([cards, answers], allow_nan=False, separators=(",", ":")).replace("<", r"\u003c")
     dest = OUT / "dueldesk_local"
     dest.mkdir(exist_ok=True)
-    (dest / "tide.html").write_text((head + nav + main + tail).replace("__DATA__", value))
+    (dest / f"{prefix}.html").write_text((head + nav + main + tail).replace("__DATA__", value))
 
 
 if __name__ == "__main__":

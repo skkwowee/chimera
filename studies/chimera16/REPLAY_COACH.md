@@ -1312,3 +1312,17 @@ For spectator review only, the separate helper model named a successful trade in
 | 40% | 293 / 1,811 | 190 | 103 | 54.1% / 64.8% |
 
 The first calls underestimated the frequency of this formation. On Inferno, PARIVISION vs Vitality round 23 at 85s, one T was nearby and three were there five seconds later. On Dust2, Spirit vs The MongolZ round 1 at 55s, the model gave a similar 86% chance. The Ts won, but there was no five-second sample. The formation forecast scored a miss. Check whether the approaching players could actually support each other from their angles.
+
+### When does an apparent opening close?
+
+[Try the updated spectator exercise](../../outputs/chimera16/dueldesk_local/bay.html) after running baycall16.py. Pause five seconds before the count check. Pick the most likely second attacker and follow the nearest defender's route before revealing both sides. The model sees both teams. Keep these predictions out of player advice.
+
+| [First qualifying threshold](development/baycall.csv) | Calls / eligible rounds | Hits | False alarms | Forecast / observed |
+|---|---:|---:|---:|---:|
+| 20% | 720 / 1,811 | 344 | 376 | 36.5% / 47.8% |
+| 40% | 297 / 1,811 | 196 | 101 | 55.7% / 66.0% |
+
+The lists overlap. Both underestimate how often at least two Ts and no CT will be nearby. The five seconds refer to the count check. A player can cross the boundary earlier.
+
+* **Natus Vincere vs Spirit, Dust2, round 30 at 85s.** One attacker nearby became four, with no defenders inside the region. The model gave 97%. Check whether the second arrival could actually trade the first.
+* **MOUZ vs Vitality, Nuke, round 18 at 35s.** The model gave 83%. Three attackers arrived or stayed, but one defender reached the region too. The Ts still won. Watch the defender's path and line of sight before calling this a free entry.
