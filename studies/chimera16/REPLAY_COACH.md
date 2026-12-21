@@ -1810,3 +1810,23 @@ An exchange requires the contact to be involved in the helper's first incoming o
 - NAVI–Spirit, Dust2 round 14 at 86.81 s. T1 was the 78.8% pick. T4 hit the contact at +19 ticks and took damage at +20. CT won. Compare the timing of the two friendly angles before deciding whether the helper could safely commit.
 
 In a separate [spectator test](development/mapleview.csv) with both teammates alive, adding demo rival orientation improved three-way Brier from .58410 to .55654 over 3,599 pauses. The gain beyond 32 ticks was only .00013 [−.00094, .00120]. Most correct recipient calls arrive too late for a useful warning. The clips support offline review and cannot show that a different play would have won.
+
+## Spruce · Helping before you see contact
+
+Open the [local replay](../../outputs/chimera16/dueldesk_local/spruce.html) at a teammate's injury. Check which edge of cover the helper could reach, how much they would have to turn and whether both teammates can leave without crossing each other's angle. The diagram shows only the two friendly paths. The gold and blue bands show possible footsteps and gun reports in four eighths of a second. Compare the two forecasts, then reveal the result. Use the similar play button to compare spacing with a different sound pattern in another series.
+
+The [development study](development/spruceview.csv) covers 27,616 helper opportunities. The teammate survived the initial impact. Helpers had no shot in the last half second and no estimated sight at ticks −16, −8 and 0. Later deaths and short rounds remain eligible. Friendly information and public rosters are assumed. Step and gun proxies use 1,100 and 2,000 units with possible friendly sources excluded. The inputs omit unseen enemy positions, orientation and attacker identity.
+
+| First call per round | Calls / eligible | Hits | False alarms | Forecast / observed | Median lead on hits | Hits over 1 s early |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Any exchange ≥45% | 761 / 1,784 | 423 | 338 | 52.2% / 55.6% | .719 s | 131 |
+| Later exchange ≥30% | 913 / 1,784 | 308 | 605 | 34.5% / 33.7% | 1.023 s | 156 |
+| Answer the hit ≥25% | 116 / 1,784 | 45 | 71 | 27.9% / 38.8% | .547 s | 11 |
+| Sight opens ≥25% | 148 / 1,784 | 42 | 106 | 28.0% / 28.4% | .500 s | 0 |
+
+The [lists](development/sprucedeck.csv) overlap. Follow the helper through two seconds or round end. Exchange means dealing or taking opposing gun damage. Later requires the first exchange after tick 32 and no shot through tick 16. Answer requires hitting the original attacker before taking damage. Sight opens requires the first sampled view on ticks 24–64 by the first shot or incoming hit. Sight checks run every eight ticks. There are 64 ticks per second.
+
+- NAVI–Spirit on Dust2, round 21 at 83.42 s. T3 had 54 HP as T1 took damage. The later exchange estimate rose from 38.8% without sound inputs to 49.7% with them. T1 died at +25. T3 took a hit at +91, fired at +100 and died at +116. T won. Rewind to check whether a useful line was available before T1 fell.
+- MOUZ–Vitality on Dust2, round 8 at 22.78 s. T2 also had both sound markers after T1 took damage. The later exchange forecast rose from 37.6% to 44.3%. T2 neither fired nor exchanged damage in the window. T won. A nearby sound alone is a poor reason to swing.
+
+Adding anonymous sounds reduced contact Brier from .091489 to .090665 [.000500, .001159 gain]. Using the helper's own cue history beat another teammate's by .000454. Across 369 pairs of comparable helpers at the same injury, those with recent step markers exchanged damage 20.6% of the time versus 11.9% without. They were still 38 units closer on average. Differences in turning were already visible before impact. Among 8,455 injuries with multiple choices, the selected helper exchanged damage 24.08% of the time with sound and 24.23% without. The result supports reviewing a risky moment. It cannot establish who heard a cue or whether a particular response would win.

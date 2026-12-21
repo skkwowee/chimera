@@ -2267,3 +2267,50 @@ The [GPU study](development/maplelinks.csv) predicts each living player's next t
 - [Follow-through](development/maplescore.csv) was limited. The 29-state fight score moved from .342667 to .342303, opener death from .032569 to .032519 and trade from .022711 to .022690. Strict review winner Brier was .174524 training only on the end result, .172815 with joint training, .172854 through predicted states and .172846 without the extra pair grid. Adding a quarter of the difference between linked and unlinked forecasts to both scored .154505. Concentrating allied fire on a predicted target scored .154521. The individual forecasts have yet to demonstrate an incremental round win benefit.
 
 Panels overlap. These are selected development results. Paired 95% intervals resample whole series 10,000 times with fixed forecasts and omit refitting and search uncertainty. Both reserves remain closed. After Juniper run maplegrid16, maplechoice16 and maplenet16 before maplelinks16 and maplescore16. Run maplestart16 and mapleflow16 before mapleblend16. Run mapleview16 before mapledeck16.
+
+## Spruce · Who hits back and who survives?
+
+### Following the second exchange
+
+When A hurts B with a gun, look for the first **different** directed pair through three seconds from the pause. Repeated A→B hits do not change the pair. A tied first or next step terminates the sequence. Of 24,968 regular development pauses, 5,303 had a unique first pair and 2,618 also had a unique second pair. The [description of actual exchanges](development/spruceprice.csv) shows how often the team that dealt the first damage kept the advantage.
+
+| Next exchange | Pauses | First side got next gun kill | First side got it and opener lived | First side won round |
+| --- | ---: | ---: | ---: | ---: |
+| B hit A back | 1,138 | 38.0% | 28.5% | 47.3% |
+| B's teammate hit A | 419 | 76.1% | 21.2% | 49.2% |
+| A's teammate hit B | 190 | 88.9% | 77.4% | 68.4% |
+| A hit another player | 253 | 92.1% | 58.5% | 70.4% |
+| No unique second pair | 2,685 | 77.9% | 72.7% | 69.1% |
+
+Here a kill is the first unique opposing gun kill through five seconds from the pause. Survival runs to that horizon. On 44.9% of the 419 teammate replies, the side dealing first damage got the first kill and its opener was traded on the next unique gun kill within two seconds. These groups use realized events and include very different starting situations. A teammate responding after a lethal hit has a different opportunity from a victim still able to return fire. The figures cannot estimate what a different decision would have changed. [HLTV's analysis of trade opportunities](https://www.hltv.org/news/35389/how-trading-stats-can-show-a-teams-structure-and-why-heroic-stand-out) also discusses how a player's role shapes which trades are available.
+
+The [GPU forecasts](development/sprucescore.csv) use only spectator observations through the pause. Keep Maple's personal outgoing and incoming laws and the 29 fight, seven site and six resolution outcomes. Add a timed first exchange and a conditional distribution over the next distinct pair. Different offsets apply to the four relationships above, the victim hitting another opponent, and unrelated exchanges on either side. A separate head on the same encoder predicts the second pair directly. During prediction sum over every possible first exchange and allow no event.
+
+One feature correction matters here. The original Maple pair grid's alleged readiness flag used a cash balance channel from the regular history. Spruce recomputes those fields and teammate support from the equipped item, clip, reload and flash flags. It also adds projected wall and smoke clearance and changes of estimated sight and aim. The injury replay uses a separate schema with actual ammo. Historical Maple results remain as measured. The comparison between versions changes several features at once.
+
+- Strict equal-clock Brier on the second directed pair including no event fell from .159832 direct to .157502 through the sequence. Gain .002330 [.001739, .002933], 50 of 61 series improved. The gains for maps, teams and extra were .002725, .002761 and .002429. Dropping the relationship offsets cost .000521 [.000125, .000873]. That comparison also favored the typed sequence in all three refits.
+- Rotating the observer, averaging teammates or lagging the pair history cost .000463, .000343 and .000461. Repeating the current pose with the projections retained cost only .000029 [−.000174, .000230]. Removing extra reported cues cost .000126 [−.000039, .000286]. Timing and identity matter, but a detailed learned reaction to a cue remains unproven.
+- For a living player's target and timing, Maple scored .076823 and Spruce .076384. Omitting the new equipment and readiness fields cost .000112 [.000048, .000178]. Predicting who would hurt that player was easier with repeated current pose (.075159) than full history (.075381).
+- Calling any second exchange at 20% on the first qualifying pause per round gave 721/1,707 hits, 43.6% forecast, median lead 1.31 s on hits. Naming the exact pair at 20% produced 97/463 hits, 25.7% forecast, median lead .44 s. Only 17 named successes were more than one second early.
+
+Fit a separate conditional outcome model inside each training fold, adjusting for live counts, HP, armor, equipment and time. Replacing predicted first side alone with the full exchange law improved trade Brier .022991 → .022749 and opener death .033611 → .033007. Both gains held across refits. The first-kill occurrence forecast got worse, .113282 → .116440. Birch remained stronger for trades (.022136) and opener death (.031483). The incremental round-win gain was .000028 [−.000046, .000103]. Direct network review Brier was .173089, through the fight and site branches .173015 and substituting Birch fight predictions .172697. The network without the two global damage tasks scored .172751 directly.
+
+### Where the round prediction improved
+
+Use [Spruceblend center](development/spruceblend.csv) as the next exploratory spectator reference. The winner gain comes from late equipment and defender spacing. Adding the change in win estimates from the second exchange over the first alone to Adjusted scored .152441 versus .152414.
+
+1. [Late buys](development/sprucestart.csv) reduce the earlier damage correction when freeze-end equipment totals differ by more than 3,750 in regulation rounds 19–24. Move Maple Both toward Maplestart Without by (25 − round) / 6. This keeps inventory and low-gear survival adjustments. Strict review scored .153631 alone. Most of the gain came in rounds 19 and 20. Earlier gear worked worse. Using the current gear threshold added little over applying the rule in every late round. A fitted halftime score model for reaching the round was competitive with the simple taper. No demo length is needed at prediction time.
+2. [Defender spacing](development/spruceflow.csv) measures the lowest mean squared distance from a living defender to all living CTs including self, in 1,200-unit lengths. Normalize by estimated site separation using paths via living players. Raise T's forecast by .05 per normalized unit above one, capped at .10 and scaled by 4p(1−p). This scored .153231 alone. Normalization followed map inspection. Excluding Dust2 erased the gain from spacing alone. At ten seconds in Dust2, NAVI–Vitality round 17 moved from 48.2% to 58.2% for T and CT won. The MongolZ–Aurora round 1 moved from 42.8% to 52.5% and T won.
+3. Combine the two changes within the existing resolution bounds. Adjusted scored .152414, but forecast 45.31% T wins against 44.57% observed. After inspection Center subtracts .04p(1−p), at most one percentage point. The incremental gain over Adjusted is uncertain [.000075 estimate, −.000246 to .000399]. It improved strict calibration relative to Adjusted while worsening it in the map refit.
+
+| T-win metric | Maple Both | Spruce Center | Brier gain with 95% interval |
+| --- | ---: | ---: | ---: |
+| Strict review | .154492 | .152339 | .002152 [.000853, .003547] |
+| Strict equal clocks | .162670 | .160556 | .002114 [.000825, .003478] |
+| Maps review | .157697 | .156121 | .001576 [.000276, .002807] |
+| Teams review | .157603 | .156342 | .001261 [.000140, .002263] |
+| Extra review | .153738 | .152227 | .001511 [−.000135, .003245] |
+
+Strict review improved in 43/61 series. Accuracy rose from 76.08% to 76.64%, log loss fell from .46190 to .45683 and ten-bin calibration error rose from .01083 to .01217. The gain was .002439 at 10s and .001608 excluding Dust2. Overpass regressed .000722 across two series. Review weights series, then rounds, then pauses. These are repeated preplant predictions across 1,811 rounds in 83 demos. All development panels overlap. The 10,000 paired series draws hold forecasts fixed and omit refitting and extensive model selection. Both reserves remain closed.
+
+After Maple run sprucegrid16, sprucenet16, sprucescore16 and spruceprice16. Run sprucestart16 and spruceflow16 before spruceblend16. Run spruceview16 before sprucedeck16.
