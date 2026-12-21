@@ -1362,3 +1362,16 @@ For player review after a possible footstep, check which new angles your own mov
 Aurora vs NAVI, Mirage round 6 at 28.78s. T2 traded on CT2 after 0.20s and survived the two seconds. CT still won. On Nuke, Spirit vs Vitality round 8 at 14.09s, a similar 60% estimate missed. CT1 survived without trading and T won. Review the space gained after the exchange before attributing the result to the trade.
 
 For personal review, check whether the weapon was ready as the angle opened. After possible steps, 242 of 781 first alerts led to contact, 539 missed and 134 offered half a second of lead. A positive clip alone cannot confirm the weapon could fire yet.
+
+### Call the next fight with time to spare
+
+[Open the paired replay](../../outputs/chimera16/dueldesk_local/estuary.html). Before revealing, inspect all ten slots at the kill and scrub back two seconds. Follow the two green rings. Consider who else could reach that angle first. Reveal to scrub the next three seconds for the pair and compare the estimated line with damage and kill ticks. This spectator tool uses both teams' locations. Keep its identities and angles out of personal advice.
+
+[First alerts at 30%](development/estuarydeck.csv) required a blocked line and no mutual firearm damage in the prior half second. The alert reached 431 of 1,778 represented rounds. Mean estimate 36.3%, observed 34.3%. Of 431 calls, 148 landed in the one-to-three-second window, 96 came too soon and 187 produced no paired kill. Median lead on timely calls was 1.51s. The highest 100 list ranks the whole sample retrospectively.
+
+* **Ancient, B8 vs MIBR, round 6 at 59.59s.** T1 traded on CT4 after 1.88s. The first sampled line appeared at 1.50s, just after the 1.47s damage tick. The 8 Hz samples cannot settle the precise instant of visibility.
+* **Inferno, Aurora vs FURIA, round 4 at 106.09s.** A possible line opened at 0.12s. CT4 killed T5 at 0.17s, then T2 killed CT3 at 2.28s. Two separate opponents interrupted the forecast matchup. Watch the other players' routes before calling the return.
+
+[Outside the original duel](development/estuaryalert.csv), the first 50% named kill call succeeded 465 times in 750 rounds, versus 61.8% forecast. There were 285 false calls and just 68 hits with a full second of lead. The 30% trade alert got 206 of 479, including 33 with a full second. Correct player selection alone leaves little time for advice.
+
+For personal review, check the gap between equipping a loaded weapon and being able to fire. [After possible steps](development/estuaryview.csv), none of 782 half-second windows flagged by the timer had a firearm discharge. On Anubis in round 1 at 35.5s, a CT switched from knife to USP-S with nine rounds. The estimated wait was 61 ticks and damage arrived 53 ticks later. Review whether the weapon was ready before crossing. No evidence here establishes what the player heard or whether waiting would have changed the result.

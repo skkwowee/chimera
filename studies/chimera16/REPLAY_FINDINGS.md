@@ -1486,3 +1486,35 @@ After reef run inlethelp16.py before inletdeck16.py and inletguard16.py, and inl
 [After possible steps](development/deltaview.csv), updated flash reports and inventory for contact plus clip transitions for direction improved three-way Brier .168793 to .167702 on 15,770 quiet cases. These telemetry estimates cannot establish perception or causal benefit.
 
 Run deltagrid16.py after inlet, then deltarisk16.py before deltavalue16.py and deltacheck16.py. Run deltatrade16.py and deltahelp16.py before deltadeck16.py. Separate studies are deltarole16.py and deltaview16.py with --pull for first extraction. Exploratory series intervals hold predictions fixed.
+
+### Which player signals survive a round-win test?
+
+A model using the two combatants' predicted survival and the first supporting hit reached **.150314 round Brier** on 11,872 injury moments. The older pooled forecast scored .151502. The difference was .001188 [.000381, .001970] at fixed predictions. This is an exploratory comparison across 61 development series, with both teams, tournament and map excluded together in each strict refit. Weights give each series equal influence, then each round and injury within it. Model selection is outside the intervals. No reserve was opened.
+
+| Held forecast at impact | Round Brier |
+| --- | ---: |
+| Roster, resources, sites, roles and movement | .153968 |
+| Pooled aim, interaction and cue features | .151502 |
+| Separate the shooter and injured player from the other players | .151012 |
+| Add estimated survival and supporting exchange with CPU models | .150533 |
+| Use GPU survival estimates for the two combatants | .150314 |
+
+The [GPU substitution](development/estuarylink.csv) gained .000219 [−.000397, .000841] over the strongest CPU row. Reassigning weapon dynamics to a living teammate gave .150289. The first injury in each round scored .203471 versus .202841 for the CPU row. Neither the incremental round gain from the GPU nor the specific value of weapon timers for predicting wins is established.
+
+[Separate player groups](development/estuaryvalue.csv) improved over using only the two combatants' interaction features, .151903 to .151062 with one Newton update. Other players still interacted with the combatants in both designs. Across all 32 subsets the largest average contributions came from current aim and lines (.001145), projected lines with aim (.000796) and support (.000309). Reversing velocity gave similar round scores. These groups share information. [Modeling the two original players together](development/estuaryhelp.csv) corrected a separate error. The independent probabilities put both dead within two seconds about 13.7% of the time versus 8.9% observed. Coupling the outcomes helped predict the team's casualty deficit. For round wins, integrating separate survival probabilities worked at least as well.
+
+#### What the network learned
+
+The [fold-specific training bank](development/estuarybank.csv) checks the roster prediction on every held episode. The GPU trains independent models in parallel across folds with three seeds. One shared network scores each living player, exchanges information through team sums and learns a correction to the roster forecast. [Training on kills, trades and survival alongside wins](development/estuaryscore.csv) reduced the network's own round Brier at step 224 from .153724 to .151752. Its direct round prediction still trailed the separate-pool CPU model.
+
+[Weapon and action telemetry](development/estuaryarm.csv) helped more with individual outcomes. At step 224, compared with the linear player forecasts at identical weights, two-second death Brier improved .066921 to .064839, firearm kill .072243 to .070227, trade .021875 to .021357 and kill while surviving .069789 to .067616. Death, kill and trade gains had the same sign across team, map and extra-demo refits. The strict kill gain over reassigning dynamics to a teammate was .000561 [.000414, .000706].
+
+[Among living players outside the original duel](development/estuaryalert.csv), death Brier improved .038507 to .037146, kill .047551 to .046694. In the [weapon timer audit](development/estuarygun.csv), 11 loaded players fired earlier than the reported wait by over a tick. All 11 waits exceeded a second. Switching weapons is a possible explanation. Keep the timer probabilistic.
+
+#### Earlier clocks
+
+[Applying the same tactical inputs to 24,968 regular preplant pauses](development/estuaryclock.csv) improved direct Brier .169738 to .169293. Adding this correction to the existing two-horizon forecast moved .168000 to .167934 with uncertainty spanning zero. The [clock archive](development/estuarygrid.csv) verifies gunfire counts and reconciles duplicated step packets before pooling. These clocks answer a different question from the injury study.
+
+[Forecasting a paired kill one to three seconds after an opening kill](development/estuaryrole.csv) improved .093463 static to .090302 with projected motion and .089911 with calibration on inner training folds. The highest 100 forecasts caught only 46 of 665 qualifying events. Of the missed events, 393 lacked both current and projected lines. The direction remains harder than the timing. [Personal review after a possible step](development/estuaryview.csv) found evidence for predicting immediate inability to fire and for teammate equipment as round context. Demo cues cannot establish what anyone perceived.
+
+After delta, run estuaryvalue16.py before estuaryhelp16.py. Run estuarybank16.py and estuarygun16.py before estuarynet16.py, estuaryscore16.py and estuaryarm16.py. Then run estuarylink16.py and estuaryalert16.py. Use estuarygrid16.py before estuaryclock16.py, estuaryrole16.py before estuarydeck16.py and estuaryview16.py with --pull for the initial timer extract. Raw inputs, weights and replay pages stay local.
