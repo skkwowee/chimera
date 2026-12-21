@@ -1375,3 +1375,21 @@ The five-second casualty forecast had a specific weakness. It often put too much
 In a separate retrospective comparison, restrict to teammates at the same pause with no friendly steps anywhere in the team. Across 2,540 team pauses with differing exposure, players inside a step radius took damage within two seconds 4.41% of the time against 1.37% for teammates outside. The gap was 3.04 percentage points [2.35, 3.77]. Position and role can explain this association. The friendly-step restriction is never passed to the player model.
 
 Run crestcount16.py after pulsewin16.py, then crestdir16.py. Run cresttail16.py before crestblend16.py. Separate studies are cresthelp16.py and crestview16.py followed by crestcall16.py. All comparisons are exploratory development results. Series intervals condition on the fitted models and omit selection uncertainty.
+
+### When teammate steps overlap
+
+[Player-level forecasts](development/shoreview.csv) now compare anonymous step activity with local friendly step activity. For each of ten listeners, divide the preceding second into eight 125 ms intervals. Use the last recorded step from each source per half-second and collapse all nonself sources within their reported radius into binary indicators. An interval may contain several steps. The replay cannot recover overwritten sounds, masking, actual hearing or communication.
+
+* In 821 matched groups, quiet teammates at the same pause had the same number of occupied intervals. Every active half-second contained friendly activity. Where some finer intervals lacked a friendly match, two-second firearm injury averaged **8.16% versus 3.25%**, a difference of 4.91 percentage points [2.83, 7.19]. Position and role can explain the association.
+* Across 196,265 quiet player-pauses, adding team telemetry to the earlier personal model took Brier from .018172 to .017911. Adding finer matching reached **.017815**, gain .000096 [.000071, .000122]. [Map, team and additional refits](development/shorefold.csv) gained .000082, .000090 and .000094. Friendly intervals are a subset of all intervals. Separate counts already encode whether there is a mismatch. The strict gain against those counts was inconclusive. Explicit reactions did not help.
+* [A quiet-only logistic fit](development/shorequiet.csv) brought the mean prediction closer to the observed 1.91% but scored .017888. Its fine matching gain reversed on map and team refits. Keep the linear model for offline review.
+
+### Does naming the next responder help?
+
+[Projecting each helper and shooter](development/shorehelp.csv) 375 ms after a fresh injury improved two-second first return damage Brier from .066938 to .064436 over 14,846 eligible pairs. The gain over current geometry, radial probes and observed reactions was .000630 [.000216, .001057]. Projected movement added no clear trade gain over that stronger control. In 1,296 isolated gunfire cases with sampled lines blocked, helpers turned toward the shooter relative to the wounded teammate by 3.72° [1.02°, 6.49°] beyond their prior trend. This is a spectator analysis.
+
+[First damage across 13,200 pairs](development/shorerace.csv) supplied a training prior for the opening gun kill. With an open static line somewhere, shooter and victim Brier improved from .677713 to .675309 over the support model. The gain over a direct fit with the same mechanics was uncertain. [Propagating through trades and survival](development/shoreprice.csv) moved round-win Brier from .168681 to .168747. Keep the prior round forecast.
+
+[Second kill roles](development/shoretail.csv) distinguish trades, repeat kills, disjoint kills by either team and no second gun kill in the modeled two-to-four casualty branches. Reusing the earlier ranking of individual follow-ups took all-pause role Brier from .082417 to .081752, gain .000666 [.000400, .000929]. The change helped on all three refits. It did not improve casualty direction over the earlier pooled continuation.
+
+After the crest studies run shoreview16.py then shorefold16.py and shorecall16.py. Run shorerace16.py before shoreprice16.py and shorequiet16.py. Separate studies are shoretail16.py and shorehelp16.py. Development only. Series intervals hold forecasts fixed and omit model selection uncertainty.

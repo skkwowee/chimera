@@ -1288,3 +1288,16 @@ The direct model named 880 and 533 correctly at those same pauses. The lists ove
 | New step cue | 291 / 8,879 | 41 | 250 | 13.0% / 14.1% | .86s | 19 |
 
 Compare two MOUZ vs Spirit pauses with a new step cue and possible flash impairment. On Dust2 round 1 at 65s, T3 had a 20.0% forecast and took damage 1.36s later. On Mirage round 3 at 95s, T2 had a 20.7% forecast and took no firearm damage in the window. Rewind your own recording. Could a teammate account for the sound? What cover was available during the flash? Most alerts are false alarms. The replay cannot establish what you heard or whether a rotation would have helped.
+
+### Quiet moments with teammate activity
+
+[Open personal review](../../outputs/chimera16/dueldesk_local/shore.html) after running shorecall16.py. The forecast assumes shared team telemetry. The player sees only their risk, possible step activity and flash state. Each list starts with the first qualifying pause per player per round. The two lists overlap.
+
+| [Threshold](development/shorecall.csv) | Calls / eligible | Hits | False alarms | Forecast / observed | Median hit lead | Hits ≥1s early |
+|---|---:|---:|---:|---:|---:|---:|
+| 10% | 4,785 / 17,990 | 737 | 4,048 | 13.9% / 15.4% | 1.05s | 392 |
+| 20% | 442 / 17,990 | 105 | 337 | 23.0% / 23.8% | 1.11s | 58 |
+
+Two examples involve a possible flash and recorded steps. In Falcons vs FURIA on Mirage, round 13 at 25s, T1 took damage 1.12s after a 33.5% forecast. In FURIA vs Vitality on Ancient, round 17 at 20s, T4 had a 45.0% forecast and took no firearm damage within two seconds. Rewind your camera and check how much cover you had during the flash. Could teammates account for the sound? Even at the higher threshold most calls are false alarms.
+
+For spectator review only, the separate helper model named a successful trade in 115 of 348 first calls at 20% when the sampled line was blocked at impact and 375 ms later. It forecast 32.1% against 33.0% observed, with 233 false alarms and 37 hits at least one second early. Keep these opponent-specific forecasts out of player advice.
