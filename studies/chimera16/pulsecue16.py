@@ -62,6 +62,7 @@ the response. See prismcue16 for details.
 
 import numpy as np
 import pandas as pd
+from crestclock16 import step_bin
 from focalcue16 import events
 from gapcorner16 import paths
 from history16 import OUT, development
@@ -478,7 +479,7 @@ def competitors(d, h, t):
 
         def clues(age):
             g = k - age
-            m = msg[r, g, j]
+            m = msg[r, step_bin(g), j]
             f = m[:, 1, None] / 32
             pos = h[r, g, i, :3] * (1 - f) + h[r, g - 1, i, :3] * f
             return np.c_[(m[:, 0] > 0) & (norm(pos - m[:, 3:6]) <= m[:, 2]), timing["guns"](j, 32 * age) > 0]

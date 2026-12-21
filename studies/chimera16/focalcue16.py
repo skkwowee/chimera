@@ -42,6 +42,7 @@ The analysis excludes already-resolved duels by construction.
 
 import numpy as np
 import pandas as pd
+from crestclock16 import step_bin
 from exactbridge16 import partners
 from gapfresh16 import rotate
 from history16 import OUT, development
@@ -326,7 +327,7 @@ def features(d, h, t, view, rays):
         def soundcue(emitter, age):
             # Latest step in the interval ending at the previous blocked
             # sample, evaluated at last preceding half-second listener pose.
-            msg = messages[r, k - age, emitter]
+            msg = messages[r, step_bin(k - age), emitter]
             loc = h[r, k - age - 1, a, :3]
             heard = (msg[:, 0] > 0) & (norm(loc - msg[:, 3:6]) <= msg[:, 2])
             firing = t["guns"](emitter, 32 * age) > 0
@@ -346,9 +347,9 @@ def features(d, h, t, view, rays):
         lag = soundcue(b, 2)
         prepared = np.c_[frozen, past, yaw, abs(yaw)]
         other_source = soundcue(earlier_alt[ix, b], 1)
-        step_any = messages[r, k - 1, b, 0] > 0
+        step_any = messages[r, step_bin(k - 1), b, 0] > 0
         reach_free = np.c_[step_any, cues[:, 1], step_any * prior, cues[:, 3], step_any * yaw, cues[:, 5]]
-        exposed = messages[r, k - 1, b]
+        exposed = messages[r, step_bin(k - 1), b]
         age = exposed[:, 1] / 32
         listener = (1 - age[:, None]) * old[:, :3] + age[:, None] * start[:, :3]
         interpolated = step_any & (norm(listener - exposed[:, 3:6]) <= exposed[:, 2])

@@ -36,6 +36,7 @@ per round, with ties by receiver slot.
 
 import numpy as np
 import pandas as pd
+from crestclock16 import step_bin
 from exactbridge16 import partners
 from focalcue16 import events
 from history16 import OUT, development
@@ -189,7 +190,7 @@ def design(d, h):
         return np.c_[norm(v), dot(v, first), dot(v, second), norm(v) < 0.10]
 
     def cues(j, age):
-        msg = step[r, k - age, j]
+        msg = step[r, step_bin(k - age), j]
         fraction = msg[:, 1, None] / 32
         pos = (1 - fraction) * h[r, k - age, i, :3] + fraction * h[r, k - age - 1, i, :3]
         hear = (msg[:, 0] > 0) & (norm(pos - msg[:, 3:6]) <= msg[:, 2])
@@ -497,7 +498,7 @@ def paired(d, h, t):
         still = ~seen[r, k + 1, i, j] & ~seen[r, k + 1, j, i]
 
         def heard(age):
-            m = msg[r, k - age, j]
+            m = msg[r, step_bin(k - age), j]
             f = m[:, 1, None] / 32
             pos = h[r, k - age, i, :3] * (1 - f) + h[r, k - age - 1, i, :3] * f
             return (m[:, 0] > 0) & (norm(pos - m[:, 3:6]) <= m[:, 2])

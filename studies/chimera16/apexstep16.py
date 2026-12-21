@@ -43,6 +43,7 @@ Brier. Pointwise series intervals condition on the fitted predictions.
 import latticecue16 as lattice
 import numpy as np
 import pandas as pd
+from crestclock16 import step_bin
 from focalcue16 import events
 from gapfresh16 import rotate
 from history16 import OUT, development
@@ -68,7 +69,7 @@ def cohort(h, seen):
 
     def count(age, who):
         g = k - age
-        m = messages[r[:, None], g[:, None], order]
+        m = messages[r[:, None], step_bin(g[:, None]), order]
         alpha = m[:, :, 1, None] / 32
         listener = h[r, g, who, None, :3] * (1 - alpha) + h[r, g - 1, who, None, :3] * alpha
         return m[:, :, 0] * (norm(listener - m[:, :, 3:6]) <= m[:, :, 2])
@@ -77,7 +78,7 @@ def cohort(h, seen):
     earlier = count(1, i)
     alt = rotate(h[r, k, :, 5] > 0)[q, i]
     other = count(0, alt)
-    broad = messages[r[:, None], k[:, None], order, 0]
+    broad = messages[r[:, None], step_bin(k[:, None]), order, 0]
     in_range = allowed & (actual > 0)
     b = order[:, 0] + np.where(in_range, distance, np.inf).argmin(1)
     live = h[r, k + 1, :, 5] > 0
