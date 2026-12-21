@@ -2518,3 +2518,35 @@ In the [smoke audit](development/balsacue.csv), a tactical warning required the 
 The recorded expiry and the game’s kill flag diverged. Where a shot line still crossed the original smoke ellipsoid before recorded expiry, the demo marked 155/174 kills through smoke below age 20 s, 7/16 at 20 to under 21 s and 2/41 at 21 to under 22 s. The difference between first and last was 84.2 points [74.2, 92.4]. This retrospective flag can refer to another smoke and is available only at death. Do not infer an exact clear tick or what someone saw.
 
 Run balsabank16, balsanet16 and balsascore16 after Teak, followed by balsapair16 and balsadeck16. Run balsavalue16 before balsastock16. Run balsaview16 separately. For a fresh smoke audit run balsacue16 with 0 and 1 sequentially, then without arguments. GPU configurations average three seeds. All data are development only. Series intervals hold fitted predictions fixed. Refit panels overlap and multiple secondary contrasts were explored. Both reserves remain closed.
+
+## Iroko · Who can trade the next casualty?
+
+On 24,968 regular preplant pauses across 1,811 rounds in 61 development series, **modeling who can trade reduced trade Brier by 6.8%** against a parallel team forecast. Both models predict who dies first and when. Neither gets an injured player or an upcoming fight as a starting cue. There were 4,410 pauses with a death within three seconds and 449 with a trade. This is a spectator test.
+
+[Sequence](irokonet16.py) scores all 50 directed opposing pairs for an opening death in the first second or the following two seconds. For each possible killer, predict which other teammate of the victim shoots that killer dead, if anyone, and whether the trader survives the window. Exclude the original victim and absent players. The trader must survive the return tick. Other deaths can intervene. The clock stops at three seconds from the pause or round end. An unknown killer can produce a death label but cannot earn a trade.
+
+The round model averages seven conditional win chances across no death and the two victim sides with three outcomes each. These outcomes are no trade, a trade with the trader surviving, and a trade with the trader subsequently dying. At prediction time every weight comes from the pause. Parallel predicts these seven outcomes from the player network directly. Both use the same conditional win design. Only Sequence routes pair features directly into the ending forecast and receives conditional trader supervision. The contrast includes those differences.
+
+| Strict development comparison | Reference Brier | Sequence | Gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Trade vs Parallel, primary | .016994 | .015842 | .001152 [.000798, .001482] |
+| Trade vs Optical | .016683 | .015842 | .000841 [.000508, .001171] |
+| Trade with survival vs Parallel | .015794 | .014996 | .000798 [.000491, .001108] |
+| Death by 3 s vs Optical | .090791 | .086029 | .004762 [.003531, .006088] |
+| T win vs Direct | .179990 | .179389 | .000601 [.000309, .000893] |
+| T win vs Parallel | .179976 | .179389 | .000587 [.000339, .000840] |
+
+[Trade results](development/irokoscore.csv) improved in 46/61 series. Strict training excludes both teams, tournament and map. Trade gains were .001257 excluding teams and tournament, .001241 excluding map alone, .000535 on strict 5v5 and .000340 on 18,669 strict quiet pauses. The first pause per round gave an uncertain .000473 [−.000148, .001402]. Across all strict pauses trade log loss fell from .07773 to .06324. Ten-bin calibration error rose slightly from .00103 to .00117. The top trader matched 220 of 449 actual trades when forced to name one every time. The replay lists also count every false alarm.
+
+The strongest round forecaster remains the previously selected Sumac Average at .152308 on these same strict pauses. Direct uses only clock, roster and equipment. [Optical](development/irokostock.csv) adds geometry to a separate logistic baseline including death ages. Its round gain was uncertain. Sequence beat Direct in the team and map refits by .000403 and .000758. At the first pause per round the strict gain was uncertain at .000292 [−.000096, .000676].
+
+When T lost the first player without a trade, T won 20.7% of 2,325 cases. After a trade with a surviving T it won 50.2% of 267. The corresponding CT rates were 36.8% of 1,636 and 63.5% of 148. Only 34 traders died later within the window. These comparisons select on outcomes, including the ability to respond. They cannot tell us the effect of choosing to trade.
+
+### Which inputs mattered?
+
+- Removing short movement and projected lines increased one-second death Brier from .033754 to .037259. Reversing projected motion scored .037090 and assigning a teammate’s motion scored .037081. Their effects on trade Brier were uncertain. Sharing the reply model across early and late deaths gave .015811 on trades, and removing team messages gave .015810. The experiment does not establish a benefit from either detail.
+- Living players’ firing Brier was .078600 with both estimated sound streams, .078916 with steps alone, .080026 with gunfire alone and .080577 with neither. Moving cues to a teammate scored .079788, averaging teammates .079486 and repeating the older bins .079354. These controls retain demo emissions and prior damage. The extra listener cues gave no clear trade or win gain. Removing explicit sight flags retains aim, walls, smoke and flash.
+- In the separate [friendly-information study](development/irokoview.csv), personal step bins improved one-to-five-second gun contact over shared counts from .036489 to .036268 across 83,410 eligible player pauses. The gain persisted with all five teammates quiet and against stale and wrong-person bins. Projecting movement toward a reporting teammate slightly worsened the primary score from .036295 to .036308. Apparent braking weakened after matching preceding speed. Demo sounds identify risk more convincingly than individual reactions.
+- On [1,785 pairs behind smoke](development/irokocue.csv), letting the line open over seconds 20–21 improved one-second damage Brier from .106578 with a fixed 22.0625 s expiry to .101043 [.002643, .008405 gain]. An abrupt 20.5 s rule scored .100998. Calibration error rose from .0210 to .0286. Only eight of 122 calls at 50% preceded other pair damage and gave at least half a second of warning. The earlier clock is useful for estimating imminent fights. The shape of visibility and actual perception remain unresolved.
+
+Run irokobank16 and irokostock16 with the existing Estuary, Isle, Sumac and Balsa archives, then irokonet16, irokoscore16 and irokodeck16. Run irokoview16 and irokocue16 separately after North and Teak. Each GPU configuration averages three seeds. Intervals resample whole series with forecasts held fixed. Refits overlap and map-only can share series. Secondary tests are exploratory. Both reserved panels remain closed.

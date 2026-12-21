@@ -1938,3 +1938,26 @@ The [four lists](development/balsadeck.csv) start at the same 1,218 first eligib
 - NAVI–Spirit, Ancient round 11 at 16.70 s. T1 had an 88.9% forecast to finish CT3. Nobody died within two seconds. CT won.
 
 For a player-facing alternative, review [friendly information only](development/balsaview.csv). Among 6,478 quiet helpers 16 ticks after an injury, projecting movement toward an ally’s last estimated sightline improved counterhit Brier by an uncertain .000140. At 10%, only 63/398 calls matched and 12 gave over one second of warning. Review whether the nearest teammate could cover the injured player. There is no clear evidence that moving toward this line improves survival.
+
+## Iroko · Can a teammate trade?
+
+[Open the spectator replay](../../outputs/chimera16/dueldesk_local/iroko.html). The rings mark the most likely first kill. Follow the other players during the preceding second. Look for a second angle that survives the first duel. The named trader and the named first kill are separate predictions. Use the comparison button to find a similar duel from another series, then reveal what happened. The view includes hidden opponents and belongs in offline spectator review only.
+
+Each [review list](development/irokodeck.csv) takes the first qualifying pause per round from 1,811 rounds. Lists overlap. Lead is measured to the first death on hits. The window ends three seconds from the pause.
+
+| Forecast | Hits / calls | Misses | Predicted / observed | Median lead | Hits with ≥1 s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Trade ≥10% | 168 / 878 | 710 | 19.6% / 19.1% | .52 s | 31 |
+| Named trader ≥6% | 85 / 643 | 558 | 12.8% / 13.2% | .33 s | 9 |
+| Named first kill ≥40% | 527 / 987 | 460 | 59.2% / 53.4% | .38 s | 75 |
+| First death after 1 s and by 3 s ≥35% | 383 / 893 | 510 | 42.9% / 42.9% | 1.66 s | 383 |
+
+Of 168 correct trade calls, 126 came at least a second before the return kill. Only 31 gave that much time before the initial death. The low thresholds surface clips to study. They would generate too many false alarms for a live call.
+
+- NAVI–PARIVISION, Inferno round 12 at 20 s. CT2 took T2 at +1.30 s. T1 answered at +1.78 s and survived the window. T won. Rewind to check T1’s angle before T2 fell.
+- PARIVISION–Spirit, Ancient round 7 at 30 s. The trade estimate was 70.5%. T3 killed CT4, then T4 killed CT3. CT2 traded T4 at +1.58 s. T3 escaped the window. The forecast missed because the response came against the second killer.
+- PARIVISION–Vitality, Inferno round 22 at 85 s. The model gave T2 a 50.1% chance to trade. T2 opened the fight and took three kills without a teammate falling. Being ready to fight can look like being ready to trade.
+
+### Player review using friendly information
+
+After an estimated footstep, check your spacing and whether a teammate could cover your next move. In the [friendly-only test](development/irokoview.csv), first calls at 25% covered 202 of 1,758 eligible rounds. There were 78 timely exchanges and 124 misses, with a mean forecast of 30.4% and an observed rate of 38.6%. On hits the median lead was 2.48 s to damage and 2.09 s to activity. The exercise assumes shared teammate information. Actual hearing, communication and the benefit of changing position are unknown.
