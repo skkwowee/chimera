@@ -2059,3 +2059,26 @@ Only 3 of 65 correct ordered calls came a full second before the first death. Wi
 - FaZe–MOUZ, Overpass round 17 at 95 s. The leading sequence has T4 then CT5 falling. CT5 instead kills both T4 and T5. The forecast picked the first casualty and missed the follow-up.
 
 For player review, keep the opponent tracks hidden. Revisit whether the player's own view changed rapidly after the first hit and whether a teammate could cover a withdrawal. The friendly-view study found 31 hits from another attacker in 45 cases where the apparent contact changed, with only two correct warnings a second ahead. That is a slow-motion review cue. Neither an estimated sightline nor a sound radius establishes what the player noticed.
+
+## Osier · How early was the warning?
+
+[Open the spectator replay](../../outputs/chimera16/dueldesk_local/osier.html). The diamond marks the player being scored. The other ring shows a possible opponent in the opening exchange. Scrub the last half-second and watch the incoming sightline counts change. Both teams are visible in this offline view. The outcome does not require a duel between the two ringed players.
+
+Each [list](development/osierdeck.csv) takes its first qualifying pause per round across 1,811 rounds. Death calls require a death after one second and by five. Damage calls require the first personal firearm damage after one second and by three. Early events count as misses. Lead is the median time to the named event on hits. The last column counts hits with neither personal gunfire nor opposing gun damage dealt or taken through the first second.
+
+| Call | Hits / calls | Misses | Forecast / observed | Lead | Quiet hits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Death ≥35% | 268 / 641 | 373 | 40.9% / 41.8% | 2.22 s | 132 |
+| Blended death ≥35% | 325 / 677 | 352 | 41.6% / 48.0% | 2.28 s | 150 |
+| Death after step cue, no incoming line ≥30% | 254 / 668 | 414 | 36.7% / 38.0% | 2.35 s | 132 |
+| First damage ≥30% | 230 / 670 | 440 | 35.2% / 34.3% | 1.90 s | 190 |
+| Takes damage first ≥20% | 43 / 245 | 202 | 23.3% / 17.6% | 1.75 s | 33 |
+| Deals damage first ≥20% | 66 / 265 | 199 | 23.1% / 24.9% | 1.69 s | 49 |
+
+The blend underestimates delayed deaths on its first calls. In a [matched comparison](development/osierpolicy.csv), both forecasts nominated one player at the first pause either reached 35%. The blend got 359 of 814 correct vs 339. They picked different players 163 times. On those disagreements the blend got 79 vs 59 correct, but only 27 vs 28 with a quiet first second.
+
+- Aurora–PARIVISION, Dust2 round 11 at 100 s. T3 fires after .27 s and dies after 2.52 s. The call gives more than two seconds to death but very little time before the first shot.
+- PARIVISION–Vitality, Inferno round 5 at 70 s. CT3 fires at +1.16 s and falls to T3 at +2.14 s. CT lose two players in five seconds and still win.
+- Aurora–PARIVISION, Dust2 round 3 at 50 s. The 61.2% T4 death forecast misses. T4 neither fires nor exchanges gun damage for three seconds. T5 kills CT2 instead.
+
+For player review, ask what cover the player and nearby teammates could use from their own information. In the separate friendly-only test, the personal model made 191 first calls at 25% after recent possible step cues. It caught 71 qualifying exchanges, with 120 misses including 42 that started too early. The evidence is insufficient for a live instruction to move based on a step alone.

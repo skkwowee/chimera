@@ -2750,3 +2750,42 @@ In [3,694 shooter observations](development/nyssacue.csv), projecting movement d
 In [8,169 friendly injury reviews](development/nyssaview.csv), a quarter second after injury, the primary test of distinct shared contacts and spread gave an uncertain .000028 improvement for damage from a different rival. Matching individual contacts across three estimated views improved from .108067 to .106784. Using only changes in the position of a lone visible contact gave .107607. The latter beat lagged and teammate substitutions. The tracking signal did not reliably improve round wins.
 
 Run nyssabank16 after Meranti and Kauri. Run nyssanet16, nyssascore16 and nyssaprice16. Run nyssavalue16 after Meranti Value, then nyssadeck16 with Kauri scores available. Run nyssacue16 with extract once after Meranti Cue and again without arguments. Run nyssaview16 separately. Both reserves remained closed.
+
+## Osier · Can we predict danger a full second ahead?
+
+The best evidence is for forecasting who dies later in an unfolding fight. Identifying a player before they even fire or exchange gun damage remains harder. The changes did not improve the strongest round-win forecast.
+
+### A direct comparison with the same view of the fight
+
+Use the same 24,968 regular preplant development pauses, averaging binary Brier over living players at each pause. The [primary target](development/osierscore.csv) is death after tick 64 through tick 320. Earlier deaths count as negatives, and the clock stays in the sample if the round ends early.
+
+[Osier](osiernet16.py) gives both forecasts the same learned summary of the five opposing matchups for each player, plus team messages. The direct output scores early death, delayed death and survival. Sequence integrates the first two casualties as in Nyssa and estimates whether a second or residual death happens early. The direct output is trained inside the same network. The pair-level first casualty model supplies extra structure to Sequence. Held forecasts average three seeds and never see observed intermediate events.
+
+| Development refit | Direct | Sequence | Gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Strict, primary | .036467 | .036086 | .000381 [.000295, .000463] |
+| Teams and event excluded | .036448 | .036043 | .000406 [.000321, .000489] |
+| Map excluded | .036482 | .036129 | .000353 [.000275, .000432] |
+
+Strict additionally excludes the map. The gain was positive in 53 of 61 series. These refits reuse examples, and map-only can retain series. Intervals resample series at fixed forecasts. For any death by five seconds, strict Sequence scored .038968 vs .039690 direct and .039987 for Nyssa. Timing and balance improved to .329807 from .331150. The neural round score was .180250 vs Nyssa's .180195.
+
+- The [pressure history](osierbank16.py) tracks aim, static rays, active smoke, coarse flash reports, distance and possible sight at −32, −16, −8 and zero ticks. Dropping the entire new matchup summary worsened delayed death to .037031. Repeating the current frame scored .036080 and reassigning earlier tracks among opponents scored .036043. The useful part appears to be direct access to current pair information. These tests give no reliable advantage to tracking the correct rival over that short history.
+- First personal firearm damage has five classes, with incoming and outgoing split at one second through three, plus none. Simultaneous damage counts as outgoing. Summed Brier improved from .120404 to .113325 with the matchup summary. Predicting the delayed event alone improved from .042241 to .039816. Repeating the current frame scored .039787.
+- Reversing movement projections cost .000069 on delayed death. Removing the main movement inputs cost .000097. Removing anonymous listener flags, giving them to a teammate or averaging across the team produced no reliable delayed-death gain for the original estimates. The models retain other movement, weapon and firing inputs. Neither sight nor a nearby sound establishes perception.
+
+### When player forecasts disagree with team forecasts
+
+[Probabilistic reconciliation research](https://proceedings.mlr.press/v244/zambon24a.html) considers how to make joint forecasts respect aggregate constraints. Here the [follow-up](development/osierprice.csv) gives each player three states and enumerates casualty sets on each team. It rescales their probabilities to match all seven team outcomes, including the timing of the first casualty. We checked the calculation against full three-state enumeration for five small lineups. It preserves relative probabilities within an outcome under an independence assumption.
+
+Strict delayed Brier reached .035899 vs .035977 for the similarly adjusted direct forecast. Matching just four balance classes gave .035888. The extra timing constraint offered little. A strict-only 50/50 average of Wake and Osier five-second player risks, using Osier timing shares and the seven team probabilities, scored .035578. Wake alone with the same timing adjustment scored .035593. Their difference was uncertain. For death by five seconds the blend scored .038325 vs .038747 for adjusted Osier. Rotating Wake risks over teammates worsened the blend to .041605.
+
+The [separate win experiment](development/osiervalue.csv) adjusted Sumac by the difference between pricing Nyssa and Wake casualties. Strict Brier worsened from .152308 to .152802. The deterioration was concentrated in within-round changes already reflected in the stronger baseline. Replacing one prior-round memory term also failed to establish an improvement. Wake's older map and team folds differ from the current folds, so blended tests use only matched strict forecasts.
+
+### Visibility, response and attribution
+
+The [Counter-Strike action valuation paper](https://arxiv.org/pdf/2011.01324) discusses how uncertain it is to assign credit for movement and utility. We separate finding a new target from surviving the exchange.
+
+- Across [3,694 shooter observations](development/osiercue.csv), only 85 met the new-target criterion. The shooter had to rotate toward a different opponent and acquire an open angle at a sampled time. Extra emission and movement features scored .043081 vs .042604 on the static comparison. Of 2,990 shooters still observed and alive half a second later, updating all outside threats helped forecast subsequent death through the original three-second deadline. Brier was .137350 vs .153856 with the duel and roster, and .141209 with outside geometry a quarter second older. Shuffling current enemy aim scored .137221. Exact opponent attribution remains uncertain.
+- The [friendly-only test](development/osierview.csv) covered 83,410 quiet full-health 5v5 player pauses. On 1,646 with a fresh estimated footstep, adding teammate angle coverage improved the chance-of-contact score by only .000060 [−.000008, .000128]. The outcome requires gun damage after a second without earlier personal firing, gun damage, killing or death. The test uses static map geometry and friendly state.
+
+Run osierbank16 after Nyssa and Estuary, then osiernet16, osierscore16, osierprice16, osierpolicy16 and osierdeck16. The blend uses Wake Site Readout. The viewer uses Kauri exchange probabilities for the opposing ring. Run osiercue16 after Nyssa Cue, osierview16 and osiervalue16 separately. Both reserves remained closed.
