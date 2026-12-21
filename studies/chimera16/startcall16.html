@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paired starts · Chimera 16</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b23;color:#f5f1e6;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(100%,970px);margin:auto;padding:clamp(12px,3vw,28px)}
+nav,header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}nav{padding:12px 0;border-bottom:1px solid #374e5a}
+select,button{background:#1d3343;border:1px solid #4b6574;border-radius:6px;font:inherit;padding:.4rem .7rem;cursor:pointer;color:inherit}button:hover{border-color:#abdacc}
+button:focus-visible,select:focus-visible{outline:2px solid #efbe82}header,footer{margin:20px 0}
+small,label,p{color:#b9cad3;font-size:14px}h1{font-size:clamp(20px,3.8vw,34px);margin:0}#question{font-size:1.17em;margin:.55rem 0}#estimate{color:#a0e7c5}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{background:#192934;border-radius:10px;border:1px solid #354e5d;padding:.9rem}h2{font-size:1.03rem;margin:0;color:#ffca83}article+article h2{color:#95d4ff}
+table{width:100%;border-collapse:collapse}th,td{font-size:14px;padding:.5rem .15rem;text-align:right;border-bottom:1px solid #334757}th{font-weight:500;color:#a9c3d1}th:first-child,td:first-child{text-align:left}td:last-child{max-width:155px}
+.active{background:#2c484a;color:#b7f6d8;font-weight:650}.muted{color:#869daa}#reveal{background:#a0e7c5;color:#102623;font-weight:650}#result{flex:1;min-width:190px}#count{min-width:66px;text-align:center}
+@media(max-width:760px){section{grid-template-columns:1fr}td,th{font-size:13px}article{padding:.65rem}nav{font-size:14px}.row{gap:6px}}
+</style>
+<main>
+<nav><small>CHIMERA 16 / SPECTATOR REVIEW</small><div class="row"><select id="mode" aria-label="Team"><option value="0">T pairs</option><option value="1">CT pairs</option></select><button id="prev" aria-label="Previous">←</button><span id="count"></span><button id="next" aria-label="Next">→</button></div></nav>
+<header><div><small id="meta"></small><h1 id="match"></h1></div><label><input id="miss" type="checkbox"> Show misses only</label></header>
+<div id="question"></div><div id="estimate"></div>
+<p id="site"></p>
+<section id="teams"></section>
+<p>Travel is the last second in map units. Routes show the mean share of candidate endpoints that qualify for this site across three distance bands. The share describes the map. The forecast also considers heading and movement.</p>
+<footer><button id="reveal">Reveal movement</button><div id="result" aria-live="polite"></div></footer>
+<p>First pair estimate of at least 25% in the round. Both must start within two seconds. Read the sample time of each first 100-unit displacement. An approach requires surviving at least 300 units away at five seconds with greater progress toward this site. A missing endpoint counts as a miss.</p>
+<p>Inspect the player's view before inferring a reason for a turn. Inventory loss can include a drop. Spectator observations cannot establish a call or a shared plan.</p>
+</main>
+<script>
+const [cases,answers]=__PAIR__,el=id=>document.getElementById(id),pct=v=>(v*100).toFixed(1)+'%',slot=j=>(j<5?'T':'CT')+(j%5+1);
+let at=0,list=[];
+function render(){
+ const c=cases[list[at]];
+ el('result').textContent='';
+ el('count').textContent=(at+1)+' / '+list.length;
+ el('meta').textContent=c.map+' · Round '+c.rnd+' · '+c.sec+'s after freeze';
+ el('match').textContent=c.match;
+ el('question').textContent=c.pair.map(slot).join(' and ')+' are '+c.dist+' units apart. Will both move 100 units within two seconds?';
+ el('estimate').textContent=pct(c.p)+' as a pair · '+pct(c.q)+' treating them independently';
+ el('site').textContent='Five-second approach to the '+c.where+' site. The highlighted pair can move in either direction.';
+ el('teams').innerHTML=['Two or more T','At least one CT'].map((name,s)=>'<article><h2>'+name+' · '+pct(c.group[s])+'</h2><small>Before adding routes '+pct(c.base[s])+'</small><table><thead><tr><th>Slot</th><th>Travel</th><th>Routes</th><th>Recent change</th></tr></thead><tbody>'+c.slots.slice(5*s,5*s+5).map((u,b)=>{
+ const j=b+s*5;
+ const notes=[u.turn?'Turn':'',u.loss?'Utility fell':'',u.knife?'Knife drawn':''].filter(Boolean).join(' · ')||'—';
+ return '<tr class="'+(c.pair.includes(j)?'active':u.live?'':'muted')+'"><td>'+slot(j)+'</td>'+(u.live?'<td>'+u.step+'</td><td>'+u.fraction+'%</td><td>'+notes+'</td>':'<td colspan="3">Out</td>')+'</tr>'
+ }).join('')+'</tbody></table></article>').join('');
+}
+function reset(){list=cases.map((c,i)=>i).filter(i=>cases[i].side===+el('mode').value&&(!el('miss').checked||!answers[i].hit));at=0;render()}
+el('mode').onchange=el('miss').onchange=reset;
+el('prev').onclick=()=>{at=(at+list.length-1)%list.length;render()};
+el('next').onclick=()=>{at=(at+1)%list.length;render()};
+el('reveal').onclick=()=>{
+ const a=answers[list[at]],c=cases[list[at]];
+ const times=c.pair.map(j=>slot(j)+(a.early[j]<=4?' at '+a.early[j]/2+'s':' did not qualify')).join(', ');
+ el('result').textContent=(a.linked?times+'. '+(a.movers.length?a.movers.map(slot).join(', ')+' approached. ':'No site approach. '):'No linked snapshot. ')+(a.won?'T':'CT')+' won.';
+};
+reset()
+</script>
+</html>

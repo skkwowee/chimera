@@ -764,3 +764,38 @@ The last two rows are exploratory subsets. Inventory can fall after a drop. A kn
 [Prior-round traversals](development/stageroute.csv) cut implausibly long routes on 1,005 stable-carrier zone arrivals from 37 to 10, against 21 with reversed links. This diagnostic conditions on arrival. Reversed links scored better on the prospective all-player entry task. Keep the original graph for win forecasts.
 
 After the commit studies and inventory caches, run stagekit16.py, stagelaunch16.py, stagecall16.py and stagemiss16.py in order. Run stagegroup16.py and stagevalue16.py for transfer. The companion scripts are stageflash16.py, stageroute16.py and stagesmoke16.py. Prime stagesmoke16.py with arguments 0 and 1 separately before scoring without arguments. [Review individual starts](REPLAY_COACH.md#first-steps).
+
+## Which routes are available to each player?
+
+**A map of plausible destinations improved the five-second forecast across both development pools.** At each cutoff we [enumerated directed routes](development/startatlas.csv) for all living players. For three distance bands we counted how many possible endpoints would qualify for an approach to the site under pressure. We then weighted the initial and final bearings by recent displacement and current yaw. The graph uses static map geometry. No future movement selects a route at prediction.
+
+[Four-way Brier](development/startwave.csv) scores whether at least two Ts and at least one CT approach the same cutoff site, allowing either, both or neither. Each strict refit excludes the test tournament, both teams and map. Positive gain means lower loss. Intervals resample events with fitted predictions fixed.
+
+| Inputs | Brier | Gain over preceding row |
+|---|---:|---:|
+| Prior movement and equipment model | .479325 | |
+| Available endpoints | .473955 | .005370 |
+| Also weight by velocity | .464618 | .009337 |
+| Also weight by facing | .463671 | .000947 |
+
+The total gain was .015653 [.010991, .019762] in 24,968 preplant snapshots, positive in 26/27 events and 7/8 maps. It was .007932 [.003901, .014588] in the 2,201 snapshots where nobody gained over 62.5 units toward that site in the prior second. The current player's heading beat a teammate's by .001350 and their own one second earlier by .001171.
+
+### Does it generalize beyond the scoring rule?
+
+The graph encodes much of the approach definition. [Among slow attackers who later moved 300 units](development/startlane.csv), conditional approach Brier improved from .169365 to .133175. Across every eligible slow attacker, multiplying by the separately forecast movement probability improved .055898 to .053007. Using nearby teammates' velocities improved this to .052710. One-second-old teammate velocities worked just as well. Formation appears informative, but reaction timing remains unclear.
+
+The independent physical displacement check showed a much smaller difference. Among movers, mean horizontal endpoint error fell about 2.6 units for attackers and 6.3 for defenders. [Adding four seconds of movement history](development/startmove.csv) also helped. For T, integrating the probability of a two-second start into sustained movement improved .167835 to .167742 over a direct fit. There was no comparable CT gain.
+
+### From starts to shared movement
+
+- [Count a start](development/startgrid.csv) when a player who traveled under 60 units in the last second reaches 100 units from the current position within two seconds, sampled every half second while alive. Of 77,897 eligible player observations, 19,114 qualified. A missing successor counts as no observed start. The linked-only sensitivity gave similar results.
+- [Camera changes](development/startfocus.csv) helped beyond equipment and recent movement. Among 1,945 CT observations with less than five degrees of yaw change followed by over 15 degrees in consecutive half seconds, 41.1% started. Estimates rose from 29.1% to 41.7%. Across all CT observations the gain over assigning a living teammate's turns was .000468 [.000267, .000705].
+- [Named pairs](development/startpair.csv) within 700 units on T started together in 1,274 of 10,556 opportunities. Independent forecasts averaged 8.47% against 12.07% observed. Conditioning on each partner in training and integrating both orders gave 11.63% and gained .002963 [.001993, .004154]. It performed worse on distant T pairs. CT pairs did best with the simpler independent model among these comparisons.
+- [Off-axis gunfire](development/startcue.csv) was associated with a one-second yaw change among slow Ts. In 183 matched comparisons with a newly firing versus a silent opponent, the difference in cosine alignment change was +.085 [series interval .004, .165]. The CT estimate was uncertain. The association weakened when restricting prior turns. Neither hearing nor intent is observed.
+- [Testing lateral sightlines](development/startcover.csv) by moving the observer sideways against frozen opponents improved the new-sight forecast from .030298 to .029622 over 71,270 linked observations. First outgoing firearm damage improved .023979 to .023607 over all 72,415. Prior lateral motion explained part of the apparent choice of peek direction.
+
+### Why the win benchmark stays fixed
+
+[Integrating movement outcomes](development/startvalue.csv) gave full benchmark Brier .148546 on held maps and .146941 on held teams, gains of .000079 and .000100 whose series intervals both cross zero. Feeding raw route summaries directly into the win update hurt both. [The same-clock audit](development/startaudit.csv) isolates the transfer gap. Under identical strict exclusions the movement improvement was .01664 on core and .01530 on additional series. Win Brier improved by .000387 on core preplants and worsened by .000230 on additional preplants. Keep the earlier half-step blend. The next question is whether the movement opens a damaging angle or leaves someone exposed. Validation and independent confirmation remain closed.
+
+After the stage studies run startgrid16.py, startfocus16.py, startpair16.py, startlane16.py, startatlas16.py, startmove16.py, startwave16.py, startvalue16.py, startaudit16.py and startcall16.py. The two companion scripts are startcue16.py and startcover16.py. [Review the pairs](REPLAY_COACH.md#paired-starts).

@@ -983,3 +983,14 @@ Open the [local spectator drill](../../outputs/chimera16/dueldesk_local/start.ht
 - **Falcons vs MOUZ, Mirage round 22, 35 seconds.** T5 switched to a knife as utility inventory fell. The estimate rose from 61% without equipment to 90% with it. T5 displaced 905 units toward the left site and CT won.
 - **Spirit vs Vitality, Nuke round 21, 80 seconds.** Select **Show misses only**. T4 switched to a knife and reached 399 units from the start at two seconds. At five seconds T4 was only 276 units away. The 82% call missed even though the player moved. T won.
 - **FaZe vs MOUZ, Overpass round 23, 95 seconds.** CT3 moved 942 units without qualifying for the left site. Review the route before calling this a rotation.
+
+### Paired starts
+
+Open the [local paired replay drill](../../outputs/chimera16/dueldesk_local/paired.html). Before revealing the outcome, separate three questions. Will both highlighted players move soon? Will anyone approach the pressured site? Which angles might change as a result? The estimates use spectator information. Check the player's own view and comms before offering advice.
+
+[First pair calls at 25%](development/startcall.csv) selected 737 of 1,699 eligible T rounds. Both started on 278 calls, with 459 misses and a 35.4% mean prediction versus 37.7% observed. Among hits the second player reached 100 units at a median 1.5 seconds. Only 24 hits also saw both players qualify for the site. CT calls were overconfident, with 99 hits and 274 misses at 35.0% forecast versus 26.5% observed.
+
+- **B8 vs MIBR, Ancient round 9, 45 seconds after freeze.** T3 and T4 were 196 units apart. Both crossed 100 units within half a second. Only CT1 qualified for the right site. T won.
+- **Monte vs paiN, Dust2 round 3, 20 seconds.** Choose **Show misses only**. T1 and T4 missed the two-second cutoff despite 82% pair odds. Adding route options cut the T group estimate for the left site from 55% to 26%. CT2, CT3 and CT4 approached and CT won.
+
+At a 50% group threshold the new route model caught 565 of 870 T calls, versus 479 of 775 previously. Two players were already advancing in 834 of the new calls. Restricting selection to earlier clocks yielded 50 hits in 95 calls at a mean 64.3% prediction. Avoid declaring a planned execute.
