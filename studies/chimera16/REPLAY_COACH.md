@@ -1399,3 +1399,14 @@ For personal review, use only your own equipment, movement and friendly informat
 * **Inferno, Falcons vs Vitality, round 19 at 60s.** As T3 you just traded and are 137 route units out. Two teammates are within 600, both behind you. The estimate is 70.7%. No plant followed and CT won. Check whether the teammates could cover the approach before treating their proximity as protection.
 
 Across all calls, 239 of 305 became plants. In 34 misses T still won without planting. A missed plant forecast alone is insufficient evidence of a bad play.
+
+### Can a teammate return fire?
+
+[Open the C4 spacing drill](../../outputs/chimera16/dueldesk_local/haven.html). Scrub the preceding two seconds of friendly spacing. Review the gap to the teammate who could answer a hit on you. The bars show straight 3D distances, so check walls and elevation in the demo. The drill shows no hidden opponent positions.
+
+[Outside plant zones](development/havenview.csv), a teammate damaged the shooter within one second on 102 of 451 carrier hits when the closest ally was within 300 units, versus 8 of 170 beyond 600 with an ally alive. Closer groups encountered more gunfire. Overall risk of taking an unanswered hit was similar. These observations cannot establish that closing the gap improves survival.
+
+[First 25% warnings](development/havendeck.csv) reached 529 of 1,792 rounds. Mean forecast 38.6%, observed 34.8%. Of 184 hits, 86 gave at least one second of warning. Among 345 misses, 23 involved an ally answering the shot. A short round can leave too little time for a reply.
+
+* **Inferno, PARIVISION vs Vitality, round 17 at 30s.** As T5 you have T2 and T3 within 300 units. The estimate of an unanswered hit was 54%. You took damage 1.20 seconds later and T2 answered after another 0.55 seconds. You still died and CT won. Separate the return shot from whether the carrier survived.
+* **Mirage, Falcons vs Vitality, round 6 at 90s.** T4 was 160 units away. The model put unanswered damage at 63%. There was no unique first hit within three seconds. T planted at +11.42 seconds and CT won.

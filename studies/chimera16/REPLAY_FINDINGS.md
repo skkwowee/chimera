@@ -1582,3 +1582,30 @@ The navigation features follow the graph distance idea in [Valuing Player Action
 [The GPU model](development/grovecarry.csv) separately predicted a plant at either site within 15 seconds. At step 224 it scored .113312, versus .119507 before adding C4 and zone information and .116028 with a different living teammate assigned the C4. [Integrating projected positions and losses](development/grovevalue.csv) over every combination of team counts gave round Brier .149887 versus .149826 for casualty counts alone at two seconds. Five seconds was weaker. These data favor modeling the next contest near the carrier over treating proximity alone as site control.
 
 After ford, run grovegrid16.py and grovebomb16.py, then grovenet16.py, grovescore16.py and grovecarry16.py before grovevalue16.py. Run grovespace16.py separately on fordrole clocks. Run groveview16.py and grovedeck16.py on regular pauses. All results use development only. Both reserved sets remain closed.
+
+### Who can answer the next shot?
+
+The [earlier preplant forecast](development/havenearly.csv) improved on 24,968 pauses across 1,811 rounds and 61 development series. Use the existing five-second forecast of first and follow-up casualties to adjust the longer-horizon model. Apply half the change in log odds from the direct state model, only when a live C4 carrier is within 1,200 route units of a site. All other probabilities stay fixed. Each series, each round within it and each eligible pause within that round share the weight equally.
+
+| Development fit | Previous round Brier | Adjusted | Gain and series interval |
+| --- | ---: | ---: | ---: |
+| Strict | .168000 | .167775 | .000225 [.000037, .000413] |
+| Held maps | .171003 | .170599 | .000404 [.000188, .000622] |
+| Held teams | .169441 | .169154 | .000286 [.000067, .000510] |
+| Extra demos | .165784 | .165484 | .000300 [.000071, .000530] |
+
+With equal weight per pause, the 4,370 near-site cases improved .141146 to .139421. Only 81 predictions crossed 50%, with 43 correct afterward and 38 before. Choosing the same number of high combat probability pauses produced a similar gain. Location may be selecting fights about to start. The rule, comparison models and subgroup analyses have been explored on overlapping samples. Intervals resample series holding forecasts fixed. Validation and independent confirmation remain closed.
+
+#### Modeling two consecutive kills
+
+[At 5,812 observed gun kills](development/havengrid.csv), the model scores each living shooter and victim combination. It distinguishes ticks 1–63 from 64–192. For the next kill it predicts whether the same side continues, another player trades the killer within 128 ticks, the other side gets a different kill or neither side records a unique follow-up. All events must fit inside the three-second horizon. [Weapon timing](development/havengun.csv) comes from the current equipment, attack and deployment clocks at the observed kill.
+
+[The GPU forecast](development/havenscore.csv) reduced Brier for the next killer, victim and time window from .536134 to .522405, a gain of .013730 [.010505, .016790]. Gains exceeded .012 on each alternative refit. Reversing movement gave .530407 and swapping weapon state with a living teammate gave .528005. Reassigning the extra damage and sound cues gave .523936. Removing the extra cue block gave .523334, with uncertainty spanning zero. The feature set retains baseline emissions. No result establishes what a player heard.
+
+Modeling competing fights helped predict the two-kill sequence (.542143 to .536973). [For round wins near the carrier](development/havenvalue.csv), modeling the sequence scored .140554 against .142726 direct and .140937 with the earlier first-kill predictor. The gain over the earlier predictor was uncertain. Replacing the second-kill forecasts with training frequencies scored .140566. [Removing damage and reply training losses](development/havenaux.csv) improved the all-clock round forecast via first-kill probabilities from .140168 to .139869. These post-kill scores weight every eligible clock equally and use a different cohort from regular pauses.
+
+#### Carrier exposure at the injury tick
+
+[Across 3,065 injuries within 850 route units of a site](development/havenbomb.csv), adding escort geometry reduced Brier for a teammate landing the first hit against a selected defender from .12237 to .10982. Rotating escort headings gave .11342. Modeling five-second survival of the player holding the bomb improved the 15-second plant forecast .18547 to .18277. Detailed escort features gave .18494. Position explained who might hit first more clearly than whether the team would plant.
+
+After grove, run havengun16.py, havengrid16.py and havennet16.py. Then run havenvalue16.py before havenscore16.py and havenaux16.py. Run havenearly16.py and havenbomb16.py separately. Run havenview16.py before havendeck16.py. Local caches and replay pages stay out of version control.
