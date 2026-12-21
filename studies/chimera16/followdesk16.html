@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Chimera 16 · The second kill</title>
+<style>
+:root{color-scheme:dark;--paper:#0c1118;--card:#121b26;--ink:#f4f6fa;--muted:#a2b2c5;--edge:#2b3a4b;--gold:#ffc07a;--blue:#81d8ff;--mint:#b7f3b2}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0}
+main{max-width:1200px;margin:auto;padding:22px 28px 44px}
+header,nav,.flex,.controls,.actions,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--edge)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.05em;line-height:1.22}
+h2{font-size:1.1rem;font-weight:630;letter-spacing:-.02em}
+p,footer,small{color:var(--muted)}
+small,.tag{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+.tag{color:var(--mint)}
+nav{margin:16px 0}
+button,select{color:inherit;background:#1a2634;border:1px solid #40526a;border-radius:7px;font:inherit;cursor:pointer;padding:8px 13px}
+button:hover,select:hover{border-color:var(--mint)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button:disabled{opacity:.38;cursor:default}
+.controls{gap:9px}
+#number{min-width:82px;text-align:center}
+#scene{text-transform:capitalize;font-weight:650;font-size:1.1rem}
+#stage,#score,#number{color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(380px,1fr);gap:14px;align-items:start}
+section,.box{background:var(--card);border:1px solid var(--edge);border-radius:12px;min-width:0;padding:19px}
+#chart{width:100%;aspect-ratio:600/316;border:1px solid var(--edge);border-radius:8px;background-color:#0d141e;display:block;margin:14px 0 10px}
+.legend{font-size:.83rem;color:var(--muted)}
+.slider{display:flex;align-items:center;gap:12px;margin:16px 0}
+input{accent-color:var(--mint);min-width:80px;flex:1;margin:0}
+#offset{min-width:70px;text-align:right;font:600 14px ui-monospace,monospace}
+.t{color:var(--gold)}
+.ct{color:var(--blue)}
+.digest{padding-top:13px;border-top:1px solid var(--edge)}
+.digest p{font-size:.93rem;margin-top:6px;min-height:2.8em}
+#viewname{color:var(--mint)}
+.big{color:var(--mint);font-size:1.65rem;letter-spacing:-.04em;font-weight:700}
+.stack{display:flex;height:6px;border-radius:5px;overflow:hidden;margin:12px 0;background:var(--edge)}
+.stack i:nth-child(1){background:#f6d691}
+.stack i:nth-child(2){background:#ebaa71}
+.stack i:nth-child(3){background:#8edff7}
+.stack i:nth-child(4){background:#9aabe6}
+#roles{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:.86rem;color:var(--muted)}
+#roles span{display:flex;justify-content:space-between;gap:4px}
+#roles b{color:var(--ink);font-weight:580}
+.choices{margin-top:16px;border-top:1px solid var(--edge);padding-top:14px}
+.choices p{font-size:.9rem;margin:4px 0 12px}
+#slots{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:7px 10px}
+#slots button{display:grid;grid-template-columns:42px 1fr 52px;padding:8px 10px;align-items:center;position:relative;overflow:hidden;text-align:left;isolation:isolate}
+#slots button:before{content:"";position:absolute;left:0;bottom:0;width:var(--bar);height:3px;background:currentColor}
+#slots button[aria-pressed=true]{border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint);background:#203534}
+#slots button span{font-size:.78rem;color:var(--muted)}
+#slots button em{font-style:normal;color:var(--ink);text-align:right}
+.actions{margin-top:16px}
+#reveal{background:var(--mint);color:#132819;border-color:var(--mint);font-weight:670}
+#suggest{font-size:.89rem}
+#answer{margin-top:14px;background:#162530;border:1px solid #41626f;border-radius:10px;padding:16px}
+#answer p{margin-top:6px}
+#answer strong{color:var(--mint)}
+footer{margin:18px 2px;line-height:1.55;font-size:.87rem}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--ink)}
+details p{max-width:100ch;margin:8px 0}
+@media(max-width:920px){.grid{grid-template-columns:1fr}main{max-width:710px;padding:16px}.actions{gap:8px}}
+@media(max-width:540px){main{padding:14px 10px}section{padding:12px}#slots button{grid-template-columns:33px 1fr 42px;font-size:.86rem;padding:8px 5px}#slots button span{font-size:.69rem}#slots{gap:6px}#roles{font-size:.78rem;gap:6px 10px}.legend{gap:5px;font-size:.76rem}.controls{gap:6px}#number{min-width:72px}button,select{padding:8px}#suggest{font-size:.8rem}#chart{aspect-ratio:600/370}nav{gap:9px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><div class="tag">Chimera 16 &nbsp; / &nbsp; Spectator replay</div><h1>The second kill</h1></div>
+  <select id="pool" aria-label="Development sample"><option value="maps">Held maps · 306 calls</option><option value="extra">Extra series · 403 calls</option></select>
+</header>
+<nav aria-label="Replay navigation">
+  <div><span id="scene"></span><span id="stage"></span></div>
+  <div class="controls"><button id="prev">← Back</button><span id="number"></span><button id="next">Next →</button></div>
+</nav>
+<div class="grid">
+<section>
+  <div class="flex"><h2>Before the call</h2><small>Last two seconds</small></div>
+  <svg id="chart" viewBox="0 0 600 316" role="img" aria-label="Top-down movement and facing for players alive at the forecast"></svg>
+  <div class="legend"><b class="t">● T side</b><b class="ct">● CT side</b><span>Traces show movement · Arrows show facing</span></div>
+  <label class="slider"><span>−2 s</span><input id="time" type="range" min="0" max="4" value="4" step="1" aria-label="Time before the forecast"><output id="offset" for="time">Cutoff</output></label>
+  <div class="digest">
+    <div class="flex"><h2 id="viewname"></h2><small id="held"></small></div>
+    <p id="activity"></p>
+    <p id="cues"></p>
+  </div>
+</section>
+<section>
+  <div class="flex"><div><small>Forecast at cutoff</small><h2>Chance of a follow-up kill</h2></div><span class="big" id="prob"></span></div>
+  <div id="bar" class="stack" aria-hidden="true"></div>
+  <div id="roles"></div>
+  <div class="choices">
+    <h2>Whose camera would you follow?</h2>
+    <p>The model picks the likeliest second killer. Each percentage below includes both killing and being killed.</p>
+    <div id="slots" role="group" aria-label="Camera choices"></div>
+    <p id="detail" style="margin:12px 0 0"></p>
+  </div>
+  <div class="actions">
+    <button id="suggest"></button>
+    <button id="reveal" aria-expanded="false" aria-controls="answer">Reveal play</button>
+  </div>
+</section>
+</div>
+<div id="answer" hidden aria-live="polite"></div>
+<footer>
+  <p id="score"></p>
+  <details><summary>How to read these forecasts</summary>
+    <p>We take the first call per round at or above 40%. The first death must be a unique opposing kill in the next three seconds. The next death must be another qualifying kill within two seconds of the first. Round endings, tied deaths and invalid kills can end the sequence.</p>
+    <p>Chimera’s camera follows the most likely second killer. Each kill involves two players, so the ten participation scores sum to twice the follow-up chance. The four outcomes at the top sum to that chance before rounding. All probabilities stay at the forecast time while you inspect the earlier movement.</p>
+    <p>Only players alive at the cutoff are plotted. Positions are relative, with vertical differences omitted. Walls are absent. Sight uses sampled geometry. Smoke marks an intersected trace and flashes are estimates. Step range does not tell us who heard a sound. This full replay view includes hidden opponents and is for observers only.</p>
+    <p>Use the left and right arrow keys to move between plays and R to reveal or hide the outcome. All examples are from development rounds.</p>
+  </details>
+</footer>
+</main>
+<script type="application/json" id="data">__CARDS__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent);
+const el=id=>document.getElementById(id);
+const write=(id,text)=>el(id).textContent=text;
+const pct=p=>(p*100).toFixed(1)+"%";
+const label=i=>(i<5?"T":"CT")+(i%5+1);
+const seconds=t=>(t/64).toFixed(2)+" s";
+const node=(tag,text)=>{const x=document.createElement(tag);x.textContent=text;return x};
+let deck=data.maps,at=0,selected=0,shown=false;
+function plot(c,t){
+  const svg=el("chart");
+  svg.replaceChildren();
+  const draw=(tag,props,text)=>{
+    const part=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const [key,val] of Object.entries(props))part.setAttribute(key,val);
+    if(text)part.textContent=text;
+    svg.append(part);
+  };
+  const points=c.players.filter(Boolean).flatMap(p=>p.path);
+  const bounds=[0,1].map(k=>[Math.min(...points.map(p=>p[k])),Math.max(...points.map(p=>p[k]))]);
+  const scale=Math.min(498/Math.max(1,bounds[0][1]-bounds[0][0]),226/Math.max(1,bounds[1][1]-bounds[1][0]));
+  const xy=p=>[300+scale*(p[0]-(bounds[0][0]+bounds[0][1])/2),158-scale*(p[1]-(bounds[1][0]+bounds[1][1])/2)];
+  for(let x=25;x<600;x+=25)draw("path",{d:"M"+x+" 0v316",stroke:"#192535"});
+  for(let y=25;y<316;y+=25)draw("path",{d:"M0 "+y+"h600",stroke:"#192535"});
+  const placed=[];
+  const ids=[selected,...c.players.map((_,i)=>i).filter(i=>i!==selected&&c.players[i])];
+  for(const i of [...ids].reverse()){
+    const p=c.players[i], [x,y]=xy(p.path[t]),color=i<5?"#ffc07a":"#81d8ff";
+    const theta=-p.path[t][3]*Math.PI/180;
+    const active=i===selected;
+    draw("polyline",{points:p.path.slice(0,t+1).map(v=>xy(v).join(",")).join(" "),fill:"none",stroke:color,"stroke-width":active?4:2,opacity:active?1:.55});
+    draw("path",{d:"M"+x+" "+y+"l"+24*Math.cos(theta)+" "+24*Math.sin(theta),stroke:color,"stroke-width":2});
+    draw("path",{d:"M25 0L17 -4L17 4Z",fill:color,transform:"translate("+x+" "+y+") rotate("+(-p.path[t][3])+")"});
+    if(active)draw("circle",{cx:x,cy:y,r:12,stroke:"#b7f3b2","stroke-width":2,fill:"none"});
+    draw("circle",{cx:x,cy:y,r:active?7:5,fill:color,stroke:"#101a25","stroke-width":1.5});
+  }
+  for(const i of ids){
+    const [x,y]=xy(c.players[i].path[t]);
+    const color=i<5?"#ffc07a":"#81d8ff";
+    const candidates=[];
+    for(let radius=24;radius<=180;radius+=14)for(let a=0;a<12;a++){
+      const xx=x+radius*Math.sin(a*Math.PI/6),yy=y-radius*Math.cos(a*Math.PI/6);
+      if(xx<24||xx>576||yy<14||yy>302)continue;
+      if(placed.some(([u,v])=>Math.abs(u-xx)<47&&Math.abs(v-yy)<24))continue;
+      if(ids.some(k=>{const [u,v]=xy(c.players[k].path[t]);return Math.abs(u-xx)<25&&Math.abs(v-yy)<18}))continue;
+      candidates.push([xx,yy]);
+    }
+    const [xx,yy]=candidates[0]||[x,y-20];
+    placed.push([xx,yy]);
+    draw("line",{x1:x,y1:y,x2:xx,y2:yy,stroke:color,opacity:.45,"stroke-dasharray":"2 3"});
+    draw("rect",{x:xx-21,y:yy-10,width:42,height:20,rx:5,fill:i===selected?"#b7f3b2":"#142231"});
+    draw("text",{x:xx,y:yy+5,fill:i===selected?"#0c1118":color,"font-size":15,"font-weight":700,"text-anchor":"middle"},label(i));
+  }
+}
+function inspect(){
+  const c=deck.cards[at],p=c.players[selected],t=Number(el("time").value);
+  write("detail",label(selected)+" has a "+pct(p.kill)+" chance to make the second kill and a "+pct(p.both-p.kill)+" chance to be the victim.");
+  plot(c,t);
+  write("offset",t===4?"Cutoff":"−"+((4-t)*.5).toFixed(1)+" s");
+  write("viewname",label(selected)+" · "+(t?"Previous half second":"Start of trace"));
+  if(!t){
+    write("held","");write("activity","Step forward to inspect movement and gunfire.");
+    write("cues","Cue samples begin in the next half second.");return;
+  }
+  const v=p.log[t-1], [kind,ammo,reload]=v.gear;
+  const item=["Unknown item","Knife","Utility","Bomb","Scoped weapon",ammo>0?"Gun":"Other item"][kind];
+  write("held",item+(reload===1?" · Reloading":ammo>=0&&kind>=4?" · "+ammo+" in clip":""));
+  write("activity",[v.move+" units moved",Math.abs(v.turn)+"° turn",v.shots+" shot"+(v.shots===1?"":"s"),v.loss+" HP lost"].join(" · "));
+  const cues=[];
+  if(v.view.length)cues.push("Possible sight of "+v.view.map(label).join(", "));
+  if(v.steps===null)cues.push("Step data unavailable");
+  else if(v.steps.length)cues.push("In range of steps from "+v.steps.map(label).join(", "));
+  if(v.smoke.length)cues.push("Smoke on trace to "+v.smoke.map(label).join(", "));
+  if(v.flash)cues.push("Flash effect estimated");
+  write("cues",cues.length?cues.join(". ")+".":"No sampled sight, nearby step, smoke crossing or flash in this interval.");
+}
+function reveal(visible){
+  shown=visible;
+  const box=el("answer");
+  box.replaceChildren();box.hidden=!shown;
+  write("reveal",shown?"Hide result":"Reveal play");
+  el("reveal").setAttribute("aria-expanded",String(shown));
+  if(!shown)return;
+  const v=deck.answers[at];
+  const hit=selected===v.second_killer||selected===v.second_victim;
+  box.append(node("strong",!v.reply?"No qualifying follow-up":hit?"Your camera caught the second kill":"The second kill happened elsewhere"));
+  if(!v.first_tick){box.append(node("p","No qualifying opening kill in three seconds."));return;}
+  box.append(node("p","+"+seconds(v.first_tick)+"  ·  "+label(v.killer)+" killed "+label(v.victim)+"."));
+  if(!v.reply){box.append(node("p","No qualifying next kill within two seconds of that death."));return;}
+  const role=["","Same killer","Teammate follow-up","Trade","Return kill elsewhere"][v.reply];
+  box.append(node("p","+"+seconds(v.second_tick)+"  ·  "+label(v.second_killer)+" killed "+label(v.second_victim)+"  ·  "+role+"."));
+  if(v.reply===2||v.reply===4){
+    box.append(node("p","The two kills involved four different players. "+(v.phase===1?"The second exchange was already dealing damage when the first player fell.":"Check whether these were separate fights before calling a coordinated response.")));
+  }
+  const phrase=["","before","on the same tick as","after"][v.phase];
+  box.append(node("p",v.phase===4?"No firearm hit was recorded for the second pair in this interval.":"The second pair’s first recorded firearm hit after the cutoff was "+phrase+" the first death (+"+seconds(v.gun_tick)+"). The fight may have started earlier."));
+}
+function select(i){
+  selected=i;
+  [...el("slots").children].forEach((btn,k)=>btn.setAttribute("aria-pressed",String(k===i)));
+  inspect();
+  if(shown)reveal(false);
+}
+function render(){
+  const c=deck.cards[at];
+  el("prev").disabled=at===0;el("next").disabled=at===deck.cards.length-1;
+  write("number",(at+1)+" / "+deck.cards.length);
+  write("scene",c.map.replace(/^de_/,"")+" · Round "+c.round);
+  write("stage","  /  "+c.time+" s elapsed"+(c.plant?" · Planted":""));
+  write("score","Offline development replay. The suggested camera caught "+deck.caught+" of "+deck.cards.length+" calls. A second kill occurred on "+deck.events+" calls.");
+  write("prob",pct(c.score));
+  write("suggest","Use model pick · "+label(c.pick));
+  el("bar").replaceChildren();el("roles").replaceChildren();
+  c.roles.forEach((v,i)=>{
+    const item=node("span",["Same killer","Ally follows","Trade","Return elsewhere"][i]);
+    item.append(node("b",pct(v)));el("roles").append(item);
+    const stripe=node("i","");stripe.style.width=100*v+"%";el("bar").append(stripe);
+  });
+  el("slots").replaceChildren();
+  c.players.forEach((p,i)=>{
+    const btn=node("button","");btn.className=i<5?"t":"ct";
+    btn.disabled=!p;btn.append(node("b",label(i)),node("span",p?p.hp+" HP":"out"),node("em",p?pct(p.both):"—"));
+    if(p){btn.onclick=()=>select(i);btn.style.setProperty("--bar",100*p.both+"%");}
+    el("slots").append(btn);
+  });
+  el("time").value="4";reveal(false);select(c.pick);
+}
+el("pool").onchange=()=>{deck=data[el("pool").value];at=0;render()};
+el("time").oninput=inspect;
+function toggleResult(){
+  reveal(!shown);
+  if(shown)el("answer").scrollIntoView({block:"nearest"});
+}
+el("reveal").onclick=toggleResult;
+el("suggest").onclick=()=>select(deck.cards[at].pick);
+el("prev").onclick=()=>{if(at>0){at--;render()}};
+el("next").onclick=()=>{if(at<deck.cards.length-1){at++;render()}};
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||["SELECT","INPUT"].includes(e.target.tagName))return;
+  if(e.key==="ArrowLeft")el("prev").click();
+  if(e.key==="ArrowRight")el("next").click();
+  if(e.key.toLowerCase()==="r")el("reveal").click();
+});
+render();
+</script>
+</body>
+</html>

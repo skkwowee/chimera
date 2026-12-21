@@ -240,3 +240,34 @@ The wrong-player control also lost on all three splits, with a smaller differenc
 - [Extra-series ranking](development/gapallocx.csv) included the first firearm exchange in the top three 77.5% of the time across 1,537 windows with two or more alive per side, no current potential sight and damage one to three seconds ahead. Preserving the player shares alone reached 70.6%. Backward projection reached 76.5%, within sampling uncertainty.
 
 Run gapallocparts16.py, gapallocx16.py, gapallocplayer16.py, gapalloclead16.py, gapalloctime16.py, gapallocaudit16.py and gapallocreact16.py after the earlier studies. Then run gapcascade16.py, gapopener16.py, gapdouble16.py, gapreplychain16.py, gapreplydirect16.py, gapreplymix16.py, gapreplyvalue16.py and gapreplycal16.py. Development only. Intervals resample series and keep predictions fixed. They do not correct for repeated screening.
+
+## Why did better follow-up predictions barely change round odds?
+
+[Splitting the sequence errors](development/gapreplynet.csv) identifies the bottleneck. For each opening and reply type, average the T and CT errors. The remainder changes sign when the sides swap. The sums of squared errors in these two components add up exactly to the original Brier. The first component can improve even when the model learns nothing about which side will gain a player.
+
+| Full model gain over the simpler reply model | Held teams | Held maps | Extra series |
+| --- | ---: | ---: | ---: |
+| All eleven outcomes | 0.000929 | 0.000867 | 0.000707 |
+| Unchanged by swapping sides | 0.000714 | 0.000687 | 0.000578 |
+| Sensitive to which side benefits | 0.000214 | 0.000180 | 0.000129 |
+| Binary round forecast, same state and path values | −0.000001 | 0.000004 | 0.000010 |
+
+About 77–82% of the sequence gain came from the component shared by both sides. On held maps, the full model also improved the five-class Brier for the net player change by 0.000725. The reduction in squared error for **expected signed change** was 0.000392, with a 95% series interval of −0.000124 to 0.000866. This counts only the first two qualifying kills. It does not count all deaths in the five seconds. Revealing the true sequence in hindsight lowered map round Brier by 0.00399 relative to the model’s distribution over sequences. That diagnostic uses future information.
+
+### Evidence about the other eight players
+
+[Feature tests](development/gapreplyparts.csv) held the opening model fixed. Once distance was accounted for, facing between players other than the two opening participants improved conditional follow-up Brier by 0.00936 on teams, 0.00963 on maps and 0.00696 on extra series. Before either kill was known, the corresponding eleven-class gains were 0.000399, 0.000359 and 0.000324. All six paired series intervals excluded zero. Weapon readiness and straight-line extrapolation were less consistent. Facing is a geometric estimate of where the crosshair points.
+
+[Damage timing](development/gapreplytiming.csv) puts a limit on the word “response.” Among the 698 strict follow-ups, firearm damage between the second pair was first recorded after the forecast and before the opening death in 76 cases, on its tick in seven, later in 610, and absent in five. The later hits had a median delay of 47.5 ticks after the opening death, about 0.74 seconds. Of these, 27 pairs also had recent contact before the forecast. Missed shots, earlier engagements and voice communication are unresolved.
+
+Four distinct players took part in 319 two-kill sequences. For 278 of those, the second pair’s first post-cutoff firearm hit was later than the first death. These 278 cases contributed 0.01620 to the conditional map gain, positive across all 16 series. The analogous 336 extra cases contributed 0.01232. Contributions divide by all qualifying openers and can exceed the total gain because some other outcomes worsened. This is a retrospective breakdown. Timing alone cannot establish coordination.
+
+### Predicting the second matchup
+
+[One model](development/gapreplyside.csv) predicted whether the opening side would score again given a follow-up. Improvements in conditional side prediction were uncertain. The first and second errors offset each other less, and net-count error increased on both core splits.
+
+[A second model](development/gapreplyassign.csv) removed each possible first victim in turn and ranked all remaining directed matchups, using relative player features and the four possible roles of a second kill. It learned from training examples with two qualifying kills. At prediction time it summed over every possible opening identity while keeping opening and reply occurrence probabilities fixed. The implementation checks its fast calculation against explicit enumeration for all 25 roster sizes. In this table positive gains favor the learned assignment over the indicated row.
+
+On extra series, exact second-pair Brier improved by 0.00148 over role weights alone and 0.00362 over rotating the shooter scores among teammates. But the eleven-class improvement over the existing model was only 0.000211 (−0.000134 to 0.000556). [Round and camera tests](development/gapreplypick.csv) found no consistent advantage over the previous forecasts. Exact pair identity matters for choosing a replay angle. This change has yet to improve round odds.
+
+Run gapreplynet16.py, gapreplytiming16.py, gapreplyparts16.py, gapreplycam16.py, gapreplyside16.py, gapreplyassign16.py, gapreplypick16.py and followdesk16.py after the eleven-class studies. All comparisons reuse development outcomes, with no change to the retained model.
