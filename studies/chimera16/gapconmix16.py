@@ -89,6 +89,14 @@ def main():
                 paths[k][check] = fold_predict(train, check, x, y, w, v)
         assert all(np.array_equal(np.isfinite(t), test) for t in fitted.values())
         pred = {k: t[test] for k, t in fitted.items()}
+        # Keep the held hypothetical paths locally for matched side/rate tests.
+        np.savez_compressed(
+            OUT / f"gapconscenarios-{split}-local.npz",
+            r=r[test],
+            i=i[test],
+            j=j[test],
+            **{k: v[test] for k, v in paths.items()},
+        )
         # The direct model can be overconfident after adding many features.
         # A fixed 20% blend checks the impact of smaller changes.
         pred["small_direct"] = 0.8 * pred["state"] + 0.2 * pred["angles"]

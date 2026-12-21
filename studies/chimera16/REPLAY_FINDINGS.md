@@ -164,3 +164,37 @@ A 20% blend softened the direct model’s errors. The advantage of the outcome m
 [Full-replay test](development/gapconlift.csv) transferred only that direction-dependent change in log odds to the earlier equipment and time-weighted candidate at 2,234 of 12,396 snapshots. Map Brier improved from 0.149956 to 0.149837, a gain of 0.000119 (95% series interval 0.000012 to 0.000234). The team gain was 0.000084 (−0.000008 to 0.000186). Both are exploratory after repeated development tests. Keep the existing round model.
 
 Run gaplanefate16.py, gaplanetrade16.py, gaplaneally16.py, gapconsequence16.py, gapconaudi16.py, gapconalert16.py, gapconvalue16.py, gapconmix16.py and gapconlift16.py after the earlier lane and weapon studies. The three-way outcome scores cannot be compared directly to binary round Brier.
+
+## Which players are likely to meet?
+
+Score all 201,238 living opponent pairs across the 12,396 scored snapshots. Divide each forecast of firearm damage within three seconds by the sum at that clock. Each player gets a share of the resulting weight. An independence control multiplies the two teams’ player shares to rebuild the pair weights while keeping each of the ten players’ totals exactly fixed. A uniform control gives all live pairs equal weight. We also project motion backward and rotate weights among living teammates.
+
+[First exchange](development/gapallocevent.csv) shows where exact opponents matter. In 1,720 snapshots with two or more alive per side, no sampled potential sight between opponents and subsequent firearm damage within three seconds, the three highest-ranked pairs included the first exchange 82.2% of the time on both team and map splits. Independent pairing reached 75.2% and 75.0%. All 16 series favored the actual matching. The map difference was 7.12 percentage points with a 95% series interval of 5.63 to 8.89. Even when the first exchange came at least one second later, map coverage was 76.4% against 68.0%. These scores condition on damage occurring. Simultaneous first pairs share credit.
+
+[Who gained a player advantage?](development/gapallocside.csv) Weight the prediction of which side hits first using those same pair weights. Among 2,189 snapshots with a unique first untraded kill within three seconds, this named its side correctly 64.4% on teams and 64.5% on maps. Map Brier improved by 0.00910 over uniform weights and 0.00180 over backward motion. Against independent pairing the difference was only 0.00030 (−0.00030 to 0.00100). Earlier traded kills can precede the qualifying kill. A round ending quickly limits trade opportunities. The score predicts the side conditionally and cannot estimate how often a kill happens.
+
+### From player involvement to round wins
+
+[Using the average first-hit probability directly](development/gapallocation.csv) gave uncertain changes. Instead, [refit the first-hit model](development/gapallocparts.csv) on each training fold and split its log odds into contributions from position, recent cues and kit. Compare the movement, facing, paths and cue terms of likely opponents with the same terms averaged over all live pairs. Global phase and roster size cancel. Scale this difference by 0.08 and add it to the round log odds along with the previous projected untraded-kill correction. All predictions use current or historical inputs.
+
+[Full replay comparison](development/gapallocmix.csv) uses the equipment and time-weighted development candidate. Lower Brier is better.
+
+| Round forecast | Held teams | Held maps |
+| --- | ---: | ---: |
+| Candidate | 0.148225 | 0.149956 |
+| Projected untraded-kill direction | 0.148142 | 0.149837 |
+| Add relative movement, facing and paths | 0.148064 | 0.149785 |
+| Also include sight, flash, smoke, shots, HP loss and step proxies | 0.148046 | 0.149760 |
+| Same terms with both teams’ involvement weights rotated | 0.148191 | 0.149892 |
+| Same terms with independent pairing | 0.148062 | 0.149766 |
+
+The combined gain over the candidate was 0.000179 on teams (0.000043 to 0.000329) and 0.000196 on maps (0.000052 to 0.000355). Twelve of 16 series improved on each split. Ten-bin calibration error fell from 0.01087 to 0.00992 and 0.01528 to 0.01443. Against the previous opening correction alone the map gain was 0.000077 (−0.000003 to 0.000162). Rotating both teams’ weights cost 0.000145 on teams and 0.000132 on maps. Preserving player shares but changing the pairings cost only 0.000016 and 0.000006, both uncertain. The evidence for weighting the likely participants is stronger than the evidence for a round benefit from resolving exact opponents. Individual step terms alone had small negative point estimates. Repeated development screening and fixed-forecast series intervals warrant caution. No promotion.
+
+### Checks on the projected opening correction
+
+- [Holding event probability fixed](development/gapconsource.csv), a simpler geometry model predicted the beneficiary about as usefully as the full teammate-angle model. Reversing the sides hurt. Fixing the event rate at 20% also worked, with uncertain incremental gain.
+- [Timing](development/gapconcarry.csv) covered 1,351 more snapshots by keeping the last correction five seconds longer. Additional gains of 0.000018 on teams and 0.000025 on maps had intervals spanning zero. Keep the instantaneous correction for comparison.
+- [Influence](development/gapcondomain.csv) was concentrated before 40 seconds preplant. Removing the ten most favorable rounds retrospectively left −0.000016 on teams and 0.000016 on maps.
+- [Cue audit](development/gapconcue.csv) attributed about 0.000060 of the map gain to 536 windows with an in-radius step and no sampled pair sight, recent gunfire or HP loss among projected participants. Substituting another living listener did not establish listener specificity. This partitions the earlier gain and cannot show players heard or reacted to footsteps.
+
+Reproduce after the earlier lane studies with gapconmix16.py, gapconlift16.py, gapconsource16.py, gapconcarry16.py, gapcondomain16.py and gapconcue16.py. Then run gapallocation16.py, gapallocevent16.py, gapallocside16.py, gapallocparts16.py and gapallocmix16.py. Only summary tables are tracked.
