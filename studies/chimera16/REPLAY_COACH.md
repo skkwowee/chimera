@@ -795,3 +795,11 @@ Run [followdesk16.py](followdesk16.py) to generate the local spectator exercise 
 **First held-map card, Nuke round 2 at 85 seconds.** The model gives a follow-up 64.6%. Its camera is T5. The T5 trace shows three shots in the last half second, possible sight of CT1 and a CT1 step in range. The first firearm hit between T5 and CT1 arrives at +0.13 seconds. T2 kills CT2 at +0.72 and T5 kills CT1 at +2.17. Useful commentary is “Two fights were underway. T2 got the first kill while T5 was already exchanging damage with CT1.” There is no evidence here that T5 acted because of T2’s kill or heard the step.
 
 For a player review, close the observer display. Ask “What were you aiming at as you fired, and what would have made you change targets?” Keep the player’s own recollection separate from the replay inference.
+
+### Picking a replay angle once a kill is on screen
+
+At the end of the first qualifying kill tick, [refreshing the surviving players](development/gapfreshcam.csv) improved next-killer selection over the [earlier camera](development/gaplivecam.csv) from 298 to 362 of 698 actual replies on held maps and 409 to 497 of 931 in additional series. Those counts condition on knowing a reply occurred. In a replay the operator also needs to decide whether to cut.
+
+On the same 458 held-map opportunities as before, correct calls rose from 133 to 155. Letting the refreshed forecast make its own first call per round at 20% gave 177 correct in 496 attempts. There were 180 without a qualifying reply and 139 with the wrong shooter. Median lead on hits was 0.52 seconds and only 49 hits gave a full second. At 50%, just 52 of 94 were correct despite a 62.7% average forecast. Only two gave a full second.
+
+Use these as spectator replay bookmarks. For a successful cut, rewind and check if the second player was already aiming or firing before the kill feed changed. Describe the order of visible actions. A pre-existing fight can look like a reaction. Keep opponent positions, observer sight lines and inferred sounds out of player advice.

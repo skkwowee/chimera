@@ -271,3 +271,23 @@ Four distinct players took part in 319 two-kill sequences. For 278 of those, the
 On extra series, exact second-pair Brier improved by 0.00148 over role weights alone and 0.00362 over rotating the shooter scores among teammates. But the eleven-class improvement over the existing model was only 0.000211 (−0.000134 to 0.000556). [Round and camera tests](development/gapreplypick.csv) found no consistent advantage over the previous forecasts. Exact pair identity matters for choosing a replay angle. This change has yet to improve round odds.
 
 Run gapreplynet16.py, gapreplytiming16.py, gapreplyparts16.py, gapreplycam16.py, gapreplyside16.py, gapreplyassign16.py, gapreplypick16.py and followdesk16.py after the eleven-class studies. All comparisons reuse development outcomes, with no change to the retained model.
+
+### Update the replay at the first death in a sampled window
+
+Forecast at the **end of the kill tick**. A qualifying opposing kill in the first three seconds after a sampled snapshot can occur mid-round. The shooter, victim, elapsed time and first directed firearm hits through that tick are observed. Keep all 2,264 qualifying windows in 16 development series and 3,053 in 45 additional development series. In the next two seconds, 698 and 931 respectively have a qualifying second death. The five outcomes are no qualifying reply (including ambiguity or round end), another by the same killer, a teammate's kill, a trade of the killer, or an opposing kill elsewhere. This is a different clock and population from a forecast before either death.
+
+[Earlier positions with observed hit history](development/gaplive.csv) provide the reference. [Refreshing all survivors](development/gapfresh.csv) gives the following five-way Brier scores, summed over classes. Lower is better.
+
+| Development split | Earlier state | Current positions and aim | Add static sight lines | Rotate aim among teammates | Aim 0.5 s old |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Held teams | .40585 | .37981 | .36336 | .40451 | .39582 |
+| Held teams and map | .40840 | .38370 | .36714 | .40570 | .39809 |
+| Additional series | .40475 | .37730 | .36447 | .40405 | .39599 |
+
+All 16 core series improved on held maps. The gain of .04126 has a paired series bootstrap interval of .03223 to .05014. Restricting rays by field of view, smoke and flash gave .37252 on held maps and .36449 on additional series. Footsteps and gunfire offer no firm evidence here of what players heard. Static geometry is an approximation. All ten roster slots matched immediately before and after the kill across 83 demos.
+
+[Where the gain comes from](development/gapfreshdelay.csv) matters for commentary. On held maps, 116 follow-ups in under half a second with no recent pair damage contributed .02176 of the overall gain. No qualifying reply contributed .01359. The 324 kills at least one second later contributed −.00186. Among 465 replies delayed at least half a second with no recent pair damage, the 326 with a blocked line at the opening tick contributed −.01040 (−.01398 to −.00670). These partitions use the eventual pair for diagnosis only. Test movement toward new sight lines next.
+
+[Round probabilities](development/gapfreshvalue.csv) average training-fold estimates for each of the four reply roles on each side and no reply over predicted outcomes. Against [direct round estimates using updated status](development/gapfreshwin.csv), gains were .000425 on teams, .000427 on maps and .000280 on additional series. On held maps the resulting binary Brier was .131015. Keeping the scenario estimates fixed and changing only from earlier to refreshed forecasts gained .000178 (−.000053 to .000437). All three intervals for this last comparison include zero. The short-term improvement has yet to establish a round-win benefit from updated geometry. No promotion.
+
+After the existing sequence studies run gaplive16.py, gaplivecam16.py, gaplivewin16.py, gaplivecache16.py, gapliveview16.py, gapfresh16.py, gapfreshdelay16.py, gapfreshcam16.py, gapfreshwin16.py and gapfreshvalue16.py. Demo traces and per-event predictions stay local. Development comparisons reuse outcomes and weight windows equally.
