@@ -1472,3 +1472,17 @@ The same clocks gave round Brier .137610 direct and .137330 integrating those br
 [Following players through side swaps](development/inletprior.csv), previous buy-adjusted damage worsened within-team prediction of next-round damage balance from .831050 to .835538 MSE. [Updating round forecasts](development/inletadapt.csv) with previous team damage improved .168000 to .167340 but only 28/61 series improved and both team and map refits reversed. The learned update yielded .167659 with uncertain gains.
 
 After reef run inlethelp16.py before inletdeck16.py and inletguard16.py, and inletprior16.py before inletadapt16.py. Run inletrole16.py and inletview16.py separately. Development only. Series intervals condition on fitted predictions and omit model selection.
+
+### Where does tracking all ten help round prediction?
+
+[At 11,872 preplant injuries](development/deltagrid.csv) across 1,791 development rounds, [directly pooling both teams' aim, lines, projected movement, cue and support features](development/deltavalue.csv) improved T round Brier from .153968 to .151502 over roles, proximity, movement, site pressure and resources. Gain .002466 [.001677, .003217], positive in 50/61 series and on team, map and additional-demo refits. Equal weight per series, round and injury within round. [The gain](development/deltacheck.csv) reached .004637 [.003002, .006247] at equal manpower. First injuries alone showed weaker evidence. These clocks differ from regular preplant snapshots.
+
+[Across 93,018 live player observations](development/deltarisk.csv), the full response model improved two-second death Brier .084109 to .071233 and gun kill .090568 to .076638. Even excluding the injured and shooter from scoring, gun kill improved .060814 to .051269. Projecting movement beat reverse velocity. Averaging win chances over 1,024 possible death sets scored .151704, close to direct. Reassigning predicted deaths within teams held up well. Independent deaths can misrepresent simultaneous losses.
+
+[Trade timing](development/deltatrade.csv) exposed a confound. Aligning players with earlier cues improved trade Brier .026727 to .026383. Explicitly tracking which opponent killed a teammate in the previous two seconds and the remaining trade time improved it to .023744 across all 61 series. Adding those earlier cue interactions then hurt slightly. Evidence for recognizing a return opportunity is stronger than evidence for reacting to sound.
+
+[The first supporting hit](development/deltahelp.csv) across all eligible players improved from .490657 to .482372 exact directed Brier with motion. [At 5,812 firearm kill ticks](development/deltarole.csv), joint survival and trade order improved four-way Brier .315444 to .273176. Of 721 blocked pairs with projected openings, 302 traded or repeated within two seconds versus 311 of 4,592 others. Round gain versus direct remained uncertain.
+
+[After possible steps](development/deltaview.csv), updated flash reports and inventory for contact plus clip transitions for direction improved three-way Brier .168793 to .167702 on 15,770 quiet cases. These telemetry estimates cannot establish perception or causal benefit.
+
+Run deltagrid16.py after inlet, then deltarisk16.py before deltavalue16.py and deltacheck16.py. Run deltatrade16.py and deltahelp16.py before deltadeck16.py. Separate studies are deltarole16.py and deltaview16.py with --pull for first extraction. Exploratory series intervals hold predictions fixed.

@@ -1352,3 +1352,13 @@ On Dust2, MOUZ vs Vitality round 14 at 68.48s, CT2 had hit T5. CT5 was covering 
 G2 vs MOUZ, Vertigo round 4, 92.80s after freeze. CT4 injured T5. Watch CT5 while T4 moves. The 60.7% call landed with 0.02s to spare when CT5 damaged T4. Compare PARIVISION vs Spirit, Ancient round 2 at 102s. The 61.7% call missed the requested lead. CT2 hit T1 after only 0.47s. Both rounds went to CT.
 
 For player review after a possible footstep, check which new angles your own movement opened in the last quarter second. Review whether the crosshair was set before crossing. [The personal forecast](development/inletview.csv) flagged 710 first player-round cases at 25% and averaged 29.6%. There were 214 exchanges, 120 with half a second of lead, and 496 false alerts. An opening alone cannot locate an opponent or establish that moving was a mistake.
+
+### Who can return the kill?
+
+[Scrub the second before impact](../../outputs/chimera16/dueldesk_local/delta.html). Select any player to see their movement, shots, step messages and estimated two-second outlook. Green rings show recent opposing killers. Use this only for offline spectator review.
+
+[First 50% trade calls](development/deltadeck.csv) reached 273 of 1,791 eligible rounds. The model averaged 60.6%, with 169 hits and 104 misses. Only seven gave a full second of warning. Delayed calls gave 131 hits in 549 alerts, including 56 a second early. The projected pair list got both names right in 287 of 815 calls.
+
+Aurora vs NAVI, Mirage round 6 at 28.78s. T2 traded on CT2 after 0.20s and survived the two seconds. CT still won. On Nuke, Spirit vs Vitality round 8 at 14.09s, a similar 60% estimate missed. CT1 survived without trading and T won. Review the space gained after the exchange before attributing the result to the trade.
+
+For personal review, check whether the weapon was ready as the angle opened. After possible steps, 242 of 781 first alerts led to contact, 539 missed and 134 offered half a second of lead. A positive clip alone cannot confirm the weapon could fire yet.
