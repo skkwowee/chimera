@@ -897,3 +897,15 @@ In the Retake desk select **Dust2 · R18** or **Dust2 · R22**. Press **R**, the
 - **NAVI–Spirit, round 22.** CT1 and CT2 had both pulled away by +3 seconds. CT1 still fired at +19.69 seconds. Both died and each started the next round with equipment worth 200.
 
 For player review, pause at the first turn away from site. Check teammate spacing, the exits already covered and the last cues the player could reasonably have noticed. Use the opposing view afterward to check whether the attacker was already guarding an exit. A fight on the way out does not establish a chase.
+
+## Following a flash
+
+Pause at detonation, then advance 16 and 32 ticks. For the player's review use their own view. Ask which piece of cover they chose, whether they had their gun ready and when they could turn back to support a teammate. Ask about a call or sound only if the replay actually provides it. Keep hidden positions and predicted targets in the separate spectator pass.
+
+**Spectator replay.** Numbers here are one-based within each side in freeze ID order. These examples use [recorded damage](development/popfire.csv) and [estimated sightlines](development/popguide.csv).
+
+- **Vitality–Spirit, Nuke round 21, tick 182198.** CT4's flash caught T1 and T3 close together. T3 turned away before the pop. The demo reported 0.97 seconds for T3 and 4.89 for T1. Both faced back within half a second. CT5 hit T1 at +40 ticks, T3 hit CT5 at +44, CT5 killed T1 at +53 and T3 traded at +57. Pause before the trade. Which player was able to help?
+- **Vitality–Spirit, Nuke round 1, tick 7839.** T5's line opened at +0.25 seconds and closed by +0.5. T2 killed CT3 at +1.0. The brief opening and the conversion involved different players.
+- **FURIA–Vitality, Inferno round 9, tick 67864.** The held-map model gave CT1 a 69% chance of following CT2's flash. CT3 landed the qualifying hit at +91 ticks. Check the other teammates before naming the likely responder.
+
+[One camera call per round](development/popcall.csv) at a 25% threshold gave 47 correct and 57 false calls in 604 eligible rounds on held maps. In 33 correct calls the impact was at least half a second away, and 29 gave that much warning before the chosen player's next recorded shot. Additional series gave 57 correct and 85 false calls in 803 rounds, with 34 and 24 meeting those lead times. Raising the threshold to 50% produced 26 correct of 56 in additional series despite a mean forecast of 66%. Use this to find clips. Avoid presenting the probabilities as dependable live advice.
