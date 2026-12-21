@@ -1549,3 +1549,21 @@ Use the [local paired replay](../../outputs/chimera16/dueldesk_local/shoal.html)
 * **The MongolZ vs Vitality, Dust2 round 4 at 75s.** T3 dealt damage at +4.78s. The carrier hit the same opponent three ticks later. The shots could already have been underway. T3 survived the exchange.
 * **FURIA vs Vitality, Overpass round 14 at 105s.** T5 was only 51 units from the carrier. The carrier took damage at +2.81s and died .34s later. T5 did not fire in the follow-up window. Check whether both had an angle despite their proximity.
 * **NAVI vs Spirit, Dust2 round 16 at 90s.** The 71% call missed. Neither paired player exchanged gun damage in the window. Look for a reason they could safely stay out of the fight.
+
+## Tarn · Can either teammate cover the next peek?
+
+Open the [local paired replay](../../outputs/chimera16/dueldesk_local/tarn.html) after running tarnview16 and tarndeck16. Scrub two seconds of friendly movement. Before reveal ask who could actually swing with whom, whether their gun is ready and how long it would take to reach the next angle. Gold marks are approximate step reports for the displayed player. The review assumes teammates share information. It offers no enemy location. Only the reveal uses later events.
+
+[First calls per round](development/tarndeck.csv) on overlapping lists require a full second before activity and a unique first incoming gun hit within eight seconds. Follow-up runs for up to two seconds after impact. A team answer requires another player to damage the attacker with a gun. A shot elsewhere, the victim returning fire and a trade kill are different events.
+
+| Forecast | Calls / eligible | Matches | Misses | Mean forecast | Observed | Median to hit on matches |
+|---|---:|---:|---:|---:|---:|---:|
+| Named first victim | 346 / 1,506 | 104 | 242 | 29.9% | 30.1% | 3.55 s |
+| No team answer | 618 / 1,811 | 219 | 399 | 33.9% | 35.4% | 3.80 s |
+| Death without team answer | 691 / 1,811 | 158 | 533 | 22.9% | 22.9% | 3.69 s |
+| Partner fires | 600 / 1,811 | 128 | 472 | 17.7% | 21.3% | 3.75 s |
+
+[Assignment controls](development/tarnview.csv) use quiet nearest-teammate pairs with a recent step proxy near only one member. Beyond 900 units, among 1,061 qualifying injuries, the model picked 757 victims, a version without the role cue picked 691 and simply picking the member with the report got 771. The distance split was exploratory. Close pairs showed no clear gain. The 104/346 prospective result includes 59 early interruptions. Use this as a replay prompt. The false alarms make a confident warning hard to justify.
+
+- FaZe vs MOUZ, Ancient round 22 at 100 seconds. CT4 and CT5 closed from 897 to 662 units. The no-answer alert missed. CT5 was hit 2.08 seconds later and died 0.17 seconds after impact. CT4 traded at 0.70 seconds and CT won. Check what angle was already available to CT4.
+- G2 vs MOUZ, Inferno round 2 at 50 seconds. The gap stayed over 2,300 units. CT5 took damage after 4.05 seconds and returned fire almost immediately. CT1 fired two seconds after impact. No teammate damaged the attacker in that window and T won. Distance by itself cannot tell us whether help was feasible.
