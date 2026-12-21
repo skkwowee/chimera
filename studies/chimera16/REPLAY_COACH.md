@@ -1158,3 +1158,15 @@ Open [the second-hit drill](../../outputs/chimera16/dueldesk_local/refuge.html).
 - **Aurora vs FURIA, Inferno round 16, tick 142808.** CT5 had an 84% return forecast. T5 hit again ten ticks later. CT5 never returned damage to T5 in the window, yet CT won.
 
 Keep these forecasts on the spectator screen. For player review use the player's own recording. Mark when the damage indicator appeared, when movement began and what cover or teammate support the player could verify. Ask whether their movement was already underway. Avoid attributing the turn to a footstep without the player's audio.
+
+### Two fights at once
+
+In [the two-fight drill](../../outputs/chimera16/dueldesk_local/ripple.html), pause on a nonfatal injury. First call the one-second outcome for the two people in the duel. Then look elsewhere. Will a different pair produce a gun kill within three seconds? Compare both guesses with the injured side's chance to win. A kill involving the original shooter or victim cannot count toward the second call.
+
+[First calls per round](development/ripplecall.csv) at 65% for the victim alone falling reached 1,259 of 1,784 rounds. Of these, 970 hit and 289 missed. The model estimated 76.2% versus 77.0% observed. Median lead to death was only .20 seconds on hits. The 75% other-fight rule reached 404 of 1,782 eligible rounds, with 331 hits and 73 misses. It overestimated the hit rate at 86.3% versus 81.9% observed. Median lead on hits was .64 seconds and 118 were at least a second early.
+
+- **MOUZ vs Spirit, Dust2 round 1, tick 11562.** CT5 wounded T4. Both survived the next second. The other-fight call was 99.7%. CT2 killed T3 half a second later. CT won.
+- **Monte vs paiN, Dust2 round 18, tick 164890.** T1 hit CT5. The other-fight forecast was 97.9%, yet there was no unique first gun loss among those players in three seconds. T won.
+- **Falcons vs Vitality, Inferno round 3, tick 27788.** CT3 had 28 HP after T3 hit them. The 93.7% prediction that CT3 alone would fall missed. Both survived the window and CT won.
+
+Keep the second fight on the spectator screen. In player review, use their recording to mark when the kill feed, radar or a call first indicated a change elsewhere. Ask what they could still cover after that cue. A forecast does not establish that moving earlier would have won the round.

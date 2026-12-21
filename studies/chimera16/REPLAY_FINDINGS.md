@@ -1178,3 +1178,32 @@ On 3,531 candidate teammates after the line broke, adding sight, aim and recent 
 [Postplant gunfire and footstep reports](development/refugeaudio.csv) gave a separate timing check. Without bullet impacts, the near-miss proxy uses aim and no same-tick hit. Among 860 aligned candidates within 1,100 units, 87.7% already had a clear reverse line nine ticks earlier. For 239 comparable steps it was 36.0%. Eight ticks after a cue, updating the potential listener's aim and motion improved return-damage Brier from .160379 to .155265 on 2,303 eligible pairs through 1.5 seconds after the cue. Aim alone gave .155722. Reassigning listener features gave .160659. The improvement did not persist for replies at least half a second after the forecast. The demos cannot tell us whether sound triggered a reaction.
 
 All intervals resample development series with predictions fixed. They omit model selection. Validation and independent confirmation stayed closed. With existing development caches, run refugegrid16.py, refugeline16.py, refugefight16.py, refugemodel16.py, refugemargin16.py and refugecall16.py in order. Run refugeally16.py and refugeflash16.py after the grid. The postplant check is refugeaudio16.py. See [the review exercise](REPLAY_COACH.md#the-second-hit).
+
+## Two fights at once
+
+**At the injury tick, forecasting losses in both fights improved round-win Brier from .149712 to .148218.** The [comparison](development/ripplejoint.csv) uses 10,981 fresh preplant injuries in 1,784 rounds from 83 development demos. Both participants were alive at the end of the injury tick. The gain was .001495 [95% series interval .000764, .002237], positive in 44 of 61 series, 22 of 27 events and seven of eight maps. These scores apply to this particular decision point. Keep the regular-clock round benchmark.
+
+The direct model uses current [inventories and routes](development/ripplekit.csv), roster strength, current lines, aim, movement, utility and activity away from the injury. The new model forecasts [two sets of outcomes](development/ripplegrid.csv) from information available at that same pause.
+
+1. Which members of the original pair will die within one second? Count all causes. The [four-outcome Brier](development/ripplepath.csv) was .504439, versus .547549 if the two deaths were treated as independent with the same marginal probabilities. This comparison uses the version before adding inventory to the casualty model.
+2. Which team will suffer the first gun death within three seconds involving two players outside the original pair? Ties and no such death share a category. In a separate [binary casualty test](development/rippleaway.csv), adding aim, sight and utility to positions and recent activity reduced Brier from .149973 to .129020. Swapping headings among teammates yielded .140728. Where both other players had to be at least 700 units from both original participants, risk improved from .055596 with local inputs to .039518. The separate binary models can disagree about nested events. The round forecast uses normalized probabilities.
+
+Learn how the 12 combinations relate to winning inside each training fold. At test time average the 12 win estimates using the product of the two predicted distributions. This assumes independence **between** fights given the measured state. The models allow dependence within the original pair. Using only the original pair yielded .149116, only the outside fight .148895. Reversing which side took the outside loss worsened the combination to .151369. Dropping extra inventory features from the pair forecast scored .148154, an uncertain difference.
+
+| Refit or sensitivity | Direct | Both fights | Gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Core held maps | .153510 | .152366 | .001144 [.000128, .002179] |
+| Core held teams | .152175 | .151206 | .000969 [−.000228, .002089] |
+| Extra series | .145250 | .143334 | .001916 [.000799, .003105] |
+| Strict, equal round weight | .150216 | .148907 | .001309 [.000494, .002104] |
+| Strict, three-second windows without overlap | .153433 | .151975 | .001457 [.000569, .002319] |
+| Strict, first qualifying injury only | .202620 | .201534 | .001086 [−.000250, .002372] |
+
+[The audit](development/rippleaudit.csv) found the largest clear improvement in games within one living player at the pause, .002003 [.001018, .002992]. Early-round and first-only gains remain uncertain. Strict folds exclude both teams, tournament and map. Repeated incidents receive equal weight unless specified. Intervals resample series at fixed predictions and omit development selection. Death messages define the target. The roster check at one second disagreed with sampled health for seven player observations in ongoing rounds. Validation and independent confirmation remained closed.
+
+### Which cues survived stronger controls?
+
+- [Recent flash changes](development/rippleflash.csv) improved round Brier from .153649 to .153335 over the context and binary-flash control. The more detailed detonation model scored .154118. Event timing helps check which player had a fresh report. The demo cannot establish what appeared on the player's screen.
+- [Personal activity](development/ripplesound.csv) helped identify the next shooter among 28,521 teammate opportunities with no gunfire in the prior half second through impact. With movement and lines to all opponents included, recent activity reduced next-second fire Brier from .063230 to .062876. Estimated sound exposure per listener brought only .000006 additional gain [−.000088, .000096]. The data do not support attributing teammate arrivals or wins to a heard footstep.
+
+After the refuge studies run ripplegrid16.py, ripplekit16.py, ripplepath16.py, rippleaway16.py, ripplejoint16.py, rippleaudit16.py and ripplecall16.py. Separate cue tests are rippleflash16.py and ripplesound16.py. The [spectator exercise](REPLAY_COACH.md#two-fights-at-once) includes every qualifying call.
