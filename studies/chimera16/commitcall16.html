@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five-second approaches · Chimera 16</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10181f;color:#edf3ee;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(980px,100%);margin:auto;padding:clamp(12px,3vw,28px)}
+nav,header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+nav{padding-bottom:15px;border-bottom:1px solid #3c505e;color:#9deacb;font-size:13px;font-weight:600;letter-spacing:.08em}
+header{margin:20px 0}h1{font-size:clamp(21px,4vw,32px);margin:4px 0;letter-spacing:-.03em}
+select,button{padding:8px;border-radius:6px;border:1px solid #516472;background:#203341;color:#edf3ee;cursor:pointer;font:inherit}
+button:hover,select:hover{border-color:#a5e6d4}button:focus-visible,select:focus-visible{outline:2px solid #8be8cb}
+small,p,label{color:#bdcdd7;font-size:14px}.teams{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{background:#182732;border:1px solid #344855;border-radius:10px;padding:14px}
+table{border-collapse:collapse;width:100%}td,th{text-align:right;padding:8px 1px;border-bottom:1px solid #304656}td:first-child,th:first-child{text-align:left}th{font-size:12px;font-weight:550;color:#bccfda}
+#call{color:#9deacb;font-size:20px}.t{color:#ffbf78}.ct{color:#87cfff}#count{letter-spacing:0;min-width:62px;text-align:center}
+footer{margin:16px 0}#reveal{background:#9deacb;color:#112b24;font-weight:700}#result{flex:1;min-width:180px}
+@media(max-width:715px){.teams{grid-template-columns:1fr}article{padding:10px}nav{font-size:12px}.row{gap:6px}td{font-size:14px}}
+</style>
+<main>
+<nav>CHIMERA 16 / MOVEMENT<div class="row">
+<select id="mode" aria-label="Forecast target"><option value="0">Two or more T</option><option value="1">At least one CT</option></select>
+<button id="prev" aria-label="Previous">←</button><span id="count"></span><button id="next" aria-label="Next">→</button></div></nav>
+<header><div><small id="meta"></small><h1 id="match"></h1><strong id="call"></strong></div>
+<label><input type="checkbox" id="miss"> Show misses only</label></header>
+<div class="teams" id="tables"></div>
+<p>Route and last second’s progress are in map units. Positive values mean closer. Progress is capped at ±250. Angle measures how far the player faces away from the next route waypoint. A dash means no estimate.</p>
+<footer><button id="reveal">Reveal five seconds</button><span id="result" aria-live="polite"></span></footer>
+<p>Count an advance when a survivor moves at least 300 units, gains 300 toward this site and gains 350 more here than toward the other site. Likely route jumps are excluded. Missing samples count as no observed advance.</p>
+<p>Offline spectator review. First forecast of at least 50% for each target per round. Team positions inform the site choice. Facing along a route cannot establish what a player saw or heard.</p>
+</main>
+<script>
+const {cases,answers}=__GROUP_DATA__,$=id=>document.getElementById(id),pct=v=>(100*v).toFixed(1)+'%',slot=j=>(j<5?'T':'CT')+(1+j%5)
+let at=0,idx=[]
+function show(){
+ const c=cases[idx[at]]
+ $('result').textContent=''
+ $('count').textContent=(at+1)+' / '+idx.length
+ $('meta').textContent=c.map+' · Round '+c.rnd+' · '+c.sec+' s after freeze'
+ $('match').textContent=c.match
+ $('call').textContent=pct(c.p[c.task])+' for '+(c.task?'at least one CT':'two or more T')+' moving toward the '+c.site.toLowerCase()+' site'
+ $('tables').innerHTML=['T','CT'].map((team,k)=>'<article class="'+team.toLowerCase()+'"><strong>'+team+' approach · '+pct(c.p[k])+'</strong><br><small>Motion baseline '+pct(c.motion[k])+'</small><table><thead><tr><th>Slot</th><th>Route</th><th>1s gain</th><th>Angle</th></tr></thead><tbody>'+[0,1,2,3,4].map(j=>{
+ const q=5*k+j
+ return '<tr><td>'+slot(q)+(c.c4.includes(q)?' • C4':'')+'</td>'+(c.live[q]?'<td>'+c.near[q]+'</td><td>'+(c.steps[q]>0?'+':'')+c.steps[q]+'</td><td>'+(c.face[q]<0?'—':c.face[q]+'°')+'</td>':'<td colspan="3">Out</td>')+'</tr>'
+ }).join('')+'</tbody></table></article>').join('')
+}
+function select(){
+ idx=cases.map((a,i)=>i).filter(i=>cases[i].task===+$('mode').value&&(!$('miss').checked||!answers[i].ok))
+ at=0;show()
+}
+$('mode').onchange=select
+$('miss').onchange=select
+$('next').onclick=()=>{at=(at+1)%idx.length;show()}
+$('prev').onclick=()=>{at=(at+idx.length-1)%idx.length;show()}
+$('reveal').onclick=()=>{const a=answers[idx[at]]
+ $('result').textContent=(a.available?(a.movers.length?a.movers.map(slot).join(', ')+' advanced. ':'No qualifying advance. '):'No endpoint sample. ')+(a.won?'T':'CT')+' won the round.'}
+select()
+</script></html>

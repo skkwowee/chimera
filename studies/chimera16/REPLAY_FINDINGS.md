@@ -707,3 +707,33 @@ The half update improved 13/16 series and all eight maps in each split against t
 - [Blocked sightlines](development/leanexit.csv) gave 592 damaging contacts within three seconds across 14,769 living CT-to-T pairs in small preplant situations. Assigning activity to the correct teammates improved damage Brier by .000412 [.000165, .000721]. Sound cues alone beyond movement and readiness were uncertain. Projecting CT aim along possible routes hurt round forecasts.
 
 Run leanclock16.py, leanforce16.py, leanfield16.py, leanscale16.py, leanbomb16.py, leanreply16.py, leanexit16.py, leanwarn16.py and leandesk16.py after the prior development caches. [Review the exceptions](REPLAY_COACH.md#c4-clock-warnings).
+
+## Which side is moving toward the site?
+
+Choose a site from current T presence and C4 travel. For each live player, find a [local waypoint](development/commitpath.csv) up to 550 units along a shortest route there and toward the other site. Compare movement and facing with those bearings. At five seconds, [score a surviving advance](development/commitgrid.csv) if the player traveled at least 300 units, gained 300 toward the target and gained 350 more there than toward the alternative. Exclude probable navigation jumps. Early round endings, deaths and missing endpoints count as no observed advance. There were 130 missing samples before recorded round end. Excluding those left the main result similar.
+
+### Four possible group outcomes
+
+A T group requires two advancing attackers. A CT approach requires one advancing defender. Forecast neither, T only, CT only or both. [All 24,968 preplant windows](development/commitstrict.csv) enter the main comparison. Training excludes the evaluated series' teams, tournament and map. Each series and each round within a series gets equal weight. These four-class Brier scores sum the squared errors across four probabilities. Round-win Brier uses a different scale.
+
+| Inputs | Group Brier |
+| --- | ---: |
+| State and proximity | .57032 |
+| Add recent route progress and movement speed | .50097 |
+| Add velocity along the local route | .49007 |
+| Add current facing along that route | .48255 |
+| Add recent activity and cue estimates | .48099 |
+
+**Facing added information beyond velocity.** The gain of .00751 had a 95% event interval of .00648 to .00856 and was positive on 27/27 events and 8/8 maps. Assigning another living teammate's facing cost .00458 [.00375, .00550]. One-second-old facing cost .00241 [.00174, .00300]. The additional cue gain of .00156 [−.00116, .00340] remained uncertain overall. Among slower teams averaging under 95 units per player over the preceding second, it was .00260 [.00114, .00386]. This subset is exploratory.
+
+[Combining individual movement probabilities](development/commitwave.csv) under independence underestimated the T group rate and overestimated CT movement in core games. [Direct group forecasts](development/commitjoint.csv) improved joint Brier over that calculation by .00644 on held maps, but only .00205 with an interval crossing zero in additional series. Conditioning CT movement on the T group in training added little over two separate group forecasts. The labels describe the same five seconds, so they cannot establish which side reacted first.
+
+### Translation to round wins
+
+[Integrating all four movement outcomes and three manpower changes](development/commitvalue.csv) scored .17482 against .17469 for a direct model with the same inputs on preplant held maps. On additional series the difference went the other way by .00006. Applying half that change in log odds to the frozen full benchmark worsened .14863 to .14877 on maps and .14704 to .14714 on teams. Keep the prior half-step blend. Validation and independent confirmation remain closed.
+
+- [Gunfire](development/commitfire.csv) often coincided with movement already underway. On held maps only 15 calls for a new approach after a slow start still had slow movement at cutoff. Seven qualified. Nearby defenders and distant teammates also had different initial positions. Avoid attributing a pause to hearing a shot.
+- [Hidden opponent pairs](development/commitpair.csv) had 5,983 firearm injuries between paired opponents across 445,914 pair opportunities, counted once per positive window. Current proximity plus recent steps performed about as well as testing step radius at emission. There was no clear timing advantage.
+- [Previously observed descents](development/commitclock.csv) shortened the Nuke round 6 exception from 2,172 to 1,031 route units. A defender traversed the missing downward connection in round 5. At an assumed pace of 250, the revised rule issued 124 warnings with no plants and one T win. It caught 75 clock-end proxies at least ten seconds early against 52 when ranking by CT odds with matched inventory status, pool, time and coverage. The correction was developed after seeing the exceptions and has limited evidence beyond them.
+
+Run commitgrid16.py, commitpath16.py, commitwave16.py, commitjoint16.py, commitstrict16.py, commitvalue16.py and commitcall16.py after the earlier development studies. The companion scripts are commitfire16.py, commitpair16.py and commitclock16.py. [Review the group forecasts](REPLAY_COACH.md#five-second-approaches).

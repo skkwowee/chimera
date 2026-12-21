@@ -964,3 +964,12 @@ Select **Exceptions** for three distinct cases.
 - **MOUZ vs Spirit, Nuke round 6.** Ten seconds remained. The route estimate plus plant allowance was 13.1 seconds. T planted in 8.2 seconds and CT won.
 - **PARIVISION vs Vitality, Mirage round 18.** With 35 seconds left, the estimated recovery and site route exceeded 7,690 units. T planted after 29.5 seconds and won. Check how far the pickup occurred from the release position.
 - **Falcons vs MOUZ, Dust2 round 16.** The clock warning came with 20 seconds left. T won 9.2 seconds later without planting. Review the fights still available before interpreting the clock.
+
+### Five-second approaches
+
+Use the [offline spectator viewer](../../outputs/chimera16/dueldesk_local/approach.html) to compare facing with route progress for all ten slots. The angle is relative to a possible route waypoint. A player can cover a different angle while moving. Check the player's recording first for a visible threat or audible call and only then compare spectator positions.
+
+[First calls at 50%](development/commitcall.csv) selected 774 of 1,811 rounds for two or more attackers. There were 470 hits and 304 misses. The mean forecast was 65.3% against 60.7% observed. At least two attackers already gained over 62.5 units toward the site in the preceding second in 760 calls. For defenders, 1,192 of 1,786 calls qualified, close to the mean forecast of 66.8%. Describe these as forecasts of continued movement. The five-second horizon measures when we score movement, not how far in advance we know it will start.
+
+- **G2 vs Vitality, Anubis round 13, ten seconds after freeze.** The model gave 98.8% for a group approach to the right site. T3, T4 and T5 advanced along with CT3. T won.
+- **FaZe vs MOUZ, Nuke round 2, 45 seconds.** Select **Show misses only**. Despite a 96.3% group estimate toward lower, only T3 qualified. CT1, CT2 and CT5 advanced. T won anyway. Review the floor changes before interpreting an apparent lack of support.
