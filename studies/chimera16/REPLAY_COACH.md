@@ -1625,3 +1625,33 @@ Among the first list's 1,117 calls, just 128 damaged the attacker before losing 
 
 - FaZe vs MOUZ, Overpass round 8 at 83.91 seconds. T5 fired eight ticks after the pause, hit the attacker at +.53 s and killed them at +.62 s while the ally still lived. CT won.
 - G2 vs Vitality, Dust2 round 17 at 82.23 seconds. T2 had a 67% chance of shooting before the loss. The ally died at +.38 s. T2 fired at +.72 s and killed the attacker at +.91 s. T won. Check the angle at impact and again when T2 fired. Was a shot available while both were alive?
+
+## Yarn · Did the angle just open?
+
+[Open the timing replay](../../outputs/chimera16/dueldesk_local/yarn.html) after yarnview16 and yarndeck16. Scrub the friendly paths, select an eight-tick window and advance by 125 ms while eligible. Reveal marks the qualifying shot in white. The alternate lists use separate forecasts for broader windows. Only the best-window list tests the exact gold bar.
+
+[Matched situations](development/yarnview.csv) showed a timing difference after a teammate took gun damage. Compare 954 pairs across different rounds, matching the series, side, time since injury, teammate survival and weapon readiness, with limits on movement, health and cue differences. In both cases the observer had potential screen contact at the pause.
+
+| First shot before taking gun damage or dying | Newly possible contact | Also possible 125 ms earlier |
+|---|---:|---:|
+| Within 125 ms | 12.4% | 37.2% |
+| After 125 ms through 500 ms | 53.2% | 30.5% |
+| Any time through two seconds | 76.8% | 76.5% |
+
+The early difference was −24.8 percentage points [−29.8, −19.9]. The difference by two seconds was inconclusive. The estimates use view direction, map geometry, smoke and a flash mask. Two positive samples can involve different opponents. We cannot verify perception. At the first qualifying screen contact per round, history improved timing Brier .791916 to .766121 across 1,131 rounds with the overall shot probability held fixed. Older and reassigned observations also performed worse. The same history showed no reliable round-win gain.
+
+[First calls per round](development/yarndeck.csv) cover 1,784 eligible rounds. Lists overlap. Times start at the pause and end at two seconds or round end.
+
+| Target | Hits / calls | Misses | Forecast | Observed | Median lead |
+|---|---:|---:|---:|---:|---:|
+| Exact 125 ms window | 382 / 1,050 | 668 | 35.6% | 36.4% | .16 s |
+| Within 125 ms | 300 / 594 | 294 | 45.3% | 50.5% | .06 s |
+| After 125 ms through .5 s | 519 / 1,076 | 557 | 48.5% | 48.2% | .23 s |
+| After .5 s through 2 s | 260 / 854 | 594 | 32.3% | 30.4% | 1.08 s |
+| Damage the attacker first | 279 / 750 | 471 | 37.0% | 37.2% | .25 s |
+
+Demanding half a second of lead and calling the best later window at 5% gave just 36/850 exact matches. Use the short windows for replay analysis.
+
+- Falcons vs MOUZ, Dust2 round 7 at 33.06 seconds. CT5 fired at tick 9 and hit the attacker at tick 16. Both fell inside the predicted 9–16 tick window. T won.
+- FURIA vs NAVI, Mirage round 13 at 31.06 seconds. CT3 fired at tick 22. The 9–16 tick window missed, while the broader half-second call matched. CT won.
+- FURIA vs MOUZ, Mirage round 11 at 59.86 seconds. The forecast gave T5 a 53% chance of shooting within eight ticks. The ally died at tick 13. T5 never fired. Check whether the weapon and angle offered a shot before the loss.

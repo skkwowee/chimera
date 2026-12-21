@@ -1975,3 +1975,30 @@ The new network scored .173785 for the winner against .173931 for a matched mode
 [Route test](development/wakeroute.csv) used 18,846 preplant pauses with a carrier outside the zone. Forecast the first zone flag for that same carrier in three time windows through five seconds or no flag. Averaging nearby reachable navigation centers improved .060867 to .059859 [.000533, .001512 gain]. Filtering across time gave back .000642 of that gain. Combining raw, straight-line and filtered distances scored .059278 overall but regressed on Nuke from .058129 to .063418 in all eight series. Separate floors can be close in space.
 
 Run wakeroute16 on the existing Vale caches. Run wakenet16 and wakesite16 in sequence on one GPU, then wakescore16 and wakefit16. Run wakeflow16 separately. These are overlapping development panels, with series resampling conditional on the chosen fits. Intervals omit model selection. Both reserved pools remained closed.
+
+## Yarn · Who arrives together, and when does that matter?
+
+[Round forecasts](development/yarnflow.csv) improved when we combined three spectator estimates. Check whether a teammate could challenge the opponent covering a nearby opening. Compare progress toward the site with pressure on each side. Give extra credit for progress when another living teammate generated a step within 1,100 units of a living opponent in the preceding second. Discount that credit if the moving player is exposed. Keep Wake's exception for a carrier in the zone without the current input proxy. These choices came from development experiments.
+
+| Panel | Wake review | Yarn review | Series improved | 95% gain interval |
+|---|---:|---:|---:|---:|
+| Strict | .164623 | .164425 | 40/61 | .000054 to .000350 |
+| Maps | .167251 | .167057 | 11/16 | .000020 to .000344 |
+| Teams | .166720 | .166540 | 11/16 | .000019 to .000344 |
+| Extra | .162760 | .162476 | 30/45 | .000093 to .000487 |
+
+Strict clock Brier improved .172661 to .172535. All eight point estimates and their paired series intervals favored the one-second version. The two-second version was close at .164436 for strict review. Within that version, substituting emissions two to four seconds earlier cost .000095 and using the mover's own steps cost .000095. Using a fast teammate within range cost only .000033 [−.000029, .000106]. Movement explains much of the signal. The step proxy cannot establish audibility, deception or a deliberate response.
+
+[Robustness checks](development/yarncheck.csv) found a larger gain at the first eligible clock of 1,811 rounds, .219191 to .218381 [.000352, .001292 gain]. Across all strict pauses log loss improved .485303 to .484759. Limiting each probability change to one point reduced the Brier gain to .000073 and its interval included zero. Classification error at 50% barely changed, 26.89% to 26.89%. The panels overlap. Intervals condition on fixed fits and omit model selection. Both reserved pools remained closed.
+
+### Predicting player counts
+
+[Five-second forecasts](development/yarnscore.csv) use the ten player probabilities to estimate the full distribution of nearby survivors on both sides. Remove the state for a survivor after plant or round end, then convolve the remaining presence probabilities within each team. This assumes independence and leaves some terminal deaths in the denominator. Estimate the carrier's arrival separately, allowing for reassignment. If the carrier arrives, the other Ts must at least match the CT count for a T majority. Use those probabilities to adjust the four continuing site outcomes inside every fight branch. Preserve the branch's total continuing probability.
+
+- The full adjustment improved seven-state Brier from .195501 to .190490 on 24,964 strict pauses, gain .005010 [.003575, .006479], 50/61 series improving. Gains on maps, teams and extra were .005303, .004742 and .004394. Assigning the carrier role to another living T in this calculation scored .197922. Removing the majority calculation scored .191540. Rotating historical cues made little difference.
+- Explicitly training the count distributions scored .190630 overall. It reduced CT count Brier on continuing plays from .378042 to .374129, while the full adjustment alone worsened it to .380530. T count Brier improved from .195621 to .191378. Keep count supervision for interpreting formations. No clear gain emerged for trade timing or the combined 29-state fight.
+- [Round value](development/yarnvalue.csv) averaged win estimates over 203 combinations of site state and engagement timing, follow-up and opener survival. Strict Brier improved .171856 to .170994 against a matched direct model, but engagement alone reached .171057. The difference of .000063 spans −.000169 to .000300. Even with hindsight, supplying the actual site outcome on top of the actual fight gained just .000082 [−.000271, .000435]. The stronger spectator forecast remains preferable.
+
+[Carrier recovery](development/yarncarry.csv) covered 19,028 pauses with another T alive. The five-way forecast of release or death followed by successful replacement or failure scored .149839 against .150244 with Wake risk alone. Among 548 known living releases with a surviving replacement, we identified 412 recipients versus 391 by nearest teammate. Before knowing any release happened, the first 20% calls identified 59/114 correctly, with 21 giving a second of lead before pickup. After a prospective carrier death, only 19/451 calls at 2.5% matched the specific replacement. Winner gains remained uncertain.
+
+Run yarnnet16 on the Wake caches, then yarnscore16. Run yarnpay16 before yarnvalue16 and yarnflow16 before yarncheck16. Yarncarry16 uses the earlier held Wake predictions. All models and comparisons use development games.
