@@ -2103,3 +2103,26 @@ For player review, ask what cover the player and nearby teammates could use from
 - Spirit–Vitality, Mirage round 23 at 95 s. CT5 deals first at +1.14 s and gets two kills, then dies at +3.88 s. T win despite the exchange.
 
 For 172 of the 320 correct death calls, even the first personal activity was at least two seconds away. The selected player's side won just 29 of those 320 rounds. Those calls can select already disadvantaged players. For private review, pause before the first shot and ask which teammate could cover the move from the information available then. Keep opposing positions and spectator predictions out of player advice.
+
+## Quince · Who answers back?
+
+[Open the offline spectator replay](../../outputs/chimera16/dueldesk_local/quince.html). The diamond marks the player whose first second must stay quiet. Watch both players' paths and check which one hits first. Reply requires return damage from that opponent pair within a second of the first hit, all by five seconds.
+
+[First calls](development/quincedeck.csv) across 1,811 eligible rounds overlap between lists. Lead measures time to first damage on correct calls.
+
+| List | Hits / calls | Misses | Forecast / observed | Median lead |
+| --- | ---: | ---: | ---: | ---: |
+| Sequence ≥25% | 145 / 555 | 410 | 30.2% / 26.1% | 2.14 s |
+| Direct ≥25% | 125 / 444 | 319 | 30.4% / 28.2% | 2.39 s |
+| Paths ≥25% | 154 / 589 | 435 | 29.8% / 26.1% | 2.29 s |
+| Possible steps without recent incoming line ≥20% | 134 / 614 | 480 | 24.7% / 21.8% | 2.15 s |
+| Pair, either direction ≥40% | 310 / 688 | 378 | 47.0% / 45.1% | 2.05 s |
+| Reply ≥6% | 35 / 369 | 334 | 7.0% / 9.5% | 2.11 s |
+
+- Falcons–Vitality, Inferno round 10 at 70 s. CT1 hits T4 at +2.14 s and kills T4 at +2.34 s without return damage.
+- Falcons–The MongolZ, Mirage round 23 at 70 s. T1 hits CT3 at +1.67 s. CT3 hits back at +1.83 s but dies at +1.97 s. T win.
+- MOUZ–Vitality, Dust2 round 2 at 70 s. A 51% CT4 first-hit call misses. CT4 never fires in the window.
+
+[At the first common pause](development/quincepolicy.csv), Sequence named both participants and direction correctly 153 times vs 145 for Direct in 595 rounds. Paths got 176 vs 180 for Sequence in 688. In a separate retrospective review of the Paths selections, players who dealt first against any opponent and survived five seconds won 76/117 rounds, compared with 55.3% expected at the pause. Those who took first damage and died won 23/104 vs 36.5% expected. These outcomes select different situations and cannot establish the effect of a particular move.
+
+For private review, replay only the player's own cues. Ask which teammate could cover their retreat if they take damage first. Keep named enemy forecasts out of player advice.

@@ -2825,3 +2825,37 @@ The [win test](development/pecanprice.csv) estimates who will deal or take first
 [Early pair history](development/pecanvalue.csv) also failed to improve Sumac, scoring .152324. When both opponents returned close to their earlier ten-second positions, 43 of 473 pairs exchanged damage again. Matching on demo, lag and current and earlier geometry risk left 291 comparisons. Both the previously connected pairs and controls had 13 exchanges each.
 
 Run pecanbank16 after Osier, Wake Route, Umber and Vale. Run pecannet16 normally then with `--detail`, then pecanscore16, pecanprice16, pecanpolicy16 and pecandeck16. The desk also uses Kauri. Run pecancue16, pecanview16 and pecanvalue16 separately. All estimates are exploratory.
+
+## Quince · Who will trade damage with whom?
+
+**Estimated footsteps helped identify the first defender to hit an opponent.** In a separate [friendly information test](development/quinceview.csv), 2,663 CT pauses had potential step reports and 336 had an eligible first exchange with a unique pair. Ranking one defender from personal step timing got 164 right vs 91 with team totals, movement, equipment and activity. That is a 2.74 percentage point gain [1.94, 3.57] over all eligible pauses. Older reports got 129, rotating listeners got 103 and simply picking the highest count got about 151 with fractional tie credit.
+
+The result is exploratory. All ten had to be alive and the friendly side gun-silent in the preceding second. Score first opposing firearm HP in ticks 64–320 with no earlier damage exchange, friendly shot or death. No hidden opponent positions enter those player forecasts. The primary test of movement after possible gunfire was inconclusive. In 335 pairs matched on earlier movement and gear with stable pre-cue turns and no prior step reports, 57 possible listeners vs 38 teammates turned over 20 degrees in the last half-second. Proximity and role could drive both observations. The demo cannot establish who heard a sound or why someone turned.
+
+### An exchange model for all ten players
+
+The [spectator network](quincenet16.py) asks a more specific question at each of 24,968 development pauses. Can we name the opposing player and the direction of the first firearm damage for each living player? Require a quiet first second for the focal player as in Pecan. Then forecast the first exchange in ticks 65–160, followed by 161–320 if none yet. At prediction time sum over these possibilities. An earlier interruption or no qualifying exchange goes into the eleventh class. There were 15,082 qualifying exchanges among 207,968 living perspectives. Two perspectives can describe the same fight.
+
+The network updates 50 directed pairs using each player's pooled threats and teammates. For each exchange predict a return hit within a second and the two players' survival, separating trades from other mutual deaths. All outcomes stop at five seconds. The [primary comparison](development/quincescore.csv) uses a direct 11-way head in the same network. Sum squared errors within player, average over living players within each clock, then over clocks.
+
+| Held out | Direct | Sequence | Gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Both teams, event and map | .138100 | .137481 | .000619 [.000467, .000778] |
+| Both teams and event | .137863 | .137196 | .000667 [.000509, .000835] |
+| Map | .137610 | .137017 | .000593 [.000425, .000758] |
+
+Strict improved in 50 of 61 series. Direct-only training scored .138139. Sequence improved paired trade Brier from .005019 to .005009. Return damage improved by .000030 [−.000003, .000063]. Removing nearby firing angles worsened the primary score to .139784. Reassigning the angles among opponents gave .138795. Reversing movement gave .137778. Withholding listener flags gave .137496, an uncertain change in this spectator setting.
+
+### If both players move
+
+[Joint paths](quincepath16.py) test 49 possible position pairs at one and two seconds for 104,776 opposing pairs within 1,200 units. Keep aim and height fixed and stop movements at approximate obstructions. Screen eye-to-eye rays with current smoke. These are possible lines. Future smokes, flashes, actual movement and perception are unknown.
+
+In follow-up GPU refits, uniform direction weights gave .136283 vs .137476 with the same extra input columns zeroed. Gains were .001193 [.000942, .001449] strict, .001195 holding out teams and .001157 holding out maps. Only keeping single-mover mass gave .137406. Duplicating the one-second sample at two seconds gave .136899. Ignoring smoke on these new rays gave .136601. Recent heading weights scored .136111 and reversed weights .136249. Against Pecan, quiet-then-contact Brier improved from .061852 to .061059 and quiet-then-death from .029414 to .029197. The neural round score was .182336 vs .181903.
+
+For [14,546 hidden recipients](development/quincecue.csv), modeling early and later incoming hits separately scored .134515 vs .135355 with direct occurrence and the same opponent probabilities. Calibrating high scores within training series reached .133966, with uncertain improvement over the timing model. At 20% it identified the correct attacker in 89 of 363 calls with 1.61 seconds median lead. Reassigned path controls remained competitive on common calls.
+
+### Round and objective forecasts
+
+[Matching incendiaries against missing opposing smokes](development/quincevalue.csv) moved strict Sumac Brier from .152308 to .152301, gain .000006 [−.000004, .000017]. Keep the incumbent. A secondary plant test combining approach, inventory, kits and active fires with Nyssa improved 15-second plant Brier from .041487 to .040359. At 50%, warnings with at least five seconds of lead increased from 546 to 575, with 26 more false alarms and 25 fewer total hits. Precise teammate assignment remains uncertain.
+
+All intervals resample whole series at fixed forecasts. Development selection is extensive. Map-only folds may share series. Both reserves stayed closed. Run quincebank16 and quincepath16 after Pecan, then quincenet16 normally and with `--paths`, quincescore16, quincepolicy16 and quincedeck16. Run quincecue16 after Pecan Cue, and quinceview16 and quincevalue16 separately.
