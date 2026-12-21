@@ -1224,3 +1224,15 @@ On Dust2, Natus Vincere vs Spirit round 13 at 80s, the 99% plant forecast landed
 The kill lists use the first preplant forecast per round reaching 35% with any static opposing line or 20% without one. The named shooter and victim must produce the first opposing firearm kill within five seconds. Ties miss.
 
 On Dust2, Falcons vs MOUZ round 16 at 90s, CT5 and CT2 had possible views 142° apart. T1 fell after 0.91s and T still won. On Ancient, MOUZ vs The MongolZ round 13 at 45s, CT1 survived the one-second window despite 151° separation and a 94% risk estimate. For player review rewind before the exposure. Check the player's own view and communications for the last moment they could stay covered until a teammate was ready. Keep unseen positions, spectator angles and conditional odds out of that advice.
+
+### Review multiple fights at once
+
+[Open the local matchup grid](../../outputs/chimera16/dueldesk_local/prism.html) after running [prismcall16.py](prismcall16.py). Select a live T and CT cell to see the estimated first damage direction. A pair counts if both players' next opposing firearm damage exchange is with each other. The calls are overconfident for named pairs.
+
+| [First qualifying pause per round](development/prismcall.csv) | Calls / eligible | Hits | False alarms | Forecast / observed | Median lead | Hits ≥1s early |
+|---|---:|---:|---:|---:|---:|---:|
+| Two or more pairs at 25% | 473 / 1,811 | 252 | 221 | 50.3% / 53.3% | 0.23s | 27 |
+| Named pair at 60% | 1,302 / 1,811 | 924 | 378 | 83.0% / 71.0% | 0.34s | 163 |
+| Named pair without open lines at 35% | 950 / 1,810 | 506 | 444 | 62.3% / 53.3% | 0.88s | 211 |
+
+Lead is measured on hits to the named exchange or the earliest matched exchange in a multiple-pair call. On Inferno, Aurora vs The MongolZ round 13 at 75s, CT2 hit T3 at +0.17s, CT5 hit T1 at +0.36s and CT1 hit T5 at +0.45s. CT won. On Mirage, FURIA vs MOUZ round 10 at 90s, the model gave T3 and CT5 a 99% chance of meeting first. T5 hit CT5 instead. In player review check which angle each teammate had agreed to cover before the contact. Leave the spectator grid and hidden opponent information out of the advice.
