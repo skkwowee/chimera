@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The second hit · Chimera 16</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b23;color:#f5f1e6;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(100%,980px);margin:auto;padding:clamp(12px,3vw,28px)}
+nav,header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}nav{padding:12px 0;border-bottom:1px solid #374e5a}select,button{background:#1d3343;border:1px solid #4b6574;border-radius:6px;font:inherit;padding:.4rem .7rem;cursor:pointer;color:inherit}
+button:hover{border-color:#abdacc}button:focus-visible,select:focus-visible{outline:2px solid #efbe82}header,footer{margin:20px 0}small,label,p{color:#b9cad3;font-size:14px}h1{font-size:clamp(20px,3.8vw,32px);margin:0}h2{margin:.6rem 0;font-size:1.18rem}#readout{color:#a0e7c5}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{background:#192934;border-radius:10px;border:1px solid #354e5d;padding:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 3px;text-align:right;border-bottom:1px solid #364751}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#bbcfdf;font-weight:500}td:last-child{width:40%}strong{color:#a0e7c5}td i{width:100%;height:6px;background:#344853;display:flex;margin-top:3px;border-radius:3px;overflow:hidden}
+i b:first-child{background:#eebb80}i b:last-child{background:#8fc5fa}.taken{color:#eebb80}.dealt{color:#8fc5fa}
+#reveal{background:#a0e7c5;color:#102623;font-weight:650}#result{flex:1;min-width:190px}#count{min-width:66px;text-align:center}
+@media(max-width:740px){section{grid-template-columns:1fr}td{font-size:13px}article{padding:.6rem}nav{font-size:14px}.row{gap:6px}}
+.pair{padding:5px 0;color:#c2d3df;font-size:.9rem}.pair b{display:inline-block;min-width:45px}#diagram{width:100%;background:#101f29;border-radius:7px;display:block}#readout{font-size:1.1rem}#meta{line-height:2}.notes{display:grid;gap:10px}.notes article{align-content:center}#result{font-size:.95rem}#count{min-width:61px}select{max-width:100%}footer{border-top:1px solid #354e5d;padding-top:16px}h2{margin:0 0 6px}p{margin:8px 0 12px}small{font-size:.8rem;letter-spacing:.04em}
+</style>
+<main>
+<nav><small>CHIMERA 16 / SPECTATOR REVIEW</small><div class="row"><select id="mode" aria-label="Cases"><option value="0">Same shooter</option><option value="1">Return hit</option></select><button id="prev" aria-label="Previous">←</button><span id="count"></span><button id="next" aria-label="Next">→</button></div></nav>
+<header><div><small id="meta"></small><h1 id="match"></h1></div><label><input type="checkbox" id="miss"> Show misses only</label></header>
+<h2 id="question"></h2>
+<p id="readout"></p>
+<section id="cards"></section>
+<footer><button id="reveal">Reveal play</button><div id="result" aria-live="polite"></div></footer>
+<p>Pause half a second after the injury. Each mode takes the first forecast of at least 50% in a round. Either player can do damage first. Only gun damage between these two in the next two seconds counts. An early round end without the predicted hit counts as a miss.</p>
+<p>Offline spectator review. The four rays test static obstructions from the shooter's eye to the victim. The frozen tests move one player at a time from the tick before injury. Smoke, aim and player perception can all differ from the ray count. Keep hidden positions and forecasts out of player feedback.</p>
+</main>
+<script>
+const [cases,answers]=__DATA__,el=id=>document.getElementById(id),pct=x=>(x*100).toFixed(1)+'%';
+let list=[],at=0;
+function render(){
+ const c=cases[list[at]];
+ el('count').textContent=(at+1)+' / '+list.length;el('result').textContent='';
+ el('meta').textContent=c.map+' · Round '+c.rnd+' · '+c.sec.toFixed(2)+'s after freeze · Tick '+c.tick;
+ el('match').textContent=c.match;
+ const [src,dst]=c.mode?[c.j,c.i]:[c.i,c.j];
+ el('question').textContent='Will '+src+' hit '+dst+' in the next two seconds?';
+ el('readout').textContent=pct(c.prob)+' forecast · '+pct(c.alt)+' without the ray counts';
+ const color=id=>id.startsWith('CT')?'#8fc5fa':'#eebb80';
+ const meter=(label,n)=>'<div class="row"><span>'+label+'</span><strong>'+n+'/4</strong></div>';
+ el('cards').innerHTML='<article><h2>After the injury</h2><p>'+c.i+' hit '+c.j+' half a second ago.</p>'+
+ [c.i,c.j].map((id,k)=>'<div class="row"><b style="color:'+color(id)+'">'+id+'</b><span>'+c.hp0[k]+' → '+c.hp[k]+' HP</span><span>'+c.move[k]+' units moved</span></div>').join('')+
+ '<p>Living players now · '+c.alive[0]+' T vs '+c.alive[1]+' CT</p></article><article><h2>Clear static rays</h2>'+meter('Before impact',c.before)+meter('Move only '+c.j,c.body)+meter('Move only '+c.i,c.gun)+meter('Actual positions now',c.now)+'</article>';
+}
+function reset(){list=cases.map((c,i)=>i).filter(i=>cases[i].mode===+el('mode').value&&(!el('miss').checked||!answers[i].ok));at=0;render()}
+el('mode').onchange=el('miss').onchange=reset;
+el('prev').onclick=()=>{at=(at+list.length-1)%list.length;render()};
+el('next').onclick=()=>{at=(at+1)%list.length;render()};
+el('reveal').onclick=()=>{
+ const a=answers[list[at]],c=cases[list[at]];
+ const hit=(id,delay)=>id+(delay>128?' no hit':' hit at +'+(delay/64).toFixed(2)+'s');
+ el('result').textContent=(a.ok?'Correct. ':'Miss. ')+hit(c.i,a.repeat)+' · '+hit(c.j,a.reply)+'. '+(a.won?'T':'CT')+' won the round.';
+};
+reset();
+</script>
+</html>

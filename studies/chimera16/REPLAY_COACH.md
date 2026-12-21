@@ -1146,3 +1146,15 @@ In the [roster drill](../../outputs/chimera16/dueldesk_local/roster.html), predi
 - **Falcons vs FURIA, Mirage round 17, 75 seconds.** The highest pair forecast gave CT3 and CT5 an 82% chance of both falling. CT3 died at +0.89 seconds. CT2 fell later and CT5 survived. The team loss count alone would miss this error.
 
 Keep these names and opponent risks in spectator review. From the player's recording, mark the first hit, when they reached cover and when a teammate could return fire. A disappearing sightline might reflect the shooter turning. Avoid inferring awareness or attributing survival to a single movement.
+
+### The second hit
+
+Open [the second-hit drill](../../outputs/chimera16/dueldesk_local/refuge.html). Pause half a second after a fresh injury. Predict whether the shooter lands another hit within two seconds. Then try the return-hit list. A play can satisfy both. Compare the actual line with the two frozen-player tests before describing a retreat.
+
+[First forecasts of at least 50%](development/refugecall.csv) covered 755 of 1,429 eligible rounds for the same shooter. Of these 476 hit and 279 missed, with 62.3% predicted and 63.0% observed. Median lead was 125 ms on hits. Just 60 gave half a second. Return-hit calls reached 459 rounds with 303 correct and 156 misses. They underestimated the hit rate (60.3% predicted vs 66.0% observed). Only 24 were correct half a second early. Use both lists for replay pauses.
+
+- **MOUZ vs The MongolZ, Ancient round 2, tick 16384.** T1 had 13 HP. All four rays were open. The 86% CT2 repeat forecast hit, but T1 returned damage three ticks after the pause, six ticks before CT2 hit again. CT won.
+- **Falcons vs Natus Vincere, Inferno round 14, tick 127877.** T5 also had 13 HP and all four rays were open. At 87%, the highest repeat call missed. Neither player damaged the other during the window. CT won.
+- **Aurora vs FURIA, Inferno round 16, tick 142808.** CT5 had an 84% return forecast. T5 hit again ten ticks later. CT5 never returned damage to T5 in the window, yet CT won.
+
+Keep these forecasts on the spectator screen. For player review use the player's own recording. Mark when the damage indicator appeared, when movement began and what cover or teammate support the player could verify. Ask whether their movement was already underway. Avoid attributing the turn to a footstep without the player's audio.
