@@ -2152,3 +2152,34 @@ The [combined estimate](development/aspenjoin.csv) multiplies Birch's ordered fi
 Above 5% risk, 89 of 800 pauses matched, near the predicted 11.1%. Swapping victims, shooters or the replacement candidate hurt their respective forecasts. Changing only the coverage model from Cedar produced an uncertain .000028 event gain. [Winner comparisons](development/aspenprice.csv) found no clear incremental value for a predicted handoff. Adding the change in the entire neural continuation estimate hurt Brier by .000345. An opening equipment correction reached .163009 but reversed direction without Mirage and Ancient.
 
 With Cedar available run aspennet16, aspenscore16 and aspenjoin16. Run aspenstart16 and aspenflow16 before aspenprice16. The player review runs aspenview16 then aspendeck16.
+
+## Rowan · What changes after seeing earlier rounds?
+
+### A larger improvement in round prediction
+
+Keep the [online estimate](development/rowanblend.csv) as the next development reference. Strict review Brier fell from **.163121 to .161618** over 24,968 pauses. Improvement was .001503 [.000817, .002242] across 61 series, with 45 improving. Log loss fell from .482442 to .478430, ten-bin calibration error from .01518 to .00996 and weighted accuracy rose from 73.48% to 73.93%. Of 633 changed picks, 375 were correct. When Aspen predicted 40–60%, Brier fell from .24672 to .24446.
+
+| Development panel | Review gain | Equal-clock gain |
+| --- | ---: | ---: |
+| Strict | .001503 | .001588 |
+| Maps | .001935 | .001689 |
+| Teams | .001828 | .001532 |
+| Extra | .001191 | .001355 |
+
+Strict training excludes the event, both teams and map. The model can update its estimates using earlier completed rounds of the same demo. Review gives equal weight to series, then rounds, then pauses. Each of these eight pointwise paired 95% series intervals excluded zero, including the equal-clock change from .171522 to .169934. The refits overlap. The intervals condition on predictions and ignore extensive development searches. Neither reserved pool was opened.
+
+Two changes contributed. [Current roster strength](development/rowanflow.csv) alone reached .162599. It adjusts Aspen Travel for numbers, equipment, the healthiest remaining player and available C4 backup. [Prior rounds](development/rowanstart.csv) alone reached .162174. For every living player with equipment below 3,000 at earlier preplant pauses, accumulate expected minus observed deaths over the next five seconds. Take the T total minus the CT total, retaining the sign of each side through halftime. Multiply by .1 and divide by 20 plus summed Bernoulli variance. Add that offset to the current roster estimate and clip to the existing resolution limits. The offset resets every demo, is zero in round one and is constant throughout each round. Sequential replay and perturbations of future labels verified update timing.
+
+Team-average equipment worked about as well as individual equipment. Even reassigning risk within the team retained most of the gain. The evidence supports adjusting predictions to local conditions. It cannot establish individual skill or the causal value of a particular guard. The combined gain was .001773 without Mirage and Ancient, but the forecast worsened on Anubis and Overpass. Review calibration error rose from .02222 to .02437 on the map refit and .02056 to .02324 on the team refit. Increasing the earlier-round offset by half gave .161326 but its incremental interval included zero.
+
+### Who collects the C4 and who arrives with it?
+
+The [GPU and candidate comparisons](development/rowanscore.csv) distinguish the first pickup during five seconds from possession at the five-second checkpoint. Use the last unresolved release as a marker. It may be some distance from the item. On 5,199 loose clocks there were 1,175 pickups. The network combines all ten players' location and survival predictions with competition among the five attackers. It predicts possession outside the site, arrival alone, arrival with support, no holder, plant or round end. Support means another T within 650 route units of the focus site. When several qualify, name the nearest one to the focus.
+
+- First collector Brier including no pickup was .27485 with the joint network, .29031 with fixed marker motion, .28661 with older motion and .28928 with a different player's motion. Removing the extra marker inputs and distance prior cost .07334. Selected cue-history controls were competitive.
+- The candidate logistic model scored .26538. It uses heading, speed and closest approach under constant velocity. Combining it equally with the mean of direct and joint networks reached .26164, gain .00373 [.00086, .00666]. The gain on each refit exceeded .0044. At 70% or higher, 126 of 161 names were correct against 78.0% forecast. The logistic model alone was better for the later possession identity.
+- On 24,964 known spatial outcomes, direct seven-state Brier was .22076 against .22296 with the fight and continuation losses. Including location and survival priors improved the joint carrier and support pair from .07876 to .07616. Combining the two networks and Wake equally by forecast family improved site possession from .04083 to .03968. This did not yield a clear additional round-win gain.
+
+The separate current-carrier test asks if a specified teammate and the same carrier will both arrive. Among high calls with one or both outside at pause, 168 of 262 matched. In G2 versus Vitality, Anubis round 13 at 30 seconds, T3 went from 954 to 172 units, kept the C4 and reached T0 inside the radius. In Aurora versus MOUZ, Mirage round 2 at 55 seconds, T1 arrived but T2 moved from 11 to 694 units. T won both rounds. These estimates use spectator knowledge.
+
+After Aspen run rowangrid16 before rowannet16 and rowanrace16. Then run rowanscore16. Run rowanflow16 and rowanstart16 before rowanblend16. Run rowanview16 before rowandeck16 for offline review.
