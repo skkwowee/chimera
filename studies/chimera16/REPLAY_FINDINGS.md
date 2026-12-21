@@ -492,3 +492,26 @@ At each clock we [predict the next three seconds](development/fusebehavior.csv) 
 **Ongoing fire versus new engagements.** [Logged actions](development/fusepulse.csv) helped predict another shot. On held maps, adding the latest half-second of fire, steps and damage to current sight and motion cut shooting Brier from .10139 to .09422 across 9,477 player observations. The gain was .00784 in 15,018 additional observations. [Refitting on players who had neither fired nor lost HP for two seconds](development/fusefresh.csv), the extra benefit of opponent events was .00039 [−.00051, .00114] on maps and .00110 [.00044, .00175] in additional series. Reassigning distance-weighted cues to a teammate performed similarly. A demo sound event cannot tell us who heard it.
 
 After preparing the plant studies, run fuseupdate16.py, fusepulse16.py, fusebehavior16.py, fuseflow16.py, fusealarm16.py and fusefresh16.py. The plant and first-death tests use fusejoin16.py and fusecover16.py.
+
+## Before anyone loses HP
+
+Two movement signals survived checks across development series. One helps identify the next fight. The other identifies a likely exit from the site.
+
+**Which player hits whom?** Start with unchanged HP since plant and no firearm discharge in the preceding second. [Predict the first damaging shot](development/fuseclash.csv) within three seconds, including the possibility of no hit. Keep the probability of any hit fixed and compare assigning each player's aim correctly with circulating aim among living teammates. Correct aim reduced the sum of squared probability errors over ordered attacker–victim pairs by .00588 [.00204, .01019] on held maps, .00567 [.00186, .00995] on held teams and .00766 [.00380, .01161] in additional series. This uses the spectator replay. A geometric sight line and a logged shot cannot establish what someone saw or heard.
+
+On all contested cuts the first 25% pair call in a round correctly named both participants in 73 of 172 held-map calls and 99 of 246 additional calls. Only 27 and 39 respectively were correct at least half a second early. The position of the crosshair helps identify the engagement, often too late for a useful live warning.
+
+**Did this improve win prediction?** We [rebuilt the opening forecast](development/fuseprior.csv) in three inner groups of training series before fitting any updates. Each outer test forecast exactly reproduced the earlier plant model. [Keeping the opening log odds and learning corrections](development/fuseoffset.csv) for time, HP, casualties and progress helped on core series with unchanged HP. The gain disappeared in additional series. [Averaging three branches](development/fuseimpact.csv) for T damage first, CT damage first or neither side uniquely first also failed to establish a reliable win gain. With short movement projections, the reduction versus the same direct update was .00087 on maps and .00014 in additional series, both intervals including zero.
+
+**When every defender moves away.** At the first sampled clock with unchanged HP and every surviving CT more than 200 straight-line units farther from the bomb than at plant, [the rule flagged](development/fuseform.csv) 48 core and 69 additional rounds. No CT began defusing after these flags. T won all 117. The rule missed 375 of 492 T wins in eligible rounds. Checking every tick from three to thirty seconds identified another 13 rounds and still no CT wins. These thresholds are exploratory. Matched rounds already heavily favored T, and zero observed CT wins cannot establish zero risk.
+
+[What happened after withdrawal?](development/fuseexit.csv) Of 211 defenders alive at the alert, 168 survived to round end. CTs still fired in 46 of the 117 rounds. Within the matches that had a [comparable next round](development/fusecarry.csv), we compared equipment recorded at the next round_start. Controls had unchanged HP, the same elapsed time and the same numbers alive, with preference for similar initial distance, equipment and odds. A control could meet the rule later.
+
+| Series | CTs starting next round above 2,000 equipment value after withdrawal | Matched controls | Difference in percentage points |
+| --- | ---: | ---: | ---: |
+| Core | 66/85 | 48/85 | +21.2 [4.4, 41.5] |
+| Additional | 75/109 | 60/109 | +13.8 [−1.1, 27.3] |
+
+Intervals resample entire series with matches fixed. CTs in the withdrawal group already carried somewhat more equipment. The comparison cannot establish that leaving caused the equipment difference or that saving was the better decision. The equipment value is a snapshot, without tracking ownership of individual guns.
+
+After the prior retake studies run fuseprior16.py, fuseoffset16.py, fuseclash16.py, fuseimpact16.py, fuseform16.py, fusecarry16.py and fuseexit16.py.

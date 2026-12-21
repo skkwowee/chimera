@@ -1,0 +1,4 @@
+split,groups,n,fewest_series,train_min,train_max,max_error,brier
+maps,29,365,15,177,639,0.0,0.10886906881013868
+teams,8,365,23,290,645,0.0,0.10758456320973245
+extra,19,532,5,114,365,0.0,0.11095677844516008

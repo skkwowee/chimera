@@ -2,7 +2,9 @@
 
 The CT forecast is the exact fusecheck16 mixed score. Opening cards use
 only plant-time data. The separate local replay key contains postplant
-poses, gunfire, defuse intervals and outcomes. Keep generated HTML local.
+poses, gunfire, defuse intervals, outcomes and fuseflow16 blend updates.
+New threshold calls follow fusealarm16, using the first qualifying update
+strictly before the first defuse flag. Keep generated HTML local.
 """
 
 import base64
@@ -15,6 +17,8 @@ from fuseclock16 import rounds
 from history16 import OUT, development, load_forecasts
 
 EXAMPLES = [(10760, 173950), (21298, 256366)]
+UPDATE_EXAMPLES = [(10420, 222882, 5), (189, 100751, 15)]
+AGES = [3, 5, 10, 15, 20, 25, 30]
 
 
 def footprint(name):
@@ -131,6 +135,107 @@ def recordings(d, z):
     return answers
 
 
+def attach_updates(split, cards, keys):
+    """Join the two-part replay identity and recheck every threshold.
+
+    A new call needs a plant score below the cutoff. Late defuse flags,
+    or absence of a flag, matter only to the extent that a flag must
+    not yet have appeared. Keep all other observations in the replay.
+    """
+    plants = np.array([c["r"] for c in cards])
+    starts = np.array([c["tick"] for c in cards])
+    anchor = np.array([c["p"] for c in cards])
+    first = np.array([[p["hp"] if p else 0 for p in c["players"]] for c in cards])
+    end = np.array([a["end"] for a in keys])
+    wait = np.array([a["wait"] for a in keys])
+    win = np.array([a["win"] for a in keys])
+    with np.load(OUT / "fusepulse-local.npz") as z:
+        use = np.isin(z["r"], plants)
+        r, tick, age = [z[k][use] for k in ("r", "tick", "age")]
+        hp = z["x"][use, -1, :, 5]
+    idx = np.searchsorted(plants, r)
+    np.testing.assert_array_equal(r, plants[idx])
+    np.testing.assert_array_equal(tick, starts[idx] + age * 64)
+    np.testing.assert_array_equal(np.unique(age), AGES)
+    assert len(set(zip(r, age))) == len(r)
+    assert (np.lexsort((age, r)) == np.arange(len(r))).all()
+    assert (tick < starts[idx] + end[idx]).all()
+    with np.load(OUT / f"fuseflow-{split}-local.npz") as z:
+        np.testing.assert_array_equal((r, tick), (z["r"], z["tick"]))
+        blend = z["blend"]
+        np.testing.assert_allclose(blend, (z["direct_death_full"] + z["strength_death_full"]) / 2)
+    assert ((blend >= 0) & (blend <= 1)).all()
+    live = hp > 0
+    same = (live == (first[idx] > 0)).all(1)
+    undamaged = (hp == first[idx]).all(1)
+    roster = live.reshape(-1, 2, 5).sum(2)
+    assert (roster > 0).all()
+    death = np.array([a["down"] for a in keys])[idx]
+    np.testing.assert_array_equal(live, (first[idx] > 0) & ((death < 0) | (death > age[:, None] * 64)))
+    for a in keys:
+        a["updates"] = []
+        a["alarms"] = {}
+    for i, j in enumerate(idx):
+        keys[j]["updates"].append(
+            dict(
+                age=int(age[i]),
+                tick=int(tick[i]),
+                p=float(blend[i]),
+                same=bool(same[i]),
+                undamaged=bool(undamaged[i]),
+                ts=int(roster[i, 0]),
+                cts=int(roster[i, 1]),
+                hp=hp[i].astype(int).tolist(),
+            )
+        )
+    check = pd.read_csv(OUT / "fusealarm.csv").query("split==@split and model=='blend'")
+    for scope, mask in [("all", idx >= 0), ("same", same), ("undamaged", undamaged)]:
+        row = check[check.scope == scope].iloc[0]
+        np.testing.assert_allclose(
+            [mask.sum(), len(np.unique(r[mask])), blend[mask].mean(), ((blend[mask] - win[idx[mask]]) ** 2).mean()],
+            [row.n, row.rounds, row.forecast, row.brier],
+        )
+    before = (wait[idx] < 0) | (age * 64 < wait[idx])
+    stats = {}
+    for cutoff in (50, 65, 80):
+        cut = cutoff / 100
+        eligible = before & (anchor[idx] < cut)
+        signal = np.flatnonzero(eligible & (blend >= cut))
+        # Input order is (round, age), independently checked above.
+        selected = signal[np.unique(r[signal], return_index=True)[1]]
+        for i in selected:
+            keys[idx[i]]["alarms"][cutoff] = int(age[i])
+        hit = selected[win[idx[selected]]]
+        lead = wait[idx[hit]] / 64 - age[hit]
+        assert (lead > 0).all()
+        row = check.query("scope=='new' and cut==@cut").iloc[0]
+        count = len(np.unique(r[eligible]))
+        np.testing.assert_allclose(
+            [
+                len(selected),
+                len(hit),
+                len(selected) - len(hit),
+                count,
+                blend[selected].mean(),
+                same[selected].sum(),
+                np.median(lead),
+                (lead > 5).sum(),
+            ],
+            [row.n, row.hits, row["false"], row.eligible, row.forecast, row.same, row.lead, row.lead_over_five],
+        )
+        stats[cutoff] = dict(
+            n=len(selected),
+            hits=len(hit),
+            eligible=count,
+            chance=float(row.forecast),
+            lead=float(row.lead),
+            same=int(row.same),
+            undamaged=int(undamaged[selected].sum()),
+        )
+    print(split, len(idx), "observations", len(np.unique(r)), "rounds", stats[65])
+    return stats
+
+
 def cohort(d, split, z, use, answers, ref):
     r, t = z["r"][use], z["tick"][use]
     with np.load(OUT / f"fusevalue-{split}-local.npz") as q:
@@ -200,7 +305,8 @@ def cohort(d, split, z, use, answers, ref):
         stats[cutoff] = dict(
             n=int(call.sum()), hits=int(hit.sum()), chance=float(row.forecast), lead=float(row.lead_to_first_attempt)
         )
-    return dict(cards=cards, answers=keys, calls=stats, wins=int(y.sum()))
+    new = attach_updates(split, cards, keys)
+    return dict(cards=cards, answers=keys, calls=stats, wins=int(y.sum()), new=new)
 
 
 def main():
@@ -215,10 +321,15 @@ def main():
     assert [len(v["cards"]) for v in data.values()] == [365, 532]
     for k, (r, t) in zip(("maps", "extra"), EXAMPLES, strict=True):
         assert any(c["r"] == r and c["tick"] == t for c in data[k]["cards"])
+    for r, t, age in UPDATE_EXAMPLES:
+        (j,) = [i for i, c in enumerate(data["maps"]["cards"]) if (c["r"], c["tick"]) == (r, t)]
+        assert data["maps"]["answers"][j]["alarms"][65] == age
     areas = {m: footprint(m) for m in sorted(d["map"].unique())}
     template = Path(__file__).with_suffix(".html").read_text(encoding="utf-8")
     assert template.count("__RETAKE_DATA__") == 1
-    raw = json.dumps(dict(decks=data, areas=areas), separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
+    raw = json.dumps(dict(decks=data, areas=areas, ages=AGES), separators=(",", ":"), allow_nan=False).replace(
+        "<", r"\u003c"
+    )
     dst = OUT / "dueldesk_local" / "retake.html"
     dst.parent.mkdir(exist_ok=True)
     dst.write_text(template.replace("__RETAKE_DATA__", raw), encoding="utf-8")

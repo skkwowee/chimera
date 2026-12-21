@@ -874,7 +874,7 @@ Keep opponent locations and model odds in spectator commentary. In a player revi
 
 ### Replay a retake and check the call
 
-Run fusedesk16.py after the plant studies and open outputs/chimera16/dueldesk_local/retake.html offline. The desk covers 897 plants. Select a player, press **R** to reveal the timeline and **Space** to play or pause. The chapter buttons jump to kills and defuse attempts. Poses interpolate between samples on a schematic map. The desk keeps the original plant odds visible throughout. The later estimates below come from a separate study.
+Run fusedesk16.py after the plant studies and open outputs/chimera16/dueldesk_local/retake.html offline. The desk covers 897 plants. Select a player, press **R** to reveal the timeline and **Space** to play or pause. The chapter buttons jump to kills and defuse attempts. Poses interpolate between samples on a schematic map. The original plant odds stay visible. The update strip adds the latest available estimate as playback passes each observation. Choose **New calls** or **New misses** to find forecasts that crossed the threshold before the first defuse attempt. Jump to the call and rewind to compare the two rosters.
 
 At the [first update reaching 65%](development/fusealarm.csv) before a defuse attempt in rounds originally below 65%, the model made 35 calls in 305 eligible held-map rounds. CT won 28, with seven false alarms. The mean prediction was 79% versus 80% observed. Median lead to the first defuse flag among correct calls was 6.54 seconds. In additional series there were 50 hits and 13 misses in 455 eligible rounds, with 9.09 seconds of median lead. The roster had already changed in 30 of 35 and 59 of 63 calls respectively.
 
@@ -882,3 +882,9 @@ At the [first update reaching 65%](development/fusealarm.csv) before a defuse at
 - **Vitality–MOUZ, Nuke round 12.** Find plant tick 100751. At +15 seconds the same one-against-two situation raised CT odds from 19% to 73%. No CT started defusing and T won. Review the approaches from each defender's view. When one turned toward the bomb, could the other still cover the route?
 
 Keep these odds in spectator review. For a player, start with their own view, teammates' positions and the time remaining. Check the replay before attributing a turn to a specific sound.
+
+### Recognizing a possible save
+
+In **PARIVISION–MOUZ, Dust2 round 18**, find plant tick 157136 and advance ten seconds. Both remaining defenders had moved over 200 units farther from the planted position with no HP change. CTs fired again, neither started defusing, and both survived. The next round began with both above 2,000 in equipment value.
+
+An accurate spectator line at the ten-second mark is “Both defenders have pulled away from the site. Watch whether they protect their guns or turn back.” Hold off on declaring a save until their later movements confirm it. In a team review, check the remaining time, kits, available cover and the route back from each defender's viewpoint. A possible save can still involve another fight.
