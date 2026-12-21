@@ -1410,3 +1410,14 @@ Across all calls, 239 of 305 became plants. In 34 misses T still won without pla
 
 * **Inferno, PARIVISION vs Vitality, round 17 at 30s.** As T5 you have T2 and T3 within 300 units. The estimate of an unanswered hit was 54%. You took damage 1.20 seconds later and T2 answered after another 0.55 seconds. You still died and CT won. Separate the return shot from whether the carrier survived.
 * **Mirage, Falcons vs Vitality, round 6 at 90s.** T4 was 160 units away. The model put unanswered damage at 63%. There was no unique first hit within three seconds. T planted at +11.42 seconds and CT won.
+
+### Who can answer a hit on you?
+
+[Open the player drill](../../outputs/chimera16/dueldesk_local/isle.html). Scrub the last two seconds before a warning. Check the gap to your closest teammate and review whether either of you could cover the other's angle. The bars measure straight distance in 3D. Use the demo to check intervening walls. The review hides opposing positions.
+
+[Across 8,770 hits with a living ally](development/isleview.csv), an ally damaged the shooter within one second on 598 of 2,890 hits with an ally within 300 units, versus 153 of 3,710 beyond 600. Similar differences remained with exactly three alive. Spacing helps predict a reply. These observations cannot show that moving closer would have improved survival.
+
+[The wide-radius sound list](development/isledeck.csv) takes the first warning above or equal to 20% per player and round. Anonymous demo sound estimates do not establish hearing or identify gunshots. Of 18,053 player-rounds, 2,408 had a qualifying cue and 868 triggered a warning. Mean predicted risk was 32.1%. There were 264 unanswered hits (30.4%), 604 misses and only 103 hits with at least a second of warning. Median lead was 0.68 seconds. Use this for replay review.
+
+* **Dust2, MOUZ vs Vitality, round 11 at 85s.** As CT5, your one remaining teammate closed from 1,342 to 1,058 units. The 64% warning preceded a hit by 1.31 seconds. No ally answered within a second. You died and T won.
+* **Mirage, Falcons vs Spirit, round 6 at 15s.** As CT3, you turned 23° with two allies within 500 units. The 49% warning missed. You took damage after 0.23 seconds, an ally answered 0.83 seconds later and CT won.

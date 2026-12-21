@@ -1609,3 +1609,28 @@ Modeling competing fights helped predict the two-kill sequence (.542143 to .5369
 [Across 3,065 injuries within 850 route units of a site](development/havenbomb.csv), adding escort geometry reduced Brier for a teammate landing the first hit against a selected defender from .12237 to .10982. Rotating escort headings gave .11342. Modeling five-second survival of the player holding the bomb improved the 15-second plant forecast .18547 to .18277. Detailed escort features gave .18494. Position explained who might hit first more clearly than whether the team would plant.
 
 After grove, run havengun16.py, havengrid16.py and havennet16.py. Then run havenvalue16.py before havenscore16.py and havenaux16.py. Run havenearly16.py and havenbomb16.py separately. Run havenview16.py before havendeck16.py. Local caches and replay pages stay out of version control.
+
+### Which fight matters before the first shot?
+
+At [24,968 regular preplant pauses](development/islegrid.csv) the ten-player network scored 901,430 living shooter–target pairs. The next five seconds included 6,375 unique opening firearm kills, 619 immediate trades of the new killer within two seconds and 1,058 follow-ups by the same side. These are overlapping forecasts. The opening kill means the first after the pause. Eleven tied opening ticks count as no unique opener.
+
+The [strongest exploratory round prediction](development/islemix.csv) kept the previous estimate of whether a fight would produce a kill. Conditional on a kill, it used the GPU network's distribution over shooter and victim at step 200 of the longer schedule. It retained the previous continuation values for the possible second victims and other deaths. Give that tactical forecast more weight as the bomb approaches a site or as a fight becomes probable. The model adds up to 75% of the log-odds difference between the tactical and direct estimates to the longer-horizon forecast.
+
+| Development refit | Prior site rule | Combined forecast | Brier gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Strict | .167775 | .167583 | .000192 [−.000024, .000409] |
+| Held maps | .170599 | .170348 | .000250 [−.000028, .000566] |
+| Held teams | .169154 | .168959 | .000195 [−.000103, .000534] |
+| Extra demos | .165484 | .165153 | .000330 [.000031, .000652] |
+
+The [continuous weighting alone](development/isleearly.csv) scored .167665. Removing progress changed its score by only .000002. A coefficient fitted on smaller proxy models using three inner series splits scored .167689. Flexible calibration with several interacting weights scored .168439. Each series, round within series and pause within round has equal weight at its level. The splits overlap and the displayed combination was selected after multiple comparisons. Intervals resample series holding forecasts fixed. Validation and independent confirmation stayed closed.
+
+#### Where the model struggles
+
+[Predicting the next shooter, victim and time](development/islescore.csv) at regular pauses was harder for the transferred network than for the prior timing model. It scored .339907 versus .334398. Reversing movement increased the network's loss to .341991. Reassigning cues among living teammates gave .340585. Removing the cue block gave .340514. The original timing model remained competitive even after increasing training to 900 steps (.335934). Keeping the original event rates and direction in each time window and substituting only the new pair ranking gave .334236. These scores weight pauses equally.
+
+Preventing a reply after elimination of the last opponent improved the seven-outcome sequence score from .334368 to .331975. The previous sequence model still scored .319743. [Round Brier](development/islevalue.csv) was .169738 for direct state, .169214 for the explicit sequence and .168960 using the new first kill with previous continuation values. Equalizing shooter odds worsened the latter to .169598. Reversing them gave .171108. The event forecasts are associations that cannot determine how a different action would change a round.
+
+At [9,383 carrier-present injury pauses](development/islebomb.csv), the two-second model of individual deaths, escort fire and planting scored .156104 for the round versus .156089 for casualty counts and .155985 for the previous benchmark. Adding the plant branch hurt on 479 near-site carrier injuries. Keep these detailed forecasts for review.
+
+After haven, run islegrid16.py, islenet16.py, islevalue16.py and islescore16.py. Run isleearly16.py and islestretch16.py before islemix16.py. Run islebomb16.py separately and isleview16.py before isledeck16.py. Keep local inputs, predictions and review pages private.
