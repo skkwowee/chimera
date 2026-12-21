@@ -291,3 +291,27 @@ All 16 core series improved on held maps. The gain of .04126 has a paired series
 [Round probabilities](development/gapfreshvalue.csv) average training-fold estimates for each of the four reply roles on each side and no reply over predicted outcomes. Against [direct round estimates using updated status](development/gapfreshwin.csv), gains were .000425 on teams, .000427 on maps and .000280 on additional series. On held maps the resulting binary Brier was .131015. Keeping the scenario estimates fixed and changing only from earlier to refreshed forecasts gained .000178 (−.000053 to .000437). All three intervals for this last comparison include zero. The short-term improvement has yet to establish a round-win benefit from updated geometry. No promotion.
 
 After the existing sequence studies run gaplive16.py, gaplivecam16.py, gaplivewin16.py, gaplivecache16.py, gapliveview16.py, gapfresh16.py, gapfreshdelay16.py, gapfreshcam16.py, gapfreshwin16.py and gapfreshvalue16.py. Demo traces and per-event predictions stay local. Development comparisons reuse outcomes and weight windows equally.
+
+### Which team risks losing the next player?
+
+At the same end-of-kill clock, give every surviving shooter–victim pair its own score. The model normalizes those scores together with one option for no qualifying reply. Sum probabilities by shooter for camera selection, by role for the five-way comparison, or by victim to estimate the roster after the next fight. All probabilities come from held development predictions.
+
+[Projecting motion](development/gapcorner.csv) uses the preceding quarter-second of velocity. Stop when a chest or eye segment hits a static obstruction. Test a moving observer, moving target or both at 0.25, 0.5 and 1 second. Among blocked pairs with an opening only in the forward projection, 125 of 581 were the next pair to fight to a kill. Reversing that condition gives 17 of 280. In additional series the counts were 165/930 and 37/443. This comparison is descriptive. The simulation ignores legal foot placement, turns and future utility.
+
+[Held-map five-way Brier](development/gapcornerfit.csv) fell from .36714 for the previous pooled model to .36486 for the pair model with current wall rays. Projecting movement reached .35483, reversed motion .36441 and assigning teammate velocities .36154. Adding lateral options, estimated sight, utility and sound cues reached **.34519**, a gain of .02195 over the pooled model (95% series interval .01133 to .03302). Additional series improved from .36447 to .33263. [Cue refits](development/gapcornercue.csv) attribute most of the gain beyond projections to visual and utility features. Removing step range cost .00115 on maps and .00083 on additional series, with the latter interval crossing zero. Rotating listeners cost .00101 and .00186 respectively. Gunfire counts added little. Proximity, motion and step range are correlated. Demo events cannot establish hearing.
+
+For [round odds](development/gapcornerval.csv), fit the training outcome using the roster after removing the observed next casualty or leaving it unchanged. At prediction time, average over all hypothetical casualties and no reply. Keep everyone else's health, armor and equipment fixed. The [compact version](development/gapcornercheck.csv) uses this roster, phase, time and the opening side. The matched direct model uses the current roster. Each sampled opening gets one vote.
+
+| Development split | Direct round Brier | Average over scenarios | Gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Teams | .129011 | .127478 | .001533 [.000544, .002518] |
+| Teams and map | .130495 | .129067 | .001427 [.000485, .002443] |
+| Additional series | .122717 | .121591 | .001127 [.000017, .002213] |
+
+Giving both sides equal casualty probability while preserving the overall reply rate cost .00176 on held maps. The fuller model gained just .000089 over its current-wall counterpart, and distributing victim probability uniformly within side was competitive. The clearest evidence concerns which side may lose a player. Exact identity and the incremental effect of corner projection on round odds remain uncertain.
+
+[Weighting matters](development/gapcorneraudit.csv). In the 375 held-map cases with equal surviving numbers the compact gain was .00893, falling to .00294 with an interval spanning zero in 516 additional cases. [Refitting with equal round weights](development/gapcornerweight.csv) gave .00087 on maps (−.00013 to .00180). Training and scoring only the first qualifying sampled kill per round gave −.00120. A general improvement at the first kill is unproven. These are exploratory comparisons on reused development series. Keep the existing model.
+
+[Multiple firing lines](development/gapfreshcross.csv) often marked vulnerable players but worsened held-map role Brier by .00980 when adding the full crossfire features. [Three time bins](development/gapfreshhazard.csv) split each role's mass into 1–31, 32–63 and 64–128 ticks. Shared hazards with geometry interactions improved timed Brier by .00437 on maps versus a direct 13-class fit with matching role totals. The five-way score is unchanged by construction.
+
+After the event-time studies run gapcorner16.py, gapcornerfit16.py, gapcornercue16.py, gapcornerval16.py, gapcornercheck16.py, gapcorneraudit16.py and gapcornerweight16.py. The separate studies are gapfreshcross16.py, gapfreshhazard16.py and gaplatecam16.py. All per-event files stay local.
