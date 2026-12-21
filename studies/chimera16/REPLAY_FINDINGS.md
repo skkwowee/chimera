@@ -2628,3 +2628,38 @@ In [friendly information only](development/kauriview.csv), personal step estimat
 The [winner audit](development/kaurivalue.csv) reproduced Sumac Average .152308 vs .180025 for a direct roster model. Rebuilding the last adjustments and erasing later history found no timing leak in those channels. The post-Credit gain of .018763 is vulnerable to repeated selection. A deliberately intensive search over synthetic histories with randomized series residual signs produced a median apparent .018854 gain on reused data and failed on excluded signs. This is a stress test, with no estimate of the actual bias. Keep Sumac exploratory.
 
 Run kauribank16 after Iroko and Reticleraw, kaurinet16 with three seeds, then kauriscore16 after Jarrah Value and kaurideck16. Run kauricue16, kauriview16 and kaurivalue16 independently. Strict excludes both teams, event and map. Map-only may share series. Intervals resample series at fixed predictions. Both reserves stayed closed.
+
+## Laurel · Who fires next before the first hit?
+
+**Modeling each of the ten players’ firing times helped forecast the next shooter. Most of the gain over elapsed time survived without the two previous shot intervals.** The difference matters for understanding Kauri’s result. Weapon family and readiness already tell us when another shot is likely. We still have little evidence that finer timing improves winner prediction.
+
+### Ten clocks at one pause
+
+Start from the same 24,968 regular preplant pauses. The [primary comparison](development/laurelscore.csv) covers 3,420 active pauses with gunfire from a living player but no opposing gun damage in the last second. Over the next eight ticks, or 125 ms, 1,187 had a unique first shooter, 36 a tie and 2,197 silence. Score the ten possible shooters, tie and silence together using summed Brier. Short rounds stay in the sample.
+
+A [training-only table](laurelbank16.py) estimates a distribution over the next eight ticks and no shot for each player. At every level it removes the queried series, including from training features. Age groups by ticks since last shot. Family adds weapon group, Timer adds estimated cooldown, Period adds the latest firing interval and Sequence adds the preceding interval. The same neural design uses movement, aim, listener proxies, nearby threats and weapon state to update each actor’s chance of firing. The shorter clock variants retain continuous weapon-state controls. The clocks compete by multiplying the probability of firing at a tick by the probability that all other players fire later. This assumes independent firing times given context. Average the three seeds after this calculation.
+
+| Strict active comparison | Order Brier | Gain for Sequence and 95% series interval |
+| --- | ---: | ---: |
+| Parallel 12-class head | .323248 | .034399 [.023744, .045009] |
+| Sequence without neural updates | .312140 | .023290 [.016705, .029327] |
+| Age | .300995 | .012145 [.007221, .016988] |
+| Timer, primary | .290269 | .001420 [−.001544, .004248] |
+| Period | .287365 | −.001485 [−.002719, −.000239] |
+| Sequence | .288850 | — |
+
+The planned gain over Timer remained uncertain excluding teams and event (.001488) and excluding map alone (.002006). The secondary subset of 1,280 active pauses with all ten alive and no opposing gun damage since freeze was more promising. Gains were .006228 [.000612, .012302] strict, .005428 excluding teams and event, and .006920 excluding map. These refits reuse the same development examples. The strict round-win gain there was only .000007 [−.000002, .000017].
+
+- Including ties and silence, Sequence classified 80.8% of active pauses correctly versus 78.0% for the parallel output. When forced to nominate one player, it matched 1,001 of 1,187 unique firings. The parallel output matched 1,019. Prioritize the full forecast for estimating uncertainty, and keep the parallel ranking as a comparator.
+- Rotating clocks to teammates hurt badly (.451693). Rotating just the estimated listener cues scored .288362 and removing those cues scored .289127. Dropping explicit potential sight markers scored .295195. The movement ablation scored .287376 and retains short weapon and aim history. The order head uses individual features and competition between all actors. The separate team-message ablation changes the tactical heads only.
+- Weighting short damage by the chance of a discharge still leaves considerable uncertainty. On active pauses Sequence vs Timer gave .024341 vs .024304 for opening gun damage within eight ticks, .023456 vs .023459 for trades by three seconds and .179911 vs .179911 for T victory. On all pauses the established Kauri Direct model remained slightly better for first-kill pairs and victory. Round probabilities use the same Jarrah Simple prices for first casualty, trade and survival.
+
+### Testing the timing signal elsewhere
+
+In [1,847 exchanges before mutual damage](development/laurelcue.csv), both players had fired recently and both headings were within 20 degrees. First damage direction within half a second scored .451634 with both prior intervals versus .452700 with elapsed time, an uncertain gain of .001066 [−.000665, .002831]. For only the next eight ticks it improved from .371221 to .369175. Fitting the clock to all discharges in training demos improved eight-tick order from .501891 to .448426. Kill conversion and round prediction did not reliably improve. The winner score in this table sums both side errors.
+
+In [friendly-only tests](development/laurelview.csv) at 1,554 active 5v5 side pauses, adding movement and firing dynamics changed Brier from .081969 to .081572 for having more players alive at both three and five seconds. An earlier window did slightly better. Updating half a second later, repeated injuries helped identify imminent losses. That advantage disappeared with a full second of required warning.
+
+A [separate history test](development/laurelvalue.csv) learned previous-round first-hit and damage advantages after adjusting for equipment inside each training fold. T-win Brier was .182649 vs .182522 without those terms. Given the pair would fight, matching the correct players beat rotated histories by .000352 [.000112, .000606]. The gain over gear alone was uncertain. The larger development gains from extensively selected histories remain unconfirmed.
+
+Run laurelbank16 after Iroko and Reticleraw, then laurelnet16, laurelscore16 after Jarrah Value, and laureldeck16. Run laurelview16 and laurelvalue16 separately. Prime laurelcue16 with arguments 0, 1, 2 and weapons in separate calls before the default run. Strict excludes both teams, event and map. Map-only can share series. Intervals hold predictions fixed. Neither reserve was opened.

@@ -1998,3 +1998,22 @@ Each [list](development/kaurideck.csv) takes the first qualifying pause in each 
 - MOUZ–Spirit, Dust2 round 2 at 75 s. T4 hit CT4, CT3 killed T1 and T2 traded CT3, all in .67 s. Follow the second duel when watching the replay.
 
 For a friendly-only exercise, review who could cover the next exchange after a possible footstep. Of 413 first involvement alerts at 10%, 53 named a participant with the required lead. Of these, 35 dealt the first damage and 18 received it. Just 14 calls identified an opener whose team held the player-count advantage at both later checkpoints. Use the cue to review spacing without assuming who heard it or where an opponent was.
+
+## Laurel · Read the next eight ticks
+
+[Open the spectator firing replay](../../outputs/chimera16/dueldesk_local/laurel.html). Each player’s row shows their last three shot times and eight bars for the next 125 ms. The tallest bar is their likeliest firing tick inside the window. Compare it with the chance that they fire before everyone else. Scrub back to inspect aim and spacing. The rings indicate the leading forecast for the opening exchange over three seconds. This is an offline view of both sides, including unseen opponents.
+
+Each [list](development/laureldeck.csv) takes its first call per round from 1,497 eligible rounds. Overlapping lists have different deadlines. Median lead is measured to each target on hits.
+
+| Call | Hits / calls | Misses | Forecast / observed | Median lead |
+| --- | ---: | ---: | ---: | ---: |
+| Unique shooter by tick 8 ≥60% | 539 / 729 | 190 | 78.8% / 73.9% | .047 s |
+| Opening gun damage by tick 8 ≥15% | 100 / 297 | 197 | 40.7% / 33.7% | .047 s |
+| Opening pair by three seconds ≥35% | 204 / 410 | 206 | 54.3% / 49.8% | .25 s |
+| First exchange after one second and by three ≥25% | 196 / 536 | 340 | 34.9% / 36.6% | 1.73 s |
+
+- NAVI–Spirit, Dust2 round 26 at 35 s. T2 fired and hit CT2 on the next tick. CT2 fired four ticks later. T2 finished CT2 at +.33 s and T won.
+- Astralis–FUT, Mirage round 11 at 75 s. A 98.0% forecast for CT2 firing first missed. Nobody shot within the eight ticks. Watch this alongside a correctly predicted burst.
+- Aurora–PARIVISION, Dust2 round 3 at 60 s. T4 fired on the next tick. The forecast gave 79.2% to immediate damage, yet the first damage came from CT4 at +1.36 s. T4 then killed CT4. Shot timing, damage direction and duel outcome can diverge.
+
+The short clocks are useful for slow-motion analysis. At normal speed, 47 ms leaves little room for commentary. For player review, use friendly damage reports to revisit whether another teammate could cover a withdrawal. The injury history mostly identifies danger already unfolding. It cannot establish that the player heard a cue or that moving would have changed the outcome.
