@@ -1,0 +1,3 @@
+split,demos,living_drops,same_tick_pickup,candidate,preplant,prior_carrier,dropped,carrier_alive,active,unique,early_candidates,eligible,rounds,outside_anchor,same_as_gap_clock,missing_survivor_pose,simultaneous_deaths,early,early_missing_pose,same_holder,different_holder,one_tick_recovery,pickups,pickup_inventory,already_held_before_pickup,within_half,within_two,within_five,median_pickup_ticks,median_pickup_separation,p90_pickup_separation,end_in_two
+scored,35,787,0,787,787,787,787,787,787,787,22,787,511,399,0,0,0,22,0,120,650,0,770,770,0,261,353,451,166.0,176.09567,356.50742,0
+extra,48,1036,0,1036,1036,1036,1036,1036,1036,1036,19,1036,649,505,0,0,0,19,0,132,896,0,1028,1028,0,366,520,632,120.0,165.05649,351.62555,0

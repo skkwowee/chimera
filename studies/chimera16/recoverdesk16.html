@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Recovery desk · Chimera 16</title>
+<style>
+:root{color-scheme:dark;--bg:#091319;--panel:#101f29;--elev:#192f3d;--line:#2a414e;--ink:#f0f6fa;--muted:#a6bac6;--mint:#9decd8;--t:#ffbd75;--ct:#85caff;--pink:#f1acf0;--danger:#ffaa99;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);font:15px/1.43 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:21px 28px 36px}
+header,nav,.row,.group,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.group,.legend{justify-content:flex-start;gap:7px}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.7rem,3.2vw,2.25rem);font-weight:690;letter-spacing:-.048em;line-height:1.15}
+h2{font-size:1.12rem;letter-spacing:-.027em;font-weight:640}
+p,small,footer{color:var(--muted)}
+.tag,.mini,label,.legend{font:600 11.5px/1.35 var(--mono);letter-spacing:.065em;text-transform:uppercase;color:var(--muted)}
+.tag{color:var(--mint);display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.tag::before{content:'';display:inline-block;width:8px;height:8px;background:var(--mint);transform:rotate(45deg);margin-left:2px}
+button,select,input{font:inherit;line-height:1.3;color:var(--ink);background:#172a36;border:1px solid #3b5668;min-height:39px;cursor:pointer;border-radius:7px;padding:7px 11px;max-width:100%}
+#search{display:flex;align-items:center;gap:6px}
+#tick{width:123px;background:#101f29;cursor:text}
+#tick::placeholder{color:var(--muted)}
+#searchnote{color:var(--mint);font-size:.87rem;margin:-1px 0 13px}
+input:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button:hover,select:hover{border-color:var(--mint)}
+button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button[aria-pressed=true]{border-color:var(--mint);background:#183a39;color:var(--mint)}
+button:disabled{cursor:default;opacity:.5}
+.compact button,.compact select{min-height:33px;padding:6px 10px;font-size:.86rem}
+#featured small{width:100%;text-align:right}
+#featured{justify-content:end;gap:7px}
+nav{padding:14px 0}
+#jump{min-width:112px}
+#prev,#next{font-size:1.2rem;width:41px;line-height:1;padding:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(355px,1fr);gap:14px;align-items:start}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 18px;min-width:0}
+#title{font-size:1.27rem;letter-spacing:-.025em}
+#event{font-size:.86rem;margin-top:3px}
+#score{border-radius:5px;background:var(--elev);padding:6px 11px;font:600 13px var(--mono)}
+.t{color:var(--t)}.ct{color:var(--ct)}.mint{color:var(--mint)}.pink{color:var(--pink)}
+#match{margin-bottom:13px}
+#chart{display:block;width:100%;height:clamp(315px,33vw,389px);background:#09161f;border-radius:9px;border:1px solid var(--line);margin:9px 0}
+#chart g[data-slot]{cursor:pointer}
+.legend{letter-spacing:0;text-transform:none;gap:6px 15px;font:500 .81rem/1.35 system-ui,sans-serif}
+.legend i{font:700 15px/1 var(--mono)}
+#limits{font-size:.82rem}
+#players{gap:5px;margin-top:13px}
+#players button{min-width:43px;font:600 13px/1.3 var(--mono);padding:6px 9px;flex:1}
+#players button[aria-pressed=true]{color:var(--mint)}
+#focus{font-size:.88rem;margin:10px 0 0;min-height:2.85em}
+#focus b{font-weight:600}
+#forecast{display:flex;flex-direction:column;gap:13px}
+#chance{font-size:clamp(2.6rem,5vw,3.8rem);line-height:1;font-weight:670;letter-spacing:-.06em;color:var(--mint)}
+#pick{color:var(--t);font:600 1.55rem/1.25 var(--mono);display:block}
+#forecastTop{gap:7px;align-items:end}
+#forecastTop>div:last-child{text-align:right}
+#move{font-size:.9rem;line-height:1.45}
+#compare{display:grid;grid-template-columns:124px minmax(25px,1fr) 51px;gap:7px 8px;align-items:center;font:500 .84rem/1.3 system-ui,sans-serif}
+#compare b{text-align:right;font:500 .84rem var(--mono)}
+.track{background:#283d4a;border-radius:3px;height:8px;overflow:hidden}
+.track i{display:block;height:100%;width:var(--fill);background:var(--color,var(--mint));border-radius:3px}
+#names{display:grid;gap:4px}
+#names button{display:grid;grid-template-columns:35px minmax(35px,1fr) 60px 58px;gap:9px;align-items:center;width:100%;text-align:right;border:1px solid transparent;min-height:33px;padding:5px 9px;font-size:.84rem}
+#names button:hover,#names button[aria-pressed=true]{border-color:var(--mint)}
+#names button b{text-align:left;color:var(--t);font:600 14px var(--mono)}
+#names button span:last-child{color:var(--muted);font-size:.79rem}
+#names .track{height:6px}
+#roles{border-top:1px solid var(--line);padding-top:12px}
+#roles .row{margin-bottom:7px}
+#roles .mini{font-size:11px}
+#recipientNote{font-size:.81rem;margin-top:7px}
+#reveal{width:100%;background:var(--mint);color:#0d2c2c;font-weight:680;min-height:43px;border:1px solid var(--mint)}
+#reveal[aria-expanded=true]{background:#192e38;color:var(--mint)}
+kbd{padding:2px 6px;background:#102a2c26;margin-left:8px;border-radius:4px;font:600 .8rem var(--mono)}
+#answer{border:1px solid #704d72;background:#271e30;border-radius:9px;padding:13px}
+#answer h3{color:var(--pink);font-size:1.05rem}
+#answer p{font-size:.9rem;color:#e3d1e6;margin-top:6px}
+#answer b{color:#fff}
+#answer small{display:block;color:#d1b5da;margin-top:7px}
+#answer .ruler{margin:17px 2px 6px;height:6px;border-radius:5px;position:relative;background:linear-gradient(to right,#6facc0 0 var(--limit),#55405d var(--limit) 100%)}
+#answer .ruler:after{content:'';position:absolute;left:var(--limit);top:-4px;height:15px;width:2px;background:#b4daec}
+#answer .ruler i{position:absolute;left:var(--at);top:50%;transform:translate(-50%,-50%);background:var(--pink);border-radius:50%;width:13px;height:13px;border:2px solid #36213a;z-index:1}
+#answer .row{font:500 .78rem var(--mono);color:#dcbede}
+#answer .row span:first-child{color:#b4daec}
+#review{margin-top:14px}
+#review h2{font-size:1rem}
+#stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:13px;padding:12px 0;border-block:1px solid var(--line)}
+#stats span{display:block;font:500 .8rem system-ui,sans-serif;color:var(--muted);margin-bottom:3px}
+#stats strong{font-size:1.24rem;font-weight:620}
+#reviewNote,#method{font-size:.86rem;margin-top:11px}
+#method{margin:13px 2px 0;line-height:1.52}
+summary{cursor:pointer;color:var(--muted)}
+details p{margin-top:6px}
+#warning{margin-bottom:13px;padding:10px;background:#3b292c;border:1px solid #815257;border-radius:6px;color:#ffc4b4;font-size:.87rem}
+#mobile{display:none}
+@media(max-width:920px){
+main{padding:16px}
+.grid{grid-template-columns:minmax(0,1fr) minmax(321px,.88fr)}
+.box{padding:14px}
+#chart{height:342px}
+#forecast{gap:10px}
+#compare{grid-template-columns:111px minmax(22px,1fr) 51px}
+}
+@media(max-width:775px){
+main{max-width:660px;padding:14px 12px}
+.grid{grid-template-columns:minmax(0,1fr);gap:11px}
+header{gap:11px}
+#featured{justify-content:flex-start}
+#featured small{display:none}
+#chart{height:clamp(265px,76vw,366px)}
+#stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+#mobile{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;padding-top:10px;color:var(--mint);font-weight:620;font-size:.9rem}
+#quick{min-height:33px;padding:5px 9px;font-size:.84rem;color:var(--mint);background:#183a39;border-color:#559082}
+#quickResult{width:100%;color:var(--pink)}
+#score{padding:5px 8px}
+#forecast{gap:13px}
+#jump{flex:1;text-align:center}
+#pager{width:100%}
+#search{width:100%}
+#tick{flex:1}
+#prev,#next{width:55px}
+#scopebar{width:100%}
+#scopebar select{flex:1}
+#match{margin-bottom:9px}
+#players button{min-width:40px}
+#chartHead .mini{font-size:11px}
+}
+@media(max-width:400px){
+#stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+body{font-size:14px}
+.box{padding:12px}
+#title{font-size:1.1rem}
+#scopebar select{padding:8px 6px}
+#featured button{padding:6px 8px}
+#names button{grid-template-columns:30px minmax(20px,1fr) 54px 50px;gap:7px}
+.legend{gap:6px 10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="tag">Chimera 16 · Spectator review</div><h1>Recovery desk</h1></div>
+<div id="featured" class="group compact">
+<small class="mini">Featured drops</small>
+<button id="overpass">Overpass · R2</button><button id="mirage">Mirage · R8</button>
+</div>
+</header>
+<nav aria-label="Replay selection">
+<div class="group" id="scopebar">
+<select id="pool" aria-label="Development sample"><option value="maps">Held maps · 377</option><option value="extra">Extra series · 504</option></select>
+<select id="mode" aria-label="Event selection"><option value="all">All drops</option><option value="calls">First calls</option><option value="miss">Misses · revealed</option></select>
+<select id="limit" aria-label="First call threshold"><option value="25">Calls ≥25%</option><option value="40" selected>Calls ≥40%</option><option value="50">Calls ≥50%</option></select>
+</div>
+<form id="search" role="search"><input id="tick" type="search" inputmode="numeric" placeholder="Demo tick" aria-label="Find a tick in either sample" required pattern="[0-9]+" maxlength="10"><button type="submit">Find tick</button></form>
+<div class="group" id="pager"><button id="prev" aria-label="Previous event">←</button><select id="jump" aria-label="Event number"></select><button id="next" aria-label="Next event">→</button></div>
+</nav>
+<p id="searchnote" role="status" hidden></p>
+<div id="warning" hidden>Reviewing false alarms. Recorded results are open for every event in this selection.</div>
+<div class="grid">
+<section class="box" aria-labelledby="title">
+<div id="match">
+<div class="row"><h2 id="title"></h2><div id="score"></div></div>
+<p id="event"></p>
+<div id="mobile"><span id="brief"></span><button id="quick" aria-controls="answer">Reveal</button><span id="quickResult" hidden></span></div>
+</div>
+<div class="row compact" id="chartHead">
+<span class="mini" id="scene"></span>
+<div class="group"><button id="local" aria-pressed="true">Close-up</button><button id="wide" aria-pressed="false">All players</button></div>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" id="chart" role="group" aria-label="Schematic overhead positions with facing arrows and one second of movement"></svg>
+<div class="legend">
+<span class="t"><i>×</i> Last carrier pose</span>
+<span class="mint"><i>◇</i> Projected pickup</span>
+<span id="verified" class="pink" hidden><i>◎</i> Recorded pickup</span>
+</div>
+<div id="players" class="group compact" aria-label="Inspect a survivor"></div>
+<p id="focus"></p>
+<p id="limits">Arrows show facing direction. Trails cover one second. Walls and floors are omitted.</p>
+</section>
+<section class="box" id="forecast" aria-labelledby="question">
+<h2 id="question">Pickup within two seconds?</h2>
+<div class="row" id="forecastTop"><strong id="chance"></strong><div><span class="mini">Top recipient</span><b id="pick"></b></div></div>
+<div id="compare"></div>
+<p id="move"></p>
+<div id="roles">
+<div class="row"><span class="mini">Possible recipients</span><span class="mini">Chance · HP</span></div>
+<div id="names"></div>
+<p id="recipientNote"></p>
+</div>
+<button id="reveal" aria-expanded="false" aria-controls="answer">Reveal outcome <kbd>R</kbd></button>
+<div id="answer" role="status" aria-live="polite" hidden></div>
+</section>
+</div>
+<section class="box" id="review">
+<div class="row compact"><h2 id="auditTitle"></h2><div class="group"><button id="showcalls">Browse calls</button><button id="showmiss">Review misses</button></div></div>
+<div id="stats"></div>
+<p id="reviewNote"></p>
+</section>
+<footer id="method">
+<details><summary>How to read this replay</summary>
+<p>Forecasts use the frame at the carrier’s death. The orange cross marks the last live pose, one tick earlier. The projection uses the carrier’s last facing direction and an offset learned from training replays. It predicts a player’s pickup location. The demo does not track the dropped object here.</p>
+<p>Distances are in game units. When positions overlap, a line connects each offset label to its dot. The dotted line connects the selected survivor to the projection. Route estimates use a navigation mesh with a geometric fallback. A clear ray is a geometry check toward the last carrier pose, with a smoke approximation. It cannot tell what a player saw or heard.</p>
+<p>Recorded outcomes use the first later T pickup before a new drop, plant or round end. Ratings use development replays. The featured rounds are selected illustrations. Opponent information stays in spectator review.</p>
+</details>
+</footer>
+</main>
+<script>
+"use strict";
+const data=__RECOVERY_DATA__;
+
+const el=id=>document.getElementById(id);
+const slot=i=>i<5?"T"+(i+1):"CT"+(i-4);
+const pct=n=>(100*n).toFixed(1)+"%";
+const sec=t=>(t/64).toFixed(2)+"s";
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const exact=(c,r,t)=>c.r===r&&c.tick===t;
+const timely=a=>a.wait>0&&a.wait<=128;
+const press=(id,b)=>el(id).setAttribute("aria-pressed",b);
+const safe=s=>String(s).replace(/[&<>"]/g,k=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[k]));
+const bar=(p,color)=>'<div class="track" style="--fill:'+pct(p)+';--color:'+color+'"><i></i></div>';
+const T="#ffbd75",CT="#85caff",MINT="#9decd8",PINK="#f1acf0";
+let deck,list,at=0,card,selected,shown=false,closeView=true,answer=null;
+const ids=()=>card.players.map((v,i)=>v?i:-1).filter(i=>i>=0);
+const audit=()=>deck.calls[el("limit").value];
+const mode=()=>el("mode").value;
+function selectPool(r,t){
+  deck=data[el("pool").value];
+  const all=deck.cards.map((_,i)=>i);
+  list=mode()==="all"?all:audit().ids.slice();
+  if(mode()==="miss")list=list.filter(i=>!timely(deck.answers[i]));
+  at=Math.max(0,list.findIndex(i=>exact(deck.cards[i],r,t)));
+  el("jump").replaceChildren(...list.map((k,i)=>{
+    const c=deck.cards[k], opt=new Option((i+1)+" / "+list.length,i);
+    opt.title=c.map+" · Round "+c.round+" · Tick "+c.tick;
+    return opt;
+  }));
+  el("warning").hidden=mode()!=="miss";
+  el("limit").title="First call per round at "+el("limit").value+"% or higher";
+  updateStats();
+  render();
+}
+function feature(r,t){
+  el("pool").value="maps";el("mode").value="all";el("limit").value="40";
+  closeView=true;
+  selectPool(r,t);
+}
+function updateStats(){
+  const a=audit(), count=a.ids.length, cutoff=el("limit").value;
+  const name=el("pool").value==="maps"?"Held maps":"Extra series";
+  el("auditTitle").textContent=name+" · First call per round at "+cutoff+"% or higher";
+  el("stats").innerHTML=[
+    ["Picked up in 2s",a.hits+" / "+count],
+    ["False alarms",count-a.hits],
+    ["Right player in 2s",a.named+" / "+count],
+    ["Median lead on hits",a.median.toFixed(2)+"s"],
+    ["Hits over 0.5s",a.timely+" / "+a.hits],
+  ].map(([title,value])=>`<div><span>${title}</span><strong>${value}</strong></div>`).join("");
+  el("reviewNote").textContent=`Mean forecast ${pct(a.forecast)}. Observed pickup rate ${pct(a.hits/count)}. These calls caught ${pct(a.coverage)} of rounds with a quick pickup. Across all ${deck.cards.length} drops in this sample, ${deck.hits} were recovered in two seconds. Use slow motion for the shortest gaps.`;
+  press("showcalls",mode()==="calls");press("showmiss",mode()==="miss");
+}
+function switchMode(name){
+  el("mode").value=name;
+  selectPool();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+function navigate(step){
+  at=(at+list.length+step)%list.length;
+  render();
+}
+function render(){
+  el("searchnote").hidden=true;
+  card=deck.cards[list[at]];
+  if(Number(el("tick").value)!==card.tick)el("tick").value="";
+  selected=card.best;shown=false;answer=null;
+  el("jump").value=at;
+  el("jump").title=card.map+" · Round "+card.round+" · Tick "+card.tick;
+  const slots=ids(),ts=slots.filter(k=>k<5).sort((i,j)=>card.scores[j]-card.scores[i]);
+  el("title").textContent=card.match+" · "+card.map;
+  el("event").textContent=`Round ${card.round} · ${card.clock.toFixed(2)}s elapsed · Tick ${card.tick} · ${card.event}`;
+  el("score").innerHTML=`<span class="t">${ts.length} T</span> · <span class="ct">${slots.length-ts.length} CT</span>`;
+  el("scene").textContent=slot(card.who)+" drops C4";
+  press("overpass",exact(card,10441,13102));press("mirage",exact(card,4981,62876));
+  el("chance").textContent=pct(card.p);
+  el("pick").textContent=slot(card.best);
+  el("brief").textContent=`${pct(card.p)} in 2s · ${slot(card.best)} most likely`;
+  el("compare").innerHTML=[["Last position",card.base,"#92a7b9"],["Facing projection",card.p,MINT]]
+    .map(([name,p,color])=>`<span>${name}</span>${bar(p,color)}<b>${pct(p)}</b>`).join("");
+  const change=100*(card.p-card.base);
+  el("move").innerHTML=`From ${slot(card.who)}’s last pose, the estimate moves <b class="mint">${Math.round(dist(card.origin,card.projected))} units</b> along the facing direction. The forecast changes by ${change>=0?"+":"−"}${Math.abs(change).toFixed(1)} percentage points.`;
+  el("players").innerHTML=slots.map(k=>`<button class="${k<5?"t":"ct"}" data-select="${k}" aria-pressed="false">${slot(k)}</button>`).join("");
+  el("names").innerHTML=ts.map(k=>`<button data-select="${k}" aria-pressed="false"><b>${slot(k)}</b>${bar(card.scores[k],T)}<span>${pct(card.scores[k])}</span><span>${card.players[k].hp} HP</span></button>`).join("");
+  el("recipientNote").textContent=`These chances add up to the two-second forecast. If the pickup happens in time, ${slot(card.best)} has a ${pct(card.scores[card.best]/card.p)} chance of being the recipient.`;
+  document.querySelectorAll("[data-select]").forEach(b=>b.onclick=()=>focusPlayer(Number(b.dataset.select)));
+  reveal(mode()==="miss");
+  try{history.replaceState(null,"","#"+card.r+"-"+card.tick)}catch{}
+}
+function focusPlayer(k){
+  selected=k;
+  const p=card.players[k];
+  document.querySelectorAll("[data-select]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.select)===k));
+  const dz=Math.round(p.xyz[2]-card.origin[2]);
+  const sight=!p.wall?"Static ray blocked":p.smoke?"Smoke on ray":"Open ray";
+  const color=k<5?"t":"ct";
+  el("focus").innerHTML=`<b class="${color}">${slot(k)} · ${p.hp} HP</b> · ${Math.round(dist(p.xyz,card.projected))} XY units to projection · ΔZ ${dz>0?"+":""}${dz}<br>${sight} to last carrier pose · ${p.line} direct / ${p.route} by route`;
+  draw();
+}
+function reveal(show){
+  shown=show;
+  const zone=el("answer");
+  zone.hidden=!shown;
+  zone.replaceChildren();
+  answer=shown?deck.answers[list[at]]:null;
+  el("verified").hidden=!shown||!answer.location;
+  el("reveal").innerHTML=(shown?"Hide outcome":"Reveal outcome")+" <kbd>R</kbd>";
+  el("reveal").hidden=mode()==="miss";
+  el("quick").hidden=mode()==="miss";
+  el("quick").textContent=shown?"Hide":"Reveal";
+  el("quick").setAttribute("aria-expanded",shown);
+  el("quickResult").hidden=!shown;
+  el("quickResult").textContent="";
+  el("reveal").setAttribute("aria-expanded",shown);
+  if(shown){
+    const a=answer;
+    const yes=timely(a);
+    const called=audit().ids.includes(list[at]);
+    const heading=yes?"Recovered in time":called?"False alarm":"No pickup in two seconds";
+    const name=a.picker>=0?slot(a.picker):"";
+    el("quickResult").textContent=(a.location?name+" +"+sec(a.wait):"No pickup")+" · "+a.winner+" win";
+    const result=a.location?`<b>${name} recovered at +${sec(a.wait)}.</b> ${yes?(a.picker===card.best?"The forecast also named the right player.":slot(card.best)+" was the first choice."):"The pickup fell outside the forecast window."}`:"No later pickup was recorded before another drop, a plant or round end.";
+    const err=a.location?`The pickup was ${Math.round(dist(a.location,card.projected))} XY units from the projection.`:"";
+    const limit=Math.max(160,a.wait*1.08);
+    const marker=a.location?`<i style="--at:${pct(a.wait/limit)}"></i>`:"";
+    zone.innerHTML=`<h3>${heading} · ${a.winner} win</h3><p>${result}</p><div class="ruler" style="--limit:${pct(128/limit)}">${marker}</div><div class="row"><span>2s window</span><span>${a.location?name+" +"+sec(a.wait):"No pickup"}</span></div><small>${err} ${called?"First qualifying call at this threshold.":"Outside the first-call sample."}</small>`;
+  }
+  focusPlayer(selected);
+}
+function draw(){
+  if(!card)return;
+  const svg=el("chart"),W=svg.clientWidth,H=svg.clientHeight;
+  if(!W||!H)return;
+  press("local",closeView);press("wide",!closeView);
+  const now=ids(),players=card.players;
+  const anchors=[card.origin,card.projected,players[selected].xyz];
+  if(answer&&answer.location)anchors.push(answer.location);
+  if(!closeView)for(const k of now)anchors.push(players[k].xyz,...players[k].path);
+  const min=k=>Math.min(...anchors.map(p=>p[k])),max=k=>Math.max(...anchors.map(p=>p[k]));
+  const cx=(min(0)+max(0))/2,cy=(min(1)+max(1))/2;
+  const scale=Math.min((W-86)/Math.max(440,max(0)-min(0)),(H-92)/Math.max(330,max(1)-min(1)));
+  const project=p=>[(p[0]-cx)*scale+W/2,H/2-(p[1]-cy)*scale];
+  const on=([x,y])=>x>=18&&x<=W-18&&y>=30&&y<=H-29;
+  const visible=now.filter(k=>on(project(players[k].xyz)));
+  const grid=[10,20,25,50,100,200,250,500,1000,2000,4000].find(x=>x*scale>=33)||4000;
+  const line=(a,b,color,width=1,extra="")=>`<path d="M${a[0]},${a[1]} L${b[0]},${b[1]}" stroke="${color}" stroke-width="${width}" fill="none" ${extra}/>`;
+  const ring=(a,r,color,width=1.6,fill="none")=>`<circle cx="${a[0]}" cy="${a[1]}" r="${r}" stroke="${color}" stroke-width="${width}" fill="${fill}"/>`;
+  const text=(x,y,s,color="#a6bac6",size=11,align="start")=>`<text x="${x}" y="${y}" fill="${color}" text-anchor="${align}" font-family="ui-monospace,monospace" font-weight="600" font-size="${size}">${safe(s)}</text>`;
+  const yaw=(p,angle,color,r=11)=>`<g transform="translate(${p[0]} ${p[1]}) rotate(${-angle})"><path fill="${color}" d="M${r+9},0 L${r+1},-4 V4 Z"/></g>`;
+  const trail=(history,p,color)=>`<polyline points="${[...history,p].map(x=>project(x).join(",")).join(" ")}" stroke="${color}" fill="none" stroke-linecap="round" stroke-width="2.3" stroke-opacity=".5"/>`;
+  const origin=project(card.origin),estimate=project(card.projected);
+  const actual=answer&&answer.location?project(answer.location):null;
+  let s="";
+  const originGrid=project([0,0]),spacing=grid*scale;
+  for(let x=originGrid[0]%spacing;x<W;x+=spacing)s+=line([x,0],[x,H],"#19303d");
+  for(let y=originGrid[1]%spacing;y<H;y+=spacing)s+=line([0,y],[W,y],"#19303d");
+  s+=text(12,18,closeView?`${visible.length} / ${now.length} survivors in view`:"All survivors");
+  s+=text(W-13,18,"+Y ↑","#a6bac6",11,"end");
+  s+=line([13,H-18],[13+spacing,H-18],"#91a9b7",1.4);
+  for(const x of [13,13+spacing])s+=line([x,H-22],[x,H-14],"#91a9b7",1);
+  s+=text(20+spacing,H-14,grid+" u");
+  const lead=project(players[selected].xyz);
+  s+=line(lead,estimate,"#82e7ce",1,'stroke-dasharray="3 5" opacity=".65"');
+  s+=trail(card.trail,card.origin,T);
+  s+=line(origin,estimate,MINT,2,'stroke-dasharray="6 4"');
+  for(const k of visible){
+    const p=players[k],side=k<5?T:CT;
+    s+=trail(p.path,p.xyz,side);
+  }
+  const busy=[origin,estimate];
+  if(actual)busy.push(actual);
+  const order=visible.sort((a,b)=>(a===selected?-1:b===selected?1:a-b));
+  for(const k of order){
+    const p=players[k],side=k<5?T:CT,point=project(p.xyz);
+    let label=point;
+    place:for(const r of [0,27,39,54,72,92]){
+      for(let a=0;a<2*Math.PI;a+=Math.PI/6){
+        let trial=[point[0]+Math.cos(a)*r,point[1]+Math.sin(a)*r];
+        if(on(trial)&&busy.every(q=>dist(trial,q)>=29)){
+          label=trial;break place;
+        }
+      }
+    }
+    busy.push(label);
+    const shifted=dist(label,point)>0.01;
+    const radius=k<5?11:12;
+    s+=`<g data-slot="${k}" role="button" tabindex="0" aria-label="Inspect ${slot(k)}"><title>${slot(k)} · ${p.hp} HP</title>`;
+    if(shifted){
+      s+=line(point,label,side,1.3);
+      s+=ring(point,3.2,side,1,side);
+    }
+    if(k===selected)s+=ring(label,radius+3,MINT,1.5);
+    s+=ring(label,radius,side,1.3,"#10232e");
+    s+=text(label[0],label[1]+3.8,slot(k),side,k<5?11:10,"middle");
+    s+=yaw(point,p.yaw,side,shifted?4:radius+2);
+    s+="</g>";
+  }
+  s+=ring(origin,10,T,1,"#231e1b");
+  s+=text(origin[0],origin[1]+5.4,"×",T,18,"middle");
+  s+=yaw(origin,card.origin[3],T,10);
+  s+=`<rect x="-7" y="-7" width="14" height="14" stroke="${MINT}" fill="#0c332f" stroke-width="2.1" transform="translate(${estimate[0]} ${estimate[1]}) rotate(45)"/>`;
+  if(actual){
+    s+=line(estimate,actual,PINK,1.5,'stroke-dasharray="2 4"');
+    s+=ring(actual,10,PINK,2.4)+ring(actual,5,PINK,2);
+  }
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  svg.innerHTML=s;
+  svg.querySelectorAll("[data-slot]").forEach(g=>{
+    const select=()=>focusPlayer(Number(g.dataset.slot));
+    g.onclick=select;
+    g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select()}};
+  });
+}
+el("prev").onclick=()=>navigate(-1);
+el("next").onclick=()=>navigate(1);
+el("jump").onchange=e=>{at=Number(e.target.value);render()};
+el("search").onsubmit=e=>{
+  e.preventDefault();
+  const tick=Number(el("tick").value);
+  const matches=Object.entries(data).flatMap(([pool,d])=>d.cards.filter(c=>c.tick===tick).map(c=>({pool,c})));
+  const note=el("searchnote");
+  if(!matches.length){
+    note.textContent="No carrier death at this tick in either sample. The current replay stays open.";
+    note.hidden=false;
+    return;
+  }
+  const i=(matches.findIndex(m=>exact(card,m.c.r,m.c.tick))+1)%matches.length;
+  const {pool,c}=matches[i];
+  el("pool").value=pool;el("mode").value="all";closeView=true;
+  selectPool(c.r,c.tick);
+  if(matches.length>1){
+    note.textContent="Matching demo "+(i+1)+" of "+matches.length+". Find again to switch demos.";
+    note.hidden=false;
+  }
+  el("tick").blur();
+};
+el("overpass").onclick=()=>feature(10441,13102);
+el("mirage").onclick=()=>feature(4981,62876);
+el("mode").onchange=()=>selectPool();
+el("pool").onchange=()=>selectPool();
+el("limit").onchange=()=>selectPool(card.r,card.tick);
+el("reveal").onclick=()=>reveal(!shown);
+el("quick").onclick=()=>reveal(!shown);
+el("showcalls").onclick=()=>switchMode("calls");
+el("showmiss").onclick=()=>switchMode("miss");
+el("local").onclick=()=>{closeView=true;draw()};
+el("wide").onclick=()=>{closeView=false;draw()};
+window.addEventListener("resize",draw);
+window.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT"||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key.toLowerCase()==="r"&&mode()!=="miss")reveal(!shown);
+  if(e.target.tagName==="SELECT")return;
+  if(e.key==="ArrowLeft")navigate(-1);
+  if(e.key==="ArrowRight")navigate(1);
+});
+const [savedR,savedTick]=location.hash.slice(1).split("-").map(Number);
+if(data.extra.cards.some(c=>exact(c,savedR,savedTick)))el("pool").value="extra";
+selectPool(savedR||10441,savedTick||13102);
+</script>
+</body>
+</html>

@@ -852,3 +852,11 @@ Pause at the carrier's death. Check the last facing direction and the space ahea
 - **Vitality–Spirit, Mirage round 8, tick 62876.** The projection raises the forecast from 37% to 68%, with T4 favored. T1 collects 17.81 seconds later. A nearby teammate can be busy with a more urgent fight. Review what the players could see and which routes they had covered.
 
 [At the first 40% call per round](development/recovercheck.csv), only 10 of 21 held-map calls were correct. Eight also named the right receiver. Median lead was 0.14 seconds and only one hit gave over half a second of warning. Use this in slow-motion review. Prefer “T2 collected immediately after the drop” once the pickup is visible.
+
+### Review the handoff in slow motion
+
+When the carrier releases C4 alive, freeze the replay before showing the pickup. Look at the carrier's facing direction and which teammate is already crossing that line. After revealing the next two seconds, check whether the receiver is still carrying five seconds later. A quick transfer alone says little about which side will win.
+
+At the [first named call of at least 80% per round](development/tossaudit.csv), the model spoke in 169 of 511 held-map rounds containing a release. It correctly named 163 receivers (96.4%, series interval 93.9–98.6%, mean forecast 94.3%). Three other teammates collected and three releases had no fast transfer. The named player still held C4 at five seconds in 147 of the 163 hits. Additional series had 232 hits from 243 calls in 649 rounds. Median warning was only 0.19 seconds on maps and 0.17 in additional series. Just four and eight correct calls respectively preceded pickup by more than half a second. Use this to annotate replays. Avoid calling for a live pass based on these results.
+
+For carrier deaths, run recoverdesk16.py after the recovery studies. Open outputs/chimera16/dueldesk_local/recovery.html offline. Use the two featured rounds above, choose a teammate and press R to reveal the result. Try the first-call and miss filters at 40%. The spectator schematic includes both teams and omits walls and floor geometry. A straight line on screen cannot establish what a player saw.
