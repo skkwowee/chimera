@@ -1758,3 +1758,24 @@ Only 119 untraded hits had more than half a second of lead. The delayed list gai
 [Across 7,896 pauses](development/rowanview.csv), adding personal step estimates improved two-second injury Brier from .14755 to .14460. Predicting injury first and then death conditional on injury improved return-kill Brier from .10895 to .10796. Older step history alone came close to the full forecast.
 
 A possible step inside 700 units coincided with hits in 44.7% of cases versus 21.0% without one. A separate spectator audit matched 447 pairs on hidden nearby threats, distance, density and obstructions. The contrast shrank to 44.7% versus 43.0%, with no clear difference in turn or fire response. Hidden geometry was excluded from the player estimates. Treat the step as a clue about nearby activity. The demo does not establish whether anyone heard it, reacted to it or could have avoided damage.
+
+## Linden · Did your move actually break the angle?
+
+[Open the local replay](../../outputs/chimera16/dueldesk_local/linden.html) and alternate **Line still open** with **Line broken**. Scrub to the first pause after the kill. A second opponent may have been visible then. At the update there is no estimated visual contact and no opposing death on the feed since the pause. Check the ray to the old contact point. Could you hold a useful angle while cutting that line? Only friendly traces appear. The ray concerns a past point and says nothing about anyone's present location.
+
+- FaZe versus MOUZ, Nuke round 7 at 73.14 seconds. CT1 had 45 HP and the line remained open. The incoming hit estimate rose from 62% to 77%. CT1 fired and took a hit two ticks later, died after eight ticks and CT won.
+- G2 versus Natus Vincere, Dust2 round 15 at 18.69 seconds. T2 kept the line open with 49 HP. The estimate fell from 70% to 52%. T2 fired after two ticks and survived without a hit. T won.
+- Astralis versus The MongolZ, Ancient round 4 at 13.25 seconds. CT3 broke the line. The estimate was still 66%. CT3 fired after five ticks, took a hit after 18 and survived the window. CT won.
+
+[First calls per round](development/lindendeck.csv) from 1,777 eligible rounds use the update 32 ticks after the first pause, or 24 where the grid lacks that sample. Forecasts end at the first pause plus two seconds or round end. A return kill requires a firearm death to a rival alive through the same tick. Each list is separate.
+
+| List | Matches | Misses | Mean forecast | Median lead on matches | Over 0.5s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gun hit at 50% | 330/495 | 165 | 66.6% | .17s | 66 |
+| Return kill at 40% | 155/300 | 145 | 55.8% | .27s | 45 |
+| Line still open | 28/51 | 23 | 35.8% | .30s | 10 |
+| Line broken | 18/72 | 54 | 25.3% | .59s | 11 |
+
+The open-line group was underpredicted. Its hit rate was 54.9% [42%, 68%]. Across 45 pairs matched on movement, firing and context, 12 shooters who broke the line took damage versus 24 who kept it open. They also dealt damage less often, 10 versus 20. Differences in death and round wins remained uncertain. This is a review prompt about a tradeoff. It cannot establish what a player should have done.
+
+[Across 7,518 updates](development/lindenview.csv), the hit score improved from .13011 to .11358 on the same surviving players. Movement alone improved it by only .00012. New health, roster and activity information gained .00668 and updated estimated sight over events and motion gained .00918. Return-kill Brier fell from .09030 to .08090. Replacing personal sound estimates with a teammate's cost .00115 [.00049, .00180]. The full update gave an uncertain .00073 win improvement. Shared friendly information is assumed. The demo cannot establish perception or intent. Most matched calls leave little time to act.

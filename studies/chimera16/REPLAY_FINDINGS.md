@@ -2183,3 +2183,38 @@ The [GPU and candidate comparisons](development/rowanscore.csv) distinguish the 
 The separate current-carrier test asks if a specified teammate and the same carrier will both arrive. Among high calls with one or both outside at pause, 168 of 262 matched. In G2 versus Vitality, Anubis round 13 at 30 seconds, T3 went from 954 to 172 units, kept the C4 and reached T0 inside the radius. In Aurora versus MOUZ, Mirage round 2 at 55 seconds, T1 arrived but T2 moved from 11 to 694 units. T won both rounds. These estimates use spectator knowledge.
 
 After Aspen run rowangrid16 before rowannet16 and rowanrace16. Then run rowanscore16. Run rowanflow16 and rowanstart16 before rowanblend16. Run rowanview16 before rowandeck16 for offline review.
+
+## Linden · What survives the next round?
+
+The most useful history in this pass was how often a side survived a weak buy. The more elaborate model of each player's habits helped predict some of the next three to five seconds. Its contribution to the winner forecast remained uncertain.
+
+### Spectator forecast
+
+Use [Lindenblend narrow](development/lindenblend.csv) as the next development reference for T win probability at regular preplant pauses. All comparisons use held predictions on the same clocks as Rowan Online. Review balances series, then rounds, then clocks. The strict fit excludes both teams, map and event. There are 24,968 clocks across 1,811 rounds in 83 demos and 61 series. The refit panels overlap.
+
+| Panel | Rowan Online | Narrow | Gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Strict review | .161618 | .159856 | .001762 [.000800, .002770] |
+| Strict equal clocks | .169934 | .167918 | .002016 [.000924, .003171] |
+| Maps review | .163940 | .161793 | .002147 [.000612, .003901] |
+| Teams review | .163817 | .161692 | .002125 [.000862, .003555] |
+| Extra review | .160190 | .158855 | .001335 [.000294, .002413] |
+
+Strict review log loss fell from .47843 to .47433, accuracy rose from 73.93% to 74.57% and ten-bin calibration error fell from .00996 to .00873. Narrow improved 42 of 61 series. It changed 811 clock picks, getting 493 right. Calibration error increased on all three other review panels, reaching .02812 on maps and .02759 on teams. The broader Full model reached .159801 on strict review but had .01364 calibration error and its Extra interval included zero. Individual map estimates need caution. Narrow lost .00090 on Nuke. Omitting each map in turn left positive pooled gains. Vertigo had only one series, so omit its separate interval.
+
+- [Earlier rounds](development/lindenstart.csv) start from Rowan Credit. Sum expected minus observed deaths over five seconds, T minus CT, at earlier completed pauses where the side's mean live equipment was below 3,000. Normalize by 20 plus total Bernoulli variance and multiply by .15. Double this when the opening live gear totals differ by less than 5,000. At match point omit that correction. This measure follows the side across halftime. Player identities are a separate test. Only the first available pause of the current round defines the opening difference.
+- [Current inventories](development/lindenflow.csv) supply the change from Rowan Online to Light. If either team's equipment fell below 10,000 at two seconds, count live primary weapons weighted by HP fraction. Use .025 times the positive part of the T advantage. When all ten are alive, add .035 times the T minus CT difference in each team's minimum HE inventory decline since two seconds. Scale by four times the incumbent win probability times its complement. Reapply the existing round resolution bounds after combining the two adjustments.
+- Removing the earlier-round change costs .001089 [.000192, .002054] on strict review. Removing inventory costs .000665 [.000359, .000966]. Reassigning current HE counts to another teammate actually scores .159776 and older inventory scores .159889. Pickups can drive this signal. There is no convincing evidence of which player used a grenade or when.
+- On close calls within ten points of even the gain was .003058. It was .002665 at the ten-second clock and .001766 through round 12. Rounds 13–24 gave .001211 [−.000354, .002797]. The separate earlier-round adjustment also weakened after standardizing the continuing matches by halftime lead. Keeping Online at match point was competitive. These specific cutoffs and interactions were selected after extensive search. Paired intervals use 10,000 whole-series draws with fixed predictions. They exclude selection and retraining. Both reserved pools remain closed.
+
+### Which events carry the signal?
+
+The [memory network](development/lindenscore.csv) retrieves earlier rounds for each of the ten anonymous slots before combining teammates. Match slots through side swaps. Compare the previous four rounds separately, then rounds five through eight back and everything earlier. Each window summarizes equipment, movement around cues, contact, damage, opening time, answer, trade, survival and outcome. The current player state weights the windows. Reversing the sign of all records from rounds 3, 9, 14 or 21 onward leaves the corresponding prefixes through that round unchanged.
+
+Joint training predicts eight player outcomes, 29 opening and reply branches, seven site states and six resolution and winner outcomes. A trade requires the next unique gun kill on the opener within 128 ticks. On strict review, direct winner Brier was .176213 with only the resolution and winner loss and .173712 with joint training. Marginalizing the branches gave .173639. Substituting Birch's held fight probabilities reached .173264. The joint network with empty history already reached .173252 directly.
+
+At equal clocks, memory improved player death from .039405 to .039353 and gun damage dealt from .036011 to .035949. Omitting the most recent round cost .000036 and .000034 respectively. Team averages and a teammate's record were competitive. The 29-state score moved from .342439 to .342586 and direct trade was effectively flat. Adding one quarter of the change from player memory to Narrow gave .159975, slightly worse. Keep the temporal control and look for evidence that assignments matter before interpreting player habits.
+
+The weapon test gives a different result. Given the actual first opposing gun-kill pair within five seconds, held Brier for T firing the killing shot was .208092 with geometry and basic resources, .205558 with current weapons and armor, .205096 with range interactions and .204359 with potential support. Switching weapons between teammates scored .208947. North alone scored .202245. Mixing 75% North with 25% of the support model scored .200901. Integrating all 25 pairs with their forecast masses improved T first-kill incidence from .074783 to .074678 [.000021, .000185 gain]. The extra contribution of support over weapon and range alone was uncertain. Only integrated forecasts are eligible for winner tests.
+
+After Rowan run lindengrid16 then lindennet16 and lindenscore16. Run lindenstart16 and lindenflow16 before lindenblend16. For the separate player review run lindenview16 then lindendeck16.
