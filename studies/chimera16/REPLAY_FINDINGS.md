@@ -1553,3 +1553,32 @@ At step 224 the [GPU network](development/fordnet.csv) reduced individual death 
 [After an observed kill](development/fordrole.csv), 4,592 clocks had no current or projected line for the original pair. Of 1,111 unique next gun kills one to three seconds later, just 311 involved that pairing. Forecasting all pairs and separating earlier kills reduced 26-way Brier from .386707 with static features to .378891. The 100 highest forecasts landed 35 times against 46 expected. [Personal cues](development/fordview.csv) support a narrower application. For 4,273 running players after potential steps, projecting openings improved contact Brier .098919 to .098195. The evidence was strongest for predicting the player's own fire. Round scores did not improve.
 
 After estuary, run fordedge16.py, fordnet16.py and fordnet16.py --paths. Run fordhelp16.py before fordvalue16.py. Then run fordtime16.py and forddeck16.py. The separate fordrole16.py and fordview16.py use the estuary caches. Each GPU model uses three seeds and reports all three checkpoints. Personal traces and replay pages stay local.
+
+### Carrying the bomb changes which fight matters
+
+[After an observed gun kill](development/grovespace.csv), forecasting which side gets the next gun kill and when improved T round Brier from .140828 to .140081 over 5,812 development clocks. Gain .000747 with a series interval of [.000154, .001310]. The baseline already uses the threats to individual players. The timing model distinguishes the first 63 ticks from ticks 64 through 192 and includes no unique next kill. Improvement over a version with static geometry was uncertain.
+
+The strongest difference appeared when someone held C4 within 1,200 route units of a site. This threshold is exploratory. The refits share data and the intervals condition on fitted models.
+
+| Carrier near a site | Clocks | Direct Brier | With next kill | Gain and series interval |
+| --- | ---: | ---: | ---: | ---: |
+| Strict | 1,859 | .142726 | .140937 | .001790 [.000425, .003120] |
+| Held maps | 752 | .146061 | .144042 | .002019 [.000319, .003704] |
+| Held teams | 752 | .141483 | .138986 | .002497 [.000422, .004615] |
+| Extra demos | 1,107 | .138644 | .136685 | .001958 [.000173, .003631] |
+
+For the more distant carriers the strict estimate was −.000521 with uncertainty spanning zero. Across 4,215 mobile carrier clocks, site-specific approach history improved five-second team movement Brier from .736160 to .719637. Adding the next kill gave .718742. Although CTs advanced on 83 of the 100 highest CT calls, only four had more defenders within 500 units by five seconds. The model can recognize a rotation from far away. Additional movement forecasts gave little round gain.
+
+#### What ten players do during the next five seconds
+
+The navigation features follow the graph distance idea in [Valuing Player Actions in Counter-Strike](https://arxiv.org/abs/2011.01324). [Learning to Move Like Professional Counter-Strike Players](https://arxiv.org/abs/2408.13934) studies team motion during retakes. Here the test uses preplant injury clocks, with the site fixed at impact. The two clocks in this section and the kill study answer different questions.
+
+[The injury grid](development/grovegrid.csv) tracks 93,018 living actors over 11,872 injuries. The GPU fits separate first-event hazards for kills, trades, deaths, dealing and taking damage, firing and step messages at half a second, two seconds and five seconds. Movement outcomes require survival. We excluded 42 first step reports after a player was already dead. Short rounds retain the last sampled position and event-based survival status.
+
+[At five seconds](development/grovescore.csv), correctly assigning site context improved individual Brier for surviving within 500 route units of the current T focus from .093640 with rotated teammate features to .073359. Including recent changes in route distance improved the chance of moving at least 150 units closer while surviving from .182332 to .175999. Removing only the extra cue channel raised strict death Brier .099702 to .099927 and trade Brier .032339 to .032466. The trade difference reversed in team and map refits. The channel mixes damage, gunfire and footstep proxies. These results cannot establish what anyone heard.
+
+[Exact carrier telemetry](development/grovebomb.csv) was present in 9,496 injuries. Ground positions remain unknown when the inventory has no holder. For the three outcomes of a plant at either site or no plant by 20 seconds, adding C4 and geometry to team and casualty forecasts reduced Brier .281003 to .259174. At the first injury it moved .215041 to .205083, close to the rotated carrier’s .206071.
+
+[The GPU model](development/grovecarry.csv) separately predicted a plant at either site within 15 seconds. At step 224 it scored .113312, versus .119507 before adding C4 and zone information and .116028 with a different living teammate assigned the C4. [Integrating projected positions and losses](development/grovevalue.csv) over every combination of team counts gave round Brier .149887 versus .149826 for casualty counts alone at two seconds. Five seconds was weaker. These data favor modeling the next contest near the carrier over treating proximity alone as site control.
+
+After ford, run grovegrid16.py and grovebomb16.py, then grovenet16.py, grovescore16.py and grovecarry16.py before grovevalue16.py. Run grovespace16.py separately on fordrole clocks. Run groveview16.py and grovedeck16.py on regular pauses. All results use development only. Both reserved sets remain closed.

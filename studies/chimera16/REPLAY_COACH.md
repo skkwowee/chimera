@@ -1386,3 +1386,16 @@ For personal review, check the gap between equipping a loaded weapon and being a
 * **Mirage, Falcons vs The MongolZ, round 23 at 62.91s.** T3 had a 40% chance to kill and survive. T2 was the strongest covering link. CT3 killed T2 after 0.09s and T3 after 0.69s. T still won. Pause on the first loss and reassess whether anyone else could cover T3.
 
 For personal review, use only your own equipment, movement and friendly information. [Check the weapon switch](development/fordview.csv) on Dust2 round 24 at 60s. T1 switched from a smoke to a Desert Eagle, had an estimated 47 ticks left to fire and took damage after 28. Compare the equip animation with when you crossed. The possible step is a demo estimate. We cannot tell whether the player heard it or whether braking would have helped.
+
+### After a trade, who is already near the site?
+
+[Open the carrier drill](../../outputs/chimera16/dueldesk_local/grove.html). You have C4 outside a plant zone after a recent T gun kill. Scrub two seconds of friendly routes to your closest site. Check which teammates are already close enough to help and whether the gap is widening. The display assumes shared friendly information and uses public counts. Opponent positions stay hidden.
+
+[Adding teammates’ route distances](development/groveview.csv) improved the 15-second plant forecast from .15076 to .13949 across 1,989 eligible pauses. On 370 trade pauses the gain was .00942 [.00181, .01706]. The trade-only round-win gain remains uncertain.
+
+[First calls at 60% after trades](development/grovedeck.csv) covered 59 of 349 eligible rounds. The model expected 73.1% success. It got 45 right, missed 14 and gave at least five seconds of lead on 38 hits. Median lead among hits was 7.02 seconds.
+
+* **Dust2, Aurora vs PARIVISION, round 20 at 50s.** T4 traded 2.86 seconds ago. As T1 you are 900 route units out. T3 and T4 are 278 and 24 away. Including their routes raises the estimate from 46.6% to 79.3%. The plant came 6.81 seconds later and T won.
+* **Inferno, Falcons vs Vitality, round 19 at 60s.** As T3 you just traded and are 137 route units out. Two teammates are within 600, both behind you. The estimate is 70.7%. No plant followed and CT won. Check whether the teammates could cover the approach before treating their proximity as protection.
+
+Across all calls, 239 of 305 became plants. In 34 misses T still won without planting. A missed plant forecast alone is insufficient evidence of a bad play.
