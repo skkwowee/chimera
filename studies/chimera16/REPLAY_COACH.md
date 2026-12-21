@@ -1495,3 +1495,15 @@ The card separates two questions. How likely are you to get a kill in the next t
 
 * **Dust2, FURIA vs The MongolZ, round 8 at 70s.** CT5's closest ally closed from 1,199 units to 943. The revised damage estimate was 52%. CT5 fired at +2.00s and died at +4.92s. Check the route to cover after the first shot.
 * **Dust2, Monte vs paiN, round 5 at 80s.** CT5 fired at +0.30s, dealt damage at +0.59s and died at +0.89s. The warning came too late. Rewind to the decision to take the angle.
+
+### Pine · Could a teammate see the same angle?
+
+[Review the friendly trails](../../outputs/chimera16/dueldesk_local/pine.html). Before reveal, check your route back and whether an ally has a loaded weapon and a similar facing. The trail shows the nearest teammate. The alignment flag checks all living allies. Walls, floors and the time to ready a weapon can defeat apparent support. Gold marks are possible steps recorded in the demo. Hearing is unknown.
+
+[Incoming at 25%](development/pinedeck.csv) selected 539 of 1,811 rounds. A success requires incoming gun damage one to five seconds ahead without earlier personal fire, opposing damage, kill or death. There were 151 successes (28.0% against a mean estimate of 28.9%) and 388 misses. Median lead on successes was 2.38 seconds to activity and 2.92 seconds to damage. On 94 successes the player fired first, on 54 they took damage first and three tied. Use this for replay review only.
+
+[Among the calls with an ally under 600 units away](development/pineview.csv), 32/126 players with an aligned, armed teammate fired without receiving gun damage or dying through the horizon. With no such teammate it was 14/112. Only 16 and six respectively actually dealt gun damage. This exploratory association cannot establish protection or justify grouping closer.
+
+* **MOUZ vs Vitality, Dust2 round 13 at 35s.** CT3 had an aligned teammate. A 37.7% incoming estimate missed. CT3 got a kill at +1.91s without taking gun damage. Check whether a return shot was possible from the ally's angle.
+* **Falcons vs MOUZ, Dust2 round 18 at 95s.** CT4 also had an aligned teammate, with the nearest ally only 228 units away. CT4 died at +4.34s. Look for the first moment their lines diverged.
+* **B8 vs MIBR, Ancient round 13 at 30s.** CT3 took gun damage at +2.59s, fired one tick later and died at +2.73s. Review the position before contact. The first hit left very little time to react.
