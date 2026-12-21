@@ -918,3 +918,24 @@ The [labels](development/volleygrid.csv) include 18,582 clocks with no qualifyin
 At the opening kill, [four possible movement directions](development/volleyrace.csv) reduced nine-player next-casualty Brier from .53265 to .52683. Only .00030 of that gain came from identifying the losing side, with uncertainty spanning zero. [Projecting current motion](development/volleyreact.csv) improved prediction of the first teammate exchanging damage with the killer from .31432 to .30325 across 1,776 openings. Demo cues cannot establish what a player heard.
 
 Development only. Strict fits excluded both teams, event and map. Bootstrap intervals hold fitted predictions fixed. Run volleygrid16.py, volleyfirst16.py, volleyfollow16.py, volleyorder16.py, volleyjoint16.py, volleydirect16.py, volleyshare16.py and volleyvalue16.py after the cascade studies. Run volleypath16.py before volleycall16.py. The opening studies are volleyreact16.py and volleyrace16.py. [Review the alerts](REPLAY_COACH.md#two-kills-for-one-side).
+
+## Who can fire, who connects and who survives?
+
+**The strongest result is a better estimate of which side gets the first gun kill.** Keeping the probability of a kill and the ranking of all 25 pairs fixed, [changing only direction](development/reticledir.csv) reduced three-way Brier from .285257 to .284200 across all 24,968 development preplant clocks. The gain was .001057 [95% event interval .000618, .001399]. Held teams improved by .000771 and held maps by .000675, with the map interval crossing zero. The full shooter and victim distribution improved from .328373 to .327791. Given the actual pair, direction Brier fell from .20274 to .19964.
+
+### Why the advantage changes
+
+- [Third-party pressure](development/reticleteam.csv) helps even when the pair lacks estimated sight. Among 733 such pair observations with exactly one extra aligned, loaded threat on one player only, that player died 454 times. These observations condition on the eventual pair.
+- [Projecting an opponent into a held angle](development/reticlepath.csv) improved direction over reversing the opponent's movement by .00054 [.00006, .00096]. Terrain, stance, smoke and aim are estimates from the cutoff.
+- [Weapon timing](development/reticleraw.csv) distinguishes a loaded gun from one able to fire immediately. Across 157,370 loaded firearm observations, no recorded next discharge in three seconds preceded the estimated primary timer by more than one tick. A cleared timer alone says little about whether the player will fire.
+- [Combining pressure and geometry](development/reticleboard.csv) scored .28468 for the side. Adding attack timers, recent shots, aim stability and recoil proxies brought it to .28420. The incremental gain was .00048 [.00007, .00080]. For kill direction given the actual pair, adding the mechanical features to the timing model gave no further gain.
+
+[First damage within the pair](development/reticleevent.csv) agreed with the eventual killer 84.1% of the time on resolved hits. Firing first agreed only 67.7% of the time on resolved discharges. Two missing damage records used the gun death as the hit. A discharge can concern a different player. [Marginalizing both steps](development/reticlechain.csv) scored .19978 against .19964 predicting the killer directly.
+
+[At half a second after an opening death](development/reticleturn.csv), projected movement improved helper exchange direction Brier by .00300 [.00069, .00553] across 274 exchanges. The improvement concentrated after earlier killer gunfire. The 65 step cases gave no clear gain. These exploratory subgroups cannot establish hearing or communication.
+
+### Round forecast
+
+[Reweighting all first-kill directions](development/reticlevalue.csv) moved strict win Brier from .169038 to .168977, gain .000062 [−.000088, .000231]. Pressure and geometry alone scored .168920. On the full core benchmark the new forecast scored .148506 on held maps and .146972 on held teams. Both gain intervals include zero. Keep the frozen model.
+
+Run reticleraw16.py, reticleevent16.py, reticleteam16.py and reticlepath16.py after the volley studies. Then run reticleboard16.py, reticledir16.py, reticlechain16.py, reticlevalue16.py and reticlecall16.py. The separate opening analysis is reticleturn16.py. Strict fits held out both teams, event and map. Intervals condition on fitted forecasts and do not correct for repeated screening. Development only. [Review the calls](REPLAY_COACH.md#first-shot-or-first-kill).

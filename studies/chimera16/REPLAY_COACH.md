@@ -1037,3 +1037,12 @@ In the [spectator viewer](../../outputs/chimera16/dueldesk_local/volley.html), c
 
 - **MOUZ vs Spirit, Dust2 round 15, 85 seconds.** CT3 killed T4 and then T3. The top forecast had CT4 making the second kill. The side was right.
 - **Falcons vs Spirit, Mirage round 5, 30 seconds.** The first early card got both CT5 kills right but missed the required lead by one tick. The first kill came at 63/64 seconds.
+
+### First shot or first kill?
+
+Open the [duel viewer](../../outputs/chimera16/dueldesk_local/reticle.html) and select **Picks differ**. Compare the first shot, first damage and kill forecasts. For player review, check whether the weapon was ready and where the player was aiming when the target became visible. Keep hidden positions and spectator odds out of player advice.
+
+[First 30% pair calls](development/reticlecall.csv) covered 1,629 of 1,811 rounds. The model named both players in the right direction 589 times against 568 previously. That leaves 1,040 misses. Mean forecast was 37.2% versus 36.2% observed. Only 217 correct calls came a second early. On the 800 disagreement calls, the estimate was 34.7% against 29.5% observed.
+
+- **Falcons vs Vitality, Inferno round 7, 45 seconds.** The first disagreement card favored T2 to fire first and CT2 to win the duel. T2 fired after 0.05 seconds. CT2 dealt damage at 0.17 and killed T2 at 0.56.
+- **FUT vs Vitality, Mirage round 4, 35 seconds.** The second unfiltered card favored T4 against a 17 HP opponent. T4 fired first, but CT4 landed the killing shot after 0.06 seconds. The timing leaves little room for a warning.
