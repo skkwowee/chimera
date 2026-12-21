@@ -1194,3 +1194,17 @@ Run [strandcall16.py](strandcall16.py) after the strand studies to build the [lo
 | Anyone falls with no open sampled line or recent tracked exchange, 40% | 1,133 / 1,807 | 721 | 412 | 62.0% / 63.6% | 1.88s | 578 |
 
 On Mirage, MOUZ vs SPIRIT round 23 at 30s after freeze, the 90% three-loss call preceded CT1, CT2 and CT5 falling at +0.42, +0.95 and +1.11s. Pause earlier to review whether teammates had a way to cover the opening fight. On Dust2, AURORA vs PARIVISION round 14 at 50s, the 71% call missed. Only T4 and T1 fell, both after four seconds. The short typical lead makes these useful replay bookmarks. The spectator model uses both teams' positions. Keep the slot rankings and hidden opposition out of player advice. Check the player's own view and available teammate cues before discussing a decision.
+
+### Can the C4 get through?
+
+Build the [offline C4 viewer](../../outputs/chimera16/dueldesk_local/braid.html) with [braidcall16.py](braidcall16.py). The diamond identifies the carrier at the pause, even if the bomb later changes hands. Each [rule](development/braidcall.csv) uses the first qualifying preplant pause per round. Individual and C4 risks use the pooled opening model. Round odds use the pressure model.
+
+| Five-second question | Calls / eligible rounds | Hits | False alarms | Forecast / observed | Median lead on hits |
+|---|---:|---:|---:|---:|---:|
+| Current carrier falls, 35% cutoff | 651 / 1,792 | 357 | 294 | 54.1% / 54.8% | 1.31s |
+| New open access or plant, 50% | 341 / 1,811 | 243 | 98 | 67.5% / 71.3% | Endpoint only |
+| Plant, 70% | 602 / 1,811 | 541 | 61 | 84.9% / 89.9% | 2.11s |
+
+Open access uses the 600-unit carrier and 900-unit defender route bands at five seconds. Exclude carriers already near site from that call. Of the correct plant calls, 430 led by at least one second.
+
+On Dust2, Natus Vincere vs Spirit round 13 at 80s, the 99% plant forecast landed at +4.06s with no deaths. On Inferno, Falcons vs Natus Vincere round 17 at 35s, a 97% forecast missed. T reached open access and won, but the plant had yet to happen at five seconds. For spectator commentary distinguish reaching the site from completing the plant. In player review ask which teammate had committed to cover the carrier and what the player could verify through their own view and communications. Withhold unseen opponent positions and model probabilities.
