@@ -1277,3 +1277,14 @@ In spectator review of FUT vs Astralis on Mirage round 10 at 65s, CT5 damaged T4
 | No open line at 30% | 1,149 / 1,810 | 549 | 600 | 46.4% / 47.8% | 1.86s | 414 |
 
 The direct model named 880 and 533 correctly at those same pauses. The lists overlap. On Nuke, MOUZ vs Spirit round 3 at 60s, T3 fell after .97s. On Dust2, Falcons vs MOUZ round 17 at 40s, the model picked CT4 but T5 died after 2.83s. For player review, use only their own replay and team information. Ask when the player last had cover and how soon a teammate could respond. Keep the opponent risk bars in spectator review.
+
+### Personal review without the spectator grid
+
+[Open the private replay exercise](../../outputs/chimera16/dueldesk_local/crest.html) after [crestcall16.py](crestcall16.py). The viewer shows the player's slot, estimated flash state, anonymous step cue and two-second damage risk. Reveal shows only whether that player took firearm damage and the delay. The first qualifying pause per player per round is used in each list. Lists overlap.
+
+| [Quiet pause, 10% threshold](development/crestcall.csv) | Calls / eligible | Hits | False alarms | Forecast / observed | Median hit lead | Hits ≥1s early |
+|---|---:|---:|---:|---:|---:|---:|
+| All quiet pauses | 2,698 / 17,990 | 342 | 2,356 | 13.0% / 12.7% | .98s | 169 |
+| New step cue | 291 / 8,879 | 41 | 250 | 13.0% / 14.1% | .86s | 19 |
+
+Compare two MOUZ vs Spirit pauses with a new step cue and possible flash impairment. On Dust2 round 1 at 65s, T3 had a 20.0% forecast and took damage 1.36s later. On Mirage round 3 at 95s, T2 had a 20.7% forecast and took no firearm damage in the window. Rewind your own recording. Could a teammate account for the sound? What cover was available during the flash? Most alerts are false alarms. The replay cannot establish what you heard or whether a rotation would have helped.
