@@ -1266,3 +1266,14 @@ The constant-rate model got 196 of 1,452 one-to-three-second calls right at 20%.
 [Trade warnings](development/apexhelp.csv) need an explicit deadline. With a second before the initial kill, only 23 of 403 first trade alerts at 5% were correct. Allowing the first kill earlier and requiring a second before the response gave 89 of 1,009 against 88 expected. Only 31 of those hits also left a second before the first kill.
 
 In spectator review of FUT vs Astralis on Mirage round 10 at 65s, CT5 damaged T4 at +2.81s, killed T4 at +3.17s and died to T3 at +4.63s. T won. For player review, pause before the engagement using the player's own view. Ask what support was available, how quickly a teammate could reach the same angle, and where the first shooter could take cover. Keep the opponent grid out of that discussion.
+
+### Five-second survival review
+
+[Open the ten-player spectator view](../../outputs/chimera16/dueldesk_local/pulse.html) after [pulsecall16.py](pulsecall16.py). Each player's bar shows total death risk. Select a player to see how much comes from forecasts where they have a mutual first exchange and how much comes from other paths. These contributions sum to the total.
+
+| [First named alert per round](development/pulsecall.csv) | Calls / eligible | Correct | False alarms | Forecast / observed | Median hit lead | Hits ≥1s early |
+|---|---:|---:|---:|---:|---:|---:|
+| Any pause at 50% | 1,331 / 1,811 | 903 | 428 | 66.2% / 67.8% | .86s | 399 |
+| No open line at 30% | 1,149 / 1,810 | 549 | 600 | 46.4% / 47.8% | 1.86s | 414 |
+
+The direct model named 880 and 533 correctly at those same pauses. The lists overlap. On Nuke, MOUZ vs Spirit round 3 at 60s, T3 fell after .97s. On Dust2, Falcons vs MOUZ round 17 at 40s, the model picked CT4 but T5 died after 2.83s. For player review, use only their own replay and team information. Ask when the player last had cover and how soon a teammate could respond. Keep the opponent risk bars in spectator review.
