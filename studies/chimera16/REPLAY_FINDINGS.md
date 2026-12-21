@@ -2481,3 +2481,40 @@ In [1,785 preplant pair observations](development/teakcue.csv), exactly one acti
 - A separate [eight-term history](development/teakbuy.csv) using shots and support damage after an ally’s first injury in earlier rounds gave .152394 versus .152308 on strict equal clocks. Keep Sumac Average unchanged.
 
 Run teakbank16 after Ebony, teaknet16 normally and with `--extra`, then teakscore16. Run teakview16 and teakbuy16 separately. Run teakcue16 before teakdeck16 and teakvalue16. GPU fits average three seeds. All studies use development data. Series intervals condition on fixed fits. Overlapping panels and past feature selection limit generalization. Validation and independent confirmation remain closed.
+
+## Balsa · Eight ticks after a gun injury
+
+### Predict the next casualty before either side loses a player
+
+The [GPU study](development/balsascore.csv) moved the pause earlier. Start from a fresh preplant firearm injury and advance 125 ms. At the first eligible 5v5 pause per round, **identifying the likely killer improved the forecast of who dies next and when**. The primary round-win comparison remained uncertain.
+
+| Strict development at 1,218 first 5v5 pauses | Reference | Edge | Brier gain with series interval |
+| --- | ---: | ---: | ---: |
+| Injured side wins, Roster | .213952 | .210801 | .003151 [−.000257, .006718] |
+| Injured side wins, Actor | .210722 | .210801 | −.000078 [−.001160, .001020] |
+| Next victim and timing, Actor | .558270 | .546202 | .012069 [.005463, .018743] |
+| Casualty balance, Actor | .531122 | .521150 | .009972 [.003999, .016127] |
+| Casualty balance, Parallel | .542475 | .521150 | .021325 [.012683, .030079] |
+
+Roster uses the clock, casualty counts, injury, bomb and equipment state. Actor estimates risks for all ten players. Edge adds a score for each opposing pair and trains on the identity of the killer where known. The first death can occur within half a second, later within two seconds or never in the window. For each possible victim and time, predict which side loses more players or whether casualties balance. Average the round forecast across these possibilities. Parallel estimates the balance separately while retaining the conditional win model. All these are spectator forecasts. They include information hidden from individual players.
+
+- Edge improved timing over Actor by .012614 under team and tournament exclusion and .012316 under map exclusion. Both intervals excluded zero. The strict comparison excludes teams, event and map together. On round win the respective gains over Roster were .002943 and .002896, both uncertain. Strict accuracy rose from 64.29% to 65.85% and ten-bin error fell from .0511 to .0263.
+- On all 14,462 updates, including repeated injuries and lethal hits, round Brier fell from .149463 to .146857 [.001821, .003416 gain]. On the first eligible update regardless of roster it fell from .207822 to .205247. Actor was essentially tied on both. A [linear roster model](development/balsastock.csv) with count interactions scored .214728 on first 5v5, .003928 worse than Edge [.000136, .007839].
+- Using the full five frames improved first 5v5 casualty balance from .521150 to .515203. Removing movement worsened individual firing Brier by .001180. Swapping movement with a teammate worsened trade Brier by .000060. Swapping gun and step estimates between listeners showed no clear win penalty. Rotating pair changes between potential attackers actually improved winner Brier by .000590. These controls give little reason to interpret the win change as learned individual reactions.
+- When the injured side lost more players, it won 21.8% of 486 rounds. With equal nonzero losses it won 49.3% of 136. When the opponent lost more it won 72.4% of 181. With no further death it won 44.8% of 415. These are selected outcomes. They cannot measure the benefit of forcing a trade.
+
+### Is it just the original duel?
+
+[Keep every victim probability fixed](development/balsapair.csv) and only reassign the attacker. Giving the original opponent all the mass when possible, otherwise using uniform weights, scored .555379. Assigning by current 3D aim scored .572125. Edge reached .519208, improving on the duel rule by .036171 [.025314, .047125]. Almost half the improvement came from predictions outside the initial pairing.
+
+When forced to name one kill in every round, Edge got both participants and direction right in 496/1,218 cases versus 467 for the duel rule. The 415 rounds without a death count as misses. Among 148 predictions involving a third player, 37 matched, against 23.9% forecast. Only four matches gave at least a second of warning. These are summed multiclass Briers over 50 links, no death and unknown killer. Their scale differs from binary round Brier.
+
+### Two checks on earlier findings
+
+At Teak’s later post-death pause, a [regularized logistic model](development/balsavalue.csv) predicted net losses and removed infeasible margins before averaging conditional round probabilities. It scored .139157 versus .139328 for the same direct features, with an uncertain difference. The simpler Stock model scored .137129, essentially tied with Teak Chain at .137236. Stock offers a strong baseline for this cohort.
+
+In the [smoke audit](development/balsacue.csv), a tactical warning required the named pair to exchange firearm damage one to three seconds later before any other pairing. Only 143 of 1,785 observations qualified. Adding smoke age bands to the competition model gave .074458 versus .074810 [−.000554, .001257 gain]. The model issued 122 calls at 20%, of which 21 hit.
+
+The recorded expiry and the game’s kill flag diverged. Where a shot line still crossed the original smoke ellipsoid before recorded expiry, the demo marked 155/174 kills through smoke below age 20 s, 7/16 at 20 to under 21 s and 2/41 at 21 to under 22 s. The difference between first and last was 84.2 points [74.2, 92.4]. This retrospective flag can refer to another smoke and is available only at death. Do not infer an exact clear tick or what someone saw.
+
+Run balsabank16, balsanet16 and balsascore16 after Teak, followed by balsapair16 and balsadeck16. Run balsavalue16 before balsastock16. Run balsaview16 separately. For a fresh smoke audit run balsacue16 with 0 and 1 sequentially, then without arguments. GPU configurations average three seeds. All data are development only. Series intervals hold fitted predictions fixed. Refit panels overlap and multiple secondary contrasts were explored. Both reserves remain closed.

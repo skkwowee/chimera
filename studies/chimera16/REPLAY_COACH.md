@@ -1919,3 +1919,22 @@ The [lists](development/teakdeck.csv) overlap. The narrow age range was chosen a
 - FURIA–Vitality, Overpass round 11 at 80 s. The smoke was 18.14 s old. Neither had fired recently. T4 hit CT5 for 23 HP at +1.97 s. CT5 answered for 27 at +2.78 s. CT won.
 - MOUZ–Spirit, Mirage round 4 at 75 s. CT3 hit T3 at +1.22 s and killed T3 at +1.52 s. Both aim errors had increased during the prior second.
 - FaZe–MOUZ, Ancient round 20 at 30 s. Both crosshairs moved closer to the opposing torso. Even with a 79% estimate, T3 and CT1 exchanged no gun damage. A crossing alone gives no proof either player saw the other.
+
+## Balsa · Who gets the next kill?
+
+Open the [ten-player spectator replay](../../outputs/chimera16/dueldesk_local/balsa.html). The rings mark the injured player and original shooter. Scrub from the hit to the pause eight ticks later. Watch for a teammate already facing the fight. Check which player the model expects to fire, then reveal the next two seconds. Everyone’s position is shown. Keep this view out of player advice.
+
+The [four lists](development/balsadeck.csv) start at the same 1,218 first eligible 5v5 pauses. Only the next death counts. The teammate list overlaps the third-player list. A correct call may arrive too late for commentary.
+
+| Call | Hits / calls | Misses | Forecast / observed | Median lead | Hits over 1 s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Shooter kills injured player ≥50% | 312 / 445 | 133 | 70.1% / 70.1% | .19 s | 5 |
+| Injured player kills shooter ≥25% | 72 / 191 | 119 | 42.2% / 37.7% | .23 s | 2 |
+| Teammate kills shooter ≥10% | 23 / 108 | 85 | 19.4% / 21.3% | .34 s | 2 |
+| A third player is involved ≥25% | 127 / 300 | 173 | 45.2% / 42.3% | .58 s | 35 |
+
+- B8–MIBR, Ancient round 20 at 10.45 s. T2 killed CT2 at +.77 s. CT3 traded at +.98 s. T won. Watch CT3 as the first fight develops.
+- FaZe–NAVI, Mirage round 12 at 28.48 s. T5 killed CT3 at +1.00 s after CT3 hit T1. CT2 killed T3 at +1.33 s. CT won. A teammate answered the hit and the advantage disappeared elsewhere.
+- NAVI–Spirit, Ancient round 11 at 16.70 s. T1 had an 88.9% forecast to finish CT3. Nobody died within two seconds. CT won.
+
+For a player-facing alternative, review [friendly information only](development/balsaview.csv). Among 6,478 quiet helpers 16 ticks after an injury, projecting movement toward an ally’s last estimated sightline improved counterhit Brier by an uncertain .000140. At 10%, only 63/398 calls matched and 12 gave over one second of warning. Review whether the nearest teammate could cover the injured player. There is no clear evidence that moving toward this line improves survival.
