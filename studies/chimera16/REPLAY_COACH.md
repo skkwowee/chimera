@@ -2283,3 +2283,15 @@ Open `outputs/chimera16/dueldesk_local/zinnia.html` for spectator review. A gold
 - Spirit–The MongolZ, Dust2 round 6 at 47.98 s. The model expects CT2 to kill T2 and then T3 with 30.6% probability. CT2 kills T2 at +.11 s, then T3 trades CT2 at +.64. The players were right and the second kill went the opposite way.
 
 For player review ask who could follow a teammate's movement while maintaining coverage. Use only the friendly view. The [step update](development/zinniaview.csv) revisited 4,055 quiet team snapshots one second later with friendly health intact and all ten alive. Movement relative to plausible step locations improved first-dealer Brier from .106444 to .106305. Fresh individual step reports added .000421 beyond team totals and personal gunfire. Older or reassigned reports lost that gain. For either dealing or taking the first damage, the 20% list named 41 of 155 players correctly with 1.31 s median lead and 114 misses. There was no reliable directional advantage or round-win gain. Demo events cannot establish what anyone heard.
+
+## Aster · who takes the bomb and who covers?
+
+In the local spectator replay at `outputs/chimera16/dueldesk_local/aster.html`, the green square at impact marks the carrier or a projected release point. A defender ring is a camera suggestion. Use the [three new lists](development/asterdeck.csv) to compare a pickup with a successful outcome for the team. Movement ends at three seconds and the text includes later pickups.
+
+- Recover at 45% named 144 of 249 correctly across 911 eligible rounds. There were 105 misses, 58.2% predicted versus 57.8% observed and 1.74 s median lead. Late safe got 109 of 284 with 2.44 s median lead. Handoff got 71 of 382 across 1,762 rounds, 311 misses and 1.95 s median lead.
+- FURIA–Spirit, Mirage round 21 at 76.59 s. The model gives T5 an 84.7% chance of collecting. T2 collects after 2.84 s and T5 kills CT2 just .02 s later. Watch how the recovery and covering roles differ. The demo cannot establish whether either player planned it.
+- MOUZ–Spirit, Mirage round 15 at 78.92 s. T1 drops the bomb at +.17 s. T2 kills CT1 at +2.27 and collects at +4.06. CT wins anyway.
+
+The [post-kill update](development/astercue.csv) at a 50% threshold got 57 of 83 calls right with a mean forecast of 60%. Twelve misses reversed the outcome, five chose the wrong player and nine saw no exchange. Median lead was .23 s and only five correct calls came at least a second early. Use this for paused commentary.
+
+For players, use the [friendly-only study](development/asterview.csv) and ask who was able to cover while someone else moved toward the drop. On 881 carrier deaths the three-second improvement was uncertain. At 40%, 39 of 78 named helpers damaged the killer before pickup. The movement control got 41 on those same clocks. Leave unseen positions out of advice. Reconstructed cues cannot establish hearing, intent or causation.
