@@ -4114,3 +4114,21 @@ Replace material-only death estimates with the new forecasts for the wounded pla
 All results are exploratory development comparisons. Strict excludes both teams, event and map. Overlapping refits and landmarks reuse data. Pointwise 95% intervals resample series with predictions fixed. Both reserves remain closed.
 
 Reproduce using the selenite prefix and 16.py suffix. Run gear, score, calls and deck on Rhenite wide, path then convert for the fifteen states, net then price, roles and site for spectators. View and value are separate. For cue supply a fresh temporary directory and extract in serial ranges with --extract 0 28, 28 56 and 56 83 before running without the flag. Two runs matched for 96 three-seed GPU configurations and nine aggregate tables.
+
+## Tourmalinite · Who can reinforce in time?
+
+### Predict the move separately from the round
+
+On 3,699 development injury windows, fix the site with greater current T access at the half-second pause. Forecast which living players outside the original duel and beyond 850 route units will be alive within range 1.5 seconds later. A round ending earlier counts as a miss. Among 17,213 candidates a dedicated logistic model reduced strict entry Brier from .041063 for the general network to .028795. Current distance, equipment, contact and phase alone gave .030861. Adding individual approach speed gained .002066 [.001512, .002591] and beat swapping speed among live teammates by .002009. The gain over static access remained .002224 excluding both held maps and their series. This specialist has a narrower training population and a different model.
+
+The spectator network estimates individual access, action and casualty probabilities across three injury clocks. Using predicted team totals for approach, withdrawal and presence in the round conversion lowered win Brier from .158668 to .158460, gain .000208 [−.000077, .000488]. A direct residual model scored .159916. A separate differentiable conversion of signed actor forecasts scored .159128. No clear advantage from pricing movement.
+
+### Which teammates and opponents matter?
+
+Keep each player's features fixed. Removing messages between players worsened strict count Brier from .591920 to .610869. Uniform averaging recovered much of this at .597466. Weighting by ally distance and opposing threat gained .005546 [.003363, .007892] over uniform, and .002570 over freezing the graph a quarter-second earlier. Surviving trade Brier improved from .009235 to .009114 versus uniform. Round-win gain versus uniform was uncertain.
+
+Across 26,280 quiet helpers, combining estimated anonymous gun bearings with those of teammates lowered two-second return damage Brier from .037609 to .037359 [.000140, .000363 gain]. On 8,364 multi-helper wounds, pooling identified 329 surviving traders vs 308. Of 653 changed choices, 23 became correct and two became wrong. Instant sharing is an optimistic assumption. Demos cannot establish what was heard or communicated.
+
+Separately, using the CT routes to the nearer C4 site instead of the other site improved clean plant Brier by .00272 on 3,017 one-player leads. Projecting motion failed to improve that task. Friendly inventory and access added to casualty pricing reached .163947 at +32, with uncertain gains over the frequency control.
+
+Exploratory development only, reserves closed. Strict excludes teams, event and map. Refits overlap. Pointwise 95% intervals resample series with fits fixed. Use the tourmalinite prefix and 16.py suffix. Run bank, net, price, bridge and score, edge and edgescore, then entry, calls and deck. Bridge and edge predictions use temporary shared memory on Linux. Cue, view and value run separately. Two runs matched for 98 three-seed configurations and eight tables.

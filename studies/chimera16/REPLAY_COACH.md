@@ -2748,3 +2748,9 @@ Local selenite.html pauses 38 ticks after damage. Review the friendly players' t
 * Mirage R18 tick 173295. T4 was already firing. The surviving trade arrived after .938 seconds. The balance improved by one and T won. At a 5% threshold there were 63 surviving trades across 437 calls.
 
 For spectator review only, pause after a team takes a one-player lead. Check who can reach each site and who can replace the nearest defender. Among 1,761 eligible rounds, the first 50% loss warnings averaged 62.1% predicted, with 86 losses and 50 false alarms. Only 27 correct calls allowed at least one second before a unique next death within five seconds. On Falcons–MOUZ Mirage R18 tick 151244, CT lost a player after 73 ticks but another CT restored the lead 13 ticks later by killing a different opponent. CT won. Keep opposing positions, inferred threats and routes out of player advice.
+
+## Tourmalinite · Watch the second responder
+
+Offline spectator review in tourmalinite.html uses both teams' positions. Pause half a second after damage. Compare the players outside the duel and check who can close the gap to the pressured site. At a 30% cutoff, the specialist flagged 525 of 1,433 eligible rounds. It expected 49.4% success and observed 54.3%, with 285 entries and 240 false alarms. In 130 hits the first qualifying sample came at least one second later. Samples are half a second apart. These are review prompts only.
+
+For a separate trade forecast, Monte–paiN Dust2 R16 tick 147522 switched from T5 to T4 after pooling bearings. T4 hit CT4 at +47, lost T2 at +52 and traded CT4 at +76. On MIBR–B8 Ancient R12 tick 83013 the switch from T4 to T1 failed. T1 hit twice but T4 finished CT3 at +83. At 10% only 101 of 600 first alerts succeeded. Keep the hypothetical sources out of player advice.
