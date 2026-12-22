@@ -2833,3 +2833,15 @@ At 5% the exact sequence list called 1,417 of 1,783 rounds and got 201 right, co
 - Nuke R11 tick 89038. The Glock carrier's estimated delay was 62 ticks. The forecast of firing within 16 ticks fell from 66% to 2% with timing. The next shot came after 69 ticks.
 
 For player review, show only personal evidence and known friendly actions. Ask “What was in your hands when your teammate took damage? Could you cover immediately, and who else could hold the angle until you were ready?”
+
+## Zoisite | Review a switch under pressure
+
+In the local spectator replay zoisite.html, freeze half a second after the injury. Compare current and aged weapon estimates for each survivor. Pick the first victim, killer and returning teammate, then reveal their actual firing times. The replay shows the original network probabilities before the exploratory firing cap. The three filters overlap.
+
+At the first 2.5% sequence call in each round, 717/1,436 rounds qualified. The model got all three players right 77 times (10.74% observed against 7.09% predicted, 640 misses). Aging the timers got 75 on the same pauses. Of 309 correct opening pairs, 97 had a return, 20 by somebody else. Median lead on hits was 0.156 s to the opening death and 0.844 s to the trade. Only nine gave half a second before the opening. The trader survived the window 68 times, yet the trader's side won only 32 of 77 rounds. At 1.2%, the quiet filter hit 51/849 and the delayed-attacker filter hit 1/49.
+
+* Mirage R6 tick 49754. CT2 switched from M4A1-S to USP-S and next fired at +0.891 s. T5 killed CT2 at +1.141 s. CT4 returned at +1.969 s. T lost. Review the time spent switching alongside the teammate's first shot at +1.062 s.
+* Nuke R18 tick 164800. CT5 killed T1 at +0.062 s. The forecast picked T2 for the return. T4 actually traded at +0.844 s and T lost.
+* Dust2 R3 tick 23279. T1's SSG 08 showed a 0.73 s delay. T1 stayed silent through the window, but CT5 killed T4 instead of the predicted T2. CT won.
+
+In the separate helper check with one second before personal action, only 63/864 first alerts succeeded. Median lead to damage was 1.375 s and just 11 successes came while the wounded teammate was alive. Keep the exact identities and enemy clocks in spectator review. For a player reviewing their own POV, check when you started a switch, what cover you had, and whether you told your teammate when you could fire again. The demo cannot tell us what anyone heard or whether changing the decision would have won.

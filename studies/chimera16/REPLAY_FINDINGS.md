@@ -4308,3 +4308,30 @@ The separate firing-clock experiment found eight-tick timing better for next-sho
 A direct material and site model scored .161423. Adding inventory and activity to both price regressions yielded .162859 direct and .158543 via counts, behind the simpler conversion. Allowing later death risk to depend on which shooter got the first kill only slightly improved surviving trade Brier (.194274 to .194219). The shooter-death gain was uncertain (.000037, −.000007 to .000079). The conditional branch averages over possible shooters before approximating independent subsequent casualties. Round Brier barely moved.
 
 Run clinozoisitearm16 with existing Estuary and Andalusite inputs, then fire, net and branch. All 42 local GPU configurations used three seeds and repeated with matching hashes. Nine summaries reproduced byte for byte. Development only. Series intervals condition on forecasts without adjusting for repeated experiments. Both reserves stayed closed.
+
+## Zoisite | Who can shoot after the first injury?
+
+Development only. The previous injury clock missed weapon changes during fights. Re-read all ten players from 83 demos at 10,230 injuries and 6,480 quarter-second and 3,699 half-second follow-ups. Keep current geometry and action histories in both fits. Compare aging the original gun state with reading the active item, ammo, recoil and attack timers again. No future survival requirement. The follow-ups are selected live fights and have their own denominators. All gains below use paired series resampling on development data. Intervals omit selection across experiments.
+
+At half a second, 2,465 of 29,963 live player observations had a different active item. The refreshed delay exceeded 32 ticks on 1,449 loaded guns, including 1,129 missed by aging. Among the 2,905 observations in either group there was no recorded gunfire in the **next** half second. Two guns discharged earlier than estimated over the longer horizon. Treat these readings as forecasts of short interruptions.
+
+| Strict development target | Aged | Refreshed | Brier gain and 95% interval |
+|---|---:|---:|---|
+| Player fires within 0.5 s | .074800 | .071883 | .002917 [.002572, .003280] |
+| Player deals gun damage within 0.5 s | .048950 | .048170 | .000780 [.000580, .000985] |
+| Wounded player's teammate deals damage within 0.5 s | .023162 | .022971 | .000191 [.000025, .000351] |
+| Two-second casualty counts | .573559 | .571357 | .002202 [.000986, .003445] |
+| Identity of trader | .117588 | .117625 | −.000037 [−.000384, .000313] |
+| Round winner via casualty forecast | .158292 | .157946 | .000346 [.000099, .000598] |
+
+Firing improved in all 61 series. Rotating weapon state among teammates scored .075509. The held-team, held-map and map-plus-series gains were .002847, .003026 and .003039. Round gains were .000233, .000200 and .000288, with the map interval crossing zero. Against current weapon family alone the strict winner interval also crossed zero. A projected cover interaction helped two-second player damage (.089674 to .089365), with an uncertain further round gain. On the earlier 30,544 helper observations adding cover helped two-second damage (.073692 to .073339) but worsened imminent firing.
+
+An exploratory cap uses the matching training-fold rate with one pseudo-count per outcome for a long delay, then for a changed item outside that group. It reduced half-second firing Brier again to .070867 [.000868, .001169 gain]. At 30% it removed 100 false alerts and zero true ones. Mean forecast dropped to 18.76% against 19.85% observed. The cap was chosen after seeing these development patterns and only applied to short forecasts. It contributes nothing to the reported winner comparison.
+
+### Separate tests of timing and assistance
+
+* On 8,866 injury reads, a nearby ready ally coincided with 66/479 fast hits on the attacker before a delayed victim fired, against 13/430 without one. Of those 79, 42 helpers had already been shooting and 15 hits followed the victim's death. Forecasting intervention improved from .030046 to .029709 over geometry. Integrating the competing events barely moved winner Brier against the same direct inputs (.170884 to .170882).
+* The named first helper hitting the attacker before taking gun damage and surviving improved from .19657 with static features to .19106. Gain over projected movement remained unclear. Across 10,230 injuries, predicting a living shooter who pauses for a quarter second improved from .07514 to .06513, much of it from ammo.
+* On 32,427 preplant burst reads, one missed beat barely changed next-exchange Brier (.366736 to .366687). Only 132/5,567 pauses included a reload. Exact timing, expected cooldown and aim together reached .365840, beating count and stale controls. The advantage disappeared with half a second of lead and round Brier worsened (.150703 to .150854). Simulated directional sound, flash reports and line estimates cannot establish perception or motivation.
+
+Rebuild with zoisitekit16.py and zoisitearm16.py, then zoisitecover16.py with zoisitesupport16.py and zoisitenet16.py with zoisitescore16.py, zoisitegate16.py, zoisitecalls16.py and zoisitedeck16.py. Separate analyses use zoisitevalue16.py, zoisiteview16.py and zoisitecue16.py. Each CSV and both three-seed GPU experiments reproduced byte for byte. Both reserves stayed closed.
