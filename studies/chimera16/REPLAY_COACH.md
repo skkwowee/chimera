@@ -2370,3 +2370,11 @@ Open the local spectator review at `outputs/chimera16/dueldesk_local/heather.htm
 - The 50% T-elimination alert was correct 169 of 263 times, median lead 1.48 s. Check time left and whether the team can still plant before announcing that the round is over.
 
 Fixed missing kill-time win estimates on 135 older spectator cards in Elderberry, Foxglove and Gentian when the round ended before the next update. Their aggregate scores were unchanged.
+
+## Iris · Who covers the fight?
+
+In the offline spectator deck at `outputs/chimera16/dueldesk_local/iris.html`, freeze the likely pair and look for another player with a line to either opponent. Reveal the next two seconds and check who took the first shot that dealt damage. [Four lists](development/irisdeck.csv) include the misses.
+
+- Split called the casualty and survivor correctly 122 times in 156 rounds out of 1,809 eligible. It predicted 75.1% and observed 78.2%, with 34 false alarms and only 11 hits a second ahead. Third included an extra estimated line. It hit 70 of 101 calls in 247 eligible rounds. Only 42 of 115 possible helpers first exchanged damage by hitting that target.
+- In Falcons–FURIA on Mirage, round 14 at 64.86 seconds after freeze, CT4 killed T1 a tick later. T4 damaged CT4 at +0.234 seconds and died at +0.375. CT4 survived and CT won. In NAVI–Spirit on Dust2, round 14 at 87.28 seconds, the model gave T4 falling and CT5 surviving 77%. T5 hit CT5 at +0.172 and T3 killed CT5 at +0.547. CT still won.
+- Median lead from simultaneous sight to trade was 0.39 seconds. Only 14 of 134 trades had a second of warning. For friendly review ask whether a teammate could cover a firing player and still get out. The 50% join alert got 83 of 130 with 47 false alarms, predicting 69.5% against 63.8% observed. Only 17 calls named the right teammate a second ahead. Leave opponent locations and spectator estimates out of player advice. Demo events cannot establish hearing, sight or intent.
