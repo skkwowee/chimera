@@ -3990,3 +3990,21 @@ First crossing in either direction scored separately across 1,794 eligible round
 * At the separate 40% threshold for a previously quiet rival to hit the shooter within 250 ms, projected lines gave 312 hits and 374 false alarms in 1,792 eligible rounds. Mean forecast was 45.9%, observed 45.5%, median lead 109 ms. Use these as bookmarks for slow replay.
 
 **Player review.** Using your own view and teammate information, trace the route to the objective if your teammate falls. Could you still reach it in time? When reviewing a trade, check whether you covered the same angle while your teammate was alive and whether a second route remained open. The observer's rival aim, weapon timers and hidden positions stay out of the advice.
+
+## Pyromorphite | Can someone trade the C4 carrier?
+
+**Observer replay only.** Freeze on the first missed shot each round where the current carrier's estimated chance of dying within two seconds crosses the threshold. The forecast tracks that player even if the bomb changes hands. It cannot establish a bomb drop.
+
+| Threshold | Calls in 1,750 eligible rounds | Deaths | False alarms | Mean forecast | Observed | Median lead on hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 40% | 896 | 510 | 386 | 57.0% | 56.9% | 391 ms |
+| 50% | 760 | 502 | 258 | 65.2% | 66.1% | 344 ms |
+| 75% | 379 | 334 | 45 | 81.8% | 88.1% | 266 ms |
+
+At 50%, 184 correct calls gave at least half a second of lead. The carrier was the first attributed victim in 427 hits. A teammate then killed the attacker within the original two seconds in 71 of those clips. Many calls are too late to act on.
+
+* MOUZ–Vitality, Nuke round 2, tick 5,604. T2 had C4 and missed. T2 fell four ticks later. T5 traded at +89 ticks and T still lost.
+* Same match, round 18, tick 158,033. CT5 missed. Carrier T1 fell at +7 ticks, T5 traded at +95 ticks and T won. Review what access remained after the reply in both rounds.
+* Round 8, tick 64,043. The forecast gave carrier T1 a 59% risk. T1 died 199 ticks later, outside the two-second window. This counts as a false alarm.
+
+**Player review.** Before a teammate carrying C4 commits, check whether you could reach their position from cover. If you are carrying, review where the bomb would land if you lost the duel. On replay, separate the teammate who can return fire from the one who can recover the bomb.

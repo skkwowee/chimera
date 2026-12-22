@@ -6194,3 +6194,36 @@ For 42,593 readings where the rival closest to the shooter's crosshair had been 
 * Across 22,825 overlapping blocked-rival readings after trades, adding gunfire and step timing to geometry, aim momentum and prior exchanges worsened turn Brier .069682 to .069766. The interval includes zero. Demo emissions cannot establish what anyone heard.
 
 Run Mimetite net, weight and seed in sequence, evaluated by score, weights and repeat. Site builds the local access data for price, bridge, control, final and focus. Direct, cue, view and value cover the separate replay questions. All filenames use the mimetite prefix and 16.py suffix.
+
+## Pyromorphite | Whose survival matters at the site?
+
+### Distinguishing the five teammates
+
+Across 74,295 development misses, recover the 32 possible casualty sets per team over two seconds. Average four GPU seeds and check that summing the sets by count reproduces Mimetite's marginal count laws. The forecast integrates opening victim, killer, reply and subsequent deaths. Each control keeps the entire count distribution. Flat assigns equal probability to feasible sets of the same size. Wrong rotates risk among living teammates. The model uses slot-specific state with no persistent names.
+
+| Target | Flat | Wrong | Individual |
+| --- | ---: | ---: | ---: |
+| Team casualty set, multiclass Brier | .445995 | .562824 | .377192 |
+| Death per living player, Brier | .084338 | .122547 | .061786 |
+| Loss of the player nearest the priority site, Brier | .127481 | .171709 | .093568 |
+| Decline in best site access, mean squared error | .017466 | .022487 | .013222 |
+| Death of the current C4 carrier, Brier | .086696 | .127276 | .068922 |
+
+The carrier subset covers 55,667 readings identified from inventories at the miss tick across 83 demos. The main predictor did not receive the carrier label. It improved over Flat in 60/61 series, gain .017774 [.015431, .020190]. Gains with team and map exclusions were .017919 and .017955. Even excluding the carrier's own shots the gain was .015236. Death of a carrier does not imply a C4 drop. Access uses current positions with deceased players removed. The site is the one with greatest summed T access, replaced by the observed plant location after plant. Ties for nearest use slot order.
+
+### What reached the round forecast?
+
+* The original net casualty and route model scored .140290. Adding expected declines in peak and total access gave .140225, gain .000065 [−.000043, .000170]. Centering these declines against equal assignment at the same count scored .140301. Also updating HP, armor, equipment value and gun strength for deaths scored .140358. We kept health fixed for survivors and used expected changes conditional on each side's own casualty count. This approximation loses cross-team dependence in the identity of survivors.
+* Explicit C4 possession and carrier routes scored .140366. Current kit counts and the carrier's isolation after projected deaths did not help. A separate matched-width GPU refit adding individual equipment roles, elapsed time and routes worsened per-player death Brier .061810 to .061940.
+* Adding the best T minus CT access margin across either site scored .140043 overall, gain .000246 [−.000225, .000700]. The 6,934 post-kill readings improved .132152 to .131692. The first miss per round worsened .200642 to .200993. Keep the existing baseline.
+* Predicting whether anyone trades instead of who trades worsened joint casualty Brier .545163 to .545409 in the two-seed comparison. Doubling the reply weight also hurt counts. Neither result establishes the effect of deliberately changing a player's decisions.
+
+### Separate replay tests
+
+At 1,584 misses just after kills with an open projected rival line, a compact site and resource model pricing the predicted survival of both tracked players improved round Brier .16225 to .15593, gain .00632 [.00284, .00964]. Routes beat straight distances. Benefit over the full direct context model and on first forecasts alone remains uncertain.
+
+Among 126 previously quiet allies who subsequently dealt damage, estimated gunfire direction and matching bearings improved target Brier .19995 to .16940. The prospective gain over all 2,562 candidates was uncertain. Of 34 threatening rivals hit, 11 died immediately and 14 of the other 23 fired within 125 ms. No clear evidence that nonlethal damage interrupted their fire.
+
+Across 22,825 blocked-rival readings after trades, incoming aim and sightlines improved first-event Brier .240109 to .235228. Death prediction accounted for most of the improvement. No reliable step or gunfire gain emerged for turns. Demo emissions and sampled geometry cannot establish awareness.
+
+All results are exploratory development comparisons with fixed-forecast series intervals. Run Pyromorphite kit, net, loss and role before score, price, post, bomb, recover, credit, duty, choice and audit. Cue, view and value are separate studies. Files use the pyromorphite prefix and 16.py suffix.
