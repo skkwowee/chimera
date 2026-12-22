@@ -6124,3 +6124,36 @@ In a separate GPU refit, propagate expected surviving health and equipment along
 At 1,584 post-kill readings, adding weapon families, cadence and angular sectors improved first damage identity and direction loss .57041 to .56311 [.00452, .01012 gain]. Swapping known differing rival weapons cost .00786. Cadence contributed little after weapons and angles. Across 1,276 helpers, allowing horizontal tracking and aim to affect firing differently over time improved late-hit loss .08949 to .08835 without a clear advantage over direct forecasts. Half a second after trades, projected movement improved predicting a blocked line reopening from .043960 to .039975. Swapping aim histories had little effect. Demo estimates cannot establish intentional tracking or perception.
 
 Run erythritenet, span, health and motion after Linarite. Score with price, score, asset, control, equal and audit. Cue, view and value are separate studies. All scripts have the erythrite prefix and 16.py suffix.
+
+## Adamite | Predicting the first shot after a pause
+
+### Continuing a burst is easier than starting one
+
+Across 74,295 development misses, select the living rival closest to the shooter's crosshair at the last sampled pose. Count any firearm report by that rival in the next eight ticks, regardless of target. Adding current weapon state and burst length to sampled weapon state and recent reports reduced Brier from .09372 to .08414. A first 70% alert per round was correct 1,503 times in 1,607 calls. That result mostly describes gunfire already underway. When the rival had been quiet for at least half a second, the same model never reached 50%.
+
+Refit on 42,593 quiet readings with 2,970 positive outcomes. Use training frequencies with smoothing by ammo, weapon family, delay and burst. Add the smallest estimated aim error among opponents in the rival's camera with a smoke-adjusted body line. This uses spectator information.
+
+| Quiet rival model | Brier for firing within 125 ms |
+| --- | ---: |
+| Weapon state | .062442 |
+| Add a living teammate's alignment instead | .062239 |
+| Add alignment to the original shooter | .047290 |
+| Add alignment to any opponent | .045424 |
+
+The last model improved over weapon state in all 61 series. The gain was .017018 [.015644, .018464] and remained .017266 and .017271 with team and map exclusions. Looking beyond the original shooter added .001865 [.001206, .002553]. The geometry models change the smoothing hierarchy too. Wrong-player rotation can retain a lone survivor. A shot at another player counts, so the next test should require directed damage. No inference about perception or response to sound follows from these times.
+
+### Do the other nine weapons matter?
+
+Re-read ten active weapons at the end of each miss tick in 83 demos. The 8,840 readings coincident with a sampled pose reproduced the earlier equipment encoding. Keep the original positions, update projected pressure and refit the two-second joint casualty distribution. The multiclass Brier fell from .548517 to .547667, gain .000850 [.000641, .001064]. Updating only the shooter gave .548048 and only the others .548146. Updating everyone beat both partial updates. Timer alone gave .548026, ammo alone .548450 and rotated equipment .554826. A cheaper approximation using intervening reports and previous firing cadence gave .547967.
+
+A separate matched-width refit on current equipment improved from .547835 with blank extra inputs to .546845 with all extra inputs, gain .000990 [.000203, .001745]. Team and map gains were .001198 and .001093. Time since last shot, low ammo and delay alone reached .546932. Further benefit from recoil, accuracy, shot count and velocity modifier was uncertain. Compare within widths because initialization changes.
+
+Pricing casualties with the same training resource model gave round-win Brier .142658 to .142611 in the wider model, gain .000047 [−.000082, .000176]. Team and map refits slightly worsened win loss. The narrower refresh likewise had no clear overall win gain. These are exploratory development comparisons with fixed-prediction series intervals. Validation and confirmation stay closed.
+
+### Trades and survival
+
+* On 1,584 post-kill readings, prior ammo, timers and intervening shots improved first damage identity and direction Brier .56311 to .55798, gain .00513 [.00114, .00878]. Shooter death improved .00131 [.00049, .00215]. The first-per-round comparison was uncertain.
+* On 1,276 helper readings, matching friendly bearings and estimated sound improved timely teammate damage Brier .09382 to .08922. Gunfire accounted for the sound gain. In a separate retrospective sample of 939 first shots, 123 of 139 helpers who died within half a second fell to the original rival. Extra angles had no clear overall survival benefit.
+* A second after a trade, 43 of 2,088 blocked pairs without earlier sampled contact exchanged gun damage in the next second. For pairs with damage in the last two seconds the count was 10 of 44. Adding history worsened blocked contact Brier .018743 to .019877. These parallel studies found no reliable win gain.
+
+Run Adamite kit before now and extra. Net estimates updates from reports. Score, price and control evaluate net, now and extra respectively. Fire, audit, quiet and sight examine new reports. Quiet uses cut −1 for all readings and nonnegative thresholds for first crossings per stratum. Cue, view and value are independent replay studies. Scripts use the adamite prefix and 16.py suffix.

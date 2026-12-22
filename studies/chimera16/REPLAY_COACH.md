@@ -3962,3 +3962,14 @@ Higher thresholds can shift the first call to a later miss. At 35%, only five co
 * For a different question, forecasting exactly one death on each side at 20% produced 311 hits and 662 false alarms. Correct clips had 938 ms median lead to the second death. Check the kill feed before calling it a trade.
 
 **Player review.** In a 2v1, pause on your own view before committing. Could you cover your teammate's next contact from there? When your teammate moves, check how much of the crossing you can actually see. A spectator's projected line through the next second is unavailable to the player.
+
+## Adamite | Was the rival already firing?
+
+**Spectator replay only.** Start with a missed shot. Find the rival nearest the shooter's crosshair and check whether that rival fired in the previous half second. If they were quiet, freeze the replay and inspect their alignment to every possible target. A line to someone else can explain the next shot. The forecast counts gunfire in any direction.
+
+At the first 50% crossing in each of 1,792 eligible rounds, the model called 950 clips. It got 559 right with 391 false alarms. Mean forecast was 59.7% against 58.8% observed. Median lead on hits was 62.5 ms. Use this to find clips for review.
+
+* MOUZ–Vitality, Nuke round 1, tick 2,958. T1 missed. CT1 fired two ticks later. The forecast was 62%. The gap is too short to claim the miss triggered the shot.
+* Same match, round 9, tick 71,669. T4 missed. CT3 had a 58% forecast but stayed quiet through the next eight ticks. An apparent opening does not guarantee a shot.
+
+**Player review.** Pause on your own missed shot. Check your ammo and whether a teammate was already firing before you peeked. Replay from their view to see whether you could both cover the same angle before the first player took damage. Avoid crediting a coordinated reply based on overlapping gun sounds alone.
