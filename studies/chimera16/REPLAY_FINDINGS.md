@@ -3792,3 +3792,14 @@ Run almandinebank16, hold, net and freeze after Yarrow and Zeolite, then check, 
 - [After nonlethal injuries](development/berylcue.csv), on 49,498 quiet bystander decisions, simultaneous projection improved delayed opponent Brier from .121100 to .117501. Modeling opening timing and which endpoint needs to move reached .116227. Much of the gain concentrated in 2,686 currently blocked cases with a projected opening. With a full second of required lead the profile hit just 17 of the top 100.
 
 Run berylbank16 and berylopen16 after Almandine, then berylnet16 and berylwindow16. Score with berylscore16, berylcompare16, berylcalls16 and berylprice16 before beryldeck16. Value uses the projected bank. Cue and view run independently. Development only, both reserves closed. Paired series intervals hold forecasts fixed, transfer panels overlap and exploratory comparisons omit search uncertainty.
+
+## Citrine · Who makes contact from the friendly side?
+
+On 13,905 Beryl development team pauses across 61 series, forecast the first unique observer, time, shot, damage to an opponent in that sample, survival and trade. No hidden enemy positions enter inputs. Chain models competing hazards over three time bins. Direct normalizes all paths together. Both use identical friendly inputs, three seeds and an auxiliary win loss. Ties share null. Paired intervals resample series with forecasts fixed.
+
+- [First observer](development/citrinescore.csv) improved from Beryl ridge .440363 to .435526. Without anonymous reports Chain scored .448515. Moving them to another teammate gave .441896. Gains over ridge held by team and map. Matching shared sectors with hypothetical map points gave no clear improvement. For naming the observer who fires, damages a sampled opponent and survives, Chain scored .207144 against Direct .207255, inconclusive. Removing reports cost .002621 [.001892, .003330].
+- [Clean first view](development/citrinewarning.csv) after a quiet second improved .115742 to .114948 by jointly predicting silence and the encounter instead of fitting clean outcomes alone. Only 104 of 2,023 first calls at 4% landed. Of those, 38 hit and survived.
+- [Lateral reports](development/citrineview.csv) improved quarter-second turn Brier .39041 to .38330. Of 144 calls at 40%, 100 landed but 120 players were already turning that way. Hearing and intent are unknown.
+- [Shared cover](development/citrinecue.csv) helped predict a response once the injured teammate was known, .30658 to .30482. Correct helper names fell from 418 to 414. [Friendly win](development/citrinevalue.csv) barely changed, .146201 to .146172. The stronger economy baseline reached .145194. No round breakthrough.
+
+Run citrinebank16 before net, cone then pair, late, score, warning and deck. Cue, view and value are companion studies. Development only, reserves closed. Secondary tests exploratory and panels overlap.

@@ -2580,3 +2580,12 @@ Open local `outputs/chimera16/dueldesk_local/beryl.html` for offline spectator r
 - **Mirage, Spirit–Vitality round 20.** After T5 killed CT3, a projected opening at +.75 raised T1 versus CT4 from 60% to 72% for delayed contact. CT4 hit T1 at +.734 and killed T1 at +1.234. T5 traded CT4 at +1.406. T won.
 - **Inferno, Aurora–FURIA round 1.** T1 versus CT2 scored 73% for delayed contact. T1 fired at +.047 and damaged CT2 at +.359. The timing missed even though the pairing was right. CT won.
 - **Friendly review.** Pause before a teammate gains a view. From friendly movement and available reports alone, pick who might make contact first. Which teammate could respond from cover? In 377 first calls at 35%, 165 named the first observer correctly, 43.8% against 43.2% forecast. There were 212 misses. Median warning to the estimated screen was .375 seconds. Only 11 hits offered a clean second. Use this as a replay exercise. Keep spectator enemy locations out of advice and never imply a player heard a particular sound.
+
+## Citrine · Which friend could help?
+
+Open local `outputs/chimera16/dueldesk_local/citrine.html`. Compare five friendly-only questions, then reveal the event log. The first-view 35% rule called 755 of 3,586 round sides. It hit 293 with 462 misses. Mean forecast 44.8% exceeded observed 38.8%. Median warning on hits was .375 seconds and only 36 gave a clean second.
+
+- Mirage round 17 at tick 146404. CT5 had both report flags and scored 85% against 60% without reports. Estimated view arrived at +.250 and a shot at +.844. CT lost.
+- Overpass round 2 at tick 12995. CT4 scored 78% after earlier fire and a possible view. No unique first observer emerged. CT won.
+
+Use friendly spacing to discuss who could help without giving up cover. Reports cannot establish what anyone heard.
