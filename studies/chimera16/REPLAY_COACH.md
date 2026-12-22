@@ -3370,3 +3370,14 @@ The earlier damage-based model at 20% covered 505/1,784 rounds. It expected 35.4
 - Legacy–M80 Dust2 R1 tick 4535. T5 had a 48% forecast to answer in time. T1 died at +26. T5 hit at +30, four ticks too late for this prediction.
 
 **Friendly review.** On 10,138 quiet helper opportunities half a second after injury, [forecasting fire then damage](development/scoroditeview.csv) improved reply Brier from .029519 to .029158. Alignment with a possible gun report was more informative than the step estimate. At 15%, direct alerts hit 75/415 with 340 misses and .75 s median lead. Only 14 hits left a second before both firing and damage. Review your angle just before the cue and half a second later. Check whether moving the crosshair left a teammate's lane uncovered. The demo cannot verify hearing, communications or whether the turn improved the round.
+
+## Hemimorphite · Can T reach a plant?
+
+**Spectator replay.** Open `outputs/chimera16/dueldesk_local/hemimorphite.html` and inspect the routes of both teams before revealing the next 20 seconds. At 65% the [combined forecast](development/hemimorphitedeck.csv) covered 369/1,716 eligible rounds. It hit 291 times and missed 78, with 78.2% predicted and 78.9% observed. Median lead on hits was 7.31 s and 215 gave at least five seconds. The 90% list was overconfident, forecasting 93.7% and observing 83.7%.
+
+Two examples from the separate site-access study illustrate how to read the clock.
+
+- NAVI–MongolZ Ancient R6 tick 38863. T3 left CT3 on 26 HP. T4 had the bomb near the site. Projecting site access raised plant odds from 32% to 73%. CT3 and CT4 fell, T planted at +14.08 s and won.
+- G2–NAVI Ancient R18 tick 152934. A 92.5% plant forecast missed. T1 eliminated the final CT after .14 s. T won without planting.
+
+**Friendly review.** [Forecasting a quiet second before the next fight](development/hemimorphiteview.csv) improved delayed incoming damage Brier from .078533 to .078215. At 25% the alert hit 145/500, with 355 misses, 28.6% predicted and 29% observed. Median lead among hits was 2.22 s to damage and 1.80 s to personal action. After a teammate takes damage, review your own crosshair, nearby cover and any call you actually received. Estimated sound sectors cannot verify hearing. Keep opponent positions and spectator plant forecasts out of player advice.

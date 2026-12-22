@@ -5056,3 +5056,22 @@ The [primary outside-loss test](development/scoroditevalue.csv) changed .149065 
 At impact, [which teammate next damages the shooter and whether the victim has died](development/scoroditecue.csv) improved from .20863 to .20011 on 10,981 wounds [.00635, .01065 gain]. Separate direct fits scored .20098. Team and map refits scored .19942 and .19951. Given the same overall event risk, assignment and timing gained .00232 [.00169, .00299]. Round gains remained unclear.
 
 Reproduce with scoroditebank, fire, lean, score and deck in order, each with the scorodite prefix and 16.py suffix. Cue, value and view run independently. Three seeds per GPU fit. Strict excludes both teams, event and map. Series intervals hold predictions fixed. Clocks overlap and exploratory comparisons reuse development data. Both reserves stayed closed.
+
+## Hemimorphite · When the rest of the team joins the fight
+
+**7,201 development wounds, 250 ms later.** Both players are still alive, the round active and preplant. [Combined forecasts](development/hemimorphiteroute.csv) track both duelists and whether either team loses at least one additional player by two seconds from impact. Add aim against all opponents to sight-limited pressure, average the direct GPU weights over the second half of training and combine survival estimates equally with Rhodonite. The win and plant models project surviving resources and travel distance to each site across 16 scenarios. Lower Brier is better.
+
+| Forecast | Comparison | Combined | First eligible per round, comparison → combined |
+| --- | ---: | ---: | ---: |
+| Duel survival only | .473041 | .470597 | .451997 → .448659 |
+| All 16 casualty patterns | .624426 | .612749 | .595114 → .585322 |
+| Wounded side wins | .147923 | .147214 | .186237 → .185213 |
+| Plant within 20 seconds | .141155 | .133682 | .124119 → .113550 |
+
+The first three comparisons use Scorodite's blend. Plant compares compact and projected resource prices at the same new casualty probabilities. Casualty Brier improved in 54/61 series [.00943, .01393 gain] and on 1,716 first opportunities [.00612, .01318]. Round gain was small [.000004, .001439] and uncertain on first opportunities [−.00019, .00224]. Team and map refits improved round Brier by .00087 and .00076. First-opportunity plant gain was .01057 [.00811, .01292]. Keep the whole-round model unchanged.
+
+**What contributed.** At identical training duration the [original survival tree](development/hemimorphitescore.csv) scored .47784 vs .47662 direct. Modeling extra losses conditional on the two duelists' fates improved 16-way Brier from .62251 to .62049 using the same pair estimates. Holding both outside death rates and the whole duel distribution fixed still improved on independence by .00191. The all-rival aim model gained .00432 against assigning aim to a different helper. Rewinding gaze 125 ms cost only .00058 with an interval crossing zero. Hidden opponents contribute spectator geometry. No reaction or knowledge of their location is established.
+
+[Site access](development/hemimorphitevalue.csv) helped plant forecasts substantially. With the earlier logistic survival model, static positions scored .13421, forward projection .13365, reversed movement .13492 and exchanging CT site assignments .13690. For round prediction, surviving resources alone captured much of the gain. [Weapon cadence](development/hemimorphitecue.csv) lost the primary impact damage test, .52622 vs .52486 direct. At +125 ms it improved subsequent eight-tick shot order from .38342 to .35884, but median lead on successful wounded-first shot calls was only 31 ms.
+
+Run hemimorphitebank, base, fire, other, angle, score, route and deck in order with the hemimorphite prefix and 16.py suffix. Cue, value and view run separately. Three GPU seeds. Strict refits exclude both teams, event and map. Series intervals hold fits fixed. The combined result is exploratory after inspecting development controls. Clocks overlap. Validation and confirmation stayed closed.
