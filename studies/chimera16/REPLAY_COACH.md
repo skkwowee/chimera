@@ -3861,3 +3861,20 @@ Freeze at a miss. For spectator review, look for a projected new incoming camera
 - Falcons against FURIA, Mirage R24 tick 197820. CT1 missed. CT5's risk rose from 43% to 69%, but CT5 survived the next second.
 
 Only 65 of the 88 correct teammate calls gave at least 250 ms of lead. Use these moments to review positioning. From the player's view, check whether a teammate was covering the crossing and whether a visible exit stayed open. Keep unseen opponents, predicted lines and probabilities in spectator analysis. The miss marks the replay time and does not establish why someone else died.
+
+## Wollastonite | Two points to pause a trade
+
+**Before the kill**, pause on a miss. The model can name a potential trader before it knows who will die. At the first 20% alert per round, 106 of 352 calls across 1,794 rounds named the right player. Another 36 had a trade by a different teammate. Median lead among correct calls was 164 ms to the initial kill and 602 ms to the trade. This is a low-precision replay filter.
+
+- FaZe against MOUZ, Nuke R7 tick 53404. T3 missed. The model gave T1 a 38% chance of trading the next kill. CT1 killed T3 after 22 ticks and T1 killed CT1 another 41 ticks later.
+- Legacy against M80, Dust2 R5 tick 35793. T5 missed. The model gave T4 a 44% chance. CT2 killed T5 after 23 ticks and no trade followed within the deadline.
+
+**At the kill**, use the kill feed to select the forecast for the observed pair from the latest preceding miss. Across 6,645 distinct eligible kills, 820 were traded. On the 5,392 kills with more than one prior reading, the newer forecast improved trade Brier from .09302 to .08239.
+
+| First named alert across 1,735 rounds | Calls | Right player | False alarms | Mean forecast | Observed | Median lead on hits |
+|---|---:|---:|---:|---:|---:|---:|
+| 30% | 429 | 214 | 215 | 44.8% | 49.9% | 375 ms |
+| 40% | 280 | 162 | 118 | 51.8% | 57.9% | 344 ms |
+| 50% | 140 | 91 | 49 | 60.5% | 65.0% | 297 ms |
+
+The two review points have different eligibility and timing. At the 40% kill alert, 102 correct calls left at least 250 ms. For player review, rewind to the teammate's own view. Was the weapon ready, was the crossing visible, and how long did it take to reach the angle? Use hidden geometry and forecasts only in spectator analysis.

@@ -5931,3 +5931,38 @@ For the 11 possible net casualty outcomes, summed Brier improved .44002 to .4311
 - In the helper study, adding the other eight players' equipment to the dueling pair's equipment improved round Brier .16995 to .16426. The pair's weapons and firing timers helped predict the victim's death, .19567 to .19111.
 
 Strict refits exclude both teams, event and map. Fixed-forecast series intervals omit selection uncertainty. Set CH16_RESULTS for temporary files. Run bustamiterays16, net, field, time and role in order. Score, price, clock, edge, state and audit consume these outputs. Cue, view and value use existing development inputs.
+
+## Wollastonite | From the first casualty to the next trade
+
+### Which side loses more players in the next second?
+
+At 74,295 development misses, forecast no death or the first victim among all ten slots. For each possible victim, estimate who else dies within the same second. Average over the first-victim probabilities. Simultaneous deaths use lowest slot first. Remaining deaths are independent within each branch.
+
+| One-second casualty margin | Summed Brier |
+|---|---:|
+| Bustamite independent risks | .43111 |
+| Direct marginal risks with first-victim supervision | .42771 |
+| Same individual risks as Chain, removing their dependence | .42228 |
+| Shared follow-up risk across first victims | .40713 |
+| Chain with pair-specific follow-up risk | .40578 |
+| Relay with mean messages across duels | .40703 |
+
+Chain improved on Bustamite by .02533 [.02298, .02771], with gains in 60/61 series. Gains held on the first reading per round (.01783), team refits (.02462) and map refits (.02605). Removing dependence while preserving each player's probability cost .01650 [.01468, .01835]. Projected movement improved first-victim Brier from .40687 to .39245.
+
+The round result was much smaller. Replacing Bustamite's independent risks in its win blend changed Brier .144278 to .144179, gain .000099 [−.000030, .000232]. Direct marginal risks scored .144161. Giving each round equal training weight in the conditional logistic model did not improve the result.
+
+### Can we anticipate the trader?
+
+Forecast the first opposing gun kill within a second and a teammate killing that killer strictly later within 1.5 seconds of the kill. There were 32,881 first kills and 4,539 replies across overlapping readings. This is a separate event definition from the casualty margin above.
+
+- With all quiet readings included, using features of each possible helper against the prospective killer improved trade Brier .05380 to .05091. Projecting motion contributed .00075 [.00045, .00107]. The additional information from the original duel beyond helper interactions was inconclusive. Cycling helper scores among living teammates worsened the sum of ten named Brier components by .00612.
+- In 72,779 readings with step coverage, removing heading alignment cost .01416 on first-duel Brier. Removing recent damage and kill history cost .00197. Removing step and gunfire emission histories together had no reliable cost. The model still has many cues correlated with firing. Emission logs cannot establish hearing.
+- Integrating possible trades into the first-duel round forecast changed Brier .144619 to .144456, gain .000163 [−.000024, .000357]. The result does not justify a causal claim about an individual trade.
+
+### Independent tactical checks on development data
+
+- On 6,936 post-kill misses, fitting separate incoming-damage models for potential sightlines and covered positions improved source-or-no-hit Brier .17229 to .16898. Team and map refits held. First readings and round gains remain uncertain.
+- Among 364 qualifying rounds with a unique first helper, individual forecasts identified 299 correctly (82.1%) versus 61.3% for the nearest helper. Across all opportunities, combining helper forecasts improved any-hit Brier .16309 to .15871 over pooled features. At 40%, 218/409 alerts hit within a second and only 93 preceded victim death. This helper audit takes the first qualifying sample in stored order. Six of 961 rounds start out of chronological order.
+- Across 2,888 ongoing contacts, matching friendly bearings improved quarter-second same-rival coverage Brier .07131 to .06583, mainly from retaining existing coverage. Survival and win gains were unclear.
+
+Strict training excludes both teams, event and map. Intervals resample series with fixed forecasts and omit selection uncertainty. Use CH16_RESULTS with Bustamite rays, net and field outputs. Run wollastonitenet16 before score and weight. Run trade before control, then answer, post, audit and test. Cue, value and view use earlier development inputs.
