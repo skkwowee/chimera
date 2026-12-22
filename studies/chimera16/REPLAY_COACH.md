@@ -3462,3 +3462,13 @@ G2 vs MOUZ, Vertigo R16 tick 242259. T had an 89.7% forecast of gaining. T2 kill
 - [Other-opponent contact](development/goethitecue.csv) hit 130 of 200 with 70 misses, 69.2% expected versus 65% observed and 530 ms median lead. The MongolZ vs Aurora, Dust2 R5 tick 38724. T2 killed CT4 after 32 ticks. Monte vs paiN, Dust2 R14 tick 135082 produced a 92% miss.
 
 **Player review.** From your own footage, mark the teammate's shot and death separately. At which moment could you first cover the approach? Check the smoke and whether you had room to retreat. [Early sight calls](development/goethiteview.csv) at 15% hit 86 of 292 with 206 misses and 188 ms median lead. PARIVISION vs Vitality, Inferno R24 tick 249887. CT5 gained a line after four ticks, CT4 fell after seven and CT5 traded after 30. FaZe vs MOUZ, Nuke R13 tick 116181. CT2 had a 50% forecast but no sampled sight or shot. These are spectator-selected replays. They do not establish perception or the value of a specific decision.
+
+## Hausmannite · Pause again after a teammate falls
+
+**Spectator review.** The [trade replay](development/hausmannitedeck.csv) in dueldesk_local/hausmannite.html shows how each surviving teammate's trade chance changes. At the 250 ms update, 40% calls hit 245 of 445 across 1,777 eligible rounds, with 200 misses, 54.7% forecast and 55.1% observed. Median lead was 281 ms. Only 63 hits gave at least half a second. At the 500 ms update, 164 of 292 calls hit with 128 misses and 250 ms median lead.
+
+- Falcons vs Vitality, Mirage R16 tick 128030. T2 had killed CT3. CT4's trade chance reached 84.0%. CT4 traded 172 ms later, survived the window and CT won.
+- Falcons vs MOUZ, Dust2 R7 tick 59005. CT5 reached 83.9% after T1 killed CT1. No trade came and T won.
+- PARIVISION vs Vitality, Inferno R5 tick 48753. CT5 turned from 51° off target to 0.6° and killed T3 half a second later. FURIA vs Vitality, Inferno R5 tick 35368. T4 aligned on CT2 while exposed to three opponents. CT1 hit first and CT2 killed T4 ten ticks later.
+
+**Player review.** Freeze your footage at the friendly death. Check what you could cover then, then advance a quarter second and check whether stepping out opens another angle. [Friendly sight calls](development/hausmanniteview.csv) at 30% hit 84 of 164 with 80 misses and 344 ms median lead. Aurora vs PARIVISION, Dust2 R24 tick 223608. T3 fell after six ticks, T1 gained an estimated line at +32, fired at +45 and traded at +80. MOUZ vs Spirit, Mirage R22 tick 202992 gave 70% but no sampled sight or shot. Demo cues and observer-selected timing cannot establish what was heard or whether a peek would help.
