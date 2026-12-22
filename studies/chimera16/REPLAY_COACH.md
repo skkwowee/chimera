@@ -2222,3 +2222,23 @@ Trade calls cover 236 of 1,798 rounds. Only 15 hits gave a second of warning. Us
 In the [quiet teammate study](development/viburnumview.csv) separate individual forecasts improved delayed engagement Brier from .212567 to .211195 across 8,496 injuries. A calibrated 60% call was right 170 times in 267 rounds, with 97 misses and median 1.54 s lead. Only 52 hits preceded the wounded player's death. Engagement could involve a different fight. Older footstep proxies worked similarly. Actual perception is unknown.
 
 For player review hide enemy tracks and forecasts. Pause on a friendly damage report. Ask which teammate could follow, what information they had and whether they were already covering another lane. Check the public feed before crediting a rescue.
+
+## Willowfin — follow someone outside the opening duel
+
+Run willowfindeck16 and open outputs/chimera16/dueldesk_local/willowfin.html. Pause at the original hit. These [six overlapping lists](development/willowfindeck.csv) use both teams' information for offline spectator review. Each keeps one qualifying call per round.
+
+| Call | Hits / calls | Misses | Forecast / observed | Median lead |
+| --- | ---: | ---: | ---: | ---: |
+| Player in a lethal exchange ≥45% | 209 / 399 | 190 | 49.9% / 52.4% | 1.55 s |
+| Exact killer and victim ≥20% | 125 / 527 | 402 | 23.7% / 23.7% | 1.56 s |
+| Third party hits helper ≥12% | 107 / 564 | 457 | 15.4% / 19.0% | 1.80 s |
+| Player kills then gets traded ≥10% | 55 / 477 | 422 | 13.0% / 11.5% | 1.47 s |
+
+Entry covers 399 of 1,798 rounds. The first three lists require the watched player's first relevant exchange to start one to three seconds later. The trade list measures lead to the return kill. Use entry to choose a camera. Avoid promising a particular kill.
+
+- MOUZ–Spirit, Nuke round 8, 41.89 s after freeze. CT2 kills T4 and then T1. Watch CT3, who has no straight opening on T3 in the projection. CT3 kills T3 at +2.86 s. The entry estimate was 63%, up from 48% without routes.
+- Aurora–PARIVISION, Dust2 round 2, 45.12 s. After T4 hits CT3, CT1 gets a 65% entry forecast. Nobody dies in the next three seconds. T wins.
+
+A separate [outside threat test](development/willowfincue.csv) selects a potential trader and predicts who first hits them. Delayed attacker Brier improved .162443 to .160971. Across the full three seconds 341 of 786 first alerts at 25% were correct, but just 122 gave a second of warning.
+
+For [friendly review](development/willowfinview.csv), hide unseen opponents and ask which teammate could reply before the injured player fell. Among 8,496 injuries, quiet helpers hit the shooter 1,423 times, only 420 before victim death. Only 137 had a full quiet second first. Predicting the two steps separately failed to improve the direct score. The teammate who trades a death and the one who can reach the fight in time to help face different situations. A demo cue cannot tell us what they heard.

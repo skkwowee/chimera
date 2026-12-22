@@ -3023,3 +3023,32 @@ Holding out teams and event, map alone, or additionally excluding every shared p
 **Round odds.** Average Objective with a training-only estimate of win chance integrated over the predicted losses. Strict .145489 versus Ulmus .145716, gain .000227 [.000017, .000408]. First-only .202010 versus .202055 is uncertain. Independent risks gave .145480. Better casualty dependence adds no clear win signal. The separate [pricing test](development/viburnumvalue.csv) using Ulmus risks reached .145629 with an interval crossing zero against Ulmus. Carrier mortality Brier improved from team mean .082519 to individual .062094, though forecasts averaged 9.49% versus 11.03% observed. This measures the current carrier dying regardless of subsequent possession.
 
 After Ulmus run viburnumnet16, viburnumstart16 with --prepare then without, viburnumvalue16, viburnumscore16 with and without --impact, then viburnumpartition16 and viburnumdeck16. Run viburnumcue16 and viburnumview16 independently. Development only. Fixed-forecast series intervals omit search and refitting uncertainty. The refits overlap. Both reserves remain closed.
+
+## Willowfin — does the rest of the server matter at impact?
+
+Forecast at the original gun injury, including fatal hits. Across 13,875 preplant injuries there were 81,319 living player observations outside that initial pair. In 8,303 of those, the player's first subsequent opposing gun kill or death came one to three seconds later. Predict the opponent and direction, scoring earlier, tied or absent events as null. This gives ten directions plus null per player. Average the summed Brier across eligible players within each injury.
+
+**[Primary test](development/willowfinscore.csv).** Predict early fights first, then late fights conditional on no earlier unique exchange. Strict score .176759 vs .177036 with a single distribution over the same 21 early, late and null outcomes. Gain .000277 [.000149, .000412], positive in 46 of 61 series. Team, map and player-disjoint refits also improved. On the first injury alone the interval includes zero. Conditioning the later fate on a kill improved the four-state survival and trade forecast .141476 to .139972 over its parallel head.
+
+**[Navigation](development/willowfinnav.csv)** mattered more. Straight movement with body-width opening tests gave .180332. Adding current route geometry alone gave .180040. Adding weighted clearance at nearby reachable positions gave .177429, improving 59 series. Directional weights helped again. Swapping a player's route features with a teammate gave .179523. Keeping only their own routes scored .177555 and only their opponent's .178469. Each side's movement contributes information. The probes hold one player still, approximate smoke and ignore some physical constraints.
+
+Reversing the toward and away columns during refitting allows the model to relearn the permutation. A [frozen test](development/willowfinturn.csv) reproduced the Heading predictions exactly, then reversed the columns at inference alone. This cost .000219 [.000162, .000282]. Averaging both directions cost .000106 and substituting a teammate's route features cost .009412. These perturbations can create unrealistic combinations.
+
+Delayed event history cost .008542 on immediate firing versus injury even with pair damage retained. Listener swaps and team pooling showed little difference on the delayed lethal target. Dropping both sound flags slightly improved immediate prediction. Emissions, poses and other actors remain visible to this spectator model. Perception cannot be recovered from these comparisons.
+
+### Round odds at impact
+
+[Two-second model](development/willowfinvalue.csv). The strict roster model scored .155932, current context .153448 and Objective with C4 and kit information .152715. Average Objective and its estimate integrated over Viburnum's casualty distribution. The result was **.151816**, gain .000899 [.000538, .001245], with ten-bin calibration error .00804 to .00580. Holding individual risks fixed and assuming independence gave .151817. The player-disjoint gain was .000968. Map calibration worsened. At 90 seconds or later the strict gain was .002702 across 1,465 injuries. On 1,798 first injuries .204798 to .205290 was inconclusive.
+
+[Three-second comparison](development/willowfinbridge.csv). Combine a player's chance of dying first with their chance of killing first and then dying. Learn the value of team losses only on the training fold. Average each resulting forecast with Objective. Compare against a separate model valuing just the two initially involved players' losses. Both still use the whole board to predict fights. The comparison tests whose predicted outcomes enter the win estimate.
+
+| Held out | Initial pair | All players | Gain and series interval |
+| --- | ---: | ---: | ---: |
+| Both teams, event and map | .152261 | .151814 | .000447 [.000155, .000729] |
+| Teams and event | .149567 | .149084 | .000483 [.000153, .000809] |
+| Map | .151780 | .151287 | .000493 [.000210, .000774] |
+| Strict plus every shared player | .153012 | .152592 | .000420 [.000140, .000701] |
+
+Pricing only the remaining players gave .152242. Removing the second pass of opponent messages gave .151998. The three-second estimate essentially tied the strong two-second model. Explicitly including deaths after a kill had uncertain incremental value, as did navigation for the win target alone. The first-injury comparison was inconclusive. This exploratory analysis approximates losses as independent and omits tied first exchanges and non-gun deaths without an earlier gun kill. It measures prediction, with no causal credit assigned to a player.
+
+After Viburnum run willowfinbank16, willowfinnet16, willowfinscore16, willowfinnav16 first normally then with --score, and willowfinturn16. Run willowfinvalue16 before willowfinbridge16 and willowfindeck16. Run willowfincue16 and willowfinview16 separately. Development only. Overlapping panels, repeated clocks and fixed-forecast series intervals omit search uncertainty. Both reserves remain closed.
