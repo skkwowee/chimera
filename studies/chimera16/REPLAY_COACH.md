@@ -3080,3 +3080,22 @@ Use support for review. All 490 calls named attackers. Of the 119 misses, 56 had
 - FUT–Astralis Mirage R1 tick 8515. In the postplant study CT2 reached contact at +3.14 s and CT4 followed 0.58 s later. The first 50% backup alert hit 44/72 but captured only 44 of 278 positive rounds.
 
 For player review, replay from their own camera. Pause as the carrier commits, identify which teammate is available to cover, and check whether the player can keep the approach in view through the plant. Keep spectator positions and probabilities out of the call. Demo reports cannot establish perception or intent.
+
+## Danburite | Can someone answer the next kill?
+
+Open dueldesk_local/danburite.html for spectator review. The first three bars show how the preplant phase might end in eight seconds. The last shows the chance it continues. Select a player metric and reveal the first gun casualty and reply. Thresholds and the direct casualty head were selected in development. Each list takes one first alert per eligible round. Lead is to the death on hits.
+
+| Call | Coverage | Mean forecast | Hits | Misses | Median lead |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Untraded ≥60% | 20.1% | 68.6% | 254/358 | 104 | 0.45 s |
+| Untraded in 2–8 s ≥20% | 24.7% | 25.3% | 118/439 | 321 | 3.78 s |
+| Traded ≥10% | 12.1% | 12.6% | 26/215 | 189 | 0.30 s |
+| Trigger carrier untraded ≥35% | 17.3% | 49.8% | 156/308 | 152 | 0.73 s |
+
+Only 73 of 254 high-confidence hits gave a full second. In 311 of 439 delayed alerts the selected player was already alone, including 90 hits. The defender rotation study gave 80/177 hits at 30% under quiet conditions with only remote reports. Of these, 67 first crossed 75 units at least a second later.
+
+- Falcons–Vitality Mirage R18 tick 145431. CT3 killed T5 after 0.33 seconds. The reply followed 1.03 seconds later. CT still won.
+- Falcons–FURIA Mirage R1 tick 2148. T4 had the C4 at the trigger and a flash report. Despite 77% estimated untraded risk, T4 killed the 1 HP CT5 after 0.92 seconds. The plant came after 27.84 seconds.
+- FURIA–Vitality Inferno R4 tick 28766. In the separate approach study the model gave 89.5% to contact and failed planting. T1 traded CT4 within 0.22 seconds of T4's death, recovered the bomb and planted at +11.17 seconds.
+
+Player debrief should use only the player's perspective. Pause before committing, check where the nearest teammate can cover the crossing, and identify who could recover the bomb. Keep hidden positions and model odds in spectator review.

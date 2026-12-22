@@ -4677,3 +4677,20 @@ The separate site mixture scored .181855. Exploratory Anchor, simplifying plant 
 At 4,892 carrier approaches, post-smoke motion failed the primary ten-second control test. An exploratory two-stage forecast of supported access by +5 s and plant there by +20 s improved .071305 → .070453 [.000262, .001472 gain]. Early plants count. Carrier alone nearly matched the result. At 2,735 quiet postplant CT pauses, fresh movement vs older movement gave .12670 vs .12690 for a second CT acting after contact. This difference was uncertain.
 
 Development only. Intervals resample series with fixed predictions and omit search. Run kornerupinebank, net and count then score, audit, check, price, calls and deck with kornerupine prefix and 16.py suffix. Cue, view and value are separate. Both reserves remained closed.
+
+## Danburite | Can defenders get there in time?
+
+The best win signal came from splitting a round into plant, T win without plant and CT win without plant. Model the value after planting separately. Adding nearest-opponent gaps to this approach yielded **.180128 first-read T-win Brier vs .181877 for Pressure** on 1,808 rounds. The exploratory Coarse gain was .001749 [.000345, .003277], positive in 38/61 series. Team, map and player-clean refit gains were .001479, .001769 and .001722. The improvement across all 9,020 pauses was inconclusive. The primary Resolve model scored .181064. These fixed-fit series intervals omit selection uncertainty. Keep the result provisional.
+
+### Where does the timing model help?
+
+At 7,997 distinct preplant pauses 32 ticks after a gun death, 3,486 led to plants, 702 to T wins without a plant and 3,809 to CT wins without a plant. Resolve at plant completion or round end. We cannot distinguish canceled plant attempts from rounds where nobody tried. One prior audit found no begin or abort events in 35 development demos.
+
+- Five windows ending at 3, 8, 16, 32 seconds and round resolution gave .570862 four-way Brier on 1,777 first preplant pauses vs .573355 direct, inconclusive. The four classes split planted outcomes by winner too.
+- Predict the first victim of opposing gunfire before plant within eight seconds, then a trade within 96 ticks. Trades require another teammate to kill the shooter by gun and survive that tick. Ties share credit. Ten named untraded risks plus none scored .654084 vs **.651067** for the shared direct head. Removing opposing pressure cost .047851. Repeating current rays in place of movement projections cost .010475 [.004934, .016204]. Cycling risks among living teammates cost .180602.
+- Extending Pressure with observed paths in training and averaging over forecast victims, replies and no-loss outcomes scored .182137. Using hindsight scored .162581. Most of that retrospective advantage remained with victim identities randomized within side.
+- On shorter fits, adding motion and turns relative to earlier shot and step emitters improved delayed untraded Brier .435631 → .434432 [.000250, .002158 gain]. The benefit failed to transfer reliably and earlier turns worked about as well. These features use spectator positions.
+- Separately, assigning a potential step report to the defending teammate near the corresponding site improved CT rotation Brier .08543 → .08501 on 59,570 candidate pauses. With four seconds of movement history the gain was .00015 [.00004, .00027]. In 1,338 matched quiet situations with one potential listener, other CTs rotated toward that player's closer site 16.4% vs 7.9% in reverse. Shared tactical context could explain both events. No direct evidence of hearing or communication.
+- On 1,576 supported carrier approaches, forecasting a CT gun hit on the group in five seconds and no same-site plant within 15 seconds improved .098220 → .096575 with CT arrival and plant timing. The primary named defender result was uncertain.
+
+Development only. Run danburitebank, net, fight and sense before score, check, price, audit, calls and deck with danburite prefix and 16.py suffix. Value, view and cue run separately. Neither reserve was opened.
