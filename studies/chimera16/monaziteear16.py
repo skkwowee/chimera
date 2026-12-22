@@ -114,7 +114,7 @@ class FoldPrior:
         return torch.cat([self.baseline[index], self.flags[rows]], dim=-1)
 
 
-def run(where, models, setup, design, model=Clock, summarize=collect, auxiliary=None, width=1675):
+def run(where, models, setup, design, model=Clock, summarize=collect, auxiliary=None, width=1675, prior_factory=None):
     torch.use_deterministic_algorithms(True)
     torch.backends.cuda.matmul.allow_tf32 = True
     print(torch.cuda.get_device_name(), flush=True)
@@ -146,6 +146,8 @@ def run(where, models, setup, design, model=Clock, summarize=collect, auxiliary=
             ts = time.monotonic()
             args, flags, steps = design(t, u, state, key)
             prior = FoldPrior(u[s], flags)
+            if prior_factory is not None:
+                prior = prior_factory(prior, state, split, s, key)
             p = (
                 torch.stack([fit(args, target, prior, split, key, seed, model, steps) for seed in SEEDS])
                 .mean(0)

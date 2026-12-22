@@ -2944,3 +2944,13 @@ Lead runs to the first new death for team calls and the named death otherwise. T
 * Spirit–Vitality, Mirage R12 tick 93773. Slot 10 held an AWP at the initial kill and killed slot 4 on first contact 91 ticks after the forecast. Of 286 first 10% alerts for a fatal return hit, 59 hit and ten gave a second before personal fire or damage.
 
 **Player review.** Check your HP after the first exchange. While replaying your own view, mark when your gun was available and when a teammate could cover you. Use the recording to verify audible cues. Demo proximity cannot establish perception or why someone chose an angle.
+
+## Andradite | Can the defender’s teammate answer in time?
+
+Use the offline spectator replay andradite.html. Pause on Mirage round 7 tick 52972. CT2 just injured T2. The model gives 46% to a fatal next hit by CT2 followed by a trade. CT2 killed T2 after 12 ticks and T4 returned the kill five ticks later. T won. Compare Dust2 round 10 tick 73190. The 46% CT2 against T1 trade call failed when T4 killed CT2 first. Review where the supporting player was aiming when damage began.
+
+First calls per 1,798 rounds, with overlapping lists. A 35% fatal threshold gave 788/1,166 correct and 378 misses, 64.4% expected and 67.6% observed. Median successful lead was 0.109 s. Only two successes gave a second before either player fired. Late calls at 8% got 63/676 with 12.1% expected and 11 clean one-second successes. Trades at 5% got 121/900 with 9.8% expected and no clean one-second successes.
+
+For longer lead, inspect MongolZ–Spirit Dust2 round 13 tick 103954. A 79% multi-victim HE call preceded four hits by 1.30 s. Across 20 such calls above 50%, 13 succeeded versus 63% expected. The small sample limits confidence.
+
+Spectator forecasts use unseen positions. Demo sound and visibility estimates cannot tell us what someone perceived. In player review hide the opponent information and ask when the player last had a confirmed cue, whether their teammate could cover the crossing and when their weapon could fire.

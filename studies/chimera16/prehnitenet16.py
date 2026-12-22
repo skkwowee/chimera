@@ -115,12 +115,14 @@ class Race(Health):
         super().__init__(*args)
         self.burst = torch.nn.Parameter(torch.zeros(args[0], WIDTH, 4, device=self.bit.device))
 
-    def forward(self, x, e, z, live, op, offset):
+    def forward(self, x, e, z, live, op, offset, adjustment=None):
         n, m = live.shape[:2]
         size = 50 * WIDTH
         (out, cond), event, amount, _ = super().forward(x, e, z, live, op, offset[..., :-size])
         f = offset[..., -size:].reshape(n, m * 50, WIDTH)
         adjusted = cond + (2 * (f @ self.burst)).reshape(n, m, 10, 5, 4)
+        if adjustment is not None:
+            adjusted = adjusted + adjustment
         bump = adjusted.logsumexp(-1)
         old = out[1]
         ending = torch.cat([old[..., :5] + bump, old[..., 5:]], -1)
