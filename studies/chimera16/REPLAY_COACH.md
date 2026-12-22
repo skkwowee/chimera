@@ -3494,3 +3494,22 @@ Only 86 of the 300 correct high-confidence shot calls gave a quarter second of l
 - FURIA–Vitality, Inferno R5 tick 35368. T4 faced CT2 with three lines open. CT1 hit first and CT2 killed T4 ten ticks later despite a 71% follow-up kill forecast. The 55% follow-up list hit 81/132 with 68% mean forecast and 280 ms median lead.
 
 For player review, hide spectator names, enemy positions, model probabilities and inferred bearings. Replay the player's own view and available audio. Ask what they could confirm, what their teammate called and whether their next move kept a trade possible. Demo reports, smoke estimates and sampled sight cannot establish what they perceived.
+
+## Maghemite · A different target
+
+Pause the offline spectator deck from maghemitedeck16.py 250 ms after the first reading of a gun kill. Gold highlights the predicted damage dealer and recipient. Only rivals who went 750 ms without firing can start this particular forecast. Anyone can trade. The alternate list calls a hit on someone other than the original killer. Score both names by 1.5 seconds after the original kill.
+
+| First call per list in 1,777 rounds | Calls | Correct | Misses | Expected | Observed | Median lead on hits |
+|---|---:|---:|---:|---:|---:|---:|
+| Any pair ≥25% | 825 | 416 | 409 | 48.0% | 50.4% | 375 ms |
+| Any pair ≥50% | 434 | 274 | 160 | 63.9% | 63.1% | 297 ms |
+| Alternate ≥15% | 501 | 177 | 324 | 34.9% | 35.3% | 375 ms |
+| Alternate ≥35% | 240 | 127 | 113 | 50.3% | 52.9% | 328 ms |
+
+The deck credits a predicted pair among tied first contacts. The 50% list includes one credited tie and 166 correct calls with at least 250 ms lead.
+
+- Falcons–FURIA, Mirage R17 tick 145818. CT2 killed T5. T4 hit CT4 after 156 ms as forecast. CT2 went untraded and CT won. A hit on a second defender can be a useful commentary detail even when the trade never arrives.
+- PARIVISION–Vitality, Mirage R16 tick 140466. After CT2 killed T5, the forecast gave T4 hitting CT3 a 78% chance. No qualifying damage followed in the window. Avoid narrating a predicted target as a decision already made.
+- The separate turn study produced 16 correct late sight-then-shot calls and 132 misses at 8%, median lead 688 ms. In Spirit–The MongolZ Dust2 R8 tick 61058, CT3 turned −54° as predicted without gaining the sampled line or firing.
+
+For player review, hide the spectator panel and use only the player's own view, audio and available calls. Ask which angle their teammate could cover and what information they had before shifting aim. Leave hidden positions and inferred sound directions out of advice.

@@ -5271,3 +5271,34 @@ For 1,327 selected responders without sampled sight of their teammate's killer a
 Development only. Strict refits exclude both teams, event and map, Teams allows the map and Maps holds out the map alone. Intervals use 10,000 paired series resamples of fixed forecasts. Many overlapping tests, thresholds and prior screens share this data. Selection and refit uncertainty are excluded. Neither validation nor independent confirmation was opened. No inference of perception or causality.
 
 Reproduce from the Hausmannite caches with ramsdellitetime16, ramsdellitepulse16 and ramsdelliteonset16 in sequence, then score, parts, price and deck with the same prefix. Cue, value and view are separate studies. All scripts use the development data. Small aggregate results live in development/ramsdellite*.csv.
+
+## Maghemite · Who hits whom after a kill?
+
+**The next fight often involves someone else.** At +250 ms there were 7,669 readings with at least one living rival who had not fired during the last 750 ms. That group dealt gun damage in 1,312 cases before kill +96 ticks. About 39% of the first damage went to a teammate of the killer, splitting credit for tied first contacts. A trade-only forecast omits that action.
+
+### Follow all the available targets
+
+Build the full grid of living rival and opponent pairs at four Hausmannite readings. For each direction include recent movement, gaze change, resources, damage, flashes, nearby shot and step proxies, four-point lines through estimated smoke and projected exposure. A shared network forecasts the first quiet shooter, the first directed gun damage by that group, and the 22 outcomes of another kill, trade by any rival and trader survival. Trade and survival use the Hausmannite deadlines. All names are slots within the demo.
+
+Link conditions damage on the first predicted shooter and the final outcome on who dealt that damage and whether it hit the killer. Integrate all branches within each seed. Direct learns the same outcomes independently with a shared encoder. Brier sums over 25 possible pairs and no qualifying hit.
+
+| First damage pair at +250 ms | Strict | Hold teams and event | Hold map |
+|---|---:|---:|---:|
+| Link | .218696 | .218264 | .217391 |
+| Direct | .218441 | .217763 | .217149 |
+| Pool each rival's targets together | .242198 | .241734 | .240938 |
+| Rotate recipients except the killer after fitting | .241501 | .241285 | .240388 |
+
+Link gained .023502 [.019950, .027106] over Pool and .022805 [.019558, .026271] over rotated recipients. Rotating preserves the damage source and the killer's risk. Most of the gain over pooling is about **which target** gets hurt. Whether anyone gets hurt improved by just .000575 [−.000083, .001251]. Link versus Direct was unresolved across all readings, −.000255 [−.000891, .000369]. First per round favored Link by .001524 [.000395, .002648]. Removing projections from the pair grid cost .002010. Wrong movement, older movement and missing sound had uncertain costs in this comparison. Existing summaries still contain coarse activity.
+
+### What carries through to round victory?
+
+- Adding comparisons with each player's other simultaneous fights improved the joint double, trade and survival score .191887 to .191499 against equal-width blank channels. Borrowing comparisons from another living rival scored .192117. No clear improvement on the first hit pair. On all 7,891 readings at +250 ms the joint forecast gave killer-side round Brier .136647 versus .137136 from state alone and .136694 from Hausmannite Stage. The gain over Stage was .000047 [−.000081, .000170]. Pricing the first quiet hit pair alone scored .137144.
+- Separately, at 1,379 half-second opportunities with a possible open line, model kills and deaths of the shooter and other allies through kill +128 ticks. Integrating the 16 outcomes scored .152106 versus .155278 for direct round prediction with ally geometry. Gain .003172 [.000351, .005840]. The gain over the previous staged model was uncertain, and first readings did not improve. Ally geometry helped predict another ally's kill (.125796 to .111329), though old geometry worked about as well.
+- At 13,169 separate preplant wound +2 s readings, Reset adds teammates moving away from surviving rivals' earlier locations and quiet opponents near the alternate site. T-win Brier .126828 to .126367, gain .000462 [−.000087, .001012]. First per round .176088 to .175443 [.000046, .001273 gain]. Equal round weights .120146 to .119345. Team and map refits reached .125991 and .126164. Matched pre-kill movement performed similarly, wrong-player controls remained close and five-second mortality worsened slightly. The trajectory may already have been underway.
+
+### Where the sequence fails
+
+Predicting the next turn from anonymous gunfire direction still helped with the turn itself. Routing that prediction into sight, shots, survival, trades and wins gave no clear gain. Only 60 of 1,327 selected responders acquired a later estimated line to the same killer and then fired within the specified window. A second experiment on quiet guns conditioned the first hit on the first shot and trade on the first hit, retaining player and quarter-second bin. Shooter and time improved .371000 to .370234, but hit and time worsened .159245 to .159887. Trade and time .108009 to .108203, gain −.000194 [−.000534, .000137].
+
+Development only, 10,000 paired series draws with forecasts fixed. Strict excludes teams, event and map. Intervals omit selection across many overlapping tests and refit uncertainty. Validation and independent confirmation remain closed. Rebuild from the Hausmannite caches using maghemitebank16, then chain, pair and cross with the same prefix. Score, focus, price and deck consume these forecasts. Cue, view and value are separate checks. Recorded cues and positions cannot establish awareness or causation.

@@ -21,6 +21,7 @@ def page():
     s = s.replace("Pick a player before the plant", "Review the trade after a gun kill")
     s = s.replace("First pickup by 20 s", "Initial trade estimate").replace("Plant by 20 s", "Updated trade estimate")
     s = s.replace("Pick up first and plant", "Trades and survives").replace(" Dashes indicate CT slots.", "")
+    s = s.replace("C4 marks the current holder.", "Gold marks the forecast player.")
     return (
         s[: s.index("<p>At wound")]
         + """<p>Each list keeps the first qualifying call in a round.
