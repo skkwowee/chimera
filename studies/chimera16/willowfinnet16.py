@@ -90,6 +90,9 @@ class Exchange(nn.Module):
         self.dk = tensor(K)
 
     def forward(self, x, e, z, live, op, offset):
+        return self.encode(x, e, z, live, op, offset)[0]
+
+    def encode(self, x, e, z, live, op, offset):
         n, m = x.shape[:2]
         a = F.dropout(F.silu(x.flatten(1, 2) @ self.player + self.prior), 0.16, self.training)
 
@@ -118,7 +121,7 @@ class Exchange(nn.Module):
         else:
             early, late = F.pad(q, (0, 1)).log_softmax(-1).unbind(-2)
             law = torch.cat([early[..., :10], early[..., 10:] + late], -1)
-        return law, unit, win
+        return (law, unit, win), h, actor
 
     def loss(self, out, y, actor, hit, live, op):
         law, unit, win = out
@@ -150,7 +153,7 @@ class Exchange(nn.Module):
         return torch.cat([(pred * live[..., None]).flatten(2), win.sigmoid()[..., None]], -1)
 
 
-def fit(args, target, prior, split, key, seed, *, perturb=None):
+def fit(args, target, prior, split, key, seed, *, perturb=None, model_type=Exchange):
     x, e, z, live, op = args
     y, actor, hit = target
     tr, te = split
@@ -161,7 +164,7 @@ def fit(args, target, prior, split, key, seed, *, perturb=None):
     xm, xs = standard(x.flatten(0, 1), (w[..., None] * live).flatten(1))
     em, es = standard(e.flatten(0, 1), (w[..., None] * op).flatten(1))
     zm, zs = standard(z, w)
-    model = Exchange(n, x.shape[-1], e.shape[-1], z.shape[-1], key)
+    model = model_type(n, x.shape[-1], e.shape[-1], z.shape[-1], key)
     opt = torch.optim.AdamW(model.parameters(), lr=0.004, weight_decay=0.2, fused=True)
     draw = tensor(np.stack([rng.choice(np.flatnonzero(a), (STEPS, BATCH)) for a in tr]))
     row = torch.arange(n, device=DEVICE)[:, None]

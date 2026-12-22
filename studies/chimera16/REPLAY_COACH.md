@@ -2242,3 +2242,22 @@ Entry covers 399 of 1,798 rounds. The first three lists require the watched play
 A separate [outside threat test](development/willowfincue.csv) selects a potential trader and predicts who first hits them. Delayed attacker Brier improved .162443 to .160971. Across the full three seconds 341 of 786 first alerts at 25% were correct, but just 122 gave a second of warning.
 
 For [friendly review](development/willowfinview.csv), hide unseen opponents and ask which teammate could reply before the injured player fell. Among 8,496 injuries, quiet helpers hit the shooter 1,423 times, only 420 before victim death. Only 137 had a full quiet second first. Predicting the two steps separately failed to improve the direct score. The teammate who trades a death and the one who can reach the fight in time to help face different situations. A demo cue cannot tell us what they heard.
+
+## Xylia — replay a new sight line
+
+Run xyliadeck16 and open outputs/chimera16/dueldesk_local/xylia.html. Choose a player outside the original duel. Reveal unlocks a second scrubber with two seconds of recorded movement at quarter-second intervals. Crosses mark last available live samples. Both teams are visible to spectators. A sight line may be one-sided, and short peeks can fall between samples.
+
+| First call per round | Hits / calls | Misses | Forecast / observed | Median lead | Hits ≥1 s ahead |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lethal exchange ≥45% | 275 / 555 | 280 | 50.7% / 49.5% | 1.67 s | 275 |
+| New line ≥55% | 651 / 999 | 348 | 65.4% / 65.2% | .50 s | 207 |
+| Named late line ≥25% | 92 / 310 | 218 | 28.2% / 29.7% | 1.25 s | 92 |
+| Fires first ≥40% | 439 / 875 | 436 | 49.1% / 50.2% | .70 s | 142 |
+| Kill and survive ≥20% | 262 / 956 | 694 | 25.3% / 27.4% | 1.18 s | 159 |
+
+The [lists](development/xyliadeck.csv) overlap. New line covers 999 of 1,798 rounds. The lethal exchange list finds more hits than Willowfin at the same threshold but also calls more rounds. At [matched clocks](development/xyliacall.csv), the two camera choices hit 304 versus 302 times in 625, an uncertain difference.
+
+- FUT–Vitality, Mirage round 1 at 30.38 s after freeze. T4 and CT4 may see each other at +1.00 s. T4 fires at +1.02 and kills CT4 at +1.62. CT still wins. The sample is too coarse to measure reaction speed.
+- Spirit–Vitality, Mirage round 7 at 66.12 s. CT4 receives an 88% new-line forecast. No new line registers within two seconds, yet CT4 kills T5 after .73 s. A forecast miss can flag a limitation of the visibility label.
+
+For a player review use only friendly evidence. In the [step study](development/xyliaview.csv), team movement and individual reports helped predict who gives or takes the next hit. Inferred sound regions alone added little. With map routes and possible openings, the 12% list got 96 of 631 calls right, with 535 misses and 2.45 s median warning. Use it to ask who had support when a cue occurred. Leave enemy positions out of the player prompt. The demo cannot confirm awareness or communication.

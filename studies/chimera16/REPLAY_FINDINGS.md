@@ -3052,3 +3052,45 @@ Delayed event history cost .008542 on immediate firing versus injury even with p
 Pricing only the remaining players gave .152242. Removing the second pass of opponent messages gave .151998. The three-second estimate essentially tied the strong two-second model. Explicitly including deaths after a kill had uncertain incremental value, as did navigation for the win target alone. The first-injury comparison was inconclusive. This exploratory analysis approximates losses as independent and omits tied first exchanges and non-gun deaths without an earlier gun kill. It measures prediction, with no causal credit assigned to a player.
 
 After Viburnum run willowfinbank16, willowfinnet16, willowfinscore16, willowfinnav16 first normally then with --score, and willowfinturn16. Run willowfinvalue16 before willowfinbridge16 and willowfindeck16. Run willowfincue16 and willowfinview16 separately. Development only. Overlapping panels, repeated clocks and fixed-forecast series intervals omit search uncertainty. Both reserves remain closed.
+
+## Xylia — when both players move
+
+Forecast from the instant of the initial hit on the same 13,875 injuries as Willowfin. The first test asks who kills whom one to three seconds later. The second asks which player gains a new sight line, what they do next and whether they survive. All models use development data. Both reserves remain closed.
+
+### Paired route probes
+
+Keep Willowfin's movement and nearby route estimates. Sample up to twelve additional reachable positions per actor in six directions and two bands, up to 300 and 301–575 route units. Test fire lines from each eye to the other's head or chest, holding aim, stance and smoke fixed. Solo moves each actor separately. Both adds simultaneous combinations. Endpoints approximate opportunities. They do not imply both players can occupy them at the same time.
+
+[Summed Brier](development/xyliascore.csv) names the opponent and direction for each living player outside the original duel, with null for an earlier, tied or missing first opposing firearm kill or death. Average across those players within each clock. The primary strict gain over Solo held in 51 of 61 series.
+
+| Held out | Willowfin | Solo | Both | Gain over Solo and series interval |
+| --- | ---: | ---: | ---: | ---: |
+| Both teams, event and map | .176759 | .174784 | .173339 | .001445 [.001077, .001781] |
+| Teams and event | .176409 | .174804 | .173457 | .001347 [.001020, .001667] |
+| Map | .176681 | .174494 | .172683 | .001811 [.001505, .002111] |
+| Strict plus all shared players | .176831 | .174920 | .173285 | .001635 [.001300, .001936] |
+
+The longer route band carried much of the improvement. Near alone scored .174872 and distant alone .173455. Assigning joint openings to the wrong opponent cost .000695. Keeping only openings exclusive to joint movement alongside Solo scored .173272. The timing decomposition versus direct .173462 was inconclusive. On the first injury of each round, Both improved .122075 to .120304 over Willowfin, but its edge over Solo was uncertain.
+
+### Forecast the response before the line opens
+
+For each player, exclude opponents already in estimated sight in either direction. Sample every quarter second for two seconds. Choose the first new opponent on either screen, resolving ties by visible aim angle then slot. Estimate which side could see the other, whether contact starts before one second, and the opponent's slot. This gives 30 possibilities plus no contact. Only training labels and scoring use future positions.
+
+The [response model](development/xyliaresponse.csv) averages over those possibilities at inference. Flat predicts the same sight states but learns reactions and outcomes in parallel. Both score no contact as a separate outcome. A response is firing before taking gun damage or tied, taking gun damage first, or neither within half a second of the sample. A shot may belong to another fight. Fate combines killing that opponent and surviving through three seconds.
+
+| Outside players, strict | Flat | Conditional | Gain and series interval |
+| --- | ---: | ---: | ---: |
+| Response, all injuries | .196478 | .193768 | .002710 [.001956, .003400] |
+| Response, first injury | .133627 | .132325 | .001303 [.000466, .002136] |
+| Fate, all injuries | .205728 | .202527 | .003201 [.002529, .003835] |
+| Fate, first injury | .138714 | .137043 | .001670 [.000941, .002414] |
+
+Team, map and player-disjoint response gains were .002450, .002337 and .002511. Much of the gain came from separating no contact. Pool does that alone and scored .194072. Knowing the distribution over specific states added .000304 [.000136, .000471]. Flat slightly improved contact detection itself. Removing anonymous sound proxies improved response Brier to .193369. Spectator inputs still include emissions and player locations.
+
+### Team consequences
+
+[Pricing three-second losses](development/xyliabridge.csv) scored .151865 versus Objective .152715. This tied Willowfin .151814 within uncertainty. Retain the two-second Half benchmark .151816. A [persistent angle model](development/xyliavalue.csv) worsened first-injury Brier from .205290 to .206140. Shrinking toward pre-hit resources at full strength helped first-injury calibration error .02194 to .01467 but left Brier essentially unchanged.
+
+The separate [race for support](development/xyliacue.csv) asks whether an ally kills the original shooter before any ally falls to opposing gunfire. Joint geometry improved three-state Brier from .384878 to .382903, gain .001974 [.001184, .002757]. Wrong teammate assignments cost .000795. The gains did not clearly extend to delayed warnings or win odds versus the marginal model.
+
+After Willowfin run xyliabank16 and xylialabel16. Run xylianet16, xyliascore16 and xyliabridge16. Run xyliareact16, xyliaresponse16, xyliacall16 and xyliadeck16. Run xyliacue16, xyliavalue16 and xyliaview16 independently. Intervals resample series with fixed forecasts. They omit training and search uncertainty. Refits overlap. All effects are predictive associations.
