@@ -2606,3 +2606,12 @@ Open local dueldesk_local/epidote.html. Lane and Sidestep refer to hypothetical 
 - Mirage R5 tick 34114. T5 had both report flags and a potential lateral opening. The 59% trade call landed at +1.344 s. T5 survived the follow-up window but T lost.
 - Mirage R19 tick 137455. CT5 had fired and also had a lateral opening. The 57% trade forecast missed. CT won without a unique qualifying kill in this window.
 - The 10% trade rule fired in 1,182 of 3,155 round sides. Only 183 landed against 999 misses, 15.5% observed versus 19.0% predicted. Just 12 hits preceded new gun activity by a second. The separate early participant model hit 115 of 340 at median 1.20 seconds on hits. Keep these as replay questions.
+
+## Feldspar · Review the second player
+
+Open local dueldesk_local/feldspar.html. Pause before revealing who took damage. Pick the teammate best placed to cover a withdrawal. Look for a clear route, an available weapon and whether covering would expose a second player. Step and Gun flags are anonymous possibilities. Friendly sharing is assumed. Keep reconstructed bearings and actual opponent locations out of player advice.
+
+- Mirage R10 tick 75771. CT2 had a 25.6% return forecast. CT4 fell at +0.188 s. CT2 returned damage at +0.672 s, traded at +1.578 s and survived. CT won.
+- Dust2 R24 tick 213597. T5 scored 31.8% for a return. T2 fell within 0.031 s, no unique response followed and T lost. There was little time to act.
+- Ancient R24 tick 176541. CT1 dealt the first damage as predicted but only 0.312 s later. Count this as a missed half-second warning.
+- Across 3,586 eligible round sides, the 12% early notice rule hit 503 of 2,649 first calls. Mean forecast 16.8%, observed 19.0%, median lead one second on hits. The 5% return rule hit 62 of 704 with 642 misses. Only six hits offered a second before gun activity. Trade and live hit 18 of 482. Treat them as replay questions.
