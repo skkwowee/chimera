@@ -4965,3 +4965,29 @@ Team and map refits gained .010099 and .010452 for a named teammate. Giving the 
 **C4 recovery.** In 2,188 pauses with no recorded carrier after a drop, adding geometry from the release position improved five-second recovery Brier .173019 to .131567 [.034741, .048587]. Static geometry scored .136553, a reflected position .171815. Eventual plant prediction improved only .002682 [−.000631, .006057]. Across 903 affected rounds, integrating casualty margin, recovery and plant probabilities gained .000055 [−.000299, .000404] in win Brier. Direct location adjustment gained .000739 [−.000178, .001633]. The release position estimates where the bomb fell. A pickup does not guarantee a plant.
 
 After Perovskite run zunyitebank, fire, pool, ear, check, price, blend, calls, watch and deck with the zunyite prefix and 16.py suffix. Fit aggregates in memory. Cue, value and view are separate studies. All results are exploratory development evidence. Both reserves stayed closed.
+
+## Titanite · Who retrieves the bomb and who contests the carrier?
+
+**Named recovery.** In Zunyite's 2,188 loose C4 pauses, 587 had a reported pickup within five seconds. All 178 overlapping inventory-verified recoveries agreed on the player. Score five T slots plus no pickup at the first such pause of each of 903 rounds. The nearest live T to the release position made 188 of 252 actual pickups. Distance alone misses roughly a quarter of the recoveries even before predicting whether one will occur.
+
+The spectator model predicts who arrives in three time windows. It also learns each player's approach, proximity, death, next gun kill, victim and trade. Integrate survival, casualty advantage, eventual plant and win forecasts over the possible recoveries. Price the no-pickup branch separately. Development refits use three seeds. Intervals resample whole series at fixed fits.
+
+| Strict first read | Six-state Brier |
+| --- | ---: |
+| Distance-only conditional logit | .383456 |
+| Route, aim, time and approach logit | .360999 |
+| Friendly T model with shared reports | .350565 |
+| Spectator direct heads only | .340529 |
+| Spectator recovery sequence | .335468 |
+| Sequence with reflected release | .421265 |
+| Sequence with live teammates' release features swapped | .400166 |
+
+The sequence gained .025531 [.007616, .043492] against the approach logit, .032575 on team refits and .031165 on maps. **Most of the gain was predicting whether anyone would recover.** Holding the logit's team probability fixed and substituting the sequence's player shares gained only .002018 [−.002807, .006917]. Against direct heads the primary gain was .005061 [−.000783, .010967] and reversed on map refits. Using half-second-old marker features cost .012806. Reversing the projections alone did no clear harm. Muting estimated sounds in the friendly model cost .001733 [−.006221, .009550]. First-read round Brier .153462 vs .155180 was inconclusive.
+
+**Defending a carried bomb.** At 6,555 fresh damage ticks with an uninvolved carrier and an escort, predict the first additional CT exchanging gun damage with either before plant within five seconds. Projecting motion on both sides improved six-state Brier from .425159 to .417779 [.004728, .009863]. Gains were .006944 on teams and .007618 on maps. Moving only defenders scored .420047 and only attackers .422490. Multiple first links and absent encounters count as unresolved.
+
+**Defender reports.** Across 15,835 pauses with an anchor at each site, locating potential steps by listener improved site Brier .074065 to .073338 [.000506, .000954] for the first anchor death or plant 1–15 seconds later. Shuffling listeners gained only .000046 over pooled reports. An anchor may die away from the site. Estimated audibility and shared telemetry cannot establish what the team knew.
+
+**Round value.** Route checkpoint pressure worsened round-weighted Brier .110174 to .110327 on the loose rounds. A follow-up reducing plant odds to zero when both route budgets expired scored .110110, gain .000064 [.000008, .000150]. This reused the sample that suggested the rule. At 225 units/s none of 76 flagged reads in 59 rounds ended in a plant. At 220 a winning plant slipped through. Treat this as a sensitivity finding. The release marker, radar footprint and travel speed are approximate.
+
+Run titaniteroster, bank, fire, ear, base, calls and deck with the titanite prefix and 16.py suffix after Zunyite. Cue, view and value are independent studies. Both reserves remain closed.

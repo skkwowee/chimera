@@ -3319,3 +3319,22 @@ The separate common-target study named the right helper on 334/710 spectator cal
 **Friendly review.** Across 3,554 team-rounds, 77/417 calls correctly named someone joining a teammate at 10%. None gave a full second before the first action. For the separate eight-second injury watch, training-only calibration reduced average forecasts from 63.9% to 58.8% on the original 393 alerts, close to 57.8% observed. Reapplying the 60% cutoff gave 98/175 correct. In 34,688 quiet helper observations, separating favorable damage and survival from adverse damage and death improved four-outcome Brier from .47979 to .47866. Extra coordination features did not help.
 
 Review your own movement into the firing lane, whether you could return to cover and when support arrived. Check communications before interpreting a potential step or shot report. Keep hidden positions in spectator review. These predictions cannot establish what players perceived or whether a different timing would have changed the winner.
+
+## Titanite · Follow the C4 through the next fight
+
+Open `outputs/chimera16/dueldesk_local/titanite.html` after rendering. Pick a living T, compare the estimated recovery and plant chances and reveal the result. Each list keeps its first qualifying spectator call per round. Leads measure time to pickup on hits.
+
+| Call | Correct / calls | Misses | Forecast / observed | Median lead |
+| --- | ---: | ---: | ---: | ---: |
+| Named pickup ≥50% | 139 / 232 | 93 | 67.5 / 59.9% | 1.50 s |
+| Pickup after ≥1 s at 35% | 112 / 269 | 157 | 49.9 / 41.6% | 2.18 s |
+| Retrieves and survives ≥45% | 140 / 246 | 106 | 63.1 / 56.9% | 1.57 s |
+| Retrieves and team plants ≥30% | 65 / 180 | 115 | 42.4 / 36.1% | 1.59 s |
+
+The pickup list covered 232/903 rounds. A different teammate retrieved it 24 times and nobody did within five seconds 69 times. Of 139 hits, 95 gave a full second, 73 led to a plant and 58 ended in T wins. The friendly model alone got 128/218 with 86 full seconds of lead across those hits.
+
+- Spirit–Vitality Mirage R5 tick 34114. T5 killed CT3 at +1.34 s. T2 retrieved the bomb at +4.61 s. T gained a player but never planted and lost.
+- Falcons–PARIVISION Mirage R19 tick 178701. The model gave T1 a 73.5% chance of retrieving with a later team plant. T3 retrieved it at +.12 s. The team planted and won.
+- MOUZ–Falcons Mirage R9 tick 75501. CT5 killed carrier T2 after 100 ticks. T1 traded 95 ticks later, recovered C4 at +473 ticks and the team planted at +765. The separate contest model named the right CT on 576/823 calls at 50%. Only 127 hits gave both players a second before firing or exchanging gun damage.
+
+**Friendly review.** On quiet pauses the 40% site warning hit 235/394 times with median lead 5.42 s. Only 168 included a second before any CT gunfire, incoming gun damage or death. Recalibration within training improved Brier for that stricter event by .01356 [.00510, .02151]. Check your own movement, who could cover retrieval and which calls were actually shared. Keep unseen positions in spectator review. These observations cannot show that a rotation would have won.
