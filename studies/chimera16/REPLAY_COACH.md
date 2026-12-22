@@ -2773,3 +2773,15 @@ Local axinite.html compares personal, delayed and instant reports at +38 ticks. 
 * Dust2 R10 tick 101017. T2 turned 50° and returned damage after 1.250 seconds. The 48% surviving trade call missed even though T won.
 
 Spectator review only. The first 25% directed damage calls covered 1,192 of 1,436 rounds. Predicted 57.3%, observed 684 hits and 508 misses. Median lead was just .172 seconds. For pairs outside the initial duel without recent mutual damage, 135 of 280 calls hit and 29 hits had a second of lead. Never relay opposing positions or projected sight lines as player advice.
+
+## Anorthite · Will the first killer survive?
+
+Local anorthite.html is a spectator exercise. Pause half a second after a wound. Before revealing the outcome, compare who has turned, fired or had a possible cue. Bars show each live player's probability of making the first gun kill and surviving. The first pair list at 25% covered 1,010 of 1,436 rounds. It predicted 47.9% success and observed 484 hits and 526 misses. Median lead was only .203 seconds. In 924 calls the named shooter had already fired within the previous half second.
+
+* Dust2 R4 tick 30041. Outside the initial duel, neither CT3 nor T2 had estimated sight of the other. The model gave CT3 a 52% chance of taking T2 first. It happened 1.656 seconds later. T still won.
+* Mirage R11 tick 89817. Both CT1 and T2 had possible sight. Despite a 48% estimate of CT1 killing T2 first, nobody died in the next two seconds.
+* Nuke R18 tick 164800. CT5 killed T1 after .062 seconds. T4 traded CT5 at .844 seconds, and T lost. The list predicting both the kill and the killer's death at 4% had only 73 hits in 747 calls. In 376 it named the first pair correctly.
+
+A separate 15% delayed damage test produced 113 hits in 530 calls. Of the 417 misses, 109 had the correct pair hitting too soon. Median lead among hits was 1.016 seconds. Only 60 hits had a full second of lead. These forecasts are too noisy to relay as live warnings.
+
+For friendly review, focus on the turn relative to the available cue. On Mirage R2 tick 12176 a helper turned from 150° off the estimated gun sector to 4°. The kill-and-survive estimate rose from 14.2% to 30.6%. The wounded player fell 18 ticks after injury and the helper traded at +74. Check the timing of friendly support without assuming the report was heard. Keep projected opponents, sight lines and predicted pairs out of player advice.

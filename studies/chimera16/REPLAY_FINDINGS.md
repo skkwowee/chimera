@@ -4185,3 +4185,26 @@ A separate win model using delayed bearings failed to clearly beat report counts
 These are simulated cues. Hearing, communication and causal impact remain unknown. Strict excludes teams, event and map. Intervals resample 61 development series with forecasts fixed. Searches and repeated windows overlap. Both reserves stayed closed.
 
 Use the axinite prefix and 16.py suffix. Run bank and gear before score, rank, calls and deck. Use pair, net and time before price and timing. Value, view and cue run separately. Temporary predictions use /dev/shm. Repeats matched for 76 three-seed GPU configurations and eight aggregate tables.
+
+## Anorthite · From the first gun kill to a reply
+
+The largest individual gain came from projecting possible exposure. Across 24,495 live player decisions at 4,586 postplant pauses, five-second gun death Brier improved from .061364 with current geometry and movement to .057750. Gain .003613 [.002849, .004364]. Moving the projected features to a teammate scored .060882. The benefit transferred across teams and maps. The model projects movement to nearby positions while holding aim, smoke and flash fixed. These are spectator estimates. Integrating time, side and identity of the next casualty into the CT win model gave .082730 vs .082833 direct, inconclusive.
+
+### Reading both sides of an engagement
+
+On 3,699 preplant pauses at +32 ticks after injury, forecast all ordered opposing pairs for two seconds or to round end. Keep the same per-player and team graph. Supply the opponent's aim, estimated view and incoming damage for this particular pair. Damage Brier averaged over pairs within each pause improved from .036307 to .036173, gain .000134 [.000072, .000199]. The strict Axinite reciprocal and control predictions reproduced exactly. Reassigning the reciprocal features to another opponent gave .036324, switching friendly recipients .036302 and using older geometry .036230. Aim alone gave .036157. The gain over the matched control held on all transfer refits. The win gain of .000025 shrank to .000003 when excluding series on the held map.
+
+* Training the first victim and killer assignment improved 61-outcome summed Brier from .579887 to .575075 [.002149, .007460 gain] over normalizing the mirror model's gun kill forecasts. This includes a fallback per victim for other deaths and one outcome for no casualty. A simpler assignment model scored .574742. Coupling first loss and follow-up risks did not improve the primary strict count comparison, .591330 vs .590863.
+* Allocate projected first killer losses among potential responders. Of 247 realized gun trades, weighting by each teammate's kill chance identified 132 traders. Weighting by their rarer trade forecast identified 114. This accuracy comparison conditions on a trade occurring. The difference narrowed to zero on the map and series refit. On all pauses, trade weights beat uniform allocation at .121058 vs .122340 for ten traders or none.
+* To forecast a first hit in ticks 33 through 128, multiply predicted early avoidance by conditional later risk. Strict Brier reached .023825 vs .023871 direct and .023994 by subtracting two horizon forecasts. Direct training was stronger for delayed kills with survival, .012733 vs .012801.
+* Learning round prices on actual training exchanges and inserting predicted exchange totals alongside held count probabilities gave .158610 vs .158826 for counts alone. Gain .000216 [−.000093, .000518]. The same shift helped on the series-excluded map refit, .158177 vs .158512. Changing only the exchange totals to those of the model with no pair inputs gave .158613 strict. Totals assume identical mean effects in every count branch. Evidence for additional round value from naming the pair remains weak.
+
+### Friendly reactions
+
+Among 19,641 helper opportunities 250 ms after a wound, frozen alignment with a delayed gun report scored .032220 for killing the attacker and surviving. Including the actual turn reached .032133. Estimating damage, then kill, then survival reached .031969, gain .000251 [.000096, .000424] over frozen. All three transfer refits agreed. With a 20% threshold the sequence model made calls in 419 rounds, keeping the first per round. It recorded 128 hits and 291 misses.
+
+In 26,280 quiet helper opportunities at impact, anonymous nearby step bearings improved two-second return damage Brier from .037378 to .037292 against activity and masking controls. The helper's own bearings carried most of the signal. Reversing timing tied the original. A 600-unit radius, simulated friendly masking and reported bearings do not measure hearing, communication or intent. These results cannot show that a turn or report caused a win.
+
+Development only. Strict holds out teams, event and map. Repeated windows, search and overlapping refits limit inference. Pointwise 95% intervals resample series with predictions fixed. Neither reserve opened.
+
+Use the anorthite prefix and 16.py suffix with the existing Axinite development caches. Run net, chain and lead, then price, convert, score, trade, timing, calls and deck. Cue, value and view run separately. All 70 GPU configurations with three seeds each and nine tables reproduced on repeat runs. Large caches live in /dev/shm.
