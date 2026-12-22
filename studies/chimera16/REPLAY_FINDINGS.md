@@ -4834,3 +4834,27 @@ Gain against standalone direct was .004000 [.002929, .005079], with .004077 on t
 - Keep Lazulite for round wins. Across preplant pauses the pooled three-way manpower forecast worsened from .510483 to .513847 with routes. On later decisions weighted equally by round, route blend scored .105677 vs .105651 with straight distance and .105626 for Lazulite. Route gain over straight was −.000026 [−.000085, .000032]. A separate helper support adjustment also failed to improve wins.
 
 Paired 95% series intervals condition on fixed development predictions and omit search. Both reserves stayed closed. After Lazulite, run cerussitebank and flow, then net, pool, phase and ear before score, check, compare, audit, price, calls and deck. Use the cerussite prefix and 16.py suffix. Cue, view and value run separately.
+
+## Cassiterite · Who fights after the first kill?
+
+Modeling the first gun kill before predicting the next one cut second-pair Brier by 4.1% against a separate direct model. This is a spectator forecast from the same pause, before either kill. Among 7,997 preplant decisions, 4,544 had a unique first opposing gun kill within five seconds. Of these, 1,969 had a unique second kill in time. Keep all pauses in scoring, with a null category for no qualifying sequence.
+
+| Second killer and victim, first decision in 1,777 rounds | Direct | Sequence | Gain with 95% series interval |
+| --- | ---: | ---: | ---: |
+| Strict | .445578 | .427298 | .018279 [.013139, .023547] |
+| Teams | .443800 | .423512 | .020288 [.014682, .025914] |
+| Maps | .440172 | .424456 | .015716 [.010447, .020970] |
+| Player clean | .445437 | .426002 | .019435 [.014013, .024834] |
+
+The model integrates over 50 first pairs and three kill times, excludes the first victim, and sums over possible second pairs. It estimates trade completion, initial shooter survival and which side loses fewer players. The direct head on the shared encoder scored .449474. Predicting whether a second event occurs improved binary Brier .154602 → .141867. Reassigning second shooters or victims cost .022938 and .021927. Freezing projected rays cost .002211. Explicit repeat and counterfire terms added an uncertain .000447. The exact trade gain over direct was uncertain too. Some of the sequence benefit may simply come from learning when two kills are possible.
+
+With only the five teammates' shared telemetry and anonymous cue estimates, second-role Brier was .451552 vs .451352 direct. Removing sound and screen estimates together cost .018516 [.012409, .024701]. Reassigning the extra route-based sound flags cost an uncertain .000887. Giving the observer both sides' positions improved the equivalent role score to .409860. Advice based on a player's view cannot assume that information.
+
+### What line access changes
+
+- At 188,480 directed live matchups, 5,454 had a direct torso ray and 181,724 more had a reachable candidate among 30 sampled nav centers. First-pair Brier improved from .616919 to .612470 against a blank block with gain .004449 [.001130, .007848]. With a full quiet second and a required player gain, the primary comparison worsened from .204207 to .204893. Extra summaries of backup and exposure gave no clear lift.
+- On 15,383 separate pauses after a quiet second, include smoke and sample reachable eye rays in eight directions. With identical timing predictions, the top unordered pair was right 542 vs 513 times among 1,163 qualifying kills after two further quiet seconds. Summed Brier including none improved .139134 → .138868, gain .000265 [.000134, .000389]. Team and map gains were .000283 and .000273. Direction given the pair barely changed. Joint timing and pair Brier improved .139236 → .137428.
+- Over 7,997 pauses, projected cover improved three-second trade Brier .043144 → .042652 against proximity. Discounting exposed positions added little. Across 2,100 injuries with several nearby responders, ranking helpers by clean reply probability minus unanswered damage risk selected 173 unanswered hits vs 266 for predicted engagement. Clean replies were 204 vs 208. No durable gain was established. These are associations among observed plays.
+- Keep Lazulite for round wins. Pricing line access via the pooled five-second gain model scored .105630 on later decisions weighted equally by round vs .105685 with blank features and .105626 for Lazulite. Gain over blank was .000055 [−.000015, .000125] and reversed on maps. The new two-kill forecast still needs a separate win test.
+
+Fixed development predictions across 61 series. Intervals omit model selection. Both reserves stayed closed. After Cerussite, run cassiteritebank and flow, then net, pool, next and ear before score, check, price, compare, audit, calls and deck. Use the cassiterite prefix and 16.py suffix. Cue, value and view run separately.

@@ -3214,3 +3214,23 @@ Only three correct ordinary calls left a second before action. Use longer foreca
 - NAVI–Spirit Dust2 map 2 R23 at 50.61 s. CT1 and CT3 stood 472 and 438 units from injured CT5. Estimated travel to a clear line was 55 and 1,643 units. CT1 hit the attacker 3.78 s later. CT3 took damage. Across first alerts requiring a quiet second, naming the helper succeeded 130/998 times vs 133 for the nearest helper.
 
 For player review, pause on a teammate taking damage. From your own screen and calls, identify the first angle you can cover, which teammate can cover your approach, and where you could fall back after shooting. Review actual utility and communications before interpreting a turn. A demo sound event alone cannot tell us what the player perceived.
+
+## Cassiterite · Read the second fight
+
+Use cassiterite.html for spectator replay. Each list takes one first call per round across 1,777 rounds. Forecasts name the shooter and victim within five seconds. Leads are medians on hits.
+
+| Call | Coverage | Forecast | Correct | Misses | To action | To named kill |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First pair ≥45% | 38.8% | 59.0% | 413/689 | 276 | 0.08 s | 0.34 s |
+| Second pair ≥10% | 46.1% | 15.5% | 129/820 | 691 | 0.08 s | 1.44 s |
+| Second kill trades the first ≥4% | 52.4% | 7.8% | 90/932 | 842 | 0.09 s | 1.30 s |
+| Same side scores again ≥6% | 42.0% | 10.4% | 85/747 | 662 | 0.08 s | 1.70 s |
+| Same shooter scores again ≥3% | 51.0% | 6.1% | 62/906 | 844 | 0.08 s | 1.70 s |
+
+Of 129 correct second calls, 95 led the kill by a second and only four led the action by a second. For an earlier camera choice, the separate smoke-aware quiet model got 57/290 unordered pairs at 20%, below the 26.3% forecast, with 3.17 seconds to first action on hits. Avoid announcing a specific outcome.
+
+- G2–Vitality Dust2 R6 tick 37134. T4 and CT3 were 1,357 units apart with potential lines after 89 or 290 units of travel. They overtook a pair only 606 units apart. CT3 hit T4 at +232 ticks. T4 killed CT3 seven ticks later.
+- FUT–Vitality Mirage R2 tick 13145. CT2 killed T5 at +0.14 s and T2 traded at +1.06 s. Both teams lost one player in five seconds. CT won.
+- NAVI–Spirit Dust2 R17 tick 151667. The model gave T5 killing CT1 second 48.5%. CT1 killed T2 and then T5 at +1.58 s. CT won.
+
+For player review, pause on the first teammate taking damage. Check who can cover the angle from their own screen and who would have to cross another lane. Review actual calls, flashes and smoke before judging a delayed response. Estimated reports cannot establish what a player heard. Keep opponent positions in the spectator review.
