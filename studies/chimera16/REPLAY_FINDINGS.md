@@ -5648,3 +5648,40 @@ Focus on a recent shooter without damage when possible and break ties by alignme
 - Freezing anonymous bearings at emission improved sight Brier by .000836 and firing by .001466 over gun counts at +48. Head movement better explained turning. Feeding cross-fitted sight and firing predictions into the round model scored .159398 against .159327 without gun features.
 
 Development only. Strict excludes both teams, event and map. Intervals resample whole series with fixed predictions. Repeated contexts, overlapping windows and model selection limit inference. With prior caches run hedenbergitemodel16, pair and tree sequentially on CUDA, then score, price, join and deck with the same prefix. Cue, value and view run separately.
+
+## Enstatite · Two firing angles and the cost of unanswered damage
+
+**The largest gap appeared when several opponents covered a player from different directions.** Among 225 player readings with multiple threats, the 58 with a separation of at least 30 degrees had 42 gun deaths (72%). With narrower spacing, 75 of 167 died (45%). A threat requires a clear body probe, no recorded flash timer, facing within 45 degrees and a loaded weapon estimated ready within 125 ms. Measure separation from the exposed player's 3D origin. These spectator estimates cannot establish awareness or intentional coordination.
+
+| Outcome for the exposed player | Wide | Narrow | Difference in percentage points, 95% series interval |
+| --- | ---: | ---: | ---: |
+| Gun death | 42/58 | 75/167 | +27.5 [11.5, 44.9] |
+| Dies without damaging anyone | 23/58 | 41/167 | +15.1 [2.6, 30.4] |
+| Dies after damaging only someone other than the killer | 14/58 | 19/167 | +12.8 [2.7, 24.8] |
+| Team wins round | 13/58 | 88/167 | −30.3 [−44.8, −16.9] |
+
+Augite predicted a 12.3 point death gap. The residual was 15.2 points [1.4, 31.7] and 17.5 points on the first eligible actor per round in each group. The residual win difference was −5.5 points [−17.6, 4.2]. Wide spans only 33 series. Position, opponent count and round state differ between groups. This comparison cannot say what moving a player would change.
+
+### Link each player's damage to their death
+
+Start 250 ms after the first reading of a gun kill and stop at kill plus 1.5 seconds or round end. Across 53,099 live slots in 7,891 readings, 2,366 suffered gun deaths. Of those, 1,589 dealt no opposing gun damage in the window. Only 683 had no recorded shot. Another 603 damaged the player who killed them, including ten equal ticks. The remaining 174 damaged only others.
+
+For each actor predict their killer and one outgoing damage recipient, allowing neither. Give the killer priority if hit, otherwise take the first opponent hit with ties split. Priority changed 21 cases where another opponent took damage earlier. Earlier outgoing hits before the pause have no bearing on this label.
+
+- Joint prediction beat multiplying the same marginals, .131344 versus .132027 per actor, gain .000683 [.000391, .000969]. Team and map refits agreed. First eligible slots alone were uncertain. Swapping motion projections cost .002395. Removing selected cue inputs had no clear cost.
+- Adding simultaneous attack angles and projected openings improved joint Brier on the 225 multiple-threat slots from .780510 to .770564, gain .009945 [.001094, .018439]. First readings, teams and maps were uncertain. Removing angular weights cost .007551 [−.000135, .014971]. There was no broad gain across all players.
+- For six firing intervals and five damage outcomes, predicting the outcome first scored .242335 against .245341 for separate tasks. Matching the held Strike clock and Augite-based outcomes with learned associations scored .243477 versus .246458 for their independent product. The no-shot death forecast alone did not improve reliably.
+
+### Team injury and round forecasts
+
+Split each team's injury states with gun deaths by whether any gun victim dealt no damage. This expands 36 cases to 81. When opponents take no damage, every gun victim on this side necessarily dealt none. A lone survivor whose team deals damage must have dealt it. Apply those restrictions, then redistribute probability over feasible cases to preserve the original flag totals where possible. Keep the 36 injury probabilities fixed.
+
+Joint team Brier improved from .428491 to .421920, gain .006571 [.005630, .007567]. The first reading per round gained .005172. A constant training rate with the same restrictions scored .422863. Round Brier .136026 versus .136031 previously gave an inconclusive gain of .000005 [−.000042, .000051]. Keep the earlier round estimate.
+
+### Separate development studies
+
+- On 320 unresolved outside misses, earlier weapon family and firing cadence improved exact retry timing from .50003 to .44822, gain .05181 [.03363, .06951]. Overall damage and win gains were uncertain.
+- Among 41 responders killed without damaging the original rival, 33 fell to a different gunman. At +48 ticks, any anonymous enemy screen estimate scored .030854 against .035638 for the baseline. This cohort excludes prior sight of the original rival.
+- On 3,967 narrow sightline opportunities, projecting helper and shooter movement improved helper damage Brier from .126403 to .121256, gain .005147 [.002664, .007757]. Reversing movement scored .126440. Most of the gain came while the line remained blocked.
+
+Development only. Strict excludes both teams, event and map. Intervals resample series with fixed predictions. Repeated contexts and model selection limit inference. Using the Hedenbergite cache run enstatiteexchange16, fan and clock sequentially on CUDA, then score, price, angles, link and deck under the same prefix. Cue, value and view run separately.

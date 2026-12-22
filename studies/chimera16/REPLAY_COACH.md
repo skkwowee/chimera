@@ -3699,3 +3699,22 @@ Lead measures time to the event on correct calls. One tied hit counted for Suppo
 - Falcons against Vitality, Mirage R4 tick 32660. T5 never fired again in the window. T2 hit CT4 within 47 ms.
 
 For a player review, hide the spectator panel. Check where the crosshair was when the burst started and whether a teammate's supporting angle was available from the player's perspective. Do not infer intent from a shot without damage.
+
+## Enstatite · Review the second angle
+
+Open dueldesk_local/enstatite.html in BRAUNITE_CACHE. Start at the quarter-second pause and stop 1.5 seconds after the original kill or at round end. Review whether each player fired, damaged anyone, and damaged the player who killed them. First qualifying call per list in 1,777 development rounds. Lists overlap.
+
+| Call | Cut | Calls | Correct | False alarms | Expected | Observed | Median lead |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Dies without dealing damage | 35% | 687 | 353 | 334 | 51.2% | 51.4% | 250 ms |
+| Gun death facing multiple threats | 40% | 121 | 78 | 43 | 62.3% | 64.5% | 477 ms |
+| Same, separation at least 30 degrees | 40% | 41 | 34 | 7 | 64.9% | 82.9% | 508 ms |
+| Dies after damaging only other opponents | 12% | 224 | 43 | 181 | 19.7% | 19.2% | 641 ms |
+
+Lead is to death on correct calls. The wide list gave 27 correct calls at least 250 ms ahead. Its estimates were low on this small sample. Use the last list for error review.
+
+- NAVI against PARIVISION, Mirage R2 tick 26604. T5 had no shot before falling to CT5 after 375 ms.
+- NAVI against Spirit, Mirage R2 tick 14370. An 85.6% wide call missed. T1 hit CT3 after 47 ms and avoided gun death in the window. CT won.
+- Falcons against FURIA, Mirage R11 tick 87215. T1 hit CT2 after 188 ms and fell to CT5 after 672 ms. CT won.
+
+For player review, hide the spectator overlay. Before the first shot, identify the lanes visible from that player's camera and whether cover was within reach. Check available audio separately. Avoid attributing knowledge of a second opponent from the replay model.
