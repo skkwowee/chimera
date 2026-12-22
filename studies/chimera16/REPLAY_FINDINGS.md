@@ -5302,3 +5302,45 @@ Link gained .023502 [.019950, .027106] over Pool and .022805 [.019558, .026271] 
 Predicting the next turn from anonymous gunfire direction still helped with the turn itself. Routing that prediction into sight, shots, survival, trades and wins gave no clear gain. Only 60 of 1,327 selected responders acquired a later estimated line to the same killer and then fired within the specified window. A second experiment on quiet guns conditioned the first hit on the first shot and trade on the first hit, retaining player and quarter-second bin. Shooter and time improved .371000 to .370234, but hit and time worsened .159245 to .159887. Trade and time .108009 to .108203, gain −.000194 [−.000534, .000137].
 
 Development only, 10,000 paired series draws with forecasts fixed. Strict excludes teams, event and map. Intervals omit selection across many overlapping tests and refit uncertainty. Validation and independent confirmation remain closed. Rebuild from the Hausmannite caches using maghemitebank16, then chain, pair and cross with the same prefix. Score, focus, price and deck consume these forecasts. Cue, view and value are separate checks. Recorded cues and positions cannot establish awareness or causation.
+
+## Ferberite · Both sides of the next fight
+
+**The original killer was absent from 42.7% of the next gun kills.** At +250 ms, 2,068 of 7,891 eligible readings had another opposing gun kill by the deadline. Of those, 883 involved two different players, sharing credit for simultaneous kills. The forecast needs the rest of the server even when the replay is centered on one kill.
+
+Start at the first qualifying sample 0–7 ticks after the original kill and update after a further 8, 16 and 32 ticks while eligible. Keep both currently firing and quiet players. Use all 31,693 readings from the same 8,565 original kills for development. End the next-event races at original kill +96 ticks or round end. Every live pair competes in both directions. Inputs include alignment, changes of gaze, movement, previous shots and damage, range-limited gunfire and step reports, flash and smoke estimates, and straight-line projections clipped at obstacles.
+
+### Which intermediate predictions help?
+
+At +250 ms, compare the same targets within each row. Brier sums over classes. The 16 outcomes encode whether the original killer was traded, another ally died, the killer killed again and another ally got a kill. Multiple occurrences within a role still count once.
+
+| Target | How the staged model works | Direct | Staged | Gain and paired 95% series interval |
+|---|---|---:|---:|---|
+| Next lethal pair or none | Integrate over first damage pair | .298327 | .298929 | −.000603 [−.001143, −.000061] |
+| Four roles together | Integrate over the first casualty role | .307291 | .305438 | .001852 [.000686, .002994] |
+| Next lethal pair and new killer survival or none | Predict survival given a pair | .311679 | .311613 | .000066 [−.000066, .000199] |
+
+The four-role gain held on first readings per round (.002798), team refits (.002543) and map refits (.002877). Joint training without conditioning scored .307030. Conditioning on a random occupied role scored .305972. The extra gain for true ordering is small and uncertain under the map split. Trade alone scored .060985 versus Hausmannite Stage .061935.
+
+Updating the scene was more useful than changing the sequence model. For the lethal pair, the staged forecast scored .338466 with the initial scene, .310138 without projection, .308857 borrowing movement and .304003 with older motion. Removing all pair detail outside the initial killer's fights scored .364804. Removing the anonymous cue block scored .298806 with other activity still available. Muting those reports did not clearly hurt.
+
+### Does the round forecast improve?
+
+The next killer survives if still alive 96 ticks later or at earlier round end. Of 2,068 credited next kills, 1,816 had a surviving killer and 252 did not. Estimate win probabilities conditional on the new killer, victim and survival on training data, then average over predictions on excluded games. Ties average training features. Fit one randomly chosen reading per original kill. The baseline uses the same resources, positions relative to sites and counts without future branches.
+
+| Original killer's side at +250 ms | Strict | Team and event holdout | Map holdout |
+|---|---:|---:|---:|
+| Current state | .137136 | .135336 | .136316 |
+| Hausmannite trade, double and survival | .136694 | .134922 | .135731 |
+| Four roles | .136561 | .134864 | .135381 |
+| Next lethal pair alone | .136338 | .134713 | .135269 |
+| Next lethal pair and survival, staged | .136238 | .134594 | .135159 |
+
+Gain over state .000897 [.000305, .001447], over Hausmannite .000456 [.000047, .000851]. The first-per-round gain over Hausmannite was uncertain (.000329 [−.000489, .001153]). The contribution of survival by itself was unclear. Using the same pair probabilities without survival scored .136229. Substituting another player's movement still scored .136178. The wider choice of fights matters more convincingly than attributing a win to a specific movement.
+
+### Movement and assistance
+
+- On the separate 13,169 wound +2 s readings, Course adjusts Reset for changes in effective speed, approach to surviving rivals near the likely site, and the killer's recorded flash flag. Strict T-win Brier .126367 to .125696, gain .000671 [.000157, .001175]. Team .125343, map .125484. Linear extrapolation scored .126083 and swapped post-kill motion .126186. First per round .175443 to .174518 was uncertain and swapped motion tied. Five-second loss balance worsened .474993 to .478850. Only 72 of 140 changes of favorite were correct. Heavy screening limits interpretation.
+- For 1,327 selected responders, model gaining a line to a point along the fallen teammate's sampled gaze. Adding a wall-clipped path to endpoint features improved .063410 to .052961. Accounting for early contact or closure gave .050628. The point can be empty. No convincing same-rival sight, trade or victory gain followed.
+- Across 2,516 readings, test whether a previously quiet teammate damages an exposed rival before the original shooter falls. Projected lines improved the staged round forecast .165767 to .165373, gain .000394 [.000105, .000723]. The comparison with direct and the first-per-round result were uncertain. In 38 matched screened pairs the projected opener helped six times versus zero, but borrowed movement gave six versus one.
+
+All results use development games. Strict refits exclude both teams, event and map. Intervals resample series 10,000 times with predictions fixed. They omit model selection and refit uncertainty. No validation or independent confirmation. The results cannot establish perception or causal effects. From the Hausmannite and Maghemite caches, run ferberiteduel16, roles and life with the same prefix, then score, price, survive and deck. Cue, view and value are separate analyses.

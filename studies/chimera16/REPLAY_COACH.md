@@ -3513,3 +3513,22 @@ The deck credits a predicted pair among tied first contacts. The 50% list includ
 - The separate turn study produced 16 correct late sight-then-shot calls and 132 misses at 8%, median lead 688 ms. In Spirit–The MongolZ Dust2 R8 tick 61058, CT3 turned −54° as predicted without gaining the sampled line or firing.
 
 For player review, hide the spectator panel and use only the player's own view, audio and available calls. Ask which angle their teammate could cover and what information they had before shifting aim. Leave hidden positions and inferred sound directions out of advice.
+
+## Ferberite · Watch the second fight
+
+Pause the offline spectator replay at the 250 ms update. Predict both names in the next opposing gun kill before 1.5 seconds from the original kill. The Other list calls pairs outside the original killer's duel, even though a kill involving that player still defeats the call. Safe additionally requires survival for another 1.5 seconds or until round end.
+
+| First qualifying call per list in 1,777 rounds | Calls | Correct | Misses | Expected | Observed | Median lead on hits |
+|---|---:|---:|---:|---:|---:|---:|
+| Any pair ≥25% | 1,023 | 480 | 543 | 44.0% | 46.9% | 344 ms |
+| Any pair ≥50% | 418 | 283 | 135 | 62.2% | 67.7% | 250 ms |
+| Other ≥25% | 507 | 220 | 287 | 40.9% | 43.4% | 359 ms |
+| Safe ≥35% | 706 | 364 | 342 | 47.8% | 51.6% | 266 ms |
+
+Use slow replay. Only 143 correct calls on the 50% list gave at least 250 ms lead. One credited call matched a pair in a tie.
+
+- G2–NAVI, Dust2 R10 tick 86852. T4 killed CT5. Away from that duel, CT3 killed T3 after 281 ms and survived. The two models gave T 24.2% on state and 12.8% including fight risk. CT won.
+- Aurora–The MongolZ, Mirage R5 tick 30581. The model gave T4 killing CT2 a 68% chance. CT2 killed T4 after 78 ms. The fight forecast raised T odds from 43.0% to 64.6% and CT won. A confident pair forecast can reverse the direction.
+- In the separate screened helper study only 13 of 59 calls hit, 24% forecast and 22% observed with 580 ms median lead. Vitality–Falcons Anubis R14 tick 129539 shows T4 hitting CT2 37 ticks later. PARIVISION–MOUZ Dust2 R14 tick 123786 shows T3 clearing CT5 before T2 could help. That miss does not imply bad support.
+
+For player review, hide the forecast, enemy positions and spectator view. Ask what the player could verify from their own angle, audio and team calls before changing speed or turning. A projected opening along a teammate's line is a replay prompt. It cannot prove the player heard a shot or knew an opponent was there.
