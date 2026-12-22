@@ -5572,3 +5572,38 @@ The gain weakened on first readings. As an offline check, after observing which 
 - For 1,112 responders, retaining gunfire direction from ticks 9–16 improved sight error at +48 from .060322 to .059453. About half the gain came from unchanged inputs in silent cases after refitting. The expiry-only test was inconclusive. Test frozen weights next.
 
 Development only. Strict withholds teams, event and map. Fixed-prediction intervals resample 61 series. Repeated readings and selection limit inference. With the Aegirine cache, run augitescale16, reply and utility sequentially on CUDA. Run score, price, link, grad, swing and deck under the same prefix. Cue, view and value are separate CPU studies.
+
+## Diopside · Did help arrive while the player was alive?
+
+**Timing changed the interpretation of most delayed hits.** In a separate development study of 8,796 injuries, 1,115 first teammate hits on the attacker arrived 0.5–2 seconds after impact. Of those, 826 came after the injured player died, three on the same tick and 286 before death or with the player still alive. Only 256 survived through two seconds. Modeling eight timing intervals improved three-way Brier .260504 to .256113, gain .004391 [.003169, .005591]. The gain persisted on first injuries, teams and maps. Win Brier .169252 to .169134 remained inconclusive.
+
+### All ten players after a kill
+
+At 7,891 quarter-second updates choose one threat per living player using current weapon readiness, sight probes, flash timer and alignment. Count the first other teammate dealing gun damage to that threat. The player can have struck first. Stop at the original kill plus 96 ticks or round end.
+
+Among 53,099 live slots, 4,036 had a helper hit. The player survived in 3,781 cases, died after the hit in 73, and died by the hit in 182 including two ties. The narrower exposed group had 400 hits across 2,568 slots, with 254 survivors. The same action can count for multiple players.
+
+Score 17 outcomes per player, three per possible teammate and two for no help. Sum squared errors across classes and slots. These are spectator predictions of events. Survival alone cannot establish rescue or intent.
+
+| Method | Strict error |
+| --- | ---: |
+| Joint clocks for damage and death | .961589 |
+| Direct order prediction | .957119 |
+| Earlier product with self hits redistributed | .946327 |
+| First then second distinct damage source | .945438 |
+| Joint distribution over both sources | .944546 |
+
+Using two distinct sources lets us identify the helper if the player also damaged the threat. Stage beat Direct by .011681 [.007239, .016641]. Gains were .020296 on first readings, .010717 in team refits and .011492 in map refits. The source models use more training updates, Augite gun-death estimates as a proxy for any death, and Direct ordering when both events occur. Against the earlier product, Stage gained only .000889 [−.001777, .003771]. Swapped movement cost .011888. Removing estimated cues had no clear effect.
+
+### Win connection
+
+For the player most likely to receive help, linking the helper event to team injuries improved the four-way help and win distribution from .410884 to .410056, gain .000829 [.000245, .001451]. First readings were inconclusive. The original killer also improved .000487 [.000235, .000733]. The most exposed player showed no reliable gain. This calculation keeps the marginal round estimate fixed. It assumes the helper fraction given a hit is the same across severities.
+
+Separately pricing the most exposed player's five survival and help outcomes gave .136453 round Brier against .136514 with death alone and .136438 with any help. The earlier all-player estimate remained stronger at .136031.
+
+### Other checks
+
+- The apparent advantage of one gun report interval over another disappeared when both bearings used the same facing. Holding weights fixed, substituting a teammate's sector cost .000875 [.000283, .001601] on sight. Removing only the restored bearing was inconclusive. Angles and reports are proxies for perception.
+- Across 425 outside firing opportunities, swapped burst histories cost .01585 on four outcomes. Removing motion helped .00557. Test the first missed shot as a new prediction time next.
+
+Development only. Strict excludes both teams, event and map. Intervals resample 61 series holding predictions fixed. Repeated labels and model selection limit inference. With the Augite cache run diopsiderelay16 and source sequentially on CUDA, then score, price, blend, link and deck under the same prefix. Cue, value and view run independently.

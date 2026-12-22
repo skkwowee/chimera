@@ -3661,3 +3661,22 @@ Open dueldesk_local/augite.html in BRAUNITE_CACHE. Focus selects the player whos
 - NAVI against Vitality, Inferno R12 tick 116732. CT3 killed T1 after 125 ms but fell 1.203 seconds later, just beyond the original deadline. The 80% Safe call missed.
 
 Of the 398 correct Focus calls, 267 preceded the kill by at least 250 ms. The reply lists are useful for studying errors and have too many misses for confident narration. These conditional estimates use spectator information. In player review, inspect the weapon, visible angles and teammate timing available on the player's own recording. The estimates cannot tell us how the round would have ended after a different decision.
+
+## Diopside · Check the order of two events
+
+Open dueldesk_local/diopside.html in BRAUNITE_CACHE. Pause 250 ms after the first kill reading. Check when a teammate first damages the selected threat, then when the player dies, if at all. Stop at the original kill plus 1.5 seconds or round end. First qualifying call per list in 1,777 development rounds. Lists overlap.
+
+| List | Cut | Calls | Hits | Misses | Expected | Observed | Lead to hit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Named helper hits | 60% | 555 | 427 | 128 | 75.3% | 76.9% | 188 ms |
+| Named helper hits and player survives | 55% | 596 | 436 | 160 | 71.7% | 73.2% | 188 ms |
+| Same with exposed player | 25% | 203 | 100 | 103 | 44.9% | 49.3% | 281 ms |
+| Hit at or after player death | 9% | 226 | 41 | 185 | 16.6% | 18.1% | 641 ms |
+
+Lead is the median on correct calls. Only 177 correct Helper calls preceded damage by at least 250 ms. Late is an error-review list with a high false alarm rate.
+
+- FURIA against NAVI, Mirage R2 tick 9789. T4 hit CT3 after 156 ms. T3 survived the window. CT won the round.
+- Falcons against FURIA, Mirage R13 tick 121162. T4 died after 359 ms. T5 damaged CT4 after 1.094 seconds. Calling that hit a rescue would reverse the order of events.
+- Legacy against M80, Dust2 R14 tick 136912. A 44.5% Late forecast missed. T5 hit CT2 after 188 ms and T3 survived.
+
+The spectator odds condition on any teammate hitting the threat. They cannot tell us what a different decision would have achieved. In a player's recording, review when a supporting angle became available and which cues were available before committing.
