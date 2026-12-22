@@ -4708,3 +4708,21 @@ At the preplant pause half a second after a gun death, 723 verified carrier drop
 - In 762 quiet defender comparisons with one potential step listener, the listener took gun damage 1–10 seconds later 26.9% of the time vs 4.9% for their partner. The distant CT rotated in 234 cases. In 101 the listener was hit. Only two of those showed the specified mover reaching or answering the threat in time, with seven incomplete tracks. Demo estimates cannot prove hearing, communication or benefit from rotating.
 
 Both reserves stayed closed. Run sinhalitebank, net and pick, then score, check, calls and deck using the sinhalite prefix and 16.py suffix. Value, cue and view are standalone. Price uses the value module and net forecasts.
+
+## Petalite | Who can reach the same attacker in time?
+
+At 7,997 preplant decisions, open a separate five-second clock for each living player. Track their first opposing gun hit and give a teammate 96 ticks to damage that specific shooter by gun. A reply can occur after the victim dies. Of 10,994 first hits with a unique shooter, 1,608 had a reply and 498 had a reply with the victim alive through the window or round end. Each clock counts separately. Eight ambiguous first shooters were scored as no unique hit.
+
+On the 1,777 first preplant decisions, **predicting the shooter before assigning a responder** improved summed six-way Brier from .550965 to .544156, gain .006808 [.003822, .009742]. The six options are five roster slots and no reply, excluding self through masking. Sum over victims with teammates. Gains on team, map and player-clean refits were .006817, .007130 and .008197. The direct comparison uses shared inputs and pools across attackers.
+
+- Giving the entire response probability to the nearest teammate cost .008772. Cycling it among available allies cost .019593. Removing the link between the helper and this specific shooter cost .002038. On the smaller subset with actual responses, the conditional naming gain over direct was uncertain. Forecasting whether the victim also survived showed little improvement.
+- The timing model forecasts first hits in four windows and a reply given each possible shooter. For an unanswered first hit at 1–5 seconds, summed ten-player Brier was .759990 vs .762764 direct. Repeating current rays instead of projecting movement cost .006213. Removing other-player pressure hurt the broader unanswered-hit score by .009132.
+- With only friendly telemetry and estimated anonymous cues, keeping step reports with the right listener improved delayed unanswered hits from .806506 to .803582. The gain interval was [.000016, .005728]. Team, map and player-clean refits agreed. Removing both anonymous sound channels cost .008879. Keeping counts without bearings was competitive. On the full spectator model, adding listener summaries gave no improvement. A demo event cannot establish hearing.
+- On 2,524 quiet reciprocal CT pairs with one potential step listener, 10.0% of listeners took gun damage at 1–5 seconds vs 5.1% of partners. Of 589 distant pairs with pressure and complete tracking, 67 closed to 500 units at least half a second before the hit. Only ten helpers damaged the attacker and three listeners survived two seconds with such support.
+- On 15,383 separate quiet preplant pauses, adding ally readiness and aim improved prompt discharge .031611 → .031155. The shared-lane model failed to improve exact victim and responder forecasts. Any gun discharge counts for the first task.
+
+### Round price
+
+Keep Arrival. Across 1,808 first decisions the projected exposure and reply adjustment scored .180715 vs .179950. Using future counts in hindsight yielded .160077. A separate time-to-cover model scored .180380. Movement projections did help rank the exact killer and victim with at least half a second of warning, 8.24% → 9.62%. Wrong-helper controls were similar.
+
+All estimates are development only. Series intervals condition on fixed forecasts and omit search. Both reserves remained closed. Run petalitebank, net, triad, ear and plus before score, check, audit, compare, price, calls and deck, using the petalite prefix and 16.py suffix. View, cue and value are separate.

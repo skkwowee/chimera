@@ -3118,3 +3118,22 @@ The pickup forecast gave at least a second of warning on 52 hits. Only 34 return
 - PARIVISION–Vitality Inferno R7 at 75 seconds. CT5 rotated but CT1 took damage 3.70 seconds later and died without a recorded reply.
 
 For player review, use the player's own camera, public objective information and actual team calls. Check who can retrieve while a teammate covers and whether the covering player can still see the crossing. Keep the model's hidden positions and threats in spectator review.
+
+## Petalite | Did help come before the player fell?
+
+Open dueldesk_local/petalite.html to compare per-player risk and reveal the first hit and reply. Each list takes the first qualifying forecast per round among 1,777 rounds. Only players with another living teammate can be selected. Median lead measures time to the hit among correct calls.
+
+| Forecast | Coverage | Mean forecast | Hits | Misses | Lead |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Unanswered hit at 1–5 s, observer ≥40% | 16.8% | 43.2% | 138/299 | 161 | 2.15 s |
+| Same, team estimates ≥38% | 16.9% | 41.9% | 102/301 | 199 | 2.33 s |
+| Named victim and responder ≥15% | 15.9% | 18.4% | 65/282 | 217 | 0.22 s |
+| Named reply within 0.5 s ≥9% | 8.8% | 11.8% | 29/157 | 128 | 0.19 s |
+
+The team forecast overestimated risk on selected calls. Among 65 correct named replies, only six preceded the hit by at least one second and 16 victims survived the response window. Use these for replay explanation.
+
+- MOUZ–Vitality Nuke R1 tick 2886. CT2 was hit at +3.06 seconds. CT1 answered at +4.09. The unanswered forecast missed. CT2 still fell and CT won.
+- MongolZ–Vitality Dust2 R16 tick 141089. CT4 hit T2 almost immediately. T5 replied at +0.66 seconds. The model got the name right and missed the half-second cutoff. T2 died and CT won.
+- Spirit–MOUZ Dust2 R6 at 80 seconds. CT5 closed toward CT1 by 106 units within a second. CT1 took damage at +3.66 and CT5 answered at +4.19. In NAVI–Spirit Dust2 R5 at 110 seconds, CT4 also moved early but answered after CT1 died.
+
+For player review, pause on the teammate's screen before the crossing. Check where the pair can both see the same lane and whether the front player has cover while waiting. Use only visible geometry and verified communications. Keep hidden enemies, spectator odds and inferred sounds out of advice.
