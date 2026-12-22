@@ -2202,3 +2202,23 @@ The [six lists](development/ulmusdeck.csv) overlap. The kill list covered 1,447 
 - The MongolZ–Vitality, Dust2 round 16 at 70 s. T3 hits CT3 after .98 s and finishes the kill. Three other Ts already fell in the first .69 s. The model expected a balance of −1.35 for T despite 81% round odds. CT wins.
 
 For player review, hide all opposing tracks. Update the last friendly report using the public kill feed before discussing a response. Ask who could follow the first contact and whether another teammate needed support elsewhere. Nearby sound events alone cannot answer that question.
+
+## Viburnum — watch the second threat
+
+Run viburnumdeck16 and open outputs/chimera16/dueldesk_local/viburnum.html. Spectator only. The six [lists](development/viburnumdeck.csv) overlap and start .25 seconds after damage. They take one qualifying pause per round. All times below start at the pause.
+
+| Call | Hits / calls | Misses | Expected / observed | Median lead on hits |
+| --- | ---: | ---: | ---: | ---: |
+| Both fall ≥25% | 101 / 266 | 165 | 31.8% / 38.0% | .58 s |
+| Named kill after ≥1 s at 12% | 77 / 585 | 508 | 15.7% / 13.2% | 1.30 s |
+| Trade ≥15% | 58 / 236 | 178 | 19.7% / 24.6% | .71 s |
+| Trade completed after ≥1 s at 7% | 20 / 235 | 215 | 9.2% / 8.5% | 1.38 s |
+
+Trade calls cover 236 of 1,798 rounds. Only 15 hits gave a second of warning. Use the late lists to find examples for review. The false alarms are too frequent for confident narration.
+
+- G2–MOUZ, Inferno round 22, 20.42 s after freeze. T2 kills CT4 after .05 s. CT1 kills T3 at .62 s and T2 at 1.53 s. A late trade lands after an intervening duel. CT wins.
+- MOUZ–Spirit, Mirage round 24, 41.12 s. T4 finishes CT1 after .05 s. The model gives a 40% chance of a trade. Instead T4 kills CT2 at .55 s. T wins despite the 84% forecast for CT.
+
+In the [quiet teammate study](development/viburnumview.csv) separate individual forecasts improved delayed engagement Brier from .212567 to .211195 across 8,496 injuries. A calibrated 60% call was right 170 times in 267 rounds, with 97 misses and median 1.54 s lead. Only 52 hits preceded the wounded player's death. Engagement could involve a different fight. Older footstep proxies worked similarly. Actual perception is unknown.
+
+For player review hide enemy tracks and forecasts. Pause on a friendly damage report. Ask which teammate could follow, what information they had and whether they were already covering another lane. Check the public feed before crediting a rescue.

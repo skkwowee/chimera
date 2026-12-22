@@ -1,6 +1,6 @@
 """Ulmus. Cover and fire for each opposing pair, Salal development sample.
 
-At tick +16 after fresh damage, include only living pairs. Extend all
+At fresh damage or tick +16, include only living pairs. Extend all
 actors simultaneously along the preceding 16 ticks of motion. The
 projected nine-point angular openings use Tupelo's static wall, floor
 and smoke tests in either direction. Preserve actual directed damage
@@ -24,7 +24,8 @@ BANK = OUT / "ulmusbank-local.npz"
 REV = 5 * K + V % 5
 
 
-def events(t):
+def events(t, dt=16):
+    assert dt in (0, 16)
     with np.load(OUT / "popfire-local.npz") as f:
         ev = f["events"]
     n = len(t["r"])
@@ -32,22 +33,22 @@ def events(t):
     past = np.zeros((n, 50, 4), "f")
     killer = np.full((n, 10), 6, dtype=np.int64)
     lo, hi = np.searchsorted(ev[:, 0], [t["r"], t["r"] + 1])
-    live = t["alive"][:, :, 2]
+    live = t["alive"][:, :, dt // 8]
     lost = live & (t["dt"] <= 128)
     killer[lost] = 5
     for b, (a, k) in enumerate(zip(lo, hi, strict=True)):
         _, tick, i, j, gun, kind, hp = ev[a:k].T
         lag = tick - t["clock"][b]
-        valid = (lag > -16) & (lag <= 128) & (gun > 0) & (i >= 0) & (j >= 0) & (i // 5 != j // 5)
+        valid = (lag > dt - 32) & (lag <= 128) & (gun > 0) & (i >= 0) & (j >= 0) & (i // 5 != j // 5)
         hit = valid & (kind == 0) & (hp > 0)
         I = t["order"][b, i]
         J = t["order"][b, j]
         edge = I * 5 + J % 5
-        seen = hit & (lag <= 16)
-        np.add.at(past[b], (edge[seen], (lag[seen] + 15) // 8), hp[seen] / 100)
-        later = hit & (lag > 16)
+        seen = hit & (lag <= dt)
+        np.add.at(past[b], (edge[seen], (lag[seen] + 31 - dt) // 8), hp[seen] / 100)
+        later = hit & (lag > dt)
         np.minimum.at(duel[b], edge[later], lag[later])
-        death = valid & (lag > 16) & (kind == 1)
+        death = valid & (lag > dt) & (kind == 1)
         killer[b, J[death]] = I[death] % 5
     assert np.array_equal(killer < 6, lost)
     ok = live[:, V] & live[:, K]
@@ -59,8 +60,8 @@ def events(t):
     return dict(killer=killer, duel=duel, past=past)
 
 
-def probes(d, t):
-    g = 5
+def probes(d, t, g=5):
+    assert g in (3, 5)
     n = len(t["r"])
     frame = d.iloc[t["r"]].reset_index(drop=True)
     frame["seconds"] = np.rint(t["context"][:, 1].astype(float) * 90 * 64) / 64 + (g - 3) / 8
@@ -133,7 +134,7 @@ def probes(d, t):
     assert np.isfinite(out).all() and not out[~eligible].any()
     with np.load(OLD) as f:
         np.testing.assert_array_equal(t["e"], f["e"])
-        reference = block(f["ray5"], False)
+        reference = block(f[f"ray{g}"], False)
     row = np.arange(n)[:, None]
     k = np.arange(5) * 5 + t["threat"][:, None] % 5
     for j, idx in enumerate((k, REV[k])):

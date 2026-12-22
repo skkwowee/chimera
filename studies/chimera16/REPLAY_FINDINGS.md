@@ -3000,3 +3000,26 @@ At impact, the [navigation study](development/ulmuscue.csv) predicts the first o
 The [friendly study](development/ulmusview.csv) found that some remembered opponents had already died by the pause. Updating public casualty counts and friendly reports improved first-per-round exchange Brier from .102816 to .097923. Additional gun cues provided little clear gain after that update. Lateral probes alone failed to improve the delayed exchange target.
 
 After Tupelo, run ulmusbank16, ulmusprior16, ulmusnet16 and ulmusvalue16. Run ulmusclean16 with --prepare then without it before ulmusscore16 and ulmusblend16. Run ulmusdeck16, ulmuscue16 and ulmusview16 independently after their inputs. All intervals resample series with fixed predictions and omit model search uncertainty. Panels overlap and map-only training can share series. Both reserves remain closed.
+
+## Viburnum — which players fall together?
+
+A duel affects both players' survival. Does it tell us who else will die? Forecast the exact casualty set over all ten players by two seconds after fresh gun damage. Score the sum of squared errors across 1,024 possibilities. The comparator keeps **every individual death probability identical** and assumes independence. In each model, dead players cannot die again. Lower is better. These scores have a different scale from binary round Brier.
+
+| Strict development | Independent | Joint | Gain and paired series interval | Series improved |
+| --- | ---: | ---: | ---: | ---: |
+| [Quarter second after damage](development/viburnumscore.csv), primary | .519752 | .510774 | .008978 [.007979, .009964] | 59/61 |
+| [At impact](development/viburnumimpact.csv) | .652215 | .636812 | .015403 [.014250, .016595] | 61/61 |
+| At impact, first injury only | .587921 | .582794 | .005127 [.002520, .007592] | 41/61 |
+| Quarter second, first injury only | .486988 | .485790 | .001198 [−.001632, .003710] | 36/61 |
+
+All 13,875 injuries in 1,798 rounds. The clocks start different casualty windows. Only the delayed death target is directly comparable across clocks. It counts deaths 1.25–2 s after damage over players alive at impact, retaining intervening losses as negatives. Updating after .25 s improved individual Brier from .025140 to .024771. The first-only interval included zero. The two fits also use different round context.
+
+**Where the gain comes from.** [Break dependence between the initial pair and the remaining eight](development/viburnumpartition.csv) while preserving each group's entire predicted distribution. At impact this costs .002101 [.001616, .002584]. Restoring dependence within the initial pair alone already takes .652215 to .639958, about 80% of the full improvement. The remaining gain is real on these development forecasts but does not prove coordination. At the later pause the between-group cost is .001946 [.001385, .002490].
+
+Holding out teams and event, map alone, or additionally excluding every shared player from strict training gave quarter-second gains of .009744, .008157 and .009303. The last panel scores 13,779 open clocks. Separate unary fitting gave .525823. Omitting opposing interactions cost .014001 while dropping teammate terms alone slightly improved log loss. Fixed poses gave .523824 and another opponent's paths .521343. Removing nearby sound flags, shifting event bins, swapping listeners and pooling flags each gave uncertain set differences. Some cues remain in the match context.
+
+**Trades and survival.** Predict a gun kill then a surviving ally shooting the killer dead within the window. Conditioning on both players falling improved pair Brier over a direct head from .002648 to .002605. Requiring a full second of lead for the return kill left little clear difference. [Which teammate responds](development/viburnumcue.csv) and whether they trade or fall again showed uncertain extra dependence across 1,066 delayed exchanges. For the separate risk of another opponent killing that teammate before a response, projected exposure improved .028467 to .027770 (gain interval .000271 to .001149). This includes some losses before the original shooter finished the victim.
+
+**Round odds.** Average Objective with a training-only estimate of win chance integrated over the predicted losses. Strict .145489 versus Ulmus .145716, gain .000227 [.000017, .000408]. First-only .202010 versus .202055 is uncertain. Independent risks gave .145480. Better casualty dependence adds no clear win signal. The separate [pricing test](development/viburnumvalue.csv) using Ulmus risks reached .145629 with an interval crossing zero against Ulmus. Carrier mortality Brier improved from team mean .082519 to individual .062094, though forecasts averaged 9.49% versus 11.03% observed. This measures the current carrier dying regardless of subsequent possession.
+
+After Ulmus run viburnumnet16, viburnumstart16 with --prepare then without, viburnumvalue16, viburnumscore16 with and without --impact, then viburnumpartition16 and viburnumdeck16. Run viburnumcue16 and viburnumview16 independently. Development only. Fixed-forecast series intervals omit search and refitting uncertainty. The refits overlap. Both reserves remain closed.
