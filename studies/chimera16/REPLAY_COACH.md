@@ -2625,3 +2625,15 @@ Open local dueldesk_local/garnet.html. Pause a quarter second after damage. Chec
 - Mirage R12 tick 93738. CT1 had 15 HP. CT5 traded at +1.969 s and lived. The two-second deadline leaves only a brief survival check here.
 
 At 30%, first calls covered 680 of 2,976 round sides. The model named 280 helpers correctly, 41.2% against 41.6% forecast. There were 400 misses. Median time to helper damage on hits was .305 s. Only 15 gave a second before the helper's next discharge or damage. Trade and live at 10% hit 83 of 469. Review the misses before treating these as commentary cues.
+
+## Hematite · A late trade can look like an early rescue
+
+Open local dueldesk_local/hematite.html. Pause a quarter second after the wound. Which quiet teammate has time to cover the injured player? Check whether anyone has fired already. Review the first shot and first damage separately before attributing a response to a cue. View changes and sounds are estimates under assumed team sharing.
+
+- Mirage R12 tick 93738. CT1 had 15 HP. CT5 drew a 58.1% new gun forecast. CT1 fell 47 ms later. CT5's first shot traded at +1.969 s and CT won. Only 31 ms remained to check CT5's survival. The trade came too late to save CT1.
+- Mirage R16 tick 125930. CT5 was the only remaining helper. A gun report accompanied a 58.7% forecast. No unique return followed. CT3 survived the window and CT lost.
+- Mirage R8 tick 56157. T5 had already fired and gained a possible view. A 91.3% unrestricted return call hit after one tick. T5 traded and survived the window but T lost. That lead is too short for advice.
+
+At 10%, new gun calls covered 1,033 of 2,976 round sides. Only 139 hit (13.5% versus 17.8% forecast), leaving 894 misses. Median warning on hits was .844 s to the first shot and 1 s to damage. Only 51 gave a full second to the shot. New gun plus trade and survival at 3% hit 74 of 1,013. Overlapping lists are for offline review.
+
+Before the team's first shot, a separate 25% opening contact screen hit 33 of 115 with 2.58 s median lead and 82 false alarms. In Ancient R32 tick 249531 the forecast picked slot 3. Damage arrived 248 ticks later, death one tick after that and friendly support fire 50 ticks after death. Count whether support arrived in time when reviewing spacing.
