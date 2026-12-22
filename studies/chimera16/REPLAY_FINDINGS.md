@@ -3661,3 +3661,41 @@ In the [follow-up](development/variscitestage.csv), Gate combines the two estima
 - [Loose C4](development/variscitevalue.csv) saw 688 pickups in five seconds across 2,561 eligible preplant observations. Integrating over which players might survive moved .309354 to .306928, with an interval spanning zero. Rotating the identities did just as well. With extended approach features, 113 of 181 first calls at 60% were right versus 112 for the nearest player at those pauses. Expected 72.9%, observed 62.4%, median lead 1.45 seconds. There were 19 wrong names and 49 cases without pickup.
 
 Run variscitenet16 then variscitegate16 after Ruby. Run variscitecheck16, variscitescore16, variscitestage16, varisciteprice16, variscitecalls16 and variscitedeck16. Cue, value and view run independently. All results are development only. The 95% series bootstrap holds predictions fixed and omits model selection uncertainty. Refits overlap. Both reserves stayed closed. Next test how competing engagements interrupt a forecast and separate predicting the first damage from predicting the player who finishes.
+
+## Wavellite · A fight can get interrupted
+
+**Other opponents matter even when they never face the original killer.** Estimating which fight starts first improved the forecast for both players and kept their probabilities consistent. The biggest practical gain was recognizing when the camera might have to move. Picking the right attacker is harder.
+
+### Which engagement starts first?
+
+At 10,255 active opposing gun kills, evaluate all 108,538 living T–CT pairs. Over five seconds find the first opposing gun damage involving either player. Give priority to an outside opponent involved at that tick. Otherwise require a unique direction. A timely meeting needs a second before either player next fires or exchanges gun damage. This permits separate fights elsewhere. The independent event scan agreed on all pairs, including 43,530 interruptions, 37 two-way ties without a third player and all 6,560 unique first damage events from Variscite. There were 2,720 timely meetings at 2,487 pauses.
+
+[Contest](development/wavellitescore.csv) shares the scores of each player's other possible fights across all matchups. At each of two steps it compares the pair's chance with the sum of alternatives involving either participant. Free learns a separate interruption score for each pair. Direct scores all 45 outcomes together. All three learn a quiet-second estimate for each player. The strict primary sums Brier over T first, CT first or no timely meeting, averaging within each pause before averaging over pauses.
+
+| Model or change | Brier |
+|---|---:|
+| Direct | .056853 |
+| Free | .056581 |
+| Contest | .056129 |
+| Contest without the individual quiet adjustment | .056817 |
+| Contest without direct route probes | .057930 |
+| Contest with projected visibility frozen | .056292 |
+| Contest without estimated directional sound reports | .056031 |
+
+- Contest gained .000452 [.000256, .000656] against Free across 61 series. Team and map estimates were positive with intervals crossing zero. The extra sample gained .000386 [.000113, .000668]. The summed probabilities of mutually exclusive meetings exceeded one for at least one player in 12.9% of Free pauses and none with Contest.
+- For the interruption itself, early versus late versus neither, Brier improved from .374205 to .363778. For any allied conversion following first damage, it improved .117918 to .116833. For a personal kill followed by an opposing gun death before the same deadline, Contest was worse, .012202 versus .012106. The deadline is two seconds from injury, capped at round end.
+- With the same damage direction probabilities, the improvement on timely meetings was .000423. With the same meeting probabilities, direction gained only .000025. Removing directional sound estimates helped by .000098 [.000035, .000160] in strict. Delayed and wrong-listener controls also slightly favored changing those features, with intervals spanning zero. Keep testing cue quality.
+
+[First calls](development/wavellitecalls.csv) reveal how much the threshold matters. At 40%, Contest got 99 of 184 local fights and Free got 90 of 186. On the same Contest pauses, Free got 98 and Variscite Gate got 99. Only 73 of Contest's 99 hits were the first damage anywhere. Of the 85 misses, 17 started too early, 22 were interrupted and 46 had no decisive first contact. The alternative camera suggestion named 12 of those 22 interruptions. At 75% on the separate interruption rule, 127 of 162 were correct and the second pairing caught 86. This is an additional guess.
+
+For a [full second before anyone fires or exchanges gun damage](development/wavellitestage.csv), return to the first damage anywhere. Only 447 of 10,255 pauses qualified. Predicting the quiet second before choosing a matchup scored .074432 versus .075009 for choosing the later matchup first, gain .000577 [.000261, .000901]. All three transfer intervals crossed zero. The direct model scored .082200. These losses reflect the smaller event rate. At 20%, 41 of 152 first calls identified both opponents with 1.72 seconds median lead and 111 misses. At 30%, 21 of 50 were right. These thresholds cover little of the 1,809 rounds.
+
+### Who covers a teammate?
+
+- In [9,578 opportunities](development/wavellitevalue.csv), pick the rival most threatening to the recent killer by angles, movement and distance. Forecast whether an ally damages that rival before any other gun damage involving the rival within two seconds. Adding ally cover to proximity reduced Brier from .065639 to .059727, gain .005912 [.003893, .008030], positive across refits. Current geometry alone scored .059765. Of 665 actual responses with several candidates, 533 responders were identified versus 417 nearest. At 20%, 180 of 517 first calls named the right ally. Only 58 correct calls gave half a second.
+- On delayed responses, linking recent rival steps and gunfire to the later turn and movement of potential responders improved .097326 to .097274. The gain was .000051 [.000002, .000102]. Earlier and substitute sources scored .097310 and .097318. Across all response times a substitute rival was competitive. The estimates cannot establish hearing, intention or whether a death was prevented.
+- At [23,430 quiet preplant pairs](development/wavellitecue.csv), projected movement improved identification of an incoming third player at fixed probability of an interruption. Brier fell from .072268 to .072137 [.000051, .000212 gain], positive across refits. On the 884 qualifying outside hits, top names went from 539 to 562. Only eight of the 100 highest ranked named calls were correct and 51 came too early.
+- [Friendly-only forecasts](development/wavelliteview.csv) of one second free of new activity, the next friendly shooter, damage and survival improved six-way Brier over a direct fit by .000518 [.000198, .000831]. Open lanes helped forecast follow-up shots. Crosshair overlap added little over spacing. A second discharge does not establish shared targeting.
+- For [round value](development/wavelliteprice.csv), apply training-only prices to projected counts of first encounters, conversion and survival. The primary adjustment moved Orchid Chain from .129612 to .129518, gain .000094 [−.000181, .000351]. Pricing only the timely meetings scored .129471, gain .000142 [.000030, .000248], positive on teams and maps but negative on the extra sample. Adding the ally intervention forecast alone gave .129614. Keep Chain.
+
+Run wavellitenet16 then wavellitehush16 after Variscite. Next run wavellitecheck16, wavellitescore16, wavellitestage16, wavellitecalls16, wavelliteprice16 and wavellitedeck16. Cue, view and value run independently. All results are development only, with both reserves closed. The overlapping refits and fixed-prediction series intervals omit selection uncertainty. Next separate gunfire and step sources in delayed ally responses and test whether turns toward new openings add to current angles.

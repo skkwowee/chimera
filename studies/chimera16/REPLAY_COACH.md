@@ -2513,3 +2513,23 @@ The [lists](development/variscitedeck.csv) overlap and use separate thresholds. 
 - **Dust2, MOUZ–Vitality round 15.** CT4 killed T4. The model gave T5 meeting CT1 almost the same probability, 61%. CT4 fired again at +.094. No unique first opposing gun damage followed in the five-second window. CT won. Use both examples when judging the confidence.
 - **Vertigo, G2–MOUZ round 15.** The directed call was T4 damaging CT4, 34%. T4 and CT4 opened fire at +1.922 and +1.953. T4 dealt first damage at +2.016, converted at +2.422 and lived through the window. T won.
 - **Private review.** Stay with the player's own screen. Ask which angle they could cover while a teammate moved, and check the replay for when they actually fired. In the [friendly-only study](development/varisciteview.csv), 107 of 422 first calls at 25% named the correct shooter with the required warning. There were 315 false alarms including 141 early actions. The model averaged 28.6% against 25.4% observed. On hits the median time to anyone firing was 1.89 seconds. Only 54 of those shooters dealt damage and survived the next second or to round end. Anonymous demo reports do not identify what a player heard. Keep spectator positions and inferred opponents out of player advice.
+
+## Wavellite · Who gets interrupted?
+
+Open `outputs/chimera16/dueldesk_local/wavellite.html` for offline spectator review. Pick a fight to watch after a kill. Then name one other opponent who could engage either player first. Ignore fights elsewhere. Reveal the first opposing gun damage involving either of the marked players and use the second camera suggestion to check your read.
+
+The [eight lists](development/wavellitedeck.csv) overlap and take one call per round per threshold. Fight and Pair require a full second before either marked player next fires or exchanges opposing gun damage. Cut off asks whether another opponent gets involved first, with any amount of warning. It uses the model's top Fight pairing at each pause, even below the Fight threshold.
+
+| Call | Hits / calls | False alarms | Mean forecast | Observed | Median lead on hits |
+|---|---:|---:|---:|---:|---:|
+| Fight at 40% | 99 / 184 | 85 | 46.6% | 53.8% | 1.92 s |
+| Pair and first attacker at 25% | 55 / 177 | 122 | 29.8% | 31.1% | 2.05 s |
+| Same shooter finishes and survives at 18% | 47 / 194 | 147 | 22.2% | 24.2% | 1.80 s |
+| Cut off at 75% | 127 / 162 | 35 | 81.8% | 78.4% | .45 s |
+
+Of the 99 correct Fight calls, 90 involved two players who were also quiet over the previous half second. Only 17 gave a second before **anyone** fired or exchanged gun damage. Trade got 12 of 141 right at 6% with .055 seconds median lead. Use the pause to discuss what was already happening.
+
+- **Dust2, Natus Vincere–Spirit round 28.** After T4 killed CT4, the model gave T2 meeting CT3 67%. T4 fired again at +.234. The marked players first fired at +3.484 and +3.500. CT3 hurt T2 at +3.672, then T2 killed CT3 at +3.891. T won. Try calling who deals damage and who survives separately.
+- **Dust2, PARIVISION–The MongolZ round 8.** The model gave T4 meeting CT5 68%. Neither exchanged opposing gun damage in the next five seconds. Keep this miss alongside the similar-confidence hit.
+- **Ancient, Natus Vincere–Spirit round 16.** The model gave an interruption of T1 and CT2 a 94% chance. It suggested T4 and CT2 as the alternative. CT3 killed T4 at +.375. CT2 damaged T3 at +1.688. The interruption call worked, but the secondary camera would have missed the player.
+- **Friendly review.** Stop before a teammate shoots. Which open angle could you cover from your own screen? In [14,189 friendly views](development/wavelliteview.csv) the 12% rule named a shooter who dealt damage and survived on 89 of 527 first calls. It averaged 14.7% predicted versus 16.9% observed, with 438 false alarms. On hits the median lead to anyone firing was 2.09 seconds. Another teammate fired after 667 of the 3,478 actual qualifying first shooters. Only 79 of those 667 included allied damage to the first shooter's initial target. Keep unseen opponents and spectator estimates out of player advice. A second shot by itself is weak evidence of coordinated cover.
