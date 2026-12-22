@@ -2659,3 +2659,14 @@ Open local dueldesk_local/jasper.html for spectator review only. Pause a quarter
 At 65%, Linked issued 1,572 first-casualty calls across 2,976 round sides. It got 1,234 correct with 338 misses, 78.5% observed versus 79.9% predicted. Median warning on hits was only .109 s and 25 gave a full second. Outside the original pair, the 15% list hit 206/643 with .242 s median warning. Use these for replay selection.
 
 For player discussion, check whether a helper has cover before counting on a follow-up. Absence of a visible contact gives little reassurance. At 40% estimated pressure the friendly sector model matched the spectator criterion 97/199 times. No helper without potential screen contact triggered even at 20%. A separate opening study found 213 fresh helpers firing within a second across 886 clean exchanges. Only 72 damaged the same opponent and 31 did so before the original participant died. Early alerts named 17/485 helpers, with 1.91 s median lead on hits. Keep opposing views and identities out of player prompts.
+
+## Kyanite · Can a quiet teammate join in time?
+
+Use the local kyanite.html review. Pause 16 ticks after the wound. Check which teammate can cover the wounded player's exit without giving up their own angle. Review the timing before revealing the result. Step, Gun and horizontal sectors are demo estimates under assumed team sharing. Neither perception nor communication was recorded. Side win estimates come from Hematite. Spectator routes, carrier forecasts and unseen enemy positions stay out of the review.
+
+* Mirage R12 tick 93738. CT1 had 15 HP. CT5 was rated 35.2% for a delayed return. CT5 fired and traded at +1.969 s, survived the window and the side won. The side was already rated above 98%. This one trade cannot explain the win.
+* Ancient R19 tick 139308. CT3 had 56 HP. Both CT4 and CT5 had estimated gun cues. CT4 rated 44.3%, yet there was no unique return and the side lost. Check the route to support before treating gunfire as an opportunity.
+
+At a 10% threshold, the first delayed-return call per side and round covered 983/2,976 opportunities. The model expected 15.4%, observed 13.9%. Of 137 hits, 48 gave at least one second of warning. Median lead was .859 s and 846 calls missed. The trade-and-live list hit 62/981. Keep these for replay discussion.
+
+In 16,923 quiet off-screen helper cases, 573 took damage before firing. Projecting teammates' views scored .031516 vs .031512 for proximity. A finer sound model failed to separate from wrong-listener and movement controls. At 15%, only 63/325 alerts hit. On Inferno R16 tick 163056 T5 was hit 78 ticks later and fired one tick after that. Event order cannot establish surprise. Opening formation priors from other demos on the same map helped contact Brier by .000195 over 8,261 pauses in team refits. At 10% only 69/377 were correct. Same-map history is a deployment dependency.

@@ -3915,3 +3915,27 @@ Strict win Brier reached .157800 versus .161414 for a direct neural correction o
 **Friendly models.** With shared friendly telemetry and anonymous cues, the pressure study assessed 18,910 potential helpers on 5,749 injuries. The target was current spectator-estimated exposure to an opponent other than the initial shooter. Adding cues improved Brier from .017855 to .013897, gain .003958 [.003168, .004715]. Reassigning personal cues scored .017759. Coarse screen sectors reached .013070. Audio added little beyond sight. Rescue, trade, double loss or other improved .304663 to .297555, but transferring pressure labels added no clear gain. In a separate study, estimating survivor resources reached .163978 round-win Brier versus .163815 for Ilmenite Conversion. Individual helper death Brier improved .053859 to .050525 over uniform assignment.
 
 Run jaspernet16 and price, pair and exact, bank and field and position, then gate and focus. Calls and deck use Linked and Space. All names have the jasper prefix. Cue, value and view are independent studies. Three seeds per GPU configuration. Eight development tables accompany the scripts.
+
+## Kyanite · Who will still be close enough to contest the site?
+
+At 6,480 pauses a quarter second after a gun wound, forecast each live player's survival and position two seconds later or at round end. These are repeated decisions in 1,703 rounds from 83 demos and 61 series. Strict development refits exclude both teams, event and map. Team and map checks reuse decisions. Intervals resample series with predictions fixed. Multiple exploratory comparisons, no validation or independent confirmation.
+
+### Spectator route forecast
+
+Rank sites by current T access. Predict changes from current route access and a smooth occupancy probability around 500 units. The last available pose can precede the deadline by up to 16 ticks. Coarse travel distances with straight-line fallback approximate access. Proximity alone cannot establish control. The model also learns contact, casualties, trades, survival and remaining HP. Average players within pauses first.
+
+* Conditional on survival, favored-site access MSE fell from .005879 holding position to .005046, gain [.000722, .000948] across 45,003 survivor slots. This diagnostic conditions on a future event.
+* Across all 52,094 live slots, survival **and** ending within 500 units scored .045607 Brier. Keeping position and using identical survival estimates scored .053592, gain [.006805, .009112]. Outside the injured player and shooter the comparison was .040787 vs .050881. Jasper scored .048003 overall and the matched absolute model .048603.
+* Most of that gain comes from the distance baseline. Removing movement channels and closing speeds scored .045832, gain for motion .000225 [.000128, .000317]. Team and map gains were .000139 and .000248. Rotating speeds hurt .000086. A refit can undo a sign reversal. Removing sound or mismatching listeners barely changed this endpoint. The occupancy-only anchor reached .045195 but degraded continuous access to .013464. Try separate encoders before combining these forecasts.
+
+### Plant, casualties and conversion
+
+Inventory was available for 5,582 injuries. Preserve 898 missing cases explicitly. At test average four plant windows over the 36 two-second casualty outcomes from Jasper Both. Training uses realized counts for the conditional forecast. Among 6,464 pauses still preplant, eight-second plant Brier fell from .050912 without inventory to .047356, gain [.001886, .005306]. Rotated inventory scored .049391. Static inputs reached .046933. The result supports carrier context more strongly than motion.
+
+Round Brier was .158162 vs .163140 for a direct neural estimate. Adding the plant clock to the same count pricing gained only .000058 [−.001129, .001203] and calibration error rose from .009115 to .014516. Jasper Space reached .157800. Refitting linked deaths with inventory scored .643887 vs .644202 summed count Brier, uncertain. The joint audit uses a common Jasper price table. Friendly urgency and site pressure scored .163730 vs .163815 for Conversion and .163729 for static. Keep the previous win benchmarks.
+
+### Friendly response timing
+
+At +16, anonymous screen sectors and movement scored .264435 summed Brier for naming the first helper to hit the shooter or none. The one-bit baseline reached .263760, mismatched teammates .268717 and muted audio .266428. At +32 on 3,699 still eligible pauses, sectors improved .243290 to .240519 [.000983, .004586] with smaller gains on team and map refits. The map interval crosses zero. Older views scored .245702. New, delayed shooters showed no gain (.129054 vs .128898). Different clocks have different risk sets. Test whether the benefit is concentrated in already active guns.
+
+Repeat with the Jasper caches using kyanitebank, strip, score, calls and deck for friendly review. Use kyanitenet then route, bomb then plant and price, link then joint for spectator results. Cue, value and view are separate friendly probes. Each script ends in 16.py. GPU predictions matched twice across 107 configurations with three seeds each. All eight aggregate files matched on rerun.
