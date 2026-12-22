@@ -3156,3 +3156,22 @@ Only five of the 420 high-confidence calls met the facing condition. The delayed
 - MOUZ–FaZe Nuke R14 at 85 seconds. CT2 fired and hit a possible step source at +2.05 seconds. Both defenders survived. In NAVI–FaZe Nuke R5 at 25 seconds, CT2 fired at +1.81 and fell at +2.28 without a teammate answering in two seconds.
 
 For player review, pause before the crossing and check which angle the teammate can cover from their screen. Ask what was communicated and whether there was time to wait behind cover. Keep inferred sounds, hidden positions and spectator odds out of advice.
+
+## Apatite | Can a teammate trade the next kill?
+
+Open dueldesk_local/apatite.html. Review the first qualifying forecast per round in each list among 1,777 preplant rounds. All lists are for spectators. Even the team list chooses between both sides. Lead is the median time to the first opposing gun kill on correct calls.
+
+| Forecast | Coverage | Mean forecast | Hits | Misses | Lead |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Exact pair ≥50% | 28.4% | 63.7% | 338/505 | 167 | 0.30 s |
+| Exact pair untraded at 1–3 s ≥17% | 21.1% | 21.0% | 65/375 | 310 | 1.47 s |
+| Pair and subsequent trade ≥8% | 17.6% | 11.7% | 36/312 | 276 | 0.26 s |
+| Team model names killer ≥30% | 32.4% | 37.6% | 228/575 | 347 | 0.36 s |
+
+Only 25 of the 338 correct pair calls provided a full second of lead. Trade predictions were close in aggregate and frequently wrong individually. The winning side included the original shooter in only 16 of the 36 correct trade calls.
+
+- G2–Vitality Anubis R14 tick 121564. T3 killed CT2 at +0.25 seconds. CT1 traded at +1.14. CT won.
+- Falcons–FURIA Mirage R16 tick 125486. The forecast put a 42% chance on T3 killing CT1 and being traded. The kill came at +0.27, T3 survived the window and T won.
+- G2–Spirit Nuke R16 at 80 seconds. CT3 turned 32 degrees toward a possible step direction. CT4 hit the emitter 1.56 seconds after the pause. The CTs still lost.
+
+For player review, freeze before the peek. Check which teammate can see the same angle, whether their gun is ready and how long it takes them to reach the opening. Ask what was called. Keep unseen opponents, inferred sounds and spectator forecasts out of advice. The replay cannot establish what a player heard or whether waiting would have changed the round.

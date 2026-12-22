@@ -4748,3 +4748,31 @@ Sum Brier over eligible players at 1,777 first decisions. Development series int
 Keep Arrival for first decisions. Repricing the races scored .179813 vs .179950 and reversed on team and player-clean refits. The primary Screen test also failed. An exploratory adjustment isolating which team gets the next gun kill at fixed encounter probability scored .179803 with an uncertain first-read gain. Across 9,020 pauses weighting each round equally, Direction improved .120737 → .120577 [.000049, .000273 gain]. All transfer panels gained. Test the later decisions separately before adoption.
 
 Both reserves closed. Run scheelitebank after Petalite, then net, ear and line before score, audit, compare, check, calls, deck and price with the scheelite prefix and 16.py suffix. Value, view and cue are independent.
+
+## Apatite | Who gets the next gun kill, and does the lead last?
+
+### Round winner
+
+Reproduced Arrival and Scheelite Direction. Blend the projected killer-side odds from Direction and a network over all 50 ordered opponent pairs in equal parts. Keep encounter frequency and conditional survival fixed. Learn the win adjustment from training outcomes only. Already-planted predictions remain unchanged. Each round gets equal weight within the specified set of pauses.
+
+| Strict development | Rounds | Arrival | Direction | Blend | Blend gain over Direction, paired series 95% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First decision | 1,808 | .179950 | .179803 | .179802 | .000001 [−.000308, .000297] |
+| Later decisions, primary | 1,797 | .105956 | .105793 | .105689 | .000104 [−.000042, .000249] |
+| All decisions | 1,808 | .120737 | .120577 | .120493 | .000085 [−.000055, .000220] |
+
+Against Arrival the exploratory all-decision gain was .000244 [.000090, .000393]. Team, map and player-clean gains were .000240, .000257 and .000256. The additional gain over Direction is uncertain. At later reads with no death in the next half second the blend beat frozen projections by .000067 [.000014, .000124]. This cut uses hindsight.
+
+A separate approach predicted survival before killer side. It scored .105749 later and worsened on first reads. Among 2,431 later fights with a surviving killer, killer-side Brier improved .210932 → .207678. This retrospective finding motivates learning whether a lead persists.
+
+### The next three seconds
+
+At 7,997 preplant pauses, predict a single first opposing gun kill in three timing bins, who survives another 96 ticks or to round end, and a gun trade by a different teammate surviving the return tick. Four tied first events count with no unique kill. There were 3,598 unique-winner observations representing 3,308 distinct kills. Killers survived in 3,154 observations and 436 were traded.
+
+- Explicitly matching a helper’s projected aim to the opponent threatening the shooter failed the main first-pair test, .508804 vs .508108 blank at 1,777 first decisions. Cycling that target was also competitive. Adding prior shots, damage by pair, ammo and movement changes did not transfer reliably.
+- Freezing motion projections cost .014046 [.007633, .020333] on the 51-class score. Ignoring smoke cost .011042 and removing weapon readiness and flash information cost .003694. Predicting the timing and trade sequence improved exact untraded pairs at 1–3 seconds, .349556 → .337871 vs the direct head and .347158 for separate direct training.
+- In the friendly view, each side predicts its own killer or victim or neither from shared telemetry and estimated reports. Keeping step cues with the correct listener improved average eleven-way Brier from .576590 to .573648 [.001094, .004941 gain]. All refits agreed. Removing anonymous audio cost .014663, older reports .006350, counts alone .003830 and removing estimated sight .017685. The observer scored .481076 with access to hidden information.
+- Among 381 first turns into a possible new step direction, 99 had a qualifying exchange 1–5 seconds later. The pair dealt damage first in 60 vs 49.2% expected. Only 46 exchanges involved an original emitter. Turns gave no reliable overall win improvement.
+- On 15,383 quiet pauses, modeling the initial silence separately improved named killer Brier .222933 → .219984. Integrating first damage and conversion improved .220005 → .219538 with weapon history, yet named only 69/344 correctly at 20%.
+
+Development only. Intervals condition on fixed predictions and omit search. Both reserves stayed closed. Run apatitebank, net, ear and burst before score, audit, compare, calls, deck, price and review using the apatite prefix and 16.py suffix. Value, cue and view are independent.
