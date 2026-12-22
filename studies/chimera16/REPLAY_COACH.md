@@ -2397,3 +2397,12 @@ Open `outputs/chimera16/dueldesk_local/kalmia.html` for offline spectator review
 - In MOUZ–Spirit on Mirage, round 17, CT5 started 12.875 seconds after the pause and completed the five-second hold. In round 43 CT3 started 2.75 seconds after the pause and released after about two seconds. CT3 still finished on a later attempt. The first-hold forecast missed.
 - In NAVI–PARIVISION on Inferno, round 12, CT5 released 17 ticks after starting. The estimated line opened at tick 32 and T4 damaged CT5 at tick 43. A claim that the bullet forced the release would reverse the order.
 - In friendly review, use the initial site call, kits and teammate routes to discuss who can start and who can cover. The CT-only alert named 59 of 141 correctly, 43.9% expected and 41.8% observed, with median lead 3.625 seconds. Avoid claims about an unseen opponent, what anyone heard or whether a teammate intended to cover.
+
+## Lavender · Did the shot come before the release?
+
+Open `outputs/chimera16/dueldesk_local/lavender.html` for offline spectator review. Freeze at the kill. Pick a CT and check the kit, route, time left and which players have already fired. Reveal to see the hold length, how many Ts were alive at the start and how many fired in the next second. A shot can come after the release. Full ticks determine outcomes even when a tap falls between displayed frames.
+
+- [Start](development/lavenderdeck.csv) named the next CT correctly in 59 of 94 calls across 617 rounds, 60.2% expected and 62.8% observed. Median lead was 5.61 seconds. Of 35 misses, 27 had no attempt. Contested hit 27 of 60. Short under had 71 misses in 81 calls. Use these clips to study mistakes.
+- G2–NAVI, Dust2 round 12. CT3 killed T5, started 1.906 seconds later with a kit and completed in five seconds. One T remained alive at the start and did not fire in the first second.
+- FUT–Astralis, Mirage round 5. CT5 released eight ticks after starting. The estimated bomb line opened at +45 ticks. T1 damaged CT5 at +52. CT5 killed T1 at +73 but the Ts won. The first bullet came too late to explain the release.
+- For a friendly review, pause a quarter second into an ongoing hold and check your kit, time budget, stance and available teammate cover. The first 60% completion calls hit 18 of 23 in 78 eligible rounds, 70% expected, median lead 4.75 seconds. Five failed. Keep enemy paths and spectator forecasts out of player advice. The observed stance and sounds establish neither intent nor what anyone heard.
