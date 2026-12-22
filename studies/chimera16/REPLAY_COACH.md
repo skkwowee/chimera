@@ -3253,3 +3253,24 @@ Only six ordinary second-pair hits allowed a second before action. Of the 497 qu
 - MOUZ–FaZe Overpass R12 tick 98791. CT3's AK hit T4 for 28 HP. T4 answered with an AWP kill 14 ticks later.
 
 For player review, check the weapon in hand, the firing lane and the route back to cover. Across 3,479 injuries with two quiet nearby helpers, ranking by clean reply chance minus exposure selected 86 unanswered hits vs 121 when prioritizing contact. Clean replies were 121 vs 123. Durable gains remained uncertain. Check actual communications before attributing a turn to a sound. No observed ranking shows what would have happened if a different helper had swung.
+
+## Diaspore — separate the hit, the kill and the round
+
+Open the local spectator review at `outputs/chimera16/dueldesk_local/diaspore.html`. Compare active weapons, HP and the chance of each living player figuring in the next exchange. Reveal to see first gun damage, kills, trades, the casualty margin and the eventual winner. Lists overlap. Each takes its first threshold crossing in each of 1,777 eligible rounds. Lead is measured to the event on correct calls.
+
+| Call | Correct / called | Misses | Forecast / observed | Median lead | Correct with a quiet second |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First hit ≥40% | 563 / 1,007 | 444 | 56.4 / 55.9% | .22 s | 13 |
+| Same-tick kill ≥18% | 98 / 355 | 257 | 23.4 / 27.6% | .19 s | 4 |
+| Later conversion ≥18% | 234 / 828 | 594 | 26.2 / 28.3% | .55 s | 7 |
+| Reversal ≥8% | 46 / 622 | 576 | 11.1 / 7.4% | .56 s | 1 |
+| Quiet then kill ≥10% | 109 / 798 | 689 | 14.4 / 13.7% | 2.17 s | 109 |
+| Kill and hold ≥40% | 204 / 363 | 159 | 47.0 / 56.2% | .36 s | 7 |
+
+A quiet second excludes shots, opposing HP damage and deaths before tick 64. Holding means a positive casualty swing at five seconds. Of 204 correct holds, 193 had the shooter alive at five seconds and 167 won the round. The replay can explain an exchange even when the window for a warning has passed.
+
+- G2–NAVI Dust2 R20 tick 177588. T5 hit and killed CT4 at +.14 s. T kept the advantage through five seconds. CT won the round.
+- Aurora–The MongolZ Inferno R17 tick 169860. At 92.8% the model picked CT2 to hit T4 first. T4 landed the hit at +.14 s. CT2 killed T4 at +.30 s and T5 at +3.11 s.
+- Spirit–MOUZ Mirage R32 tick 291630. In a separate AWP study sh1ro was moving and unscoped, took 27 HP from Brollan at +41 ticks and killed him five ticks later. The model gave the kill 47.5% and that reversal 6.4%.
+
+For personal review, start with your own movement, available weapon, last shot and cover. Check whether a teammate could support a second peek from a safe angle. Confirm communications before crediting a sound. In 11,352 helper observations after nonfatal hits, recent fire and weapon details helped forecast another shot within a quarter second. Evidence for hitting back cleanly and surviving was weak. Only 35 of 666 quiet alerts produced clean replies with a second of warning. Keep hidden positions and opposing inventory in spectator review. Neither the demo nor the forecast establishes what a player perceived or which choice would have won.

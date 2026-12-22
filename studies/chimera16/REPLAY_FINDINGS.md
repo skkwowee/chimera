@@ -4882,3 +4882,32 @@ Condition five-second player gains on whether the first killer's side scored aga
 Later gains were positive across the three transfer refits with intervals crossing zero. A separate six-way continuation model scored .105588 on later rounds. Keep Lazulite as the reference. Splitting out who replied helped tactical prediction much more than round prediction.
 
 After Cassiterite run chrysoberylsplit, pool, track and ear, then score, check, price, mask, compare, audit, calls and deck using the chrysoberyl prefix and 16.py suffix. Cue, view and value run separately. Series intervals condition on fixed development forecasts and omit search. Both reserves stayed closed.
+
+## Diaspore — who converts the first hit?
+
+At 7,997 preplant pauses in 83 development demos, read the active weapon, scope, helmet, recoil, ammo, reload and timing fields for all ten slots at the preceding kill, +16 ticks and the pause at +32. Living HP and ammo matched the separate pose cache. Across pauses 4,925 live slots changed active item between the kill and pause. Attack timers are proxies. The next gun may be different.
+
+**Timing.** Add 8, 32 and 96 tick histories of personal shots, HP lost and damage directed at each opponent. Across 1,777 first pauses the strict Brier for action before a full second improved from .151033 to .128665. The 95% series interval for the gain was [.016430, .028120]. Delaying the history gave .150427, removing shots .150608, removing damage .128687 and moving the history to teammates .131549. Much of this detects a burst already underway. The next killer and victim score hardly moved (.614038 to .613903). Predicting an exact kill pair with a quiet second and retained advantage improved from .204385 to .201920.
+
+**Conversion.** Integrate over the timing branch and 50 possible first damaging pairs. Predict an immediate kill, later kill in the same direction, reversal or another outcome. Resolve other kills separately and forecast survival, trade and casualty balance. The first kill must occur within five seconds. Survival and trade use 1.5 seconds following that kill, which can extend beyond the five-second margin. A same-tick kill need not be a single bullet. Lower summed Brier is better, including the residual class.
+
+| Strict first pause | Blank equipment | Equipped | Gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| First gun HP pair | .653432 | .649037 | .004395 [.000920, .008102] |
+| Same-tick lethal pair | .263070 | .260438 | .002631 [.001147, .004210] |
+| Later conversion | .356571 | .351735 | .004835 [.003039, .006695] |
+| Reversal | .166085 | .166145 | −.000060 [−.000712, .000580] |
+| Kill pair and survival | .603843 | .601643 | .002200 [.000269, .004224] |
+| Kill pair and trade | .151161 | .151278 | −.000116 [−.000553, .000309] |
+
+Same-tick gain was .002502 on team refits and .001484 on map refits, where the interval just included zero. Swapping equipment among teammates gave .262706, omitting gun family .262416 and using the half-second-old kit .260580. For the unrestricted kill pair, a direct model beat the sequence .612202 to .616506. Removing movement or visibility worsened the sequence to .621697 or .622101. Removing sound and recent shots gave .615914.
+
+**Why the weapon matters.** In a retrospective diagnostic, condition each existing forecast on the actual first gun damage pair. Of 4,957 unique first pairs, 1,346 converted immediately, 1,693 later and 739 reversed. Among 280 where only the hitter held an AWP, 256 converted immediately and four reversed. Among 330 where only the target held one, 66 converted immediately and 65 reversed. Four-way Brier improved .693455 to .565440 on these 610 cases and .715417 to .688154 overall. Older gear scored .685421 overall. These numbers require knowing the pair. Separately, across 10,886 prospective AWP matchups, one-second fire Brier improved .026572 to .025531 and three-second kill .029912 to .029469. Only 48 reversals limited inference.
+
+**Friendly information.** Each team predicts one of five friendly shooters, five victims or neither from its own data and estimated screen and sound cues. For the same-tick lethal role the equipped model reached .263953 vs .264827 with a blank block [−.000078, .001855]. Team and map gains were .001108 and .001137. Rotating gear worsened strict Brier to .265299. Removing anonymous sound reports gave .264640, removing screen estimates .264269. Both differences were uncertain. The spectator model saw both teams and scored .258068 on the same target.
+
+**Round value.** Add the same equipment to Chrysoberyl's two-kill forecast. A gain requires fewer deaths since the pause at every tick from three through five seconds. First-pause Brier improved .408395 to .405595 with an inconclusive interval [−.000514, .006030]. Across all pauses it improved .410761 to .408297 [.000901, .004057], beating direct .415250. The corresponding five-second margin score improved .509877 to .506820.
+
+Keeping postplant fixed, the first round-win read improved .179650 to .179313 over blank equipment across 1,808 rounds [.000096, .000581]. The primary later round-balanced score across 1,797 rounds was .105515 vs .105560 [−.000063, .000150] and Chrysoberyl .105590 [−.000043, .000193]. Team and map gains were small and uncertain. Keep the reference. A separate older weapon-class model also gave a small uncertain later gain.
+
+After Chrysoberyl run diasporebank, fire, pool, hit and ear, then score, check, price, compare, audit, calls and deck with the diaspore prefix and 16.py suffix. Cue, view and value are separate studies. The helper study uses cached injury equipment. Intervals resample 61 series with fixed predictions and omit model search. Both reserves stayed closed.
