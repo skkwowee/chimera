@@ -2859,3 +2859,39 @@ For [14,546 hidden recipients](development/quincecue.csv), modeling early and la
 [Matching incendiaries against missing opposing smokes](development/quincevalue.csv) moved strict Sumac Brier from .152308 to .152301, gain .000006 [−.000004, .000017]. Keep the incumbent. A secondary plant test combining approach, inventory, kits and active fires with Nyssa improved 15-second plant Brier from .041487 to .040359. At 50%, warnings with at least five seconds of lead increased from 546 to 575, with 26 more false alarms and 25 fewer total hits. Precise teammate assignment remains uncertain.
 
 All intervals resample whole series at fixed forecasts. Development selection is extensive. Map-only folds may share series. Both reserves stayed closed. Run quincebank16 and quincepath16 after Pecan, then quincenet16 normally and with `--paths`, quincescore16, quincepolicy16 and quincedeck16. Run quincecue16 after Pecan Cue, and quinceview16 and quincevalue16 separately.
+
+## Redbud · Is a teammate in position to trade?
+
+**Distance explains much of the apparent footstep effect.** On 2,663 CT pauses with a possible step cue, the [new friendly baseline](development/redbudview.csv) identified 100 of 336 eligible first damage dealers. Adding personal reports found 159, but simply taking the defender closest to an opponent found 155. With spectator geometry, adding the reports changed 176 correct picks to 165. The difference across all clocks was −0.41 percentage points [−0.90, +0.04]. Among 454 pairs also matched on proximity and geometric risk, the possible listener dealt first damage eight times vs six for the teammate.
+
+Across 4,130 defender and step events near the estimated 1,100-unit range boundary, modeled pulse frequency jumped 66.9 percentage points. Adjusted turning toward the emitter changed −0.93 degrees [−4.29, +2.44]. Proximity can help predict contact without evidence that a defender heard the step or changed behavior. Opponent distances and emitter positions belong in the spectator audit only.
+
+### Cover along possible paths
+
+The [GPU test](development/redbudscore.csv) follows each of Quince's 49 movement combinations at one and two seconds. For each open line, test which stationary teammates could cover the opponent at that position. Check smoke, current weapon, reload, estimated flash, aim and separation of firing angles. The model also sees anonymous step pulses in 125 ms bins, paired with movement. It integrates possible opponents and first damage directions after a quiet second, which duelist dies first and whether the other survives. A paired trade requires one to kill the other by gun, then die to a different teammate of the victim within two seconds. The trader must survive that tick. Everything stops at five seconds.
+
+The fixed primary scores all living players equally within each of 24,968 development clocks. Adding helper coverage improved strict trade Brier by just .000000815 [.000000169, .000001506], from .004995 to .004994. Team transfer was uncertain. Substituting another helper's readiness and aim gave almost the same score. Modeling the death order beat a direct binary trade head by .0000112 but offered no reliable advantage over predicting the six endings in parallel. For the full 61-state outcome the parallel head did slightly better, .139353 vs .139367.
+
+For predicting the opponent and direction of the first exchange, weighting the two movers' paths by recent heading helped consistently. These comparisons omit the new cover and pulse blocks.
+
+| Held out | Uniform directions | Recent heading | Gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Both teams, event and map | .136239 | .136060 | .000179 [.000097, .000261] |
+| Both teams and event | .135880 | .135695 | .000185 [.000095, .000276] |
+| Map | .135865 | .135758 | .000106 [.000038, .000176] |
+
+The full spectator model scored .136029. Omitting both sets of anonymous listener flags improved this to .135930. Visible actions, positions and weapon histories remain.
+
+### Update when contact occurs
+
+The [hidden threat test](development/redbudcue.csv) takes Quince's most likely attacker at 14,546 recipient clocks. Forecast who first damages that attacker after at least a second and by three seconds. Projected openings and competing opponents improved summed Brier from .172349 to .168970, gain .003379 [.001845, .005154]. Reassigning projected signals across teammates barely changed the result. The evidence for identifying a specific helper is weak.
+
+A separate analysis asks whether the actual attacker dies to a recipient's teammate within two seconds of a qualifying first hit. Among recipients with allies, this happened 71/314 times when the nearest ally at the pause was within 250 units, vs 30/564 beyond 500. On observed hits, teammate spacing improved Brier from .098277 to .093228 and coverage to .092267. Before the hit, integrating all possible attackers improved .008841 to .008695 over the training prior. Adding coverage to spacing alone was inconclusive there. These are associations with different game situations.
+
+### Round prediction
+
+Keep Sumac Average at .152308 strict equal-clock win Brier. The [plant adjustment](development/redbudvalue.csv) using Quince inventory worsened it to .152372. A secondary team inventory correction improved Yarn 15-second plant Brier from .035304 to .035218, gain .000086 [.000006, .000168], without a round-win improvement.
+
+[Threshold Martingales and the Evolution of Forecasts](https://arxiv.org/abs/2105.06834) motivated a separate [diagnostic of predictable forecast changes](development/redbudpolicy.csv). We estimated next-change slopes only from completed rounds of the same demo, splitting roster changes from stable lineups. Adjusting the current forecast scored .152357. Adding changes in estimated first damage and survival advantage scored .152361. Neither warrants adoption.
+
+Run redbudpath16 after Quince, Tide View and Quince View, then redbudnet16, redbudscore16, redbudpolicy16 and redbuddeck16. Run redbudcue16, redbudview16 and redbudvalue16 separately. The folds overlap, map-only training can share series, and intervals condition on forecasts and omit the extensive selection process. Both reserves remained closed.

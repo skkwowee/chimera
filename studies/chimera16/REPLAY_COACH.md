@@ -2126,3 +2126,23 @@ For 172 of the 320 correct death calls, even the first personal activity was at 
 [At the first common pause](development/quincepolicy.csv), Sequence named both participants and direction correctly 153 times vs 145 for Direct in 595 rounds. Paths got 176 vs 180 for Sequence in 688. In a separate retrospective review of the Paths selections, players who dealt first against any opponent and survived five seconds won 76/117 rounds, compared with 55.3% expected at the pause. Those who took first damage and died won 23/104 vs 36.5% expected. These outcomes select different situations and cannot establish the effect of a particular move.
 
 For private review, replay only the player's own cues. Ask which teammate could cover their retreat if they take damage first. Keep named enemy forecasts out of player advice.
+
+## Redbud · Who survives the exchange?
+
+[Open the spectator replay](../../outputs/chimera16/dueldesk_local/redbud.html). Follow the marked player through a quiet first second. On the trade lists either member of the pair can get the kill. On the survival lists both the opening damage direction and the surviving player must match. Lead is to the first damage on correct calls.
+
+| First call in each of 1,811 eligible rounds | Hits / calls | Misses | Forecast / observed | Median lead |
+| --- | ---: | ---: | ---: | ---: |
+| Sequence trade ≥4% | 15 / 351 | 336 | 4.8% / 4.3% | 1.58 s |
+| Parallel trade ≥4% | 14 / 380 | 366 | 4.9% / 3.7% | 1.51 s |
+| Hits and survives ≥20% | 91 / 364 | 273 | 23.9% / 25.0% | 2.06 s |
+| Takes damage and falls ≥20% | 53 / 255 | 202 | 24.0% / 20.8% | 2.38 s |
+| Step cue then hits and survives ≥15% | 66 / 353 | 287 | 19.0% / 18.7% | 2.06 s |
+| Either damage direction ≥40% | 333 / 739 | 406 | 48.1% / 45.1% | 1.97 s |
+
+**Wait for damage before discussing a possible trade.** The [pre-contact lists](development/redbuddeck.csv) miss too often for confident narration. In a separate hidden-attacker test activated at first damage, 37 of 121 calls at 20% preceded an ally killing the attacker. Only 25 were ordered trades. Lead from activation was .875 s, with 13 giving at least another second.
+
+- PARIVISION–Vitality, Mirage round 21 at 25 s. T3 hits CT2 at +2.33 s. CT2 kills T3 at +2.66 s. T2 trades CT2 just .14 s later. The useful replay question is where T2 was before the first hit.
+- Legacy–M80, Dust2 round 5 at 10 s. CT1 kills T1 at +2.38 s. No one trades CT1. Two more Ts die to CT2.
+
+For player review, use only teammate locations and the player's own cues. Ask whether a teammate could cover the next move and how quickly they could respond. The distance comparison does not prescribe a spacing rule.
