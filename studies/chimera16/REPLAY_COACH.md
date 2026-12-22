@@ -3551,3 +3551,23 @@ On the 65% list, just 174 correct calls gave at least a quarter second of warnin
 - In the separate helper race, 36 of 66 help alerts hit against 35% predicted, with 380 ms median lead. On MOUZ–G2 Vertigo R10, T1 cleared CT4 after ten ticks. The forecast put 70% on clearance, correcting an earlier helper false alarm. A quiet ally can remain quiet because the fight has ended.
 
 Keep enemy locations, inferred gunfire sectors and probabilities on the spectator screen. In player review, use the player's own view, audio and calls. Ask what changed between the first hit and the decision to keep fighting or move. Demo cues alone cannot tell us what they noticed.
+
+## Lepidocrocite · Separate the trade from the finish
+
+Pause a quarter second after the initial reading. When the two highlighted players are both at risk, predict whether exactly one will die to enemy gunfire by 1.5 seconds from the opening kill or round end. Then name that player. Check who actually delivered the final shot. In 34 of 336 correct named calls a third player got the kill.
+
+| First qualifying call in 1,777 development rounds | Calls | Correct | Misses | Mean forecast | Observed | Median lead on hits |
+|---|---:|---:|---:|---:|---:|---:|
+| Exactly one at 60% | 647 | 512 | 135 | 68.2% | 79.1% | 313 ms |
+| Exactly one at 75% | 111 | 95 | 16 | 78.8% | 85.6% | 203 ms |
+| Name who falls at 45% | 515 | 336 | 179 | 56.0% | 65.2% | 297 ms |
+| Original killer falls alone at 35% | 470 | 264 | 206 | 50.3% | 56.2% | 344 ms |
+| Adjusted exactly one at 75% | 463 | 380 | 83 | 83.8% | 82.1% | 281 ms |
+
+The adjusted list uses a correction chosen after seeing the misses. Lists overlap and cover different rounds. Of 380 adjusted hits, 221 gave at least a quarter second to the death. The rest of the window is needed to confirm that only one fell. In the 83 misses, both died 18 times and neither died 65 times.
+
+- Spirit–The MongolZ, Dust2 R3 tick 18290. CT4 killed T1. T2 traded CT4 after 219 ms from the pause and T won.
+- FURIA–The MongolZ, Dust2 R18 tick 164067. The unadjusted call gave 85% to one gun death. Neither CT5 nor T1 took gun damage during the window. CT won.
+- In the separate quiet helper study, 51 of 86 nonlethal hits led to the pair finishing the target before either friendly fell. The helper finished 37 and the original killer 14. At 65%, only 23 of 34 alerts converted against 80.5% forecast. On Mirage 2382614 R23 tick 214340, T1 finished CT5 34 ticks after T2's hit.
+
+Keep opposing locations and forecasts in offline spectator review. For player review, replay the player's own audio, view and calls. Ask whether the turn or retreat started before damage, and which teammate was ready to follow up. The demo cannot establish what anyone heard or why they moved.

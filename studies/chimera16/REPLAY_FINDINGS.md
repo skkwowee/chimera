@@ -5382,3 +5382,37 @@ Fit the original killer's round price using one random training reading per kill
 - Across 1,327 quiet responders, add angular support from anonymous gunshot reports estimated at living teammates' positions. Predict whether a point along the fallen ally's last gaze is within 128 units of the killer's eye at the reading. Per-probe Brier .107062 to .101564. Among 139 projected openings .18572 to .16033. Proximity does not establish sight. No clear same-rival sight, trade or victory gain followed.
 
 Development only. Strict omits both teams, event and map. Team refits allow the map and map refits exclude the map alone. Intervals resample series 10,000 times with predictions held fixed. They omit refit and selection uncertainty. Repeated readings overlap. No perception or causality claims. From Ferberite caches run akaganeiteinjury16, burden and tempo with the same prefix, then score, price, link and deck. Cue, view and value are separate checks.
+
+## Lepidocrocite · Which opponent falls, and when does help convert?
+
+### Keeping individual risk fixed
+
+At the Akaganeite quarter-second reading, a shared network scores all living opponents in the ten-player grid. Each pair gets a four-by-four distribution over no opposing gun damage, light or heavy damage, and gun death for each player. Learn nine log odds ratios with a joint loss and an auxiliary first-source loss. The network's own individual predictions lost to Tempo on summed Brier (.736847 versus .735602). Keep Tempo's individual forecasts and use iterative scaling to impose just the new associations. Greedily match opponents by reciprocal risk. Combine five disjoint tables into 36 team outcomes. This leaves both teams' marginal distributions unchanged.
+
+| Team injury forecast | All 7,891 | First of 1,777 rounds |
+|---|---:|---:|
+| Independent players | .431385 | .458619 |
+| Akaganeite single pair correction | .429643 | .458859 |
+| Fixed association per training fold | .430180 | .457646 |
+| Learned death interaction alone | .429137 | .457216 |
+| Learned full table | .428970 | .456787 |
+| Rotate the opposing slot | .430917 | .458366 |
+
+Against the old correction, the first-reading gain was .002072 [.000580, .003622], team refit .002017 and map refit .001873. On all readings the gain .000673 [−.000152, .001492] was uncertain. Most of the improvement over independence came from the highest-risk pair. Removing the cue block and step history did not hurt the association forecast. Rotating player activity and using stale projections hurt slightly on all readings. Every arm retains Tempo marginals. These tests cannot isolate what anyone heard.
+
+The old correction still had slightly better gun-loss balance (.285988 versus .286797). Original killer side win Brier was .136271 versus state .137136 and Ferberite .136238. A second network learned associations for teammates using predicted overlap in their first attackers. Reweighting the opponent model to those team totals worsened joint Brier to .428993. The approximation cannot represent all pairwise interactions simultaneously.
+
+### A calibration clue from replay
+
+On 1,947 high reciprocal readings the strongest pair had exactly one gun death 63.94% of the time against 56.87% forecast. After seeing underprediction, move probability from both and neither to each single death, preserving individual risk. Scale the maximum legal move by the product of the two probabilities that the counterpart is the first source conditional on a gun death. The resulting estimate was 64.80%. A first source need not be the killer.
+
+- Exactly one death Brier fell from .215607 to .208144. Against the old correction (.213671), gain .005527 [.002853, .008050]. First per round, .214062 to .208575 on 1,122 rounds. On the other 5,944 readings the gain was uncertain.
+- Four outcomes for those two players improved from .592366 to .586839 against the old correction. Improvements persisted in team and map refits. These scores and the single-death score share the same change algebraically at fixed marginals. They are one signal. The adjustment has yet to be tested inside the 36-state model.
+
+### Reactions around damage
+
+- For 2,076 nonlethal helper hits, will the helper finish the rival, the original killer finish, either friendly fall first, or something else happen? Adding both fights' geometry to activity improved four-way Brier from .551819 to .519878, gain .031942 [.023523, .040108]. Swapping friendly headings was competitive. Quiet helpers alone had 86 opportunities and uncertain improvement. No clear win gain.
+- Among 1,327 responders, changing the occupancy forecast with time barely beat recalibrating static occupancy. Adding living teammates' proximity and facing changes improved mean probe Brier .085768 to .084874. The target measures a rival eye within 128 units, including behind cover. Neither sight nor trade nor win gains were established.
+- On 13,169 preplant pauses two seconds after a wound, Relay adds pre-injury gunfire and turns, yaw alignment and the victim's movement away from the shooter near site. Strict T-win Brier .125297 to .124391, gain .000906 [.000303, .001503]. Team .124032, map .124247. First per round .174122 to .173016, interval crosses zero. The 2,444 fresh follow-up readings improved .116384 to .113458. Swapping victim movement hurt .000359. Matched pre versus post windows were inconclusive and five-second mortality worsened .002115. Hundreds of terms and weights were screened on development outcomes. This is exploratory.
+
+Strict excludes both teams, event and map. Team refits allow the map. Map refits exclude only that map. Intervals resample series with forecasts fixed and omit selection and refit uncertainty. Repeated readings overlap. Development only. From Akaganeite caches run lepidocrociteopponent16 and lepidocrociteally16 on GPU, then score, combine, duel and deck with that prefix. Cue, view and value run separately. Use BRAUNITE_CACHE for local predictions and offline cards.
