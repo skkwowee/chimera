@@ -42,7 +42,7 @@ class Net(Prior):
         return scores, value, first, later, pred, choice, torch.cat([reply, no], -1)
 
 
-def fit(x, rel, valid, edge_y, g, live, ally, y, win, branch, killer, reply, split, key, seed):
+def fit(x, rel, valid, edge_y, g, live, ally, y, win, branch, killer, reply, split, key, seed, adjust=None):
     tr, te = split
     n = len(tr)
     torch.manual_seed(seed)
@@ -68,7 +68,8 @@ def fit(x, rel, valid, edge_y, g, live, ally, y, win, branch, killer, reply, spl
         if net.training:
             keep = torch.rand((n, k.shape[1], 10 if key == "actor" else 1, width), device=x.device) >= prob
             f = f * keep / (1 - prob)
-        return net(f, g[k], live[k], ally[k], rel[k])
+        outputs = net(f, g[k], live[k], ally[k], rel[k])
+        return outputs if adjust is None else adjust(k, *outputs)
 
     weights = np.array([0.4, 0.4, 1, 0.35, 0.35, 0.4, 0.7, 0.7, 0.45, 0.8, 0.65, 0.25], "f")
     pick = tensor(np.eye(11, dtype="f")[:, :10])

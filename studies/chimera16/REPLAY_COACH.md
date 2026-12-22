@@ -2845,3 +2845,15 @@ At the first 2.5% sequence call in each round, 717/1,436 rounds qualified. The m
 * Dust2 R3 tick 23279. T1's SSG 08 showed a 0.73 s delay. T1 stayed silent through the window, but CT5 killed T4 instead of the predicted T2. CT won.
 
 In the separate helper check with one second before personal action, only 63/864 first alerts succeeded. Median lead to damage was 1.375 s and just 11 successes came while the wounded teammate was alive. Keep the exact identities and enemy clocks in spectator review. For a player reviewing their own POV, check when you started a switch, what cover you had, and whether you told your teammate when you could fire again. The demo cannot tell us what anyone heard or whether changing the decision would have won.
+
+## Piedmontite | Was support early enough?
+
+The local spectator deck piedmontite.html pauses at injury. Pick the ally whose first gun damage in the next half second includes the attacker. Reveal all living players’ firing and damage times. The four lists overlap.
+
+At 35%, 536 of 1,783 eligible rounds triggered. The model got 285 right and missed 251 (52.56% forecast, 53.17% observed). Independent forecasts picked 286 correctly on those same pauses. On hits, median time to ally fire was 0.078 s and to damage 0.156 s. Only 27 gave a quarter second before ally fire. The victim remained alive on 229 hits, 57 became trades, 244 helpers survived the two seconds and 164 sides won. In the delay list 71/139 succeeded. Quiet helpers with estimated step or gun reports hit 40/179 and 77/255 respectively.
+
+* Mirage R17 tick 161133. CT3 hit T4 at +0.062 s. T4 killed CT4 at +0.203 s and CT3 traded at +0.359 s. CT won.
+* Overpass R4 tick 27591. CT4 had an 83% forecast but CT5 killed T3 at +0.016 s, before CT4 fired. CT lost.
+* Dust2 R1 tick 4535. T5 hit CT2 at +0.469 s, after T1 died at +0.406 s. T4 completed the trade at +1.641 s. T won.
+
+The longer warning study found just 64 hits on 831 calls with 1.59 s median lead. Keep enemy identities and estimates in spectator review. From your own recording, check when you started covering, whether you could fire then and what you communicated. Demo timing cannot establish perception, intent or what would have changed the result.
