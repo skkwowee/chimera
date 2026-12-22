@@ -3137,3 +3137,22 @@ The team forecast overestimated risk on selected calls. Among 65 correct named r
 - Spirit–MOUZ Dust2 R6 at 80 seconds. CT5 closed toward CT1 by 106 units within a second. CT1 took damage at +3.66 and CT5 answered at +4.19. In NAVI–Spirit Dust2 R5 at 110 seconds, CT4 also moved early but answered after CT1 died.
 
 For player review, pause on the teammate's screen before the crossing. Check where the pair can both see the same lane and whether the front player has cover while waiting. Use only visible geometry and verified communications. Keep hidden enemies, spectator odds and inferred sounds out of advice.
+
+## Scheelite | Did a teammate actually cover the crossing?
+
+Open dueldesk_local/scheelite.html for spectator review. Compare each player with their closest rival and reveal who took opposing gun damage first. A safe call names the teammate hitting that rival first and requires the player to survive without opposing gun damage another 1.5 seconds or through round end. Facing means a clear projected line within 30 degrees of the ready rival’s aim. Each list keeps its first qualifying call per round among 1,777 rounds.
+
+| Call | Coverage | Mean forecast | Hits | Misses | Median lead |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Facing, named safe ≥25% | 15.4% | 45.6% | 101/274 | 173 | 0.30 s |
+| Named safe at 1–5 s ≥30% | 14.4% | 34.3% | 66/256 | 190 | 1.59 s |
+| Facing, player hit first ≥60% | 25.5% | 74.3% | 341/454 | 113 | 0.22 s |
+| Named safe ≥70% | 23.6% | 80.7% | 335/420 | 85 | 0.17 s |
+
+Only five of the 420 high-confidence calls met the facing condition. The delayed calls were overconfident and none met it. Avoid crediting a save from these scores.
+
+- FURIA–Vitality Nuke R10 tick 67502. CT3 hit T3 at +2.70 seconds. CT4 stayed safe. The model correctly named the scorer, but the projected lane never showed immediate danger to CT4.
+- Aurora–NAVI Mirage R4 tick 24332. T3 was expected to hit CT5 after a second. T4 got there at +0.81 instead. T2 stayed safe.
+- MOUZ–FaZe Nuke R14 at 85 seconds. CT2 fired and hit a possible step source at +2.05 seconds. Both defenders survived. In NAVI–FaZe Nuke R5 at 25 seconds, CT2 fired at +1.81 and fell at +2.28 without a teammate answering in two seconds.
+
+For player review, pause before the crossing and check which angle the teammate can cover from their screen. Ask what was communicated and whether there was time to wait behind cover. Keep inferred sounds, hidden positions and spectator odds out of advice.

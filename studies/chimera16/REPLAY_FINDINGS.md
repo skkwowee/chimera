@@ -4726,3 +4726,25 @@ On the 1,777 first preplant decisions, **predicting the shooter before assigning
 Keep Arrival. Across 1,808 first decisions the projected exposure and reply adjustment scored .180715 vs .179950. Using future counts in hindsight yielded .160077. A separate time-to-cover model scored .180380. Movement projections did help rank the exact killer and victim with at least half a second of warning, 8.24% → 9.62%. Wrong-helper controls were similar.
 
 All estimates are development only. Series intervals condition on fixed forecasts and omit search. Both reserves remained closed. Run petalitebank, net, triad, ear and plus before score, check, audit, compare, price, calls and deck, using the petalite prefix and 16.py suffix. View, cue and value are separate.
+
+## Scheelite | Does an ally reach the nearest opponent first?
+
+Across 7,997 preplant pauses, start one race per living player V against their closest living opponent A by 3-D distance. Whoever takes opposing gun damage first over five seconds loses that race. Predict the scorer among ten players plus neither. Count simultaneous or unresolved first events with neither. A teammate can hit A while V stays alive and free of opposing gun damage for another 96 ticks or through round end. Call this sequence safe. V and the teammate may have completely different opportunities.
+
+**The closest enemy often made a poor proxy for danger.** Among 53,933 races with an ally, teammates hit A first 10,637 times. In 9,780 of those races A lacked a clear unsmoked ray to V at all six projected samples through 1.5 seconds. Those 9,780 observations included only 4,252 unique damage records. Restricting to a ready unflashed rival projected within 30 degrees of aim left 2,911 races. Teammates struck first 409 times and V stayed safe in 330. These observations cannot establish protection.
+
+### Forecasts
+
+Sum Brier over eligible players at 1,777 first decisions. Development series intervals hold fits fixed and omit model search.
+
+- First scorer scored 3.816314 vs 3.826798 direct, gain .010484 [−.002622, .022777]. Projected motion helped against frozen rays by .077514 [.044903, .110222]. Team, map and player-clean gains were .066165, .072058 and .061662. Independently composing Petalite hit probabilities cost .034756. Removing readiness and flash cost .028180. Ignoring smoke cost .021244 with uncertainty crossing zero.
+- In shorter matched fits, sharing V–A geometry across all candidates helped .005510 over blank and .009509 over the next ally’s geometry. Use these fits for direct safe comparisons since they enforce helper eligibility in both heads. Safe with first damage at 1–5 seconds improved .758354 → .745462 versus direct. All four refits agreed. Most successes involved no immediate projected threat.
+- Under shared friendly telemetry, assigning estimated footsteps to the right listener improved helper identity Brier from 2.597709 to 2.579699, gain .018010 [.009556, .027095]. Removing both anonymous audio channels cost .032524 and removing the estimated sight flag cost .024237. Older cues and counts alone were competitive. Direct naming scored 2.576300. Hidden spectator inputs reached 2.079616.
+- Of 575 quiet first decisions with one CT facing a possible step, that player fired first after a clean second in 100 cases vs 57 for the partner. Deaths after that lead within five seconds were 56 vs 21. The association concentrated among players already facing that way. Demos cannot show actual hearing.
+- On 15,383 separate quiet pauses, estimating early silence and adding weapon family and recent shots helped identify the first shooter at 1–3 seconds, .217706 → .216237. Step and turn features failed. Only 21 of 63 correctly called shooters dealt first gun damage within two seconds.
+
+### Win forecast
+
+Keep Arrival for first decisions. Repricing the races scored .179813 vs .179950 and reversed on team and player-clean refits. The primary Screen test also failed. An exploratory adjustment isolating which team gets the next gun kill at fixed encounter probability scored .179803 with an uncertain first-read gain. Across 9,020 pauses weighting each round equally, Direction improved .120737 → .120577 [.000049, .000273 gain]. All transfer panels gained. Test the later decisions separately before adoption.
+
+Both reserves closed. Run scheelitebank after Petalite, then net, ear and line before score, audit, compare, check, calls, deck and price with the scheelite prefix and 16.py suffix. Value, view and cue are independent.
