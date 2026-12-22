@@ -49,10 +49,12 @@ def extract(path, z, frame, ix):
     hp = pose.health.fillna(0).to_numpy().reshape(len(ix), 10)
     np.testing.assert_array_equal(hp, z["cur"][ix, :, 5])
     bag = pose.inventory.apply(lambda v: isinstance(v, list) and "C4 Explosive" in v)
-    active = pose.active_weapon_name.fillna("").str.lower().str.contains("explosive|c4")
+    # Substring matching also tags High Explosive Grenade.
+    active = pose.active_weapon_name.fillna("").str.lower().isin(["c4", "c4 explosive"])
     item = np.stack([bag, active, pose[ZONE].eq(True).fillna(False)], 1).reshape(len(ix), 10, 3).astype(bool)
     item &= (hp > 0)[:, :, None]
     assert (item[:, :, 0].sum(1) <= 1).all() and not item[:, 5:, 0].any()
+    assert not item[:, 5:, 1].any()
     data = [[] for _ in KINDS]
     for i, key in enumerate(KINDS):
         if key not in ev:
