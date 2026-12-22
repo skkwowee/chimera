@@ -2739,3 +2739,12 @@ Pause 38 ticks after injury. Compare friendly HP, turn size and whether someone 
 A changing gun sector can come from the listener moving. In 143 of 165 changed-sector cases, freezing the shooter still reproduced a shift. Spectator example, MOUZ–FaZe Ancient R21 tick 146989. A change from 16.64° to 14.96° crossed the sector boundary. CT2 barely turned, hit at +82 and traded at +99. Actual hearing is unknown.
 
 Across 346 exposed one-player leads, tracking which ally covered each rival improved damage Brier from .13927 to .13665. Win gains remained unclear. On Spirit–Vitality Nuke R13 tick 114644, T2 dealt 78 damage but fell at +58 and T lost. Keep rival assignments in spectator review.
+
+## Selenite · Will the reply change the numbers?
+
+Local selenite.html pauses 38 ticks after damage. Review the friendly players' turns and available cues. Compare the chance of a reply with the predicted change in numbers and the round forecast. Reveal to see the sequence. The 15% quiet return-damage list covered 145 of 1,068 rounds. It averaged 24.1% predicted and 29.7% observed, with 43 hits and 102 false alarms. Median lead was .641 seconds. Seven hits allowed a full second. Only 17 of the 43 ended in a round win.
+
+* Dust2 R6 tick 44301. T5 turned 59°, hit back .156 seconds later and fell at .484 seconds. T fell one further behind and lost the round.
+* Mirage R18 tick 173295. T4 was already firing. The surviving trade arrived after .938 seconds. The balance improved by one and T won. At a 5% threshold there were 63 surviving trades across 437 calls.
+
+For spectator review only, pause after a team takes a one-player lead. Check who can reach each site and who can replace the nearest defender. Among 1,761 eligible rounds, the first 50% loss warnings averaged 62.1% predicted, with 86 losses and 50 false alarms. Only 27 correct calls allowed at least one second before a unique next death within five seconds. On Falcons–MOUZ Mirage R18 tick 151244, CT lost a player after 73 ticks but another CT restored the lead 13 ticks later by killing a different opponent. CT won. Keep opposing positions, inferred threats and routes out of player advice.
