@@ -2388,3 +2388,12 @@ Open the spectator review at `outputs/chimera16/dueldesk_local/jasmine.html`. Th
 - In The MongolZ–Vitality on Mirage, round 14 at 68.36 seconds, CT4 fired at +0.969 and CT5 traded T1 at +1.141. Both lived through the window and T won the round. Check remaining numbers and the objective before crediting a trade with reversing the round.
 - After a plant, compare travel time and the remaining defuse time. On the first three-point change in T odds between Cross and Finish per round, Finish picked the winner in 135 of 197 compared with 126 for Cross. The larger eight-point shifts covered just 36 rounds. These comparisons were selected during development.
 - For the friendly review, pause at a teammate's first burst. Check whether you can cover their line, and whether either player has a way out. Only three of 143 alignment calls gave a full second of warning before a successful join. Never put enemy positions from the spectator review into a player prompt.
+
+## Kalmia · Watch the first hold
+
+Open `outputs/chimera16/dueldesk_local/kalmia.html` for offline spectator review. The square marks the planter's recorded position. Freeze at a kill and choose who will touch the bomb. After reveal, scrub through round end. The attempt label uses full ticks so a short tap can disappear between the 41 displayed frames.
+
+- [Start](development/kalmiadeck.csv) called 193 of 617 eligible rounds and correctly named 103 next defusers. It predicted 53.7% and observed 53.4%. Of the 90 false calls, 55 had no attempt and 35 named the wrong CT. Median lead was 5.25 seconds. Hold got 54 of 134 right and Retry only 6 of 105.
+- In MOUZ–Spirit on Mirage, round 17, CT5 started 12.875 seconds after the pause and completed the five-second hold. In round 43 CT3 started 2.75 seconds after the pause and released after about two seconds. CT3 still finished on a later attempt. The first-hold forecast missed.
+- In NAVI–PARIVISION on Inferno, round 12, CT5 released 17 ticks after starting. The estimated line opened at tick 32 and T4 damaged CT5 at tick 43. A claim that the bullet forced the release would reverse the order.
+- In friendly review, use the initial site call, kits and teammate routes to discuss who can start and who can cover. The CT-only alert named 59 of 141 correctly, 43.9% expected and 41.8% observed, with median lead 3.625 seconds. Avoid claims about an unseen opponent, what anyone heard or whether a teammate intended to cover.
