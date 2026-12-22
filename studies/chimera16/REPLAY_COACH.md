@@ -3403,3 +3403,9 @@ Of 667 initial [site calls](development/anglesiteview.csv), 19 settled before re
 **Friendly review.** [Estimated step reports](development/aragoniteview.csv) near the closest CT accompanied 14.8% two-second loss risk vs 2.8% without. Reversing bearings barely mattered. Check whether a second defender can cover the next exchange. At 30% the nearby anchor alert hit 84/174 with 90 misses and only .68 s median lead. Demo cues cannot establish hearing or causality.
 
 **Spectator only.** On Aurora–MongolZ Inferno R9 tick 99596, T5 had 70% forecast risk of falling first without a trade. CT3 killed T5 1.89 s later. The [50% call](development/aragonitecalls.csv) hit 378/571 across 1,795 rounds, with 193 misses, 59.8% predicted vs 66.2% observed and .266 s median lead. Review after playback. Keep hidden opponents out of player advice.
+
+## Phosgenite · Watch the quiet defender
+
+**Friendly review.** Across 13,814 quiet CT readings, [step directions](development/phosgeniteview.csv) improved one-second firing Brier from .058608 to .057759. Reversed bearings scored .060312. On PARIVISION–Spirit Ancient R3 tick 28920, CT4 turned 91°, fired after .53 s and survived the window. On Spirit–Vitality Nuke R8 tick 66312, CT4 turned 50°, fired after .52 s and died at +1.94 s. Review the angle a teammate could cover while the defender turns. These demo estimates cannot establish hearing or causality. The 40% alert hit 208/327 with 119 misses across 1,639 rounds, 63.9% predicted and 63.6% observed. Median lead was just 188 ms.
+
+**Spectator only.** Open `outputs/chimera16/dueldesk_local/phosgenite.html`. On G2–Vitality Dust2 R17 tick 151383, CT2 killed T2 almost immediately. T1 traded after 1.45 s. The [15% trader call](development/phosgenitedeck.csv) hit 25/80 across 1,795 rounds, with 55 misses, 19.3% predicted vs 31.3% observed and .83 s median lead. Treat it as a replay question. Keep opponent positions and private equipment out of player advice.
