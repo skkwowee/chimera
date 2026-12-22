@@ -3926,3 +3926,21 @@ At 20%, just 43 correct calls preceded the first death by at least 250 ms. The i
 * Legacy–M80, Dust2 round 5, tick 35,793. The forecast put 47% on T4. CT2 killed T5 at +23 with no reply inside the window.
 
 **Player review.** Start from your own view a second before the teammate falls. What did you actually see or hear? When was your weapon ready? Watch the gap between your teammate's crossing and your own. After a return kill, check how long you remained exposed. Use only the information available in that view.
+
+## Linarite | Can the trader survive the next fight?
+
+**Spectator forecast.** Before the opening death, name a player who will trade within two seconds and survive for two seconds after the reply or through round end. At most one alert per eligible round, across 1,794 rounds.
+
+| Threshold | Calls | Correct | False | Mean forecast | Observed | Median lead to opening | Median lead to trade |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 10% | 1,020 | 178 | 842 | 14.5% | 17.5% | 203 ms | 828 ms |
+| 15% | 605 | 145 | 460 | 19.2% | 24.0% | 172 ms | 641 ms |
+| 20% | 302 | 86 | 216 | 24.1% | 28.5% | 125 ms | 609 ms |
+
+Lead times cover correct calls. Only 46 of the 145 correct 15% calls came at least 250 ms before the opening death. Use these to find clips. The high false alarm rate makes them poor live instructions.
+
+* FaZe–MOUZ, Nuke round 7, tick 53,404. T3 fell at +22 ticks. T1 traded at +63 and survived the follow-up window. T still lost.
+* NAVI–Spirit, Dust2 round 22, tick 203,574. T4 fell at +23 ticks. T3 traded at +43 but died at +87. The name was right and the survival call was wrong.
+* Legacy–M80, Dust2 round 5, tick 35,793. The forecast gave T4 44%. T5 died at +23 and T4 at +49 without a reply.
+
+**Player review.** After the return kill, pause on your own screen. What angle are you still holding? What new information did you get from sound or teammates? Replay the next half second and check if you switched targets or kept firing down the same line. In the development sample, fresh positions at that point helped predict danger more than extra burst counts. A demo cannot establish what you heard or whether switching would have saved you.

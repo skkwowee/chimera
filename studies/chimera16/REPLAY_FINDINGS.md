@@ -6054,3 +6054,36 @@ Against Serandite, strict gain was .002313 [.001762, .002889], positive in 48 of
 Among 1,584 projected post-kill threats, forecasting which teammate encounters the rival first improved joint Brier .42199 to .41744. Wrong-teammate and first-per-round checks remained uncertain overall. Among 718 helpers firing after a sampled contact, tracking angular motion improved conditional hit Brier .22464 to .21882, concentrated within four ticks of firing. Across 1,044 active gun trades, projected movement improved next-second damage to the trader from .08121 to .07582. In the first such trade per round, teams won 27/132 when the trader died within two seconds and 338/653 when they survived. That association does not measure the effect of a decision.
 
 Reproduce after Serandite with roselitenet, chain, test, field and time, then score, trade, control, price, clock, audit and rank. Cue, value and view are separate studies. Each script uses the roselite prefix and 16.py suffix. Keep per-reading data local.
+
+## Linarite | Who remains a threat after the trade?
+
+### Round prediction improved most when accounting for team size
+
+Use Roselite Split's held two-second casualty margin at 74,295 development misses. Fit a logistic round-win model on the actual training margins. At evaluation, average the possible win probabilities over the predicted margins. The base model already knows how many players are alive and their total health and equipment. Add the difference in team sizes divided by the total alive, each side's mean health and mean equipment differences, and an indicator difference for being down to one player. A one-player advantage is one third of the remaining players in a 2v1, but only one ninth in a 5v4.
+
+| Win Brier | Base | Added resource ratios | Gain interval |
+|---|---:|---:|---:|
+| Strict | .143977 | .142966 | [.000565, .001451] |
+| Team refit | .142898 | .141957 | [.000485, .001393] |
+| Map refit | .143396 | .142266 | [.000667, .001614] |
+| First reading per round | .204490 | .203829 | [−.000040, .001344] |
+| After recent kill | .135690 | .134595 | [.000558, .001611] |
+
+The strict gain held in 47 of 61 series. Overlapping misses give busy rounds more weight. First-reading uncertainty remains important. Adding the round clock and allowing the casualty coefficient to vary with resources did not improve on these ratios. Blending the ratio model equally with the earlier direct forecast worsened strict Brier to .143489. Series intervals fix forecasts and omit model-selection uncertainty. Development only, with validation and independent confirmation closed.
+
+**Relative player count explains most of the gain.** Adding just the count difference divided by total alive scored .142996. With five or fewer players left, this lowered Brier .093202 to .089196 across 12,504 misses [.002755, .005282 gain]. With six or more left the gain was .000369 [−.000071, .000798]. Log count ratio plus square-root team health difference reached .142834 overall, with no clear advantage over the four added resource variables. Using those four variables without forecasting casualties scored .145451. Including the margin improved that direct model by .002485 [.001562, .003456].
+
+### Follow the trader beyond the reply
+
+At the miss, sum over every eligible opening pair and respondent. Predict a trade within two seconds and whether its trader then dies in the two seconds after the reply or before round end, whichever comes first. The conditional check selects the true trader's risk from the forecast, averaging over possible openings. It excludes two posthumous replies. The full score includes both as trades without another death. A name alert requires a living candidate.
+
+* Among 5,391 living respondents, 820 died. Excluding the opponent just killed from the future threats improved conditional death Brier from .122366 to .119233 [.001233, .005091 gain]. Rotating the respondent scored .127580 and a fixed training rate scored .129827. The first-per-round check had only 164 trades and an inconclusive gain.
+* Across all readings, trade followed by survival improved from .055562 direct to .052076. Holding reply probabilities fixed, the gain over a constant death rate was .000212 [.000063, .000376]. Predicting the rarer trade followed by death was less conclusive. Pricing only these branches reached .146507 for winning the round.
+* Two earlier poses improved trade Brier .058973 to .058863, but reversing the earlier snapshots scored .058871. Static broad alignment explained much of the gain. Timing evidence is weak.
+* Separately, within the original two-second window, allowing different remaining casualty risks when a reply occurred improved margin Brier .512764 to .512026 [.000394, .001062 gain]. Removing the slain rival here scored .512082. Other casualties can precede the reply. This is a description of joint outcomes.
+
+### At later observations
+
+On 1,584 projected threats, mixed aim, damage and motion history improved first damage direction and identity loss .57741 to .57041. Most improvement came when someone faced over 25 degrees away. For 414 helper shots fired 141–500 ms after the reading, horizontal tracking beat vertical correction for hit prediction .20362 to .19847. Evidence beyond 250 ms was weak. At 994 still-active trades half a second later, updated positions and action history improved return-kill Brier .07119 to .05560. Updated positions alone reached .05633. These later observations have different eligibility and lead times.
+
+Reproduce after Roselite with linaritenet, move and field, followed by score, motion, price, cost, unit and audit. Cue, view and value are separate development studies. Script names take the linarite prefix and 16.py suffix.
