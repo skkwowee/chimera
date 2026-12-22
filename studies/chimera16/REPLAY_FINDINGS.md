@@ -4577,3 +4577,31 @@ At half a second after a gun death, neither candidate currently has an estimated
 - Across 1,413 smoke pauses, 333 had first opposing damage in the delayed 1–5 second window. The main hazard comparison was uncertain. Smoke age helped a direct classifier, .169821 → .167747, with the largest exploratory gain on 294 shared screens, .215005 → .207311. Only seven of 324 verifiable delayed hits followed recorded expiry and 189 had left the initial smoke geometry. Movement is a likely confound.
 
 These are overlapping development fits. Intervals resample series at fixed predictions and omit selection uncertainty. Tasks differ in timing, targets and prevalence. No causal or perception claim. Run brookitebank and brookiteprobe from the Anatase inputs, then brookitenet, brookitepaths, brookitescore, brookitecheck, brookitewin, brookitecalls and brookitedeck. The independent analyses are brookitevalue, brookiteview and brookitecue. Scripts use the 16.py suffix. Both reserves stay closed.
+
+## Benitoite | Who can survive the next exchange?
+
+At the same half-second pause after a gun death, give both teams complementary win probabilities. Represent advantages in live numbers, health, armor, gear, bomb and time context, then estimate pressure from all 25 opposing pairs. Use both current sightlines and projected movement. The new direct regression gave consistent odds when the same pause appeared from both sides.
+
+| Development comparison | Previous Brookite direct | Benitoite direct | Brier gain and 95% interval |
+| --- | ---: | ---: | ---: |
+| All 14,865 pair decisions | .147531 | .143876 | .003655 [.002269, .005069] |
+| 9,020 distinct clocks | .137564 | .133963 | .003602 [.002235, .005024] |
+| First decision in 1,808 rounds | .190210 | .186116 | .004094 [.000549, .007640] |
+
+This retrospective audit found gains of .004255 on team, .004193 on map and .004112 on player-clean first-decision refits. The comparison changes inputs, symmetry, scaling and regularization together. Simply averaging the previous predictions across same-clock sides reached .188863. The new team model without aim features scored .187204. The incremental gain from angles alone was uncertain. Excluding upcoming deaths for half a second retrospectively left a .003344 gain over Brookite in 1,579 rounds, with an interval crossing zero.
+
+**Adding forecasts of the next kills and trades failed to improve win odds.** On all decisions it scored .144160 vs .143876 for the new direct model. Giving it actual outcomes yielded .129499 in hindsight. Both tests used differences in the expected counts of gun deaths, secure kills and trades over the next three seconds. The gap leaves room to improve how the model predicts future exchanges. It gives no evidence that any individual action causes a win.
+
+### Two ways of modeling the fight
+
+- Start with the two quiet teammates. Label the first opposing gun damage involving either player in 1.5 seconds, in either direction. Of 14,865 pauses, 2,225 had contact, including 30 tied across edges. Split ties equally. Require that same attacker to kill that victim and survive through three seconds or round end for a clean conversion. Summed 21-class Brier including null improved from .136823 with the direct head to .135264 via hit, kill and survival, gain .001559 [.000895, .002265]. Separate direct-only training scored .136819. Static .140286, reversed movement .140567, swapped candidate projections .137152 and ignoring smoke .137598 all lost ground. Extra teammate cover features on top of stride probes gave .134829 vs .134762 at matched width. Sound removal and wrong listener were inconclusive.
+- Score all ten slots. Each victim has five potential opposing gun killers and a null. Predict whether each killer survives or gets traded. Require a different teammate of the victim to kill the attacker by gun within 96 ticks after the kill and within the three-second window, surviving the return tick. Across overlapping rows, 9,450 kills included 8,348 with the killer surviving and 901 trades. Sum Brier across the ten victims per decision. These totals have a different scale from win Brier.
+- Including projected pressure from other opponents improved secure kill Brier from .877006 to .869023, gain .007983 [.006275, .009824]. Gains on team, map and player-clean refits were .007466, .009191 and .007986. First per round alone remained uncertain. The trade sequence scored .116632 vs .117138 for a direct trade head, gain .000507 [.000270, .000731]. The secure sequence comparison to its direct head was mixed. Longer training improved secure forecasts to .862749 in an exploratory strict run. Removing smoke, movement or readiness hurt gun death forecasts. Step and shot pulses alone remained inconclusive.
+
+### Independent development probes
+
+The earlier injury test applied Brookite Smooth unchanged at one second. Strict first-decision win Brier over 1,611 rounds went from .174703 to .173427, gain .001276 [−.001300, .003948]. Live aim helped most when a death followed within a quarter second. Against rotated teammate aim it lost .000489 on the 1,228 rounds with no death over the next half second.
+
+Using friendly telemetry and estimated sound reports, explicit turns toward possible sounds worsened delayed safe-hit Brier from .17414 to .17428. Staging the forecast with personal health and equipment gave .17405 vs .17480 for direct. In a separate 3,182 smoke-screen player pauses, five-second untraded death Brier improved from .154723 to .152701 with outside angles and .151035 with motion. The full gain was .003688 [.001553, .005752]. Reversed motion scored .152890. Among deaths studied for shared smoke, 31/95 were traded with a teammate screened against the eventual killer vs 42/434 otherwise. Knowing the killer is retrospective. Forecasting trades directly from shared screens remained uncertain.
+
+All intervals use series resampling with fixed forecasts. Panels overlap and selection uncertainty remains. Development only. Run benitoitebank and benitoiterays on the prior Anatase and Brookite inputs, then net, score, cross, check, all, win, audit, calls and deck with the same prefix and 16.py suffix. Value, view and cue run separately. Both reserves stayed closed.

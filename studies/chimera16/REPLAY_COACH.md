@@ -3004,3 +3004,19 @@ Lead runs to the estimated sightline. Quiet lead ends earlier if either candidat
 - In the separate smoke study, 18 of 29 calls above the 50% threshold landed, six came early and five never arrived. Median successful lead was 2.15 s, with only nine giving a second before linked gunfire and beating all other damage. Spirit–MOUZ Mirage R4 tick 35473 had a smoke aged 18.53 seconds. The delayed estimate rose from 41.3% to 50.4%. First hit came 78 ticks later and the kill at +97 carried a through-smoke flag.
 
 For a player debrief, hide opponents and spectator odds. Ask which friendly angle remained covered during the move, and whether a teammate could have traded before the next exposure. Demo sounds and camera estimates cannot establish what the player heard or saw.
+
+## Benitoite | Replay the return kill
+
+Open `outputs/chimera16/dueldesk_local/benitoite.html` for spectator review. Compare predicted gun death risk with equipment and health, then reveal the kill order. All living players participate. Lists take the first qualifying call per round and overlap across 1,808 eligible rounds. Lead runs to the named victim's death. Trade requires the killer to fall within 1.5 seconds after that death and within three seconds of the pause.
+
+| Call | Coverage | Mean forecast | Observed | Misses | Median lead on hits | Hits with ≥1 s before any death |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Kill ≥40% | 47.2% | 53.9% | 495/854 | 359 | .39 s | 59 |
+| Kill and survive ≥25% | 66.6% | 38.7% | 504/1,204 | 700 | .53 s | 105 |
+| Kill then traded ≥5.5% | 34.5% | 8.2% | 59/623 | 564 | .38 s | 7 |
+
+- G2–NAVI Dust2 R15 tick 127371. The model gave T3 killing CT2 and getting traded 19.6%. T3 killed CT2 after .09 s. CT5 returned it at .45 s. T still won.
+- Falcons–PARIVISION Dust2 R1 tick 5098. The same type of call got 28.1%. The predicted victim CT1 killed T3 instead at .17 s.
+- G2–MOUZ Inferno R22 tick 206210. CT1 killed T3 at .08 s, then the named T2 at .98 s and survived the window. T lost. A successful forecast may skip an earlier fight.
+
+Treat trade calls as prompts for rewinding footage. Their short lead and high miss rate make them poor live warnings. For player review use the player's recording and ask when they could cover the teammate's route and whether a flash or reload delayed the return. Omit spectator positions and inferred threats. Reported sounds and estimated sightlines cannot establish perception.
