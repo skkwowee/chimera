@@ -2731,3 +2731,11 @@ Of 99 early calls still eligible for the update, 18 of 50 retained at 15% hit th
 Local peridot.html uses a separate five-player model. At 15%, quiet damage calls covered 110 of 1,068 rounds with 34 hits and 76 misses. Mean forecast was 24.6% vs 30.9% observed. Median lead was .664 seconds to damage and only six hits had a second of lead. Among all helpers the 5% surviving trade list hit 50/283. Use it to inspect misses.
 
 In a separate spectator review of 135 first sight calls, 109 helpers fired within a second, 62 damaged the attacker and 22 did so before either friend took another hit. Median lead to fire was .17 seconds. Nuke R14 tick 110401 shows a longer opportunity. Slot 5 hit slot 10 after .94 seconds.
+
+## Rhenite · Which teammate has a chance to reply?
+
+Pause 38 ticks after injury. Compare friendly HP, turn size and whether someone is already firing. In local rhenite.html the 15% quiet damage list covered 139/1,068 rounds with 41 hits and 98 misses. Mean forecast was 23.7% vs 29.5% observed. Median lead was .641 seconds. Only six hits were a full second away.
+
+A changing gun sector can come from the listener moving. In 143 of 165 changed-sector cases, freezing the shooter still reproduced a shift. Spectator example, MOUZ–FaZe Ancient R21 tick 146989. A change from 16.64° to 14.96° crossed the sector boundary. CT2 barely turned, hit at +82 and traded at +99. Actual hearing is unknown.
+
+Across 346 exposed one-player leads, tracking which ally covered each rival improved damage Brier from .13927 to .13665. Win gains remained unclear. On Spirit–Vitality Nuke R13 tick 114644, T2 dealt 78 damage but fell at +58 and T lost. Keep rival assignments in spectator review.

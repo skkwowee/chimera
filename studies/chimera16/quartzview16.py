@@ -25,6 +25,8 @@ Suppress a channel in a bin if an ally emits it in range. These are replay
 proxies, never actual perception, communications or continuous audio.
 Coordinates are interpolated between available poses for these estimates.
 No hidden enemy identity or position goes into the player features.
+The appended cover_* study is strictly spectator-only. It uses both
+sides' lines of sight and locations. None enter the player models.
 Printed slots are one-based, T 1..5 and CT 6..10. Zero means none.
 
 Joint first fits clipped ridge regressions on living friendly rows.
@@ -407,6 +409,7 @@ def models(t, old, a, i):
 def prepare():
     d = development()[0]
     old, t, deaths = cohort(d)
+    t["cover_history"] = old["geom"][:, 0]
     t["prior"] = old["sounds"].any((2, 3, 4))
     a, i = np.where(t["friends"])
     y = labels(d, t, deaths)
@@ -1176,6 +1179,574 @@ def matched(d, t, y, choice, forecasts, rows):
                     )
 
 
+def cover_graph(t):
+    """Spectator-only graph of threats to all living teammates.
+
+    A potential incoming line from opponent E to A is covered when
+    another teammate B also has a possible screen of E. E's sight
+    depends on their aim, static geometry, smoke and flash estimates.
+    We do not equate that with firing, perception or communication.
+    The primary comparison uses the most centered uncovered incoming
+    line at the kill, adding .001 times proximity then using slot order. Follow that exact
+    pair through the +16 decision, irrespective of later outcomes.
+    """
+    slots = np.arange(10)
+    n = len(t["r"])
+    u = np.arange(n)
+    friends = t["friends"]
+    enemies = t["live"] & ~t["side"]
+    valid = friends[:, :, None] & enemies[:, None, :]
+    previous = t["cover_history"]
+    # Mappings are defined within the surviving enemy roster. Keep
+    # singleton rosters unchanged rather than creating dead sightings.
+    shift = np.empty((n, 10), int)
+    for k in range(n):
+        live = np.flatnonzero(enemies[k])
+        shift[k] = slots
+        shift[k, live] = np.roll(live, 1)
+
+    def bank(data):
+        view = (data[:, :, :, 3] > 0) & valid
+        threat = (data[:, :, :, 3].transpose(0, 2, 1) > 0) & valid
+        strength = data[:, :, :, 4].transpose(0, 2, 1)
+        near = data[:, :, :, 0]
+        support = (view.sum(1, keepdims=True) - view) > 0
+        unguarded = threat & ~support
+        prior = np.where(unguarded, strength + 0.001 * near, -1)
+        a, e = np.divmod(prior.reshape(n, -1).argmax(1), 10)
+        # Placeholders for rows without an initial subject are masked.
+        return dict(
+            view=view,
+            threat=threat,
+            near=near,
+            support=support,
+            open=unguarded,
+            strength=strength,
+            a=a,
+            e=e,
+            aim=data[:, :, :, 4],
+            wall=data[:, :, :, 1].transpose(0, 2, 1) > 0,
+            smoke=data[:, :, :, 2].transpose(0, 2, 1) > 0,
+        )
+
+    pre = bank(previous)
+    old = bank(t["geom"][:, 0])
+    new = bank(t["geom"][:, 1])
+    chosen = old["open"].any((1, 2))
+    a, e = old["a"], old["e"]
+    key = (u, a, e)
+
+    def margins(b):
+        v = b["view"]
+        q = b["threat"]
+
+        def pool(m):
+            return np.c_[m.sum((1, 2)), m.any(2).sum(1), m.any(1).sum(1), (m.sum(1) > 1).sum(1), (m.sum(2) > 1).sum(1)]
+
+        return np.c_[
+            pool(v),
+            pool(q),
+            (v & q).sum((1, 2)),
+            (b["aim"] * v).max((1, 2)),
+            (b["strength"] * q).max((1, 2)),
+            (b["near"] * q).max((1, 2)),
+            (b["near"] * v).max((1, 2)),
+        ]
+
+    def count(mask):
+        return mask.sum((1, 2))
+
+    def joint(b):
+        original = old["open"]
+        lost = original & ~b["threat"]
+        helped = original & b["support"] & b["threat"]
+        unresolved = original & b["open"]
+        others = ~original & b["open"]
+        return np.c_[
+            count(lost),
+            count(helped),
+            count(unresolved),
+            count(others),
+            lost[key],
+            helped[key],
+            unresolved[key],
+            lost[u, t["i"]].sum(1),
+            unresolved[u, t["i"]].sum(1),
+            count(lost & ~b["wall"]),
+            count(lost & b["smoke"]),
+        ]
+
+    wrong = {}
+    for k, v in new.items():
+        if v.ndim == 3:
+            wrong[k] = np.take_along_axis(v, shift[:, None, :], axis=2)
+    teammates = friends & (slots != a[:, None])
+    potential = teammates & new["view"][u, :, e]
+    visible = teammates & old["view"][u, :, e]
+    assert not visible[chosen].any()
+    assert (potential.any(1) == new["support"][key]).all()
+    t["focus"] = dict(
+        a=a,
+        e=e,
+        valid=chosen,
+        covered=potential.any(1),
+        lost=~new["threat"][key],
+        wall=~new["wall"][key],
+        previous=pre["open"][key],
+        others=potential,
+        changeable=enemies.sum(1) > 1,
+        danger=old["strength"][key],
+        range=old["near"][key],
+        off=old["view"][key],
+        rank=old["open"].sum((1, 2)),
+        new=~old["open"] & new["open"],
+    )
+    return margins(pre), margins(old), margins(new), joint(pre), joint(new), joint(wrong)
+
+
+def cover_facts(d, t, y):
+    """Freeze role assignment, then link damage, kills and recovery.
+
+    Survival includes earlier round ends without any death of A.
+    Lead means no unique next equalizing death in the five seconds
+    following the checkpoint. Revenge requires the strict gun trade
+    defined in labels. Neither depends on what caused the screen to
+    close. The cover_cases table reuses killer for number of first
+    helpers who both acquired this screen and hit that enemy within
+    two seconds, breaking simultaneous ties in demo event order.
+    """
+    p = t["focus"]
+    a, e = p["a"], p["e"]
+    n = len(a)
+    raw = np.load(OUT / "popfire-local.npz")["events"]
+    hit, back, ally, killed, help_kill, answer, harm = np.full((7, n), 999)
+    owner = np.full(n, -1)
+    for k, r in enumerate(t["r"]):
+        lo, hi = np.searchsorted(raw[:, 0], [r, r + 1])
+        _, tick, i, j, gun, kind, val = raw[lo:hi].T
+        dt = tick - t["tick"][k]
+        past = (dt > -16) & (dt <= 0)
+        hostile = (i >= 0) & (j >= 0) & (i // 5 != j // 5)
+        hp = hostile & (kind == 0) & (gun == 1) & (val > 0)
+        death = kind == 1
+        other = (i // 5 == a[k] // 5) & (i != a[k])
+        cost = (j // 5 == a[k] // 5) & (j != a[k])
+
+        def first_lag(m, dt=dt):
+            return dt[m & (dt > 0)].min(initial=999)
+
+        hit[k] = first_lag(hp & (i == e[k]) & (j == a[k]))
+        back[k] = first_lag(hp & (j == e[k]) & (i == a[k]))
+        helper = hp & (j == e[k]) & other
+        ally[k] = first_lag(helper)
+        if ally[k] < 999:
+            owner[k] = i[helper & (dt == ally[k])][0]
+        killed[k] = first_lag(death & (j == a[k]))
+        help_kill[k] = first_lag(death & (gun == 1) & (j == e[k]) & other & (i >= 0))
+        answer[k] = first_lag(hp & (i == e[k]) & cost)
+        harm[k] = (hp & (i == e[k]) & (j == a[k]) & past).any()
+    p.update(
+        hit=hit,
+        help=ally,
+        killed=killed,
+        owner=owner,
+        prior_harm=harm.astype(bool),
+        help_kill=help_kill,
+        other_hit=answer,
+    )
+    outcome = dict(
+        win=~y["loss"],
+        lead=~y["any"],
+        restore=y["restored"],
+        revenge=t["traded"],
+        survive=killed > 128,
+        hit=hit <= 128,
+        other_hit=answer <= 128,
+        reply=ally <= 128,
+        covered_hit=(ally <= 128) & (ally < hit),
+        counter=back <= 128,
+        save=(ally <= 128) & (killed > 128),
+        team_kill=help_kill <= 128,
+    )
+    print(
+        "cover",
+        n,
+        "open",
+        p["valid"].sum(),
+        "lost",
+        (p["valid"] & p["lost"]).sum(),
+        "new support",
+        (p["valid"] & p["covered"]).sum(),
+        flush=True,
+    )
+    return outcome
+
+
+def cover_adjust(d, t, targets, rows):
+    """First exposed lead per round. Contrast the change in opportunity.
+
+    Clear means the selected enemy's screen of the vulnerable player
+    closes, whether or not another friend acquires that enemy. Support
+    means a new friend can see that enemy. These effects can coincide.
+    The comparison is associational and the checkpoint conditions on
+    no death during 250 ms. Adjusted linear probability differences
+    include size, economy, HP, timing and pre-kill exposure. Updated
+    controls add movement and damage through the checkpoint, which can
+    themselves mediate a change. Resample series and refit contrasts.
+    """
+    r = t["r"]
+    p = t["focus"]
+    n = len(r)
+    u = np.arange(n)
+    a, e = p["a"], p["e"]
+    old, x = t["x"][:, 0], t["x"][:, 1]
+    ours = t["friends"]
+    theirs = t["live"] & ~ours
+    speed = norm(x[:, :, :3] - old[:, :, :3]) / 60
+
+    def totals(q):
+        return np.c_[((q * ours).sum(1)), ((q * theirs).sum(1))]
+
+    clock = t["seconds"]
+    size = t["size"]
+    bomb = x[u, t["i"], 13]
+    start = np.c_[
+        np.ones(n),
+        t["i"] < 5,
+        clock / 100,
+        bomb,
+        size == 2,
+        size == 3,
+        size == 4,
+        totals(old[:, :, 5]) / 100,
+        totals(old[:, :, 7]) / 10000,
+        old[u, a, 5] / 100,
+        old[u, e, 5] / 100,
+        old[u, a, 7] / 4500,
+        old[u, e, 7] / 4500,
+        a == t["i"],
+        p["off"],
+        p["rank"],
+        p["range"],
+        p["danger"],
+        p["previous"],
+    ]
+    motion = np.c_[
+        totals(old[:, :, 5] - x[:, :, 5]) / 100,
+        totals(speed),
+        speed[u, a],
+        speed[u, e],
+        x[u, a, 5] / 100,
+        x[u, e, 5] / 100,
+        p["prior_harm"],
+        t["own"][u, a, 1].sum(1),
+        t["own"][u, e, 1].sum(1),
+    ]
+    expanded = np.c_[start, motion]
+    first_ids = first(r, t["tick"], np.zeros(n), p["valid"])
+    first_mask = np.isin(u, first_ids)
+    p["first"] = first_mask
+    for name, mask in dict(
+        all=first_mask,
+        early=first_mask & (size == 5),
+        no_hit=first_mask & ~p["prior_harm"],
+        persistent=first_mask & p["previous"],
+        all_clocks=p["valid"],
+        self_wall=first_mask & (~p["lost"] | p["self_break"]),
+        enemy_wall=first_mask & (~p["lost"] | p["enemy_break"]),
+        self_vs_enemy=first_mask & (p["self_break"] | p["enemy_break"]),
+    ).items():
+        if mask.sum() < 60:
+            continue
+        group = pd.factorize(d.series.iloc[r[mask]])[0]
+        m = group.max() + 1
+        wt = np.vstack([np.ones(m), np.random.default_rng(16).multinomial(m, np.ones(m) / m, size=1000)])
+        outcomes = np.column_stack(list(targets.values()))[mask].astype(float)
+        # Separate change of support from closure of enemy view.
+        for tag, cov in [("raw", start[:, :1]), ("initial", start), ("updated", expanded)]:
+            if name != "all" and tag != "updated":
+                continue
+            contrasts = (
+                ("self_break",)
+                if name == "self_vs_enemy"
+                else ("lost",)
+                if name.endswith("_wall")
+                else ("lost", "covered")
+            )
+            for measure in contrasts:
+                treatment = p[measure][mask]
+                if min(treatment.sum(), (~treatment).sum()) < 12:
+                    continue
+                other = p["lost" if measure == "covered" else "covered"]
+                design = np.c_[p[measure], cov] if tag == "raw" else np.c_[p[measure], cov, other]
+                design = design[mask]
+                xx = np.stack([design[group == h].T @ design[group == h] for h in range(m)])
+                xy = np.stack([design[group == h].T @ outcomes[group == h] for h in range(m)])
+                reg = np.diag(np.r_[0.0, 0.0, np.ones(design.shape[1] - 2)])
+                inv = np.linalg.pinv(np.tensordot(wt, xx, axes=1) + reg, hermitian=True)
+                coef = np.einsum("ik,ikj->ij", inv[:, 0], np.tensordot(wt, xy, axes=1))
+                lo, hi = np.quantile(coef[1:], [0.025, 0.975], axis=0)
+                for j, key in enumerate(targets):
+                    if name != "all" and key not in ("win", "survive", "reply", "hit"):
+                        continue
+                    value = outcomes[:, j]
+                    rows.append(
+                        dict(
+                            split="development",
+                            test="cover_adjust",
+                            scope=name,
+                            label=key,
+                            model=measure,
+                            ref=tag,
+                            control="first" if name != "all_clocks" else "all",
+                            n=mask.sum(),
+                            hits=treatment.sum(),
+                            rate=value[treatment].mean(),
+                            baseline=value[~treatment].mean(),
+                            gain=coef[0, j],
+                            low=lo[j],
+                            high=hi[j],
+                            series=m,
+                        )
+                    )
+    return start, motion
+
+
+def cover_refit(d, t, targets, forms, graph, rows):
+    """Compare held models on all clocks with a real initial threat.
+    Base includes the earlier graph and updated health, firing and
+    movement. Counts adds current marginal opportunities, while Link
+    tracks prior and current assignment changes. Wrong rotates current
+    enemy identity among survivors. Lag substitutes the pre-kill graph.
+    """
+    from varisciteview16 import ridge
+
+    p = t["focus"]
+    past, initial, latest, lag, links, wrong = graph
+    mask = p["valid"]
+    r = t["r"]
+    n = len(r)
+    base = np.c_[forms[0], forms[1], past, initial]
+    count = np.c_[base, latest]
+    x = dict(base=base, counts=count, link=np.c_[count, links], wrong=np.c_[count, wrong], lag=np.c_[count, lag])
+
+    # Stronger control than pooled counts: direct geometry of A / E
+    # and maximal aim or proximity of another friend to that exact E.
+    # Direct observes this both at the kill and at the forecast.
+    def direct_geometry(at):
+        u = np.arange(n)
+        a, e = p["a"], p["e"]
+        ally = t["friends"] & (np.arange(10) != a[:, None])
+        g = t["geom"][:, at]
+        lead = g[u, a, e, :6]
+        danger = g[u, e, a, :6]
+        third = g[u, :, e, :6] * ally[:, :, None]
+        reverse = g[u, e, :, :6] * ally[:, :, None]
+        return np.c_[lead, danger, third.max(1), reverse.max(1)]
+
+    direct = np.c_[count, direct_geometry(0), direct_geometry(1)]
+    x.update(direct=direct, marked=np.c_[direct, links], placebo=np.c_[direct, wrong])
+    labels = np.column_stack(list(targets.values())).astype(float)
+    groups = d.groupby(["series", "demo"]).ngroup().to_numpy()[r]
+    _, ix, g = np.unique(groups, return_index=True, return_inverse=True)
+    folds = {split: list(partners(d, r[ix], 0, "both", split == "strict")) for split in ("strict", "teams")}
+    pred = {k: ridge(v, labels, mask, g, folds, 20, True) for k, v in x.items()}
+    for split in folds:
+        for scope, sel in dict(eligible=mask, first=p["first"], changeable=mask & p["changeable"]).items():
+            if sel.sum() < 20:
+                continue
+            ci = bootstrap(d, r[sel])
+            for model, ref in [
+                ("counts", "base"),
+                ("link", "counts"),
+                ("link", "wrong"),
+                ("link", "lag"),
+                ("direct", "counts"),
+                ("marked", "direct"),
+                ("marked", "placebo"),
+            ]:
+                if model in ("direct", "marked") and scope != "eligible":
+                    continue
+                loss = (pred[model][split].clip(0, 1) - labels) ** 2
+                prior = (pred[ref][split].clip(0, 1) - labels) ** 2
+                for j, label in enumerate(targets):
+                    if label not in ("win", "lead", "survive", "hit", "reply", "save", "other_hit"):
+                        continue
+                    if (scope != "eligible" or model in ("direct", "marked")) and label not in (
+                        "win",
+                        "survive",
+                        "reply",
+                    ):
+                        continue
+                    rows.append(
+                        dict(
+                            split=split,
+                            test="cover_refit",
+                            scope=scope,
+                            label=label,
+                            model=model,
+                            ref=ref,
+                            n=sel.sum(),
+                            hits=labels[sel, j].sum(),
+                            brier=loss[sel, j].mean(),
+                            baseline=prior[sel, j].mean(),
+                            **ci((prior[:, j] - loss[:, j])[sel]),
+                        )
+                    )
+    print("fit", n, flush=True)
+    return dict(zip(targets, pred["link"]["teams"].clip(0, 1).T, strict=True))
+
+
+def cover_examples(d, t, targets, pred, rows):
+    """Disentangle an intervening wall from other lost views. One row
+    per eligible round for coverage counts. Alert uses the first score
+    at or over the threshold per round. "Reply" requires any other ally to
+    damage this rival with a gun, with no requirement for incoming harm.
+    """
+    p = t["focus"]
+    r = t["r"]
+    u = np.arange(len(r))
+    support = p["covered"]
+    hit = targets["reply"]
+    same = hit & p["others"][u, p["owner"]]
+    loss = p["lost"]
+    assert not (same & ~support).any()
+    cuts = dict(
+        stays=~loss,
+        self_break=p["self_break"],
+        enemy_break=p["enemy_break"],
+        both_break=p["both_break"],
+        obstruction=loss & p["wall"],
+        other_closure=loss & ~p["wall"],
+        supported=support,
+        solo=~support,
+        recovery=targets["revenge"],
+    )
+    for key, mask in cuts.items():
+        ids = np.flatnonzero(p["first"] & mask)
+        if not len(ids):
+            continue
+        rows.append(
+            dict(
+                split="development",
+                test="cover_cases",
+                scope=key,
+                label="survive",
+                n=len(ids),
+                hits=targets["survive"][ids].sum(),
+                won=targets["win"][ids].sum(),
+                restored=targets["revenge"][ids].sum(),
+                reply=hit[ids].sum(),
+                killer=same[ids].sum(),
+                other=targets["other_hit"][ids].sum(),
+                rate=targets["survive"][ids].mean(),
+            )
+        )
+    for name, dt in dict(reply=p["help"], hit=p["hit"]).items():
+        score = pred[name]
+        for cut in (0.1, 0.2, 0.3):
+            ids = first(r, t["tick"], score, p["valid"] & (score >= cut))
+            if len(ids) < 5:
+                continue
+            yes = targets[name][ids]
+            ok = ids[yes]
+            rows.append(
+                dict(
+                    split="teams",
+                    test="cover_call",
+                    scope="first",
+                    label=name,
+                    model="link",
+                    n=len(ids),
+                    hits=yes.sum(),
+                    false=(~yes).sum(),
+                    pred=score[ids].mean(),
+                    rate=yes.mean(),
+                    lead=np.median(dt[ok]) / 64 if len(ok) else None,
+                    lead1=(dt[ok] >= 64).sum(),
+                    won=targets["win"][ok].sum(),
+                    threshold=cut,
+                    **bootstrap(d, r[ids])(yes - score[ids]),
+                )
+            )
+    for case, mask in dict(
+        support=same & targets["survive"],
+        trade=targets["revenge"] & (p["a"] == t["victim"]),
+        escape=p["self_break"] & targets["survive"] & targets["save"] & targets["win"],
+        lost=loss & ~targets["win"] & ~targets["survive"],
+        mistaken=support & ~hit & ~targets["win"],
+    ).items():
+        for k in np.flatnonzero(mask & p["first"])[:2]:
+            z = d.iloc[r[k]]
+            print(
+                "spectator",
+                case,
+                int(r[k]),
+                z["map"],
+                "round",
+                int(z["round"]),
+                "tick",
+                t["tick"][k],
+                "A,E",
+                p["a"][k] + 1,
+                p["e"][k] + 1,
+                "B",
+                np.flatnonzero(p["others"][k]) + 1,
+                "lost",
+                loss[k],
+                "wall",
+                p["wall"][k],
+                "hit",
+                p["hit"][k],
+                "death",
+                p["killed"][k],
+                "help",
+                p["help"][k],
+                "by",
+                p["owner"][k] + 1,
+                "equalized",
+                t["lag"][k],
+                "response",
+                t["response"][k],
+                "won",
+                targets["win"][k],
+                flush=True,
+            )
+
+
+def cover_freeze(d, t):
+    """Attribute static wall occlusion to pose changes. Freeze one
+    endpoint at its original kill position/duck while updating the other.
+    Require agreement on simultaneous start and end poses with cached
+    original lines. Separate exclusive sufficiency from both/either.
+    This tests geometry alone. Alternate trajectories remain unknown.
+    """
+    from recoverfield16 import rays
+
+    p = t["focus"]
+    ids = np.flatnonzero(p["valid"])
+    a, e = p["a"][ids], p["e"][ids]
+    m = len(ids)
+    u = np.arange(m)
+    old, new = t["x"][ids, 0], t["x"][ids, 1]
+    a_only, e_only = old.copy(), old.copy()
+    a_only[u, a] = new[u, a]
+    e_only[u, e] = new[u, e]
+    ix = np.tile(ids, 4)
+    wall, _ = rays(
+        d.iloc[t["r"][ix]].reset_index(drop=True), np.concatenate([old, new, a_only, e_only]), t["seconds"][ix]
+    )
+    start, end, a_block, e_block = ~wall.reshape(4, m, 10, 10)[:, u, e, a]
+    assert not start.any()
+    assert np.array_equal(end, p["wall"][ids])
+    for key, mask in dict(
+        self_break=end & a_block & ~e_block, enemy_break=end & e_block & ~a_block, both_break=end & (a_block == e_block)
+    ).items():
+        p[key] = np.zeros(len(t["r"]), bool)
+        p[key][ids] = mask
+    assert np.array_equal((p["self_break"] | p["enemy_break"] | p["both_break"])[ids], end)
+
+
 def main():
     d, t, a, i, y, m, forms, z = prepare()
     rows = []
@@ -1189,6 +1760,12 @@ def main():
             extra(d, t, y, choice, forecasts, rows)
             ranking(d, t, y, forecasts, rows)
             calls(d, t, y, forecasts, rows)
+    graph = cover_graph(t)
+    cover_freeze(d, t)
+    target = cover_facts(d, t, y)
+    cover_forms = cover_adjust(d, t, target, rows)
+    p = cover_refit(d, t, target, cover_forms, graph, rows)
+    cover_examples(d, t, target, p, rows)
     pd.DataFrame(rows).to_csv(OUT / "quartzview.csv", index=False, float_format="%.8f")
 
 

@@ -827,7 +827,548 @@ def main():
         else:
             fields["stale"] = stale
         evaluate(z, t, u, fields, flags, live, rows)
-    pd.DataFrame(rows).to_csv(OUT / "quartzcue.csv", index=False, float_format="%.9f")
+    # Keep the original equalizer schema and rows, including numeric precision.
+    del z, t, bank, fields, flags, live, stale
+    original = pd.DataFrame(rows)
+    added = pd.DataFrame(audio_study())
+    assert set(added) <= set(original)
+    csv_text = original.to_csv(index=False, float_format="%.9f")
+    csv_text += added.reindex(columns=original.columns).to_csv(index=False, float_format="%.9f", header=False)
+    (OUT / "quartzcue.csv").write_text(csv_text)
+
+
+def audio_emissions(z):
+    """Anonymous post-impact cues at exact source and listener poses.
+
+    At positive ticks use a fixed frame centered on the helper's impact
+    yaw. Quantize gun and step events to 30 degree sectors within 2000
+    and 1100 units respectively. Mask a channel in each eight-tick bin if
+    another friendly source is in range. Final bin ends at +38 and all
+    forecast ages are bin endpoints. No use of later steps for masking.
+    Source identity, nominal unmasked emissions, estimated lines to the
+    real attacker and post-event poses outside the cutoff are diagnostic.
+    """
+    from epidotecue16 import angle, norm
+    from labradoritecue16 import wrap
+
+    with np.load(OUT / "onyxcue-local.npz") as a:
+        match = pd.MultiIndex.from_arrays([a[k] for k in ("r", "tick", "k", "v")]).get_indexer(
+            pd.MultiIndex.from_arrays([z[k] for k in ("r", "tick", "attacker", "ally")])
+        )
+        assert match.min() >= 0
+        x = a["x"]
+    np.testing.assert_array_equal(z["face"], x[match, :, z["actor"]])
+    with np.load(OUT / "popfire-local.npz") as a:
+        events = a["events"]
+    events = events[(events[:, 2] >= 0) & (((events[:, 5] == 2) & (events[:, 4] == 1)) | (events[:, 5] == 3))]
+    steps = np.isin(z["r"], events[events[:, 5] == 3, 0])
+    supported = np.isin(z["group"], z["group"][steps])
+    r = z["r"]
+    l, h = np.searchsorted(events[:, 0], [r, r + 1])
+    size = h - l
+    row = np.repeat(np.arange(len(r)), size)
+    index = np.arange(len(row)) + (l - size.cumsum() + size)[row]
+    when = events[index, 1] - z["tick"][row]
+    near = (when >= 0) & (when <= 38)
+    row, when, index = row[near], when[near], index[near]
+    actor = events[index, 2]
+    gun = events[index, 5] == 2
+    eye = z["face"][row, when, :3]
+    place = x[match[row], when, actor, :3]
+    hear = (z["actor"][row] != actor) & (norm(eye - place) <= np.where(gun, 2000, 1100))
+    hear &= (z["face"][row, when, 5] > 0) & np.any(place != 0, axis=1)
+    friendly = actor // 5 == z["actor"][row] // 5
+    src = actor == z["attacker"][row]
+    bin_id = row * 12 + ((when + 7) // 8) * 2 + gun
+    hidden = np.bincount(bin_id[hear & friendly], minlength=len(r) * 12) > 0
+    keep = hear & ~friendly & ~hidden[bin_id]
+
+    def encode(v):
+        return wrap(30 * np.floor((angle(v) - z["face"][row, 0, 3] + 15) / 30))
+
+    orientation = encode(place - eye)
+    at = keep & gun & (when == 0)
+    assert np.unique(row[at]).size == len(r)
+    np.testing.assert_array_equal(orientation[at], z["cue"][row[at]])
+    return dict(
+        u=row,
+        dt=when,
+        gun=gun,
+        hear=hear,
+        friend=friendly,
+        source=src,
+        keep=keep,
+        bearing=orientation,
+        no_listener=encode(place - z["face"][row, 0, :3]),
+        no_source=encode(x[match[row], 0, actor, :3] - eye),
+        anchor=encode(x[match[row], 0, actor, :3] - z["face"][row, 0, :3]),
+        supported=supported,
+    )
+
+
+def audio_view(z, a, age, gun):
+    from labradoritecue16 import cosine, sine, wrap
+
+    n = len(z["r"])
+    k = a["keep"] & (a["dt"] > 0) & (a["dt"] <= age) & (a["gun"] == gun)
+    u = a["u"][k]
+    dt = a["dt"][k]
+    cue = z["cue"][u]
+
+    def total(v):
+        return np.bincount(u, weights=v, minlength=n)
+
+    n_events = total(np.ones(len(u)))
+    first = np.full(n, 99)
+    last = np.zeros(n)
+    np.minimum.at(first, u, dt)
+    np.maximum.at(last, u, dt)
+    refresh = np.exp((dt - age) / 12)
+    constant = total(refresh).clip(min=0.001)
+    bins = np.column_stack([total(((dt - 1) // 8) == v) > 0 for v in range((age + 7) // 8)])
+    found = n_events > 0
+    stamp = np.c_[
+        found,
+        n_events.clip(max=8) / 8,
+        first.clip(max=age) / age,
+        last / age,
+        (last - first).clip(min=0) / age,
+        constant.clip(max=4) / 4,
+        bins,
+    ]
+    turn = wrap(z["face"][:, age, 3] - z["face"][:, 0, 3])
+    speed = np.linalg.norm(z["face"][:, age, :2] - z["face"][:, 0, :2], axis=1) / 125
+
+    def evidence(bearing):
+        gap = abs(wrap(turn[u] - bearing))
+        fresh = np.exp(-gap / 25)
+        shift = wrap(bearing - cue)
+        strength = total(fresh * refresh) / constant
+        # Preserve ties within a tick. The number of emitters is not
+        # supplied, only the event count and angles in this channel.
+        near = total((gap <= 25) * refresh) / constant
+        far = total((gap >= 90) * refresh) / constant
+        last_align = total(fresh * (dt == last[u])) / total(dt == last[u]).clip(min=1)
+        return np.c_[
+            strength,
+            near,
+            far,
+            last_align,
+            strength * z["near"],
+            strength * speed,
+            near * speed,
+            near * z["near"],
+            found & (near == 0),
+            total(cosine(shift) * refresh) / constant,
+            total(sine(shift) * refresh) / constant,
+            total(cosine(bearing) * refresh) / constant,
+            total(sine(bearing) * refresh) / constant,
+            total((abs(shift) > 15) * refresh) / constant,
+            total((abs(shift) > 60) * refresh) / constant,
+        ]
+
+    rate = a["bearing"][k]
+    reverse = np.empty_like(rate)
+    # Within this helper and channel, reverse the list of directions
+    # among observed events, preserving the event clock sequence.
+    starts = np.cumsum(n_events.astype(int)) - n_events.astype(int)
+    reverse[:] = rate[2 * starts[u] + n_events[u].astype(int) - 1 - np.arange(len(u))]
+    return dict(
+        stamp=stamp,
+        actual=evidence(rate),
+        fixed=evidence(cue),
+        mirror=evidence(wrap(cue - (rate - cue))),
+        reverse=evidence(reverse),
+        no_source=evidence(a["no_source"][k]),
+        no_listener=evidence(a["no_listener"][k]),
+        anchor=evidence(a["anchor"][k]),
+    )
+
+
+def audio_forms(z, a, age):
+    from onyxcue16 import design as source
+
+    x = source(z, age)
+    guns = audio_view(z, a, age, True)
+    steps = audio_view(z, a, age, False)
+    timed = np.c_[x["lock"], guns["stamp"], steps["stamp"]]
+    sure = np.c_[timed, guns["fixed"], steps["fixed"]]
+    models = dict(
+        lock=x["lock"],
+        timing=timed,
+        repeat=sure,
+        shot=np.c_[timed, guns["actual"], steps["fixed"]],
+        step=np.c_[timed, guns["fixed"], steps["actual"]],
+    )
+    for mode in ("actual", "mirror", "reverse", "no_source", "no_listener", "anchor"):
+        models[mode] = np.c_[timed, guns[mode], steps[mode]]
+
+    # Include unmasked ambient cadence. No speaker identity or range
+    # enters these bins. Known nearby friendly shots are listed separately.
+    def pulses(ids):
+        k = ids & a["hear"] & (a["dt"] > 0) & (a["dt"] <= age)
+        loc = a["u"][k]
+        dt = a["dt"][k]
+        recent = np.zeros(len(z["r"]))
+        np.maximum.at(recent, loc, dt)
+        count = np.bincount(loc, minlength=len(recent))
+        return np.c_[
+            count > 0,
+            count > 1,
+            count.clip(max=8) / 8,
+            recent / age,
+            recent <= age - 12,
+            np.exp(-abs(age - recent) / 8) * (count > 0),
+            np.bincount(loc[dt > age - 8], minlength=len(count)).clip(max=4) / 4,
+        ]
+
+    raw = pulses(a["gun"])
+    ally = pulses(a["gun"] & a["friend"])
+    heels = pulses(~a["gun"])
+    models["ambient"] = np.c_[x["lock"], raw, ally, heels]
+    models["cadence"] = np.c_[sure, raw, ally, heels]
+    models["full"] = np.c_[models["actual"], raw, ally, heels]
+    models["unseen"] = np.c_[x["plus"], guns["stamp"], steps["stamp"], guns["actual"], steps["actual"]]
+    return models
+
+
+def audio_audit(z, a, eligible, rows):
+    from garnetcue16 import stats as interval
+    from labradoritecue16 import wrap
+
+    gun = a["gun"]
+    u = a["u"]
+    tick = a["dt"]
+    age = tick > 0
+    shift = abs(wrap(a["bearing"] - z["cue"][u]))
+
+    def any_record(q):
+        return np.bincount(u[q], minlength=len(z["r"])) > 0
+
+    heard = age & a["hear"]
+    heard_gun = heard & gun
+    heard_step = heard & ~gun
+    same = heard_gun & a["source"]
+    other = heard_gun & ~a["source"]
+    keep = age & a["keep"]
+    moved = any_record(keep & gun & (shift >= 30))
+    moving_step = any_record(keep & ~gun & (shift >= 30))
+    quiet = ~any_record(heard_gun)
+    clean = quiet & ~any_record(heard_step) & a["supported"]
+    health = z["face"][:, :, 5]
+    no_personal = (health == health[:, :1]).all(1)
+    no_line = ~z["permitted"].any(1)
+    alone = any_record(a["source"] & a["hear"] & gun & ~age) & ~any_record(~a["source"] & a["hear"] & gun & ~age)
+    peer_only = any_record(same) & ~any_record(other)
+    theta = z["face"][:, :, 3]
+    spin = wrap(theta - theta[:, :1])
+    sign = np.sign(z["cue"])
+    speed = wrap(np.diff(theta.astype(float), axis=1)).clip(-10, 10) * sign[:, None]
+    early = speed[:, :16].mean(1)
+    later = speed[:, 16:].mean(1)
+    fresh = (abs(spin[:, 1:17]) <= 5).all(1)
+    first = np.where(abs(spin) >= 25, np.arange(39), 999).min(1)
+    rotation = np.sign(spin[np.arange(len(spin)), first.clip(max=38)]) * sign
+    towards = (first <= 38) & (rotation > 0)
+    away = (first <= 38) & (rotation < 0)
+    oppose = (z["rel"] * sign < 0) & (abs(z["rel"]) >= 15) & (abs(z["rel"]) <= 165)
+    changed = any_record(keep & gun & (shift >= 30) & a["source"])
+    static = any_record(keep & gun & (shift >= 30) & a["source"] & (a["no_source"] == a["bearing"]))
+    groups = dict(
+        all=np.ones(len(clean), bool),
+        without_gun=quiet,
+        without_step=~any_record(heard_step) & a["supported"],
+        alone=clean,
+        isolated=clean & no_line & no_personal & alone,
+        opposite=clean & no_line & no_personal & alone & oppose,
+        repeat=peer_only,
+        other=any_record(other),
+        gun_update=moved,
+        step_update=moving_step,
+        same_shooter=changed,
+        stationary_source=static,
+        step_present=any_record(keep & ~gun),
+        steps_only=quiet & any_record(keep & ~gun),
+        one_burst=peer_only & ~any_record(heard_step) & a["supported"],
+    )
+    groups.update(
+        no_gun_alive=quiet & (z["source"][:, 38, 5] > 0),
+        isolated_alive=groups["isolated"] & (z["source"][:, 38, 5] > 0),
+        alive=z["source"][:, 38, 5] > 0,
+    )
+    for name, ok in groups.items():
+        for tag, m in [("all", eligible & ok), ("still", eligible & ok & fresh)]:
+            if not m.any():
+                continue
+            v = (later - early)[m]
+            rows.append(
+                dict(
+                    task="audio_turn",
+                    scope=name,
+                    age=38,
+                    label=tag,
+                    n=m.sum(),
+                    rounds=np.unique(z["r"][m]).size,
+                    named=(z["source"][m, 38, 5] > 0).sum(),
+                    events=towards[m].sum(),
+                    wrong=away[m].sum(),
+                    retained=(z["hit"][m] <= 128).sum(),
+                    trade=z["trade"][m].sum(),
+                    score=later[m].mean(),
+                    base=early[m].mean(),
+                    gain=v.mean(),
+                    **interval(z["f"].iloc[m], v),
+                )
+            )
+    # Movement after a potentially new direction. If multiple first
+    # sectors disagree at a tick, do not select one by source identity.
+    for channel, v in [("gun", gun), ("step", ~gun)]:
+        altered = keep & v & (tick <= 16) & (shift >= 30)
+        first_tick = np.full(len(sign), 999)
+        np.minimum.at(first_tick, u[altered], tick[altered])
+        candidate = altered & (tick == first_tick[u])
+        low = np.full(len(sign), 999)
+        high = np.full(len(sign), -999)
+        np.minimum.at(low, u[candidate], a["bearing"][candidate])
+        np.maximum.at(high, u[candidate], a["bearing"][candidate])
+        present = eligible & (low == high)
+        original = abs(wrap(spin - z["cue"][:, None]))
+        updated = abs(wrap(spin - low[:, None]))
+        for tag, m in dict(
+            any=present,
+            still=present & fresh,
+            exclusive=present & ~any_record(keep & ~v),
+            disagree=present & (np.sign(low) * sign < 0),
+            source=present & any_record(candidate & a["source"]),
+            alternate=present & ~any_record(candidate & a["source"]),
+        ).items():
+            if not m.any():
+                continue
+            for phase, start, end in [("pre", 0, 16), ("post", 16, 38)]:
+                old = (original[:, start] - original[:, end])[m]
+                new = (updated[:, start] - updated[:, end])[m]
+                delta = new - old
+                rows.append(
+                    dict(
+                        task="audio_shift",
+                        age=end,
+                        label=channel,
+                        model=phase,
+                        scope=tag,
+                        n=m.sum(),
+                        events=(delta > 1).sum(),
+                        wrong=(delta < -1).sum(),
+                        retained=(z["hit"][m] <= 128).sum(),
+                        score=new.mean(),
+                        base=old.mean(),
+                        gain=delta.mean(),
+                        **interval(z["f"].iloc[m], delta),
+                    )
+                )
+    return groups
+
+
+def audio_eval(z, a, age, rows):
+    from garnetcue16 import stats as interval
+    from onyxcue16 import alerts
+    from varisciteview16 import ridge
+
+    q = (z["lost"] > age) & (z["shot"] > age) & (z["face"][:, age, 5] > 0) & ~z["screen"][:, : age + 1].any(1)
+    assert (z["hit"][q] > age).all()
+    hit = z["hit"] <= 128
+    causal = (z["shot"] <= z["hit"]) & hit
+    outcomes = dict(
+        late=causal & (z["shot"] >= age + 16),
+        hit=hit,
+        half=causal & (z["shot"] >= age + 32),
+        long=causal & (z["shot"] >= age + 64),
+        trade=z["trade"],
+        firing=z["shot"] <= 128,
+    )
+    y = np.column_stack(list(outcomes.values())).astype(float)
+    forms = audio_forms(z, a, age)
+    pred = {s: {} for s in z["folds"]}
+    for key, x in forms.items():
+        assert np.isfinite(x).all()
+        p = ridge(x, y, q, z["group"], z["folds"], 95, True)
+        for split, val in p.items():
+            pred[split][key] = val.clip(0, 1)
+    comparisons = [
+        ("actual", k)
+        for k in ("repeat", "timing", "lock", "shot", "step", "no_source", "no_listener", "mirror", "anchor", "reverse")
+    ]
+    comparisons.extend(
+        [("timing", "lock"), ("repeat", "lock"), ("unseen", "actual"), ("shot", "repeat"), ("step", "repeat")]
+    )
+    comparisons.extend([("ambient", "lock"), ("cadence", "repeat"), ("full", "cadence"), ("full", "lock")])
+    for split, bank in pred.items():
+        for name, base in comparisons:
+            for j, (task, target) in enumerate(outcomes.items()):
+                main = (name == "actual" and base in ("lock", "repeat")) or (
+                    name in ("cadence", "full") and base in ("repeat", "lock", "cadence")
+                )
+                if not main and (split != "strict" or task not in ("late", "hit")):
+                    continue
+                if age != 38 and (not main or task not in ("late", "long", "hit")):
+                    continue
+                p = bank[name][:, j]
+                err = (p[q] - target[q]) ** 2
+                prev = (bank[base][q, j] - target[q]) ** 2
+                rows.append(
+                    dict(
+                        task="audio_score",
+                        split=split,
+                        age=age,
+                        scope="all",
+                        label=task,
+                        model=name,
+                        ref=base,
+                        n=q.sum(),
+                        events=target[q].sum(),
+                        forecast=p[q].mean(),
+                        rate=target[q].mean(),
+                        score=err.mean(),
+                        base=prev.mean(),
+                        gain=(prev - err).mean(),
+                        **interval(z["f"].iloc[q], prev - err),
+                    )
+                )
+    bank = pred["strict"]
+    for key in ("actual", "repeat", "lock", "full"):
+        for j, task in enumerate(outcomes):
+            if task not in ("late", "hit"):
+                continue
+            p = bank[key][:, j]
+            for threshold in (0.10, 0.15):
+                idx = alerts(z, age, q & (p >= threshold), p)
+                if not len(idx):
+                    continue
+                good = idx[outcomes[task][idx]]
+                rows.append(
+                    dict(
+                        task="audio_calls",
+                        label=task,
+                        age=age,
+                        n=len(idx),
+                        events=len(good),
+                        wrong=len(idx) - len(good),
+                        model=key,
+                        split="strict",
+                        cut=threshold,
+                        forecast=p[idx].mean(),
+                        rate=len(good) / len(idx),
+                        retained=hit[idx].sum(),
+                        trade=z["trade"][idx].sum(),
+                        late=outcomes["long"][idx].sum(),
+                        lead=(z["shot"][good] - age).mean() / 64 if len(good) else np.nan,
+                        prior=(z["hit"][good] - age).mean() / 64 if len(good) else np.nan,
+                    )
+                )
+    return q, bank
+
+
+def audio_examples(z, a, use, bank, group):
+    p = bank["actual"][:, 0]
+    old = bank["repeat"][:, 0]
+    hit = (z["hit"] <= 128) & (z["shot"] >= 54) & (z["shot"] <= z["hit"])
+    for tag, m in dict(
+        moved=group["gun_update"] & hit,
+        steps=group["steps_only"] & hit,
+        alone=group["isolated"] & ((abs(z["face"][:, 38, 3] - z["face"][:, 0, 3])) > 25),
+        trade=group["gun_update"] & hit & z["trade"],
+        miss=group["gun_update"] & (z["hit"] > 128),
+        too_late=group["gun_update"] & ~hit & (z["hit"] <= 128),
+        down=group["gun_update"] & hit,
+    ).items():
+        ids = np.flatnonzero(m & use)
+        if not len(ids):
+            continue
+        score = old - p if tag == "down" else p - old + 0.1 * p
+        k = ids[np.argmax(score[ids])]
+        sub = z["f"].iloc[k]
+        sel = (a["u"] == k) & a["keep"]
+        print(
+            "audio_example",
+            tag,
+            sub.demo,
+            sub["round"],
+            z["r"][k],
+            z["tick"][k],
+            "helper victim attacker",
+            *[slot(z[h][k]) for h in ("actor", "ally", "attacker")],
+            "gun initial",
+            z["cue"][k],
+            "yaw",
+            z["face"][k, [0, 8, 16, 24, 32, 38], 3].round(1),
+            "tick sector gun same",
+            np.column_stack([a[h][sel] for h in ("dt", "bearing", "gun", "source")]).astype(int).tolist(),
+            "lock repeat actual",
+            np.round([bank["lock"][k, 0], old[k], p[k]], 4),
+            "fire hit kill allyloss ownlost",
+            *[int(z[h][k]) for h in ("shot", "hit", "killed", "victim_fell", "lost")],
+            flush=True,
+        )
+
+
+def audio_study():
+    """Supplement the original equalizer study with a separate experiment.
+
+    Development only. Use Onyx and Malachite quiet Initial helpers.
+    Each has one nearby estimated gun sector 30..150 degrees off yaw at
+    the wound, none in 31 prior ticks. At each update require no personal
+    shot or potential enemy screen from impact through that tick, alive
+    at update. Final return horizon is +128 ticks or round end.
+
+    Primary before scoring is strict Brier at +38 for personal firearm
+    damage to the original shooter with the helper's first discharge at
+    least 16 ticks after forecast and no later than that damage. All
+    other cases stay as negatives. Compare Actual vs Repeat which leaves
+    every later impulse pointing to the anonymous original gun sector
+    while preserving counts and time. Lock is the unchanged Onyx baseline.
+    Timing adds emission cadence. Shot or Step updates one channel.
+    No_source and No_listener freeze the corresponding position at impact.
+    Anchor freezes both. Mirror reflects the shift about the first sector.
+    Reverse reverses sector order within each event stream. Unseen is a
+    diagnostic with privileged shooter geometry. Ambient adds unmasked
+    nearby gun and step cadence and friendly shots to Lock. Cadence and
+    Full add these same cues to Repeat and Actual. Regularization, cutoff,
+    controls and folds follow Onyx. Whole series intervals fix fits.
+
+    Extra rows are exploratory. Audio_turn compares mean signed yaw
+    change in degrees per tick on +17..38 vs +1..16 clipped to +/-10.
+    Events and wrong count the first 25 degree excursion toward or away
+    from the initial report. Still requires <=5 degrees drift through
+    +16. Alone means no new gun or step in range from any other player
+    including friendly sources and requires some archived steps in that
+    demo. Isolated also requires no helper HP change, no unblocked line
+    to the shooter through +38, and no other gun at impact. Opposite
+    places the victim 15..165 degrees to the other side. Audio_shift
+    considers the first unambiguous sector change in ticks 1..16 relative
+    to the original gun sector, comparing reduction in yaw error toward
+    it versus toward the old sector. Pre is ticks 0 to 16 and post 16
+    to 38. Counts use >1 degree net change. These descriptions condition
+    on later exposure and survival. They cannot identify hearing,
+    communication, reactions to a particular shot or causal help.
+
+    Audio_calls uses one strict call per round at each age and cutoff.
+    Lead and prior give mean seconds to helper's first discharge and
+    damage on correct calls. Late requires one full second before the
+    first discharge. Trade is a surviving trade as in Onyx. Retained
+    counts any matching damage by +128 in alerts and movement slices.
+    Named is the number of true wound shooters still alive at +38 for
+    diagnostic comparison. These later identities never define a call.
+    """
+    from onyxcue16 import prepare
+
+    z = prepare()
+    a = audio_emissions(z)
+    rows = []
+    for age in (16, 24, 38):
+        use, bank = audio_eval(z, a, age, rows)
+    assert use.sum() == 3194
+    masks = audio_audit(z, a, use, rows)
+    audio_examples(z, a, use, bank, masks)
+    return rows
 
 
 if __name__ == "__main__":

@@ -4065,3 +4065,25 @@ Start from 1,676 Onyx wounds with an initial quiet helper and keep 1,660 with bo
 On 3,699 +32 decisions, randomly masking normalized inputs during training reduced linked survivor count Brier from .603811 to .600787. Replacing eight-tick event bins with totals and retaining maxima for sight and wall features reached .598519. A further reduction of redundant history reached .595752, gain .008059 [.003646, .012988] over the dense unmasked model. The gain fell to .002135 on team refits and .000083 on maps. Win Brier was .159995 vs Onyx .160357, uncertain overall and worse on thin rosters. Keep these inputs out of player advice.
 
 Run peridotnet then price, lean then grade for spectator studies. Run bank then gear, score, check, plus, split, calls and deck for the five-slot models. Cue, value and view are separate studies. All names use the peridot prefix and 16.py suffix. Two runs matched across 115 three-seed configurations and nine development tables.
+
+## Rhenite · Can earlier fights teach the model to predict later replies?
+
+### Learn from larger risk sets
+
+Pool 10,230 injury decisions, 6,480 quarter-second decisions and 3,699 half-second decisions. Give each its own two-second outcome window. Test on the same 3,699 later decisions throughout. Strict development excludes teams, event and map across all clocks. Paired 95% intervals resample series with held fits fixed. Clocks and transfer refits overlap. Both reserves remain closed.
+
+* In the ten-player spectator model, pooling reduced survivor count Brier from .599140 to .592114, gain .007026 [.002986, .010787]. The original pair's death Brier improved .002341, compared with .000223 for other live players. Team and map gains on counts were .002492 and .002332 with intervals crossing zero. Using common count prices, win Brier went from .160283 to .160393.
+* Removing possible screens cost .005562 in strict count Brier, removing movement .001776 and removing sound .002014. Rotating sound among teammates cost just .000094, inconclusive. Anonymous activity may indicate that a fight is happening without locating the listener who reacts.
+
+### Five-player forecasts at +38 ticks
+
+Give each possible surviving trade a single teammate or no trade. Add separate heads for first quiet damage and for the finish. Extend training with 10,085 half-second pauses allowing earlier casualties, using eight-tick sampled sight and previous sampled positions for sound. Test on the original 1,660 exact windows. Only exact windows supervise first quiet damage.
+
+* Training across both sets reduced the team win head from .178191 to .171779 [.002503, .010442 gain]. A material baseline trained across both reached .170505. An equal mix scored .169693 but the gain over material was uncertain and reversed on maps. Extra training data explain more than the choice of trade model.
+* Across 6,465 live players, predicted surviving trades rose from 89 to 97 versus 101 observed. Brier moved from .013843 to .013775, uncertain. Among 3,194 quiet helpers, hit Brier was .025446 vs .026912 with the wrong listener, .026765 with stale alignment and .026702 without signed direction. The matched smaller fit scored .025200.
+
+### Which continuation needs recursion?
+
+Quartz Mix compares recursion against predicting the final result directly on the same training paths. The primary injury comparison favored recursion by .000751 [−.000185, .001718]. An exploratory blend uses recursion when both projected rosters retain at least three players and direct pricing otherwise. Average this with Class. Strict win Brier improved from .165588 to .164579 at injury, .163130 to .162341 at +16 and .165707 to .164345 at +32. The last gain was .001362 [.000464, .002256]. Completely disjoint round checks remain uncertain.
+
+Run rhenitebank, net and price for spectators. Use gear and score with Peridot, then wide, plus, split, base, calls and deck. Scripts share the rhenite prefix and 16.py suffix. Quartz Mix, Cue and View are separate. Two runs matched across 90 three-seed GPU configurations and eight tables.
