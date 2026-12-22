@@ -5901,3 +5901,33 @@ The broader GPU test used 74,295 missed reports with live opposition. Estimate e
 - In the helper study, live armor and the count above 2,898 equipment value improved round Brier .170838 to .164682. Modeling whether the victim or helper acted first scored .164985. The equipment threshold was exploratory.
 
 Development only. Strict excludes both teams, event and map. Intervals resample series with fixed predictions, without adjustment for exploration. Set CH16_RESULTS for temporary predictions. Run schefferiterays16 before net and sound, then layer after net. Run score, probe, price, round and audit after these. Cue, stride, view and value use pre-existing inputs.
+
+## Bustamite | Forecasting casualties across both rosters
+
+At 74,295 missed gun reports in 1,794 development rounds, project each living player's last stride 250 and 500 ms forward. Hold smoke, stance and heading fixed. Reject implausible speed and stop at static collisions. Encode all 25 opposing pairs with equipment, angles, recent shots, step emissions, damage, current lines and changes in projected lines. Forecast each living player's incoming damage and death by 250 ms and one second. A demo cannot tell us what was perceived.
+
+### What contributed to round prediction?
+
+Estimate the distribution of enemy deaths minus friendly deaths from independent player probabilities. Average a roster-based conditional round forecast over that distribution. Independence allows impossible combinations, including both teams being eliminated. Compare the same readings and splits throughout.
+
+| Round forecast | Strict Brier |
+|---|---:|
+| Four direct seeds on shooter and rival features | .145422 |
+| Price just the shooter's kill and death | .145239 |
+| Price casualties across all ten slots | .144573 |
+| Equal blend of direct and shooter-only prices | .144695 |
+| Equal blend of direct and full-roster prices | .144278 |
+
+- Replacing shooter-only prices in the blend gained .000417 [.000235, .000597]. Gains held with team (.000380) and map (.000473) refits. The full blend beat four direct seeds by .001144 [.000580, .001741]. Each blend uses two direct and two tactical seeds. The first reading per round was inconclusive.
+- Most of the win improvement comes from forecasting the full roster. Adding projected movement to the full-roster model alone changed round Brier .144589 to .144573, within uncertainty. Adding clock, spacing and camera controls to the conditional regression worsened it to .145954. The direct regression with those controls scored .147585.
+- A two-second conditional hazard blend scored .144257, effectively tied with the one-second blend. At five and ten seconds it scored .144375 and .144507. With equal round weights the two-second blend scored .144631 versus .146062 for the direct ensemble.
+
+### What did movement teach the model?
+
+For the 11 possible net casualty outcomes, summed Brier improved .44002 to .43111, gain .00891 [.00791, .00989]. Reversing strides gave .44009. Rotating projected changes among living opponents gave .43862. Keeping only changes involving the shooter gave .43553 and keeping only the other teammates' changes gave .43623. Both sets contribute. Mean one-second death Brier across live players improved .04389 to .04272.
+
+- On 6,936 post-kill misses, forecasting the first incoming damage source or no hit improved .18639 to .17229. Among 1,104 injuries the correct source ranked first 88.9% of the time. At 50%, 365/548 alerts named the correct opponent, 37 picked another and 146 had no injury.
+- Across 8,171 wound readings, survival Brier improved .17126 to .16138 with estimated screen contact. After contact disappeared, survival was 89.2% with physical obstruction versus 53.8% with a clear line. This comparison is observational.
+- In the helper study, adding the other eight players' equipment to the dueling pair's equipment improved round Brier .16995 to .16426. The pair's weapons and firing timers helped predict the victim's death, .19567 to .19111.
+
+Strict refits exclude both teams, event and map. Fixed-forecast series intervals omit selection uncertainty. Set CH16_RESULTS for temporary files. Run bustamiterays16, net, field, time and role in order. Score, price, clock, edge, state and audit consume these outputs. Cue, view and value use existing development inputs.

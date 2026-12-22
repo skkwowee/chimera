@@ -3846,3 +3846,18 @@ At 35%, 120 correct calls left at least 250 ms. Among 42 calls with an estimated
 - Legacy against M80, Dust2 R1 tick 4535. T5 damaged the attacker 30 ticks after T1 was wounded, four ticks after T1 died. Review that as a follow-up, without assuming it could have saved T1.
 
 For the player's own review, use their visible cover, movement and friendly cues. Ask where they could stop or move while a teammate catches up. Leave hidden opponents and inferred sightlines in the spectator replay.
+
+## Bustamite | Reviewing danger away from the shooter
+
+Freeze at a miss. For spectator review, look for a projected new incoming camera line within half a second and a one-second death forecast of at least 35%, at least 15 percentage points above the static model. Keep the first alert per role per round, choosing the highest probability on ties.
+
+| Player at risk | Calls in 1,794 rounds | Deaths | False alarms | Forecast | Observed | Median lead on hits |
+|---|---:|---:|---:|---:|---:|---:|
+| Shooter | 418 | 222 | 196 | 51.5% | 53.1% | 406 ms |
+| Another teammate | 175 | 88 | 87 | 47.8% | 50.3% | 367 ms |
+| Opponent | 457 | 259 | 198 | 49.1% | 56.7% | 406 ms |
+
+- MOUZ against Spirit, Mirage R39 tick 349224. T4 missed. T1's risk rose from 59% to 86%. T1 died one tick later. Rewind to see how both players entered their fights.
+- Falcons against FURIA, Mirage R24 tick 197820. CT1 missed. CT5's risk rose from 43% to 69%, but CT5 survived the next second.
+
+Only 65 of the 88 correct teammate calls gave at least 250 ms of lead. Use these moments to review positioning. From the player's view, check whether a teammate was covering the crossing and whether a visible exit stayed open. Keep unseen opponents, predicted lines and probabilities in spectator analysis. The miss marks the replay time and does not establish why someone else died.
