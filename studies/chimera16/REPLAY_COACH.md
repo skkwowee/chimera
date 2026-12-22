@@ -2754,3 +2754,12 @@ For spectator review only, pause after a team takes a one-player lead. Check who
 Offline spectator review in tourmalinite.html uses both teams' positions. Pause half a second after damage. Compare the players outside the duel and check who can close the gap to the pressured site. At a 30% cutoff, the specialist flagged 525 of 1,433 eligible rounds. It expected 49.4% success and observed 54.3%, with 285 entries and 240 false alarms. In 130 hits the first qualifying sample came at least one second later. Samples are half a second apart. These are review prompts only.
 
 For a separate trade forecast, Monte–paiN Dust2 R16 tick 147522 switched from T5 to T4 after pooling bearings. T4 hit CT4 at +47, lost T2 at +52 and traded CT4 at +76. On MIBR–B8 Ancient R12 tick 83013 the switch from T4 to T1 failed. T1 hit twice but T4 finished CT3 at +83. At 10% only 101 of 600 first alerts succeeded. Keep the hypothetical sources out of player advice.
+
+## Zirconolite · Did the turn leave time to survive?
+
+Local zirconolite.html pauses 38 ticks after the injury and compares personal, shared and updated estimates. No inferred enemy coordinates are shown. The 15% quiet damage list covered 142 of 1,068 rounds. It expected 26.5% success and observed 32.4%, with 46 hits and 96 false alarms. Median lead was .586 seconds and nine hits had at least a second. Only 19 of those 46 rounds were won.
+
+* Mirage R6 tick 59795. T2 turned 90°. The three damage estimates rose from 44% to 53% to 55%. T2 hit at +.766 seconds and fell at +.875. Check whether a second teammate could have helped in that short interval.
+* Nuke R2 tick 5601. T5 turned 72° and fired after .594 seconds. Despite a 58% estimate there was no return damage. T lost.
+
+For spectator review, watch how long the escort has before contact. At 45%, 189 of 376 first warnings correctly placed the defender's first exchange one to six seconds ahead. Median successful lead was 2.33 seconds. Among 187 misses, 82 contacts came early and 105 never occurred in time. On NAVI–Vitality Inferno R4 tick 41442, T5 hit CT10 after 2.39 seconds and killed them six ticks later. Keep opposing routes and projected contacts out of player advice.

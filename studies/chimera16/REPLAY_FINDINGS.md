@@ -4132,3 +4132,29 @@ Across 26,280 quiet helpers, combining estimated anonymous gun bearings with tho
 Separately, using the CT routes to the nearer C4 site instead of the other site improved clean plant Brier by .00272 on 3,017 one-player leads. Projecting motion failed to improve that task. Friendly inventory and access added to casualty pricing reached .163947 at +32, with uncertain gains over the frequency control.
 
 Exploratory development only, reserves closed. Strict excludes teams, event and map. Refits overlap. Pointwise 95% intervals resample series with fits fixed. Use the tourmalinite prefix and 16.py suffix. Run bank, net, price, bridge and score, edge and edgescore, then entry, calls and deck. Bridge and edge predictions use temporary shared memory on Linux. Cue, view and value run separately. Two runs matched for 98 three-seed configurations and eight tables.
+
+## Zirconolite · Sharing a report and updating the response
+
+### Does it improve round forecasts?
+
+At 10,230 injuries, add anonymous firearm bearings and friendly aim to a model of the original pair's next two seconds. Integrate over possible purchases, deaths and continuations. Strict round-win Brier went from .164331 to .164098, gain .000234 [.000113, .000360]. The three transfer gains were .000221 on teams, .000220 on maps and .000228 excluding series from the held map as well. At +16 ticks the gain was .000192 and at +32 it was .000070 [−.000012, .000153]. The first injury per side and round was inconclusive.
+
+Most improvement came before identifying which helper had the right bearing. The recipient's report alone reached .164167. Swapping the helper assignments gave .164125, only .000027 worse than shared [−.000007, .000064]. Direction helped predict whether the shooter would die. Actual listener attribution remains open.
+
+A separate ten-player spectator graph already has both sides' positions and estimated views. Adding inferred bearings to both sides failed to improve the +32 win forecast with projected site pressure, .158682 vs .158460. Keep these scores separate from the friendly impact forecast. The populations, clocks and available information differ.
+
+### Who can respond to the wound?
+
+Use 160 possible locations on the wounded player's eye plane. Weight them by geometry and simulated reports from friendly listeners. Estimate each helper's alignment and wall access at the pause. For the 3,194 quiet helpers at +38 ticks, strict return damage Brier was .025305 using the personal report at injury and .024642 with shared reports, gain .000663 [.000270, .001044]. The gain remained positive under team, map and map plus series refits. A 90° rotation of other reports gave .025439.
+
+* Updating every eight ticks reached .024362 vs .025224 when keeping only personal bearings in the location estimate. Both retain friendly activity and pose histories. Sharing just at injury and then using personal updates scored .024551. The extra benefit from sharing later reports was uncertain on maps.
+* Using pooled updates in two longer bins scored .024432. For 8,840 broad +32 wounds with at least two live helpers, this model named 417 surviving traders vs 405 with personal evidence at injury. Of 609 changed calls, 18 improved and six worsened. On the first eligible wound per round the difference was 74 vs 69. The smaller exact sample gave 85 vs 82, inconclusive.
+* Separating early and late first shots in a ridge model scored .024764 for quiet damage vs .024904 direct. A single conditional branch for any shot did slightly better at .024595. More timing detail did not consistently help conversion.
+
+### Reports take time
+
+A separate impact study delayed remote reports by 250 ms. The ranking advantage nearly disappeared, 310 surviving traders vs 309 from reporter counts across 8,364 choices. Keeping the latest nonempty report in a 375 ms buffer increased coverage from 4,389 to 6,522 of 26,280 helpers. Strict return damage Brier improved from .037520 to .037428. The model still assumes an instantaneous injury notification and friendly telemetry. Demo emissions cannot establish perception, communication or causal effects.
+
+Exploratory development only. Strict excludes teams, event and map. Repeated windows and refits overlap. Pointwise 95% intervals resample series with fits fixed. Both reserves remain closed.
+
+Use the zirconolite prefix and 16.py suffix. Run bank, gear and joint before score, rank, calls and deck. Run track, time and timing for individual bins, chain and fire for the conditional models, ten, net and price for spectators. Cue, value and view run separately. Large temporary caches use /dev/shm on Linux. Two runs matched for 96 three-seed GPU configurations and nine tables.
