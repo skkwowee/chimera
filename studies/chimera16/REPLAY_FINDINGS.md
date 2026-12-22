@@ -5721,3 +5721,38 @@ Use 6,618 pauses with three scheduled samples from a current or earlier injury g
 - In a broader injury cohort, anonymous screen contact improved death without outgoing damage for quiet players, .006742 to .006548. Two seconds after the first eligible wound, counting friendly contacts near camera center improved round Brier .196836 to .196162, gain .000674 [.000189, .001171]. Team and map refits agreed. Improvement over simple contact counts remained uncertain. This is a different population and round model.
 
 Development only. Strict excludes both teams, event and map. Intervals resample series with fixed forecasts. Selection and overlapping windows limit inference. With the prior caches run jadeitepress16 and window sequentially on CUDA, generating rays before window. Then run score, gate, path, cost and deck with the same prefix. Cue, value and view run independently.
+
+## Omphacite · Who slows down, fires and converts?
+
+**A new contact near the crosshair predicted a quick shot.** In 1,087 quiet encounters from 622 rounds, adding horizontal centering improved 250 ms firing Brier from .23265 to .20548. The gain was .02717 [.02024, .03397] across 61 series. Earlier facing scored .22083 and a 20 degree displacement .22403. Team and map refits gave gains of .02806 and .02754.
+
+Take each player's first eligible single rival on screen one second after a wound, with an empty screen 250 ms earlier and no shot or received gun damage in the last half second. This can occur well into the round. Screens use scope, flash, estimated smoke and static walls. Agreement between anonymous friendly contact bearings improved predicting teammate damage to that rival within one second from .10316 to .09509. For damage strictly after the focal player fired, the gain was .00346 [.00163, .00535]. Friendly camera direction among teammates with a contact did about as well. Across 776 round-first encounters including active fights, the win gain was uncertain at .00055 [−.00213, .00324]. Neither hearing nor communication is observed.
+
+### Separating the action from later damage
+
+In a different cohort, pause 250 ms after the first reading following a kill. Keep Jadeite's 6,618 scheduled pauses and 150,318 live directed pairs. At another 250 ms label any intervening shot by the attacker and one of four states. The pair can be interrupted, the line closed, or the line open with either fast or slow movement. Slow means at most 7.2 units in the last 125 ms. Then label damage to the target strictly after this sample through the original kill plus 1.5 seconds, distinguishing kills with and without a subsequent death in the following 1.5 seconds. All clocks end with the round. Use only information through the pause for prediction.
+
+| Slow on an open line, then damage | Pairs | Hits | Independent Brier | Block interrupted pairs | Learned sequence |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Open at pause | 2,474 | 441 | .147173 | .141393 | .140736 |
+| Open and moving fast | 1,277 | 185 | .120990 | .117198 | .116826 |
+| First fast opening per round | 625 | 101 | .131026 | .125755 | .125257 |
+
+For moving attackers the extra gain over blocking impossible paths was .000371 [.000157, .000602]. Team and map refits agreed. Borrowed player histories cost .001663. Neither swapped movement projections nor muted cues clearly changed this particular endpoint. The full 32-way score was sensitive to both movement and player history. For later damage alone, the simple interruption rule edged out the learned model across all pairs.
+
+The sequence forecast underpredicted slow openings with later damage among moving attackers, 10.95% versus 14.49%. Using training conversion rates by speed and early fire raised that to 13.39%, with inconclusive Brier change. This calibration check followed inspection of these results.
+
+Selecting one likely duel at the pause and averaging round estimates over its predicted paths scored .137001 versus .137163 for current state and .136993 for independent predictions. The all-player injury model scored .136034 on those same pauses, a gain of .000967 [.000217, .001713] over one sequence. It also covers earlier damage. Keep all players for round forecasts.
+
+### Centering in the all-player model
+
+For each ready opponent, scale angular error to the best clear head, chest or shoulder probe by range. Within 14 estimated units and four ticks to readiness, Focus improved the 21-outcome injury and survival Brier from .662458 to .654626 on 581 readings. A fixed-angle variant scored .658479. Held-team and held-map gains were smaller and uncertain. Across all 53,099 living players, gun death Brier barely moved from .028193 to .028178.
+
+With identical centering covariates in both round fits, averaging over predicted injuries beat direct round prediction .136058 to .136827, gain .000769 [.000165, .001365]. The existing prices without added centering scored .135980 with Focus versus .136031 with Augite, gain .000052 [−.000035, .000142]. Keep Augite for now.
+
+### Other development checks
+
+- Among 54,293 missed shots with a retry within 15 ticks, current aim improved conditional hit Brier from .12781 to .11691. Earlier aim scored .12001 and teammate aim .14564. Transfer to 320 helper encounters remained uncertain.
+- Across 3,967 helper readings, stopping or reversing Brier improved .171173 to .165444, mostly from recent motion. Only two of 475 delayed helpers met the strict re-peek definition. Delayed-gun damage did worse and win stayed flat.
+
+Strict refits exclude event, both teams and map. Intervals resample series with forecasts fixed. Overlapping clocks and exploratory comparisons limit inference. With Jadeite caches run omphacitemodel16 and omphacitephase16 sequentially on CUDA. Run price before link, model before score and phase before path, cal, cost and deck. Cue, value and view are separate studies.

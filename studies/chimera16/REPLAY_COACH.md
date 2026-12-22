@@ -3736,3 +3736,23 @@ Lead on correct calls runs to the first open sample, last required sample for Ho
 - Falcons against MOUZ, Dust2 R3 tick 13951. T5 had two open samples against CT5 but dealt no damage. The 69.9% joint call missed.
 
 For player review, hide the spectator panel and check whether the weapon was ready before the visible opening closed. Compare the player's actual stopping point to the projected path before commenting on movement.
+
+## Omphacite · Watch the 250 ms sample before judging the shot
+
+Open dueldesk_local/omphacite.html in BRAUNITE_CACHE. Read the target first and then the opponent. The first qualifying call in each of 1,761 development rounds is eligible per list. Lists overlap.
+
+| Spectator call | Cut | Calls | Correct | False alarms | Expected | Observed | Median lead |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Moving to slow with open line | 35% | 130 | 54 | 76 | 40.3% | 41.5% | 250 ms |
+| Same with later damage | 20% | 172 | 57 | 115 | 26.1% | 33.1% | 328 ms |
+| Early fire, slow open line, later damage | 25% | 187 | 70 | 117 | 31.5% | 37.4% | 344 ms |
+| Projected opening, slow open line, later damage | 10% | 128 | 21 | 107 | 15.6% | 16.4% | 469 ms |
+
+Lead runs to the sample or to later damage on correct calls. Early fire may target somebody else. The last two lists allow an initially slow shooter.
+
+- NAVI against PARIVISION, Inferno R5 tick 50678. T3 fired, was slow with a line at 250 ms and damaged CT4 at 719 ms. CT won.
+- B8 against MIBR, Ancient R3 tick 19253. T5 damaged CT2 at 359 ms, yet the 50.3% conversion call missed because T5 was still moving at the sample.
+
+Separate quiet contact review covered 622 rounds. At 60%, the quick shot call hit 304/438, with 134 false alarms and 125 ms median lead. At 35%, teammate support hit 55/104 with 49 false alarms and 188 ms median lead.
+
+For player review use only the player's own footage. Mark the first visible contact, movement change and first shot separately. Check when a teammate actually had a chance to join from their own viewpoint. Avoid inferring the player heard a cue or that stopping would have won the fight.
