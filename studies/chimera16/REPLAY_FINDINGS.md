@@ -4437,3 +4437,23 @@ This removed the early contradiction and lowered hit error to .991185, gain .006
 Across 46,321 quiet post-kill player pauses, matching a turn to estimated sound direction improved prediction of dealing damage first and surviving by .000081 [.000044, .000117]. Holding the chance of contact fixed reduced that to .000009 [−.000004, .000021]. Across 151,297 quiet preplant player observations, step bearings improved the forecast of contact sector with a second before any global action by .000074 [.000048, .000100]. A separate interaction with turning added no reliable gain there. At the same 1,305 alert clocks, bearings picked player and sector correctly 106 times versus 94 for counts. Holding player choice fixed left a difference of only two.
 
 Development only. Both reserves remain closed. Intervals resample series at fixed predictions, excluding search and fitting uncertainty. Run euclasenet, euclasescore, euclasechain, euclasemix, euclaseprice, euclaselead, euclasecalls and euclasedeck with suffix 16.py. Companion studies use euclasecue, euclasevalue and euclaseview. The strict Timer reconstruction matched the previous archive exactly. All 19 three-seed GPU outputs reproduced byte for byte.
+
+## Dioptase | How much health will each player bring to the site?
+
+At 13,875 firearm impacts, score the living players across all ten slots, averaging within each clock. Of 105,483 living observations, 91,635 survived to two seconds or the earlier round end and 8,850 of those lost more health. Use the last available frame by that horizon. Five survivors required an earlier observation, with a maximum gap of 16 ticks.
+
+Starting from Euclase Ready, estimate further injury given survival and the fraction of current HP lost given injury. Multiply by survival for the joint event. Against a direct joint forecast, Brier fell from .071263 to .069893, gain .001370 [.001190, .001542] across 57 of 61 series. Team, map and player exclusion gains were .001368, .001424 and .001407. Factoring prevents a joint probability larger than survival itself.
+
+With deaths worth zero and HP divided by 100, individual squared error fell from .045115 holding survivor HP constant to .042411. Total HP error fell from .417358 to .341062. The difference between sides barely improved, .359395 to .359150, gain .000246 [−.001554, .002035]. The likely amount of damage is easier to learn than which team absorbs it.
+
+### Who gets there?
+
+In a separate test of occupancy within 650 route units of the selected site, movement lowered error from .313555 to .309186 [.002226, .006352 gain]. Swapping movement among teammates gave .318822. Round Brier changed from .149318 to .149292, inconclusive.
+
+For each pair of survivor counts, combine exact conditional survival probabilities with projected health and site presence, assuming independence of those two quantities given survival. Local health error fell to .038608 versus .039612 with current HP, .039824 rotating injury among teammates, .040679 reversing motion and .039429 freezing motion. Applying half the fitted log odds adjustment to each count price worsened round Brier from .149212 to .149475, gain −.000264 [−.000633, .000107]. Keep the count forecast. The gain over Euclase's .149267 also spans zero.
+
+### Do the cues predict a successful response?
+
+At 21,765 pauses after an ally death, estimated sightlines around that ally improved Brier for trading and surviving by .000064 [.000025, .000103]. No clear gain in win conversion or one-second warning. At 17,068 quiet clocks with 59,326 opposing pairs, adding steps to geometry, motion and gun state changed early contact error from .021725 to .021720. Among 322 encounters with one-way step cues the estimated listener hit first before a reply more often than the emitter, 50.9% versus 18.3%. Only 40 remained matched on movement and running, with no clear advantage. Treat this as confounded.
+
+Development only. Both reserves closed. Intervals resample series at fixed predictions and omit fitting and search uncertainty. Run dioptasenet, dioptasescore, dioptasemass, dioptasefit, dioptaseprice and dioptasecalls with suffix 16.py. All 18 three-seed GPU outputs reproduced byte for byte. Companion studies use dioptasevalue, dioptaseview and dioptasecue.

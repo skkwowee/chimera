@@ -2903,3 +2903,14 @@ On the first 35% call against a loaded gun delayed over 33 ticks, the named shoo
 A separate forecast required a full second before either participant next shot or took gun damage. Estimating continued quiet given a late hit cut summed error from .102540 to .101185. At 5%, 57 of 900 calls hit across 1,798 rounds, 6.3% observed versus 6.7% expected. Median lead on hits was 1.34 seconds. With 843 misses this is a replay filter only.
 
 Use the pair names and hidden information in spectator review. From your own recording, check when your gun became usable again, what you could see and hear, and which angle a teammate could cover during that delay. A turn following a possible cue cannot establish what a player heard or why they turned.
+
+## Dioptase | Review the second player into the fight
+
+**Spectator replay.** On Dust2, PARIVISION–Aurora R9 tick 83924, a CT closed from 1,026 to 485 route units. Motion raised the forecast of CT-only presence from 36% to 70%. Only CTs arrived and they won. Across 249 first calls on empty sites, 139 were right against 64.2% expected. In 107 cases neither side arrived. A route toward a site is weak evidence of commitment.
+
+* On Nuke, FaZe–MOUZ R10 tick 84791, slot 4 turned 49° away from the estimated fallen teammate marker, fired at +89 ticks, killed the attacker and survived. At 8%, 123 of 999 trade-and-survival alerts hit. Only 13 offered a full second.
+* On Mirage, PARIVISION–Falcons R4 tick 40478, T4 stepped three ticks earlier. CT1 dealt 90 at +98 ticks and killed at +104 without return damage. The demo cannot establish whether CT1 heard that step.
+
+For further injury while surviving, the first 35% alert fired in 595 of 1,798 rounds. It hit 193 times, 32.4% versus 38.8% expected. Of 402 misses, 219 died. Among 182 hits with measurable gun damage the median lead was .234 seconds. Excluding both initial participants at 25% gave 41 hits in 155 alerts, with 13 giving a second. Use this for review only.
+
+**Player review.** Pause your own recording as your teammate takes contact. Identify the last cue you could hear or see, the angle you were covering and when your weapon was ready. Check whether your teammate still had cover when you reached the angle. The replay cannot tell us whether entering sooner would have won the round.

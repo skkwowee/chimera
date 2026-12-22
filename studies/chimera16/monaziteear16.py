@@ -95,7 +95,7 @@ def design(t, u, state, k):
     return inputs(data, u, u["info"], "learn"), windows(t, u, "learn"), 2 * STEPS
 
 
-def run(where, models, setup, design, model=Clock, summarize=collect):
+def run(where, models, setup, design, model=Clock, summarize=collect, auxiliary=None, width=1675):
     torch.use_deterministic_algorithms(True)
     torch.backends.cuda.matmul.allow_tf32 = True
     print(torch.cuda.get_device_name(), flush=True)
@@ -118,6 +118,8 @@ def run(where, models, setup, design, model=Clock, summarize=collect):
         tensor(np.stack([v["who"], onset, interval], -1)),
         tensor(np.stack([pairs, v["lag"], v["both"]], -1)),
     )
+    if auxiliary is not None:
+        target = (target[0], torch.cat([target[1], tensor(auxiliary(t))], -1), target[2])
     state = setup(t)
     for s in SPLIT:
         split = splits(d, t, s)
@@ -131,7 +133,7 @@ def run(where, models, setup, design, model=Clock, summarize=collect):
                 .cpu()
                 .numpy()
             )
-            assert p.shape == (len(y), 1675) and np.isfinite(p).all()
+            assert p.shape == (len(y), width) and np.isfinite(p).all()
             np.testing.assert_allclose(p[:, :1024].sum(1), 1, atol=3.0e-6)
             assert not p[:, 1174:1474].reshape(-1, 3, 50, 2).sum((1, 3))[~args[4].cpu().numpy()].any()
             np.savez(where(s, key), **summarize(t, v, p))
