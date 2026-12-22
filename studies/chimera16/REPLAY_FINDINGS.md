@@ -5607,3 +5607,44 @@ Separately pricing the most exposed player's five survival and help outcomes gav
 - Across 425 outside firing opportunities, swapped burst histories cost .01585 on four outcomes. Removing motion helped .00557. Test the first missed shot as a new prediction time next.
 
 Development only. Strict excludes both teams, event and map. Intervals resample 61 series holding predictions fixed. Repeated labels and model selection limit inference. With the Augite cache run diopsiderelay16 and source sequentially on CUDA, then score, price, blend, link and deck under the same prefix. Cue, value and view run independently.
+
+## Hedenbergite · What follows a burst without damage?
+
+**A clear line separated two very different rates of follow-up damage.** In 8,650 live player readings with shots and no opposing gun damage over the preceding 250 ms, the shooter dealt damage later in 751 of 1,472 cases with a clear probe (51%) versus 653 of 7,178 without one (9%). Probes use static geometry and smoke. An open ray can be outside the field of view. Some shots may have provided cover or continued a spray after a kill. The initial killer accounted for 6,122 of the readings.
+
+Pause 250 ms after the first reading of each kill. Keep all ten positions with 53,099 surviving player readings across 7,891 pauses. Score each live slot separately. Stop at kill plus 1.5 seconds or round end. Estimate the next gunshot in six bins, first opponent hurt, kill and possible reply. The next shot and next damage can be separate events.
+
+### Which clock matters?
+
+Countdown adds a direct adjustment to the Arfvedsonite firing logits using weapon delay, the last two gun reports, recent hits and burst length. After fire without damage, timing Brier improved from .474829 to .448496, gain .026333 [.023938, .028649]. The gain was .031827 on first eligible slots per round, .026610 in team refits and .026474 in map refits. In 1,021 cases on the opposite side from the original killer the gain reached .074859. Damage prediction improved far less, from .094550 to .094011 overall.
+
+For another shot within 125 ms, Countdown scored .155346. Using timers alone in the added block scored .161743, a teammate's block .165797 and the earlier reading .164727. Wrong movement projections and muting selected cue channels had little effect. The existing full-fold Edge logistic was stronger at .131253.
+
+### Who damages the aligned opponent?
+
+Choose a living opponent by alignment to visible body probes plus one fifth the center alignment score. Infer whether the shooter, a teammate or neither hits first, and which of the two opponents die to gunfire. The first source need not finish the target. Ties split credit. Clock allows discharge time to change the ten outcome probabilities. Strike replaces only its timing distribution with a series of logistic fits using exact recent cadence. At inference every timing branch is evaluated.
+
+Across 8,650 dry firing windows, the shooter reached the selected opponent first in 1,132 and a teammate did in 679, counting ties fractionally. The remaining 6,839 saw neither hit that opponent.
+
+| Method | Timing Brier | Timing, source and deaths | Source and deaths |
+| --- | ---: | ---: | ---: |
+| Direct | .443273 | .603296 | .326335 |
+| Clock | .442307 | .599022 | .323994 |
+| Tree using Edge inputs | .416000 | .574166 | .324647 |
+| Strike | .409512 | .571031 | .324845 |
+
+Strike improved timing over the older Arfvedsonite model by .065316 [.059462, .071483] and over Tree by .006488 [.004480, .008512]. Tree and Strike train on the quarter-second reading alone. Against Tree, the gain reached .017717 on the original killer's opposing side and .016265 with an open probe. The 125 ms forecast alone was a tie.
+
+The joint gain over Clock was .027991 [.024175, .032014], .029342 on first eligible slots, .029042 in team refits and .029735 in map refits. Almost all the improvement was in timing. Pairing Strike timing with independent Clock outcomes scored .570961, statistically tied. Without timing in the score, Strike worsened the outcome forecast by .000851 [.000221, .001460]. Keep Clock for source and deaths. Swapping movement projections scored .329157 and muting selected cues scored .323984 on that task.
+
+### Does that change the round call?
+
+Focus on a recent shooter without damage when possible and break ties by alignment. Pricing the source and both gun deaths improved the joint duel and win score from .483188 under independence to .481267, gain .001921 [.001262, .002610]. The two deaths alone scored .481296. Adding the first source gave no reliable extra gain. Marginal round Brier .136689 trailed the earlier all-player .136031 by .000657 [.000101, .001193]. Retain the all-player estimate.
+
+### Separate development studies
+
+- Resetting the forecast at 320 unresolved first misses, player context improved retry Brier from .17937 to .15614 [.01199, .03477 gain] over updating the observed shot delay bin. Damage improved from .07365 to .06946 with only 29 positives. Direct logistic on the same features tied the sequence model.
+- Across 8,796 injuries, 656 attackers turned toward a teammate before allied damage. In 529 the victim was already dead. Just nine turns had a preceding helper shot and a continuous sampled line to the living victim. No evidence the shot forced the turn.
+- Freezing anonymous bearings at emission improved sight Brier by .000836 and firing by .001466 over gun counts at +48. Head movement better explained turning. Feeding cross-fitted sight and firing predictions into the round model scored .159398 against .159327 without gun features.
+
+Development only. Strict excludes both teams, event and map. Intervals resample whole series with fixed predictions. Repeated contexts, overlapping windows and model selection limit inference. With prior caches run hedenbergitemodel16, pair and tree sequentially on CUDA, then score, price, join and deck with the same prefix. Cue, value and view run separately.

@@ -3680,3 +3680,22 @@ Lead is the median on correct calls. Only 177 correct Helper calls preceded dama
 - Legacy against M80, Dust2 R14 tick 136912. A 44.5% Late forecast missed. T5 hit CT2 after 188 ms and T3 survived.
 
 The spectator odds condition on any teammate hitting the threat. They cannot tell us what a different decision would have achieved. In a player's recording, review when a supporting angle became available and which cues were available before committing.
+
+## Hedenbergite · Review the next shot and the next hit separately
+
+Open dueldesk_local/hedenbergite.html in BRAUNITE_CACHE. Pause 250 ms after the first reading of a kill. Look for a surviving shooter with gunfire and no opposing gun damage in that quarter second. The highlighted opponent is a spectator estimate based on current alignment and estimated clear lines. Stop at the original kill plus 1.5 seconds or round end. Each list keeps its first call per round across 1,777 development rounds. Lists overlap.
+
+| Forecast | Cut | Calls | Correct | False alarms | Expected | Observed | Median lead |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Another shot in 125 ms | 85% | 1,183 | 1,062 | 121 | 92.6% | 89.8% | 31 ms |
+| Same, excluding initial killer | 80% | 642 | 553 | 89 | 92.6% | 86.1% | 47 ms |
+| Shooter hits opponent first | 45% | 551 | 348 | 203 | 64.3% | 63.2% | 203 ms |
+| Teammate hits opponent first | 40% | 326 | 200 | 126 | 58.9% | 61.3% | 266 ms |
+
+Lead measures time to the event on correct calls. One tied hit counted for Support. Just 160 shooter hits and 111 teammate hits gave at least 250 ms of lead. Fast mostly identifies a burst already in progress. Use it to index replay clips.
+
+- FURIA against Vitality, Overpass R16 tick 153281. CT1 fired after 16 ms and hit T1 after 219 ms. T won.
+- Falcons against MOUZ, Dust2 R9 tick 67460. CT3 fired after 47 ms. The 86% first-hit call missed because T3 took no gun damage. CT still won.
+- Falcons against Vitality, Mirage R4 tick 32660. T5 never fired again in the window. T2 hit CT4 within 47 ms.
+
+For a player review, hide the spectator panel. Check where the crosshair was when the burst started and whether a teammate's supporting angle was available from the player's perspective. Do not infer intent from a shot without damage.
