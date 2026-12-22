@@ -2406,3 +2406,12 @@ Open `outputs/chimera16/dueldesk_local/lavender.html` for offline spectator revi
 - G2–NAVI, Dust2 round 12. CT3 killed T5, started 1.906 seconds later with a kit and completed in five seconds. One T remained alive at the start and did not fire in the first second.
 - FUT–Astralis, Mirage round 5. CT5 released eight ticks after starting. The estimated bomb line opened at +45 ticks. T1 damaged CT5 at +52. CT5 killed T1 at +73 but the Ts won. The first bullet came too late to explain the release.
 - For a friendly review, pause a quarter second into an ongoing hold and check your kit, time budget, stance and available teammate cover. The first 60% completion calls hit 18 of 23 in 78 eligible rounds, 70% expected, median lead 4.75 seconds. Five failed. Keep enemy paths and spectator forecasts out of player advice. The observed stance and sounds establish neither intent nor what anyone heard.
+
+## Magnolia · Watch the second shooter
+
+Open `outputs/chimera16/dueldesk_local/magnolia.html` for spectator review. Freeze at the kill. Find the ringed opponent's previous burst, check the gold teammate's available angle and compare their next shots after reveal. The deck uses the original Bound forecasts. Its Backup list uses subtraction. The later Cover study tests a separate prediction of that role.
+
+- [Safe](development/magnoliadeck.csv) called 192 of 1,809 rounds and was right 124 times, 71.8% expected and 64.6% observed. Median lead was .36 seconds. Just 12 successes gave at least one second. Late got 27 of 152 right and Backup 34 of 134. Review the misses as well.
+- PARIVISION–Vitality on Mirage, round 17. After CT5 killed T5, T1 fired at +.125 seconds, T3 fired at +.141 and traded CT5 at +.500. CT2 killed T1 at +.875 and CT won. The forecast got the additional shooter right. These records do not establish who T1 aimed at.
+- Spirit–Vitality on Nuke, round 21. T3 traded CT5 after .062 seconds. The model gave T5 a 64% chance of firing by another player's trade. T5 never fired in the window.
+- Friendly review can use your last burst, the fallen teammate's position, cover, HP and teammate activity. In the separate durable trade test, the first 16% logistic calls got 17 of 110 right across 1,778 rounds. Only six had no personal gunfire or damage exchange during the first second. Keep these as replay prompts. Never relay a hidden opponent or assume a sound was heard.
