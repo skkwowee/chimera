@@ -5685,3 +5685,39 @@ Joint team Brier improved from .428491 to .421920, gain .006571 [.005630, .00756
 - On 3,967 narrow sightline opportunities, projecting helper and shooter movement improved helper damage Brier from .126403 to .121256, gain .005147 [.002664, .007757]. Reversing movement scored .126440. Most of the gain came while the line remained blocked.
 
 Development only. Strict excludes both teams, event and map. Intervals resample series with fixed predictions. Repeated contexts and model selection limit inference. Using the Hedenbergite cache run enstatiteexchange16, fan and clock sequentially on CUDA, then score, price, angles, link and deck under the same prefix. Cue, value and view run separately.
+
+## Jadeite · How long do firing angles overlap?
+
+**The crossfire gap held with exactly two threats.** The player died to gunfire in 39 of 53 readings with at least 30 degrees between threats versus 69 of 152 with narrower separation. The gap was 28.2 percentage points [8.6, 47.3]. Augite predicted 13.6 points. Adding angular separation and projected overlap predicted 28.1 points. On first eligible readings per round the observed gap was 28.5 points and the new estimate was 27.0.
+
+Each threat requires an unflashed clear probe inside 45 degrees and a loaded gun estimated ready within 125 ms. Pause 250 ms after the initial reading. Project the most recent velocity to +125 and +375 ms under static walls, frozen facing and current smoke. Allow gun timers to advance. Score gun deaths through 1.5 seconds after the initial kill or round end. These spectator estimates cannot establish perception or intentional coordination.
+
+| Exactly two threats | Readings | Deaths | Observed | Angle forecast |
+| --- | ---: | ---: | ---: | ---: |
+| Narrow, overlap breaks | 56 | 20 | 35.7% | 36.4% |
+| Narrow, both persist | 96 | 49 | 51.0% | 50.9% |
+| Wide, overlap breaks | 17 | 11 | 64.7% | 57.4% |
+| Wide, both persist | 36 | 28 | 77.8% | 81.4% |
+
+The 15–30 degree bin had just 19 readings and 13 deaths. The 30-degree split is a development choice, not an established threshold. Position, weapon state and round context differ between groups.
+
+### All-player and round estimates
+
+Angle adds terms to Augite's first damage, fatal damage, finishing player and reply logits. On all 53,099 live player readings, gun death Brier worsened from .028193 to .028280. On 58 wide readings it improved from .194874 to .178675, with an inconclusive interval. Holding the sight probes static scored .178737 there. The calibration result cannot isolate a benefit from motion.
+
+Across 7,891 pauses round Brier moved from .136031 to .135946, gain .000085 [−.000019, .000193]. The gain was .000004 on team refits and .000015 on map refits. Selective replacement only for wide threats scored .136009. Retain the prior estimate.
+
+### Reconstruct the next three samples
+
+Use 6,618 pauses with three scheduled samples from a current or earlier injury grid. Retain deaths and short rounds, counting ended opportunities as closed. Reconstructed current probes matched the original bank. At 125, 250 and 375 ms recompute live unflashed lines using the observed poses, static geometry and estimated smoke as labels. No future information enters forecasts.
+
+- Of 2,474 open directed pairs, 1,015 remained open at all three samples. Of 1,265 currently closed pairs projected to open, 803 opened at a sample and 364 also dealt damage. Damage can precede a sample.
+- Predicting the eight possible line patterns then damage, kill and survival improved joint Brier from .050605 to .050517 over separate tasks, gain .000088 [.000061, .000115]. Swapped movement projections cost .001686. On projected openings the sequence model worsened damage Brier by .000468. Plugging its kill estimates into team prices scored .136127 versus .136101 for Augite on the same subset.
+
+### Separate studies
+
+- Among 320 missed first shots, weapon names improved six-tick retry Brier .10599 to .10174. Just 16 early hits limit inference about immediate damage.
+- Across 3,967 narrow openings and nearby blocked lines, matching helper readiness and duration improved helper damage Brier .121256 to .119574. The extra gain over duration alone remained uncertain.
+- In a broader injury cohort, anonymous screen contact improved death without outgoing damage for quiet players, .006742 to .006548. Two seconds after the first eligible wound, counting friendly contacts near camera center improved round Brier .196836 to .196162, gain .000674 [.000189, .001171]. Team and map refits agreed. Improvement over simple contact counts remained uncertain. This is a different population and round model.
+
+Development only. Strict excludes both teams, event and map. Intervals resample series with fixed forecasts. Selection and overlapping windows limit inference. With the prior caches run jadeitepress16 and window sequentially on CUDA, generating rays before window. Then run score, gate, path, cost and deck with the same prefix. Cue, value and view run independently.

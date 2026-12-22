@@ -3718,3 +3718,21 @@ Lead is to death on correct calls. The wide list gave 27 correct calls at least 
 - Falcons against FURIA, Mirage R11 tick 87215. T1 hit CT2 after 188 ms and fell to CT5 after 672 ms. CT won.
 
 For player review, hide the spectator overlay. Before the first shot, identify the lanes visible from that player's camera and whether cover was within reach. Check available audio separately. Avoid attributing knowledge of a second opponent from the replay model.
+
+## Jadeite · Freeze the replay before the opening
+
+Open dueldesk_local/jadeite.html in BRAUNITE_CACHE. Check the opponent's estimated line at 125, 250 and 375 ms. First call per list in 1,761 development rounds. Lists overlap.
+
+| Call | Cut | Calls | Correct | False alarms | Expected | Observed | Median lead |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Closed to any open sample | 50% | 486 | 342 | 144 | 69.2% | 70.4% | 125 ms |
+| Open through all samples | 50% | 298 | 181 | 117 | 56.1% | 60.7% | 375 ms |
+| Opening and gun damage | 30% | 302 | 151 | 151 | 43.1% | 50.0% | 500 ms |
+| Multiple threats, sampled line and damage | 40% | 83 | 49 | 34 | 53.4% | 59.0% | 328 ms |
+
+Lead on correct calls runs to the first open sample, last required sample for Hold, or damage for the last two lists. A hit can precede the sampled line. Gaps between samples are unknown.
+
+- Falcons against FURIA, Mirage R6 tick 49622. CT2 had a line to T4 at all three samples and dealt damage after 406 ms.
+- Falcons against MOUZ, Dust2 R3 tick 13951. T5 had two open samples against CT5 but dealt no damage. The 69.9% joint call missed.
+
+For player review, hide the spectator panel and check whether the weapon was ready before the visible opening closed. Compare the player's actual stopping point to the projected path before commenting on movement.
