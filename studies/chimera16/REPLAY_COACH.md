@@ -2327,3 +2327,13 @@ The local spectator replay at `outputs/chimera16/dueldesk_local/dahlia.html` sta
 [Player review](development/dahliaview.csv) can ask which directions needed checking after the shot. When no surviving opponent was in estimated view and gunfire came from multiple estimated directions, the killer took damage first on 70 of 194 first alerts. Only ten gave a second of warning. Directional forecasts improved .128809 to .128223 across all kills but lost that advantage at the first qualifying kill per round.
 
 Among players with little prior turning, stable HP and no surviving enemy in estimated team sight, 232 turned toward a lateral step cue versus 39 away within half a second across 423 cases. For gunfire it was 78 versus 13 across 140 cases. The difference from comparable nearby silent threats was uncertain. A demo cannot tell us what someone heard or why they turned. Keep hidden threat locations out of player advice.
+
+## Elderberry · Who changes direction?
+
+At a gun kill, pause the local spectator review in `outputs/chimera16/dueldesk_local/elderberry.html`. Pick a player outside the kill, then reveal their half-second turn and displacement. A turn requires 15 degrees. The dominant movement component must reach 35 units. [First calls](development/elderberrydeck.csv) span 1,809 eligible rounds.
+
+- Strafe at 75% correctly named player and direction on 150 of 189 calls, 39 misses, 77.9% expected versus 79.4% observed. Turn at 40% got 102 of 179 and Turn and secure got 38 of 268. Secure alone got 61 of 233, median 1.03 s to the kill.
+- Legacy–M80 on Dust2, round 4 at 81.41 s. After CT5 killed T5, T4 turned right and advanced. At +.50 s the reconstruction showed no opponent in sight. T4 got a kill at +1.81 s and T won. In Aurora–PARIVISION on Dust2, round 1 at 87.73 s, T3 turned right but never got the forecast kill.
+- In two Inferno rounds, a lone CT without a kit retrieved one after eliminating the last T and defused. Check the clock, available kits and pickup time before calling a round over.
+
+In [friendly review](development/elderberryview.csv), estimated cue direction helped predict turns slightly. The evidence for surviving trades remained weak. [Nearby teammates](development/elderberrycue.csv) sometimes advanced together, but only 95 of 2,387 observed advances had a subsequent exchange with the killer after crossing the movement threshold. Describe the movement. Avoid assuming a coordinated chase, hearing or unseen enemy locations.
