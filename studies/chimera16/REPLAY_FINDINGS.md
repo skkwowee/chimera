@@ -3479,3 +3479,38 @@ At 2,055 [equalizers](development/quartzcue.csv), 480 former leaders regained th
 The [friendly analysis](development/quartzview.csv) looked at 3,419 stable one-player leads a quarter second after a kill. Updating friendly actions and estimated screens helped identify who would fall on equalization within five seconds. Adding anonymous footsteps and gunfire scored .448379 versus .447082 without the fresh reports. In 448 paired rounds a quiet teammate with the only qualifying report fell on equalization 42 times versus 15 for a matched teammate without a report. The advantage for warnings at least one second early was inconclusive under tighter matching.
 
 Run quartznet16 and quartzwin16 sequentially after Peony. Run quartzscore16, quartzstage16, quartzcheck16, quartzbench16, quartzprice16, quartztransport16 and quartzdeck16. Cue, view, value and lag run separately. Both reserves remain closed. All results are development only. Series intervals keep forecasts fixed and omit selection uncertainty. Next test a compact completed-round predictor with a fixed feature set, and separate when an equalizer happens from who can follow up.
+
+## Ruby · Who breaks the tie and does the lead last?
+
+The [three-way forecast](development/rubybench.csv) improved on the same 2,055 development equalizers used by Quartz. Within two seconds the previous leader regained the lead first 480 times, the equalizing side went ahead first 279 times and neither did so 1,296 times. The previous leader won 79.8%, 22.9% and 53.5% of those rounds respectively, weighting each pause equally. These are associations with future outcomes. They cannot tell us what a particular player should have done.
+
+| Summed Brier ↓ | Strict | Teams | Maps | Extra |
+| --- | --- | --- | --- | --- |
+| Quartz Both_joint | .374306 | .381196 | .387190 | .370207 |
+| Ruby Direct | .362384 | .367138 | .374584 | .352443 |
+| Three Ruby models averaged | .362731 | .367611 | .375213 | .354314 |
+| Half Quartz and half that average | .359977 | .365045 | .371249 | .351344 |
+
+The exploratory blend gained .014329 [.009941, .018935] over Quartz and only .002754 [−.001841, .007038] over the neural average. Substituting only the neural probability of *any* lead gained .008425 over Quartz. Changing only direction gained .003371 with an interval spanning zero. Recognizing whether the next fight resolves fast appears easier than calling who gets ahead.
+
+### Timing and which two players
+
+[Race](development/rubyscore.csv) competes over live pairs in three successive windows through ticks 32, 64 and 128. For the first change in numerical margin, predict the casualty and the opposing gun shooter, plus whether the edge exists at two and eight seconds. A lead may come and go between measurements. Carry the final roster through both deadlines. Include an unnamed source and a single no-change class. Training includes all active gun kills. Independent roster accounting matched 10,255 labels, including five decisive ticks with multiple deaths resolved together. Only unique equalizing kills enter the main comparison.
+
+- The primary comparison failed to favor Race over Direct, which scores all 721 paths together. Three-way Brier was .364232 against .362384, gain −.001848 [−.004199, .000566]. Removing navigation opportunities hurt Race by .013826. Dropping acoustic estimates improved it by .003188, and moving them to teammates also helped. Redistributing both identities uniformly within each living side at fixed timing and outcome probabilities worsened exact-pair Brier from .407619 to .475226.
+- [Projecting both players](development/rubystage.csv) using the previous quarter second, four horizontal steps with wall checks, fixed readiness, aim and smoke reduced exact-pair Brier from .408076 for repeated current lines to .403727, gain .004350 [.000410, .007930]. Reversed motion scored .408234. Assigning projected lines to another live opponent gave .405358, too close to distinguish. Teams and maps favored motion with wide intervals.
+- [Same-side ranking](development/rubyrank.csv) takes the side from the highest probability ordered pair and varies the names. Across all pauses Race got 394 exact pairs versus 228 for nearest, 312 for current visible aim and 325 for projected ready aim. Requiring a full second before the kill left 125 versus 102 for projected aim. Also requiring a full second before any new gunshot left just 12 for each. Separate marginal rankings got 390 overall. Strong results on imminent fights offer little evidence of early warning.
+
+### What the players might know
+
+The [friendly study](development/rubyview.csv) updates each side separately 16 ticks later on 1,961 stable ties. Forecast the friendly player dealing or receiving the next opposing gun damage in five seconds, including no unique contact. Personal sound estimates improved pooled team Brier from .715149 to .710386 [.002947, .006517 gain]. Team and map refits gained .004670 and .005198. Same-role reassignment scored .714748. Adding footsteps to gun reports gained .001231. The benefit largely concerned identity. Requiring a second before further shots erased it. The round-win head slightly worsened.
+
+The anonymous reports approximate nearby demo emissions using facing, distance and friendly masking. They cannot establish hearing. Quiet teammates with fresh reports appeared in the next exchange 91 times versus 28 matched alternatives across 405 pairs. Requiring a second before gunfire left 10 versus 10. Matching on proximity also weakened the comparison. Of 1,248 first contacts, a teammate hit the attacker within two seconds 193 times. Only 51 of those replies started before the victim fell.
+
+### Round value
+
+[Applying the neural estimates](development/rubyprice.csv) to Orchid Chain with training-only residual prices moved strict equalizer win Brier from .217154 to .216832 for timing and both endpoints. The gain interval [−.000455, .001070] spans zero and the extra refit reversed. The [projection update](development/rubycue.csv) at the kill also fell flat. Half a second later among 1,842 still level, changing only projected target vulnerability improved .219442 to .219271 [.000082, .000263 gain] against the original Chain read. The mean absolute shift was just .095 percentage points. This exploratory gain beat reversed motion but could not isolate any benefit from overlapping lines.
+
+An [independent prior](development/rubyvalue.csv) used earlier rounds' net gun damage adjusted for freeze resources. At all active gun kills strict win Brier improved from .129612 to .129275 [.000007, .000706 gain]. Resetting at side switches gave .129051. Controlling for side score and past buys retained a .000493 gain. Individual history added little over team form, and transfer across teams and maps remains uncertain. Keep Chain as the reference.
+
+After Quartz run rubynet16, rubybank16 and rubymove16, then rubyscore16, rubystage16, rubycheck16, rubybench16, rubyrank16, rubyprice16 and rubydeck16. Ruby value, view and cue run independently. Development only. Refits overlap. Series bootstrap intervals condition on fitted models and omit selection. Both reserves stayed closed. Next start the forecast before the equalizing shot, then isolate how much changes when a teammate turns or fires.
