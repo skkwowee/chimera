@@ -2821,3 +2821,15 @@ At 5% the first exact sequence alert covered 1,468 of 1,783 rounds. Of those, 19
 - Nuke R12 tick 108462. CT4 killed T1, T2 and T5 before T4 traded at 1.922. The pick was right but the Ts lost. Review spacing before the second death.
 
 With one second of warning required, the simpler delayed-support model got 70 of 477 first alerts right at 12%, with 407 misses. At a 30% threshold for a C4 drop without prompt pickup, 173 of 368 alerts hit but only 25 hits gave half a second before the drop. Round endings may also prevent a pickup. For player review, stay with known teammate actions and the player's recording. Ask “When your teammate took damage, how soon could you cover them? Who could recover the bomb if the carrier fell?”
+
+## Clinozoisite asks who can fire while the first attacker recovers
+
+Use the local clinozoisite.html for spectator review. Compare projected openings, the active weapon and estimated delay before revealing the next shot. The initiating attacker and first killer can differ. The delay is a demo estimate. A player may switch weapons.
+
+At 5% the exact sequence list called 1,417 of 1,783 rounds and got 201 right, compared with 198 family-only picks at those same clocks. It missed 1,216. Observed frequency was 14.2% against 10.5% predicted. Among hits the median lead was 0.281 seconds to the first casualty and 1.016 to the trade. Just 24 gave half a second before the first casualty. Of 201 returning players, 187 survived the window and their team won 98 rounds. The delayed attacker list got 27 of 399 right. Avoid live calls.
+
+- Dust2 R14 tick 133139. CT5 wounded T1 and next fired after 0.156 seconds. T1 killed CT5 at 0.203 and CT2 traded at 0.281. T3 then killed CT2 at 1.109. The Ts won.
+- Mirage R17 tick 133883. The model expected T1 to kill CT2 and CT4 to trade. CT4 killed T1 first at 0.422. The predicted sequence failed even though it identified the threat.
+- Nuke R11 tick 89038. The Glock carrier's estimated delay was 62 ticks. The forecast of firing within 16 ticks fell from 66% to 2% with timing. The next shot came after 69 ticks.
+
+For player review, show only personal evidence and known friendly actions. Ask “What was in your hands when your teammate took damage? Could you cover immediately, and who else could hold the angle until you were ready?”

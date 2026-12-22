@@ -4287,3 +4287,24 @@ Among 81,205 live player decisions, exact nearby gun timing against 125 ms bins 
 An anonymous shot within 600 units on the injury tick helped predict a quiet helper hitting the attacker (.037428 to .036620). Attacker range alone gave .036628 and excluding that attacker's reports removed the gain. This looks like a proximity signal. For 30,544 eligible teammates, projected movement and contact timing improved delayed first gun damage with survival from .04210 to .04048. Early personal contact counted as a miss. Neither this nor forecasting recovery of dropped C4 produced a clear winner gain.
 
 Run andalusitesound16, then andalusitenet16, andalusiteear16 and andalusitelink16 after Vesuvianite. All 42 GPU configurations repeated with three seeds and matching hashes. All eight summaries matched on repeat. Development only. Both reserves remain closed.
+
+## Clinozoisite checks when each player can fire again
+
+**Weapon family and ammunition account for most of the round improvement.** At the 10,230 injury pauses, projecting the next two seconds of casualties with personal firing histories scored .157497 for round-win Brier. Adding gun category and ammo scored .157006. Adding timers, burst and recoil proxies scored .157023. The full gain over personal history was .000473 (95% series interval .000113 to .000838). On one opportunity per round it was .000570 (.000091 to .001088). It transferred on maps excluding overlapping series (.000582), with uncertainty on held teams (.000302, −.000116 to .000680). The additional mechanics alone did not reliably help round forecasts.
+
+| Injury forecast | Personal firing history | Add weapon and ammo | Add mechanics |
+| --- | ---: | ---: | ---: |
+| Fire in 0.5 seconds, 81,205 live decisions | .067359 | .067042 | .064280 |
+| Deal damage in two seconds | .100489 | .099714 | .098862 |
+| Wounded side's change in player advantage | .550456 | .547436 | .546146 |
+| Both sides' remaining counts | .670455 | .667283 | .665435 |
+
+All rows show Brier, summed across outcomes where applicable. The mechanics gain on dealing damage was .000852 (.000661 to .001053). Rotating mechanics to living teammates scored .099770. The gain over weapon and ammo on firing held in all 61 series. Among 30,544 teammates of the wounded player, firing improved from .046759 to .045208. The isolated hit gain for helpers was uncertain. Projecting movement and changing sight also improved one-second helper contact from .06214 to .06074. Freezing smoke cost .00009, while the separate flash effect remained uncertain.
+
+The Estuary inventory and timer sample matched 8,866 injury ticks by round and time. Its coverage partly depends on the hidden attacker's proximity to helpers. All matched comparisons retain a coverage flag and include missing rows. These are spectator experiments. No shots occurred within half a second in 3,336 live cases with loaded weapons and estimated delays over 32 ticks. Seven fired sooner than the timer implied over the longer horizon. At later pauses we only age the original timer. By +32 ticks, count Brier was worse with those stale mechanics (.573655 versus .572670). Refresh before using that information later.
+
+The separate firing-clock experiment found eight-tick timing better for next-shot prediction than exact timestamps (.066483 versus .066700). Repeating presence and count alone scored .068898 and reversing the clock scored .068036. The recent control also excluded injury-age training, so it cannot isolate recency. Anonymous bursts helped retrospectively assign an earlier shot to a sector (.150757 to .145046 on 12,144 observations). That advantage was uncertain with current bearings. Neither estimated sector nor gun timing establishes what a player heard.
+
+A direct material and site model scored .161423. Adding inventory and activity to both price regressions yielded .162859 direct and .158543 via counts, behind the simpler conversion. Allowing later death risk to depend on which shooter got the first kill only slightly improved surviving trade Brier (.194274 to .194219). The shooter-death gain was uncertain (.000037, −.000007 to .000079). The conditional branch averages over possible shooters before approximating independent subsequent casualties. Round Brier barely moved.
+
+Run clinozoisitearm16 with existing Estuary and Andalusite inputs, then fire, net and branch. All 42 local GPU configurations used three seeds and repeated with matching hashes. Nine summaries reproduced byte for byte. Development only. Series intervals condition on forecasts without adjusting for repeated experiments. Both reserves stayed closed.
