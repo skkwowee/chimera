@@ -3878,3 +3878,19 @@ Only 65 of the 88 correct teammate calls gave at least 250 ms of lead. Use these
 | 50% | 140 | 91 | 49 | 60.5% | 65.0% | 297 ms |
 
 The two review points have different eligibility and timing. At the 40% kill alert, 102 correct calls left at least 250 ms. For player review, rewind to the teammate's own view. Was the weapon ready, was the crossing visible, and how long did it take to reach the angle? Use hidden geometry and forecasts only in spectator analysis.
+
+## Pectolite | Read the window before the shot
+
+**Spectator review.** Pause MOUZ–The MongolZ, Ancient round 7 at tick 46,146. After T5 missed, the model gave T5 a 92% chance of being the first casualty within a second. T5 died 22 ticks later. Compare Falcons–Natus Vincere, Inferno round 18 at tick 172,743. The model put 90% on CT4, yet T3 died first 18 ticks later. On Spirit–Vitality, Mirage round 9 at tick 61,463, T2 drew 86% and nobody died in the next second. These are selected high-confidence examples.
+
+| First named warning in 1,794 eligible rounds | Calls | Correct | False alarms | Mean forecast | Observed | Median lead on hits | Hits with ≥250 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 50% | 1,672 | 1,064 | 608 | 64.8% | 63.6% | 250 ms | 539 |
+| 65% | 1,438 | 1,065 | 373 | 73.8% | 74.1% | 203 ms | 446 |
+| 80% | 633 | 556 | 77 | 83.6% | 87.8% | 141 ms | 139 |
+
+A higher threshold changes the moment and sometimes the named player. At 50%, 329 false calls involved somebody else dying first. Without the weapon features, 540 correct calls left at least 250 ms. Better average prediction did little for early warnings.
+
+**Trade review.** B8–MIBR on Ancient, round 15, tick 116,920. T5 gained an estimated line eight ticks later and traded at +24. The team lost the round. At the 15% threshold this line forecast hit 111 of 346 calls across 1,245 eligible rounds, with 235 misses and 375 ms median lead. Separately, a 30% alert for help arriving before either duelist died hit 84 of 197 calls. In the other 113, the victim died first 53 times, the attacker died first 30 times and 30 remained unresolved.
+
+**Player review.** Rewind to your own view before the miss. Was your weapon still recovering when you crossed? What could you see or hear then? Could a teammate cover the crossing before your next shot? Check the replay before drawing conclusions. Demo events cannot establish what you noticed, and the model cannot tell whether waiting would have won the round.

@@ -5966,3 +5966,37 @@ Forecast the first opposing gun kill within a second and a teammate killing that
 - Across 2,888 ongoing contacts, matching friendly bearings improved quarter-second same-rival coverage Brier .07131 to .06583, mainly from retaining existing coverage. Survival and win gains were unclear.
 
 Strict training excludes both teams, event and map. Intervals resample series with fixed forecasts and omit selection uncertainty. Use CH16_RESULTS with Bustamite rays, net and field outputs. Run wollastonitenet16 before score and weight. Run trade before control, then answer, post, audit and test. Cue, value and view use earlier development inputs.
+
+## Pectolite | Who has time to fire?
+
+At 74,295 development misses, use the same two seeds and width for every ten-player casualty chain. Inputs cover 25 opposing pairs. Project the two most recent eligible poses to the miss and 4, 8, 16, 32 and 64 ticks later. Reject paths blocked at head or torso height, hold smoke and stance fixed and estimate lines in both directions. These are possible openings. Moving players can stop, turn or change direction.
+
+### Predicting the first casualty within one second
+
+The summed Brier score covers ten possible first victims plus no death. Smaller is better. Every row uses the same casualty and gun damage targets. The last four rows add features from a separate scan of 83 development demos at the last pose. Slot health and ammunition must match the stored pose.
+
+| Features | Strict | Team refit | Map refit |
+|---|---:|---:|---:|
+| Two horizons from last pose | .392884 | .391739 | .392352 |
+| Six from miss | .391805 | .390774 | .391419 |
+| Six with translated aim, heading frozen | .392957 | .392049 | .393050 |
+| Six with active gun family | .390699 | .389561 | .390409 |
+| Also loaded and outside reload | .390494 | — | — |
+| Also attack and deployment timers | .389664 | .388568 | .389444 |
+| Same equipment features rotated among living teammates | .393170 | — | — |
+
+Moving two horizons to the correct pose age alone scored .393136. The six-horizon gain over the old two was .001079 across 43 of 61 series, interval [.000572, .001556]. These intervals resample series with fixed development predictions. They omit model selection and retraining uncertainty.
+
+**Who holds the weapon matters.** Adding family, loaded status and readiness improved first-victim Brier by .002141 [.001441, .002824]. Timers alone beyond loaded status helped in 49 of 61 series, gain .000830 [.000613, .001062]. The readiness feature decays exponentially with the larger remaining primary or deployment delay, using a ten-tick scale. It is a proxy at the last pose. The full equipment gain was .001931 [.000011, .003973] on the first reading per round and .001387 [.000615, .002161] after recent kills.
+
+**How precisely must we time the opening?** With equipment fixed, the two original horizons scored .390697. Shuffling the five future projections within each reading scored .390115, worse than ordered by .000450 [.000172, .000722]. Repeating the fraction open over those five times scored .389863, only .000198 behind [−.000014, .000417]. Neither timing control clearly lost on map refits. Persistence may explain much of the signal.
+
+**What reaches round win?** Equipment improved one-second casualty margin Brier from .405597 to .403982 [.001014, .002196 gain]. Pricing that margin and averaging with the direct forecast left round Brier effectively flat at .144213 versus .144215. A separate pectolitecost test added the living teams' active weapon differences to the win model. Unblended Brier worsened from .144514 to .145940. Adding the expected loadout lost with casualties as a common logit adjustment scored .146074. This approximation ignores dependence between weapon loss and casualty margin. Active weapons also omit stowed guns. Keep the simpler price.
+
+### Three narrower tests
+
+* After 6,936 post-kill misses, six projections and updated bearings improved the forecast of incoming gun damage source or no hit from .16898 to .16695, gain [.00027, .00379]. Team and first-clock intervals included zero. Among 275 newly projected openings, loss fell from .40043 to .35847. That subset is defined by the model inputs.
+* At 2,370 wounds, 275 of 6,746 teammates acquired an estimated line to the selected rival within the next 750 ms. Projected openings improved Brier from .03433 to .03324 [.00034, .00183 gain]. Footstep and gunfire bearings added no clear value over cue counts. Acquiring a line need not produce a trade.
+* Across 3,540 distinct duel clocks, allied damage arrived before either duelist died in 406 cases, including lethal help under the tie rule. The victim still died within the second in 69. Modeling competing events in four time bins by helper scored .08566 against .08818 for pooled direct prediction [.00013, .00479 gain]. Reversing time scored .09261. The advantage over individual direct prediction (.08704) was uncertain. Win Brier was .16374 versus .16433 direct, also inconclusive.
+
+Run pectoliterays, pectolitenet and pectolitescore after Bustamite and Wollastonite. Then run pectolitekit, pectolitegun, pectoliteprice, pectoliteaudit, pectoliteorder and pectoliteclock. The separate cue, view and value scripts cover the three narrower tests. Keep all per-reading caches local. Validation and independent confirmation remain closed.
