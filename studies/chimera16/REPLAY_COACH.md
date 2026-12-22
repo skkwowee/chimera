@@ -2934,3 +2934,13 @@ Lead runs to the first new death for team calls and the named death otherwise. T
 * MOUZ–Falcons, Mirage R1 tick 7026. T5 stepped 17 ticks earlier. CT4 and CT2 hit T5 at +89 and +108. T5 hit CT2 at +126 and died at +127. T4 killed CT2 at +277, outside the two-second trade window. A shared cue estimate cannot establish either CT heard the step.
 
 **Player review.** Check your own ammunition and sightline when a teammate fires. Replay the next second from your recording, noting when you could shoot and whether you could still cover the same angle. A delayed reply can matter even if it misses the scoring window. These observations cannot establish that an earlier shot would have won.
+
+## Hiddenite | Reassess after the first burst
+
+**Spectator review.** In hiddenite.html, call a fatal first opposing gun hit between two and five seconds after impact. Earlier deaths and no later hit are misses. At 8%, the first alert fired in 1,238 of 1,798 rounds. Only 99 hit, 8.0% observed versus 11.2% predicted. Of 1,139 misses, 412 died too early. Median time to a correct hit was 3.08 seconds, but only 41 gave a full second before personal gunfire or damage.
+
+* Anubis R14 tick 121531. CT1 killed T3 after 1.656 seconds, then died on the first later hit at 4.172 seconds. Inferno R6 tick 56692 illustrates a miss. CT3 killed T2 but died to T5 at .766 seconds.
+* MOUZ–FaZe, Nuke R16 tick 135791. CT1 advanced with utility while CT4 had a loaded gun. Both had possible access to T1's step. CT4 fired on T2 at +53 ticks, killed T2 at +91 and died at +137. CT1 never fired in the window.
+* Spirit–Vitality, Mirage R12 tick 93773. Slot 10 held an AWP at the initial kill and killed slot 4 on first contact 91 ticks after the forecast. Of 286 first 10% alerts for a fatal return hit, 59 hit and ten gave a second before personal fire or damage.
+
+**Player review.** Check your HP after the first exchange. While replaying your own view, mark when your gun was available and when a teammate could cover you. Use the recording to verify audible cues. Demo proximity cannot establish perception or why someone chose an angle.

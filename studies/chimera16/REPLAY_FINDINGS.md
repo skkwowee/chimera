@@ -4483,3 +4483,21 @@ The three-way exchange gain persisted on the other splits and at twice the updat
 * Across 69,345 players at 14,577 quiet preplant pauses, considering a second threat reduced Brier for a death by five seconds with a full second before gunfire or opposing damage from .031258 to .031209 [.000013, .000088 gain]. First damage remained uncertain. Shared estimated footstep reports added no clear gain over crossfire geometry. Round Brier worsened from .204807 to .205191.
 
 Development only. Both reserves closed. Intervals resample fixed predictions by series and omit training and search uncertainty. Run prehnitenet and prehnitebase before prehnitescore, prehniteburst, prehnitecalls and prehnitedeck, using suffix 16.py. Companion studies use prehnitevalue, prehnitecue and prehniteview. The shared fold gather reduced peak allocated training memory from 18,631 MiB in the first two variants to 1,304 MiB across the full run. All four Dioptase reconstructions matched their archived arrays exactly. Both runs of all 16 three-seed outputs matched byte for byte.
+
+## Hiddenite | Who gets hit and lives to take another fight?
+
+After a firearm injury, weight each living opponent by estimated chance of dealing further gun damage. For each of the ten slots, estimate injury given survival and the fraction of remaining HP lost. Fit separate rates depending on whether the weighted opponent dies. Integrate over all 1,024 predicted casualty sets at inference. Compare to equal rates across opponent outcomes, retaining the same opponent features.
+
+On 13,875 development impacts, summed Brier for further injury with survival split by fewer, equal or more losses on the injured side was .074899 for both methods. The primary contrast was inconclusive [−.000057, .000056]. The opponent features mattered more than conditioning on casualties. Brier for injury and survival regardless of team outcome fell from Prehnite's .069763 to .068316, gain .001446 [.001247, .001647] across 55 of 61 series. Team, map and player exclusion gains were .001387, .001479 and .001459. Rotating threat weights among living opponents gave .069055, lagging gun and health gave .068490, freezing added motion gave .068317 and dropping estimated sound gave .068276.
+
+With actual later losses known retrospectively, adding survivors' actual HP loss improved round Brier by .000891 [.000266, .001487]. Using predicted loss by exchange with a half log odds adjustment moved .149261 to .149258, gain .000003 [−.000060, .000065]. Keep Dioptase for round forecasts.
+
+### Which survivors are vulnerable?
+
+A separate Prehnite extension predicted survival at 1–30 HP. Brier fell from .029749 holding HP fixed to .028404, improving 59 of 61 series. A pooled transition rate given injury scored .028595. Of 11,706 first opposing gun hits in ticks 129–320, 3,385 coincided with opposing gun deaths. Several bullets can share the tick. Scoring all living players at impact, modeling survival, low health, later hit and fatal conversion gave .031054 versus .031076 direct [−.000034, .000079 gain]. Swapping forecasts among teammates scored .031823.
+
+Reassess at two seconds among 8,617 newly wounded survivors in continuing rounds. Observing remaining HP reduced later fatal-first-hit Brier from .104210 to .096540 and a 30 HP threshold model reached .093307. The round gain remained uncertain. This later assessment has access to information unavailable at impact.
+
+Following an ally death, given the pair and first hit direction, fitting weapon damage distributions reduced immediate fatality Brier from .15152 to .13260 on 1,157 exchanges. The added feature alone had uncertain benefit over all 21,765 pauses. On 17,171 quiet preplant pairs, assigning readiness to the correct teammate helped identify who fired first when only one had a ready gun. First damaging contact remained unresolved.
+
+Development only. Both reserves closed. Intervals resample fixed predictions by series. Run hiddenitenet, hiddenitescore, hiddeniteprice, hiddenitenext, hiddenitelate, hiddenitecalls and hiddenitedeck with suffix 16.py. Companion scripts use hiddenitevalue, hiddeniteview and hiddenitecue. Prehnite wound comparisons allow 2e−7 float differences. The low-health score uses normalized casualty mass for already low players to avoid TF32 rounding.
