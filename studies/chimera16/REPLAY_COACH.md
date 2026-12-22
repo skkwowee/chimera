@@ -2261,3 +2261,14 @@ The [lists](development/xyliadeck.csv) overlap. New line covers 999 of 1,798 rou
 - Spirit–Vitality, Mirage round 7 at 66.12 s. CT4 receives an 88% new-line forecast. No new line registers within two seconds, yet CT4 kills T5 after .73 s. A forecast miss can flag a limitation of the visibility label.
 
 For a player review use only friendly evidence. In the [step study](development/xyliaview.csv), team movement and individual reports helped predict who gives or takes the next hit. Inferred sound regions alone added little. With map routes and possible openings, the 12% list got 96 of 631 calls right, with 535 misses and 2.45 s median warning. Use it to ask who had support when a cue occurred. Leave enemy positions out of the player prompt. The demo cannot confirm awareness or communication.
+
+## Yarrowbay · replay the exchange before explaining it
+
+Open the local spectator page at `outputs/chimera16/dueldesk_local/yarrowbay.html`. Pause on any of four frames. Compare the two highlighted players, then reveal and scrub 33 samples at 62.5 ms spacing. A ring is a forecast. Only Named and Late line require that exact opponent. Plant and end unplanted cover 15 seconds. Win refers to the team that took the opening damage on this card.
+
+[Replay calls](development/yarrowbaydeck.csv) cover 1,798 eligible rounds. New line at 55% got 831 of 1,190 calls right, 359 false, with .50 s median lead. Damage at 20% got 305 of 1,147, 842 false, 26.2% predicted versus 26.6% observed, .73 s median lead and 103 hits at least one second ahead. Secure got 289 of 1,056, 767 false, 1.13 s median lead. These are prompts for reviewing misses as well as hits.
+
+- Falcons–FURIA, Mirage round 18 at 15.50 s. T4 and CT2 enter estimated mutual sight at +1.75 s. T4 fires at +1.86. CT2 hits first at +2.05 and kills T4 at +2.14. Firing first tells only part of this exchange.
+- MOUZ–Spirit, Dust2 round 22 at 52.25 s. CT5 kills T3 at +2.02 and survives the window. T wins the round. Look at the other players and objective pressure before crediting the kill with round control.
+
+For a player discussion use friendly evidence only. Ask which teammate was able to follow the turn and who still covered the original approach. In the [anonymous step study](development/yarrowbayview.csv), estimated routes improved one-second fire Brier .022261 to .022127 over 24,085 player observations. Among 2,659 fresh potential listeners, estimated bearing improved turn score .201333 to .198524 and direction matched 405 of 631 turns versus 368 with movement controls. At a 20% firing threshold only 25 of 88 calls matched, 63 false, with .33 s median lead. Demos cannot establish that anyone heard a cue, acted because of it or would have won by choosing differently.
