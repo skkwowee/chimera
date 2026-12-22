@@ -5510,3 +5510,33 @@ A shooter's first target omits later kills and multi-kills. Mixing those kill es
 - Across 1,112 responder readings at +48 ticks after an ally death, refreshing friendly information improved next-half-second screen contact .06429 to .06032. The earlier forecast is scored on the same later-selected population. The separately eligible +40 checkpoint gained .00532 [.00200, .00938]. Trade prediction worsened. Test deceleration and covering fire during weapon delays next.
 
 Development only. Repeated pauses and exploratory comparisons limit inference. Keep confirmation closed. Reuse the Riebeckite banks, kit, ready, base, price and time outputs in BRAUNITE_CACHE. Run arfvedsonitechain16 and arfvedsonitelogit16 sequentially on CUDA, then score, link, fuse and deck under the same prefix. Cue, value and view are separate studies.
+
+## Aegirine · Which teammate reaches the threat first?
+
+**The clearest gain for the round model came one step before the win prediction.** Among 7,891 development pauses at +250 ms, the 960-update Plain model improved the distribution of the next gun-death balance in 52 of 61 series. The round result remains uncertain.
+
+| Outcome | Riebeckite Kit | Plain 480 | Plain 960 | Gain over Kit, 95% series interval |
+| --- | ---: | ---: | ---: | --- |
+| Ten players' injury and finisher outcomes | .748075 | .740946 | .738984 | .009091 [.006735, .011428] |
+| Original killer traded | .059822 | .058477 | .057877 | .001946 [.001310, .002622] |
+| Exact finisher survives reply | .197383 | .195370 | .194690 | .002693 [.001587, .003795] |
+| Gun-death balance | .280059 | .276273 | .274514 | .005545 [.003846, .007279] |
+| Original killer's team wins | .136200 | .136102 | .136040 | .000160 [−.000038, .000367] |
+
+The first 1,777 round readings also improved on the player outcomes by .009285. Team and map refit gains were .010004 and .010218. First-per-round win Brier .185233 to .184881, uncertain. Plain changes width, batch size and optimization from Kit. Holding those fixed, doubling updates from 480 to 960 improved balance .001759 [.000838, .002681]. Map-only win Brier got slightly worse with doubling. Retain the earlier comparison for future scale tests.
+
+### Timing and assistance
+
+Race assigns first damage to ticks 1–4, 5–8, 9–16, 17–32 or later, ending at the original kill plus 96 ticks or round end. It learns how strongly to discount a shooter whose weapon timer runs beyond each threshold. At 480 steps this helped source and timing error .467951 to .465563 versus removing the discount. Plain still did better on the terminal outcomes.
+
+For each player pick one opponent from current angles, open probes, flash timers and readiness. Who takes damage first, and from whom? Predicting each victim's time and source separately then combining those forecasts gave helper error .260701 versus .262849 for explicit pair logits, gain .002148 [.000239, .004014]. Pair beat a simpler direct fit at .264012. Swapping projected movement scored .269492, borrowing teammate activity .265787 and dropping estimated cues .262704. These scores sum errors across slots per pause. The product assumes independent timing and splits equal bins evenly. Observations split equal ticks.
+
+Appending explicit same-target readiness summaries worsened player error .748460 to .749785. Just 31 of 235 exposed, weapon-delayed or unavailable player readings had a second ready teammate facing the selected threat through an open probe. These yielded 17 helper hits by fractional credit. This selection cannot establish the effect of cover.
+
+### Separate development cohorts
+
+- On 3,807 wounded-player readings, predicting a teammate hitting the original attacker within a second improved .06716 to .05285, gain .01431 [.00996, .01876]. Earlier poses scored .06199, wrong attacker .06775 and sightlines alone .05606. Team and map refits reached .05120 and .05115. Survival and round improvements were inconclusive.
+- On 1,148 trios, naming the first outside shooter and timing scored .31816. Uniform timing cost .04180 and swapped histories cost .07700. Group incidence with the same individual allocation tied.
+- Retaining +40 gunfire and projected coverage at +48 improved same-opponent sight .06032 to .05811. The same idea hurt at +40. Deceleration alone did not explain the earlier peak.
+
+Strict excludes both teams, event and map. Intervals resample series with predictions fixed. Overlapping clocks and development selection limit inference. No confirmation data. Reuse the Riebeckite cache. Run aegirinecover16, race, order and scale sequentially on CUDA, then score, price, help, gain and deck under the same prefix. Cue, value and view run separately.

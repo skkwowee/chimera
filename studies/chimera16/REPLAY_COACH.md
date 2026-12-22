@@ -3628,3 +3628,19 @@ The shot calls mostly catch exchanges already in progress. Safe was underconfide
 - NAVI against Spirit, Ancient R41, tick 328253. CT5 fired, hit and traded T2 after 31 ms and survived the reply. T still won the round.
 
 For player review, use only their own recording and public information. Pause on the weapon change or last shot. Check how long the next shot took, whether a teammate could cover the gap and what happened after the exchange. The spectator model uses hidden state. A demo sound report cannot establish hearing, and these comparisons do not establish which choice would have won.
+
+## Aegirine · Watch the second angle
+
+Open dueldesk_local/aegirine.html in BRAUNITE_CACHE. The spectator cards name a player and an opposing threat. Helper asks which teammate damages that threat before the player takes gun damage. The threat need never shoot. Exposed adds an estimated clear, unflashed line within 45 degrees and weapon readiness within eight ticks. First call per list per round in 1,777 eligible development rounds. Lists overlap.
+
+| List | Cut | Calls | Hits | Misses | Mean estimate | Observed | Median lead on hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Helper | 55% | 550 | 413 | 137 | 72.6% | 75.1% | 172 ms |
+| Exposed | 18% | 207 | 75 | 132 | 40.2% | 36.2% | 156 ms |
+| Player hits threat first | 45% | 747 | 471 | 276 | 61.8% | 63.1% | 141 ms |
+| Player takes damage first | 65% | 541 | 447 | 94 | 77.4% | 82.6% | 156 ms |
+
+- Spirit against Vitality, Mirage R19 tick 149391. T4 hit CT4 four ticks after the pause. T1 took no gun damage during the window. CT still won.
+- MOUZ against Spirit, Mirage R17 tick 158118. An 82% exposed call missed. CT2 took no gun damage and a different CT hit T5 after 938 ms.
+
+Only 159 successful Helper calls gave at least 250 ms of lead. Use these for offline review. From a player's recording check the weapon timer, when a teammate had an angle and whether the two could act together. Spectator probes cannot establish what players saw, heard or intended.
