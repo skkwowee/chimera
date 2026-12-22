@@ -2648,3 +2648,14 @@ Open local dueldesk_local/ilmenite.html. Review the first shot separately from t
 At 10%, fresh calls covered 999 of 2,976 round sides. There were 137 hits and 862 misses, 13.7% observed versus 14.9% predicted. Hits gave .828 s median warning to the helper's next shot. Only 45 gave a full second. Nested calibration kept 137 hits in 981 calls. At 30%, unrestricted replies hit 296/679 with only .109 s median warning. In the earlier opening study the geometry model named 55/348 correctly with 1.95 s median warning and 293 misses. Keep these prompts in replay review.
 
 Spectator reveal only. Ancient R18 tick 143917, MongolZ versus NaVi. After CT1 wounded T3, CT2 killed likely helper T1 and then T3. The double-loss forecast rose from 38% to 50% with pressure information. Vertigo R7 tick 58324, MOUZ versus G2, shows a counterexample. Despite pressure on T4, T4 traded CT5 one tick after T1 fell. Never put these hidden threats in player advice.
+
+## Jasper · When the next loss comes from another fight
+
+Open local dueldesk_local/jasper.html for spectator review only. Pause a quarter second after a wound. Compare the chance of losing the original pair with the chance that another player falls first. An exchange means each side lost someone in the window. Watch the kill order before calling it a trade.
+
+- Ancient R16 tick 126137. CT1 was wounded. CT5 drew a 54.5% call to fall first with an opposing loss in the window. CT5 fell at +.250 s, T4 at +.625, CT3 at +1.172 and CT1 at +1.969. CT lost.
+- Mirage R20 tick 180478. T1 had 28 HP and a 96% forecast to fall first. CT1 fell at +.438 s instead. T won.
+
+At 65%, Linked issued 1,572 first-casualty calls across 2,976 round sides. It got 1,234 correct with 338 misses, 78.5% observed versus 79.9% predicted. Median warning on hits was only .109 s and 25 gave a full second. Outside the original pair, the 15% list hit 206/643 with .242 s median warning. Use these for replay selection.
+
+For player discussion, check whether a helper has cover before counting on a follow-up. Absence of a visible contact gives little reassurance. At 40% estimated pressure the friendly sector model matched the spectator criterion 97/199 times. No helper without potential screen contact triggered even at 20%. A separate opening study found 213 fresh helpers firing within a second across 886 clean exchanges. Only 72 damaged the same opponent and 31 did so before the original participant died. Early alerts named 17/485 helpers, with 1.91 s median lead on hits. Keep opposing views and identities out of player prompts.
