@@ -3587,3 +3587,44 @@ The [round analysis](development/topazprice.csv) adds training-only residual pri
 [Quiet friendly views](development/topazview.csv) excluded three of 8,371 observations with discontinuous friendly tracks. Motion and shared lines improved next teammate discharge Brier by .000502 [.000097, .000901] over distance. For two teammates exchanging damage with the same opponent, the gain was unresolved. Anonymous steps offered no reliable improvement. Proximity, prior engagement and simulated sight cannot establish what a player noticed.
 
 After Sapphire, run topaznet16 and topazfull16 sequentially, then topazcheck16, topazscore16, topazstage16, topazrefresh16, topazprice16 and topazdeck16. View, value and cue run independently. All results are development only. Refits overlap. Series bootstrap intervals hold predictions fixed and omit selection effects. Both reserves stayed closed. Next compare fresh and older observations within one model at fixed deadlines and isolate which teammates' updates change predictions before the first return shot.
+
+## Unakite · What changed at the tie?
+
+**Most of the update is about whether a fight will resolve soon.** There is a smaller, measurable improvement in predicting which way it goes. It is concentrated in fights that are already active. Keep the current round model.
+
+At an observed equalizer within five seconds of a one-player lead, forecast the next change in numbers by two seconds. Name both players for a single opposing gun kill. The other class covers everything else. Both models know the current survivors, clock, plant and who equalized. Prior keeps earlier player measurements, median age 86 ticks. Fresh reproduces Ruby Motion exactly. Refit the same architecture from scratch per condition on all active development clocks. Inputs change only at the matched ties. The independent forward scan agreed on eligibility, pairs and folds.
+
+### Who matters at this clock?
+
+Across [1,085 matched equalizers](development/unakitescore.csv) in 745 rounds, strict summed Brier for the 51 classes improved from .548740 to .424355, gain .124385 [.100661, .148539], positive in 53 of 61 series. Gains were .129471, .121864 and .130843 in the team, map and extra refits. The benefit was much larger after a gap of at least a second (.170804) than on faster equalizers (.050026). Among the 419 named breaks, first choices improved from 157 to 220 correct.
+
+| Measurements refreshed | Pair Brier |
+|---|---:|
+| Earlier measurements throughout | .548740 |
+| Recorded actions, damage and anonymous sound estimates | .542139 |
+| Pose history, health and gear | .523985 |
+| Equalizer alone | .500035 |
+| Equalizer’s teammates alone | .520133 |
+| Former leaders alone | .451697 |
+| Current and recent geometry, routes and projected lanes | .440926 |
+| Full update | .424355 |
+
+A role includes its outgoing directed measurements. Those contain information about other people too. Mixed snapshots isolate features and can be physically inconsistent. Replacing new directional sound reports with earlier ones (.423251) or another living teammate’s (.423343) made little difference. For the former leaders trading out the equalizer, binary Brier improved from .123244 to .093506. For retaking the lead first and being ahead at both two and eight seconds or round end it improved from .142443 to .118898.
+
+The [geometry refits](development/unakitestage.csv) distinguish finding a fight from predicting the winner. Refreshing distance alone scored .544891. Adding walls, smoke and estimated visibility gave .511703. Updating just aim angles gave .515900. Current and recent geometry together scored .479992. Adding routes and projected motion then gained .039066 [.026601, .051995], positive across all refits. With Fresh probabilities for each unordered matchup held fixed, that last gain shrank to .000505 [−.001714, .002696]. At fixed matchup probabilities the aim update beat the visibility and distance update by .006819 [.003148, .010775]. Aim includes angles behind walls in this spectator analysis. Only the full geometry comparison had transfer refits.
+
+### Picking a fight and calling its direction
+
+[Swap one probability at a time](development/unakitefight.csv) while keeping all matches and the null. Starting from Prior, updating just the chance of a named break gained .081446. Updating only the matchup given a break gained .020251. Updating only the winner of each matchup gained .003933. These effects interact. Using Fresh for everything except direction, updating direction last gained .010074 [.003022, .017719]. The map interval crossed zero.
+
+Among true named breaks, binary direction improved .210642 to .192464. The gain was .024684 for the 342 pairs with a recent discharge or opposing gun damage involving either player. It was −.010718 [−.040567, .016671] for the other 77. With estimated direct sight in at least one direction, the gain was .046968 across 132 fights. For 36 cases with at least one second before either player's next shot, damage involvement or the break, the gain was −.020463 [−.065936, .026282]. These are retrospective slices. Never use true future opponents to select a warning.
+
+The [injury study](development/unakitecue.csv) kept the original three-second deadline from impact on 879 equalizers. With health, gear, recent actions and timing held fixed, refreshing both teams’ poses and projected lanes improved recovery pair Brier from .408880 to .387146, gain .021734 [.009325, .034195]. Updating movement and positions alone scored .391848, facing alone .408181. Updating just the former leaders scored .395981. Fresh geometry without projections scored .400420. Recorded shots cannot establish what a teammate heard.
+
+### Round value and friendly review
+
+- [Win probability](development/unakiteprice.csv) used the same training-only prices for when the lead changed and whether it survived. On matched ties Fresh improved .219883 to .218188 over Prior. Against Orchid Chain at .218591 the gain was only .000403 [−.000733, .001537]. The extra development sample favored Chain. Across all 10,255 active kills Chain scored .129612 versus .129485 with the fresh adjustment, gain .000127 [−.000115, .000354].
+- [Movement toward the bomb](development/unakitevalue.csv) tests whether the nearest survivor is at least 225 units farther from the original C4 point two seconds later. Across 18,029 team observations, direct Brier was .123625. Integrating over possible survivors gave .114370, close to a trained individual danger control at .114448. Extrapolating each player's own 3D movement improved this to .112104, gain .002266 [.001587, .002929] over the radial model. Postplant improved .075987 to .073628. The original point stays fixed even when the carrier moves. Wipes, early endings and three missing poses count as negatives.
+- [Friendly updates](development/unakiteview.csv) use 2,866 team perspectives one second after a tie that held. Forecast a whole second free of gunfire and opposing gun damage, then the first friendly participant in opposing gun damage by five seconds. New anonymous step and gun reports improved joint Brier by .003360 [.001508, .005361] over refreshed body and sight. At fixed team event probability the naming gain was .000416 [−.000266, .001131]. The strongest evidence concerns whether action is imminent. These reports are estimates from the demo.
+
+After Ruby Motion, run unakitenet16 and unakitepart16 sequentially. Then run unakitecheck16, unakitescore16, unakitefight16, unakitestage16, unakiteprice16 and unakitedeck16. Cue, view and value run independently. All analyses are development only. The refits overlap and the 95% series intervals hold predictions fixed. They omit selection uncertainty. Both reserves stayed closed. Next move the decision earlier and score a clean lead directly, with a separate target for the fight and for its winner.
