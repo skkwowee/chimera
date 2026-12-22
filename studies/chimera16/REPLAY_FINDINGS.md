@@ -4543,3 +4543,7 @@ On 1,908 quiet five-on-five flashes from 1,109 rounds, pause half a second after
 - In a separate 14,865 quiet teammate pairs, adding estimated sound direction relative to gaze improved three-way first-fire Brier from .30597 to .29314, gain .01283 [.01080, .01501]. Adding hidden enemy geometry explained much of that signal. No independent turning benefit was clear.
 
 Run tanzanitebank, net, score, rays, pair, edge, win, calls and deck with suffix 16.py. Cue and view are independent. Thirty three-seed GPU configurations reproduced byte for byte. Both reserves remain closed.
+
+### Tanzanite follow-up | Inventory and objectives
+
+On 1,623 first eligible wounded-player decisions per round, two seconds after the original injury, adding objective status, inventory and weapon readiness improved strict win Brier from .167626 to .166290. The paired series gain .001337 [−.000694, .003268] remains uncertain. Team, map and player exclusions had positive point estimates. Across 8,617 reads Brier went from .147065 to .145539. The first read scored .165850 with objective and inventory alone. Starting inventories for those same survivors scored .165686. No clear advantage from the live weapon terms. The training and scoring runs of tanzanitevalue16.py agreed byte for byte with the replay inventory cache retained locally.

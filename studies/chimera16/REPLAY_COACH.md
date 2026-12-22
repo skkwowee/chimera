@@ -2972,3 +2972,5 @@ In the spectator deck tanzanite.html pause FaZe–NAVI Nuke round 16 tick 134175
 A 20% cutoff identified the pair on 64/151 first calls with 87 misses across 1,109 eligible rounds. Forecast 41.9%, observed 42.4%. Median successful lead to damage was .45 seconds. Just one gave a full second before any gunfire. Requiring the shooter to beat enemy damage and survive gave 37/161 correct at 10%, 23.3% expected and 23.0% observed.
 
 For player review hide all unseen opponents. Use the player's own recording to check what was audible, when vision recovered and when they could safely shift aim. Demo markers and apparent alignment cannot establish perception or intent.
+
+For an objective check use FURIA–Falcons Mirage round 22 tick 179478. Adding bomb, zone and kit context moved the wounded side’s forecast from 45.8% to 71.0%. All inventory and weapon terms gave 73.3%. They won. Confirm the bomb information actually available to each player before discussing the decision. These model comparisons use spectator information.
