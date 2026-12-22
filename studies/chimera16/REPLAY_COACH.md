@@ -3099,3 +3099,22 @@ Only 73 of 254 high-confidence hits gave a full second. In 311 of 439 delayed al
 - FURIA–Vitality Inferno R4 tick 28766. In the separate approach study the model gave 89.5% to contact and failed planting. T1 traded CT4 within 0.22 seconds of T4's death, recovered the bomb and planted at +11.17 seconds.
 
 Player debrief should use only the player's perspective. Pause before committing, check where the nearest teammate can cover the crossing, and identify who could recover the bomb. Keep hidden positions and model odds in spectator review.
+
+## Sinhalite | A return kill and a recovery can be different jobs
+
+Open dueldesk_local/sinhalite.html for spectator review. First crossing per round per question. The pickup list covers 667 rounds with a carrier drop still open at the pause. The remaining lists cover 1,777 rounds with at least one opportunity to respond. Timings on hits start half a second after the original kill.
+
+| Call | Coverage | Mean probability | Hits | Misses | Median lead |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Named pickup within 5 s ≥30% | 21.3% | 43.3% | 64/142 | 78 | 1.89 s |
+| Return kill within 1.5 s ≥18% | 42.4% | 32.8% | 292/754 | 462 | 0.44 s |
+| Clean damage ≥30% | 24.0% | 40.0% | 193/426 | 233 | 0.22 s |
+| Hit the shooter ≥55% | 26.1% | 67.2% | 321/463 | 142 | 0.23 s |
+
+The pickup forecast gave at least a second of warning on 52 hits. Only 34 return kills met that standard. Treat fast responses as replay explanations.
+
+- Vitality–NAVI Inferno R4 tick 41798. CT2 killed T3. T4 traded at +0.16 s, retrieved at +1.47 s and planted at +6.77 s. At the later pause in the deck the trade had already happened.
+- NAVI–Spirit Dust2 R14 tick 125882. T3 retrieved at +0.09 s and T5 traded at +1.31 s. The two-second update gave T3 52.2% to plant. No plant followed.
+- PARIVISION–Vitality Inferno R7 at 75 seconds. CT5 rotated but CT1 took damage 3.70 seconds later and died without a recorded reply.
+
+For player review, use the player's own camera, public objective information and actual team calls. Check who can retrieve while a teammate covers and whether the covering player can still see the crossing. Keep the model's hidden positions and threats in spectator review.
