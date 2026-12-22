@@ -3274,3 +3274,26 @@ A quiet second excludes shots, opposing HP damage and deaths before tick 64. Hol
 - Spirit–MOUZ Mirage R32 tick 291630. In a separate AWP study sh1ro was moving and unscoped, took 27 HP from Brollan at +41 ticks and killed him five ticks later. The model gave the kill 47.5% and that reversal 6.4%.
 
 For personal review, start with your own movement, available weapon, last shot and cover. Check whether a teammate could support a second peek from a safe angle. Confirm communications before crediting a sound. In 11,352 helper observations after nonfatal hits, recent fire and weapon details helped forecast another shot within a quarter second. Evidence for hitting back cleanly and surviving was weak. Only 35 of 666 quiet alerts produced clean replies with a second of warning. Keep hidden positions and opposing inventory in spectator review. Neither the demo nor the forecast establishes what a player perceived or which choice would have won.
+
+## Perovskite — the starter can lose the duel
+
+Open `outputs/chimera16/dueldesk_local/perovskite.html` for spectator review. Compare each player's last shot, current weapon and forecast before revealing the first shot, damage, kill, return and round result. Each list takes its first qualifying pause in a round after at least a quarter second without a shot. Lists overlap across 1,285 eligible rounds. Thresholds are exploratory. Median lead runs to the shot on correct calls.
+
+| Call | Hits / calls | Misses | Forecast / observed | Median lead |
+| --- | ---: | ---: | ---: | ---: |
+| Names starter ≥40% | 210 / 422 | 212 | 51.7 / 49.8% | .34 s |
+| Quiet second then starter ≥20% | 54 / 248 | 194 | 25.0 / 21.8% | 2.04 s |
+| Quiet second then starter kills ≥10% | 32 / 263 | 231 | 13.9 / 12.2% | 1.77 s |
+| Starter is first victim ≥10% | 38 / 313 | 275 | 14.0 / 12.1% | .37 s |
+| Starter kills and holds ≥20% | 77 / 278 | 201 | 26.8 / 27.7% | .42 s |
+| Starter kills and gets traded ≥2.5% | 10 / 261 | 251 | 4.0 / 3.8% | .37 s |
+
+Of the 54 correctly named quiet starters, 31 took the first kill, seven died first and 40 won the round. In separate three-second replay windows a quiet teammate who resumed shooting first also landed first damage in 412/956 cases, compared with 186/1,026 for the previous shooter. Roles and opportunities differ. Projected openings improved named first-damage Brier from .196451 to .195647 even at fixed event probability.
+
+- MOUZ–Vitality Dust2 R19 tick 147068. CT3 had a 46.5% quiet-start forecast. CT3 fired and hit T3 at +3.38 s and killed T3 at +3.78 s. CT won.
+- The same matchup R7 tick 56199. T3 had an 88.5% chance of starting. CT3 actually fired at +.30 s and hit T3 at +.47 s. T3 recovered, killed CT3 at +.61 s and took a second kill at +4.75 s.
+- Vitality–Falcons Anubis R17 tick 155187. After 98 ticks since mezii's last shot, apEX dealt first damage 112 ticks later and killed Nucleonz at +123 ticks. Projecting movement raised his first-damage estimate from 20.5% to 26.8%.
+
+**Friendly review.** Without a global silence filter the friendly quiet-start watch produced just 15 hits and 101 misses at 15%, covering 116/3,554 team-rounds. Median correct warning was 1.58 s. A broader question worked better after injuries. Among quiet helpers, 227/393 alerts at 60% correctly anticipated personal gunfire or damage after one quiet second and within eight seconds. Median lead was 2.66 s. Forecasts averaged 63.8% against 57.8% observed. Adding projected friendly cover failed to improve the unsupported-hit score.
+
+Review your own firing lane, last burst and whether a teammate was ready to take over. Check the recording for communications. A demo cue cannot establish perception and the outcomes do not establish whether handing over the angle would have helped. Keep opposing positions and equipment in spectator review.
