@@ -95,7 +95,7 @@ def design(t, u, state, k):
     return inputs(data, u, u["info"], "learn"), windows(t, u, "learn"), 2 * STEPS
 
 
-def run(where, models, setup, design, model=Clock):
+def run(where, models, setup, design, model=Clock, summarize=collect):
     torch.use_deterministic_algorithms(True)
     torch.backends.cuda.matmul.allow_tf32 = True
     print(torch.cuda.get_device_name(), flush=True)
@@ -134,7 +134,7 @@ def run(where, models, setup, design, model=Clock):
             assert p.shape == (len(y), 1675) and np.isfinite(p).all()
             np.testing.assert_allclose(p[:, :1024].sum(1), 1, atol=3.0e-6)
             assert not p[:, 1174:1474].reshape(-1, 3, 50, 2).sum((1, 3))[~args[4].cpu().numpy()].any()
-            np.savez(where(s, key), **collect(t, v, p))
+            np.savez(where(s, key), **summarize(t, v, p))
             print(s, key, round(time.monotonic() - ts, 2), torch.cuda.max_memory_allocated() // 2**20, flush=True)
 
 

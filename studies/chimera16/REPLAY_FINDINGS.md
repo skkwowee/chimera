@@ -4409,3 +4409,31 @@ On 46,321 quiet player pauses after a kill, approximate sound bearings improved 
 On 34,136 potential helper observations before fights, require one second before anyone fires or takes opposing damage. Earlier activity counts against the call. Projected movement improved five-way Brier from .037161 to .037030, gain .000131 [.000025, .000240]. Separating the probability of continued quiet from subsequent contact reached .036790 in exploratory tests.
 
 Development only. Both reserves stayed closed. Series intervals condition on fitted predictions and omit model selection. Run monazitekit, monazitegun, monaziteear, monazitenet, monazitesound, monazitescore, monaziteaudit, monazitecalls and monazitedeck with suffix 16.py. Companion studies use monazitecue, monaziteview and monazitevalue. All 21 three-seed GPU outputs reproduced byte for byte, including four regenerations of Bastnasite's complete casualty law.
+
+## Euclase | Who can respond to a shot?
+
+Monazite used the active gun to time a kill. Euclase also uses it to predict a player's first action, first damage to each opponent and whether a teammate trades a death. For each possible victim we look for a different living teammate with a projected angle on the shooter, accounting for weapon delay, walls and smoke. All predictions stop at the injury.
+
+| Strict development task | Monazite | Euclase Ready | Paired gain with 95% series interval |
+|---|---:|---:|---:|
+| Fires first, takes gun damage first or neither in 0.5 s | .154704 | .143892 | .010812 [.010152, .011512] |
+| First hit by directed pair and interval | 1.017743 | .997331 | .020412 [.018772, .022099] |
+| Trade timing | .111037 | .110342 | .000695 [.000506, .000883] |
+| Gun killer and interval | .145118 | .145128 | −.000011 [−.000109, .000090] |
+| Round winner | .149318 | .149267 | .000052 [−.000069, .000172] |
+
+Across 13,875 reads all 61 series improved for first action. That Brier averages over living players per read. The primary hit score sums squared errors on 50 directed pairs for first hit in ticks 1–48 or 49–128. Several opponents can take damage. Its scale differs from binary round Brier. Team, map and player exclusion refits gained .020076, .019898 and .019794. Using another teammate's gun for the added predictions scored 1.026554. Using the gun state from 16 ticks ago scored 1.005125.
+
+The trade forecast combines the probability both players die with the probability of a return given both deaths. Its gain over the same network's direct trade forecast was .001213 [.000773, .001653]. Freezing the supporting teammate's projected line raised trade error to .110501. At twice the updates trade error fell from .110715 to .109667. The win difference against Monazite remained uncertain across all four splits. A separate linear adjustment for predicted first actions, damage and returns scored .149423. Simply removing kills that appeared mechanically impossible from Bastnasite scored .149573 versus .149318 for the refitted Monazite.
+
+### Damage must precede or coincide with a gun kill
+
+Only one of 13,700 opposing gun kills lacked positive damage on the same edge by the death tick. In Ready, predicted kill probability by tick 48 sometimes exceeded predicted damage probability by then. The summed excess averaged .005460 per read. In a second fit, mix a free first-hit distribution for cases without that gun kill with distributions requiring a hit by the predicted kill. Allow an earlier hit before a later kill and keep the exceptional observation in scoring.
+
+This removed the early contradiction and lowered hit error to .991185, gain .006146 [.003993, .008198] versus Ready. Blocking gradients from damage back through the kill forecast gave .993929. Team, map and player exclusion gains were .006382, .009560 and .007725. The win score rose to .149357. Keep this change for studying hits. It offers no established round advantage.
+
+### Sound direction predicts contact more reliably than success
+
+Across 46,321 quiet post-kill player pauses, matching a turn to estimated sound direction improved prediction of dealing damage first and surviving by .000081 [.000044, .000117]. Holding the chance of contact fixed reduced that to .000009 [−.000004, .000021]. Across 151,297 quiet preplant player observations, step bearings improved the forecast of contact sector with a second before any global action by .000074 [.000048, .000100]. A separate interaction with turning added no reliable gain there. At the same 1,305 alert clocks, bearings picked player and sector correctly 106 times versus 94 for counts. Holding player choice fixed left a difference of only two.
+
+Development only. Both reserves remain closed. Intervals resample series at fixed predictions, excluding search and fitting uncertainty. Run euclasenet, euclasescore, euclasechain, euclasemix, euclaseprice, euclaselead, euclasecalls and euclasedeck with suffix 16.py. Companion studies use euclasecue, euclasevalue and euclaseview. The strict Timer reconstruction matched the previous archive exactly. All 19 three-seed GPU outputs reproduced byte for byte.

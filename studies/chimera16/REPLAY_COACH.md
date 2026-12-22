@@ -2890,3 +2890,16 @@ At a 10% threshold for death in ticks 80–128, the first call covered 1,054 of 
 * Vitality–Falcons, Inferno R19 tick 170191. T1's estimated risk of a separate fight rose from 3.5% to 19.4%. CT5 killed T1 on the first shot 2.52 seconds later. Of 100 retrospectively selected high-risk cases, 25 met the separate fight target. Only nine named the opponent and damage direction correctly.
 
 Keep opponents and predictions in spectator review. In your own replay, check the interval between your last shot and when you could shoot again. If you turned, listen for the cue and review whether a teammate still watched your old angle. Demo events alone cannot reveal hearing, intent or what a different choice would have changed.
+
+## Euclase | Could the target answer in time?
+
+On the first 35% call against a loaded gun delayed over 33 ticks, the named shooter landed the predicted early hit on 217 of 315 calls across 1,599 eligible rounds. That was 68.9% observed versus 59.2% forecast. There were 98 misses. Median lead on hits was 0.109 seconds. Just one hit gave half a second before either player's next shot. The trade list reached 181 of 865 at a 10% threshold, 20.9% observed versus 14.8% predicted. None of the successful trade calls gave half a second before either player fired.
+
+* Mirage R6 tick 40853. CT5 hit T3 again after 0.109 seconds and killed T3 after 0.406 seconds. T lost. In Ancient R32 tick 249779 the same kind of call on CT4 missed because CT2 killed T3 one tick later.
+* Mirage R19 tick 153483. CT2 killed T4 at +0.312 seconds. T5 killed CT2 five ticks later and T won. On Dust2 R13 tick 126881, T3 traded T5 at +1.781 seconds but T lost.
+* FURIA–Vitality, Overpass R14 tick 137852. A step occurred 27 ticks before the pause. CT1 turned from −8° to −93° and hit T4 at +180 ticks. The model using estimated bearings picked that flank. Sound counts alone favored the front.
+* FURIA–Vitality, Inferno R7 tick 53717. After turning 85° right, a player fired 69 ticks after the pause, killed the original attacker at +75 and survived. At 5%, 69 of 1,075 first trade-and-survival alerts hit. Ten gave a second before personal fire or damage.
+
+A separate forecast required a full second before either participant next shot or took gun damage. Estimating continued quiet given a late hit cut summed error from .102540 to .101185. At 5%, 57 of 900 calls hit across 1,798 rounds, 6.3% observed versus 6.7% expected. Median lead on hits was 1.34 seconds. With 843 misses this is a replay filter only.
+
+Use the pair names and hidden information in spectator review. From your own recording, check when your gun became usable again, what you could see and hear, and which angle a teammate could cover during that delay. A turn following a possible cue cannot establish what a player heard or why they turned.
