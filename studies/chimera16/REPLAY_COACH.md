@@ -2415,3 +2415,12 @@ Open `outputs/chimera16/dueldesk_local/magnolia.html` for spectator review. Free
 - PARIVISION–Vitality on Mirage, round 17. After CT5 killed T5, T1 fired at +.125 seconds, T3 fired at +.141 and traded CT5 at +.500. CT2 killed T1 at +.875 and CT won. The forecast got the additional shooter right. These records do not establish who T1 aimed at.
 - Spirit–Vitality on Nuke, round 21. T3 traded CT5 after .062 seconds. The model gave T5 a 64% chance of firing by another player's trade. T5 never fired in the window.
 - Friendly review can use your last burst, the fallen teammate's position, cover, HP and teammate activity. In the separate durable trade test, the first 16% logistic calls got 17 of 110 right across 1,778 rounds. Only six had no personal gunfire or damage exchange during the first second. Keep these as replay prompts. Never relay a hidden opponent or assume a sound was heard.
+
+## Nectar · A shot is only the first question
+
+Open `outputs/chimera16/dueldesk_local/nectar.html` for offline spectator review. Freeze at the kill. Identify quiet teammates, predict who fires and name the first opponent each might damage. The movement replay spans two seconds. Read the event log for the third second. First target refers to the person the shooter first damages, even if they took damage themselves earlier.
+
+- [Fire](development/nectardeck.csv) hit 212 of 217 first calls but only four gave a second of warning. Race got 397 of 1,191 with at least a second of lead. Late safe required the first target to be the killer, a personal trade and survival to the deadline. It hit 42 of 200, 18.9% expected, with 1.51 seconds of median warning. Only 27 of these hits also won the round.
+- Falcons–MOUZ on Dust2, round 8. CT2 hit T4 at +.969 seconds. T4 fired at +1.000, damaged CT2 at +1.094 and killed CT2 at +1.594. T4 survived through the deadline. CT won the round.
+- The MongolZ–Vitality on Mirage, round 2. CT4 was predicted to be the first quiet player to fire. CT2 fired at +.375 and hit T1. CT4 fired at +1.203 and also hit T1 before CT2 finished the kill. CT4 was late, but the first-shooter call missed.
+- In a separate friendly review, use only your firing history, the teammate marker and friendly reports. The 50% firing calls hit 72 of 107 across 702 eligible rounds. Eighteen gave at least one second of warning and only 12 calls led to a durable trade. Use the clip to check whether you had cover and a teammate ready to follow. Avoid claims about hidden opponents or perceived sounds.
