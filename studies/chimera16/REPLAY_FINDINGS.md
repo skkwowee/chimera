@@ -4994,6 +4994,8 @@ Run titaniteroster, bank, fire, ear, base, calls and deck with the titanite pref
 
 ## Cobaltite · Can defenders anticipate the carrier group's next fight?
 
+**Correction, December 22.** The earlier CT-only analysis assigned some possible views to the wrong teammate. Use [Rhodonite](#rhodonite) below for corrected CT forecasts. Treat older results relying on the Petalite ear screen as historical until rerun.
+
 **Estimated steps helped identify the defender.** On first preplant reads from 1,777 development rounds the CT model's six-state Brier improved from .533590 to .516698 when adding estimated steps to gunfire, screen estimates and shared friendly telemetry. The paired series gain was .016892 [.009514, .024424]. Team and map refits gained .020322 and .017308. Cycling step reports among living listeners cost .007234, using earlier sounds .010215 and muting both sound families .026138. Removing possible sight cost .002589. This is evidence for localizing encounters with demo cues. CT round Brier barely changed, .204503 to .204522.
 
 Sample inventory at the gun death, 16 ticks later and at the 32-tick pause. Carrier flags changed on 170/7,997 reads. Freeze the carrier and Ts within 800 units at the pause. Name the CT in the first unique directed gun HP exchange involving that group within five seconds before plant. Keep ties and loose clocks as no name. No carrier information enters the friendly model. A total of 2,832 exchanges qualified.
@@ -5013,3 +5015,30 @@ The primary contest gain .003801 [−.001556, .008955] was uncertain. Ignoring s
 **Other clocks.** Convoy improved plant Brier .17996 to .17769 across 1,674 rounds, with little clear win benefit. On 6,555 wound clocks a hindsight diagnostic gained .00288 in round Brier by revealing who hit first after revealing the pair, then .00802 more from revealing survival. Actual future survival is unavailable at inference. Prioritize forecasting it. In 11,430 quiet pauses, support movement was more common toward potential step activity, but a similar difference predated the cue. New reaction prediction was inconclusive.
 
 Run cobaltiteroster, bank, fire, ear, price, calls and deck with the cobaltite prefix and 16.py suffix. Cue, value and view run separately. All intervals hold fits fixed across overlapping development comparisons. Both reserves stayed closed.
+
+<a id="rhodonite"></a>
+
+## Rhodonite · Who survives a wound?
+
+**Best result at the wound.** On 10,981 preplant nonlethal gun hits after a second without opposing gun damage to the victim, adding support and cover to duel mechanics reduced four-state Brier from .56087 to .53330. The outcome is survival of both, either or neither participant at two seconds after impact, with round end terminal. The gain was .02757 [.02340, .03178]. These spectator snapshots can overlap.
+
+**Quarter-second update.** Refit on 7,201 cases with both still alive and the round still active and preplant at tick +16. All forecasts below use the same cases and the original two-second endpoint. Updating only resources and shots scored .51921. Adding both players' aim, motion and sight lines scored .49495. Updating cover and teammate support too reached .48040, beating the event update in 57/61 series [.03439, .04292 gain]. Team and map refits scored .47882 and .47661. Reassigning support activity among teammates cost .00392. Reversing velocity in the cover probes cost .00309. These wall and smoke checks estimate exposure under hypothetical movements.
+
+| Wounded side round forecast on those 7,201 cases | Brier |
+| --- | ---: |
+| Survival mixture at impact | .15303 |
+| Updated direct model | .15243 |
+| Updated direct model with the pricing features | .15121 |
+| Updated prices with event-only survival estimates | .15059 |
+| Updated prices with full survival estimates | .15034 |
+| Updated prices with actual future survival, hindsight only | .14003 |
+
+The [survival mixture](development/rhodonitecue.csv) weights four training estimates of win probability by forecast survival outcomes. Its gain over the updated direct model was .00209 [.00063, .00348]. At fixed prices, fresh geometry and support contributed just .00025 [−.00015, .00066] over fresh events. Treat the evidence for extra round value from movement alone as inconclusive. This selected wound population cannot establish an improvement across whole rounds.
+
+**Before a wound.** Of 7,997 reads, 4,104 had a unique first pair dealing opposing gun damage within three seconds. Both survived in 543, only the hitter in 2,451, only the injured player in 670 and neither in 440 including 365 trades. [GPU forecasts](development/rhodonitefire.csv) combined 50 ordered pairs with four outcomes and a null class. On 1,777 first reads, adding a six-way prediction of the next damaging player or immediate kill scored .62035 vs .61995 direct and .61856 without that intermediate step. The [round update](development/rhodoniteprice.csv) scored .13009 vs .12999 before updating. Separately, [predicting five-second casualty balance jointly with killer side and survival](development/rhodonitevalue.csv) improved 15-state Brier from .60611 to .59185 [.00962, .01922 gain]. Later preplant round Brier barely changed from .115908 to .115902. Keep the existing round model.
+
+**Screen correction.** Petalite ear pooled the second direction over observers, incorrectly attributing possible sight to another slot. Pool over targets first, map observers to team slots, then suppress flashed observers. [Audit](development/rhodoniteaudit.csv) passed 100 single-ray cases including smoke and flash checks and a separate edge-by-edge reconstruction on all reads. Flags changed on 319 T and 598 CT reads. Prior studies using the affected screen need refitting before reuse.
+
+The [corrected CT-only refit](development/rhodoniteeye.csv) supersedes the Cobaltite friendly numbers. Adding anonymous step estimates to gun and sight cues improved the six-state carrier-group contest score from .52387 to .50839 [.00871, .02250 gain]. Gains held across teams, maps and the clean split. Moving sounds to another listener cost .00637, older sounds cost .00921 and dropping screen cues cost .01090. Standalone round Brier was .20487 vs .20402, an uncertain difference. In [2,023 separate injury cases](development/rhodoniteview.csv), estimated sound direction improved nearest quiet teammate fire prediction from .19562 to .19151 [.00144, .00683 gain]. Earlier facing performed similarly. A new response to a particular cue remains unproven.
+
+Run rhodonitecover, bank, fire, eye, price, calls and deck with the rhodonite prefix and 16.py suffix. Audit, cue, value and view run separately. Development only. Intervals resample series with predictions held fixed. Both reserves remained closed.

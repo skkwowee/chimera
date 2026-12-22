@@ -192,7 +192,7 @@ def metrics(o, q, direct=False, plain=False):
     return err
 
 
-def run(study, model, make, main, test):
+def run(study, model, make, main, test, *, name=None):
     torch.use_deterministic_algorithms(True)
     torch.backends.cuda.matmul.allow_tf32 = True
     print(torch.cuda.get_device_name(), flush=True)
@@ -238,8 +238,9 @@ def run(study, model, make, main, test):
         primary = tests.pop(main[0])
         record(rows, s, fr, masks(o), primary, tests)
     df = pd.DataFrame(rows)
-    df.to_csv(OUT / f"cobaltite{study}.csv", index=False, float_format="%.10f")
-    np.savez_compressed(path(study), u=u, digest=digest.hexdigest(), **save)
+    name = name or f"cobaltite{study}"
+    df.to_csv(OUT / f"{name}.csv", index=False, float_format="%.10f")
+    np.savez_compressed(OUT / f"{name}-review-local.npz", u=u, digest=digest.hexdigest(), **save)
     print(digest.hexdigest())
     print(df.query("scope=='escort' and task=='contest' and ref=='direct'").to_string(index=False))
 

@@ -3341,9 +3341,21 @@ The pickup list covered 232/903 rounds. A different teammate retrieved it 24 tim
 
 ## Cobaltite · Who meets the carrier group?
 
+**Correction, December 22.** The earlier CT-only analysis assigned some possible views to the wrong teammate. Use [Rhodonite](#rhodonite) below for corrected CT forecasts. Treat older results relying on the Petalite ear screen as historical until rerun.
+
 Review `outputs/chimera16/dueldesk_local/cobaltite.html` in spectator mode. At 45%, 787/1,074 first calls were right, with 287 misses and .48 s median lead. The model forecast 69.5% and observed 73.3%. Only 154 hits left both participants clear of gunfire and gun damage for a second.
 
 - Aurora–MongolZ Inferno R17 tick 169720. CT2 hit T2 at +1.58 s and killed T2 at +1.69 s. T planted. CT won.
 - MOUZ–Vitality Dust2 R4 tick 29152. The model gave CT4 a 51.3% chance of a contest after a quiet second. No qualifying exchange occurred. T planted and won.
 
 **Friendly review.** At 45%, CT-only calls covered 365/1,777 rounds. Of 214 hits, only 18 offered a full quiet second. A separate quiet-contact watch hit 106/206 with 3.95 s median lead. Review who could turn toward a teammate, cover a withdrawal or return damage. Verify communications before interpreting a possible step. These recordings cannot establish perception or prove that rotating would improve survival.
+
+<a id="rhodonite"></a>
+
+## Rhodonite · When the first hit gets reversed
+
+**Spectator replay.** Monte–paiN Dust2 R2 tick 10663. T2 wounds CT4. CT3 already has a clear estimated line and is aiming within 2.4° of T2. At +16 ticks the model gives CT4 a 64% chance of surviving while T2 dies, against 18% using the resource and firing update. CT3 hits T2 at +23, CT4 returns damage at +40 and CT3 finishes T2 at +50. CT4 survives and CT wins. The demo cannot establish what CT3 heard or whether a call prompted the shot.
+
+At 45% the reversal forecast fired in 553 of 1,716 eligible rounds. It expected 315 successes and got 342, with 211 misses. Only 24 successes gave a second of warning. Use it for explaining the replay. Before damage, the [40% first-pair calls](development/rhodonitecalls.csv) in `outputs/chimera16/dueldesk_local/rhodonite.html` covered 51.6% of rounds. They hit 519/917, with 56.8% predicted and 56.6% observed. Median lead was .19 s. Only ten hits gave a clear first second. A separate delayed call hit 125/1,080 at 1.55 s median lead. In Falcons–MongolZ Mirage R23 tick 171295, a 91% forecast had the right two players but the damage went the other way.
+
+**Friendly review.** Corrected CT contest forecasts at 45% covered 28.3% of rounds and hit 298/503, with 205 misses. They predicted 55.9% and observed 59.2%. Only 12 hits gave a full second before either participant's gun activity. A separate quiet-contact forecast hit 68/331 at 13%. After an injury, the 60% helper-fire alert hit 128/202 with median lead .81 s. Across those 202 alerts, 46 helpers damaged the same opponent and seven of those cases also left the wounded player alive at three seconds. Check your own angle and available cover at the first damage cue. Was the teammate already watching that lane? Check voice communications separately. The spectator identities, positions and survival forecasts stay out of player advice.

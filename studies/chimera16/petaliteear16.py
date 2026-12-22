@@ -29,6 +29,15 @@ def path(s, k):
     return OUT / f"petaliteear-{s}-{k}-local.npz"
 
 
+def screen(rays, order, flash):
+    # Benitoite stores both directions with axes [first side, second
+    # side]. Put the observer first BEFORE pooling across targets.
+    v = rays.astype("f")
+    clear = (v[..., 0] > 0) & (v[..., 1] == 0) & (v[..., 2] > 0.09)
+    by_viewer = np.concatenate([clear[:, 0].any(2), clear[:, 1].any(1)], 1)
+    return by_viewer[np.arange(len(order))[:, None], order] & (flash <= 0)
+
+
 def history(z, b):
     e, log = load()
     index = {(r, c): i for i, (r, c) in enumerate(zip(e["r"], e["tick"], strict=True))}
@@ -89,10 +98,7 @@ def history(z, b):
             )
 
         nodes.append((summary(slice(4, 8)), summary(slice(0, 4))))
-    v = z["matrix"][u, :, :, :, 0].astype("f")
-    v = v[row, carry[:, ::5] // 5]
-    clear = (v[..., 0] > 0) & (v[..., 1] == 0) & (v[..., 2] > 0.09)
-    visible = clear.any(3).reshape(n, 10) & (x[:, 7, :, 14] <= 0)
+    visible = screen(z["matrix"][u, :, :, :, 0], carry, x[:, 7, :, 14])
     return x, nodes, visible
 
 
