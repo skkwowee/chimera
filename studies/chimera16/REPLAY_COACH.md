@@ -2563,3 +2563,12 @@ Open `outputs/chimera16/dueldesk_local/zeolite.html` after running zeolitedeck16
 - **Dust2, G2–Vitality round 5.** After T2 killed CT1 the model gave CT2 hitting T2 after a quiet second 51%. CT2 fired and killed T2 at +2.453. CT2 survived the window and CT won.
 - **Mirage, Falcons–FURIA round 20.** A 53% call for CT4 hitting T3 after a quiet second missed. T3 fired at +.516 and CT4 at +.594. CT dealt no unique first damage within five seconds. T won.
 - **Friendly review.** If a teammate starts firing, which lane can you hold from your position? Check whether both shots achieved anything. After a quiet second, the 12% rule identified multiple friendly shooters on 60 of 365 first calls, with 305 misses and 1.88 seconds median warning to the first shot. Anonymous reports cannot confirm hearing, shared targets or coordination. Do not use unseen locations in player advice.
+
+## Almandine · Did the angle change the likely fight?
+
+Open local `outputs/chimera16/dueldesk_local/almandine.html` for offline spectator review. Compare T win at the kill, half a second and one second. Pause at one second. Check every living player's heading before revealing the next second of movement and the outcome log. Seven [overlapping lists](development/almandinedeck.csv) take the first qualifying call per round from 1,804 rounds.
+
+- **Inferno, Aurora–FURIA round 4.** After T2 killed CT4, CT3 turning toward T2’s side and exchanging damage scored 41%. CT3 turned left. T2 hit at +.672 and killed CT3 at +1.062. CT still won.
+- **Mirage, Aurora–MOUZ round 12.** CT3 turning into contact with T1 scored 35%. T1 fired at +.062. CT3 made no qualifying turn and had no unique first exchange in two seconds. T won.
+- **Timing matters.** The 10% turn list hit 112 of 533 with 421 misses. Mean forecast was 14.8% against 21.0% observed. Median lead to either marked player firing or exchanging damage was .703 seconds among hits. Only 34 hits gave a full second. Quick hit 583 of 718 with just .047 seconds median lead.
+- **Friendly review only.** When a teammate stops firing, check which lane you can cover while they recover. Review whether you exposed two players at once. Naming a replacement at 10% hit 142 of 1,015 first calls with 873 misses and 2.14 seconds median warning on hits. Keep enemy positions and spectator estimates out of advice. Demo reports cannot confirm perception or a coordinated plan.
