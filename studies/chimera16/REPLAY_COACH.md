@@ -3381,3 +3381,11 @@ Two examples from the separate site-access study illustrate how to read the cloc
 - G2–NAVI Ancient R18 tick 152934. A 92.5% plant forecast missed. T1 eliminated the final CT after .14 s. T won without planting.
 
 **Friendly review.** [Forecasting a quiet second before the next fight](development/hemimorphiteview.csv) improved delayed incoming damage Brier from .078533 to .078215. At 25% the alert hit 145/500, with 355 misses, 28.6% predicted and 29% observed. Median lead among hits was 2.22 s to damage and 1.80 s to personal action. After a teammate takes damage, review your own crosshair, nearby cover and any call you actually received. Estimated sound sectors cannot verify hearing. Keep opponent positions and spectator plant forecasts out of player advice.
+
+## Orpiment · Who can recover the bomb?
+
+**Spectator review.** Open `outputs/chimera16/dueldesk_local/orpiment.html`. The [65% plant alert](development/orpimentdeck.csv) covered 451/1,716 rounds, hitting 361 with 90 misses. It predicted 77.3% and observed 80.0%. Median lead was 8.08 s on hits, with 280 at least five seconds early. At 90% it hit 93/98 but median lead fell to 4.56 s.
+
+In the separate carrier study, compare two Overpass openings. MOUZ–FaZe R1 tick 5195 gave a 75% plant estimate. The carrier died at +3.63 s, a teammate recovered at +5.02 s and T planted at +9.61 s. FURIA–Vitality R1 tick 4485 gave 65%. The carrier died at +10.27 s and recovery took until +31.48 s. No plant followed. CT won both rounds.
+
+**Friendly review.** On 4,633 CT injury clocks, [estimated shot and step bearings](development/orpimentview.csv) improved plant-site Brier from .3360 to .3188. Assigning cues to another teammate scored .3369. At 40%, the site alert hit 387/667 with 280 misses, 39.7% round coverage and 10.5 s median successful lead. Only seven misses involved the opposite site. Review what the team could report, who held each lane and whether a quick return kill changed the need to rotate. Spectator geometry stays private. Demo sound estimates cannot verify hearing or show a rotation would help.
