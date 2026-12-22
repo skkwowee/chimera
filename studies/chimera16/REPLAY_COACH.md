@@ -2954,3 +2954,13 @@ First calls per 1,798 rounds, with overlapping lists. A 35% fatal threshold gave
 For longer lead, inspect MongolZ–Spirit Dust2 round 13 tick 103954. A 79% multi-victim HE call preceded four hits by 1.30 s. Across 20 such calls above 50%, 13 succeeded versus 63% expected. The small sample limits confidence.
 
 Spectator forecasts use unseen positions. Demo sound and visibility estimates cannot tell us what someone perceived. In player review hide the opponent information and ask when the player last had a confirmed cue, whether their teammate could cover the crossing and when their weapon could fire.
+
+## Spodumene | Did support arrive before damage or after the kill?
+
+In the offline spectator deck spodumene.html pause Inferno round 22 tick 229481. CT1 wounded T3. The model gave 68% to timely help. T2 killed CT1 after 41 ticks and CT5 a second later. Contrast Nuke round 18 tick 158038. The same forecast reached 67%, but CT3 finished T2 in 11 ticks and killed T4 as well. On Mirage round 16 tick 128009, T2 finished CT3 in five ticks. CT4 returned the kill after another 27 ticks. That was a trade.
+
+One call per list per round across 1,784 eligible rounds. At 15% the model got timely help right 74/370 times with 296 misses and 28% expected. At 20% it got trades right 88/267 times with 27.5% expected. At 25% either event was right 193/506 times, 38.1% observed and 38.2% expected. Median successful lead was .20 s and none gave half a second before another shot by the attacker or the wounded side.
+
+For a flash review try FURIA–MongolZ Dust2 round 10 tick 104370. Half a second later CT4’s first-shot estimate rose from 28% to 73% with projected movement. At tick +66 CT4 killed T2 and damaged T3. At 50% the list identified 86/128 shooters with 69.7% expected. Only six correct calls exceeded a second. Sixty shooters dealt damage and 31 dealt it first and survived.
+
+Keep hidden opponents on the spectator screen. For player review use the recorded view and audio to mark when vision returned and when a teammate could shoot. Demo flash reports, sound proxies and sightlines do not establish what someone perceived or why they acted.
