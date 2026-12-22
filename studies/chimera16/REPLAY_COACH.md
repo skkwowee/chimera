@@ -2164,3 +2164,22 @@ The projected list covered 679 of 1,798 rounds. In 107 calls the response came t
 - NAVI–PARIVISION, Mirage round 12, 68.80 s. T3 picked up a possible new line, hit CT4 after .75 s and completed the trade after .84 s. CT still won.
 
 For player review, hide opposing positions. Use the player's last visible angle and teammate reports. Ask whether the shoulder was still exposed after the crosshair cleared the corner and which teammate was ready to follow. A nearby gun or step event cannot tell us whether anyone heard it.
+
+## Tupelo · Does the angle change the read?
+
+Open the local spectator replay at `outputs/chimera16/dueldesk_local/tupelo.html`. Review the injury, then pause a quarter second later. The Roster and Context numbers are estimates at the same time. A difference between them is a prompt to examine the fight. The diagram includes unseen opponents. For each player still alive, compare the chance of firing before taking gun damage over half a second with the chance of falling over 1.75 seconds.
+
+| First call per round | Hits / calls | Misses | Forecast / observed | Median lead | At least 1 s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Helper ≥30% | 266 / 670 | 404 | 42.4% / 39.7% | .63 s | 51 |
+| Edge ≥15% | 115 / 384 | 269 | 30.0% / 29.9% | .64 s | 22 |
+| Long ≥10% | 51 / 487 | 436 | 12.6% / 10.5% | 1.31 s | 51 |
+| Any trade ≥35% | 175 / 351 | 176 | 45.5% / 49.9% | .56 s | 43 |
+
+The [lists](development/tupelodeck.csv) overlap. Helper calls cover 670 of 1,798 rounds. Long requires the first helper hit at least one second after the pause. In 119 of its calls someone helped too early. Keep the long calls for replay review.
+
+- MOUZ–Vitality, Nuke round 9, 104.16 s after freeze. CT1 is down to 18 HP. CT4's projected open points go from zero to three to nine. CT4 hits T2 after .78 s and trades at .98 s. Context gave CT 37% to win versus 52% from Roster. T won despite the trade.
+- Aurora–MOUZ, Mirage round 7, 52.94 s. T5 also projects into an opening. T5 only fires after 1.53 s and never lands the predicted helper hit. T wins anyway.
+- MOUZ–Vitality, Dust2 round 8, 35.19 s. The projection never opens within .75 s. T2 takes damage at .95 s, then trades CT2 at 1.02 s. The short projection has a real horizon.
+
+For player review, use the last angle actually reported and friendly movement. Ask when the second player could cover the teammate and whether that player's own view was obstructed. Do not infer an enemy location from the spectator diagram or assume a sound was heard.

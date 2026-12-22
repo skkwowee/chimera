@@ -2929,3 +2929,39 @@ In [42 matched pairs](development/salalmatch.csv) where the victim had already d
 **Round prediction remains the gap.** On injury clocks the projected model scored .158513 versus .156158 for training on wins alone. On the separate 24,968 standard clocks, keep Sumac Average at .152308. The [inventory tree](development/salalvalue.csv) scored .152315. Preserving Sumac's winner probabilities while adjusting resolution improved four-way 15-second Brier from .152157 to .151909, gain .000249 [.000074, .000422]. Team and map intervals included zero.
 
 Run salalbank16, salalnet16, salalpath16, salalplus16, salalscore16, salalmatch16 and salaldeck16 after Refugegrid and Redbud. Run salalcue16, salalview16 and salalvalue16 independently. All intervals resample series with predictions fixed and omit search uncertainty. Overlapping panels include map-only fits that can share series. Both reserves stayed closed.
+
+## Tupelo · What the fight adds to round odds
+
+**At 250 ms after a fresh gun injury, use Context for the wounded side's round odds.** In the [win study](development/tupelovalue.csv), the fixed primary averaged Salal Winner with a forecast over 16 casualty scenarios. Strict Brier improved from .156158 to .148933, gain .007225 [.006086, .008317]. A simpler direct forecast scored .146860, improving on Winner in 50 of 61 series. Both use the same 13,875 Salal injuries, including 96 already settled at the pause where we left the benchmark unchanged. Sumac's .152308 is on different clocks and remains the reference there.
+
+The direct model starts with a training-only estimate of team strength from living numbers, health, equipment, time and map. It updates the odds with pressure at both sites, the wounded player's and shooter's current exposure, possible counterfire, other players' threats and recent actions. Roster retains the team resources and clock terms. The held results below compare these two at the same instant.
+
+| Held out | Roster | Context | Gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Both teams, event and map | .148772 | .146860 | .001912 [.000905, .002870] |
+| Both teams and event | .146340 | .144535 | .001805 [.000791, .002783] |
+| Map | .148248 | .146070 | .002178 [.001151, .003174] |
+
+On the first injury per round, Winner scored .212946 and Context .202214. The smaller gain over Roster (.204876) was uncertain there. Across all injuries, binned calibration error worsened from .00615 for Winner to .01100 for Context. Fitting the prior on injury clocks alone was competitive. Removing recent action flags cost only .000054 with an interval crossing zero. These results support explicit team strength and fight context. They do not identify a particular player reaction as the cause of a win.
+
+An [exploratory check](development/tupeloshift.csv) takes the first disagreement of at least ten percentage points per round. In 660 of 1,798 rounds, Brier improved from .248290 to .231815, gain .016475 [.005728, .026896]. When Context lowered the chance for the wounded side, that side won 130 of 361 rounds (36.0% versus 36.5% forecast and 50.4% from Roster). When it raised the chance, the side won 157 of 299 (52.5% versus 55.9% and 42.4%). These groups are selected by forecasts.
+
+**Predicting trades remains a separate problem.** The 16 scenarios combine deaths of the shooter, victim and at least one bystander on either side. Their integrated win score of .146949 was indistinguishable from Context. A [second test](development/tupeloprice.csv) learned the value of unexpected casualty balance on training data. Summing the GPU death probabilities over individual players gave worse net casualty mean squared error than the training projection (.56816 versus .54673). Applying that difference to win odds hurt Brier (.148036). A trade-only adjustment scored .146862.
+
+### Where the helper can aim
+
+The [GPU experiment](development/tupeloscore.csv) takes nine points across head, torso and leg heights. Test both directions between the shooter and each living opponent at the pause and after 16, 32 and 48 ticks of projected movement. Stop at wall or floor checks. Keep aim, smoke and stance frozen. The reference uses the same heights with only the center column.
+
+The network predicts first teammate gun damage on the shooter in three time bins through two seconds from impact. Integrate shooter fate across those bins. Each live player's auxiliary task predicts firing first, being damaged first or neither over the next half second, followed by six combinations of survival, gun kills and shooting by the deadline. A shot wins a simultaneous tie. All predictions use spectator data.
+
+The primary scores the first teammate's identity if damage begins in ticks 33–128, otherwise none. Sum the six squared errors per injury. Strict Brier was .176415 with full width versus .177601 centered, gain .001186 [.000550, .001847]. Team and map gains were .001176 and .001784. Holding positions fixed scored .182751, exchanging projected lines among peers .183043, and using the projection from impact .181293. At impact itself width gained .000644. For first hits at least a second after the pause, width gained just .000081 with an interval spanning zero.
+
+The sequence beat the parallel forecast narrowly on named help and by .001566 on trades. The parallel version did better on the individual opening and ending scores. Replacing all event bins with older ones cost .020125 on opening, including the effects of older personal shots and damage. Removing both listener proxies cost .000455 on the six endings and assigning them to another player cost .000251. The team summary matched individual cues within uncertainty. There was no clear advantage on named help from estimated hearing. The two-bin Salal trade forecast at .053574 still beat the three-bin .055242. A follow-up adding the body probes to Salal scored .053562.
+
+### Earlier warning
+
+[Possible firing positions](development/tupelocue.csv) improved Brier for another teammate killing the shooter one to two seconds after impact from .051370 to .050813. Modeling whether the shooter and round last to that window gave .050302. Straight-line shortcuts were competitive with directed navigation distances. First calls at 15% were overconfident at 21.8% forecast versus 146 of 800 observed, including 122 ordered trades. Median lead was 1.44 seconds.
+
+In a [friendly information study](development/tupeloview.csv), turning toward a teammate's last possible contact added little. A projected opening from behind cover preceded potential sight of the reported rival in 140 of 375 rounds and gun damage either way in 158. Anonymous step recipients tended to be nearer the report. Tighter distance matching left only 54 pairs and an uncertain delayed response difference. Demos cannot establish perception.
+
+Run tupelobank16 after Salal, then tupelonet16, tupeloscore16 and tupeloplus16. Run tupelovalue16 before tupeloprice16, tupeloshift16 and tupelodeck16. Run tupelocue16 and tupeloview16 independently. All results use development data. Strict exclusions cover clubs, series, event and map. Cross-team stand-ins remain unverified. Panels overlap, map-only training may share series, and intervals hold predictions fixed without accounting for model selection. Both reserves stayed closed.
