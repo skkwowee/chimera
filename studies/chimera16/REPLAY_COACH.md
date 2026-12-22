@@ -3756,3 +3756,21 @@ Lead runs to the sample or to later damage on correct calls. Early fire may targ
 Separate quiet contact review covered 622 rounds. At 60%, the quick shot call hit 304/438, with 134 false alarms and 125 ms median lead. At 35%, teammate support hit 55/104 with 49 false alarms and 188 ms median lead.
 
 For player review use only the player's own footage. Mark the first visible contact, movement change and first shot separately. Check when a teammate actually had a chance to join from their own viewpoint. Avoid inferring the player heard a cue or that stopping would have won the fight.
+
+## Kosmochlor · Call the trade before either kill
+
+Open dueldesk_local/kosmochlor.html in BRAUNITE_CACHE. Each list takes its first qualifying forecast per round across 1,777 development rounds. Reply names the player who will fall. Exact also names both shooters. Covered and Elsewhere split exact predictions by whether the named responder has an estimated ready line now. Lists overlap.
+
+| Call | Cut | Calls | Correct | False alarms | Expected | Observed | Median lead to reply |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Reply | 10.5% | 237 | 45 | 192 | 14.9% | 19.0% | 1.063 s |
+| Exact | 7% | 299 | 39 | 260 | 11.0% | 13.0% | 1.047 s |
+| Covered | 4.5% | 161 | 17 | 144 | 8.9% | 10.6% | 906 ms |
+| Elsewhere | 6% | 303 | 37 | 266 | 9.7% | 12.2% | 1.188 s |
+
+- Aurora against FURIA, Inferno R2 tick 23105. T1 killed CT3 at +766 ms. CT2 answered at +1.406 seconds. The call assigned 24.4% to the full sequence.
+- FURIA against The MongolZ, Dust2 R4 tick 43849. A 33.4% exact call failed at the first step. CT1 survived the gun death window.
+
+Use these low-probability calls to select spectator clips. After a death, a separate screen and gaze model at a 50% cut called 102 of 1,547 rounds, with 61 hits, 41 misses, 60.5% expected and 375 ms median lead. The reading missed 36 faster trades.
+
+For player review, watch the two friendly perspectives separately. Mark the first visible contact, weapon readiness, the teammate's death and the next shot. Check whether the teammate could fire before calling a missed opportunity. Avoid inferring a voice call from aligned cameras.

@@ -5756,3 +5756,37 @@ With identical centering covariates in both round fits, averaging over predicted
 - Across 3,967 helper readings, stopping or reversing Brier improved .171173 to .165444, mostly from recent motion. Only two of 475 delayed helpers met the strict re-peek definition. Delayed-gun damage did worse and win stayed flat.
 
 Strict refits exclude event, both teams and map. Intervals resample series with forecasts fixed. Overlapping clocks and exploratory comparisons limit inference. With Jadeite caches run omphacitemodel16 and omphacitephase16 sequentially on CUDA. Run price before link, model before score and phase before path, cal, cost and deck. Cue, value and view are separate studies.
+
+## Kosmochlor · Who can answer a killing shot?
+
+**A second gun covering the same opponent marked a different fight.** Restrict to a single armed threat and at least one living teammate at the quarter-second pause. The opponent needs an unflashed clear probe within 45 degrees and a loaded gun estimated ready within 125 ms. Apply that same test to teammates facing the threat.
+
+| Result from this specific opponent | Covered | Uncovered |
+| --- | ---: | ---: |
+| Opponent kills the player | 64/311 (20.6%) | 672/1,892 (35.5%) |
+| Kill followed by a teammate gun trade | 24/311 (7.7%) | 74/1,892 (3.9%) |
+| Opponent kills and survives the reply window | 40/311 (12.9%) | 597/1,892 (31.6%) |
+| Player's team wins | 55.0% | 51.5% |
+
+On 21 of the 24 covered trades, a teammate with the estimated line made the trade. A gun trade must come strictly later within 1.5 seconds. A finisher can also die from another cause. The observed gap in kills with survival was 18.7 percentage points [14.0, 23.1], versus 14.1 predicted. The win gap of 3.5 points [−3.0, 10.6] remains uncertain. These groups differ in player positions, role, weapons and other opportunities. The estimates cannot establish what a player noticed or the effect of moving into cover.
+
+### Forecasting a response before the initial duel
+
+For each potential victim, predict first injury source, finisher and whether the finisher dies by the original kill plus 1.5 seconds or later within the reply window. Allow the remaining teammates to compete for the reply. Cover uses their estimated risks of inflicting damage on that finisher. Direct predicts the responding teammate separately. The finisher death label includes all causes. Round end stops every clock.
+
+- Across 53,099 live player readings, Brier for gun death followed by finisher death improved from .005019 to .004894, gain .000125 [.000080, .000172]. Held-team and held-map gains were .000128 and .000136. The first eligible player per round gave an inconclusive result.
+- Of 280 replies, 278 were later teammate gun kills. In the 261 with multiple possible respondents, Cover ranked the correct teammate first 74.0% of the time given the killer and a gun reply. Uniform choice scored 35.2%, current aim 40.1% and the reverse kill forecast 74.7%. Cover improved conditional identity Brier over that last forecast from .36091 to .33369. These ranks require knowledge that a trade happened. See REPLAY_COACH for advance calls.
+- Only 37 of 278 actual respondents already had a ready line at the pause. Another 26 were projected to gain one within the next two samples. Recovering the rest requires looking beyond a straight movement projection.
+- Using Cover for all injuries worsened round Brier to .136098. Keeping Focus injury and finisher probabilities and changing only the conditional replies improved the summed ten-player reply score from .033744 to .032937. On identical prices with a later death flag, round Brier improved from .135987 to .135963, gain .000024 [.000005, .000043]. Against Focus without flags at .135980 or Augite at .136031 the gain is uncertain. Shared finishers complicate the flag model. Retain the round reference.
+
+### Early and late damage
+
+On 180,352 directed live pairs predict shots, hits, interruptions and fatal outcomes through 250 ms and damage and kill outcomes after that mark. Of 684 early hits with both players alive, 460 led to more damage by the same attacker, including 310 kills. Independent phases scored .131959 on all paths. Blocking impossible continuations scored .131553 and learning the second phase given the first scored .131539. Adding teammates' predicted threat to the reply branch worsened this to .131577. Replacing Focus killer probabilities with the sequence gave round Brier .136267.
+
+### Independent development probes
+
+- After 3,505 selected casualties still unresolved at the next sample, teammate screens and gaze improved trade Brier from .10188 to .09610. Explicit persistence added little. Only 46 counter-trades followed. When opponents remained, recently injured traders fell to counters in 18/97 cases versus 28/321 without injury.
+- For 54,293 misses with another shot within 15 ticks, recent fight history improved next-shot damage Brier .11691 to .11303. The shooter's own history accounted for most of it. Transfer to the helper cohort worsened.
+- Braking before firing improved from .110066 to .104128 Brier with motion and weapon features. Predicting damage and round wins did worse.
+
+Strict development fits exclude both teams, map and event. Intervals resample series at fixed forecasts. Pauses can overlap and several labels can share the same kill. With Omphacite caches run kosmochlorrelay16 and kosmochlorphase16 sequentially on CUDA, then score, name, link, gap, path, cost and deck under the same prefix. Cue, value and view run separately. The value extract retains observed and strict all and first rows.
