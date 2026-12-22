@@ -2359,3 +2359,14 @@ Open `outputs/chimera16/dueldesk_local/gentian.html` for spectator review. Follo
 - In PARIVISION–Aurora on Dust2, round 1, CT2 killed T2. T3 fired. T4 had an estimated line to T3 around the shot. T1 did not. Neither teammate had a sampled line to CT2 since the kill. CT2 then killed T3 and T4 killed CT2. This sequence is consistent with a trade. The demo cannot establish a call, awareness or intent.
 
 For a friendly review, use a possible sound to prompt a check of teammate readiness and available cover. Keep unseen opponents off the player display. The 40% contact alert reached 987 of 1,803 eligible rounds. It gave 602 hits, 385 misses, 60.0% predicted versus 61.0% observed. Median lead was 0.64 s, with 186 hits at least a second ahead. The direction was right on 354 of those 602 exchanges.
+
+## Heather · One casualty or a trade?
+
+Open the local spectator review at `outputs/chimera16/dueldesk_local/heather.html`. Pause at a kill and name the next casualty before revealing the following two seconds. Each [list](development/heatherdeck.csv) takes at most one call from each of 1,809 eligible rounds.
+
+- Next named the first casualty and opposing shooter correctly in 299 of 428 calls. It had 129 false alarms, 68.1% predicted versus 69.9% observed and 0.33 s median lead. Late got 101 of 752 with 1.36 s median lead. Exactly two casualties named in advance was overconfident, 15 of 160 correct versus 19.4% expected.
+- In Falcons–The MongolZ on Mirage, round 8 at 72.36 s after freeze, CT2 killed T1. T5 killed CT2 just 0.156 s later. CT still won. In FURIA–Vitality on Overpass, round 7 at 107.56 s, the model expected T3 to kill CT5 with 86.6% probability. Nobody else fell during the window.
+- The friendly pair contact alert at 40% had 651 hits and 403 misses at the half-second update. It predicted 61.6%, observed 61.8%, and gave a full second of lead on 112 hits. Use a possible report to review whether friendly players could cover one another. Avoid inferring who heard it or where a hidden opponent was.
+- The 50% T-elimination alert was correct 169 of 263 times, median lead 1.48 s. Check time left and whether the team can still plant before announcing that the round is over.
+
+Fixed missing kill-time win estimates on 135 older spectator cards in Elderberry, Foxglove and Gentian when the round ended before the next update. Their aggregate scores were unchanged.

@@ -61,7 +61,12 @@ def main():
     base = modes(read(z, "strict", "world")[1])
     with np.load(OUT / "elderberryupdate-strict-local.npz") as f:
         np.testing.assert_array_equal(f["kills"], z["kills"])
-        win, change, keep = f["kill"], f["active"], f["keep"]
+        change, keep = f["active"], f["keep"]
+    # Keep a valid estimate even if the round ends before the update.
+    with np.load(OUT / "dahliavalue-strict-local.npz") as f:
+        np.testing.assert_array_equal(f["kills"], z["kills"])
+        win = f["access"]
+        assert np.isfinite(win[i]).all()
     x = grid(z)
     g = geometry(z["frame"], x[:, :4], np.arange(len(x)), z["seconds"][:, None] + OFF[:4] / 64)
     n = len(i)
