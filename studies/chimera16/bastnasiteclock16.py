@@ -74,7 +74,7 @@ class Clock(Exposure):
         self.time = tensor(np.log(np.array([0.18, 0.34, 0.27, 0.21], dtype="f")))
         self.scale_time = torch.nn.Parameter(torch.zeros(args[0], 1, 1, 4, device=self.bit.device))
 
-    def forward(self, x, e, z, live, op, offset):
+    def forward(self, x, e, z, live, op, offset, adjustment=None):
         known = offset[..., : 1 + 50 * WIDTH]
         out = super().forward(x, e, z, live, op, known)
         n, m = live.shape[:2]
@@ -82,6 +82,8 @@ class Clock(Exposure):
         prior = offset[..., 1 + 50 * WIDTH :].reshape(n, m, 50, 4)
         dynamic = prior - prior.mean(-1, keepdim=True)
         raw = self.time + 2 * (f @ self.phase).reshape(n, m, 50, 4) + (1 + 2 * self.scale_time) * dynamic
+        if adjustment is not None:
+            raw = raw + adjustment
         total = raw.logsumexp(-1).reshape(n, m, 10, 5)
         cond = raw.log_softmax(-1).reshape(n, m, 10, 5, 4)
         if self.key != "post":

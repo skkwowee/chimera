@@ -142,7 +142,7 @@ def record(t, v, p):
     return d
 
 
-def main():
+def main(export=None):
     torch.use_deterministic_algorithms(True)
     torch.backends.cuda.matmul.allow_tf32 = True
     print(torch.cuda.get_device_name(), flush=True)
@@ -162,7 +162,7 @@ def main():
     target = tensor(y), tensor(np.stack([v["who"], onset], -1)), tensor(np.stack([pairs, v["lag"], v["both"]], -1))
     for s in SPLIT:
         split = splits(d, t, s)
-        for key in MAIN + (TEST if s == "strict" else ()):
+        for key in ("learn",) if export else MAIN + (TEST if s == "strict" else ()):
             ts = time.monotonic()
             flags = exposure(t, u, key)
             prior = tensor(np.concatenate([u[s], np.broadcast_to(flags, (len(split[0]), *flags.shape))], 2))
@@ -177,7 +177,11 @@ def main():
             assert p.shape == (len(y), 1475) and np.isfinite(p).all()
             np.testing.assert_allclose(p[:, :1024].sum(1), 1, atol=3.0e-6)
             assert not p[:, 1174:1474].reshape(-1, 3, 50, 2).sum((1, 3))[~args[4].cpu().numpy()].any()
-            np.savez(path(s, key), **record(t, v, p))
+            result = record(t, v, p)
+            if export:
+                export(s, key, result, p[:, :1024])
+            else:
+                np.savez(path(s, key), **result)
             print(s, key, round(time.monotonic() - ts, 2), torch.cuda.max_memory_allocated() // 2**20, flush=True)
 
 

@@ -2879,3 +2879,14 @@ At the first 30% call per round, the spectator model named the eventual killer a
 * Mirage R5 tick 30559. T4 hit CT2 at +22. CT2 killed T4 five ticks later. An exposed teammate can still win the exchange.
 
 On 7,957 post-kill pauses estimated sound bearings helped predict turn direction. Of 150 alerts, 72 got the turn right and only 13 also met the wider coverage criterion. Keep opponent forecasts in spectator review. In your own recording, check which angle you held before turning, what you could hear and whether a teammate still watched that angle. Demo bearings cannot establish what a player heard, intended or caused.
+
+## Monazite | A delayed death can follow a fight already underway
+
+At a 10% threshold for death in ticks 80–128, the first call covered 1,054 of 1,798 rounds. There were 127 hits and 927 misses, 12.0% observed against 13.0% expected. Median time to death on hits was 1.55 seconds. Only 36 correct calls gave at least a second before both the selected player's next shot and death. Use this for reviewing decisions. The warning rate is too noisy for live advice.
+
+* Mirage R5 tick 47117. CT1 injured T3. The later danger call picked T4 at 25.3%. CT5 killed T4 after 1.766 seconds and T lost.
+* Dust2 R11 tick 82879. After CT4 hit T2, the model gave T3 a 37% risk in the late window. Nobody else fell in two seconds. T won.
+* Aurora–Natus Vincere, Mirage R2 tick 9304. A player turned 87° right after possible steps and gunfire. Damage arrived from that direction 94 ticks later, on the same tick as their first shot. At 10%, the first non-front sector call hit 139 of 840 times, 16.5% versus 14.6% expected. Just 44 hits gave a second before damage.
+* Vitality–Falcons, Inferno R19 tick 170191. T1's estimated risk of a separate fight rose from 3.5% to 19.4%. CT5 killed T1 on the first shot 2.52 seconds later. Of 100 retrospectively selected high-risk cases, 25 met the separate fight target. Only nine named the opponent and damage direction correctly.
+
+Keep opponents and predictions in spectator review. In your own replay, check the interval between your last shot and when you could shoot again. If you turned, listen for the cue and review whether a teammate still watched your old angle. Demo events alone cannot reveal hearing, intent or what a different choice would have changed.

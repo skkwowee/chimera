@@ -4383,3 +4383,29 @@ Keep Bayberry's conditional identity distribution, bomb recovery estimates and f
 For each victim slot predict one of five opposing gun killers in ticks 1–8, 9–24, 25–48 or 49–79, or no such death. The joint timing model scored .147321 versus .149261 with fold frequencies, improving in 60 of 61 series. A separate timing head achieved .147296. Integrating timing moved round Brier from .149572 to .149515, gain [−.000009, .000132]. Doubling updates improved timing to .146233 but round Brier was .149667. At 11,400 separate burst reads, including competing threats improved seven-way Brier from .181021 to .174759. Further projection reached .174037 with uncertain incremental benefit.
 
 Development only. Paired series intervals omit model search and refit uncertainty. Both reserves stayed closed. Run bastnasitenet, bastnasitescore, bastnasitebay, bastnasiteprice, bastnasiteclock, bastnasitetime, bastnasitecheck, bastnasitecalls and bastnasitedeck with the 16.py suffix. Companion analyses use bastnasitecue, bastnasiteview and bastnasitevalue. All 29 three-seed configurations and four pricing tables reproduced byte for byte.
+
+## Monazite | Can the shooter fire again?
+
+Read every active weapon at injury and 16 ticks earlier from 83 development demos. Verify living HP and ammo against the pose archive. Reduce early gun kill odds in proportion to the remaining feasible time in each interval, with a 5% floor. Learn a further adjustment from both players' weapons, burst, delay and accuracy estimates. This updates all ten players' joint casualty probabilities.
+
+In 3,915 observations where a loaded gun had over 49 ticks of delay, we saw zero shots through tick 48. Bastnasite expected 157.6 kills across those observations. Monazite expected 7.4. By tick 79 the group with over 80 ticks of delay had seven shots and four kills, against 6.0 expected and 82.1 previously. The timer is useful but a hard cutoff would lose real events. Repeated observations can include the same fight.
+
+| Strict development Brier | Bastnasite | Monazite | Paired gain with 95% series interval |
+|---|---:|---:|---:|
+| Opposing gun killer and interval | .147321 | .145118 | .002204 [.001975, .002435] |
+| Both players' survival outcomes on the strongest active line | .569840 | .557672 | .012168 [.009553, .014404] |
+| Two-second casualty counts | .609477 | .600943 | .008534 [.007296, .009720] |
+| Trade timing | .111161 | .111037 | .000123 [.000042, .000202] |
+| Round win using Bayberry count prices | .149515 | .149318 | .000197 [−.000049, .000458] |
+
+All 61 series improved on killer and interval over 13,875 reads. Team, map and player exclusion refits gained .002122, .002224 and .002207. Stale guns scored .146361, teammate guns .148062 and fitting without the initial delay adjustment .145531. With twice the updates both models improved, from .146233 to .144097 in the matched comparison. The separate gun damage score regressed from 1.015068 to 1.017743. Predicting deaths in ticks 80–128 barely changed.
+
+The win comparison with the preceding model remains uncertain, including on first reads (.204007 to .203864). Holding out teams or maps gave positive intervals, while excluding players gave an interval crossing zero. Against original Bayberry at .150033 the gain was .000715 [.000147, .001281]. The direct objective baseline scored .152715. In a separate test using Bastnasite's untimed exposure model, substituting the full distribution over 1,024 casualty sets scored .149576 versus .149572 for counts alone. Only 10 of 13,875 win forecasts moved by over a percentage point.
+
+### When does sound help?
+
+On 46,321 quiet player pauses after a kill, approximate sound bearings improved next exchange sector Brier from .140283 to .138585. Adding explicit agreement between turns and bearings to a model already given movement and bearings improved .138540 to .138079, gain .000461 [.000311, .000608]. Among initially steady players, 33 of 250 turning toward an early cue exchanged damage in that direction versus 34 of 1,501 holding steady. The original emitter participated in 29 of those 33 exchanges. No reliable win gain emerged. At injury, replacing anonymous sound flags with estimated bearings scored .146126 on killer and interval, versus .146073 without those flags and .146129 with another listener. The two tasks give different evidence about sound.
+
+On 34,136 potential helper observations before fights, require one second before anyone fires or takes opposing damage. Earlier activity counts against the call. Projected movement improved five-way Brier from .037161 to .037030, gain .000131 [.000025, .000240]. Separating the probability of continued quiet from subsequent contact reached .036790 in exploratory tests.
+
+Development only. Both reserves stayed closed. Series intervals condition on fitted predictions and omit model selection. Run monazitekit, monazitegun, monaziteear, monazitenet, monazitesound, monazitescore, monaziteaudit, monazitecalls and monazitedeck with suffix 16.py. Companion studies use monazitecue, monaziteview and monazitevalue. All 21 three-seed GPU outputs reproduced byte for byte, including four regenerations of Bastnasite's complete casualty law.
