@@ -4017,3 +4017,27 @@ Adding coordinated aim, reciprocal attention and spread to the graph scored .606
 The friendly primary combining equipment, HP, trades and survival scored .165900 vs .166031, gain .000132 [−.000144, .000415]. An exploratory alternative scaled opposing purchase-class terms in conversion by half the square root of the smaller living count. Win Brier reached .165707, gain .000324 [.000133, .000522]. Gains survived centered purchase indicators and team and map refits. The largest changes involved sides down to two or fewer. Recheck the rule at different development clocks before promotion.
 
 Run nephritenet then aim, kit then gear and price for spectator studies. Turn, score, calls and deck use the Malachite helper cache. Cue, value and view are separate probes. Scripts carry the nephrite prefix and 16.py suffix. Two runs matched across 75 GPU configurations with three seeds each and seven small aggregate tables.
+
+## Onyx · When does the turn become useful?
+
+### Check every tick before forecasting a reply
+
+Reconstruct 1,676 development wounds with 3,382 quiet helpers and an apparent first off-axis gun report. Keep the 3,194 helpers still alive and silent at +38 ticks with no estimated opposing screen on any tick since the wound. This removes 22 cases and three hits from the eight-tick sampling scheme. All deadlines remain relative to the wound at 64 Hz. Strict refits exclude event, teams and map. Paired 95% intervals resample 61 series holding forecasts fixed. The team and map refits reuse cases. Both reserves remain closed.
+
+* By +128, 99 helpers damaged the shooter and 43 traded and survived. Adding aim alignment to gun direction, relative movement, facing the wounded player and current posture reduced damage Brier from .027752 to .026922, gain .000829 [.000301, .001421]. Team and map gains were .000817 and .000919. Trade Brier moved from .012636 to .012526 [.000004, .000226 gain]. These outcomes are rare and the latter comparison is exploratory.
+* Substituting a teammate's report scored .027870 and stopping aim alignment at +16 scored .027594. Random reflection on half the cases was inconclusive. Movement along the report contributed only .000003 beyond aim. Adding aim alignment to privileged shooter geometry yielded .000154 [−.000035, .000356]. The cue may locate imminent contact. Actual hearing and the effect of deliberately turning remain unknown.
+* Among helpers within 5° of initial yaw through +16, 24/133 who subsequently closed the gap by at least 25° and ended within 25° hit the shooter. Only 4/146 who rotated at least 25° and finished farther away hit. Surviving trades numbered 14 and one. These are descriptive groups. They can differ in who has an opportunity to fight.
+
+### Is it worth predicting an entire sequence?
+
+Reuse the original 3,216 sampled opportunities for a separate comparison. Forecast possible view by +64, time of first fire and damage with survival and trades through +128. Integrate 84 outcomes. A screen can follow a shot. Only 31 cases had a screen followed by a first shot after +64 and just 15 also had a later hit.
+
+Adding the gun alignment history to the network improved hit Brier from .033959 to .030733. The independent heads scored .030479 and direct damage training .031879. Neither comparison establishes a benefit from chaining. A regularized five-outcome model on identical features reached .028054 and improved firing Brier from .095576 to .082800. Integrating its response prices scored .210336 for winning vs direct .210274, gain −.000062 [−.000147, .000026]. Freezing the cue alignment at +16 actually scored better on wins at .209551. A better forecast of the next shot does not establish a better forecast of the round.
+
+### All ten players and the economy
+
+In 3,699 spectator decisions at +32, cross each possible shot with equipped gun readiness, target HP, reciprocal aim and supporting lines. Linked count Brier was .603768 vs .603457 with the new features zeroed. With common count prices, win Brier reached .160357 vs .160451 padded, gain .000094 [−.000345, .000511]. Pricing surviving assets scored .161019. The direct neural win head scored .174244. Retain the previous benchmark.
+
+In the friendly model, the fixed Nephrite purchase scaling rule improved win Brier at injury from .165765 to .165588 across 10,230 clocks and at +16 from .163292 to .163130 across 6,480 clocks. Omitting every round represented in the +32 study left 347 and 267 rounds with gains of .000034 and −.000035. Both intervals span zero. Transfer across clocks is sensitive to repeated fights.
+
+Run onyxbank then gear, score, aim, calls and deck from the Malachite caches. For spectator pricing run net then price with Nephrite inventory. Cue, value and view are separate studies. Names use the onyx prefix and 16.py suffix. Two runs matched across 54 three-seed GPU configurations and seven development tables.

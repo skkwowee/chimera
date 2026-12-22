@@ -2705,3 +2705,16 @@ Pause at the wound in local nephrite.html. Identify which quiet teammate is alre
 At 28% the first turn call covered 434/1,089 eligible rounds. The model predicted 47.8%, observed 225 hits and 209 misses with .250 s median lead. At the later +38 pause, a 15% damage threshold hit 35/149 with just six hits at least a second away. Keep both for review.
 
 Across 9,758 prospective opening pauses, a second teammate facing the same rival helped anticipate another exchange. Its direction remained uncertain. At 10%, only 19/154 first alerts hit with 1.36 s median lead. On Nuke R5 tick 32089 the second teammate dealt damage, while on Dust2 R10 tick 77498 a second teammate took damage. These matchup forecasts require spectator information.
+
+## Onyx · Watch for a second look
+
+Pause at the wound and again 38 ticks later. Which teammate has changed their aim? Can they support the wounded player from cover? Check the first shot separately from the first hit. Treat the gun sector as an estimate. The player may have received a call or anticipated the engagement.
+
+* Spectator review, MongolZ–NAVI Ancient R12 tick 92676. T4 fell at +23. T2 barely turned through +16, crossed 25° at +29 and faced the estimated gun sector at +38. The hit forecast rose from 15.7% to 23.1% with alignment. T2 fired at +79 and completed a surviving trade at +98.
+* G2–Vitality Dust2 R15 tick 128210. CT5 made a similar turn and fired at +68 without damaging the original shooter. The model gave 26.1%. Stop before the reveal and consider whether firing actually protected the teammate.
+
+With every tick checked, the 15% damage threshold returned 33 hits and 124 misses against 32 expected hits. Eighteen were surviving trades. Median lead among hits was 26 ticks to a shot and 40 to damage. Only seven hits had a second of lead. Refresh the earlier watch at +38.
+
+Local onyx.html uses the separate sampled-screen network. Its 14% damage threshold covered 135 of 1,069 rounds, with 28 hits and 107 misses. It predicted 36.3% where 20.7% hit. Use it for replay questions only.
+
+A spectator check at +16 found both friends survived the next two seconds in 28/50 fights when only the helper remained exposed, compared with 162/454 when both remained exposed. The adjusted difference was 5.5 points [−11.4, 20.0] after current HP, movement and firing. These examples cannot show that breaking sight would have saved either player.
