@@ -3944,3 +3944,21 @@ Lead times cover correct calls. Only 46 of the 145 correct 15% calls came at lea
 * Legacy–M80, Dust2 round 5, tick 35,793. The forecast gave T4 44%. T5 died at +23 and T4 at +49 without a reply.
 
 **Player review.** After the return kill, pause on your own screen. What angle are you still holding? What new information did you get from sound or teammates? Replay the next half second and check if you switched targets or kept firing down the same line. In the development sample, fresh positions at that point helped predict danger more than extra burst counts. A demo cannot establish what you heard or whether switching would have saved you.
+
+## Erythrite | When the round becomes a 1v1
+
+**Spectator review.** Starting with at least three players alive, predict a 1v1 roster at the two-second deadline or round end. This counts players. A round can finish with one survivor on each side. At the 35% threshold, 27 of 28 correct clips were still active two seconds later.
+
+| First crossing in 1,794 rounds | Calls | Correct | False alarms | Mean forecast | Observed | Median lead to last required death |
+|---|---:|---:|---:|---:|---:|---:|
+| 10% | 188 | 34 | 154 | 19.1% | 18.1% | 648 ms |
+| 20% | 113 | 37 | 76 | 32.6% | 32.7% | 484 ms |
+| 35% | 60 | 28 | 32 | 49.7% | 46.7% | 203 ms |
+
+Higher thresholds can shift the first call to a later miss. At 35%, only five correct calls left at least half a second. These are replay bookmarks.
+
+* MOUZ–Spirit, Mirage round 6, tick 42,645. T5 missed in a 2v1. A T player fell 38 ticks later, leaving a 1v1 as forecast. T still won the round.
+* G2–Vitality, Dust2 round 17, tick 151,845. CT1 missed in a 1v2. The model gave a 65% chance of a 1v1. CT1 died 31 ticks later and the round ended.
+* For a different question, forecasting exactly one death on each side at 20% produced 311 hits and 662 false alarms. Correct clips had 938 ms median lead to the second death. Check the kill feed before calling it a trade.
+
+**Player review.** In a 2v1, pause on your own view before committing. Could you cover your teammate's next contact from there? When your teammate moves, check how much of the crossing you can actually see. A spectator's projected line through the next second is unavailable to the player.

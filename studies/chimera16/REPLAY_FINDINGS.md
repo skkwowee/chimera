@@ -6087,3 +6087,40 @@ At the miss, sum over every eligible opening pair and respondent. Predict a trad
 On 1,584 projected threats, mixed aim, damage and motion history improved first damage direction and identity loss .57741 to .57041. Most improvement came when someone faced over 25 degrees away. For 414 helper shots fired 141–500 ms after the reading, horizontal tracking beat vertical correction for hit prediction .20362 to .19847. Evidence beyond 250 ms was weak. At 994 still-active trades half a second later, updated positions and action history improved return-kill Brier .07119 to .05560. Updated positions alone reached .05633. These later observations have different eligibility and lead times.
 
 Reproduce after Roselite with linaritenet, move and field, followed by score, motion, price, cost, unit and audit. Cue, view and value are separate development studies. Script names take the linarite prefix and 16.py suffix.
+
+## Erythrite | What changes when both teams lose a player?
+
+For each of 74,295 development misses, project how many T and CT players die in the next two seconds or through round end. Keep the opening killer, victim and possible reply linked. Within each branch, compute the two sides' count distributions separately, multiply them and then average across branches. The 36 outcomes distinguish a quiet interval from a 1-for-1. Collapsing back to the net margin reproduced Linarite within .000002.
+
+### Where the distinction helped
+
+* Exactly one death on each side scored .069589 versus .070711 when multiplying the final side probabilities independently. Gain .001122 [.000757, .001467], positive in 49 of 61 series. The first reading per round had an inconclusive gain [−.000508, .002247]. A 1-for-1 can involve unrelated fights.
+* Adding recent movement and heading to the same-width model lowered summed count Brier from .548929 to .547920. The gain held against static orientation [.000184, .000748], against rotating the extra features among living rivals [.000524, .001769] and on team and map refits. Reversing the two earlier snapshots gave .547950. The evidence for the precise order remains weak.
+* The corresponding strict win Brier went from .142719 to .142680 [−.000040, .000118 gain]. The map refit moved the other way. Keep the tactical improvement separate from a claim about winning.
+
+### How far ahead should the model look?
+
+Hold Linarite's current log player ratio and square-root team health differences fixed. Learn the value of a casualty margin from the training folds. At held readings integrate over each forecast distribution. Direct uses the same current resource variables without casualty forecasts.
+
+| Win Brier | Strict | Teams | Maps |
+|---|---:|---:|---:|
+| Direct resources | .145246 | .144071 | .144725 |
+| 1 second | .143159 | .142101 | .142581 |
+| 2 seconds | .142782 | .141768 | .142242 |
+| 3 seconds | .142752 | .141683 | .142249 |
+| 4 seconds | .142775 | .141717 | .142225 |
+| 6 seconds | .143087 | .142076 | .142475 |
+
+The two-second model gained .002464 [.001566, .003403] over direct resources and .003918 [.000273, .007543] on 1,794 first readings. Compared with one second the all-reading gain was .000377 [.000119, .000638]. Three and four seconds were close. These series intervals fix forecasts and do not include model selection. Validation and independent confirmation remain closed.
+
+### Testing the value of individual survivors
+
+Adding hypothetical log roster changes, elimination flags and total losses to the net margin scored .142772, an uncertain .000010 gain. On the first eligible reading per manpower category, the fitted contrast between a 1-for-1 and no deaths was +2.69 percentage points when ahead, +2.10 when level and +0.08 when behind. The same model gives the focal shooter's side a positive contrast even at level strength. Selection and omitted context could explain this. Do not recommend taking an exchange from this estimate.
+
+In a separate GPU refit, propagate expected surviving health and equipment alongside every casualty count outcome. Approximate damage by a predicted fraction among survivors and ignore equipment pickups. The net-only baseline scored .142769. Adding roster composition scored .142858 and including damage scored .142947. A uniform casualty selection control scored .142763. There is no clear win benefit from the added detail.
+
+### Parallel replay studies
+
+At 1,584 post-kill readings, adding weapon families, cadence and angular sectors improved first damage identity and direction loss .57041 to .56311 [.00452, .01012 gain]. Swapping known differing rival weapons cost .00786. Cadence contributed little after weapons and angles. Across 1,276 helpers, allowing horizontal tracking and aim to affect firing differently over time improved late-hit loss .08949 to .08835 without a clear advantage over direct forecasts. Half a second after trades, projected movement improved predicting a blocked line reopening from .043960 to .039975. Swapping aim histories had little effect. Demo estimates cannot establish intentional tracking or perception.
+
+Run erythritenet, span, health and motion after Linarite. Score with price, score, asset, control, equal and audit. Cue, view and value are separate studies. All scripts have the erythrite prefix and 16.py suffix.
