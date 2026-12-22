@@ -2589,3 +2589,12 @@ Open local `outputs/chimera16/dueldesk_local/citrine.html`. Compare five friendl
 - Overpass round 2 at tick 12995. CT4 scored 78% after earlier fire and a possible view. No unique first observer emerged. CT won.
 
 Use friendly spacing to discuss who could help without giving up cover. Reports cannot establish what anyone heard.
+
+## Dolomite · Who can reach the fight?
+
+Open local dueldesk_local/dolomite.html. Look at which friendly player has a route out of cover and who can support them. Check the miss filter before interpreting high probabilities. The side forecast compares the ledger with its kill-path adjustment. Keep any reconstructed enemy information in retrospective review.
+
+* At Nuke R22 tick 191337, T1 had a possible gun report. Adding friendly cover geometry raised the trade estimate from 28.6% to 64.4%. T1 traded at +0.750 s and survived the follow-up window. T still lost.
+* Mirage R19 tick 148381 gave CT4 a 59.1% trade estimate. CT2 fell first at +1.078 s. The killer was traded at +1.672 s. CT won. A later recovery misses this specific clock.
+* At 10%, 185 of 1,175 first trade calls across 3,155 eligible round sides landed, 990 missed. Mean forecast 18.6%, observed 15.7%. Only 13 correct calls preceded any subsequent gunshot or opposing gun damage by a second. At 25%, next kill hit 285 of 950, including 71 with a second. Use these lists to review decisions after play.
+* Nested first-view calibration at 35% had uncertain benefit. At 25% timing calibration improved fixed-call Brier by .00666 [.00319, .01020]. Targeting half a second of warning gave 72 of 410 versus 41 of 377. With 338 misses, the improvement over a direct warning model remains uncertain.
