@@ -2598,3 +2598,11 @@ Open local dueldesk_local/dolomite.html. Look at which friendly player has a rou
 * Mirage R19 tick 148381 gave CT4 a 59.1% trade estimate. CT2 fell first at +1.078 s. The killer was traded at +1.672 s. CT won. A later recovery misses this specific clock.
 * At 10%, 185 of 1,175 first trade calls across 3,155 eligible round sides landed, 990 missed. Mean forecast 18.6%, observed 15.7%. Only 13 correct calls preceded any subsequent gunshot or opposing gun damage by a second. At 25%, next kill hit 285 of 950, including 71 with a second. Use these lists to review decisions after play.
 * Nested first-view calibration at 35% had uncertain benefit. At 25% timing calibration improved fixed-call Brier by .00666 [.00319, .01020]. Targeting half a second of warning gave 72 of 410 versus 41 of 377. With 338 misses, the improvement over a direct warning model remains uncertain.
+
+## Epidote · Is a trade worth expecting?
+
+Open local dueldesk_local/epidote.html. Lane and Sidestep refer to hypothetical lines ahead of a fallen teammate. Static walls alone cannot show a safe route through smoke or confirm a rival. Check who could cover a move and whether the round requires it. Friendly sharing is assumed. Sound flags cannot prove hearing.
+
+- Mirage R5 tick 34114. T5 had both report flags and a potential lateral opening. The 59% trade call landed at +1.344 s. T5 survived the follow-up window but T lost.
+- Mirage R19 tick 137455. CT5 had fired and also had a lateral opening. The 57% trade forecast missed. CT won without a unique qualifying kill in this window.
+- The 10% trade rule fired in 1,182 of 3,155 round sides. Only 183 landed against 999 misses, 15.5% observed versus 19.0% predicted. Just 12 hits preceded new gun activity by a second. The separate early participant model hit 115 of 340 at median 1.20 seconds on hits. Keep these as replay questions.
