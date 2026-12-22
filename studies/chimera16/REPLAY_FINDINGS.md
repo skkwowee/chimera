@@ -4261,3 +4261,29 @@ Round-win Brier at 32 ticks was .158317 using predicted counts and exchange tota
 Adding anonymous nearby gun sectors and aim changes to the existing coarse audio and projected geometry did not improve personal damage forecasts (.090359 to .090387 across 29,963 live decisions). For the 1,214 with a near cue, no recent shot and no current estimated enemy view, shot prediction worsened from .096595 to .104853. These inputs are spectator estimates. Retest timing separately before adding direction.
 
 Build vesuvianiteview16 and vesuvianitesound16 after Scapolite. Fit vesuvianitenet16 for the ordered events, vesuvianitewalk16 at all ages and vesuvianiteear16 for extra sound cues. All three ran twice on the local GPU with three seeds per fit. The 58 configuration outputs matched across runs. Nine development summaries reproduced byte for byte. Both reserves stayed closed.
+
+## Andalusite moves the prediction to the injury tick
+
+At 10,230 development injuries, the model projected the ten players' possible sight lines from their last quarter second of movement. It forecast the first death, killer and returning teammate during the next two seconds. All potential trios compete with no gun trade. Training now pools injury, +16 and +32 ticks across the same game folds. All probabilities are spectator estimates.
+
+| Strict development score at injury | Current lines and history | Projected lines |
+| --- | ---: | ---: |
+| Named trader or none, summed Brier | .209213 | .204379 |
+| Named trader who also survives or none | .197063 | .193227 |
+| Wounded side's player differential improves, ties or worsens | .557785 | .550499 |
+| Joint remaining counts | .685121 | .670060 |
+| Correct teammate among 1,249 actual trades | 60.5% | 64.2% |
+
+The named trader gain was .004834 (95% series interval .003708 to .005946). Reassigning projections among live teammates scored .209019, removing graph mixing scored .208475 and omitting coarse sound scored .204280. Gains over current sight were .005057 on team refits and .004606 on map refits. At +32 ticks pooling earlier training clocks beat the prior single-age trader score .119032 with .117576 (.000382 to .002532 improvement). Intervals resample series with fixed forecasts. The same rounds contribute overlapping decisions and repeated experiments. Ranking conditional on a trade cannot measure alert precision.
+
+**Can a trade be more probable than the shooter's death?** The separate forecasts disagreed. Summing positive excess over possible first pairs gave .022587 per injury. A second GPU fit required the shooter to die before assigning probability to a return, with a separate outcome for other causes of death. It eliminated the excess and improved first gun killer death Brier from .099322 to .098860, but trader Brier was .205078. It assumes the identity of the shooter gives no extra information about subsequent casualties given the first victim. Test that assumption next.
+
+At injury the direct material and site model scored .161423 for round wins. Integrating predicted counts yielded .157436. Accounting for which players retained current health, equipment and site access and estimating a surviving return yielded .157521. The latter uses expected contributions within each count state and holds gear fixed. The constrained model with counts alone scored .157385, a gain of .000051 (−.000017 to .000118). At +32 it scored .158738, still behind Scapolite's .157790. Keep the existing winner model.
+
+### Gun timing and early support
+
+Among 81,205 live player decisions, exact nearby gun timing against 125 ms bins gave .101033 versus .101029 for personal firearm damage. Extra anonymous timing actually worsened the shot forecast on 3,946 quiet near-cue cases (.125145 to .129908). In contrast, **personal firing history** improved next-shot Brier from .070407 to .066700 in all 61 series, with damage improving from .100849 to .100550. This exploratory arm adds both timing and burst features. Separate them before attributing this to precise timing.
+
+An anonymous shot within 600 units on the injury tick helped predict a quiet helper hitting the attacker (.037428 to .036620). Attacker range alone gave .036628 and excluding that attacker's reports removed the gain. This looks like a proximity signal. For 30,544 eligible teammates, projected movement and contact timing improved delayed first gun damage with survival from .04210 to .04048. Early personal contact counted as a miss. Neither this nor forecasting recovery of dropped C4 produced a clear winner gain.
+
+Run andalusitesound16, then andalusitenet16, andalusiteear16 and andalusitelink16 after Vesuvianite. All 42 GPU configurations repeated with three seeds and matching hashes. All eight summaries matched on repeat. Development only. Both reserves remain closed.

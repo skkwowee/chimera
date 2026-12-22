@@ -2809,3 +2809,15 @@ At a 2.5% threshold the model called an exact killer, victim and trader in 722 o
 - Mirage round 43, tick 385154. CT1 killed T3 at 0.219 seconds and T1 returned it at 0.750. The Ts still lost.
 
 For a player's review, use only their own recording and known teammates. Ask “When your teammate took contact, what information did you have? Could you cover the next angle while keeping a route back?” Keep hidden locations, inferred sounds and projected lines in the spectator view.
+
+## Andalusite asks who can follow at first damage
+
+Open the local andalusite.html as a spectator. Estimate the wounded side's player differential two seconds ahead. Then reveal the sequence. The trade, survival and count estimates are separate and can disagree. Projected openings and sound cues cannot establish what a player saw or heard.
+
+At 5% the first exact sequence alert covered 1,468 of 1,783 rounds. Of those, 193 hit and 1,275 missed (13.1% observed, 11.0% forecast). The current-line pick got 176 right at those same pauses. Median lead among hits was 0.266 seconds to the first casualty and 1.031 to the trade. Only 23 gave half a second to the opening. Of 193 correct trades, 175 traders survived the window and their side won 88 rounds. The quiet list at 2% got 174 of 1,609 right. These results support replay review only.
+
+- Mirage R18 tick 173257. T4 had no estimated line to CT1. Projected positions opened one 33% of the time by weight. CT1 killed T2 after 0.109 seconds and T4 traded at 1.531. The Ts won.
+- Vertigo R12 tick 93871. The forecast gave T1 a projected opening of 60% and the full sequence 46%. CT4 killed T3 at 0.359, no trade followed and the Ts lost.
+- Nuke R12 tick 108462. CT4 killed T1, T2 and T5 before T4 traded at 1.922. The pick was right but the Ts lost. Review spacing before the second death.
+
+With one second of warning required, the simpler delayed-support model got 70 of 477 first alerts right at 12%, with 407 misses. At a 30% threshold for a C4 drop without prompt pickup, 173 of 368 alerts hit but only 25 hits gave half a second before the drop. Round endings may also prevent a pickup. For player review, stay with known teammate actions and the player's recording. Ask “When your teammate took damage, how soon could you cover them? Who could recover the bomb if the carrier fell?”
