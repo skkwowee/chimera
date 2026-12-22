@@ -5416,3 +5416,39 @@ On 1,947 high reciprocal readings the strongest pair had exactly one gun death 6
 - On 13,169 preplant pauses two seconds after a wound, Relay adds pre-injury gunfire and turns, yaw alignment and the victim's movement away from the shooter near site. Strict T-win Brier .125297 to .124391, gain .000906 [.000303, .001503]. Team .124032, map .124247. First per round .174122 to .173016, interval crosses zero. The 2,444 fresh follow-up readings improved .116384 to .113458. Swapping victim movement hurt .000359. Matched pre versus post windows were inconclusive and five-second mortality worsened .002115. Hundreds of terms and weights were screened on development outcomes. This is exploratory.
 
 Strict excludes both teams, event and map. Team refits allow the map. Map refits exclude only that map. Intervals resample series with forecasts fixed and omit selection and refit uncertainty. Repeated readings overlap. Development only. From Akaganeite caches run lepidocrociteopponent16 and lepidocrociteally16 on GPU, then score, combine, duel and deck with that prefix. Cue, view and value run separately. Use BRAUNITE_CACHE for local predictions and offline cards.
+
+## Crocidolite · Follow the shooter who finishes the kill
+
+### What was already happening before damage?
+
+Of 657 distinct eligible injuries followed by motion away from the shooter above 22 units per second, 321 were already moving away at that speed. The share was 48.9% [45.0%, 52.8%], 50.3% on fresh hits and 29.7% using another teammate's movement. Changing the observation windows gave 32.9% to 62.3%. A post-hit retreat alone is poor evidence that the hit triggered movement.
+
+On 13,169 preplant pauses two seconds after damage, Flank adds victim facing, directional change and a low-ammo indicator to Relay. T-win Brier .124391 to .123885, gain .000505 [.000208, .000806]. First per round .173016 to .171875, gain .001141 [.000234, .002152]. Team and map refits .123552 and .123782. Five-second mortality and loss balance worsened slightly. Ammo can change when players switch items. The score is highly exploratory after screening hundreds of choices on these development labels.
+
+### First source, gun killer and survival
+
+The second study uses the existing 7,891 post-kill readings, a quarter second after the initial checkpoint. In the ten-player grid, 2,366 victim gun deaths occurred before the original kill plus 1.5 seconds or round end. First source differed from the killer for 158 deaths after splitting ties. In 280 cases the finisher died by any cause within a further 1.5 seconds, including on the kill tick. These counts can repeat events across readings.
+
+Stage learns the first source and severity, then who finishes given the first source, then finisher survival. Flat jointly normalizes all 61 paths. Direct predicts 21 outcomes without a first source for lethal wounds. All predictions integrate possible events using prefix features alone. Summed Brier across ten recipients follows.
+
+| Target | Stage | Flat | Direct |
+|---|---:|---:|---:|
+| All 21 outcomes | .754996 | .754781 | .755255 |
+| Finisher or no gun death | .414594 | .413600 | .414615 |
+| Gun death with finisher falling | .034014 | .034027 | .034022 |
+| Different finisher | .018697 | .019157 | Unavailable |
+
+Flat improved finisher identity over Stage by .000994 [.000445, .001576]. Stage improved the switch forecast over treating the finisher as independent of the first source by .001656 [.000875, .002362]. Against multiplying predicted death risk by the training rate of switches, the gain was .000602 [.000402, .000822]. Stage still forecast only 125 switches in total. Its estimate of 282 fallen finishers was closer to the observed 280. The corresponding Brier gain over training rates was .000206 [.000067, .000361].
+
+### From individual exchanges to round odds
+
+Apply the prior single-death correction to all matched pairs. Draw proportionally from all nine combinations where neither dies. Every player's injury distribution stays fixed. Team injury Brier .428970 to .428054, gain .000916 [.000473, .001345]. The first reading per round was uncertain. Team and map gains .000894 and .000975. Using Flat to replace the individual risks as well lowered gun-loss balance Brier from .283890 to .282859 and from .299924 to .298702 on first readings.
+
+Expand the team model from 36 to 81 outcomes by tracking whether any finisher against each side falls. Assign reply risk conditional on each victim's gun death. This approximation can miss links between kills. Original killer side round Brier .136228 versus .136214 without the extra flags, .136238 for Ferberite and .137136 for state alone. No clear gain over the earlier fight models. Fine crosshair offsets in game units, short extrapolations of aim and movement and interactions with estimated gunfire and steps also failed to beat a matched blank. Both arms already had the original projections and demo cues.
+
+### Coordinating after a teammate's kill
+
+- Among 1,172 first nonlethal helper hits per trio, weapon, damage, shot and movement features improved prediction of another helper shot within 125 ms from .114439 to .094042, gain .020397 [.016169, .024673]. First of 748 rounds .110196 to .092669. Team and map .090474 and .091360. Substituting the original killer's weapon hurt .01274. Swapping firing histories was inconclusive. Combining predicted shots, repeat hits and lethality improved ten-way timing .701456 to .690810. No clear round gain.
+- For quiet responders, stronger regularization in follow-up tests improved signed movement Brier .19487 to .19302. Direction was right on 402 of 705 movers. In 84 cases still alive without sight at half a second, subsequent trades were 8/31 after a rival shift toward a projected opening versus 2/53 otherwise. These are unmatched spectator observations. Small lateral probes gave little directional signal.
+
+Development only. Strict refits exclude both teams, event and map. Team refits allow the map. Map refits exclude only the map. Intervals resample series with predictions fixed, omitting model selection and refit uncertainty. Starting from Lepidocrocite caches, run crocidolitefinish16 and crocidoliteaim16 separately on GPU, then score, fold, price, check, rare and deck with that prefix. Cue, view and value are separate. Use BRAUNITE_CACHE for local artifacts.

@@ -3571,3 +3571,22 @@ The adjusted list uses a correction chosen after seeing the misses. Lists overla
 - In the separate quiet helper study, 51 of 86 nonlethal hits led to the pair finishing the target before either friendly fell. The helper finished 37 and the original killer 14. At 65%, only 23 of 34 alerts converted against 80.5% forecast. On Mirage 2382614 R23 tick 214340, T1 finished CT5 34 ticks after T2's hit.
 
 Keep opposing locations and forecasts in offline spectator review. For player review, replay the player's own audio, view and calls. Ask whether the turn or retreat started before damage, and which teammate was ready to follow up. The demo cannot establish what anyone heard or why they moved.
+
+## Crocidolite · Who finishes the kill?
+
+Pause a quarter second after the first reading. Name a victim and the opponent who will finish the kill. Other fights can happen first. Check the finisher's survival for another 1.5 seconds or through round end. Each list takes the first qualifying call per round across 1,777 eligible development rounds. Lead measures time to the gun kill.
+
+| Call | Calls | Hits | Misses | Forecast | Observed | Median lead |
+|---|---:|---:|---:|---:|---:|---:|
+| Exact kill at 45% | 596 | 382 | 214 | 57.2% | 64.1% | 266 ms |
+| Exact kill and survives at 40% | 572 | 326 | 246 | 51.3% | 57.0% | 250 ms |
+| Exact kill then falls at 8% | 146 | 11 | 135 | 8.9% | 7.5% | 188 ms |
+| Another player hits first at 5% | 94 | 9 | 85 | 6.5% | 9.6% | 500 ms |
+
+Use the last two lists to study misses. In the Fall list, 98 predicted pairs were correct but only 11 finishers died in time. A finisher death can have any cause.
+
+- B8–MIBR, Ancient R12 tick 83077. T1 hit CT3 after 141 ms. T4 finished CT3 at 297 ms and survived the reply. CT still won.
+- Falcons–MOUZ, Dust2 R7 tick 59005. CT5 hit T1 at 94 ms for 46 HP. The 87% kill call missed. T won.
+- In the separate helper study, 383 of 415 alerts at 85% correctly predicted another shot. Median lead was just 94 ms. On Dust2 2378459 R18 tick 165480, CT5 fired seven ticks later but took 19 ticks to finish T1. A firing window is only one part of a trade.
+
+For player review, rewind before the hit and check movement, weapon and calls from that player's own perspective. Keep inferred enemy movement and positions in spectator review. A change in direction cannot by itself tell us what the player heard or intended.
