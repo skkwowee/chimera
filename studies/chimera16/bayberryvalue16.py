@@ -106,7 +106,7 @@ def logits(mask, y, v, x, shift, terms, grid, role, actual, reward, observed):
     return base, reward[v] @ beta[-reward.shape[2] :]
 
 
-def collapse(z, v, law, chain, still, heads, grid_prices, forced, took, drawn):
+def collapse(z, v, law, chain, still, heads, grid_prices, forced, took, drawn, mask_prices=None):
     # Evaluate only nonzero joint-law states. Preserve null when no
     # feasible recovery has positive mass.
     row, mask = np.nonzero(law)
@@ -141,6 +141,8 @@ def collapse(z, v, law, chain, still, heads, grid_prices, forced, took, drawn):
         def average(score, local=local):
             return np.bincount(row, weight * (local * score).sum(1), minlength=n)
 
+        if name == "bay" and mask_prices is not None:
+            mask_prices[row, mask] = (local * prices).sum(1)
         result[name] = average(prices)
         result["p_" + name] = average(p)
         if name == "bay":
@@ -149,7 +151,7 @@ def collapse(z, v, law, chain, still, heads, grid_prices, forced, took, drawn):
     return result
 
 
-def panel(z, s, data, role, trans, weight, ok, events, reward, geom):
+def panel(z, s, data, role, trans, weight, ok, events, reward, geom, mask_prices=None):
     raw, state, plant, end = data
     t, d, r, y = z["t"], z["d"], z["r"], z["y"]
     n = len(r)
@@ -220,6 +222,8 @@ def panel(z, s, data, role, trans, weight, ok, events, reward, geom):
         reject = forced & ~drawn[:, None]
         fixed = np.where(forced, took, no)
         p = np.where(reject, 0, p)
+        if mask_prices is not None:
+            mask_prices[v] = p * pa + (1 - p) * fixed
         value = (law[v] * (p * pa + (1 - p) * fixed)).sum(1)
         bank["certain"][v] = base[v] + weight[v] * (value - base[v])
         bank["p_certain"][v] = (law[v] * p).sum(1)
@@ -245,6 +249,7 @@ def panel(z, s, data, role, trans, weight, ok, events, reward, geom):
         heads = [logits(u, plant, *trargs), logits(u & ~plant, end, *trargs)]
         for mask in masks:
             heads.append(logits(u & mask, y, f, x, prior, terms, grid[local], None, personal, benefit, payoff))
+        subset_prices = np.zeros_like(law[f]) if mask_prices is not None else None
         out = collapse(
             z,
             f,
@@ -256,7 +261,10 @@ def panel(z, s, data, role, trans, weight, ok, events, reward, geom):
             forced[local],
             took[local],
             drawn[local],
+            subset_prices,
         )
+        if mask_prices is not None:
+            mask_prices[f] = subset_prices
         for key, value in out.items():
             bank[key][f] = value if key.startswith(("p_", "e_")) else base[f] + weight[f] * (value - base[f])
     for key in ["certain", "bay"]:

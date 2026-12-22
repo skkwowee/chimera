@@ -2869,3 +2869,13 @@ The one-unit penalty got 453/803 exact outcomes right versus 430 previously. Mea
 * MOUZ–Falcons Dust2 R9 tick 67677. CT4’s estimated chance of a separate fight rose from 8.8% to 45.3%. The line to T4 opened eight ticks later. CT4 killed T4 at +37 ticks and CT1 finished T2 one tick later.
 
 In the separate blocked-line test, 55 of 66 alerts anticipated another fight, but only one gave half a second before either player fired. The sound study named the right danger sector on 57 of 464 alerts. Eleven correct calls gave at least a second. Keep opponent identities in spectator analysis. In your own recording, review which direction you turned after a possible cue and whether a teammate could still cover your previous angle. The demo cannot establish what you perceived or why you moved.
+
+## Bastnasite | Was there time to respond?
+
+At the first 30% call per round, the spectator model named the eventual killer and victim within 79 ticks on 843 of 1,079 calls across 1,798 rounds. Requiring the exact time interval left 393 hits and 686 misses. The observed 36.4% was close to the predicted 35.3%, but the median lead on hits was only 0.234 seconds. None gave half a second. Selecting the last interval separately at 9% produced 27 hits in 480 calls (5.6% versus 11.0% expected). Only 14 gave a full second.
+
+* Dust2 R14 tick 133665. CT5 injured T2. The call had CT2 killing T1 in ticks 9–24. It happened at +28, a timing miss. T lost.
+* Ancient R5 tick 25337. CT2 killed T2 at +77, inside the predicted late interval. T lost.
+* Mirage R5 tick 30559. T4 hit CT2 at +22. CT2 killed T4 five ticks later. An exposed teammate can still win the exchange.
+
+On 7,957 post-kill pauses estimated sound bearings helped predict turn direction. Of 150 alerts, 72 got the turn right and only 13 also met the wider coverage criterion. Keep opponent forecasts in spectator review. In your own recording, check which angle you held before turning, what you could hear and whether a teammate still watched that angle. Demo bearings cannot establish what a player heard, intended or caused.
