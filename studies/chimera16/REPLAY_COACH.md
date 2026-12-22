@@ -3590,3 +3590,22 @@ Use the last two lists to study misses. In the Fall list, 98 predicted pairs wer
 - In the separate helper study, 383 of 415 alerts at 85% correctly predicted another shot. Median lead was just 94 ms. On Dust2 2378459 R18 tick 165480, CT5 fired seven ticks later but took 19 ticks to finish T1. A firing window is only one part of a trade.
 
 For player review, rewind before the hit and check movement, weapon and calls from that player's own perspective. Keep inferred enemy movement and positions in spectator review. A change in direction cannot by itself tell us what the player heard or intended.
+
+## Riebeckite · Check the active item before calling a reload
+
+The spectator cards show each living player's item at the pause and changes during the prior quarter second. The item can change again before contact. Review the first qualifying call per list across 1,777 development rounds. Lead is time to the predicted kill on correct calls.
+
+| Call | Correct | Misses | Forecast | Observed | Median lead |
+|---|---:|---:|---:|---:|---:|
+| Exact kill at 45% | 381/599 | 218 | 58.1% | 63.6% | 281 ms |
+| Kill and survive at 40% | 334/590 | 256 | 51.9% | 56.6% | 266 ms |
+| Kill then fall at 8% | 12/165 | 153 | 9.1% | 7.3% | 250 ms |
+| Different finisher at 5% | 10/117 | 107 | 6.5% | 8.5% | 461 ms |
+
+The last two lists are low-probability review cases. For the survival lists, follow the finisher for another 1.5 seconds or until round end.
+
+- G2–MOUZ, Inferno R20 tick 195557. The player had C4 selected throughout the interval. Zero ammo and no shots provide no evidence of an empty gun. T lost despite the optimistic forecast.
+- Dust2 2389984 R11 tick 98946. CT5 fired after three ticks, missed T2 and fell after twelve ticks despite an 88% forecast of interruption.
+- Falcons–MOUZ, Dust2 R7 tick 59005. Adding exact items still left an 86% forecast that CT5 would kill T1. CT5 hit T1 for 46 HP, and T1 avoided a gun death during the window.
+
+In player review, check the selected item, actual reload and the player's view and audio before discussing an opportunity to shoot. Keep inferred enemy readiness, location and timing on the spectator screen.

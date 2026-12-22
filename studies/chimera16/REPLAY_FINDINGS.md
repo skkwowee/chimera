@@ -5452,3 +5452,33 @@ Expand the team model from 36 to 81 outcomes by tracking whether any finisher ag
 - For quiet responders, stronger regularization in follow-up tests improved signed movement Brier .19487 to .19302. Direction was right on 402 of 705 movers. In 84 cases still alive without sight at half a second, subsequent trades were 8/31 after a rival shift toward a projected opening versus 2/53 otherwise. These are unmatched spectator observations. Small lateral probes gave little directional signal.
 
 Development only. Strict refits exclude both teams, event and map. Team refits allow the map. Map refits exclude only the map. Intervals resample series with predictions fixed, omitting model selection and refit uncertainty. Starting from Lepidocrocite caches, run crocidolitefinish16 and crocidoliteaim16 separately on GPU, then score, fold, price, check, rare and deck with that prefix. Cue, view and value are separate. Use BRAUNITE_CACHE for local artifacts.
+
+## Riebeckite · Who can answer the shot?
+
+Read all ten players' active items, ammunition, reload status, attack clocks and recoil at the post-kill readings and 16 ticks earlier across 83 development demos. Check live health and ammo against independently sampled poses. These are spectator observations. The timers approximate readiness and cannot establish that a particular shot was available. At the quarter-second clock there were 53,099 live player observations over 7,891 pauses.
+
+### Next 125 ms
+
+A shared ridge logistic model uses facing, lines, opposing pressure, movement, flash and recent gun, step and damage reports. Adding weapon and timer data lowered the summed Brier for who fires from .312098 to .264199. Gain .047899 [.044007, .051861] across all 61 series. First per round .344158 to .293983. Team and map refits scored .256186 and .254197. Giving each player a living teammate's extra fields where possible scored .321037. The full training sweep timed out. For this test only, train both arms on the same seeded one-sixteenth sample in each fold and score all held actors. A shot does not identify its intended target.
+
+### Who hits, who finishes and what happens to the finisher?
+
+The GPU models use all training readings. Add active items to the Crocidolite 61 paths. Compare with an equal-width blank, holding the estimated opposing associations and the 36 round prices fixed.
+
+| Summed Brier except round win | Blank | Current | First reading blank | First reading current |
+|---|---:|---:|---:|---:|
+| Individual injury and finisher outcomes | .754400 | .748075 | .860657 | .853099 |
+| Killer identity or no gun death | .413553 | .408967 | .451164 | .444462 |
+| Gun loss balance | .283080 | .280059 | .298376 | .293603 |
+
+The first row improved by .006326 [.004822, .007891]. Team and map gains .006868 and .006775. Earlier items with projected clock decay scored .749223 and teammate assignments .757045. Direct prediction without first-source attribution scored .749018. Conditioning explicitly on the first source scored .748506.
+
+Original killer side round Brier .136221 to .136200, gain .000021 [−.000188, .000223]. Adding equipment totals directly to the prior price model worsened .136214 to .136690 on the earlier fight forecasts. The strongest evidence concerns the next action.
+
+### Other tests
+
+- In the separate preplant injury study, 428 of 495 distinct zero-ammo cases had a knife, utility or C4 active. Among 214 low-ammo firearm cases, 170 had recorded shots matching the magazine drop. Updated win heuristic .123773 versus .123885, uncertain and selected on development.
+- Transferring reply forecasts from 24,571 wounds to 1,172 helper trios improved ten-way timing .690810 to .685530. Fresh-trigger interruption by 250 ms improved .09208 to .08373. Predicted interruption was high at 12.1% versus 10.0%. The direct reply model nearly tied the sequence.
+- Observed rival displacement toward a wider opening preceded sight then trade in 8/79 cases versus 1/79 the other way. This weakened on first deaths. Predicted direction did not reliably improve contact or wins.
+
+Development only. Strict excludes both teams, event and map. Team allows the map. Map excludes only the map. Intervals resample series holding forecasts fixed. Overlapping readings and model selection limit inference. Build Hausmannite and Maghemite banks, then run riebeckitekit16, base, ready, time, price, score and deck with the same prefix and BRAUNITE_CACHE. Cue, value and view run separately.
