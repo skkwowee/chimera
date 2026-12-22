@@ -5344,3 +5344,41 @@ Gain over state .000897 [.000305, .001447], over Hausmannite .000456 [.000047, .
 - Across 2,516 readings, test whether a previously quiet teammate damages an exposed rival before the original shooter falls. Projected lines improved the staged round forecast .165767 to .165373, gain .000394 [.000105, .000723]. The comparison with direct and the first-per-round result were uncertain. In 38 matched screened pairs the projected opener helped six times versus zero, but borrowed movement gave six versus one.
 
 All results use development games. Strict refits exclude both teams, event and map. Intervals resample series 10,000 times with predictions fixed. They omit model selection and refit uncertainty. No validation or independent confirmation. The results cannot establish perception or causal effects. From the Hausmannite and Maghemite caches, run ferberiteduel16, roles and life with the same prefix, then score, price, survive and deck. Cue, view and value are separate analyses.
+
+## Akaganeite · Who takes damage and what does it cost?
+
+**Teammate intervention and the original shooter's survival need separate forecasts.** On 2,516 readings with a quiet helper available, modeling who resolves the threat first improved round Brier .165373 to .161098. A version ignoring helper hits scored .160968. The strongest explanation so far is distinguishing whether the shooter clears the angle or gets killed.
+
+### The race to resolve a threat
+
+The original killer has a head or chest line to an opponent. At least one living ally has neither fired nor dealt or taken damage since 15 ticks before the kill. Read at the first sample 0–7 ticks after the kill, then +16 and +32 ticks if eligible. Predict which event happens first by original kill +128 ticks or earlier round end. The killer can clear a named opponent, a quiet helper can land gun damage on one, or the killer can fall to any opponent. Ties and no resolution share a fourth class. An intervening active ally kill does not terminate the clock.
+
+Predict the original shooter's death and clearance from the duel, then add ally geometry to identify help. Score all four results together. Brier improved from .568245 to .555662 over using duel geometry throughout, gain .012583 [.006238, .018616]. Average conditional win odds over the forecast branches. Strict gain .004275 [.001695, .006806] versus Ferberite's earlier help model, .006027 [.003460, .008500] versus direct. Team and map refits gained .004388 and .002017 over Ferberite, with the map interval crossing zero. On 941 first readings .185651 to .182845 was uncertain. The .000131 difference from ignoring help was also uncertain.
+
+### From individual encounters to team losses
+
+A separate experiment uses all 31,693 Ferberite readings. For each living recipient, name the first opposing source of gun damage and classify cumulative opposing gun damage before original kill +96 ticks. Use light under 40 HP, heavy at least 40 HP, or opposing gun death, which overrides damage. Include no event. This recipient-specific task allows simultaneous fights and multiple players to be wounded by one opponent.
+
+At +250 ms across 7,891 readings, direct prediction of source and severity scored .737311 versus .738208 for predicting the source then severity. These scores sum across classes and all ten slots. Adding shot intervals, recent damage, steps and changes in lines and alignment gave .735602 versus .737880 with equal-width blank channels, gain .002279 [.000981, .003615]. Stale history scored .738286 and another player's recent activity .738842. Adding just recent damage reached .735632. Detailed footstep reports alone scored .738010. The gain mostly tracks recent damage.
+
+Each team can emerge clean, with only light wounds, with a heavy wound but no gun death, with one gun death alone, with one gun death and another player wounded, or with multiple gun deaths. Compare 36 joint outcomes. Team loss balance uses the difference in gun deaths capped at two per side.
+
+| Model at +250 ms | Joint Brier | Loss balance Brier |
+|---|---:|---:|
+| Direct team prediction | .443777 | .301004 |
+| Predict first side hurt, then team outcome | .438630 | .296293 |
+| Combine individual Tempo forecasts independently | .431385 | .295195 |
+| Adjust the most likely reciprocal fight | .429643 | .285988 |
+
+For each opposing pair, multiply the probability that each is the other's first damage source and the recipient later suffers a gun death, including death on the same tick. Choose the largest product. Those two deaths may both occur, especially if others finish the fight. Reduce their joint probability by this product, limited by the probability of neither taking damage. Reduce the neither outcome by the same amount and add it to each single-death outcome. The procedure preserves each player's probabilities and each side's six-state distribution. Combine the remaining eight independently.
+
+This adjustment gained .001742 [.000707, .002759] over independence on joint outcomes and .009207 [.006941, .011542] on loss balance. Joint gains held in team and map refits (.001861 and .001982). First per round had an uncertain joint result but improved balance by .005712 [.001281, .009827]. Selecting a pair from death risk alone scored .430123 on joint outcomes and essentially tied on balance. Applying a similar penalty to all reciprocal damage hurt (.434183). Return fire can wound both players.
+
+Fit the original killer's round price using one random training reading per kill. With the same first-side forecasts, adding wounds beyond deaths improved .136574 to .136538. Pricing the adjusted individual forecasts gave .136262 versus .137136 for state alone. It did not clearly improve on Ferberite's .136238 for next killer, victim and survival. Keep those forecasts separate for now.
+
+### What movement and gunfire can explain
+
+- At 13,169 preplant wound +2 s readings, Brace credits slowing near the likely site without HP loss and turning by injured opponents of a recent killer. Strict T-win Brier .125696 to .125297, gain .000399 [.000156, .000652]. Team .124912, map .125064. First per round .174518 to .174122 remained uncertain. A half-distance projection using wall constraints lowered mean squared endpoint error from 25,340 to 23,925 game units squared. The win benefit of map constraints alone remains uncertain. Removing visibility tied, and isolating turns after damage hurt. More than a thousand correlated development variants were screened.
+- Across 1,327 quiet responders, add angular support from anonymous gunshot reports estimated at living teammates' positions. Predict whether a point along the fallen ally's last gaze is within 128 units of the killer's eye at the reading. Per-probe Brier .107062 to .101564. Among 139 projected openings .18572 to .16033. Proximity does not establish sight. No clear same-rival sight, trade or victory gain followed.
+
+Development only. Strict omits both teams, event and map. Team refits allow the map and map refits exclude the map alone. Intervals resample series 10,000 times with predictions held fixed. They omit refit and selection uncertainty. Repeated readings overlap. No perception or causality claims. From Ferberite caches run akaganeiteinjury16, burden and tempo with the same prefix, then score, price, link and deck. Cue, view and value are separate checks.

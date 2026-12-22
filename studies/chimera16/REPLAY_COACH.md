@@ -3532,3 +3532,22 @@ Use slow replay. Only 143 correct calls on the 50% list gave at least 250 ms lea
 - In the separate screened helper study only 13 of 59 calls hit, 24% forecast and 22% observed with 580 ms median lead. Vitality–Falcons Anubis R14 tick 129539 shows T4 hitting CT2 37 ticks later. PARIVISION–MOUZ Dust2 R14 tick 123786 shows T3 clearing CT5 before T2 could help. That miss does not imply bad support.
 
 For player review, hide the forecast, enemy positions and spectator view. Ask what the player could verify from their own angle, audio and team calls before changing speed or turning. A projected opening along a teammate's line is a replay prompt. It cannot prove the player heard a shot or knew an opponent was there.
+
+## Akaganeite · One forecast per recipient
+
+In the spectator deck, pause 250 ms after the initial kill reading. Pick who will hit a particular player first before 1.5 seconds from the original kill. A shot elsewhere does not cancel that call. For a death call, any opposing gun kill of the named recipient counts. Wounded calls require gun damage without an opposing gun death. The player could still die another way.
+
+| First qualifying call per list in 1,777 rounds | Calls | Correct | Misses | Expected | Observed | Median lead on hits |
+|---|---:|---:|---:|---:|---:|---:|
+| Pair ≥45% | 1,027 | 710 | 317 | 65.2% | 69.1% | 203 ms |
+| Pair ≥65% | 626 | 509 | 117 | 77.0% | 81.3% | 156 ms |
+| Death ≥40% | 860 | 524 | 336 | 55.1% | 60.9% | 344 ms |
+| Wounded ≥20% | 887 | 229 | 658 | 24.7% | 25.8% | 313 ms |
+
+On the 65% list, just 174 correct calls gave at least a quarter second of warning. Lead for Wounded is time to first damage. The final classification requires the rest of the window. Review these at reduced speed.
+
+- Aurora–PARIVISION, Dust2 R20 tick 183664. T4 hit CT2 after 109 ms. CT2 died after 344 ms. The gap between those events is the window for reviewing the response.
+- Falcons–MOUZ, Dust2 R7 tick 59005. The model gave T1 an 86% chance of gun death. CT5 hit T1 after 94 ms for 46 HP, but T1 avoided a gun death in the window and T won. A correct damage call can still produce an incorrect death prediction.
+- In the separate helper race, 36 of 66 help alerts hit against 35% predicted, with 380 ms median lead. On MOUZ–G2 Vertigo R10, T1 cleared CT4 after ten ticks. The forecast put 70% on clearance, correcting an earlier helper false alarm. A quiet ally can remain quiet because the fight has ended.
+
+Keep enemy locations, inferred gunfire sectors and probabilities on the spectator screen. In player review, use the player's own view, audio and calls. Ask what changed between the first hit and the decision to keep fighting or move. Demo cues alone cannot tell us what they noticed.
