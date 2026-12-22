@@ -2974,3 +2974,15 @@ A 20% cutoff identified the pair on 64/151 first calls with 87 misses across 1,1
 For player review hide all unseen opponents. Use the player's own recording to check what was audible, when vision recovered and when they could safely shift aim. Demo markers and apparent alignment cannot establish perception or intent.
 
 For an objective check use FURIA–Falcons Mirage round 22 tick 179478. Adding bomb, zone and kit context moved the wounded side’s forecast from 45.8% to 71.0%. All inventory and weapon terms gave 73.3%. They won. Confirm the bomb information actually available to each player before discussing the decision. These model comparisons use spectator information.
+
+## Anatase | Three ways an opener can unfold
+
+Use the spectator deck anatase.html. The first target is the first opponent hurt by the first gun user among the two marked players. Clean requires dealing damage before taking any opposing gun damage and surviving the next 1.5 seconds.
+
+- Legacy–M80 Dust2 round 16 tick 157522. T1 had an 81% pair call against CT4. T1 took damage after 19 ticks and hit CT4 one tick later. Correct target, late response.
+- G2–Spirit Mirage round 14 tick 117342. CT3 fired and hit T4 after 14 ticks, took no gun damage during the window and survived. The clean forecast was 52%.
+- Spirit–Vitality Nuke round 18 tick 157242. CT2 fired and hit T3 in five ticks, then died seven ticks later. The 53% clean forecast failed.
+
+Across 1,808 rounds the first 20% pair call triggered in 807. There were 333 correct and 474 misses, 41.3% observed against 36.2% expected. Median lead to damage was .61 seconds. Only 32 successes had a full second before either candidate fired or took gun damage. Clean calls at 10% got 238/1,054 right versus 19.9% expected.
+
+For individual review use the player's recording. Mark the first confirmed sound, when the sightline opened and when the player could fire. Keep spectator positions and inferred sound directions out of player advice.
