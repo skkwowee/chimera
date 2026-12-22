@@ -1,0 +1,83 @@
+"""Malachite. Compare symmetry with directional controls.
+
+Proper summed Brier over all paths, identity of the first turn,
+the 40..64 tick centered view and separately late hits and trades.
+A trade requires finishing the original killer after the wounded
+player falls and surviving through the two-second deadline. First
+hit need not coincide with the finish. Intervals resample series.
+"""
+
+import numpy as np
+import pandas as pd
+from history16 import development
+from malachitemirror16 import MAIN, OUT, SPLITS, TEST, load, path
+from malachitescore16 import loss, tasks, truth
+from malachitescore16 import read as prior
+from rotateroute16 import bootstrap
+
+
+def read(z, s, k):
+    with np.load(path(s, k)) as f:
+        for col in ("r", "tick", "j"):
+            np.testing.assert_array_equal(z[col], f[col])
+        return f["pred"].astype(float)
+
+
+def main():
+    z = load()
+    y = tasks(truth(z))
+    d = development()[0]
+    rows = []
+    scopes = {"all": np.ones(len(z["r"]), bool), "initial": z["initial"], "flank": z["flank"], "cold": z["cold"]}
+    stat = {k: bootstrap(d, z["r"][m]) for k, m in scopes.items()}
+    for s in SPLITS:
+        main = tasks(read(z, s, "mirror"))
+        for k in MAIN[1:] + ("chain", "baseline", "simple_chain") + (TEST if s == "strict" else ()):
+            sources = {"chain": "chain", "baseline": "unsigned", "simple_chain": "simple"}
+            if k == "simple_chain" and s != "strict":
+                continue
+            a = tasks(prior(z, s, sources[k]) if k in sources else read(z, s, k))
+            for name, v in main.items():
+                if k == "winner" and name != "win":
+                    continue
+                if k == "turnonly" and name not in ("turn", "sharp", "center", "fire", "sequence", "win"):
+                    continue
+                if k == "direct" and name not in ("hit", "late", "clean", "trade", "impact", "win"):
+                    continue
+                base = loss(y[name], a[name])
+                score = loss(y[name], v)
+                for scope, m in scopes.items():
+                    if scope != "all" and name not in (
+                        "turn",
+                        "center",
+                        "fire",
+                        "through",
+                        "late",
+                        "hit",
+                        "trade",
+                        "win",
+                    ):
+                        continue
+                    if scope in ("cold", "flank") and s != "strict":
+                        continue
+                    rows.append(
+                        dict(
+                            split=s,
+                            scope=scope,
+                            task=name,
+                            ref=k,
+                            n=m.sum(),
+                            events=y[name][m].sum(),
+                            mean=v[m].sum() / m.sum(),
+                            base=base[m].mean(),
+                            score=score[m].mean(),
+                            **stat[scope]((base - score)[m]),
+                        )
+                    )
+    out = pd.DataFrame(rows)
+    out.to_csv(OUT / "malachiteorient.csv", index=False, float_format="%.10f")
+    print(out.query("split=='strict' and scope=='all' and ref=='unsigned'").to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

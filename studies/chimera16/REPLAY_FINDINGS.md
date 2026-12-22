@@ -3968,3 +3968,32 @@ Use the previous 6,480 +16 decisions and 52,094 live player slots. Separating oc
 Condition site presence, live avengers and original carrier survival on two-second casualty counts. Average over all 36 Jasper Both count branches. The primary site uses four outcomes for T and CT presence within 500 route units. Integrate that distribution exactly and plug expected secondary log odds into the win calculation. Conditional site Brier .328351 beat a geometric prior .337876 and unconditioned .331962. The unconditioned model did better for the original carrier. Round Brier .158165 beat the neural direct head .163140 but barely changed identical count pricing .158221 [−.000301, .000381 gain]. Jasper Space remains .157800.
 
 With Kyanite caches run labradoritenet then route, control then price, bank before burst and score, freeze and update, calls then deck. Cue, view and value are independent probes. All scripts use the labradorite prefix and 16.py ending. Two runs matched for 111 three-seed GPU configurations and eight aggregate tables.
+
+## Malachite · What does a quiet helper do next?
+
+### At impact
+
+Forecast 26,280 helper opportunities with no recent shot, HP damage or current estimated enemy screen. Use friendly state, anonymous step and gun sectors and possible screens through the wound. Treat the original shooter's later position solely as part of the outcome. Fit 84 paths for the first sharp turn by +32, possible centered view at +40 to +64 and firing by +64, then first damage timing and surviving trade status. Firing and early hits can precede the turn. Only 69 cases had all three in strict order, a sharp turn, a later center sample, then first damage after one second. Round end and death remain in the sample.
+
+Strict development excludes both teams, event and map. Report summed multiclass Brier or binary Brier, paired 95% intervals over 61 series with forecasts fixed. Team and map refits overlap. These comparisons are exploratory. Both reserves stayed closed.
+
+* Reflecting relative yaw, lateral movement and estimated cue sides and sharing weights across left and right improved turn Brier from .291747 to .287188 [.003618, .005505 gain]. The 84-path score fell from .407141 to .402708. Independent stages with the same symmetry scored .404745. They predicted first damage slightly better (.037495 vs .037710). The chain failed to improve side win over the direct outcome model (.195279 vs .194400).
+* At 3,382 apparent first contacts, direction improved sampled turn Brier from .317082 to .314743, uncertain [−.000308, .005106]. Wrong listeners scored .317684 and random reflection .318063. A separate 64 Hz turn test improved .333273 to .330582 [.000703, .004705] controlling the wounded teammate's angle. Among 606 opposing bearings, 126 turned toward the estimated gun side and 26 toward the teammate.
+* The planned acceleration test at ticks 13–24 compared with 1–12 gained .025 degrees per tick [−.048, .099]. An unrestricted timing search picked tick one. Restricting it to later intervals picked tick 23. Estimated sound direction predicts some turning. These times cannot establish when a player heard or reacted to a sound.
+
+### At half a second
+
+Refit on the same 3,699 pauses that remain eligible after half a second. Score the following two seconds. Spectator inputs include both teams. Do not use these results for player prompts.
+
+| Ten-player forecast | Impact state | Updated | Gain |
+|---|---:|---:|---:|
+| Remaining roster sizes | .678844 | .604467 | .074376 [.062806, .086120] |
+| Death in original pair | .175789 | .145175 | .030614 [.025326, .035754] |
+| Death outside the pair | .039831 | .037282 | .002549 [.001626, .003525] |
+| Win including updated ledger | .162495 | .160769 | .001726 [−.000044, .003446] |
+
+Updating only the pair's marginal risks gave .616871 roster Brier versus .610564 for all players under independence. Linking deaths improved another .006096. Freezing all enemy geometry cost .032033, but freezing estimated sight alone alongside current wall and aim features had no clear cost. With the same current ledger the win gain from updated counts was .000810 [−.000853, .002423]. The +16 benchmark covers different cases.
+
+The friendly model reached .166031 win Brier vs .167134 frozen, uncertain. Updating only friendly health, armor and gear improved .000890 [.000346, .001460]. Adding simulated audio to sight improved friendly roster Brier .003792 [.001324, .006265]. Helper reassignment was inconclusive. Timing, smoke and flashes are estimates.
+
+Run malachitebank then net and price for spectator results. Run react then chain and score, mirror and orient, calls and deck for friendly review. Cue, view and value are standalone. All names use the malachite prefix and 16.py suffix. Two runs matched across 70 three-seed GPU configurations and seven development tables.

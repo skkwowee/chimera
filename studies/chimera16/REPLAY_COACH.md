@@ -2682,3 +2682,15 @@ Pause at +32 in the local labradorite.html review. Compare the first return esti
 Of 2,206 eligible team-rounds, 152 crossed 30% for an already active helper. The model expected 45%, observed 75/152 with 77 misses. Median lead to the next shot capped by damage was just .063 s. For quiet helpers at 17%, 118/541 hit against 27.6% predicted, with .375 s median lead. Only 11/332 delayed trade-and-live calls hit. Keep these for review.
 
 A separate +16 forecast named the closest surviving friendly link at 1.75 seconds with 381/725 correct at 40%, 52.6% observed against 52.9% predicted. The 600-unit static ray ignores smoke and flashes. In 119 paired openings with at least a 300-unit spacing advantage, the closer side returned damage 18 times versus five. This comparison is retrospective. Predicting both opening actors in advance succeeded on just 18/519 first alerts.
+
+## Malachite · Check the second angle
+
+At the wound, pause the local malachite.html review. Pick a quiet teammate. Check their current turn and where they could cover the injured player. The cue labels assume friendly sharing and simulated hearing. The reveal shows outcomes. Nothing establishes intent.
+
+* The MongolZ–NaVi Ancient R12 tick 92676. T2 began turning toward the estimated gun side before T4 died at +23 ticks. T2 crossed 25° at +29, fired at +79 and traded at +98. The team lost. Review who could cover T2 after the shot.
+* Ancient R20 tick 153377. CT2 drew 93% for turning toward the report. CT2 turned the other way at .375 seconds. The side won.
+* Nuke R17 tick 137538. T2 fired at .500 s, returned damage at 1.031 s and completed a surviving trade at 1.219 s. The team still lost.
+
+At 28% the first turn alert covered 876/1,652 eligible rounds. There were 457 hits against 49.7% expected, 419 misses and .250 s median lead. Surviving trades hit 121/1,057 at 6.5%, 11.4% observed vs 11.0% expected. The 1.188 s median lead measures time to the kill. Only 91 correct calls had a first shot at least half a second out.
+
+In a spectator audit of 1,757 opening fights, 1,101 had a spacing gap of at least 300 units. The closer side returned damage 144 times versus 33. At 20%, 106/275 names hit, only 24 after half a second. Smoke and flash estimates added no clear gain beyond geometry. Nuke R6 tick 49868 shows the available reply. R13 tick 119550 shows the nearby helper exposed and damaged instead. Distance alone cannot establish that moving closer improves the chance of winning.
