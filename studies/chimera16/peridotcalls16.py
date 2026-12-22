@@ -1,0 +1,72 @@
+"""Peridot. First qualifying helper per round on strict development.
+
+Forecast at tick +38. Lead starts there and ends at each event,
+with first shot separately measured. Outcomes stop at +128.
+"""
+
+import numpy as np
+import pandas as pd
+from camelliaview16 import first
+from peridotscore16 import OUT, load, read, tasks, truth
+
+
+def lists():
+    b = load()
+    i, j = np.where(b["live"])
+    z = {k: b[k][i] for k in ("r", "tick", "v", "win")}
+    for k in ("shot", "lost", "hit", "finish", "trade", "quiet", "given", "damage"):
+        z[k] = b[k][i, j]
+    z["j"] = 5 * b["side"][i] + j
+    z["seen"] = b["screen"][i, j, :].any(1)
+    z["fired"] = b["history"][i, j, :, 0].any(1)
+    z["step"] = b["sound"][i, j, :, 0].any((1, 2))
+    z["hp"] = b["x"][i, j, -1, 5]
+
+    def flatten(p):
+        return {k: v[i, j] for k, v in tasks(p).items() if k not in ("win", "change")}
+
+    p = flatten(read(b, "strict", "chain"))
+    q = flatten(read(b, "strict", "blind"))
+    y = flatten(truth(b))
+    for k, cut in [("fire", 0.35), ("hit", 0.15), ("safe", 0.12), ("late", 0.08), ("trade", 0.05), ("loss", 0.20)]:
+        mask = z["quiet"] if k in ("hit", "late") else z["j"] != z["v"]
+        chosen = first(z["r"], z["tick"], p[k], mask & (p[k] >= cut))
+        assert len(chosen) > 0
+        good = y[k][chosen] > 0
+        yield z, p, q, k, cut, mask, chosen, good
+
+
+def main():
+    rows = []
+    for z, p, q, k, cut, m, idx, good in lists():
+        eligible = len(np.unique(z["r"][m]))
+        i = idx[good]
+        event = z[dict(safe="hit", loss="lost", fire="shot", hit="hit", late="hit", trade="finish")[k]][i]
+        assert (event <= 128).all() and len(event)
+        event = event - 38
+        rows.append(
+            dict(
+                task=k,
+                threshold=cut,
+                eligible=eligible,
+                calls=len(idx),
+                coverage=len(idx) / eligible,
+                hits=good.sum(),
+                miss=(~good).sum(),
+                expected=p[k][idx].mean(),
+                blind=q[k][idx].mean(),
+                observed=good.mean(),
+                median=np.median(event) / 64,
+                half=(event >= 32).sum(),
+                second=(event >= 64).sum(),
+                shot_half=((z["shot"][i] >= 70) & (z["shot"][i] <= 128)).sum(),
+                won=z["win"][i].sum(),
+            )
+        )
+    df = pd.DataFrame(rows)
+    print(df.to_string(index=False))
+    df.to_csv(OUT / "peridotcalls.csv", index=False, float_format="%.9f")
+
+
+if __name__ == "__main__":
+    main()

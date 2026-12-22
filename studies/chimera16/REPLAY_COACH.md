@@ -2718,3 +2718,16 @@ With every tick checked, the 15% damage threshold returned 33 hits and 124 misse
 Local onyx.html uses the separate sampled-screen network. Its 14% damage threshold covered 135 of 1,069 rounds, with 28 hits and 107 misses. It predicted 36.3% where 20.7% hit. Use it for replay questions only.
 
 A spectator check at +16 found both friends survived the next two seconds in 28/50 fights when only the helper remained exposed, compared with 162/454 when both remained exposed. The adjusted difference was 5.5 points [−11.4, 20.0] after current HP, movement and firing. These examples cannot show that breaking sight would have saved either player.
+
+## Peridot · Start the watch early and revisit it
+
+Pause at the wound. Which teammate can cover the next angle without exposing both players? Reassess the same teammate 38 ticks later. Check their facing, cover and whether they have already fired. The demo cannot tell us who heard the report.
+
+Of 99 early calls still eligible for the update, 18 of 50 retained at 15% hit the shooter, compared with 5 of 49 that fell below threshold. Refreshing reduced Brier from .17355 to .15972. Early calls gave a full second before both firing and damage on 11 successes. Waiting to start at +38 left only one.
+
+* Spectator review, NAVI–FaZe Nuke R12 tick 90838. T4 and T5 aligned and fired one tick apart. T5 died and T4 traded CT4 at +108. The estimate for T4 rose from 26.2% to 37.2%.
+* PARIVISION–Vitality Inferno R8 tick 86170. T5 rose from 11.5% to 24.2% but fired at +158, outside the scoring window. Review the option to stay covered before judging the delay.
+
+Local peridot.html uses a separate five-player model. At 15%, quiet damage calls covered 110 of 1,068 rounds with 34 hits and 76 misses. Mean forecast was 24.6% vs 30.9% observed. Median lead was .664 seconds to damage and only six hits had a second of lead. Among all helpers the 5% surviving trade list hit 50/283. Use it to inspect misses.
+
+In a separate spectator review of 135 first sight calls, 109 helpers fired within a second, 62 damaged the attacker and 22 did so before either friend took another hit. Median lead to fire was .17 seconds. Nuke R14 tick 110401 shows a longer opportunity. Slot 5 hit slot 10 after .94 seconds.

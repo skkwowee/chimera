@@ -4041,3 +4041,27 @@ In 3,699 spectator decisions at +32, cross each possible shot with equipped gun 
 In the friendly model, the fixed Nephrite purchase scaling rule improved win Brier at injury from .165765 to .165588 across 10,230 clocks and at +16 from .163292 to .163130 across 6,480 clocks. Omitting every round represented in the +32 study left 347 and 267 rounds with gains of .000034 and −.000035. Both intervals span zero. Transfer across clocks is sensitive to repeated fights.
 
 Run onyxbank then gear, score, aim, calls and deck from the Malachite caches. For spectator pricing run net then price with Nephrite inventory. Cue, value and view are separate studies. Names use the onyx prefix and 16.py suffix. Two runs matched across 54 three-seed GPU configurations and seven development tables.
+
+## Peridot · Which teammate answers and how much is that worth?
+
+### Forecasting later losses from a two-second position
+
+Keep the strong friendly purchase and joint casualty forecasts. For each possible surviving roster size, estimate the chance of no further death, the win rate if play stops and which side loses the next player otherwise. Work backwards through possible roster counts. Use observed continuations only to train on the allowed folds. The approximation freezes other information as the fight progresses. Strict development excludes teams, event and map. Paired 95% intervals resample series with held estimates fixed. Neither reserve was opened.
+
+* Across 10,230 injury clocks, the primary equal mix of the existing price and this recursive estimate moved win Brier from .165588 to .165336. The gain interval [−.000206, .000721] spans zero.
+* An exploratory variant retained the full initial forecast but restricted the continuation context to side, clock, counts, mean HP and gear. Its equal mix with Class reached **.164756**, gain .000831 [.000187, .001473]. Equal numbers improved from .226073 to .224257, while a side down to two or fewer showed no improvement.
+* The restricted mix improved numerically in all twelve overlapping clock and transfer checks. At +16 it scored .162614 vs .163130 and at +32 .164769 vs .165707. At injury, removing all rounds present at +32 left 347 rounds with gain .000390 [−.000973, .001742]. The simpler context alone reached .164895. Isolate the value of the recursion before adopting it.
+
+### Five friendly slots at +38
+
+Start from 1,676 Onyx wounds with an initial quiet helper and keep 1,660 with both teams still alive. Using only friendly histories, anonymous sound and screen estimates and public context, forecast 48 outcomes per live player through +128. These combine shot timing, damage including repeat hits, and survival or trade. A player can fire at someone else. Use all 6,465 live slots for training and evaluate the 3,194 quiet helpers separately. The wounded teammate contributes context and has their own forecast.
+
+* The conditional network improved joint Brier from .293134 to .292500 vs a single softmax. Team and map refits agreed. Damage to the shooter was nearly unchanged. The team win head scored .179221 vs .179211 direct. Removing teammate messages worsened it to .182340. These clocks cannot be compared directly with the broader injury set.
+* On 99 quiet hits, the network scored .026263 vs .027369 with another player's cues and .027253 with aim alignment stopped at +16. Onyx scored .026922 on the exact same records. Extending training from 84 to 128 steps reached .025784, gain over Onyx .001138 [.000290, .002037]. At 128 steps the strict wrong-player and gun removal contrasts were uncertain. Footsteps did not reliably help. This is a development follow-up.
+* In 399 injuries with both aligned and unaligned quiet helpers, the respective hit rates averaged 9.65% and 1.04%. Only four of 997 multi-helper injuries had two responders who damaged the shooter. Forecasting a response and then assigning it to a helper reached .026069. Distance accounted for much of the assignment improvement. Neither perception nor deliberate cooperation is established.
+
+### Ten-player spectator forecasts
+
+On 3,699 +32 decisions, randomly masking normalized inputs during training reduced linked survivor count Brier from .603811 to .600787. Replacing eight-tick event bins with totals and retaining maxima for sight and wall features reached .598519. A further reduction of redundant history reached .595752, gain .008059 [.003646, .012988] over the dense unmasked model. The gain fell to .002135 on team refits and .000083 on maps. Win Brier was .159995 vs Onyx .160357, uncertain overall and worse on thin rosters. Keep these inputs out of player advice.
+
+Run peridotnet then price, lean then grade for spectator studies. Run bank then gear, score, check, plus, split, calls and deck for the five-slot models. Cue, value and view are separate studies. All names use the peridot prefix and 16.py suffix. Two runs matched across 115 three-seed configurations and nine development tables.
