@@ -3939,3 +3939,32 @@ Round Brier was .158162 vs .163140 for a direct neural estimate. Adding the plan
 At +16, anonymous screen sectors and movement scored .264435 summed Brier for naming the first helper to hit the shooter or none. The one-bit baseline reached .263760, mismatched teammates .268717 and muted audio .266428. At +32 on 3,699 still eligible pauses, sectors improved .243290 to .240519 [.000983, .004586] with smaller gains on team and map refits. The map interval crosses zero. Older views scored .245702. New, delayed shooters showed no gain (.129054 vs .128898). Different clocks have different risk sets. Test whether the benefit is concentrated in already active guns.
 
 Repeat with the Jasper caches using kyanitebank, strip, score, calls and deck for friendly review. Use kyanitenet then route, bomb then plant and price, link then joint for spectator results. Cue, value and view are separate friendly probes. Each script ends in 16.py. GPU predictions matched twice across 107 configurations with three seeds each. All eight aggregate files matched on rerun.
+
+## Labradorite · Half a second of new evidence
+
+### Friendly updates on the same plays
+
+Fix the 3,699 pauses still eligible 32 ticks after a wound. Refit on the same future targets using friendly information available at injury, at +16 or at +32. Keep the decision age and identical candidate roster. Disable later shot-history masks for all three fits. These results measure information value at +32. They cannot tell a player at impact which exchanges will remain eligible. Summed Brier includes the null for named replies. Strict development refits exclude teams, event and map. Intervals resample 61 series at fixed forecasts. Team and map checks reuse plays. No validation or independent confirmation.
+
+| Two-second endpoint | Injury | +16 | +32 | Gain over injury and 95% interval |
+|---|---:|---:|---:|---|
+| Who returns damage first | .260430 | .248238 | .240384 | .020046 [.014936, .025630] |
+| Named reply and survival | .223206 | .214286 | .209709 | .013498 [.009493, .017826] |
+| Named trade and survival | .042331 | .040846 | .040681 | .001650 [.000753, .002551] |
+| Side wins the round, auxiliary head | .185378 | .181881 | .181916 | .003462 [.000652, .006300] |
+
+Freezing just the anonymous screen estimates at injury costs .009270 [.005156, .013515] on reply, compared with .006656 for friendly bodily state and history and .000363 [−.001836, .002662] for sound. The full reply gain remains .016757 on team and .014538 on map refits. The last quarter second still helps name the responder but adds no clear win or surviving-trade gain. The win head is a within-model check. The earlier +16 win benchmarks have a different risk set.
+
+Kyanite's +32 sector gain occurs among helpers who already fired (.060407 to .058995) and quiet helpers (.188965 to .187616). It disappears for truly delayed shots. Explicit 8-tick personal shot, step and damage bins plus cue interactions reached .241700 against a padded .244968, but missed Kyanite's .240519. Avoid treating immediate forecasts as early warnings.
+
+### A gun report predicts turn direction
+
+Among 26,280 quiet helpers with no current estimated opponent screen, adding the side of a simulated gun sector improved three-way sharp-turn Brier from .298392 to .297811 [.000193, .000961 gain]. Test the first 25-degree excursion at +8, +16, +24 or +32. Across 3,382 apparent initial off-axis reports after silence and no sampled contact, 637 turned toward the reported side and 189 away. Of those turning toward it, 65 subsequently damaged the shooter and 29 made surviving trades. Across 1,256 wounds with helpers on opposing relative bearings, turn contrast MSE fell from .107399 to .103032. Wrong listeners and random reflections performed worse. Neither actual hearing nor an effect of turning on the round is identified.
+
+### Spectator site and casualty forecasts
+
+Use the previous 6,480 +16 decisions and 52,094 live player slots. Separating occupancy from continuous access reduced Brier for surviving near the favored site from .045607 to .044820, gain [.000319, .001251]. Outside the original duel .040787 became .039917. The separate tower did best without manually projecting half a second of closing speed (.044580). Movement still enters the learned features. Continuous survivor access MSE slipped from .005046 to .005090.
+
+Condition site presence, live avengers and original carrier survival on two-second casualty counts. Average over all 36 Jasper Both count branches. The primary site uses four outcomes for T and CT presence within 500 route units. Integrate that distribution exactly and plug expected secondary log odds into the win calculation. Conditional site Brier .328351 beat a geometric prior .337876 and unconditioned .331962. The unconditioned model did better for the original carrier. Round Brier .158165 beat the neural direct head .163140 but barely changed identical count pricing .158221 [−.000301, .000381 gain]. Jasper Space remains .157800.
+
+With Kyanite caches run labradoritenet then route, control then price, bank before burst and score, freeze and update, calls then deck. Cue, view and value are independent probes. All scripts use the labradorite prefix and 16.py ending. Two runs matched for 111 three-seed GPU configurations and eight aggregate tables.

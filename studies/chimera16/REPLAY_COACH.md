@@ -2670,3 +2670,15 @@ Use the local kyanite.html review. Pause 16 ticks after the wound. Check which t
 At a 10% threshold, the first delayed-return call per side and round covered 983/2,976 opportunities. The model expected 15.4%, observed 13.9%. Of 137 hits, 48 gave at least one second of warning. Median lead was .859 s and 846 calls missed. The trade-and-live list hit 62/981. Keep these for replay discussion.
 
 In 16,923 quiet off-screen helper cases, 573 took damage before firing. Projecting teammates' views scored .031516 vs .031512 for proximity. A finer sound model failed to separate from wrong-listener and movement controls. At 15%, only 63/325 alerts hit. On Inferno R16 tick 163056 T5 was hit 78 ticks later and fired one tick after that. Event order cannot establish surprise. Opening formation priors from other demos on the same map helped contact Brier by .000195 over 8,261 pauses in team refits. At 10% only 69/377 were correct. Same-map history is a deployment dependency.
+
+## Labradorite · Did help arrive in time?
+
+Pause at +32 in the local labradorite.html review. Compare the first return estimate from the wound with the updated estimate for the same player and horizon. Check who has already fired and which teammate can cover a second angle. Step, Gun and screen labels estimate possible information with assumed friendly sharing. Avoid inferring a specific opponent from those labels.
+
+* Mirage R23 tick 178233. T3 was down to 21 HP. T5 gained a possible view and the return estimate rose from 26% to 62%. T5 traded 0.234 seconds later, then fell and the team lost. Review who could cover T5 after the first shot.
+* Dust2 R4 tick 29515. CT4 gained a possible central view. The return estimate jumped from 41% to 73%. No unique teammate return followed and the side still won.
+* NaVi–FaZe Mirage R15 tick 104063. At impact the estimated gun direction raised CT1's turn forecast from 31% to 39%. CT1 turned at +32 and traded at +121. In R3 at tick 16370, T5 drew 56% but neither turned sharply nor fired.
+
+Of 2,206 eligible team-rounds, 152 crossed 30% for an already active helper. The model expected 45%, observed 75/152 with 77 misses. Median lead to the next shot capped by damage was just .063 s. For quiet helpers at 17%, 118/541 hit against 27.6% predicted, with .375 s median lead. Only 11/332 delayed trade-and-live calls hit. Keep these for review.
+
+A separate +16 forecast named the closest surviving friendly link at 1.75 seconds with 381/725 correct at 40%, 52.6% observed against 52.9% predicted. The 600-unit static ray ignores smoke and flashes. In 119 paired openings with at least a 300-unit spacing advantage, the closer side returned damage 18 times versus five. This comparison is retrospective. Predicting both opening actors in advance succeeded on just 18/519 first alerts.
