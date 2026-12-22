@@ -5841,3 +5841,31 @@ The GPU model links three labels to the prospective killer's death within 96 tic
 - Across 7,891 pauses, averaging over 180,352 possible directed fights with Focus and Augite later-death prices gave round Brier .135957 versus .135957 with independent heads. Gain over omitting the later-death flag was .000022 [−.000013, .000057].
 
 Development only. Strict fits exclude both teams, map and event. Series intervals hold predictions fixed. Set CH16_RESULTS for temporary predictions and BRAUNITE_CACHE for existing inputs. Run petedunnitesignal16 on CUDA before path and link. Cue, value, view and audit run independently.
+
+## Johannsenite | Which opponent matters after a miss?
+
+### Round forecasts
+
+Use 74,295 missed firearm reports where the shooter and a rival remain alive. Compare the same GPU architecture with different inputs. All three direct networks below include health, equipment, live counts, armor margin and the difference in players above 2,898 equipment value. These are pose estimates with death updates. The equipment threshold came from exploratory helper analysis.
+
+| Direct win inputs | Strict Brier | First miss per round |
+|---|---:|---:|
+| Roster and shooter resources | .146921 | .208230 |
+| Add shooter and individual rival context | .145649 | .204994 |
+| Also include other teammates against each rival | .145393 | .204664 |
+
+Full context gained .001528 [.000728, .002328] over resources across overlapping misses and .003566 [.001856, .005227] on 1,794 first readings. The all-miss gain held under team (.001000) and map (.000849) refits. The teammate increment alone was uncertain at .000256 [−.000061, .000581]. Adding armor and expensive-loadout margins alone improved logistic Brier from .149246 to .146521. Compare scores within this sample only.
+
+### Separating the objectives
+
+- In the architecture without the two extra roster margins, supervise who receives or deals the first damage and who kills or dies within one second. Compared with summing over rival identities in training, naming them improved kill Brier .107081 to .105740, gain .001341 [.001116, .001568]. Death Brier improved .103255 to .102959. Kill Brier worsened to .110276 with rotated rival histories, .111588 with half-second-old histories and .112675 with reversed aim roles. Reversing projected motion did not reliably hurt prediction.
+- Teammate cues improved incoming damage Brier .130123 to .129364. Training this network for win only gave .146465. Weighting each of four extra log losses by .05, .25 or 1 gave .146592, .146777 and .147381. Keep separate models for now. Light and medium in Scale use .05 and .25 without teammate cues.
+- Instead, fit win given roster strength and one-second kills and deaths, then average over independent predicted kill and death flags. Naming rivals improved this round Brier .145536 to .145391. With teammate cues it scored .145397. An equal blend with the direct team model scored .144748, gain .000645 [.000009, .001320] over direct. That gain was uncertain on first readings and on team and map refits. Test whether simple ensembling explains it.
+
+### Related checks
+
+- On 6,936 first misses soon after kills, matching incoming aim and distance to the same rival improved joint kill and death Brier .19833 to .19190. Matching event history to each rival added little over pooled reports here. The GPU after-kill subset excludes two readings without live opposition.
+- At 250 ms after 1,433 wounds with a teammate firing, estimated friendly screens, aim and projected bearings improved subsequent teammate damage to the attacker from .12990 to .11566 Brier. In a spectator subset where the attacker remained alive and the teammate had yet to hit them, 79/136 centered on that attacker landed damage versus 1/107 centered elsewhere. In 27 of those 79, help landed after the injured player died.
+- Competing victim and helper clocks improved one-second casualty balance Brier .58491 to .57698. Round Brier .17055 to .17043 was inconclusive. With equipment controls the direct model edged the staged forecast .16674 to .16696.
+
+Development only. Strict excludes both teams, event and map. Intervals resample 61 series with fixed predictions and no adjustment for exploration. Set CH16_RESULTS for temporary GPU outputs. Run johannsenitenet16 before weight and gear, then score, scale, price and audit. Cue, value and view run independently.

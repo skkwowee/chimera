@@ -3809,3 +3809,20 @@ Across 783 eligible development rounds, 35 triggered this review once. The trade
 - Falcons against Vitality, Inferno R3 tick 27788. CT3 took the hit but avoided a gun counter through the deadline. Compare the exit route and friendly support before drawing conclusions.
 
 Use this to find replay moments. Even at the hit, median lead among counters was only 297 ms. Nothing here establishes that the player saw the threat or could have escaped.
+
+## Johannsenite | Who can punish the follow-up shot?
+
+For spectator review, freeze the first miss within 250 ms after a kill. The model picks one opposing player who might kill the shooter in the next second. Take the first qualifying alert in each of 1,759 development rounds.
+
+| Threshold | Alerts | Correct killer | False alarms | Mean forecast | Observed | Median lead on hits |
+|---|---:|---:|---:|---:|---:|---:|
+| 35% | 352 | 172 | 180 | 50.5% | 48.9% | 250 ms |
+| 50% | 167 | 108 | 59 | 62.9% | 64.7% | 188 ms |
+| 65% | 62 | 46 | 16 | 74.4% | 74.2% | 125 ms |
+
+At 35%, 19 false alarms involved a different killer. Only 89 correct calls had at least 250 ms of lead. Use these as replay bookmarks.
+
+- Falcons against Vitality, Mirage R16 tick 147079. The model assigned 90% to CT4 killing T1. It happened four ticks later.
+- Falcons against The MongolZ, Mirage R11 tick 77923. The model assigned 77% to CT1 killing T2. T2 survived the next second.
+
+For player review, rewind before the shot. Check the player's own view, personal damage, available cover and friendly positioning. Did a teammate have time to help before the next hit? In a separate teammate review, a 50% alert found 37 later hits in 64 calls with 203 ms median lead. A demo cannot establish what was seen, heard or communicated.
