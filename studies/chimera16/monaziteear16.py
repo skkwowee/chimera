@@ -95,6 +95,25 @@ def design(t, u, state, k):
     return inputs(data, u, u["info"], "learn"), windows(t, u, "learn"), 2 * STEPS
 
 
+class FoldPrior:
+    """Share the large through-clock features across all outer folds.
+
+    Preserve the fold-specific baseline. Gather only the requested
+    player clocks before concatenation, avoiding a full fold by clock
+    by feature copy in both host and device memory.
+    """
+
+    def __init__(self, baseline, flags):
+        self.baseline = tensor(baseline)
+        self.flags = tensor(flags)
+        assert self.baseline.shape[1] == len(self.flags)
+        assert self.flags.dtype == self.baseline.dtype
+
+    def __getitem__(self, index):
+        _, rows = index
+        return torch.cat([self.baseline[index], self.flags[rows]], dim=-1)
+
+
 def run(where, models, setup, design, model=Clock, summarize=collect, auxiliary=None, width=1675):
     torch.use_deterministic_algorithms(True)
     torch.backends.cuda.matmul.allow_tf32 = True
@@ -126,7 +145,7 @@ def run(where, models, setup, design, model=Clock, summarize=collect, auxiliary=
         for key in models(s):
             ts = time.monotonic()
             args, flags, steps = design(t, u, state, key)
-            prior = tensor(np.concatenate([u[s], np.broadcast_to(flags, (len(split[0]), *flags.shape))], 2))
+            prior = FoldPrior(u[s], flags)
             p = (
                 torch.stack([fit(args, target, prior, split, key, seed, model, steps) for seed in SEEDS])
                 .mean(0)

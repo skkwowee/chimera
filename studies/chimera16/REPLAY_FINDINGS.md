@@ -4457,3 +4457,29 @@ For each pair of survivor counts, combine exact conditional survival probabiliti
 At 21,765 pauses after an ally death, estimated sightlines around that ally improved Brier for trading and surviving by .000064 [.000025, .000103]. No clear gain in win conversion or one-second warning. At 17,068 quiet clocks with 59,326 opposing pairs, adding steps to geometry, motion and gun state changed early contact error from .021725 to .021720. Among 322 encounters with one-way step cues the estimated listener hit first before a reply more often than the emitter, 50.9% versus 18.3%. Only 40 remained matched on movement and running, with no clear advantage. Treat this as confounded.
 
 Development only. Both reserves closed. Intervals resample series at fixed predictions and omit fitting and search uncertainty. Run dioptasenet, dioptasescore, dioptasemass, dioptasefit, dioptaseprice and dioptasecalls with suffix 16.py. All 18 three-seed GPU outputs reproduced byte for byte. Companion studies use dioptasevalue, dioptaseview and dioptasecue.
+
+## Prehnite | Can the next burst settle a fight?
+
+For each of 50 directed opposing pairs, estimate how many body hits the target might withstand using coarse weapon-family damage, armor and remaining HP. Combine that estimate with ammunition, estimated delay until the next shot, a rough firing interval, projected aim and the opposing gun. The constants are approximate feature scales. They impose no hard limit on kills. Adjust all four early gun-kill intervals and propagate the change through the 1,024 possible sets of deaths. Preserve Dioptase's conditional injury estimates with the updated survival weight.
+
+On 13,875 development impacts the primary two-second health difference error fell from .359150 to .357630 in hundreds of HP squared. Its gain of .001520 [−.000017, .003274] is uncertain. Training Dioptase separately with 1.5 times the squared difference error added to its loss improved this target to .355448 [.001082, .006395 gain] but worsened total health error from .341062 to .349195 and death-count Brier from .601138 to .603331. That variant ran only on strict.
+
+| Secondary target | Dioptase | Prehnite | Paired gain with series interval |
+|---|---:|---:|---:|
+| Gun death within 8 ticks | .016753 | .015737 | .001016 [.000850, .001181] |
+| Gun death within 24 ticks | .034712 | .033185 | .001526 [.001245, .001785] |
+| Any death within 128 ticks | .068010 | .067462 | .000549 [.000352, .000733] |
+| Fewer, equal or more new deaths on the injured side | .500369 | .497405 | .002964 [.001903, .003940] |
+| Round win | .149212 | .149292 | −.000080 [−.000290, .000126] |
+
+The first three scores average over living players within a clock. The fourth sums three squared errors. At eight ticks, 55 of 61 series improved. Gains were .001006, .001018 and .000985 when excluding teams, maps and shared players respectively. In the new features only, giving everyone full health and armor scored .016710, using earlier gun and health data .016496 and rotating the gun among living teammates .016416. Freezing projected aim scored .015735 and omitting reciprocal terms .015746. The evidence points to immediate finishing potential. It gives little support to the added terms for the opponent's response.
+
+The three-way exchange gain persisted on the other splits and at twice the updates (.494717 to .492701). At only the first injury per round its interval crossed zero. The count-based round forecast beat the direct objective model (.152715) but failed to improve on Dioptase. Keep the previous round model.
+
+### What might still change the round estimate?
+
+* Given the actual future survivor roster and movement, revealing survivors' additional two-second HP loss lowered round Brier from .131210 to .130564. Gain .000647 [.000112, .001147], positive on all four panels. Revealing movement alone on top of survivor value gained .000113 [−.000326, .000541]. These are retrospective diagnostics with future information. Forecasting both at impact scored .149184, an uncertain improvement.
+* At 21,765 pauses a half second after a teammate died, assigning HP to the correct opposing killer helped once an exchange with that player occurred. In 1,157 such exchanges, 440 traded and survived. Brier fell from .216946 to .213449 [.001114, .005950 gain]. The benefit concentrated in players dealing damage first and did not reliably transfer to all pauses or wins.
+* Across 69,345 players at 14,577 quiet preplant pauses, considering a second threat reduced Brier for a death by five seconds with a full second before gunfire or opposing damage from .031258 to .031209 [.000013, .000088 gain]. First damage remained uncertain. Shared estimated footstep reports added no clear gain over crossfire geometry. Round Brier worsened from .204807 to .205191.
+
+Development only. Both reserves closed. Intervals resample fixed predictions by series and omit training and search uncertainty. Run prehnitenet and prehnitebase before prehnitescore, prehniteburst, prehnitecalls and prehnitedeck, using suffix 16.py. Companion studies use prehnitevalue, prehnitecue and prehniteview. The shared fold gather reduced peak allocated training memory from 18,631 MiB in the first two variants to 1,304 MiB across the full run. All four Dioptase reconstructions matched their archived arrays exactly. Both runs of all 16 three-seed outputs matched byte for byte.
