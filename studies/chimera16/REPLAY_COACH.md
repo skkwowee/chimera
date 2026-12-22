@@ -3427,3 +3427,11 @@ Of 667 initial [site calls](development/anglesiteview.csv), 19 settled before re
 - [Recovery alerts](development/tantalitevalue.csv) at 75% hit 141 of 168 across 927 eligible rounds with 27 misses, 83.6% predicted versus 83.9% observed and 0.94 s median lead. FURIA vs The MongolZ, Dust2 R20 tick 184638. Recovery fell from 52% to 3%. Pickup took 13.77 s. No plant followed and CT won.
 
 **Player review.** Check whether a teammate could cover the fallback when the first shot came. Use only friendly information and personal footage. [Fresh reply calls](development/tantaliteview.csv) at 10% hit 65 of 316 in 1,756 rounds, 251 misses, 17.1% predicted versus 20.6% observed. Only 20 hits had shared contact. Median lead was 141 ms to starter fire and 578 ms to reply. Demo reports cannot establish perception, coordination or causation.
+
+## Columbite · Distinguish the exchange from the round
+
+**Spectator review.** The local dueldesk_local/columbite.html [replay](development/columbitedeck.csv) gave the favorite at least five more percentage points in 520 of 1,795 rounds. It won 345 times with 175 misses, 67.6% expected versus 66.3% observed. At 65% for a net player gain within five seconds, 305 of 414 calls hit with 109 misses, 73.6% predicted versus 73.7% observed. Median lead to the first loss on hits was 0.47 s.
+
+G2 vs MOUZ, Vertigo R16 tick 242259. T had an 89.7% forecast of gaining. T2 killed CT5 at +0.72 s. CT1 traded 0.61 s later. Losses stayed equal and T won. MOUZ vs Vitality, Dust2 R6 tick 40137. T probability rose from 80.8% to 85.9%. T3 killed CT4 at +0.48 s but CT won.
+
+**Player review.** When a teammate fired, could you cover the same angle and still reach cover? Check personal footage. [Reply alerts](development/columbiteview.csv) at 50% hit 673 of 910 across 1,786 rounds with 237 misses, 71.4% predicted versus 74.0% observed. Median lead was 203 ms. Aurora vs FURIA, Inferno R16 tick 142816. CT5 fell at +0.156 s and CT2 traded at +0.375 s. On Dust2 R1 tick 4655 in PARIVISION vs The MongolZ, CT4 died at +0.094 s without firing despite 92.3% predicted. Wound timing is spectator-selected. Cues cannot establish hearing, communication or causation.
