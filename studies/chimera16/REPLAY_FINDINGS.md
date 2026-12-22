@@ -3548,3 +3548,42 @@ An exploratory model separately forecast a quiet second, contact by five seconds
 [Earlier damage form](development/sapphirevalue.csv) improved conversion Brier from .228487 to .228243 given 10,217 realized first-contact pairs. Immediate kills accounted for about 68% of the gain. At fresh nonlethal impacts .205536 became .205625. The benefit did not translate into a useful prospective win correction.
 
 After Ruby run sapphirenet16 and sapphirespan16 sequentially. Run sapphirescore16, sapphirestage16, sapphirecheck16, sapphirebench16, sapphireside16, sapphirerank16, sapphireprice16 and sapphiredeck16. Cue, view and value are independent. All results are development only. Refit panels overlap and series intervals condition on fixed forecasts. Both reserves remain closed. Next predict the actual pair on the reply, allowing for traded shooters, crossfires and disengagement, and price the new information separately from whether a reply occurs.
+
+## Topaz · Update when the first prediction becomes observable
+
+### A second read matters more than the architecture
+
+At the instant a gun kill ties the teams, we can look up the branch for that exact pair in the forecast from the previous one-player advantage. We can also [read the new positions and actions](development/topazrefresh.csv) and predict the next victim and shooter afresh. Compare these choices at the **same 1,085 ties**. Select the latest eligible predecessor per tie, allow two seconds from the equalizer for the next change and include a null for no named pair. There were 419 named replies. This question becomes available only once the equalizer is observed.
+
+| Forecast for the next gun pair | Strict summed Brier ↓ | Correct top pairs |
+| --- | --- | --- |
+| Earlier Link branch given the observed pair | .527957 | 141 |
+| Also condition on observed timing class | .530576 | 146 |
+| Update chance of any named pair | .467137 | 146 |
+| Also update which side loses a player | .456713 | 158 |
+| Also update the victim | .445570 | 178 |
+| Also update the shooter, completing Ruby Motion | .424355 | 220 |
+
+Each step after timing replaces one more marginal with the fresh model's estimate. The last step alone gained .021216 [.014361, .028044]. The full update over timing gained .106221 [.086434, .126161], with positive intervals under team, map and extra refits. Against the original branch the gain was .058888 when the first event came within one second and .131516 for later events. A filter checking living player histories at both reads for missing HP or motion over 100 units per eighth second, scaled by sample interval, retained all 1,085 clocks.
+
+This comparison changes both the read and the predictor. The gain cannot be attributed to observing a particular cue. Fresh Ruby Direct scored .422346 and fresh static lines scored .425869. Blending the old branch back into Motion equally hurt at .450421. Timing uses the average conditional allocation across the pooled model estimates and is approximate. The stepwise contributions depend on replacement order.
+
+### Forecasting both pairs in advance
+
+Before any equalizer, try each live opposing pair as the next kill. Drop the prospective casualty from every later matchup. Allow the same shooter to score again, get traded, or survive an exchange elsewhere. [Link](development/topazscore.csv) learns an interaction between the first and second matchup. Separate uses the same masks, pressure estimates and repeated-shooter term without that interaction. This tests a conditional factorization related to [Rudolph and Brefeld's multiagent trajectory research](https://proceedings.mlr.press/v151/rudolph22a.html). Death order is observed here and simultaneous deaths are handled together.
+
+At 3,576 one-player leads, require a change within five seconds followed by a change within two more. Both must be single opposing gun deaths for the names to count. There were 255 named recoveries, 171 killing the equalizing shooter and 84 killing somebody else. The original leader won 77.8% and 85.7% respectively. Another 164 named sequences instead put the other side ahead, and original leaders won 20.7% of those. These descriptive rates condition on what actually happened. Independent replay checked all 10,255 active clocks and 2,030 named double events across all margins.
+
+- Primary summed Brier on 625 ordered name combinations for recovery plus null was .130691 for Link and .130838 for Separate, gain .000147 [−.000120, .000440]. Matching the probability of any named recovery first left .000094 [.000018, .000179] in strict, with uncertain transfer. Removing navigation opportunities cost .001417. Changing, delaying or suppressing sound estimates had little effect.
+- Spreading reply probabilities evenly among legal players at fixed first pair and response type scored .131964. All refits favored learned assignments. [Flat](development/topazstage.csv), one softmax over the full paths and null, was competitive at .130731. Branch, which first selects a pair likely to have a named follow-up, scored .132931. The separate path heads need not agree with their auxiliary outcome estimates.
+- The [injury study](development/topazcue.csv) compared the same ordered recovery target at 1,840 fresh preplant impacts, using Sapphire's fixed three seconds from injury. With the same event probability, movement projections improved .255698 to .254192 [.000464, .002704 gain]. The benefit over independent assignment with the first victim removed was uncertain. A player can already be shooting when their teammate dies.
+
+### Value, roles and what a teammate might know
+
+The [round analysis](development/topazprice.csv) adds training-only residual prices for named sequences to timing and end states. On all active gun kills this moved Orchid Chain from .129612 to .129498, gain .000114 [−.000206, .000430]. The named types added just .000006 over timing and end states. Keep Chain for now. For context, [Counter-Strike player valuation research](https://arxiv.org/abs/2011.01324) uses changes in estimated win probability. Our comparisons measure prediction loss and cannot assign causal credit for a trade.
+
+[Objective access](development/topazvalue.csv) tests whether deaths in two seconds leave a survivor but add at least a second to the best estimated objective time at fixed positions. On 18,029 team observations with two or more alive, Brier fell from .055221 with uniform casualty identities to .045489 with a fitted danger model and .044337 using the full loss forecast. The latter gain was .001152 [.000774, .001558], positive across refits. Of 522 first alerts at 40%, 305 hit and 84 gave a second of warning. This estimates the access gap at the current positions. Actual travel time remains unmeasured. The corresponding round-win gain of .000065 [−.000029, .000158] was uncertain.
+
+[Quiet friendly views](development/topazview.csv) excluded three of 8,371 observations with discontinuous friendly tracks. Motion and shared lines improved next teammate discharge Brier by .000502 [.000097, .000901] over distance. For two teammates exchanging damage with the same opponent, the gain was unresolved. Anonymous steps offered no reliable improvement. Proximity, prior engagement and simulated sight cannot establish what a player noticed.
+
+After Sapphire, run topaznet16 and topazfull16 sequentially, then topazcheck16, topazscore16, topazstage16, topazrefresh16, topazprice16 and topazdeck16. View, value and cue run independently. All results are development only. Refits overlap. Series bootstrap intervals hold predictions fixed and omit selection effects. Both reserves stayed closed. Next compare fresh and older observations within one model at fixed deadlines and isolate which teammates' updates change predictions before the first return shot.
