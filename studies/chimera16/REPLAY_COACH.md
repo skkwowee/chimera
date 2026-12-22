@@ -2797,3 +2797,15 @@ At a 2.5% threshold the model made 774 calls in 1,436 rounds. It expected 6.8% e
 * Mirage R15 tick 116088. A 28% quiet response call missed. CT3 killed T3 and then T2, the predicted responder, within half a second.
 
 For friendly review, ask which teammate could support the wounded player while staying alive. Check the turn and the time gap before revealing the result. A simulated cue does not prove the teammate perceived it. Keep predicted opposing positions and trade sequences out of player advice.
+
+## Vesuvianite replay review of a potential trade
+
+Use the local vesuvianite.html for spectator review. Pause before revealing the result. Ask which teammate can follow, how quickly the angle can open and which players are still alive after the exchange. A projected open line is a weighted fraction of candidate positions. It cannot tell us whether someone saw or heard an opponent.
+
+At a 2.5% threshold the model called an exact killer, victim and trader in 722 of 1,436 rounds. It got 69 right and missed 653 (9.56% observed versus 6.93% forecast). With the same clocks the current-view model got 65. The opening pair was correct 277 times. In 90 of those a teammate returned the kill, including 21 by a different teammate. Median successful lead was 0.156 seconds to the first kill and 0.797 to the return. Just six successes gave half a second before the first kill. Of 69 correct calls, 62 traders survived the window and their team won only 30 rounds. The quiet list at 1.2% had 46 hits in 860 calls, 814 misses and 0.219 seconds median lead to the opening. This is too noisy for live advice.
+
+- Dust2 round 2, tick 9706. T4's open line to CT3 rose from zero to 26% in the projection. CT3 killed T5 after 0.172 seconds. T3 killed CT2 at 1.156. T4 traded at 1.531 and the Ts won. The intervening kill is another reason to review the full fight.
+- Overpass round 7, tick 61361. T3 had no estimated sight of CT5. The line rose from zero to 55%. The full sequence had a 43.8% forecast. CT5 killed T2 at 0.109 seconds, no trade followed and the Ts lost.
+- Mirage round 43, tick 385154. CT1 killed T3 at 0.219 seconds and T1 returned it at 0.750. The Ts still lost.
+
+For a player's review, use only their own recording and known teammates. Ask “When your teammate took contact, what information did you have? Could you cover the next angle while keeping a route back?” Keep hidden locations, inferred sounds and projected lines in the spectator view.
