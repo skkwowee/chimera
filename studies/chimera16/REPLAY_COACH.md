@@ -3020,3 +3020,23 @@ Open `outputs/chimera16/dueldesk_local/benitoite.html` for spectator review. Com
 - G2–MOUZ Inferno R22 tick 206210. CT1 killed T3 at .08 s, then the named T2 at .98 s and survived the window. T lost. A successful forecast may skip an earlier fight.
 
 Treat trade calls as prompts for rewinding footage. Their short lead and high miss rate make them poor live warnings. For player review use the player's recording and ask when they could cover the teammate's route and whether a flash or reload delayed the return. Omit spectator positions and inferred threats. Reported sounds and estimated sightlines cannot establish perception.
+
+## Iolite | When the objective changes the odds
+
+NAVI–Spirit Dust2 R16 tick 159060. T were down 4v5 with the bomb drawn in the site. Pressure gave T 50.9% against 24.4% from the older model. They planted 2.9 seconds later and won. The estimates use spectator information. Several model changes contribute to this difference.
+
+Open `outputs/chimera16/dueldesk_local/iolite.html` to review seven intervals of movement and reported activity for living players. Reveal the next 4.5 seconds. The deck uses the original timing model and Benitoite win regression with and without expected action counts. Each list takes one qualifying call per round among 1,808 eligible rounds. Lists overlap.
+
+| Named kill | Coverage | Forecast | Hits | Misses | Median lead on hits | Hits with ≥1 s of initial gun silence |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Untraded in 1–3 s ≥12% | 68.1% | 16.5% | 198/1,231 | 1,033 | 1.58 s | 70 |
+| Also first death ≥8% | 68.4% | 11.5% | 156/1,236 | 1,080 | 1.55 s | 68 |
+| Kill followed by trade ≥7% | 23.8% | 10.1% | 45/430 | 385 | .33 s | 0 |
+
+Lead runs to the named victim's death. Silence means no reported gunfire or opposing firearm damage by either side for the first second after the call. False alarms remain frequent.
+
+- FaZe–MOUZ Overpass R20 tick 173542. CT3 killed T2 at +1.64 s, first and untraded, after a 28.5% forecast.
+- FaZe–MOUZ Ancient R16 tick 111355. The named CT2 → T1 happened at +.88 s, too early for the 26.7% delayed forecast.
+- G2–MOUZ Inferno R22 tick 206178. After T2 killed CT4, CT1's estimated obstruction cleared and aim narrowed to 1°. The separate trade forecast increased from 16.9% to 63.0% in .25 s. CT1 hit T2 at +20 ticks, killed T3 at +37 and returned the kill on T2 at +95.
+
+For a player debrief, review their own recording for the moment smoke cleared and the first safe return angle. Keep hidden players and inferred sound sources out of player guidance.
