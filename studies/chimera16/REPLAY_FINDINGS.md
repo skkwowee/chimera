@@ -4776,3 +4776,33 @@ At 7,997 preplant pauses, predict a single first opposing gun kill in three timi
 - On 15,383 quiet pauses, modeling the initial silence separately improved named killer Brier .222933 → .219984. Integrating first damage and conversion improved .220005 → .219538 with weapon history, yet named only 69/344 correctly at 20%.
 
 Development only. Intervals condition on fixed predictions and omit search. Both reserves stayed closed. Run apatitebank, net, ear and burst before score, audit, compare, calls, deck, price and review using the apatite prefix and 16.py suffix. Value, cue and view are independent.
+
+## Lazulite | Does the opening side keep a manpower gain?
+
+Count all deaths from the pause through five seconds or round end. A team gains if it loses fewer players during that interval, even when it still has fewer alive. A retained kill requires the side with the next opposing gun kill to gain. A trade requires a different teammate to kill that shooter by gun within 96 ticks and survive the return tick. This clock can extend past five seconds.
+
+Across 7,997 distinct preplant decisions, 4,544 had a unique first gun kill, representing 4,171 distinct kills. Five first-tick ties counted as unresolved. The opening side gained in 3,648 cases. **A trade and a team gain can coexist.** The opening side gained on 128 of 518 traded kills. On 498 of the 4,017 kills where the shooter survived the reply window, their side failed to gain.
+
+### Forecasting the exchange
+
+First decisions across 1,777 preplant rounds. Pair Brier sums over 50 ordered edges plus neither.
+
+- For an exact retained pair at +1 to +5 seconds, forecasting engagement time and conversion scored .451359 vs .463904 direct, gain .012545 [.008585, .016344]. All three transfer refits agreed. Freezing movement projections cost .005214. Rotating shooter or victim cost about .0227 each. Removing the separate survival branch slightly improved the result. Extra summaries of teammate pressure did not help.
+- For a retained pair with at least one full second before any gun discharge, opposing damage or death, predicting the quiet second first scored .205506 vs .214985 direct and .214740 separately trained direct. The gain against the original sequence model at .207416 was uncertain. Freezing movement cost .001250 [.000237, .002278].
+- With shared friendly telemetry, anonymous sound estimates improved imminent action Brier .185190 → .175178. Removing the estimated screen flag cost .010186. Assigning steps to the right listener helped identify participants on delayed gains by .001000. No clear step assignment gain remained under the quiet-second requirement. Reports cannot establish perception.
+- After fresh injuries, adding helper turns toward estimated gunfire improved five-second exchange Brier by .000916 [.000522, .001330]. Of 498 first quiet realignments, 189 helpers exchanged damage with the original shooter vs 146 expected. Only 79 had a full second before their own action. No reliable win gain emerged.
+- On 15,383 separate quiet pauses with a two-second warning target, navigation helped time a retained kill, .116267 → .115302. Reversed motion worked similarly. Route separation deserves a cleaner test.
+
+### Round winner
+
+Pooling all edges and integrating possible first kills improved three-way gain Brier from .516559 to .509409. Simply integrating win odds over these gains worsened preplant win Brier from .192373 to .194822. Instead, adjust Arrival using only the shift in which side gains at fixed encounter probability, then average with Apatite.
+
+| Strict development | Apatite | New blend | Gain over Apatite with 95% series interval |
+| --- | ---: | ---: | ---: |
+| Later decisions, primary | .105689 | .105626 | .000063 [−.000094, .000228] |
+| First decision | .179802 | .179585 | .000217 [−.000134, .000563] |
+| All decisions | .120493 | .120395 | .000097 [−.000055, .000262] |
+
+Each round gets equal weight. All-decision gains against Arrival were .000342 [.000092, .000588], .000340 on teams, .000318 on maps and .000407 on player-clean refits. Improvement over Apatite remains uncertain. The separate survivor HP test helped HP forecasts but barely changed win scores.
+
+Fixed forecasts, intervals omit search, development only. Both reserves stayed closed. Run lazulitebank after Apatite, then net, pool, ear and gate before score, check, audit, compare, calls, deck and price using the lazulite prefix and 16.py suffix. Value, cue and view run independently.

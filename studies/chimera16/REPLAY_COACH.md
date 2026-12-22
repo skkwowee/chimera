@@ -3175,3 +3175,23 @@ Only 25 of the 338 correct pair calls provided a full second of lead. Trade pred
 - G2–Spirit Nuke R16 at 80 seconds. CT3 turned 32 degrees toward a possible step direction. CT4 hit the emitter 1.56 seconds after the pause. The CTs still lost.
 
 For player review, freeze before the peek. Check which teammate can see the same angle, whether their gun is ready and how long it takes them to reach the opening. Ask what was called. Keep unseen opponents, inferred sounds and spectator forecasts out of advice. The replay cannot establish what a player heard or whether waiting would have changed the round.
+
+## Lazulite | Look past the trade
+
+Open dueldesk_local/lazulite.html for spectator review. Each call requires the opening side to lose fewer players over five seconds. Late means the first gun kill comes after at least one second. Quiet also requires a second before any gun shot, opposing damage or death. Gate predicts this quiet period first. Each list uses its first qualifying forecast per round among 1,777 rounds. Median leads use correct calls only.
+
+| Call | Coverage | Forecast | Hits | Misses | To action | To kill |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Exact pair ≥45% | 20.9% | 55.6% | 206/372 | 166 | 0.08 s | 0.30 s |
+| Late pair ≥20% | 20.4% | 25.0% | 77/363 | 286 | 0.95 s | 1.91 s |
+| Quiet pair ≥10% | 19.3% | 12.8% | 45/343 | 298 | 1.55 s | 2.59 s |
+| Gate quiet pair ≥10% | 33.7% | 13.6% | 66/599 | 533 | 1.59 s | 2.16 s |
+| Team quiet shooter ≥8% | 18.2% | 9.1% | 27/324 | 297 | 2.22 s | 2.66 s |
+
+Only three of 206 correct ordinary pair calls had a full second before action. Gate found more quiet pairs and overestimated success. Even choosing the strongest team forecast across both sides requires spectator data.
+
+- MOUZ–FaZe Nuke R15 tick 126614. CT4 killed T5 at +3.08. CT2 killed T3 at +4.08, seven ticks before T1 traded CT4. The CTs gained a player and won.
+- MOUZ–Vitality Dust2 R19 tick 147068. Action began at +3.38. CT3 killed T3 at +3.78. The CTs lost nobody in the window and won.
+- Aurora–MongolZ Inferno R16 tick 162900. Gate assigned 44.1% to CT1 killing T4 after a quiet second and the CTs gaining. Action began at +2.14 but there was no opposing gun kill in time. CT still won.
+
+For player review, pause before the second teammate swings. Check whether they can cover the return angle from their own screen and whether someone else already owns that angle. Ask what was communicated. Keep hidden enemies and inferred sounds out of advice.
