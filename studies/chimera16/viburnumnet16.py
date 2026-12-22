@@ -206,7 +206,7 @@ class Exchange(nn.Module):
         )
 
 
-def fit(args, target, prior, split, key, seed):
+def fit(args, target, prior, split, key, seed, network=Exchange, steps=STEPS):
     x, e, z, live, op = args
     y, actor, hit = target
     tr, te = split
@@ -217,9 +217,9 @@ def fit(args, target, prior, split, key, seed):
     xm, xs = standard(x.flatten(0, 1), (w[..., None] * live).flatten(1))
     em, es = standard(e.flatten(0, 1), (w[..., None] * op).flatten(1))
     zm, zs = standard(z, w)
-    model = Exchange(n, x.shape[-1], e.shape[-1], z.shape[-1], key)
+    model = network(n, x.shape[-1], e.shape[-1], z.shape[-1], key)
     opt = torch.optim.AdamW(model.parameters(), lr=0.004, weight_decay=0.2, fused=True)
-    draw = tensor(np.stack([rng.choice(np.flatnonzero(a), (STEPS, BATCH)) for a in tr]))
+    draw = tensor(np.stack([rng.choice(np.flatnonzero(a), (steps, BATCH)) for a in tr]))
     row = torch.arange(n, device=DEVICE)[:, None]
 
     def run(k):

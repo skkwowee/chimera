@@ -2857,3 +2857,15 @@ At 35%, 536 of 1,783 eligible rounds triggered. The model got 285 right and miss
 * Dust2 R1 tick 4535. T5 hit CT2 at +0.469 s, after T1 died at +0.406 s. T4 completed the trade at +1.641 s. T won.
 
 The longer warning study found just 64 hits on 831 calls with 1.59 s median lead. Keep enemy identities and estimates in spectator review. From your own recording, check when you started covering, whether you could fire then and what you communicated. Demo timing cannot establish perception, intent or what would have changed the result.
+
+## Allanite | Review both fights
+
+In the local spectator drill allanite.html, choose the first multiple-line pause per round. Identify the two players on the strongest line, predict which will fall and reveal the entire two-second sequence. A third player can cause either death. Only 569 of 803 selected pairs were the original attacker and victim.
+
+The one-unit penalty got 453/803 exact outcomes right versus 430 previously. Mean confidence was 59.57% against 56.41% observed, with 350 misses. Among 446 correct calls involving a death, median lead was 0.266 s. Just 32 gave a full second. The separate 60% filter across all active fights covered 1,267/1,712 rounds with 913 hits and 354 misses. Filters overlap.
+
+* Mirage R22 tick 171611. CT5 had three open pairs. T5 killed CT5 at +0.188 s. CT lost.
+* Ancient R34 tick 265088. The model put 91.3% on CT3 falling alone in the selected pair. Both lived through the window. CT lost.
+* MOUZ–Falcons Dust2 R9 tick 67677. CT4’s estimated chance of a separate fight rose from 8.8% to 45.3%. The line to T4 opened eight ticks later. CT4 killed T4 at +37 ticks and CT1 finished T2 one tick later.
+
+In the separate blocked-line test, 55 of 66 alerts anticipated another fight, but only one gave half a second before either player fired. The sound study named the right danger sector on 57 of 464 alerts. Eleven correct calls gave at least a second. Keep opponent identities in spectator analysis. In your own recording, review which direction you turned after a possible cue and whether a teammate could still cover your previous angle. The demo cannot establish what you perceived or why you moved.

@@ -4351,3 +4351,23 @@ Reweighting casualty sets within the four cases kept their relative probabilitie
 * On 12,299 burst reads, interruptions increased the matched frequency of a teammate hitting before the shooter resumed from 1.68% to 4.98%. Any teammate hit changed little (7.06% to 7.22%). A slower restart can explain the apparent handoff. Projected wall and smoke lines helped an exploratory two-stage forecast (.036061 to .035505). Estimated damage before weapon readiness improved from .00553 to .00511 on 14,263 opportunities. Sound features added no dependable gain to the long-warning test.
 
 Development spectator telemetry only. Intervals resample series with fixed forecasts and omit experiment selection. Both reserves stayed closed. Reproduce with piedmontitenet, score, price, focus, aim, calls and deck in order, each using the piedmontite prefix and 16.py suffix. Separate studies use cue, view, value, pair and roll. The optional Andalusite training adjustment leaves the baseline unchanged, verified by strict refit.
+
+## Allanite | Simultaneous fights
+
+On the 13,875 development impacts the native-slot audit confirmed the strongest-line gap. The previous casualty law underestimated early deaths for both players. On 7,625 active clocks it put 26.64% on both living through two seconds against 13.97% observed. The independent product put 30.98% there. All loss labels matched the raw death table. The gap persisted among nonfatal and nonoverlapping observations. Perturbing future data left the tested input encoder unchanged.
+
+An active line requires a live opponent, a gun with ammo outside reload and a score over .5 from estimated sight, aim and distance. Collapse mutual directions. The primary training change scored four outcomes for every active pair with equal weight per clock. Strongest-pair Brier fell from .594972 to .584334, paired 95% gain [.008307, .012786]. Applying a one-unit log penalty to casualty sets where both members survive during training and inference reached .573563. This last estimate still overpredicted joint survival at 19.45%. For the first active pause per round the gain over the original was .008645 [.000793, .016002].
+
+| Active pairs at impact | Pauses | Original pair Brier | One-unit penalty |
+|---|---:|---:|---:|
+| All active clocks | 7,625 | .592159 | .569132 |
+| Multiple pairs sharing a player | 1,196 | .570718 | .537734 |
+| At least two disjoint pairs | 495 | .609458 | .559741 |
+
+These scores average over pairs within each clock. The disjoint-pair gain was .049717 [.036174, .064164]. Multiple-line trade timing error fell from .282801 to .281148. Count forecasts worsened on 6,250 clocks without an active line (.499697 to .505909). Across all clocks the same count conversion moved winner Brier from .151927 to .151586 versus .152813 direct. The comparison to the preceding forecast remains uncertain.
+
+In an exploratory follow-up, dividing exposure across simultaneous targets and raising the penalty to 1.5 gave .572194 on the strongest pair. Adding target danger gave .574929 and 13.83% mean joint survival. Moving that assignment to the wrong teammate gave .593764 and delaying it .592939. Doubling updates with the target term reached .569096 versus .588417 with doubled updates alone. Holding Willowfin prices fixed, the shared penalty without extra target danger improved win Brier from .151783 to .151412, gain [−.000164, .000906]. Team, map and player-disjoint comparisons all favored it but all three intervals crossed zero.
+
+Across 39,306 teammate opportunities at 12,299 burst reads, projecting alternate wall and smoke lines improved five-way exchange Brier from .105345 to .101333. On 8,566 separate post-kill pauses, estimated sound direction improved directional Brier from .21097 to .21002. Neither study established a round-win gain.
+
+Development only, both reserves closed. Series intervals hold predictions fixed and omit search uncertainty. Run allanitenet, allanitescore, allaniteledger, allaniteforce, allanitesweep, allanitewin, allanitecalls and allanitedeck with the 16.py suffix. Companion studies use audit, view and cue. The baseline matched the archived GPU predictions exactly. A redundant training run which used the original update count was excluded. The duration comparison uses the corrected training loop.
