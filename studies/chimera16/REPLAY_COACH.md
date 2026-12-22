@@ -2494,3 +2494,22 @@ Open `outputs/chimera16/dueldesk_local/unakite.html` for offline spectator revie
 - **A miss** on Dust2, Legacy–M80 round 8. CT3 killed T5. Fresh chose T3 killing CT3 at 72%. Both fired at +.094. T2 killed CT3 at +1.438, which was Prior's top pair. This is a useful pause to distinguish the player exchanging fire from the teammate finishing the fight.
 - In the separate [impact review](development/unakitecue.csv), 71 of 84 calls at 50% identified a pair exchanging damage by resolution. Only 53 got the kill right, five with a second of lead. On Nuke, MOUZ–FaZe round 5, CT1 moved about 33 units and turned about 52 degrees between injury and tie. The line was still blocked. The projected opening at +.25 seconds preceded recorded damage at +.3125 and a kill at +1.109. The demo cannot establish CT1's reason for moving.
 - **Friendly review.** Ask which teammate you could cover from your own view and whether you were already firing. The [friendly model](development/unakiteview.csv) got 232 of 286 imminent calls right at 50%, with only seven ticks of median warning. Requiring a clear first second gave 105 hits in 633 first calls at 15%, 19.1% predicted versus 16.6% observed, with 2.27 seconds of median lead on hits. Keep all unseen positions, inferred sound sources and spectator calls out of player advice.
+
+## Variscite · Can you move the camera before the first shot?
+
+Open `outputs/chimera16/dueldesk_local/variscite.html` for offline spectator review. Pause at a gun kill and choose two opponents to watch for the next five seconds. Name the pair before guessing which player damages the other first. **Fight** and **Pair** require a full second before either player next fires or takes part in opposing gun damage. Other players can already be shooting. The first opposing gun damage anywhere must be between your two picks.
+
+| First call per round | Correct | Missed | Predicted | Observed | Median lead on hits |
+|---|---:|---:|---:|---:|---:|
+| Fight at 30% | 108 | 145 | 36.6% | 42.7% | 1.92 s |
+| Pair with direction at 20% | 50 | 142 | 24.4% | 26.0% | 1.92 s |
+| Same player finishes at 15% | 40 | 154 | 18.8% | 20.6% | 2.15 s |
+| Finishes and survives at 15% | 30 | 106 | 18.8% | 22.1% | 1.98 s |
+| Trade at 8%, any timing | 20 | 128 | 10.3% | 13.5% | .09 s |
+
+The [lists](development/variscitedeck.csv) overlap and use separate thresholds. Fight covered 253 of 1,809 rounds. Only 13 hits gave a second before **anyone** fired or exchanged gun damage. In 101 of the 108 hits both selected players were also quiet over the last half second. Of the [145 misses](development/variscitecalls.csv), 19 got the fight with insufficient warning, 51 had another first matchup and 75 had no unique first damage. Of the 142 misses on Pair, 33 got the matchup with the right warning but reversed who hit first.
+
+- **Dust2, Natus Vincere–Spirit round 3.** T1 killed CT2 and fired again at +.094. Look away from that shot. The model put 61% on T2 meeting CT4. CT4 fired at +1.188, hit T2 at +1.391 and finished at +1.500. CT won.
+- **Dust2, MOUZ–Vitality round 15.** CT4 killed T4. The model gave T5 meeting CT1 almost the same probability, 61%. CT4 fired again at +.094. No unique first opposing gun damage followed in the five-second window. CT won. Use both examples when judging the confidence.
+- **Vertigo, G2–MOUZ round 15.** The directed call was T4 damaging CT4, 34%. T4 and CT4 opened fire at +1.922 and +1.953. T4 dealt first damage at +2.016, converted at +2.422 and lived through the window. T won.
+- **Private review.** Stay with the player's own screen. Ask which angle they could cover while a teammate moved, and check the replay for when they actually fired. In the [friendly-only study](development/varisciteview.csv), 107 of 422 first calls at 25% named the correct shooter with the required warning. There were 315 false alarms including 141 early actions. The model averaged 28.6% against 25.4% observed. On hits the median time to anyone firing was 1.89 seconds. Only 54 of those shooters dealt damage and survived the next second or to round end. Anonymous demo reports do not identify what a player heard. Keep spectator positions and inferred opponents out of player advice.
