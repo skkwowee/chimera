@@ -4656,3 +4656,24 @@ Reproduce Iolite Pressure, fit a logistic update with observed events on trainin
 - At 5,329 separate preplant pauses, team smoke counts and recent flash recipients improved the chance of supported C4 access in five seconds from .095835 to .095269. Earlier plants counted as successes. Detailed utility along routes gave little further evidence. In 4,469 postplant CT pairs, projecting movement helped forecast a 300-unit advance by a trailing CT with the front CT holding, .08435 → .07862. The primary paired occupancy test was uncertain.
 
 All studies are development only. Intervals condition on fitted predictions and omit model selection. Run sugilitebank, net, move and plant, then score, check, plan, price, calls and deck, all with sugilite prefix and 16.py suffix. Cue, value and view run separately. Both reserves stayed closed.
+
+## Kornerupine | Who gets to the bomb with help?
+
+At 7,997 distinct preplant pauses, use Sugilite inputs through the half second after a gun death. At least one quiet pair qualifies. Score all ten slots including zeros for dead players. Sum squared errors per pause. On 1,777 first reads, estimating plant destination or absence, individual survival to plant, proximity and then support reduced support Brier from **.831447 to .818224** against an independent head on the same encoder. Series gain .013223 [.007944, .018491]. Gains on team, map and player-clean refits were .014826, .017284 and .015154. Separate direct role training scored .837069.
+
+Support means that at completion both the named player and a teammate are alive within 750 straight-line units of the marker. A canceled approach scores zero. We use observed plant coordinates only in labels. A wall may separate nearby players. This measures occupancy, with no guarantee of a trade angle.
+
+- All high-confidence support calls named a T. A subsequent audit attributed .009541 of the .013223 gain to Ts other than the trigger-time carrier. Rotating forecasts among those players alone cost .032293 [.025189, .039293] despite preserving team totals. The live carrier contributed .002673. CTs contributed .001009 [−.000153, .002452] with only 186 positives in 8,106 live slots.
+- Cycling C4 and kit features before training cost .008317. Removing recent differences in route distances improved by .002023 with an interval spanning zero. Removing shot and step reports improved by .002687 [.000313, .004980]. No support here for a sound response mechanism.
+- Survival to plant improved 1.600915 → 1.578556. Gun contact within five seconds after plant improved .461360 → .458123. Clean first damage with survival improved .202145 → .201488. Contest and traded deaths did not improve. The latter requires gun death in five seconds then a surviving ally killing that shooter within 96 ticks.
+- A second model fit counts of survivors on both sides at each possible plant. Collapse to T ahead, level or behind on each site plus no plant. First seven-way Brier improved .595246 → .587685 vs the grouped head, gain .007560 [.003906, .011451]. Independent counts conditional on site worked as well at .585640. Integrated T-win Brier .194498 vs .195314 direct was uncertain.
+
+### Can these probabilities improve the stronger win model?
+
+Keep already planted reads unchanged for the 1,808 first-read comparison. Adding the seven observed states in training and averaging the resulting win probabilities over forecasts **hurt** Pressure, .181877 → .184958. Averaging before the sigmoid scored .185591. Plugging the expected differences in individual outcomes into the logit scored .188665. Actual future states scored .122111 in hindsight only. Better predictions of intermediate states need to beat what current strength already tells us.
+
+The separate site mixture scored .181855. Exploratory Anchor, simplifying plant occurrence and no-plant pricing, scored .180948 with gain [−.000233, .002125]. Alternate-site geography is sensitive to landmark definitions. Next isolate plant denial and timing, including rounds won by elimination without a plant.
+
+At 4,892 carrier approaches, post-smoke motion failed the primary ten-second control test. An exploratory two-stage forecast of supported access by +5 s and plant there by +20 s improved .071305 → .070453 [.000262, .001472 gain]. Early plants count. Carrier alone nearly matched the result. At 2,735 quiet postplant CT pauses, fresh movement vs older movement gave .12670 vs .12690 for a second CT acting after contact. This difference was uncertain.
+
+Development only. Intervals resample series with fixed predictions and omit search. Run kornerupinebank, net and count then score, audit, check, price, calls and deck with kornerupine prefix and 16.py suffix. Cue, view and value are separate. Both reserves remained closed.

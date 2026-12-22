@@ -3059,3 +3059,24 @@ The first three timings are measured to the evaluation frame. Players may alread
 - Aurora–PARIVISION Dust2 R2 tick 14078. The right-side alternative received 68.4% and the plant came 31.28 seconds later. NAVI–Spirit Dust2 R10 tick 91124 had an even higher right-side estimate, 72.2%, and ended without a plant.
 
 For a player debrief, use the player's view to identify the first moment they could follow a teammate and where they could stop to cover a return. Keep unseen players and spectator odds out of the advice. A demo flash or sound report cannot confirm perception.
+
+## Kornerupine | Will a teammate be there at the plant?
+
+Open dueldesk_local/kornerupine.html for offline spectator review. First threshold crossing per round per question, out of 1,777 eligible preplant rounds. Lists overlap. Median lead to the plant uses hits only. Gun contact, clean damage and trades are scored after plant.
+
+| Call | Coverage | Mean forecast | Hits | False alarms | Lead |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Supported at plant ≥65% | 27.6% | 75.7% | 371/490 | 119 | 8.34 s |
+| Also an opponent nearby ≥20% | 21.0% | 26.3% | 84/374 | 290 | 6.20 s |
+| Gun contact ≥15% | 21.9% | 18.1% | 63/390 | 327 | 7.78 s |
+| Clean damage ≥8% | 9.9% | 9.4% | 17/176 | 159 | 4.81 s |
+| Death traded ≥1.5% | 3.7% | 1.9% | 0/66 | 66 | — |
+
+Use support for review. All 490 calls named attackers. Of the 119 misses, 56 had no plant and 29 saw another player qualify instead. T won 321 of 371 hits and 76 of 119 misses. These groups began with different strengths. Keep the rare trade list for error analysis only.
+
+- MOUZ–Vitality Dust2 R6 tick 44996. T1 carried C4 at the trigger and had a step report. T2 had fired and T3 had a step report. At +8.33 s the bomb went down by T1 with T2 and T3 at 466 and 522 units. The 94.9% call hit.
+- MongolZ–Vitality Mirage R16 tick 138040. T5 had C4 at the trigger and was 569 route units from the focus. An 88.7% call missed. T won without planting.
+- PARIVISION–Spirit Ancient R12 tick 102243. In the separate approach study all five attackers reached range by +5 s. T3 and T2 fell at +5.80 and +6.22 s. No plant followed. The two-stage forecast hit 221/327 at 50% vs 211/327 direct, with median 9.23 s lead on hits.
+- FUT–Astralis Mirage R1 tick 8515. In the postplant study CT2 reached contact at +3.14 s and CT4 followed 0.58 s later. The first 50% backup alert hit 44/72 but captured only 44 of 278 positive rounds.
+
+For player review, replay from their own camera. Pause as the carrier commits, identify which teammate is available to cover, and check whether the player can keep the approach in view through the plant. Keep spectator positions and probabilities out of the call. Demo reports cannot establish perception or intent.
