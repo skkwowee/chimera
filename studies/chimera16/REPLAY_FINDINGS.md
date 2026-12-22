@@ -3514,3 +3514,37 @@ The anonymous reports approximate nearby demo emissions using facing, distance a
 An [independent prior](development/rubyvalue.csv) used earlier rounds' net gun damage adjusted for freeze resources. At all active gun kills strict win Brier improved from .129612 to .129275 [.000007, .000706 gain]. Resetting at side switches gave .129051. Controlling for side score and past buys retained a .000493 gain. Individual history added little over team form, and transfer across teams and maps remains uncertain. Keep Chain as the reference.
 
 After Quartz run rubynet16, rubybank16 and rubymove16, then rubyscore16, rubystage16, rubycheck16, rubybench16, rubyrank16, rubyprice16 and rubydeck16. Ruby value, view and cue run independently. Development only. Refits overlap. Series bootstrap intervals condition on fitted models and omit selection. Both reserves stayed closed. Next start the forecast before the equalizing shot, then isolate how much changes when a teammate turns or fires.
+
+## Sapphire · Before the equalizer, who is left to answer?
+
+At 3,576 unique development gun kills putting the shooter's team one ahead, forecast the next change in the live player margin over five seconds. If that change erases the lead, follow the next two seconds from the loss. The four outcomes are no initial loss, a loss with no follow-up, recovery first, and the trailing side going ahead first. Score every clock even if the round ends early. Combine simultaneous deaths and count a jump straight through parity as a continuation. The independent roster replay checked all 10,255 training and scoring clocks, including nine multi-death first changes and eight jumps.
+
+Among 1,111 losses, 676 had no further change, 266 recovered and 169 went behind. The original leaders won 50.7%, 79.3% and 20.7% respectively. In 178 recoveries the equalizing gun shooter fell on the recovery tick. These are observed branches. The model must assign probabilities before any of them happen.
+
+### Remove a possible casualty before forecasting the reply
+
+The [initial GPU comparison](development/sapphirescore.csv) was inconclusive. Relay separated subsecond changes from later changes with and without new gunfire. It scored .416355 on four-state summed Brier against .417090 for Direct over complete paths, gain .000735 [−.000837, .002373]. Removing navigation opportunities cost .013929. Moving partner evidence to a different opponent cost .003156. Removing sound estimates cost only .000720 with an interval crossing zero.
+
+[Pressure](development/sapphirestage.csv) tries each possible first gun kill, removes the hypothetical casualty from the surviving matchups, and learns separate scores for replies against the shooter, replies elsewhere and further opposing pressure. It integrates all possible names and timings. Local uses the same inputs including Ruby's projected movement but disables the new response terms. Neither observes the actual casualty.
+
+| Four outcomes, lower is better | Strict | Teams | Maps | Extra |
+| --- | --- | --- | --- | --- |
+| Direct | .417090 | .412138 | .411169 | .427767 |
+| Local | .415432 | .409635 | .412707 | .425642 |
+| Pressure | .411140 | .406972 | .407884 | .419673 |
+
+The gain over Local was .004292 [.002930, .005724], positive in 49 of 61 series. The map and extra intervals excluded zero, the team interval crossed it. Leaving the potential victim available scored .414179. Using repeated present lines instead of the new moving projections scored .412571 with an uncertain difference. The gain on the first loss itself was only .000054. Predicting loss followed by no change contributed .002721 of the total improvement.
+
+- [Separating the steps](development/sapphirebench.csv) shows a similar pattern for teammate features. At identical chances of losing the lead, adding partner terms gained .005178 [.003618, .006669] over focal lanes alone. On the 1,111 actual drops, follow-up Brier fell from .531850 to .496652. On the 435 that continued, picking which side led next was unresolved at .234704 versus .236449. These conditional checks use outcomes only for diagnostics.
+- A [separate direction model](development/sapphireside.csv) fitted on named first pairs with decisive continuations worsened .236449 to .242085. Masking the victim and summing projected threats alone did little for direction. The [round forecast](development/sapphireprice.csv) integrates the same predicted paths with prices fitted on training events. Adding the Pressure correction to Orchid Chain moved Brier from .129612 to .129510 on all active gun kills, gain .000102 [−.000201, .000413]. At one-player leads it moved .173154 to .173218. Keep Chain as the reference.
+- A [second study](development/sapphirecue.csv) started at 1,840 fresh nonlethal preplant gun hits against a team one ahead. The first death tick tied 947. Using a fixed three seconds from injury, wall-clipped movement reduced four-state Brier from .588716 to .582802 [.002103, .009962 gain]. The largest difference came after possible ties. Conditional Brier fell from .548087 to .521052 while initial tie Brier worsened slightly. At fixed regain mass, naming the shooter improved .001797 [.000791, .002846] and all three refits favored projected identities. A four-branch win estimate beat direct logistic .197334 to .196575, but movement versus static had an uncertain .000153 advantage with identical win prices.
+
+### Earlier friendly forecasts
+
+The [friendly test](development/sapphireview.csv) starts one second after a gun kill with a one-player difference and unchanged roster. Require a quiet preceding half second on friendly channels. Across 4,837 team perspectives personal steps helped identify first contact. The primary target also required a second before any further gunfire or gun damage. On that target the direct step comparison failed, .428818 against .428405 for pooled steps.
+
+An exploratory model separately forecast a quiet second, contact by five seconds under that condition, then friendly identity. Its integrated .423047 beat direct .428818 [.002658, .009146 gain]. The team and map refits agreed. Personal step identity remains uncertain and there was no clear gain on clocks quiet everywhere since the kill. Proximity, shared cues and ongoing fire can explain apparently good reaction forecasts.
+
+[Earlier damage form](development/sapphirevalue.csv) improved conversion Brier from .228487 to .228243 given 10,217 realized first-contact pairs. Immediate kills accounted for about 68% of the gain. At fresh nonlethal impacts .205536 became .205625. The benefit did not translate into a useful prospective win correction.
+
+After Ruby run sapphirenet16 and sapphirespan16 sequentially. Run sapphirescore16, sapphirestage16, sapphirecheck16, sapphirebench16, sapphireside16, sapphirerank16, sapphireprice16 and sapphiredeck16. Cue, view and value are independent. All results are development only. Refit panels overlap and series intervals condition on fixed forecasts. Both reserves remain closed. Next predict the actual pair on the reply, allowing for traded shooters, crossfires and disengagement, and price the new information separately from whether a reply occurs.
