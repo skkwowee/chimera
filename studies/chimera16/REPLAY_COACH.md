@@ -2315,3 +2315,15 @@ At impact, choose a player outside the current duel. In the spectator replay at 
 - G2–Vitality on Anubis, round 4 at 42.50 s. CT1 killed T2 and survived the window, but T won. On Ancient, Astralis–The MongolZ round 19 at 63.09 s, CT4 hit T1 too early at +.92 s, died almost immediately and still won with the team.
 
 [Using friendly information](development/camelliaview.csv), ask who still has a safe route to support a teammate. Require a second without firing, gun damage or death, then dealing damage and surviving through three seconds or round end. Staged and direct predictions tied, .154699 versus .154647. At 15%, 82 of 553 first calls hit versus 62 for the closest teammate and 83 for direct prediction. Among 307 comparisons at similar distances from the injured player, those with a new estimated footstep cue survived less often, 88.3% versus 94.8%. The difference in delayed successful hits remained uncertain. Danger nearby may explain the cue. Avoid claiming anyone heard it or directing a player toward an unseen enemy.
+
+## Dahlia · Where to look after a kill
+
+The local spectator replay at `outputs/chimera16/dueldesk_local/dahlia.html` starts on a gun kill. Compare the next fight anywhere with the original killer's next exchange. Reveal unlocks the recorded two seconds and a quarter-second forecast update when eligible. [Seven lists](development/dahliadeck.csv) each keep the first crossing per round among 1,809 eligible rounds.
+
+- At 70%, Next identified both players and direction on 177 of 231 calls. Mean forecast 79.2%, observed 76.6%, 54 misses. Median warning was .28 s. Trade at 60% got 163 of 218 right, but only 17 at least a second early. Late reply got 41 of 238 right. Use these as review prompts.
+- MOUZ–Spirit on Nuke, round 16 at 63.75 s. T3 kills CT4. T4 kills CT3 just .06 s later elsewhere, then CT5 trades T3 at .44 s. CT wins despite the initial 76% T forecast.
+- FURIA–Vitality on Overpass, round 7 at 107.56 s. The forecast gave T3 a 90.7% chance to trade CT5, falling to 53.7% for the next kill after .25 s. No qualifying gun exchange followed.
+
+[Player review](development/dahliaview.csv) can ask which directions needed checking after the shot. When no surviving opponent was in estimated view and gunfire came from multiple estimated directions, the killer took damage first on 70 of 194 first alerts. Only ten gave a second of warning. Directional forecasts improved .128809 to .128223 across all kills but lost that advantage at the first qualifying kill per round.
+
+Among players with little prior turning, stable HP and no surviving enemy in estimated team sight, 232 turned toward a lateral step cue versus 39 away within half a second across 423 cases. For gunfire it was 78 versus 13 across 140 cases. The difference from comparable nearby silent threats was uncertain. A demo cannot tell us what someone heard or why they turned. Keep hidden threat locations out of player advice.
