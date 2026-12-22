@@ -3906,3 +3906,23 @@ At the first 30% alert per round for losses on both sides within two seconds, 31
 * G2–Natus Vincere, round 4, tick 34,155. The forecast was 57%. Only T players died.
 
 The separate trade model at 20% hit 169 of 581 calls, with 412 false alarms. Use these forecasts to select replay clips. For player review, switch to your own view. After the first shot, how long did you have a clear angle? Was your crosshair at the right height when you stopped? Demo sound and sight estimates cannot establish what you perceived or whether another choice would have won.
+
+## Roselite | Finding a trade worth reviewing
+
+**Spectator review.** In 1,794 rounds, take only the first eligible miss in each round. Rank those clips by the probability of the most likely trader. Among the top 100 clips, a trade occurred in 34 and the model identified the right player in 28. The direct model found 10 correct names in its own top 100. The linked model gained 18 percentage points [9, 27] at fixed rankings. It still produced 72 false calls. This is an offline clip queue.
+
+For a running replay, take the first crossing per round. Lead times below use correct named calls only.
+
+| Named threshold | Calls | Correct | False | Mean forecast | Observed | Lead to death | Lead to trade |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 10% | 1,131 | 220 | 911 | 15.2% | 19.5% | 203 ms | 891 ms |
+| 20% | 425 | 128 | 297 | 24.5% | 30.1% | 172 ms | 641 ms |
+| 30% | 99 | 40 | 59 | 33.4% | 40.4% | 125 ms | 500 ms |
+
+At 20%, just 43 correct calls preceded the first death by at least 250 ms. The identity forecast is more useful for selecting a replay than issuing live advice.
+
+* FaZe–MOUZ, Nuke round 7, tick 53,404. T3 missed. CT1 killed T3 at +22 ticks and T1 traded at +63, as forecast. T lost the round.
+* Falcons–MOUZ, Dust2 round 18, tick 159,547. The forecast favored T1. T3 killed CT3 and CT1 traded instead. The model had the wrong side of the opening duel.
+* Legacy–M80, Dust2 round 5, tick 35,793. The forecast put 47% on T4. CT2 killed T5 at +23 with no reply inside the window.
+
+**Player review.** Start from your own view a second before the teammate falls. What did you actually see or hear? When was your weapon ready? Watch the gap between your teammate's crossing and your own. After a return kill, check how long you remained exposed. Use only the information available in that view.

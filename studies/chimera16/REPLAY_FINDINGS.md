@@ -6027,3 +6027,30 @@ For actual trades, multiply the two-sided death probability by the estimated sha
 On 6,936 post-kill misses, checking teammate pressure up through projected exposure improved incoming damage source or no-hit Brier .16695 to .16565. Among 1,584 projected threats, teammate-first damage exchange Brier fell .09367 to .06812. Rotating rival identities scored .09222. In a separate helper sample, fine 3D aim beat equally precise horizontal aim for firing within 250 ms by .00497 [.00317, .00686]. Across 3,540 duel clocks, predicting the first event before the terminal outcome improved help followed by victim survival and attacker death from .06556 to .06324. Naming the trader offered no clear further benefit.
 
 Run seranditenet, direct, cover, phase, long and actual after Pectolite. Score with score, price, team, time, joint, audit and reply. Cue, view and value are separate development studies. All scripts carry the serandite prefix and 16.py suffix.
+
+## Roselite | Which teammate can trade this kill?
+
+**The killer's identity improved the forecast of who replies.** At 74,295 development misses, predict the next two seconds through round end. The model assigns probability to each of 50 possible opposing killer–victim pairs and a null branch. Each pair has up to four living teammates of the victim at the reading, plus no reply. Exclude dead candidates and the victim. Sum the branches before scoring. Only training observes the actual opening. A reply requires another teammate to kill that killer strictly later in the original window.
+
+The first death uses slot order on tied ticks. Of 42,976 readings with deaths, 143 lacked a live opposing opening killer and enter the null branch. Two replies from already dead players remain misses at evaluation. Each shot is one reading, so a single exchange can contribute multiple forecasts.
+
+| Two-second trade Brier | Strict | Team refit | Map refit |
+|---|---:|---:|---:|
+| Direct prediction of who replies or none | .063440 | .063345 | .063664 |
+| Serandite two-sided death forecast times conditional trade rate | .061251 | .061272 | .061335 |
+| Linked model with killer rotated among living rivals for the reply | .061828 | .061815 | .062144 |
+| Linked opening and reply | .058939 | .058825 | .058924 |
+
+Against Serandite, strict gain was .002313 [.001762, .002889], positive in 48 of 61 series. Using just the earliest miss per round, gain was .001888 [.000197, .003671]. Conditional on the 5,393 readings with actual trades, the most likely trader was right 56.2% versus 35.2% direct, a 21.0 percentage point gain [18.4, 23.4]. Earliest readings gave 54.3% versus 27.4% on 164 trades. These conditional figures omit false alarms. Intervals resample series at fixed predictions. Validation and independent confirmation remain closed.
+
+### Which inputs helped?
+
+* In refits without derived support, removing projected openings worsened trade Brier by .000862 [.000583, .001150]. Removing aim and screen features cost .000852 [.000509, .001187]. Extra teammate pressure and recent shot and step reports offered no clear further improvement. Emissions do not establish who heard them.
+* Separating early and late openings at 500 ms scored .058994. Swapping their reply forecasts at inference worsened it to .059898. The split itself did not improve on a single window. Extra fine head and torso alignment slightly helped two-sided casualty loss but worsened average individual death loss.
+* Separating a killer's death by trade from other deaths improved the two-second casualty margin from .515036 to .513267 [.000884, .002623 gain] versus Serandite Joint. Two-sided casualty Brier fell .082647 to .081782. Simply adding the opening killer without separating trades scored .083114. The blended **round-win** score moved from .143887 to .143868, gain [−.000081, .000124]. This remains inconclusive.
+
+### Related replay studies
+
+Among 1,584 projected post-kill threats, forecasting which teammate encounters the rival first improved joint Brier .42199 to .41744. Wrong-teammate and first-per-round checks remained uncertain overall. Among 718 helpers firing after a sampled contact, tracking angular motion improved conditional hit Brier .22464 to .21882, concentrated within four ticks of firing. Across 1,044 active gun trades, projected movement improved next-second damage to the trader from .08121 to .07582. In the first such trade per round, teams won 27/132 when the trader died within two seconds and 338/653 when they survived. That association does not measure the effect of a decision.
+
+Reproduce after Serandite with roselitenet, chain, test, field and time, then score, trade, control, price, clock, audit and rank. Cue, value and view are separate studies. Each script uses the roselite prefix and 16.py suffix. Keep per-reading data local.
