@@ -4806,3 +4806,31 @@ Pooling all edges and integrating possible first kills improved three-way gain B
 Each round gets equal weight. All-decision gains against Arrival were .000342 [.000092, .000588], .000340 on teams, .000318 on maps and .000407 on player-clean refits. Improvement over Apatite remains uncertain. The separate survivor HP test helped HP forecasts but barely changed win scores.
 
 Fixed forecasts, intervals omit search, development only. Both reserves stayed closed. Run lazulitebank after Apatite, then net, pool, ear and gate before score, check, audit, compare, calls, deck and price using the lazulite prefix and 16.py suffix. Value, cue and view run independently.
+
+## Cerussite · Which fight can each player reach?
+
+At the same forecast of when a fight starts, route barriers improved the ranking of which two opponents meet. Across 15,383 previously quiet development pauses, 1,163 had two further quiet seconds and a unique first opposing gun kill by five seconds. The top unordered pair was correct 510 times vs 467 with height, movement, aim and projected visibility alone. Summed Brier across 25 pairs and none fell from .140549 to .140195, gain .000355 [.000238, .000481]. Team and map refits each gained .000368. Removing Nuke still gained .000268. Frozen and reversed projections nearly matched forward motion.
+
+### Does the first hit predict who keeps a gain?
+
+The separate ten-player GPU experiment covers 7,997 preplant pauses. Each player's directed route to every other live player is estimated at three past or present ticks. Fall back to straight range when either nav center is over 180 units away or no path exists. Forecast the first shot, opposing damage or death in ticks 1–31, 32–63, 64–127, 128–320 or later. For each interval, predict the first opposing gun damage pair, then a kill in the same direction, in reverse, or through another sequence. Sum across possibilities. No future pair enters the inputs.
+
+A correct retained pair names the first opposing gun killer and victim by five seconds and requires fewer deaths on the killer's side by then. The two-second task also requires no action through tick 127. Of 1,271 pauses with first action at 128–320, 799 had a unique first gun damage pair. The first kill repeated it 483 times and reversed it 107 times. In total 599 had a retained pair.
+
+| Strict first decision in 1,777 rounds | Brier across 50 pairs and none |
+| --- | ---: |
+| Direct forecast trained alone | .108541 |
+| Direct forecast trained alongside the sequence | .108961 |
+| Action timing and kill conversion without explicit hit reversal | .104575 |
+| Full sequence | .104541 |
+
+Gain against standalone direct was .004000 [.002929, .005079], with .004077 on team, .003854 on map and .003466 on player-clean refits. Explicit hit conversion added an uncertain .000034 [−.000339, .000394]. For the one-second target, the simpler Gate scored .204269 vs .205045 for straight distance. Rotating route features to another live opponent cost .001561 [.000129, .002909]. Holding routes fixed scored .204228. Freezing projected lines cost .001644.
+
+### Team cues, trades and round outcome
+
+- With shared friendly telemetry, adding anonymous shot and step flags using the mean of straight and route distance improved first-second action Brier from .174749 with straight flags to .173114, gain .001635 [.000498, .002790]. Team and map gains were .001709 and .001640. Removing the estimated screen flag cost .009531. Reassigning the extra flags among living teammates cost an uncertain .000453. These proxies cannot establish what anyone heard.
+- Across 13,685 injuries and 40,073 candidate helpers, adding distance to a reachable clear line to the injury improved summed first-responder Brier from .201804 to .201268. Gain .000535 [.000244, .000810]. Static rays omit smoke and moving doors. Short access also predicts exposure.
+- Given the actual kill pair and an observed trade, route distance identified the responder in 77.0% of 385 cases vs 74.3% for straight distance. The difference was uncertain. Forecasting the entire trio in advance hit 118 of 8,545, only 90 with a second of lead.
+- Keep Lazulite for round wins. Across preplant pauses the pooled three-way manpower forecast worsened from .510483 to .513847 with routes. On later decisions weighted equally by round, route blend scored .105677 vs .105651 with straight distance and .105626 for Lazulite. Route gain over straight was −.000026 [−.000085, .000032]. A separate helper support adjustment also failed to improve wins.
+
+Paired 95% series intervals condition on fixed development predictions and omit search. Both reserves stayed closed. After Lazulite, run cerussitebank and flow, then net, pool, phase and ear before score, check, compare, audit, price, calls and deck. Use the cerussite prefix and 16.py suffix. Cue, view and value run separately.

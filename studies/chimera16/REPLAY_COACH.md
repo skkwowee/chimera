@@ -3195,3 +3195,22 @@ Only three of 206 correct ordinary pair calls had a full second before action. G
 - Aurora–MongolZ Inferno R16 tick 162900. Gate assigned 44.1% to CT1 killing T4 after a quiet second and the CTs gaining. Action began at +2.14 but there was no opposing gun kill in time. CT still won.
 
 For player review, pause before the second teammate swings. Check whether they can cover the return angle from their own screen and whether someone else already owns that angle. Ask what was communicated. Keep hidden enemies and inferred sounds out of advice.
+
+## Cerussite · A route to the fight
+
+Use cerussite.html for spectator review. Every list takes the first qualifying call per round across 1,777 preplant rounds. Each pair forecast also requires the killer's side to lose fewer players by five seconds. Leads are medians on hits. A quiet second excludes shots, opposing damage and deaths.
+
+| Call | Coverage | Mean forecast | Correct | Misses | To action | To kill |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pair ≥45% | 9.4% | 50.6% | 104/167 | 63 | 0.08 s | 0.30 s |
+| Two quiet seconds ≥5% | 17.4% | 6.5% | 24/309 | 285 | 3.09 s | 3.42 s |
+| One quiet second ≥10% | 20.4% | 12.7% | 41/363 | 322 | 1.64 s | 2.23 s |
+| Gate one quiet second ≥10% | 35.2% | 14.0% | 74/625 | 551 | 1.73 s | 2.29 s |
+
+Only three correct ordinary calls left a second before action. Use longer forecasts to pick camera angles. False alarms make them unreliable announcements. For the easier task of naming either direction without requiring a player gain, the separate quiet-pause model got 109 of 757 first calls at 10%, with 3.19 s to action on hits.
+
+- FUT–Astralis Mirage R16 tick 146643. Two candidate fights were 428 and 420 units apart by straight range, yet the routes were 914 and 690. The route model switched to T1 and CT1. T1 hit CT1 at +195 ticks and killed at +200. CT won the round.
+- FURIA–Vitality Ancient R20 tick 156814. The model gave CT5 killing T1 after a quiet second and keeping a gain 25.9%. Action began at +1.47 s. T1 killed CT5 at +2.08 s and T won.
+- NAVI–Spirit Dust2 map 2 R23 at 50.61 s. CT1 and CT3 stood 472 and 438 units from injured CT5. Estimated travel to a clear line was 55 and 1,643 units. CT1 hit the attacker 3.78 s later. CT3 took damage. Across first alerts requiring a quiet second, naming the helper succeeded 130/998 times vs 133 for the nearest helper.
+
+For player review, pause on a teammate taking damage. From your own screen and calls, identify the first angle you can cover, which teammate can cover your approach, and where you could fall back after shooting. Review actual utility and communications before interpreting a turn. A demo sound event alone cannot tell us what the player perceived.
