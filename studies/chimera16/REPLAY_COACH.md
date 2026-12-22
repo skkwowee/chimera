@@ -2615,3 +2615,13 @@ Open local dueldesk_local/feldspar.html. Pause before revealing who took damage.
 - Dust2 R24 tick 213597. T5 scored 31.8% for a return. T2 fell within 0.031 s, no unique response followed and T lost. There was little time to act.
 - Ancient R24 tick 176541. CT1 dealt the first damage as predicted but only 0.312 s later. Count this as a missed half-second warning.
 - Across 3,586 eligible round sides, the 12% early notice rule hit 503 of 2,649 first calls. Mean forecast 16.8%, observed 19.0%, median lead one second on hits. The 5% return rule hit 62 of 704 with 642 misses. Only six hits offered a second before gun activity. Trade and live hit 18 of 482. Treat them as replay questions.
+
+## Garnet · After a wound
+
+Open local dueldesk_local/garnet.html. Pause a quarter second after damage. Check the wounded teammate's remaining HP and which teammate has already fired. Is there time for a second player to help from cover? Each call names the first helper to land damage. Assume friendly information sharing. Possible views and sound reports are estimates. Keep inferred opponent bearings out of player advice.
+
+- Dust2 R16 tick 141836. CT1 had 19 HP. CT5 had fired and had a possible view. The return estimate rose from 69.8% to 82.1% with sensory estimates. CT5 hit at +0.156 s and survived. CT lost the round.
+- Mirage R5 tick 41734. CT5 also showed prior fire and a possible view, but a 67.9% call missed. CT won without a unique return in the window.
+- Mirage R12 tick 93738. CT1 had 15 HP. CT5 traded at +1.969 s and lived. The two-second deadline leaves only a brief survival check here.
+
+At 30%, first calls covered 680 of 2,976 round sides. The model named 280 helpers correctly, 41.2% against 41.6% forecast. There were 400 misses. Median time to helper damage on hits was .305 s. Only 15 gave a second before the helper's next discharge or damage. Trade and live at 10% hit 83 of 469. Review the misses before treating these as commentary cues.
