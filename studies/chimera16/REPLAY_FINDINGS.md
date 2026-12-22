@@ -6157,3 +6157,40 @@ Pricing casualties with the same training resource model gave round-win Brier .1
 * A second after a trade, 43 of 2,088 blocked pairs without earlier sampled contact exchanged gun damage in the next second. For pairs with damage in the last two seconds the count was 10 of 44. Adding history worsened blocked contact Brier .018743 to .019877. These parallel studies found no reliable win gain.
 
 Run Adamite kit before now and extra. Net estimates updates from reports. Score, price and control evaluate net, now and extra respectively. Fire, audit, quiet and sight examine new reports. Quiet uses cut −1 for all readings and nonnegative thresholds for first crossings per stratum. Cue, view and value are independent replay studies. Scripts use the adamite prefix and 16.py suffix.
+
+## Mimetite | Can the survivors reach the objective?
+
+### The route to the site changes the value of the fight
+
+At 74,295 development misses, forecast the joint casualty counts for both teams over two seconds. Train a logistic round model on resources and observed net casualties in training folds. At held readings average the estimated win probability over predicted outcomes. Compare with direct logistic prediction using the same present information. All numbers are Brier losses, lower is better.
+
+Estimate access from each living player's last sampled position to two anonymous radar regions. Use directed navigation distance with straight-line fallback, transformed as exp(−distance / 850). Order sites by summed T access. Record maximum and summed access per side to the first site, and summed CT access to the other. For 613 already planted readings, substitute proximity to the observed planter location at the first site. Ordering represents pressure, not a prediction of intent. No future plant location enters a reading.
+
+| Four-seed comparison | All misses | First per round | Team exclusion | Map exclusion |
+| --- | ---: | ---: | ---: | ---: |
+| Original casualty supervision, resources | .142655 | .203990 | .141645 | .142299 |
+| Drop injury supervision, resources | .142705 | .203965 | .141697 | .142258 |
+| Same casualty model, straight distances | .142248 | .202686 | .140419 | .141374 |
+| Same casualty model, route access | .140290 | .200642 | .138961 | .139573 |
+| Direct logistic with route access | .142894 | .204405 | .141221 | .142034 |
+
+With the casualty model fixed, adding route access improved loss by .002415 [.000804, .004000] across all readings and .003323 [.000969, .005692] across 1,794 first readings. The gain over straight distances was .001958 [.000736, .003154]. The tactical forecast improved on direct regression by .002604 [.001626, .003608]. This comparison includes extra information about aim, equipment and exposure through the casualty distribution. It does not isolate the benefit of the intermediate objective alone.
+
+These are **exploratory development results**. Intervals resample 61 series with forecasts fixed. Choices followed a sweep of clock, site order, motion, scale and width on the same data. Two-seed checks gave .143086 with the added clock alone, .142889 when focusing on the lower-pressure site, .140808 with the compact route features and clock, and .140199 without the extra clock terms. Removing the extra clock terms was inconclusive. The replay calls use the two-seed version with clock and no auxiliary injury supervision. Validation and independent confirmation remain closed.
+
+### The wrong-player control revealed an optimization issue
+
+Replacing the incoming damage targets at 16 and 64 ticks with fire at 8 and 32 worsened joint casualty Brier from .546845 to .548336. Separating fresh from continuing bursts scored .547385. Giving and taking damage at 16 ticks scored .547224, yet rotating those labels among living teammates improved this to .545388. This prompted a weight test.
+
+* Weight 1.0 on incoming damage scored .549432, the original .4 scored .546845, .08 scored .545381 and zero scored .545163. The zero weight leaves the opening kill, trade and follow-up death tasks intact. The rotated control and zero were statistically close.
+* Two new seeds reproduced the zero-weight benefit, .546536 to .544912. Averaging all four seeds gave .546173 to .544480, gain .001693 [.001106, .002303]. This did not reliably improve win prediction. Keeping injury supervision alongside route access gave .140252 compared with .140290 without it. The main win gain came from objective context.
+
+### Who actually takes damage?
+
+For 42,593 readings where the rival closest to the shooter's crosshair had been quiet for half a second, 1,523 had gun damage from that rival to the shooter within 250 ms. Weapon state scored .033929. Alignment to any visible opponent scored .028348, to the specific shooter .026932 and with a projected line at +16 ticks .026287. The forecast uses current aim and an extrapolation of motion. Projecting backward scored .026998. Estimated camera and smoke geometry cannot establish perception.
+
+* Among 1,584 separate post-kill misses, adding scaled encounter context to the exchange model's conditional prices improved four-way one-second death Brier .50283 to .49314. Direct scored .50908. Both deaths were overpredicted at 2.60% versus 1.64% observed.
+* After an injury, previously quiet teammates with an estimated contact did timely damage to the same rival in 34/106 cases with matching bearings and 7/69 otherwise. Firing itself was nearly equally common. There was no clear survival or win benefit.
+* Across 22,825 overlapping blocked-rival readings after trades, adding gunfire and step timing to geometry, aim momentum and prior exchanges worsened turn Brier .069682 to .069766. The interval includes zero. Demo emissions cannot establish what anyone heard.
+
+Run Mimetite net, weight and seed in sequence, evaluated by score, weights and repeat. Site builds the local access data for price, bridge, control, final and focus. Direct, cue, view and value cover the separate replay questions. All filenames use the mimetite prefix and 16.py suffix.

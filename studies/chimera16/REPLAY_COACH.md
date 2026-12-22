@@ -3973,3 +3973,20 @@ At the first 50% crossing in each of 1,792 eligible rounds, the model called 950
 * Same match, round 9, tick 71,669. T4 missed. CT3 had a 58% forecast but stayed quiet through the next eight ticks. An apparent opening does not guarantee a shot.
 
 **Player review.** Pause on your own missed shot. Check your ammo and whether a teammate was already firing before you peeked. Replay from their view to see whether you could both cover the same angle before the first player took damage. Avoid crediting a coordinated reply based on overlapping gun sounds alone.
+
+## Mimetite | Who can still reach the site?
+
+**Spectator replay.** Freeze at the missed shot. Compare the round estimate for zero casualties with the average across possible casualty counts over the next two seconds. Both estimates use the current rosters, weapon and geometry forecasts, round clock and access to the two bombsites. This difference describes the model's expectations. It cannot tell us what would have happened if the shooter held back.
+
+First crossing in either direction scored separately across 1,794 eligible rounds. A hit requires the predicted side to lose fewer players over the next two seconds. A tie counts as a miss. Lead runs to the first casualty on hits.
+
+| Change in shooter's win estimate | Calls | Hits | Misses | Mean chance of a favorable margin for the indicated side | Observed | Median lead |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Up 15 points | 511 | 346 | 165 | 67.2% | 67.7% | 297 ms |
+| Down 15 points | 652 | 426 | 226 | 67.3% | 65.3% | 203 ms |
+
+* MOUZ–Vitality, Nuke round 1, tick 2,901. After CT1 missed, the CT estimate rose from the 31% no-casualty scenario to 47% across outcomes. Three Ts and no CTs fell within two seconds. CT won. The model still had CT as the underdog at the pause.
+* Same match, round 5, tick 32,216. After T5 missed, the estimate for T moved from 26% to 46%. Two Ts and one CT fell. T lost the round. A projected advantage in the exchange can disappear immediately.
+* At the separate 40% threshold for a previously quiet rival to hit the shooter within 250 ms, projected lines gave 312 hits and 374 false alarms in 1,792 eligible rounds. Mean forecast was 45.9%, observed 45.5%, median lead 109 ms. Use these as bookmarks for slow replay.
+
+**Player review.** Using your own view and teammate information, trace the route to the objective if your teammate falls. Could you still reach it in time? When reviewing a trade, check whether you covered the same angle while your teammate was alive and whether a second route remained open. The observer's rival aim, weapon timers and hidden positions stay out of the advice.
