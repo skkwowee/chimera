@@ -4158,3 +4158,30 @@ A separate impact study delayed remote reports by 250 ms. The ranking advantage 
 Exploratory development only. Strict excludes teams, event and map. Repeated windows and refits overlap. Pointwise 95% intervals resample series with fits fixed. Both reserves remain closed.
 
 Use the zirconolite prefix and 16.py suffix. Run bank, gear and joint before score, rank, calls and deck. Run track, time and timing for individual bins, chain and fire for the conditional models, ten, net and price for spectators. Cue, value and view run separately. Large temporary caches use /dev/shm on Linux. Two runs matched for 96 three-seed GPU configurations and nine tables.
+
+## Axinite · Who will damage whom?
+
+At 3,699 preplant pauses half a second after a wound, predict each ordered pair of living opponents over the next two seconds or until round end. Train across three pause ages, with all ages of a game on the same side of each split. Preserve the ten-player graph, site forecasts and joint casualty model. Average squared errors over pairs within each pause before averaging pauses. The flat comparison learns sender and recipient tendencies separately. Both models have access to spectator information.
+
+| Strict development outcome | Flat | Directed | Gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Gun damage | .038989 | .036322 | .002667 [.002251, .003086] |
+| Gun kill with survival | .023425 | .022606 | .000818 [.000626, .001004] |
+| Surviving trade | .002689 | .002685 | .000004 [−.000002, .000011] |
+| Injured side wins via projected counts | .158871 | .158831 | .000040 [−.000045, .000127] |
+
+A surviving trade in this table kills an opponent who already killed a teammate after the pause. Assignment improved most on damage. The model still improved from .020568 to .019530 after excluding the original two players and every pair that exchanged gun damage in the previous half second. Full damage gains held in the three transfer refits, including +.002684 when excluding entire series on the test map. The injured side's win estimate beat a direct material and site model at .162446 but disabling pair supervision scored .158761. No established benefit to round prediction from adding this task.
+
+* Assigning the next live opponent's features scored .039219. Using a current snapshot beat using the same pair geometry 250 ms earlier, .036531 vs .037329. Combining times helped again. Replacing some history with reciprocal aim, sight and damage reached .036173, a strict-only lead worth retesting.
+* Dropping pair features for prior damage or removing movement inputs hurt. Removing estimated sound from player inputs scored .036316. The gain from including smoke and flash adjustments in pair geometry was uncertain against wall and scope estimates.
+* On 3,185 separate postplant pauses, projecting both teams' possible sight lines reduced summed six-class Brier for the first CT firearm casualty going untraded from .265874 to .253555. Gain .012319 [.007432, .017092]. Predict one of five CTs or none within five seconds, allowing two seconds to trade. Cycling rival assignments scored .253387. This supports projected exposure but leaves coordinated coverage of a particular opponent unresolved.
+
+### What can a teammate infer?
+
+At +38 ticks, keep personal reports current and delay remote gun bins 250 ms. Restrict shared player embeddings to the first 30 status, pose and wound features. Independent action heads avoid mixing private histories through the team summary. Immediate friendly telemetry remains optimistic. Among 3,194 quiet helpers, 99 hit the original shooter by +128. Strict Brier fell from .025355 with personal bearings to .024590 with sharing, gain .000765 [.000406, .001127]. Instant sharing scored .024519. In 8,840 broader +32 choices between helpers, delayed reports picked 419 surviving traders vs 410 personal. First opportunity per round gave 74 vs 72, inconclusive.
+
+A separate win model using delayed bearings failed to clearly beat report counts at impact. At +16 ticks it improved shooter death Brier from .176889 to .176339 and win Brier from .161899 to .161837. Win gains were uncertain on first opportunities. A separate anonymous step model improved displacement estimates but failed the main return damage comparison. An exploratory 600-unit step radius gave .037288 vs .037428 for buffered guns while worsening incoming damage. Test range and masking independently.
+
+These are simulated cues. Hearing, communication and causal impact remain unknown. Strict excludes teams, event and map. Intervals resample 61 development series with forecasts fixed. Searches and repeated windows overlap. Both reserves stayed closed.
+
+Use the axinite prefix and 16.py suffix. Run bank and gear before score, rank, calls and deck. Use pair, net and time before price and timing. Value, view and cue run separately. Temporary predictions use /dev/shm. Repeats matched for 76 three-seed GPU configurations and eight aggregate tables.

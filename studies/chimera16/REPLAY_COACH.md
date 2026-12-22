@@ -2763,3 +2763,13 @@ Local zirconolite.html pauses 38 ticks after the injury and compares personal, s
 * Nuke R2 tick 5601. T5 turned 72° and fired after .594 seconds. Despite a 58% estimate there was no return damage. T lost.
 
 For spectator review, watch how long the escort has before contact. At 45%, 189 of 376 first warnings correctly placed the defender's first exchange one to six seconds ahead. Median successful lead was 2.33 seconds. Among 187 misses, 82 contacts came early and 105 never occurred in time. On NAVI–Vitality Inferno R4 tick 41442, T5 hit CT10 after 2.39 seconds and killed them six ticks later. Keep opposing routes and projected contacts out of player advice.
+
+## Axinite · How much time was left to help?
+
+Local axinite.html compares personal, delayed and instant reports at +38 ticks. Review the friendly turn and timing before revealing outcomes. The 15% quiet damage list covered 139 of 1,068 rounds. It predicted 25.7% and observed 33.8%, with 47 hits and 92 false alarms. Median lead among hits was .578 seconds. Nine had a full second. Only 20 of 47 ended in a win.
+
+* Mirage R6 tick 59795. T2 turned 90°. The delayed model estimated 49% against 35% personal. T2 hit after .766 seconds and fell .109 seconds later. Check whether a teammate was close enough to respond.
+* Mirage R18 tick 173295. T4 had already fired before the pause. The next shot came in .031 seconds and a surviving trade followed at .938. The team won. Across the 5% trade list, 67 of 403 calls hit. Only 17 of the hits left half a second before the next shot.
+* Dust2 R10 tick 101017. T2 turned 50° and returned damage after 1.250 seconds. The 48% surviving trade call missed even though T won.
+
+Spectator review only. The first 25% directed damage calls covered 1,192 of 1,436 rounds. Predicted 57.3%, observed 684 hits and 508 misses. Median lead was just .172 seconds. For pairs outside the initial duel without recent mutual damage, 135 of 280 calls hit and 29 hits had a second of lead. Never relay opposing positions or projected sight lines as player advice.
