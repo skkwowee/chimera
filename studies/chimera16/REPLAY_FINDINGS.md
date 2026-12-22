@@ -4937,3 +4937,31 @@ The quiet-start gain was .020789 on team refits and .018594 on map refits. It he
 With postplant unchanged, later round-balanced win Brier was .105508 vs .105568 for time across 1,797 rounds [.000019, .000102]. Map refits reversed the sign. The competing-hazards control scored .105482, Diaspore .105515 and Lazulite .105626. The latter two differences remain uncertain. Keep the reference. A separate exposure model improved five-second casualty Brier from .56944 to .56604 with 89% of that gain available from side totals. Its later win score was essentially unchanged.
 
 After Diaspore run perovskitebank, fire, pool, ear, identity, check, price, calls, watch and deck using the perovskite prefix and 16.py suffix. Fit handles in-memory scoring. Cue, value and view run separately. Development only. Both reserves stayed closed.
+
+## Zunyite — who follows the first shooter?
+
+For each of 7,997 preplant pauses keep Perovskite's first action. If one player fires at that tick, give the other nine up to 96 ticks to fire, stopping at five seconds from the pause. The earliest distinct shooter is the follower. Simultaneous followers, unresolved starters, expired clocks and inactive rounds stay in the denominator. Shots can be unrelated. Of 5,868 starts, 3,850 had a unique follower. Teammates followed 823 times, opponents 3,027 times. In 793 cases the follower took the first opposing gun kill on the starter.
+
+**Timing and identity.** Fit a race among all ten players in four bins ending at ticks 15, 63, 127 and 320. For each starter and time bin, model the other shooters and a residual. Use directed opposing scores and overlap in candidate targets for allies. Integrate the probabilities of damage, kills, trade, survival and holding a casualty gain. Direct-only models use the same inputs. Scores sum squared errors over ten slots and a residual. Gain intervals resample 61 series at fixed forecasts.
+
+| Strict first pause, 1,777 rounds | Direct | Sequence | Gain and 95% interval |
+| --- | ---: | ---: | ---: |
+| Follower after a quiet second | .232358 | .226722 | .005637 [.003621, .007636] |
+| Follower at any time | .618745 | .614527 | .004218 [−.002339, .010919] |
+| Teammate follows | .237810 | .228319 | .009491 [.004899, .014313] |
+| Opponent follows | .514761 | .496389 | .018372 [.011967, .025112] |
+| Follower kills starter first | .173383 | .169935 | .003447 [.001212, .005898] |
+
+Team and map refits gained .010099 and .010452 for a named teammate. Giving the direct model the sequence's exact probability for each team reduced the strict gain to .002490 [.000998, .004010]. On quiet starts this control left only .000290 [−.000269, .000823]. Freezing projected motion cost .000960 and ignoring smoke .001180 on quiet starts. The additional interaction scores helped predict counters but made teammate forecasts worse than the simpler sequence (.226548). In the 2,372 pauses after at least a quarter second without gunfire, the direct model beat the sequence on teammate follow-up .124593 to .128965.
+
+**Separate team probability from the choice of player.** In an exploratory refit, keep the direct model's team totals but use the sequence's player shares. This improved first-pause teammate Brier by .001543 [.000949, .002179]. Rotating those shares among live teammates worsened it by .002917. The gain persisted on team and map refits. After a lull the combined model reached .124319, a small improvement over both parents.
+
+**Friendly information.** Each side models five named starters and an anonymous opposing possibility. Integrate over them before naming which friendly player fires next. No opposing locations or inventory enter. On first pauses teammate follow-up improved from .117780 to .115510 [.000656, .003874]. At equal team totals the gain was .000590 [.000139, .001083]. Team and map refits retained this smaller gain. Removing anonymous sounds cost .000109, removing estimated screen access .000146 and rotating step history .000115, all uncertain. Friendly-team scores average two six-state tasks.
+
+**Damage against a common target.** In 10,376 nonlethal gun injuries, name the first teammate to damage the same opponent within three seconds, requiring a half second of prior gun silence from the candidate. Keep misses and other outcomes. Projecting rays through estimated smoke using recent movement improved Brier .185917 to .181926 [.002208, .005833]. Freezing the helper gave .186165, freezing the original attacker .181934. Team and map gains were .003817 and .004107. The wrong-helper gap was inconclusive. Trade gains remain uncertain.
+
+**Casualties and round wins.** Learn four directed links between the two possible kill pairs. With links disabled all four refits reproduced the previous race within .0001 forecast probability. First-pause second-pair Brier moved from .427557 to .427802. Five-second net Brier across all reads worsened from .506644 to .508508. Later round-balanced win Brier was .105481 vs .105482 across 1,797 rounds [−.000036, .000041]. Keep the simpler model.
+
+**C4 recovery.** In 2,188 pauses with no recorded carrier after a drop, adding geometry from the release position improved five-second recovery Brier .173019 to .131567 [.034741, .048587]. Static geometry scored .136553, a reflected position .171815. Eventual plant prediction improved only .002682 [−.000631, .006057]. Across 903 affected rounds, integrating casualty margin, recovery and plant probabilities gained .000055 [−.000299, .000404] in win Brier. Direct location adjustment gained .000739 [−.000178, .001633]. The release position estimates where the bomb fell. A pickup does not guarantee a plant.
+
+After Perovskite run zunyitebank, fire, pool, ear, check, price, blend, calls, watch and deck with the zunyite prefix and 16.py suffix. Fit aggregates in memory. Cue, value and view are separate studies. All results are exploratory development evidence. Both reserves stayed closed.

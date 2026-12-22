@@ -3297,3 +3297,25 @@ Of the 54 correctly named quiet starters, 31 took the first kill, seven died fir
 **Friendly review.** Without a global silence filter the friendly quiet-start watch produced just 15 hits and 101 misses at 15%, covering 116/3,554 team-rounds. Median correct warning was 1.58 s. A broader question worked better after injuries. Among quiet helpers, 227/393 alerts at 60% correctly anticipated personal gunfire or damage after one quiet second and within eight seconds. Median lead was 2.66 s. Forecasts averaged 63.8% against 57.8% observed. Adding projected friendly cover failed to improve the unsupported-hit score.
 
 Review your own firing lane, last burst and whether a teammate was ready to take over. Check the recording for communications. A demo cue cannot establish perception and the outcomes do not establish whether handing over the angle would have helped. Keep opposing positions and equipment in spectator review.
+
+## Zunyite — distinguish a second shot from effective help
+
+Open `outputs/chimera16/dueldesk_local/zunyite.html` to compare starter and follower forecasts. Reveal the actual shooters, first damage, deaths, trade and winner. The next person must fire within 1.5 seconds of the starter and five seconds of the pause. Lists use the first qualifying call per round among 1,777 rounds. Lead is to the named follower on correct calls. A full second requires no shot, opposing HP loss or death before tick 64.
+
+| Spectator call | Hits / calls | Misses | Forecast / observed | Median lead | Full second |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Next shooter ≥40% | 250 / 575 | 325 | 49.8 / 43.5% | .19 s | 4 |
+| Follows a quiet start ≥12% | 43 / 394 | 351 | 14.6 / 10.9% | 1.89 s | 43 |
+| Joins a teammate ≥15% | 74 / 421 | 347 | 23.3 / 17.6% | .13 s | 3 |
+| Kills starter first ≥14% | 75 / 476 | 401 | 19.4 / 15.8% | .19 s | 0 |
+| Joins a quiet start ≥3.5% | 2 / 609 | 607 | 4.7 / .3% | 1.70 s | 2 |
+
+- MOUZ–PARIVISION Dust2 R24 tick 212456. CT4 fired at +.02 s. CT2 fired at +.11 s, hit T4 at +.31 s and killed T4 at +.41 s. CT won.
+- Falcons–Vitality Inferno R6 tick 56877. The 58.2% call for CT5 to follow CT2 missed. T3 fired next. CT5 still killed T5 at +1.05 s and T3 at +1.41 s.
+- IEM Dallas Dust2 R5 tick 28144. Spinx wounded TeSeS. Projected movement raised Jimpphat's follow-up forecast from 37% to 55%. TeSeS killed Spinx 119 ticks later. Jimpphat traded 13 ticks after that. The projected angle opened too early.
+
+The separate common-target study named the right helper on 334/710 spectator calls at 30%. Of those correct calls 251 led to the helper killing the wounded player and 87 met that study's two-second trade definition. Only 26 gave a second before the helper fired. For C4 recovery, 137/186 spectator alerts at 60% hit, with 94 giving at least a second and 1.66 s median lead. FUT–Astralis Mirage R11 tick 86799 had 90% recovery odds. T picked up the bomb at +2.44 s, never planted and lost.
+
+**Friendly review.** Across 3,554 team-rounds, 77/417 calls correctly named someone joining a teammate at 10%. None gave a full second before the first action. For the separate eight-second injury watch, training-only calibration reduced average forecasts from 63.9% to 58.8% on the original 393 alerts, close to 57.8% observed. Reapplying the 60% cutoff gave 98/175 correct. In 34,688 quiet helper observations, separating favorable damage and survival from adverse damage and death improved four-outcome Brier from .47979 to .47866. Extra coordination features did not help.
+
+Review your own movement into the firing lane, whether you could return to cover and when support arrived. Check communications before interpreting a potential step or shot report. Keep hidden positions in spectator review. These predictions cannot establish what players perceived or whether a different timing would have changed the winner.
