@@ -3472,3 +3472,25 @@ G2 vs MOUZ, Vertigo R16 tick 242259. T had an 89.7% forecast of gaining. T2 kill
 - PARIVISION vs Vitality, Inferno R5 tick 48753. CT5 turned from 51° off target to 0.6° and killed T3 half a second later. FURIA vs Vitality, Inferno R5 tick 35368. T4 aligned on CT2 while exposed to three opponents. CT1 hit first and CT2 killed T4 ten ticks later.
 
 **Player review.** Freeze your footage at the friendly death. Check what you could cover then, then advance a quarter second and check whether stepping out opens another angle. [Friendly sight calls](development/hausmanniteview.csv) at 30% hit 84 of 164 with 80 misses and 344 ms median lead. Aurora vs PARIVISION, Dust2 R24 tick 223608. T3 fell after six ticks, T1 gained an estimated line at +32, fired at +45 and traded at +80. MOUZ vs Spirit, Mirage R22 tick 202992 gave 70% but no sampled sight or shot. Demo cues and observer-selected timing cannot establish what was heard or whether a peek would help.
+
+## Ramsdellite · A gun joins the fight
+
+Use the offline spectator deck from ramsdellitedeck16.py. Pause 250 ms after the first sampled reading of the kill. Highlight only living opponents of the killer who have not fired for 750 ms. Ask who in that group shoots first, who damages the killer first and who makes the trade in the next half second. Any shot counts for the first question. Reveal the outcomes separately.
+
+First crossing per list in 1,777 eligible development rounds. Lead is median time to the event on correct calls. No credited ties occurred.
+
+| Call | Calls | Hits | Misses | Expected | Observed | Lead |
+|---|---:|---:|---:|---:|---:|---:|
+| Shot ≥40% | 661 | 462 | 199 | 64.7% | 69.9% | 203 ms |
+| Shot ≥65% | 356 | 300 | 56 | 80.0% | 84.3% | 164 ms |
+| Hit ≥25% | 395 | 190 | 205 | 43.3% | 48.1% | 203 ms |
+| Trade ≥15% | 293 | 96 | 197 | 24.6% | 32.8% | 266 ms |
+
+Only 86 of the 300 correct high-confidence shot calls gave a quarter second of lead. Use slow replay. Even the correct calls often arrive too late for advice.
+
+- NAVI–Spirit, Ancient R8 tick 52868. CT2 fired, hit and traded 62.5 ms later. The shot forecast was 98%, the trade forecast 63%.
+- NAVI–PARIVISION, Inferno R18 tick 184059. CT4 fired after 469 ms but did not hit the killer in the window despite an 80% hit forecast. CT still won.
+- Aurora–FURIA, Inferno R4 tick 39438. T4 turned +35.6° following a +30° estimated gunfire direction. Sampled sight came 52 ticks later and fire at +57. MOUZ–Spirit, Nuke R14 tick 131172 shows a similar turn without sight. At a 30% sight threshold only 61 of 136 calls hit, with 250 ms median lead.
+- FURIA–Vitality, Inferno R5 tick 35368. T4 faced CT2 with three lines open. CT1 hit first and CT2 killed T4 ten ticks later despite a 71% follow-up kill forecast. The 55% follow-up list hit 81/132 with 68% mean forecast and 280 ms median lead.
+
+For player review, hide spectator names, enemy positions, model probabilities and inferred bearings. Replay the player's own view and available audio. Ask what they could confirm, what their teammate called and whether their next move kept a trade possible. Demo reports, smoke estimates and sampled sight cannot establish what they perceived.

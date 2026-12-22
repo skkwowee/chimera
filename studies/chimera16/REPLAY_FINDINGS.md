@@ -5234,3 +5234,40 @@ Development only. Strict fits omit both teams, the event and map. Fixed-fit 95% 
 **Wound +2 s.** [Guard](development/hausmannitevalue.csv) credits contested approaches and recent damage when numbers differ, and penalizes movement into unreturned angles. T-win Brier improved .127709 to .127325, gain .000384 [−.000001, .000767] across 13,169 readings. First .177285 to .176764, team .127293 to .126931, map .127463 to .127096. Borrowing direction alone slightly beat Guard. The importance of exact direction remains unresolved. Lane improved first-damage Brier .407465 to .405384, mainly by identifying whether any contact occurs.
 
 Use a single BRAUNITE_CACHE directory. Run hausmannitebank16 then gate and mix sequentially on CUDA with three seeds, then score, price, parts and deck with the same prefix. Cue, view and value are independent. Validation and confirmation stayed closed.
+
+## Ramsdellite · Who starts shooting after a teammate dies?
+
+**Separating ongoing fire from a new response changes the conclusion.** Detailed shot history predicts another shot, especially when someone is already firing. For players who have been quiet, updating the whole scene matters much more than refining shot history. The estimated direction of gunfire also predicts the direction of a turn. Whether that turn brings the killer into view remains uncertain.
+
+### Predict the next shooter and the time
+
+Use the same 8,565 qualifying kills and 31,693 readings as Hausmannite. Start 0–7 ticks after the kill. Update 8, 16 and 32 ticks later if still eligible. The deadline stays fixed at kill +96 ticks. Compare only within a clock. From each reading, forecast separately the first living rival to shoot anywhere, damage the killer with a gun and trade the killer. Each race has five rival slots × six 250 ms bins and a no-event class. Shorten the tail at the deadline and split tied credit. Time models survival across intervals, Direct normalizes all classes together. The three marginal forecasts do not encode a joint sequence. Brier here sums squared errors over classes. Binary round scores below have a different scale.
+
+At +250 ms (7,891 readings), Rhythm adds precise fire timing, damage, steps and changes in pose to the existing scene. Compared with the same width and these channels blank, shooter and time Brier fell from .404404 to .396810. Gain .007594 [.005302, .009898], positive on 50/61 series. Team and map refits gained .008034 and .008311. First opportunity per round gained .011983. Using stale history scored .406149, borrowing another rival's history .405995. The shot channels alone reached .396347. The more detailed set has no clear advantage over that.
+
+| Living rivals at reading | Readings | Fire gain | Hit gain | Trade gain |
+|---|---:|---:|---:|---:|
+| Any gunshot in past 750 ms | 1,807 | .031007 | .003850 | .003100 |
+| None in past 750 ms | 6,084 | .000640 | .000083 | −.000130 |
+
+The quiet group's fire interval spans −.000306 to .001539. Calling ongoing bursts a response to the death would overstate this result.
+
+### Restrict the race to guns quiet for 750 ms
+
+Onset leaves everyone in the scene and allows only those quiet rivals to win each race. Other players can fire without ending it. Both Frozen and Onset know who qualifies now. On 7,669 readings, refreshing the scene lowered shooter and time Brier from .405429 to .372319, gain .033111 [.028666, .037476]. First per round .447995 to .409316. Team and map gains .033507 and .033807. Hit time and identity improved .175180 to .159495 and trade .114562 to .107848.
+
+Removing support cost .021116 on fire, static lines .015891, wrong motion .009298, older motion .004440. Removing anonymous sound channels cost .000695 and the map interval includes zero. The ablations leave coarse activity information available. Direct beat Onset on fire by .000643 [.000233, .001043]. Where everyone qualifies, specializing the training pool did not clearly help over the general race. Keep the direct competitor.
+
+### Which changes predict the round?
+
+- In the same 7,891 readings, estimate two prices for each double kill, trader and survival outcome according to whether the trade comes within 500 ms. Combine predicted trader probabilities with the old conditional double and survival mix. This assumes timing independent of those outcomes given identity and inputs. Killer-side win Brier .136728 beat state alone .137136 but did not improve the old .136694. Gain against old −.000034 [−.000165, .000090]. Keeping timing and dropping double and survival scored .136936.
+- A separate half-second shooter study on 1,379 possible open lines estimates a follow-up kill and gun death through original kill +128 ticks. Updating pose reduced staged round Brier .153904 to .152840, gain .001064 [.000094, .001992]. A direct win fit with current pose scored .154692. Updating aim for follow-up kills and position for survival scored .152770, similar to updating both. In 292 matched pairs, rising forecasts corresponded to 8.2 points more follow-up kills and 14.7 points fewer deaths. The 5.1-point win difference was uncertain.
+- At 13,169 separate preplant wound +2 s readings, Split adds sustained movement and growing separation near the likely site from a living recent killer. T-win Brier .127325 to .126828, gain .000497 [.000135, .000835]. Team .126455, map .126625. First per round .176764 to .176088 with interval crossing zero. The killer's own motion almost sufficed (.126855). Some separation predates the kill. Five-second loss advantage worsened .474993 to .475440. Evidence for a deliberate team response is weak.
+
+### Direction of a turn
+
+For 1,327 selected responders without sampled sight of their teammate's killer at +250 ms, predict signed turns exceeding five degrees over the next 250 ms. Adding the most recent anonymous gunfire sector to motion and activity reduced mean binary Brier .139025 to .137646 [.000555, .002221 gain]. Another listener .139246, stale sector .138834, unsigned .139242. Among 758 off-axis reports, 234 turns went toward and 85 away. The primary same-rival sight test gained .000799 [−.000265, .001877] over occupancy and motion. No convincing downstream trade or win gain. Next integrate predicted turn probabilities before predicting sight and return fire.
+
+Development only. Strict refits exclude both teams, event and map, Teams allows the map and Maps holds out the map alone. Intervals use 10,000 paired series resamples of fixed forecasts. Many overlapping tests, thresholds and prior screens share this data. Selection and refit uncertainty are excluded. Neither validation nor independent confirmation was opened. No inference of perception or causality.
+
+Reproduce from the Hausmannite caches with ramsdellitetime16, ramsdellitepulse16 and ramsdelliteonset16 in sequence, then score, parts, price and deck with the same prefix. Cue, value and view are separate studies. All scripts use the development data. Small aggregate results live in development/ramsdellite*.csv.
