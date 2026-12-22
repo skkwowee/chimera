@@ -1,0 +1,85 @@
+"""Zeolite. Audit the lift on every active kill.
+
+Fallback simply holds the previous Chain where the revision is
+unavailable. Latest additionally takes the most recent new active
+gun kill forecast in this half second, if there is one and no
+revision. Never use a terminal outcome. Score all clocks including
+short rounds. Compare equal round weighting and first active kill.
+Late information can improve the forecast and cannot be backdated.
+"""
+
+import numpy as np
+import pandas as pd
+from orchidvalue16 import observed, panel, predictors
+from orchidvalue16 import read as dataset
+from rubyscore16 import bootstrap, development, first
+from zeolitenet16 import OUT, SPLITS
+
+
+def main():
+    z = dataset()
+    d = development()[0]
+    raw, ctrl = predictors(z)
+    obs = observed(z)
+    rows = []
+    for s in SPLITS:
+        i, bank, _ = panel(z, *obs, raw, ctrl, s)
+        base = bank["chain"]
+        r = z["r"][i]
+        t = z["tick"][i]
+        y = z["frame"].win.to_numpy(float)[i]
+        with np.load(OUT / f"zeolitevalue-{s}-local.npz") as f:
+            k = np.searchsorted(i, f["idx"])
+            np.testing.assert_array_equal(i[k], f["idx"])
+            np.testing.assert_array_equal(z["kills"][i[k]], f["kills"])
+            np.testing.assert_allclose(base[k], f["base"], atol=2.0e-8)
+            candidates = {name: base.copy() for name in ("corrected", "both", "moderate")}
+            for name, v in candidates.items():
+                v[k] = f[name]
+        b = np.arange(len(i))
+        alt = b.copy()
+        for j in np.setdiff1d(b, k):
+            same = b[(r == r[j]) & (t > t[j]) & (t <= t[j] + 32)]
+            if len(same):
+                alt[j] = same[t[same].argmax()]
+        candidates["latest"] = base[alt]
+        candidates["together"] = candidates["moderate"].copy()
+        moved = alt != b
+        candidates["together"][moved] = base[alt[moved]]
+        uniq, idx = np.unique(r, return_inverse=True)
+        for scope, g in dict(all=b, first=first(r, t, -b), equal=b, updates=k).items():
+            stat = bootstrap(d, uniq if scope == "equal" else r[g])
+            for name, v in candidates.items():
+                for loss in ("brier", "log"):
+
+                    def value(p, y=y, g=g, loss=loss, idx=idx, scope=scope):
+                        q = np.where(y > 0, p, 1 - p)
+                        x = -np.log(q.clip(1.0e-7)) if loss == "log" else (1 - q) ** 2
+                        if scope == "equal":
+                            return np.bincount(idx, x) / np.bincount(idx)
+                        return x[g]
+
+                    prior = value(base)
+                    current = value(v)
+                    rows.append(
+                        dict(
+                            split=s,
+                            scope=scope,
+                            method=name,
+                            metric=loss,
+                            n=len(prior),
+                            clocks=len(g),
+                            updates=np.isin(g, k).sum(),
+                            replaced=moved[g].sum(),
+                            base=prior.mean(),
+                            score=current.mean(),
+                            **stat(prior - current),
+                        )
+                    )
+    out = pd.DataFrame(rows)
+    out.to_csv(OUT / "zeoliteaudit.csv", index=False, float_format="%.10f")
+    print(out.query("scope=='all' and split=='strict' and metric=='brier'").to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

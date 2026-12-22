@@ -2553,3 +2553,13 @@ Open `outputs/chimera16/dueldesk_local/yarrow.html` after running yarrowdeck16. 
 - **Mirage, FURIA–Natus Vincere round 11.** After CT2 killed T5, Pivot gave T3 turning toward CT2’s side then engaging 40%. T3 turned left and fired at +1.547. T3 killed CT2 at +1.656 and survived the window. T won.
 - **Nuke, Spirit–Vitality round 7.** The forecast gave T1 turning toward CT2’s side then engaging 45%. CT2 killed T1 at +.344, before the turn deadline. T5 killed CT2 at +.422. T won despite losing the first duel.
 - **Friendly review.** When you check a sound, which lane remains covered by a teammate? Review only information available from your side. In 704 first calls at 5%, 261 teammates turned toward the estimated report, 127 fired first after at least a second of quiet and 57 did both. Only 25 of those dealt damage and survived. Demo cues cannot establish hearing or intent. Avoid telling the player where unseen opponents were.
+
+## Zeolite · Who breaks the silence?
+
+Open `outputs/chimera16/dueldesk_local/zeolite.html` after running zeolitedeck16. The pause comes half a second after a kill. Both teams appear. Compare T win at the kill and at the pause, using half weight for the damage and encounter updates. Ask what changed in those half-second tracks before calling a player.
+
+[Quiet at 20%](development/zeolitedeck.csv) made 689 first calls across 1,809 rounds. It got 153 right, averaging 25.4% predicted versus 22.2% observed, with 536 false alarms. Median lead was 1.48 seconds before either side fired or exchanged gun damage. Of the hits, 131 gave a full second. Busy got 265 of 847 but gave only .047 seconds median lead.
+
+- **Dust2, G2–Vitality round 5.** After T2 killed CT1 the model gave CT2 hitting T2 after a quiet second 51%. CT2 fired and killed T2 at +2.453. CT2 survived the window and CT won.
+- **Mirage, Falcons–FURIA round 20.** A 53% call for CT4 hitting T3 after a quiet second missed. T3 fired at +.516 and CT4 at +.594. CT dealt no unique first damage within five seconds. T won.
+- **Friendly review.** If a teammate starts firing, which lane can you hold from your position? Check whether both shots achieved anything. After a quiet second, the 12% rule identified multiple friendly shooters on 60 of 365 first calls, with 305 misses and 1.88 seconds median warning to the first shot. Anonymous reports cannot confirm hearing, shared targets or coordination. Do not use unseen locations in player advice.
