@@ -4208,3 +4208,40 @@ In 26,280 quiet helper opportunities at impact, anonymous nearby step bearings i
 Development only. Strict holds out teams, event and map. Repeated windows, search and overlapping refits limit inference. Pointwise 95% intervals resample series with predictions fixed. Neither reserve opened.
 
 Use the anorthite prefix and 16.py suffix with the existing Axinite development caches. Run net, chain and lead, then price, convert, score, trade, timing, calls and deck. Cue, value and view run separately. All 70 GPU configurations with three seeds each and nine tables reproduced on repeat runs. Large caches live in /dev/shm.
+
+## Scapolite · Who will be exposed when the next fight starts?
+
+Half a second after an injury, each living player gets nine candidate positions. They can stay put or move toward eight nearby locations snapped to the navigation mesh. Favor the direction of recent movement. Keep aim, stance, smoke, scope and flash fixed and estimate lines from both sides at those positions. This is a spectator forecast.
+
+### Ten players and two-second outcomes
+
+The GPU comparison includes 3,699 development pauses, 13 with a plant by the decision. Both models retain the present lines and recent movement. The projection adds possible changes in sight, aim and support. The main pair test excludes the original two players and any remaining pair that exchanged gun damage over the prior half second. Average squared error over eligible pairs within each pause, then across 3,542 pauses.
+
+| Strict outcome | Current lines | Projected | Gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Damage between other players | .019409 | .018733 | .000676 [.000454, .000898] |
+| Kill and survive between other players | .010499 | .010345 | .000155 [.000060, .000251] |
+| Remaining players on each side, 36 outcomes | .598543 | .582630 | .015912 [.011764, .020265] |
+| Injured side wins via survivor counts | .158236 | .158092 | .000143 [−.000367, .000674] |
+
+Damage and count gains held on team, map and series-excluded map refits. Cycling projected positions among living teammates scored .019407 on damage. Dropping directional bias gave .018945 and reversing it .019192. Using the previous movement segment scored .018768, close to the full model. Using just the latest quarter second reached .581791 on survivor counts in a strict-only search.
+
+Training on all three injury ages, while supplying projections only at the last one, improved strict count Brier from .582630 to .577761. Quarter-second motion reached .577128 in the same setting. Round-win Brier moved from .158092 to .158836 and the interval on the difference crossed zero. More accurate counts alone did not guarantee better win forecasts.
+
+For 22,510 observations of living players outside the duel before planting, a separate model predicted gun deaths at .035486 vs .036708 for present geometry. Assigning another teammate's projection scored .036705. Estimating involvement in a death or surviving kill before estimating its direction reached .034986. At 35%, 186 of 365 first quiet alerts correctly identified involvement, 121 also got the direction right and 26 gave a second before personal gun activity.
+
+### What reaches the round?
+
+With projected movement, adding predicted team exchange totals to the count model improved strict round-win Brier from .158092 to .157790, gain .000303 [.000041, .000568]. For one opportunity per round the gain was .000605 [.000103, .001082]. The all-pause gain remained positive on map refits and uncertain on team refits. A direct material and site model scored .162446. Against the earlier reciprocal model with exchange totals at .158610, the .000820 gain spanned zero [−.000224, .001925]. Swapping the new totals alone for ones without directional bias did almost nothing. The evidence supports a small benefit from modeling exchanges. It does not isolate a win gain from the direction of movement.
+
+A separate count model tracked the first gun killer's survival within each possible count outcome. Preserving those dependencies improved 180-outcome summed Brier from .706321 to .603433 relative to independent margins. Many combinations are physically impossible. This gain did not carry to win probability. The linked estimate scored .158934 vs .158899 using independent margins.
+
+### Naming the responder
+
+* Among 19,641 friendly helper opportunities 250 ms after injury, conditioning on potential victim survival and competing teammates improved trade Brier from .018878 to .018570 [.000199, .000423 gain]. Transfer refits agreed. At the same 474 alert clocks it correctly named just one extra trader. Round results remained inconclusive.
+* In the spectator study the full model predicted who trades the first gun killer by integrating all possible opening pairs. Brier for ten candidates or none was .119818 vs .120769 when allocating predicted losses by kill weights. The .000951 gain was uncertain [−.000416, .002321]. On 247 realized trades the top picks were correct 134 vs 132 times. The ranking test conditions on a trade and overstates performance on all pauses.
+* At initial injury, masking steps with recent gunfire, self-steps and blocked lines left 654 eligible listeners. The main step direction comparison was inconclusive. Exploratory personal gun reports within 600 simulated units improved quiet return damage from .037428 to .036842 over 26,280 opportunities. Most of that gain came from detecting nearby activity. Estimated bearings added .000121 beyond matched timing and range. The round forecast worsened. Range uses replay geometry and cannot establish hearing, communication or intent.
+
+Strict holds out teams, event and map. Searches and repeated clocks overlap. Pointwise intervals resample series with forecasts fixed. Development only. Neither reserve opened.
+
+Use the scapolite prefix and 16.py suffix with previous Anorthite and Axinite caches. Run view to create the temporary exposure bank, then walk and mix before price, exchange and transfer. Run net before score, convert, calls and deck. Cue and value run separately. Runs matched for 62 GPU configurations with three seeds each and nine aggregate tables. Keep large files in /dev/shm.

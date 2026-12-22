@@ -2785,3 +2785,15 @@ Local anorthite.html is a spectator exercise. Pause half a second after a wound.
 A separate 15% delayed damage test produced 113 hits in 530 calls. Of the 417 misses, 109 had the correct pair hitting too soon. Median lead among hits was 1.016 seconds. Only 60 hits had a full second of lead. These forecasts are too noisy to relay as live warnings.
 
 For friendly review, focus on the turn relative to the available cue. On Mirage R2 tick 12176 a helper turned from 150° off the estimated gun sector to 4°. The kill-and-survive estimate rose from 14.2% to 30.6%. The wounded player fell 18 ticks after injury and the helper traded at +74. Check the timing of friendly support without assuming the report was heard. Keep projected opponents, sight lines and predicted pairs out of player advice.
+
+## Scapolite · Three names in a trade
+
+Local scapolite.html asks who falls first, who gets the kill and which teammate replies. Pause half a second after the wound. Both kills must occur within two seconds and the second must come on a later tick. Use this for spectator review only.
+
+At a 2.5% threshold the model made 774 calls in 1,436 rounds. It expected 6.8% exact matches and got 63 right, or 8.1%. Of the 711 misses, 444 had the wrong opening pair, 246 had the right pair without a gun trade and 21 named the wrong responder. Median lead on hits was .156 seconds to the first death and .797 seconds to the trade. In 55 hits the responder survived, but the responding team won only 23.
+
+* Nuke R18 tick 164800. The model put CT5 killing T1 at 62%, a trade by any teammate at 47% and T2 trading at 37%. CT5 killed T1 after .062 seconds. T4 traded after .844 seconds. The opening was right but the teammate prediction failed.
+* Mirage R36 tick 330701. T4 had no recorded discharge in the previous half second and no estimated sight of CT1. CT1 killed T5 at +.094 seconds. T4 replied at +1.109. T still lost.
+* Mirage R15 tick 116088. A 28% quiet response call missed. CT3 killed T3 and then T2, the predicted responder, within half a second.
+
+For friendly review, ask which teammate could support the wounded player while staying alive. Check the turn and the time gap before revealing the result. A simulated cue does not prove the teammate perceived it. Keep predicted opposing positions and trade sequences out of player advice.
