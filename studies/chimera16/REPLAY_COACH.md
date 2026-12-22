@@ -2146,3 +2146,21 @@ For private review, replay only the player's own cues. Ask which teammate could 
 - Legacy–M80, Dust2 round 5 at 10 s. CT1 kills T1 at +2.38 s. No one trades CT1. Two more Ts die to CT2.
 
 For player review, use only teammate locations and the player's own cues. Ask whether a teammate could cover the next move and how quickly they could respond. The distance comparison does not prescribe a spacing rule.
+
+## Salal · The first angle after impact
+
+Use the local spectator replay at `outputs/chimera16/dueldesk_local/salal.html`. Pause 250 ms after damage. Scrub from before the injury to the pause, then reveal the response. The [six lists](development/salaldeck.csv) overlap. Each takes one first call per round. A named hit must be the first teammate gun damage on the shooter and arrive 17 to 112 ticks after the pause. Earlier hits count as misses.
+
+| Call | Hits / calls | Misses | Forecast / observed | Median lead | At least 1 s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Named helper ≥30% | 201 / 579 | 378 | 38.3% / 34.7% | .55 s | 40 |
+| Projected paths ≥30% | 258 / 679 | 421 | 42.0% / 38.0% | .61 s | 38 |
+| Any ordered trade ≥35% | 159 / 342 | 183 | 46.3% / 46.5% | .52 s | 37 |
+
+The projected list covered 679 of 1,798 rounds. In 107 calls the response came too early. The extra hits mostly suit slow replay. Use the following clips to distinguish landing damage from completing a trade.
+
+- MOUZ–Vitality, Dust2 round 7, 87.05 s after freeze. With T2 down, the projection put T5 at 84% to hit CT1 in the window. T5 killed CT1 after .27 s. T won.
+- NAVI–Spirit, Dust2 round 24, 47.92 s. T5 hit CT2 after .19 s, too soon for the call, and died after .45 s. CT won.
+- NAVI–PARIVISION, Mirage round 12, 68.80 s. T3 picked up a possible new line, hit CT4 after .75 s and completed the trade after .84 s. CT still won.
+
+For player review, hide opposing positions. Use the player's last visible angle and teammate reports. Ask whether the shoulder was still exposed after the crosshair cleared the corner and which teammate was ready to follow. A nearby gun or step event cannot tell us whether anyone heard it.

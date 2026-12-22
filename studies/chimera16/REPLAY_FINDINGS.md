@@ -2895,3 +2895,37 @@ Keep Sumac Average at .152308 strict equal-clock win Brier. The [plant adjustmen
 [Threshold Martingales and the Evolution of Forecasts](https://arxiv.org/abs/2105.06834) motivated a separate [diagnostic of predictable forecast changes](development/redbudpolicy.csv). We estimated next-change slopes only from completed rounds of the same demo, splitting roster changes from stable lineups. Adjusting the current forecast scored .152357. Adding changes in estimated first damage and survival advantage scored .152361. Neither warrants adoption.
 
 Run redbudpath16 after Quince, Tide View and Quince View, then redbudnet16, redbudscore16, redbudpolicy16 and redbuddeck16. Run redbudcue16, redbudview16 and redbudvalue16 separately. The folds overlap, map-only training can share series, and intervals condition on forecasts and omit the extensive selection process. Both reserves remained closed.
+
+## Salal · Who responds after damage?
+
+Across 13,875 fresh preplant gun injuries in 1,798 development rounds, 2,555 had a teammate damage the shooter by tick 128. For 1,636 the first such hit came in ticks 33 through 128. The [GPU study](development/salalscore.csv) predicts the teammate slot for these later hits. The sixth category includes no response and earlier hits. Sum all six squared errors per injury. Keep lethal hits, short rounds and already resolved episodes in the denominator.
+
+At impact the shooter and at least one other teammate of the injured player must be alive. Forecast at impact, 125 ms and 250 ms using the same target. The model estimates first helper damage in two time windows, shooter fate given response timing and round winner given fate. It integrates over predicted outcomes. An ordered trade requires the shooter to kill the recipient by gun, then die by gun to a different teammate who survives that tick, all within two seconds of impact. There were 1,084 such trades.
+
+### The first quarter second
+
+Strict Brier fell from .197192 at impact to .191561 at 125 ms and .185188 at 250 ms. The fixed comparison keeps the last clock, HP, events and live roster identical. Updating geometry and movement from impact improved .188977 to .185188, gain .003789 [.002116, .005410]. This held on first injuries alone and on the 12,061 still open at the pause. Withholding all pair geometry and its changes cost .023789. Omitting step or gun signals individually gave no clear loss. Shifting the whole event history earlier cost .000986, including damage and emissions. The action logs and distance proxies cannot establish hearing.
+
+### Project each player's angle
+
+An independent [impact test](development/salalcue.csv) found that extending the helper's recent movement through static geometry reduced Brier for an ally killing the shooter by any means from .083198 to .082064. Ordered trades improved .063732 to .062856 under that study's broader definition. Taking the better of forward and reversed openings was competitive. Gains for kills at least a second away were uncertain.
+
+We then added those probes to the GPU model at both clocks. Project each helper and the shooter forward by 16, 32 and 48 ticks using the last 16 ticks of horizontal movement. Stop at wall and missing floor probes. Test head and torso lines, smoke and current aim. The following comparisons predict the named later hit at 250 ms. Holding the helper in place keeps the shooter's movement and the same feature count.
+
+| Held out | Current model | Helper fixed | Both moving | Gain over fixed helper and 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Both teams, event and map | .185188 | .184100 | .179295 | .004805 [.003167, .006373] |
+| Both teams and event | .184242 | .182571 | .177852 | .004719 [.003050, .006311] |
+| Map | .185211 | .183587 | .178926 | .004661 [.003013, .006239] |
+
+Strict gains over reversed, teammate-swapped and earlier motion were .005706, .002532 and .001824. Freezing just the shooter had an uncertain cost. At impact moving both beat holding the helper by .002065. At 250 ms, trade Brier improved from .056644 direct to .055120 with timing and .053574 with projections. Direct and timed models were close on the named hit. Removing pooled team messages from that head improved .185188 to .183833, worth testing with the projections.
+
+### Surviving and winning
+
+A [separate cover analysis](development/salalview.csv) uses the last possible sighting near the injured player's aim. Among 5,318 eligible survivors at 250 ms, probing nine body points instead of two center heights improved two-second mortality Brier from .176552 to .174999. In 146 matched pairs with both center rays blocked, death rates were 23.3% with an exposed edge and 13.0% with full cover. The gain weakened by the 500 ms update. The marker is an estimated past position.
+
+In [42 matched pairs](development/salalmatch.csv) where the victim had already died to the shooter by the pause, the injured side won 16 rounds after a trade and eight after a missed trade. We matched series, map, side, counts alive and held win and trade predictions within ten points. Prior win chances averaged 24.7% and 25.3%, but estimated trade chances differed by 2.8 points. Only 42 of 189 trades in 1,717 eligible first episodes matched. This association cannot identify what would happen if a player chose to push.
+
+**Round prediction remains the gap.** On injury clocks the projected model scored .158513 versus .156158 for training on wins alone. On the separate 24,968 standard clocks, keep Sumac Average at .152308. The [inventory tree](development/salalvalue.csv) scored .152315. Preserving Sumac's winner probabilities while adjusting resolution improved four-way 15-second Brier from .152157 to .151909, gain .000249 [.000074, .000422]. Team and map intervals included zero.
+
+Run salalbank16, salalnet16, salalpath16, salalplus16, salalscore16, salalmatch16 and salaldeck16 after Refugegrid and Redbud. Run salalcue16, salalview16 and salalvalue16 independently. All intervals resample series with predictions fixed and omit search uncertainty. Overlapping panels include map-only fits that can share series. Both reserves stayed closed.
