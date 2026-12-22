@@ -3791,3 +3791,21 @@ Open dueldesk_local/esseneite.html in BRAUNITE_CACHE for a separate spectator st
 - Aurora against The MongolZ, Inferno R1 tick 8318. CT5 killed T5 and avoided the predicted gun trade despite a 67.5% forecast.
 
 For player review start with the kill feed, personal damage feedback and visible cover. Check the timing of the next shot and movement. Keep attacker identity and unseen lines in spectator analysis.
+
+## Petedunnite | Pause on the first hit after a trade
+
+Look for a player who avenged a teammate within 1.5 seconds and took gun damage in the next 250 ms while surviving that damage tick. Freeze the replay there. Did they keep shooting, move to cover or have a teammate ready to take the next fight?
+
+Across 783 eligible development rounds, 35 triggered this review once. The trader fell to gunfire within 1.5 seconds of the trade in 31 cases. Four were false alarms. In 27 of the 31, the player who landed the first hit also finished the trader. That last detail belongs to spectator review.
+
+| Delay from hit | Reviews still possible | Counters captured | At least 250 ms left before counter |
+|---|---:|---:|---:|
+| None | 35 | 31 | 21 |
+| 62.5 ms | 35 | 31 | 14 |
+| 125 ms | 29 | 25 | 12 |
+| 250 ms | 25 | 21 | 10 |
+
+- MOUZ against Vitality, Dust2 R12 tick 102417. T5 fell six ticks later, just 94 ms. Rewind to the approach to review the choice of angle.
+- Falcons against Vitality, Inferno R3 tick 27788. CT3 took the hit but avoided a gun counter through the deadline. Compare the exit route and friendly support before drawing conclusions.
+
+Use this to find replay moments. Even at the hit, median lead among counters was only 297 ms. Nothing here establishes that the player saw the threat or could have escaped.

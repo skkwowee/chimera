@@ -5820,3 +5820,24 @@ Retain the latest eligible preceding pause per victim. Require a living killer a
 - Among 1,194 helper readings without damage in the burst audit, the attacker was already dead before the helper fired in 247. The wounded teammate secured 200 of those kills. Separate resolved duels before coaching a late response.
 
 Development only. Strict refits exclude both teams, map and event. Series intervals keep predictions fixed. Use CH16_RESULTS for temporary model files and BRAUNITE_CACHE for existing development inputs. Run esseneiterisk16 and esseneiteline16 sequentially on CUDA, then score, link and path. Post, deck, view, cue and value use existing inputs independently.
+
+## Petedunnite | Who wins the next exchange?
+
+### After a missed shot
+
+On 6,936 first misses within 250 ms of a kill, forecast a second kill and death over the next second. Adding opposing threat, shooter alignment and recent gun events to resources reduced four-outcome Brier from .24148 to .19882. The paired series interval for the gain was [.03720, .04809]. Team and map refits held. Modeling dependence between the two outcomes contributed only .00140. The staged round forecast gained about .00039 over resources and tied direct threat prediction. Alignment can refer to different rivals, so test opponent-specific histories next.
+
+### When help arrives
+
+- The victim killed the attacker before the selected helper fired on 612/3,967 readings, including 44/136 false helper alerts at 40%. Modeling both event times improved victim-first Brier from .11534 to .10999, gain .00535 [.00236, .00829]. Reversing shot timing lost .00327. Adding duel context and conditioning on victim-first improved helper damage Brier .11957 to .11672. The extra gain over direct duel context was uncertain and round prediction worsened.
+- Among 708 post-kill wounds with a player, teammate and opponent still active after 250 ms, teammates subsequently damaged the attacker by one second in 30/134 cases with early teammate fire versus 26/574 without. Adding friendly fire activity improved support Brier .07234 to .06858, gain .00376 [.00119, .00657]. At 20%, just 11/33 first calls hit with 141 ms median lead. Only 61 wounds qualified after trades. Gunfire does not establish coordinated intent.
+
+### Before the kill
+
+The GPU model links three labels to the prospective killer's death within 96 ticks. They capture damage from someone besides the victim through the kill, a new gun hit survived through its tick in the next 16 ticks and another gun kill in those 16 ticks.
+
+- Given the actual victim and killer on 2,366 development deaths, 100 killers took the new hit and 62 of those fell by the deadline. Linking states improved Brier for the combination of a new hit and death by .000100 [.000012, .000206] over independent heads. Team and map refits held. Mean forecast was still only 0.74% versus 2.62% observed.
+- Predicting the killer's death alone was worse than Cover, .09547 versus .09102. The wrong-player control scored .09465. Keep Cover.
+- Across 7,891 pauses, averaging over 180,352 possible directed fights with Focus and Augite later-death prices gave round Brier .135957 versus .135957 with independent heads. Gain over omitting the later-death flag was .000022 [−.000013, .000057].
+
+Development only. Strict fits exclude both teams, map and event. Series intervals hold predictions fixed. Set CH16_RESULTS for temporary predictions and BRAUNITE_CACHE for existing inputs. Run petedunnitesignal16 on CUDA before path and link. Cue, value, view and audit run independently.
