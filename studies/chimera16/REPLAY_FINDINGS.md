@@ -5482,3 +5482,31 @@ Original killer side round Brier .136221 to .136200, gain .000021 [−.000188, .
 - Observed rival displacement toward a wider opening preceded sight then trade in 8/79 cases versus 1/79 the other way. This weakened on first deaths. Predicted direction did not reliably improve contact or wins.
 
 Development only. Strict excludes both teams, event and map. Team allows the map. Map excludes only the map. Intervals resample series holding forecasts fixed. Overlapping readings and model selection limit inference. Build Hausmannite and Maghemite banks, then run riebeckitekit16, base, ready, time, price, score and deck with the same prefix and BRAUNITE_CACHE. Cue, value and view run separately.
+
+## Arfvedsonite · Fire timing is easier to improve than round conversion
+
+At 7,891 development pauses across 61 series, predict the next eight ticks of gunfire for each of ten slots. Use the +250 ms update after the first post-kill reading. Score every held slot, setting dead players to zero. Strict refits exclude both teams, event and map. Numbers below sum squared errors over players and classes per pause. They can exceed one. Round win uses ordinary binary Brier. Paired 95% intervals resample series with fits fixed.
+
+### What changed the forecast
+
+- With the existing features, using all eligible training actors per fold in place of a seeded sixteenth brought shot error from .264199 to .231864. The full pool has 53,099 live actor rows before splitting. Both models used the same ridge precision, so the relative penalty also changed.
+- Adding thresholds around the eight-tick boundary and interactions with recent fire reached **.224918**, a further gain of .006946 [.005381, .008666]. Earlier equipment scored .283142 and a live teammate's equipment .289153. Without weapon features the full fit scored .288577. Team and map refits reached .223261 and .222900. At the first pause of 1,777 rounds, .261080 fell to .254851.
+- Players other than the original killer contributed .005985 of the .006946 improvement. Estimated line, isolated step and gun report subsets all improved, but overlap. These are tests of the clock features inside those groups. They cannot show what anyone perceived. The delay uses empirical counter scaling, with no guarantee of mechanical eligibility.
+
+### From firing to a target and a reply
+
+For each shooter, cross six discharge times with 16 first-target outcomes. Each opponent can take damage without the shooter finishing them, die to that shooter with the shooter surviving, or die with the shooter also falling within a further 96 ticks. Include no damage. Stop primary outcomes at 96 ticks from the initiating kill and all outcomes at round end. Split first-hit ties. A shot and damage need not concern the same bullet.
+
+The independent heads scored 1.621765, conditional sequence 1.613178 and single joint distribution 1.610262. The sequence improved over borrowing another player's activity by .041792. Removing estimated cues cost .001573 [.000096, .003132] on the joint task but showed no clear shot-only effect.
+
+Reweighting the joint distribution to match held eight-tick shot estimates reached **1.562917**, improving 60/61 series. Gain .047347 [.042102, .053196], first per round .035398, teams .047489, maps .048025. Rotating those estimates among living teammates scored 2.633184. Early fire plus a named first target improved from .127088 to .123674. Preserving the target and fate probabilities while matching the firing rate did even better on this task at .123228. Use this version for review. Unrestricted reweighting slightly worsened target and fate error from .761980 to .762939.
+
+A shooter's first target omits later kills and multi-kills. Mixing those kill estimates equally with the existing victim forecasts worsened gun balance from .280059 to .281894 even after the clock correction. Holding the interaction and round prices fixed, round Brier moved from .136200 to .136179, gain .000022 [−.000092, .000136]. First per round worsened .185233 to .185352. Retain the previous round model.
+
+### Three separate checks
+
+- Across 1,172 support trios, modelling competing shooters improved four-way outcome Brier from .53028 to .52160. Direct kill predictions tied the staged forecasts. Finer timing and wins were inconclusive.
+- Across 8,631 surviving wounded player readings, firing within 250 ms improved .06533 to .06262. Among 782 with a plausible unflashed line and facing within 45 degrees, .16565 fell to .14799. Earlier clocks and wrong-player clocks weakened the overall result. Survival and win gains remain uncertain.
+- Across 1,112 responder readings at +48 ticks after an ally death, refreshing friendly information improved next-half-second screen contact .06429 to .06032. The earlier forecast is scored on the same later-selected population. The separately eligible +40 checkpoint gained .00532 [.00200, .00938]. Trade prediction worsened. Test deceleration and covering fire during weapon delays next.
+
+Development only. Repeated pauses and exploratory comparisons limit inference. Keep confirmation closed. Reuse the Riebeckite banks, kit, ready, base, price and time outputs in BRAUNITE_CACHE. Run arfvedsonitechain16 and arfvedsonitelogit16 sequentially on CUDA, then score, link, fuse and deck under the same prefix. Cue, value and view are separate studies.

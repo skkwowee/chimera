@@ -3609,3 +3609,22 @@ The last two lists are low-probability review cases. For the survival lists, fol
 - Falcons–MOUZ, Dust2 R7 tick 59005. Adding exact items still left an 86% forecast that CT5 would kill T1. CT5 hit T1 for 46 HP, and T1 avoided a gun death during the window.
 
 In player review, check the selected item, actual reload and the player's view and audio before discussing an opportunity to shoot. Keep inferred enemy readiness, location and timing on the spectator screen.
+
+## Arfvedsonite · Did the first shot become a trade?
+
+Open the local dueldesk_local/arfvedsonite.html in BRAUNITE_CACHE for spectator review. Each list takes its first qualifying call per round among 1,777 development rounds. Lists overlap. Lead is the median time to the required event on hits, measured to the kill for Safe and Fall. Survival needs up to another 1.5 seconds to resolve.
+
+| Call | Threshold | Calls | Hits | Misses | Mean forecast | Hit rate | Lead |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fires within 125 ms | 75% | 1,501 | 1,324 | 177 | 89.3% | 88.2% | 47 ms |
+| Fires early and damages named first target | 35% | 754 | 500 | 254 | 59.3% | 66.3% | 125 ms |
+| Kills first target and survives | 40% | 483 | 284 | 199 | 49.7% | 58.8% | 250 ms |
+| Kills first target then falls | 8% | 51 | 3 | 48 | 8.7% | 5.9% | 281 ms |
+
+The shot calls mostly catch exchanges already in progress. Safe was underconfident on this selection. Fall produced 48 false alarms. Keep these for replay analysis. Only 154 successful Contact calls gave at least a quarter second before both conditions were met.
+
+- Aurora against PARIVISION, Dust2 R20, tick 183664. CT2 killed T2. T4 fired and hit CT2 after 109 ms, finished the trade at 344 ms and survived the reply. T won.
+- NAVI against Vitality, Inferno R2, tick 22015. The model gave T3 an 87% chance of firing early and damaging CT2 first. T3 fired after 47 ms and dealt no opposing gun damage. CT won.
+- NAVI against Spirit, Ancient R41, tick 328253. CT5 fired, hit and traded T2 after 31 ms and survived the reply. T still won the round.
+
+For player review, use only their own recording and public information. Pause on the weapon change or last shot. Check how long the next shot took, whether a teammate could cover the gap and what happened after the exchange. The spectator model uses hidden state. A demo sound report cannot establish hearing, and these comparisons do not establish which choice would have won.
