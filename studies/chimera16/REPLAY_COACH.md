@@ -2986,3 +2986,21 @@ Use the spectator deck anatase.html. The first target is the first opponent hurt
 Across 1,808 rounds the first 20% pair call triggered in 807. There were 333 correct and 474 misses, 41.3% observed against 36.2% expected. Median lead to damage was .61 seconds. Only 32 successes had a full second before either candidate fired or took gun damage. Clean calls at 10% got 238/1,054 right versus 19.9% expected.
 
 For individual review use the player's recording. Mark the first confirmed sound, when the sightline opened and when the player could fire. Keep spectator positions and inferred sound directions out of player advice.
+
+## Brookite | When a lane opens
+
+Use the offline spectator review at `outputs/chimera16/dueldesk_local/brookite.html`. Compare the two candidates, inspect the live roster and reveal the first estimated view, gun events and survival. Each list takes its first qualifying call per round from 1,808 eligible development rounds. Lists overlap. A tied first view credits either matching pair. The combined call requires the viewer to shoot first of the two and damage that rival first, in either order relative to the view.
+
+| Call | Coverage | Mean forecast | Hits | Misses | Median lead on hits | Hits with ≥1 quiet second |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First view ≥35% | 39.3% | 56.9% | 413/710 | 297 | .375 s | 34 |
+| First view at 1–1.5 s ≥8% | 30.6% | 10.6% | 47/553 | 506 | 1.25 s | 41 |
+| View and opening hit ≥15% | 42.8% | 29.7% | 240/773 | 533 | .25 s | 13 |
+
+Lead runs to the estimated sightline. Quiet lead ends earlier if either candidate fires or takes gun damage. Keep these in replay review. The late list was overconfident and the combined calls usually left little time to react.
+
+- NAVI–PARIVISION Inferno R8 tick 74646. The combined pick T3 → CT2 had 84%. The first estimated view came at +.25 s. T3 opened among the pair, damaged CT2 and T won.
+- MOUZ–Vitality Mirage R5 tick 35919. The 93.1% view pick CT5 → T2 missed even though CT5 fired first and hit T2. Brief exposures between samples and obstructed hits can separate these labels.
+- In the separate smoke study, 18 of 29 calls above the 50% threshold landed, six came early and five never arrived. Median successful lead was 2.15 s, with only nine giving a second before linked gunfire and beating all other damage. Spirit–MOUZ Mirage R4 tick 35473 had a smoke aged 18.53 seconds. The delayed estimate rose from 41.3% to 50.4%. First hit came 78 ticks later and the kill at +97 carried a through-smoke flag.
+
+For a player debrief, hide opponents and spectator odds. Ask which friendly angle remained covered during the move, and whether a teammate could have traded before the next exposure. Demo sounds and camera estimates cannot establish what the player heard or saw.
