@@ -2637,3 +2637,14 @@ Open local dueldesk_local/hematite.html. Pause a quarter second after the wound.
 At 10%, new gun calls covered 1,033 of 2,976 round sides. Only 139 hit (13.5% versus 17.8% forecast), leaving 894 misses. Median warning on hits was .844 s to the first shot and 1 s to damage. Only 51 gave a full second to the shot. New gun plus trade and survival at 3% hit 74 of 1,013. Overlapping lists are for offline review.
 
 Before the team's first shot, a separate 25% opening contact screen hit 33 of 115 with 2.58 s median lead and 82 false alarms. In Ancient R32 tick 249531 the forecast picked slot 3. Damage arrived 248 ticks later, death one tick after that and friendly support fire 50 ticks after death. Count whether support arrived in time when reviewing spacing.
+
+## Ilmenite · Check the helper's angle
+
+Open local dueldesk_local/ilmenite.html. Review the first shot separately from the first hit. If a teammate moves to help, who can protect the angle they leave? Estimated sounds and views assume sharing. The review uses the unadjusted name-first model and Hematite's friendly win estimates.
+
+- Mirage R4 tick 23705. T3 had 3 HP. T4 drew a 38.3% fresh response forecast. T3 fell 47 ms later. T4 traded on the first shot at +.531 s and lived through the window. T won.
+- Mirage R3 tick 17222. A step and gun report accompanied a 37.6% call on T3. No unique return followed. T5 survived the window and T won.
+
+At 10%, fresh calls covered 999 of 2,976 round sides. There were 137 hits and 862 misses, 13.7% observed versus 14.9% predicted. Hits gave .828 s median warning to the helper's next shot. Only 45 gave a full second. Nested calibration kept 137 hits in 981 calls. At 30%, unrestricted replies hit 296/679 with only .109 s median warning. In the earlier opening study the geometry model named 55/348 correctly with 1.95 s median warning and 293 misses. Keep these prompts in replay review.
+
+Spectator reveal only. Ancient R18 tick 143917, MongolZ versus NaVi. After CT1 wounded T3, CT2 killed likely helper T1 and then T3. The double-loss forecast rose from 38% to 50% with pressure information. Vertigo R7 tick 58324, MOUZ versus G2, shows a counterexample. Despite pressure on T4, T4 traded CT5 one tick after T1 fell. Never put these hidden threats in player advice.
