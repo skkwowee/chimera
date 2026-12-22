@@ -2964,3 +2964,11 @@ One call per list per round across 1,784 eligible rounds. At 15% the model got t
 For a flash review try FURIA–MongolZ Dust2 round 10 tick 104370. Half a second later CT4’s first-shot estimate rose from 28% to 73% with projected movement. At tick +66 CT4 killed T2 and damaged T3. At 50% the list identified 86/128 shooters with 69.7% expected. Only six correct calls exceeded a second. Sixty shooters dealt damage and 31 dealt it first and survived.
 
 Keep hidden opponents on the spectator screen. For player review use the recorded view and audio to mark when vision returned and when a teammate could shoot. Demo flash reports, sound proxies and sightlines do not establish what someone perceived or why they acted.
+
+## Tanzanite | Who fires and who actually gets hit?
+
+In the spectator deck tanzanite.html pause FaZe–NAVI Nuke round 16 tick 134175. CT2 had a 92% forecast to fire first on the receiving side and damage T2. CT2 did so and survived. On NAVI–Spirit Ancient round 13 tick 107407, the model gave CT5 against T3 80%. CT5 fired first for CT but dealt no damage. T3 hit CT5. CT still won.
+
+A 20% cutoff identified the pair on 64/151 first calls with 87 misses across 1,109 eligible rounds. Forecast 41.9%, observed 42.4%. Median successful lead to damage was .45 seconds. Just one gave a full second before any gunfire. Requiring the shooter to beat enemy damage and survive gave 37/161 correct at 10%, 23.3% expected and 23.0% observed.
+
+For player review hide all unseen opponents. Use the player's own recording to check what was audible, when vision recovered and when they could safely shift aim. Demo markers and apparent alignment cannot establish perception or intent.
