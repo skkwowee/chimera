@@ -2337,3 +2337,15 @@ At a gun kill, pause the local spectator review in `outputs/chimera16/dueldesk_l
 - In two Inferno rounds, a lone CT without a kit retrieved one after eliminating the last T and defused. Check the clock, available kits and pickup time before calling a round over.
 
 In [friendly review](development/elderberryview.csv), estimated cue direction helped predict turns slightly. The evidence for surviving trades remained weak. [Nearby teammates](development/elderberrycue.csv) sometimes advanced together, but only 95 of 2,387 observed advances had a subsequent exchange with the killer after crossing the movement threshold. Describe the movement. Avoid assuming a coordinated chase, hearing or unseen enemy locations.
+
+## Foxglove · Slowdown or imminent fight?
+
+Open the local spectator review at `outputs/chimera16/dueldesk_local/foxglove.html`. Look for a player entering at 120 units per second or faster outside the kill. Reveal the next half second, then watch who deals damage and who survives. The [six lists](development/foxglovedeck.csv) use the original Chain forecasts and one call per eligible round per list. Rounds can repeat across lists.
+
+- Carry at 95% was correct 376 times in 388 calls from 1,808 eligible rounds. Slow at 43% had 148 hits and 141 misses. Redirect at 28% got 100 of 343. The predictable part was often continuing in the same direction.
+- Slow and hit produced 72 hits in 310 calls, 20.9% expected versus 23.2% observed. Median lead to damage was 0.68 s. Slow and secure got 33 of 287. A low displacement rate also occurs during a reversal or injury.
+- In NAVI–Spirit on Ancient, round 16 at 32.47 s after freeze, T4 killed CT5. T3 slowed from 189 to 58 units per second, dealt damage at +0.62 s and scored a kill at +0.92 s. T won. In Spirit–Vitality on Mirage, round 13 at 39.69 s, CT1 changed direction and dealt damage at +0.80 s but never secured the predicted kill. CT still won.
+
+[Death warnings](development/foxglovealert.csv) start half a second after the original kill. At 50%, the first warning in 572 of 1,809 rounds named a player who fell within the next 1.5 s on 371 occasions. There were 201 false alarms, 65.3% predicted versus 64.9% observed. Median lead was 0.27 s and only 35 hits gave a full second. Use these as replay markers. When focusing only on the original killer, 205 of 341 warnings were correct and 184 were trades by the first opposing lethal exchange definition.
+
+For friendly review, ask which teammate was already engaged and whether there was a safe way to help. In 736 spectator cases with a recently firing teammate in estimated view, 179 quiet partners fired in the next second, 24.3% versus 20.6% expected. Only 77 damaged the same opponent within half a second of firing. A possible sound cue alone supports checking for contact. Avoid naming hidden enemies or prescribing a stop from this evidence.
