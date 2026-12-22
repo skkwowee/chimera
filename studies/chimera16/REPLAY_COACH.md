@@ -4008,3 +4008,20 @@ At 50%, 184 correct calls gave at least half a second of lead. The carrier was t
 * Round 8, tick 64,043. The forecast gave carrier T1 a 59% risk. T1 died 199 ticks later, outside the two-second window. This counts as a false alarm.
 
 **Player review.** Before a teammate carrying C4 commits, check whether you could reach their position from cover. If you are carrying, review where the bomb would land if you lost the duel. On replay, separate the teammate who can return fire from the one who can recover the bomb.
+
+## Vanadinite | Who could have traded the carrier?
+
+**Observer replay.** Freeze on a miss with a known living C4 carrier. Follow the first attributed opposing kill and any teammate who kills that attacker strictly later within the original two seconds. The model forecasts all possible players before the kill. This is about the player holding C4 at the pause. The bomb can change hands.
+
+| First call per round, 1,750 eligible | Calls | Correct | False alarms | Mean forecast | Observed | Median lead to carrier death on hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Carrier falls first without a trade, 50% threshold | 557 | 341 | 216 | 63.0% | 61.2% | 297 ms |
+| Carrier falls first and the named teammate trades, 15% threshold | 153 | 40 | 113 | 19.4% | 26.1% | 164 ms |
+
+The second call got the carrier as first victim 97 times. Only 48 of those led to trades and the model identified 40 of the responders. Even on correct calls, none left half a second before the carrier died. Median time until the trade itself was 688 ms. Use these clips to review spacing.
+
+* MOUZ–Vitality, Nuke round 2, tick 5,604. T2 missed with the bomb. The model gave T5 a 19% chance to trade T2. T2 died four ticks later and T5 traded at +89. The Ts lost.
+* Falcons–Vitality, Inferno round 18, tick 162,645. Carrier T3 missed, died seven ticks later and T2 traded at +81. The model gave that sequence 21%. The Ts won.
+* MOUZ–Vitality, Nuke round 10, tick 82,486. The model gave T3 a 16% chance of trading carrier T1. CT3 died first instead. A likely responder only matters if the opening actually unfolds.
+
+**Player review.** From your own view, mark where you first had a shot at the angle your teammate was clearing. Were you ready to fire then? Compare the time it took to get a second angle with the time your teammate stayed exposed. After a trade, check who could continue toward the objective.

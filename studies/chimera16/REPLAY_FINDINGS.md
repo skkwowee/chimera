@@ -6227,3 +6227,33 @@ Among 126 previously quiet allies who subsequently dealt damage, estimated gunfi
 Across 22,825 blocked-rival readings after trades, incoming aim and sightlines improved first-event Brier .240109 to .235228. Death prediction accounted for most of the improvement. No reliable step or gunfire gain emerged for turns. Demo emissions and sampled geometry cannot establish awareness.
 
 All results are exploratory development comparisons with fixed-forecast series intervals. Run Pyromorphite kit, net, loss and role before score, price, post, bomb, recover, credit, duty, choice and audit. Cue, view and value are separate studies. Files use the pyromorphite prefix and 16.py suffix.
+
+## Vanadinite | Separating trade opportunity from trader identity
+
+### Can the model pick the right teammate?
+
+At 74,295 development misses, keep 301 branches from the four-seed GPU refit. One covers no eligible opening. The others allocate probability to ten first victims, five possible opposing killers and either no reply or one of five teammate slots. Mask the victim as responder. Reproduce the previous joint casualty, opening victim and total trade probabilities. All predictions use evidence available through the miss.
+
+| Prospective Brier loss | Uniform responder | Rotated responder | Named responder |
+| --- | ---: | ---: | ---: |
+| Complete victim, killer and reply outcome | .561464 | .565670 | .558725 |
+| Which player replies, including no reply | .128439 | .133349 | .125278 |
+| Trade of current C4 carrier, including no such trade | .022127 | .022880 | .021727 |
+
+The controls preserve trade probability for each opening pair. Naming the responder improved complete outcome loss over uniform by .002739 [.002266, .003239]. For the 55,667 readings with a carrier the last row gained .000400 [.000232, .000573]. Pooling responder preferences across possible killers for the same victim cost just .000011 on complete outcomes, interval crossing zero.
+
+**Retrospective diagnostic.** Reveal that a trade occurred and supply the victim and killer. Exclude two replies by players already dead at the query. The model ranked the right responder first in 4,275/5,391 cases (79.3%) against 73.0% for the nearest living teammate. The gain was 6.25 percentage points [1.96, 10.56]. With multiple candidates it got 3,924/5,040 right. With only one traded reading per round it got 533/709 right. Supplying the victim alone gave 78.7% overall. These figures condition on future events. In the prospective replay audit only 40 of 153 first alerts at 15% correctly called both the carrier's opening death and the named trade.
+
+### What helps beyond the pair model?
+
+* A two-seed interaction between the victim and responder representations improved joint casualty Brier by .000293 in the strict split. This did not repeat consistently with team and map exclusions. Adding explicit 3D separation and the angle at the killer worsened trade Brier .058919 to .059095. Projecting the geometry 16 ticks ahead did not clearly beat projecting it backward.
+* Predicting whether the opening would come within 32 ticks and mixing early and late replies improved complete outcome loss .559433 to .559203. The time label alone reached .559185 and reversing the reply offset reached .559212. No reliable win gain or evidence for the proposed timing mechanism.
+* Recomputing team resources and site priority after each opening and trade beat a direct round logit .143405 to .141080. It fell short of the existing two-second count price .140290. Recomputing after all deaths with expected team ledgers conditional on counts reached .140729. These estimates freeze remaining HP and positions. Adding log ratios of current equipment and health to the existing model reached .140298. Keep the current all-miss baseline.
+
+### Separate replay tests
+
+At 1,584 exposed post-kill misses, fitting round prices on a broader 6,936-miss pool and recomputing resources and routes for four possible one-second survival outcomes improved Brier .15593 to .15271, gain .00323 [.00116, .00543]. Team and map gains were .00266 and .00229. Swapping which side took a loss hurt. Averaging victim identities tied. This supports broader training and distinguishes sides, with individual value still unresolved.
+
+After 5,512 nonlethal hits, the last two firing intervals improved next enemy discharge Brier within 31 ms from .12694 to .09966. At 75% the model got 498 of 560 right but had just 16 ms median lead. Little evidence transferred to fatal follow-up or wins. Among 22,539 blocked-rival readings without recent teammate damage, adding helper aim, sightlines and shot timing improved rival-first death Brier .004348 to .003914. Newly acquired and held alignment had similar observed death rates.
+
+Exploratory development only. Series intervals fix predictions. Demo signals and geometrical screens do not establish perception or causation. Run Vanadinite net, pair, angle and time for score, match, space and delay. Rank and audit examine replies. Post, roster and gear examine round pricing. Cue, view and value are separate replay analyses. Scripts use the vanadinite prefix and 16.py suffix.
