@@ -4629,3 +4629,30 @@ On 46,321 quiet player snapshots, adding estimated sound directions improved con
 A separate two-second return study found trades on 58/236 shared smoke cases vs 85/990 others. Prior membership worsened six-state Brier from .167471 to .169288 given current geometry. Updating movement and sight a quarter second later improved .157646 → .149565 over updated action records alone on 1,186 unchanged-roster clocks. The 31 correct named calls out of 70 had median lead .20 s.
 
 Series intervals hold predictions fixed. Development panels overlap. Secondary choices incorporate exploratory comparisons. Both reserves remained closed. From Benitoite inputs run iolitebank, grid, net, att, life, score, check, audit, win, calls and deck with iolite prefix and 16.py suffix. Cue, view and value are independent analyses.
+
+## Sugilite | Which teammates will move together?
+
+Predict each living player's movement and survival, then combine those probabilities to forecast a group action. At 14,865 half-second decisions after a gun death, **coordinated advance Brier fell from .909914 to .871623**. The improvement was positive in all 61 series. At the first decision in each of 1,808 rounds, the gain was .025163 [.018249, .032148]. Scores sum ten individual squared errors and have a different scale from round-win Brier.
+
+The preplant target is the site with greater combined T proximity at the pause. Use exponential weights on approximate route distance with scale 700. After a plant use straight-line distance to the bomb marker. Score movement at 1.5 seconds or the last available sample, including deaths through the horizon. Only 233 of 9,020 distinct decisions had shorter observations. Of 60,583 live player observations, 20,142 advanced, 13,882 advanced alongside another player and 1,096 joined an ally near the objective.
+
+| Action for a named player | Direct head | Combined forecast | Strict gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Advance with an ally | .909914 | .871623 | .038291 [.034556, .042188] |
+| Join within 600 units | .090153 | .085391 | .004762 [.002980, .006585] |
+| Join with an opponent also present | .041178 | .035855 | .005323 [.003581, .007214] |
+
+The primary Join gain was .005502, .005318 and .005459 across team, map and player-clean refits. Separate direct-only training also lost .004097. Taking away learned team summaries actually improved Join to .082268. The final probability still combines all individual forecasts. Assuming conditional independence, multiply the player's chance of entering the area by one minus the product of their teammates' chances of being absent. Apply the same idea to advancing together. The direct heads share the start-state eligibility masks.
+
+Removing recent motion cost .135147 on paired advances and .005433 on Join. Giving players another living teammate's route and movement history cost .051988 and .020269. Reversing selected motion signs before refitting had mixed effects. A learner can invert a systematic sign change. Swapping the focused site for the other site cost .008579 on Join. Removing opposing edge inputs cost .002534. Sound ablations gave no stable improvement. Route change is an estimate and can jump at nav boundaries. Require actual displacement as well. These outcomes say nothing about shared intent.
+
+### Does moving together improve predicted round odds?
+
+Reproduce Iolite Pressure, fit a logistic update with observed events on training folds and substitute held expectations at scoring. On first decisions, Brier was .181877 for Pressure, .181803 adding losses and trades, .182444 adding movements alone and .182332 with both. The joint gain interval [−.002406, .001519] spans zero. Giving the model future outcomes in hindsight scored .162632. Counts substituted before the sigmoid can miss dependencies between players and sites.
+
+- Adding objective and role features to the survival model improved the squared error in net untraded losses at 1–3 seconds from .384647 to .381077. The individual comparison at matched input width was .646533 → .645418, gain .001115 [−.000161, .002381]. Even basic distance and time were competitive. The pulse removal cost .000443 on this task.
+- On 7,997 distinct preplant clocks, 2,984 led to a plant at the focus, 502 at the other site and 4,511 to no plant. The model shared a player encoder across the two sites and averaged win odds over the three possible outcomes. At 1,777 first preplant reads the full plant Brier was .479717 vs .477173 with route history changes disabled. T-win Brier was .198889 through plant outcomes vs .200240 for its direct head. Neither difference was reliable.
+- A separate geometry study favored the site closer to the known carrier when available. Testing access and coverage there failed to improve first-read odds. Using the opposite site gave .180867 vs Pressure .181877 with an interval spanning zero. Combining both sites improved forecasting an alternative plant .098173 → .095176, gain .002997 [.000688, .005441]. The different focus rule changes the label.
+- At 5,329 separate preplant pauses, team smoke counts and recent flash recipients improved the chance of supported C4 access in five seconds from .095835 to .095269. Earlier plants counted as successes. Detailed utility along routes gave little further evidence. In 4,469 postplant CT pairs, projecting movement helped forecast a 300-unit advance by a trailing CT with the front CT holding, .08435 → .07862. The primary paired occupancy test was uncertain.
+
+All studies are development only. Intervals condition on fitted predictions and omit model selection. Run sugilitebank, net, move and plant, then score, check, plan, price, calls and deck, all with sugilite prefix and 16.py suffix. Cue, value and view run separately. Both reserves stayed closed.

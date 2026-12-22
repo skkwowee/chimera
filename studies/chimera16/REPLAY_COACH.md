@@ -3040,3 +3040,22 @@ Lead runs to the named victim's death. Silence means no reported gunfire or oppo
 - G2–MOUZ Inferno R22 tick 206178. After T2 killed CT4, CT1's estimated obstruction cleared and aim narrowed to 1°. The separate trade forecast increased from 16.9% to 63.0% in .25 s. CT1 hit T2 at +20 ticks, killed T3 at +37 and returned the kill on T2 at +95.
 
 For a player debrief, review their own recording for the moment smoke cleared and the first safe return angle. Keep hidden players and inferred sound sources out of player guidance.
+
+## Sugilite | Moving together before the plant
+
+Open `outputs/chimera16/dueldesk_local/sugilite.html` to inspect movement, equipment, health and the possible plant outcomes. The focus is the site with higher combined T proximity at the pause. Check the first call in each list per round. Lists overlap across 1,777 eligible preplant rounds.
+
+| Call | Coverage | Mean forecast | Hits | False alarms | Median time to scoring |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Advance together ≥80% | 43.1% | 87.6% | 662/765 | 103 | 1.50 s |
+| Join ≥50% | 14.9% | 63.3% | 161/265 | 104 | 1.50 s |
+| Contested arrival ≥20% | 14.2% | 36.4% | 102/253 | 151 | 1.50 s |
+| Plant at other site ≥25% | 17.2% | 34.4% | 98/305 | 207 | 42.35 s |
+
+The first three timings are measured to the evaluation frame. Players may already be moving. Plant time measures completion on correct calls only. The deck's win comparison uses the two heads of the plant model.
+
+- MOUZ–Spirit Mirage R32 tick 290581. T1 went from 662 to 383 route units and T4, carrying C4 at the trigger, from 817 to 493. Both joined on the left. The plant followed after 18.64 seconds. CT won.
+- Aurora–MongolZ Dust2 R1 tick 10427. T1 had a flash report and remained 638 units from the right site despite a 90.4% Join forecast. T5 closed from 574 to 227. The plant followed at +9.62 seconds. A good team forecast can still name the wrong mover.
+- Aurora–PARIVISION Dust2 R2 tick 14078. The right-side alternative received 68.4% and the plant came 31.28 seconds later. NAVI–Spirit Dust2 R10 tick 91124 had an even higher right-side estimate, 72.2%, and ended without a plant.
+
+For a player debrief, use the player's view to identify the first moment they could follow a teammate and where they could stop to cover a return. Keep unseen players and spectator odds out of the advice. A demo flash or sound report cannot confirm perception.
