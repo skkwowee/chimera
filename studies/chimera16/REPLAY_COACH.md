@@ -2694,3 +2694,14 @@ At the wound, pause the local malachite.html review. Pick a quiet teammate. Chec
 At 28% the first turn alert covered 876/1,652 eligible rounds. There were 457 hits against 49.7% expected, 419 misses and .250 s median lead. Surviving trades hit 121/1,057 at 6.5%, 11.4% observed vs 11.0% expected. The 1.188 s median lead measures time to the kill. Only 91 correct calls had a first shot at least half a second out.
 
 In a spectator audit of 1,757 opening fights, 1,101 had a spacing gap of at least 300 units. The closer side returned damage 144 times versus 33. At 20%, 106/275 names hit, only 24 after half a second. Smoke and flash estimates added no clear gain beyond geometry. Nuke R6 tick 49868 shows the available reply. R13 tick 119550 shows the nearby helper exposed and damaged instead. Distance alone cannot establish that moving closer improves the chance of winning.
+
+## Nephrite · Watch the turn before calling the trade
+
+Pause at the wound in local nephrite.html. Identify which quiet teammate is already moving their aim. Check whether finishing that turn leaves them covered. The report and screen flags are demo estimates with assumed friendly sharing. Keep hidden positions out of player guidance.
+
+* FURIA–Spirit Mirage R12 tick 90759. T2 crossed 25° at +24 ticks. T3 died one tick later. T2 gained a possible view at +48, fired at +53, hit at +65 and completed a trade at +78. Check the short gap between possible sight and the first shot.
+* PARIVISION–MOUZ Dust2 R2 tick 9794. T4 made a large turn but never fired in the window. Inferno R17 tick 169821 shows another failure. T5 had an 82% turn forecast, fired after .391 s and turned away from the estimated report at .500 s.
+
+At 28% the first turn call covered 434/1,089 eligible rounds. The model predicted 47.8%, observed 225 hits and 209 misses with .250 s median lead. At the later +38 pause, a 15% damage threshold hit 35/149 with just six hits at least a second away. Keep both for review.
+
+Across 9,758 prospective opening pauses, a second teammate facing the same rival helped anticipate another exchange. Its direction remained uncertain. At 10%, only 19/154 first alerts hit with 1.36 s median lead. On Nuke R5 tick 32089 the second teammate dealt damage, while on Dust2 R10 tick 77498 a second teammate took damage. These matchup forecasts require spectator information.

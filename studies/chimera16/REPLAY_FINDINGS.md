@@ -3997,3 +3997,23 @@ Updating only the pair's marginal risks gave .616871 roster Brier versus .610564
 The friendly model reached .166031 win Brier vs .167134 frozen, uncertain. Updating only friendly health, armor and gear improved .000890 [.000346, .001460]. Adding simulated audio to sight improved friendly roster Brier .003792 [.001324, .006265]. Helper reassignment was inconclusive. Timing, smoke and flashes are estimates.
 
 Run malachitebank then net and price for spectator results. Run react then chain and score, mirror and orient, calls and deck for friendly review. Cue, view and value are standalone. All names use the malachite prefix and 16.py suffix. Two runs matched across 70 three-seed GPU configurations and seven development tables.
+
+## Nephrite · Which way will a helper turn?
+
+### Separate starting a turn from choosing its direction
+
+Use Malachite's 26,280 quiet helper opportunities at the wound. Train a symmetric model for sharp-turn incidence and conditional outcomes without the latest gun direction. Fit a separate directional model on turns only, then integrate both choices and no turn at inference. The primary comparison keeps incidence fixed. Strict development excludes both teams, event and map. Series bootstrap intervals hold forecasts fixed. Transfer checks reuse cases. Both reserves remain closed.
+
+* On 3,382 apparent first off-axis reports after silence, turn Brier fell from .318509 to .315205, gain .003304 [.001711, .005070]. Wrong listener .318016, earlier .318412, random reflection .318678. Team and map gains over unsigned were .003607 and .002986. Over all helpers the gain was .000600. Malachite Mirror still led overall at .287188 vs .288561. The experiment isolates directional information without improving the best turn model.
+* Using exact ticks, forecast signed change in yaw rate from ticks 1–16 to 17–38. Adding the gun sector to the momentum model reduced MSE from 2.73309 to 2.67208 [.03239, .09055 gain]. Sign differences improved in 525 matched wounds with opposite helper bearings. Absolute magnitude remained inconclusive. Immediate damage and trade Brier did not improve.
+* At +38, consider 3,216 living helpers still silent with no estimated opponent screen through +32. Adding alignment with the earlier report to present turn history and wounded ally orientation reduced subsequent damage Brier .028464 to .027560 [.000257, .001622 gain]. Team and map refits agreed. This exploratory result uses a later risk set. It does not demonstrate actual hearing or establish that moving toward the cue wins rounds.
+
+### How much is surviving equipment worth?
+
+Use 3,699 +32 decisions from 1,436 rounds in 83 demos and 61 series. For the spectator model, parse exact personal inventories both at the wound and at +32 and verify HP against the existing ten-slot cache. Forecast first death, subsequent losses and HP attrition conditional on surviving. Integrate all 1,024 casualty subsets, checking their count and player marginals. Equipment is what each survivor held at the pause. Pickup and ammunition changes are outside the model.
+
+Adding coordinated aim, reciprocal attention and spread to the graph scored .606206 roster Brier against .605018 with those inputs zeroed. Exact inventory scored .603811 against .604610 without inventory, uncertain. Reassigning loadouts scored .606209. Win Brier with the original count prices reached .160664 vs Malachite .160769. Pricing exact survivors reached .161335 vs .160815 with the same present assets and counts only. The direct neural estimate scored .174899. Retain the earlier count benchmark.
+
+The friendly primary combining equipment, HP, trades and survival scored .165900 vs .166031, gain .000132 [−.000144, .000415]. An exploratory alternative scaled opposing purchase-class terms in conversion by half the square root of the smaller living count. Win Brier reached .165707, gain .000324 [.000133, .000522]. Gains survived centered purchase indicators and team and map refits. The largest changes involved sides down to two or fewer. Recheck the rule at different development clocks before promotion.
+
+Run nephritenet then aim, kit then gear and price for spectator studies. Turn, score, calls and deck use the Malachite helper cache. Cue, value and view are separate probes. Scripts carry the nephrite prefix and 16.py suffix. Two runs matched across 75 GPU configurations with three seeds each and seven small aggregate tables.
