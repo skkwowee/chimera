@@ -5869,3 +5869,35 @@ Full context gained .001528 [.000728, .002328] over resources across overlapping
 - Competing victim and helper clocks improved one-second casualty balance Brier .58491 to .57698. Round Brier .17055 to .17043 was inconclusive. With equipment controls the direct model edged the staged forecast .16674 to .16696.
 
 Development only. Strict excludes both teams, event and map. Intervals resample 61 series with fixed predictions and no adjustment for exploration. Set CH16_RESULTS for temporary GPU outputs. Run johannsenitenet16 before weight and gear, then score, scale, price and audit. Cue, value and view run independently.
+
+## Schefferite | Predicting the next opening
+
+### Project both players' movement
+
+At 6,936 first misses shortly after a kill, predict another kill and the shooter's death within one second. Score the four joint outcomes by summed Brier. Adding static sightlines with and without smoke improved .19141 to .17975. Extrapolating both sides by 16 and 32 ticks from their last observed stride improved this to .16882, gain .01093 [.00808, .01392]. The gain held on first readings (.01421), team refits (.01128) and map refits (.01039).
+
+| Projected movement | Joint Brier |
+|---|---:|
+| Both sides | .16882 |
+| Opponents only | .17107 |
+| Shooter only | .17802 |
+| Reverse both | .17990 |
+| Rotate projected lines across rivals | .17173 |
+
+The projection holds stance, heading and smoke fixed and checks static collision. Future motion is unknown. Integrating these four outcomes into the round forecast barely changed Brier, .140863 to .140821.
+
+### Preserve the geometry behind utility
+
+The broader GPU test used 74,295 missed reports with live opposition. Estimate each player's camera at a pose up to eight ticks old. Model a smoke intersection and positive flash duration separately from static geometry. These are demo proxies. Dynamic obstacles, penetration, smoke holes and actual impairment remain unknown.
+
+- One-second death Brier was .102445 without screen cues, .097787 with static camera rays and .096616 when retaining rays alongside smoke and flash indicators. The last gain of .001171 [.000760, .001571] held on team and map refits. Separating smoke alone scored .096563. There is little evidence for extra flash value.
+- On 6,824 readings where a flash report would remove at least one focal camera line, separating the categories beat deleting obscured lines, .17862 versus .18506. Keeping the previous screen alongside the filtered screen was inconclusive overall. Swapping histories of sight between living opponents or using the earlier screen worsened death Brier.
+- On 72,779 readings with sound coverage, adding features for turns toward recent footsteps and shots to the existing screen and combat model did not improve death Brier (.09812 to .09829). Reports 8–48 ticks earlier provide no evidence of a listener receipt.
+
+### Round win and the timing of help
+
+- Mix a two-seed direct forecast equally with a two-seed model that predicts kills and deaths, then estimates round win given roster strength and those outcomes. Brier improved over four direct seeds from .145342 to .144685. Weighting each of 1,794 rounds equally gave .145922 to .144930, gain .000992 [.000417, .001612]. The equal-round gain held on team and map refits. Only .000088 separated the layered blend from one without screen features in the tactical branch. The first reading per round remained inconclusive. Pricing the predicted victim's individual equipment also failed to help.
+- Across 10,323 fresh wounds, teammates hit the attacker within one second 1,205 times. Of these, 679 arrived while the wounded player was alive, 512 after death and 14 on the death tick. Friendly screens and gaze projection improved early-hit Brier .05708 to .05235. At a 30% threshold 144/322 alerts hit with 125 ms median lead. Survival gains from teammate projection remained uncertain.
+- In the helper study, live armor and the count above 2,898 equipment value improved round Brier .170838 to .164682. Modeling whether the victim or helper acted first scored .164985. The equipment threshold was exploratory.
+
+Development only. Strict excludes both teams, event and map. Intervals resample series with fixed predictions, without adjustment for exploration. Set CH16_RESULTS for temporary predictions. Run schefferiterays16 before net and sound, then layer after net. Run score, probe, price, round and audit after these. Cue, stride, view and value use pre-existing inputs.

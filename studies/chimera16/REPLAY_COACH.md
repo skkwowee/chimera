@@ -3826,3 +3826,23 @@ At 35%, 19 false alarms involved a different killer. Only 89 correct calls had a
 - Falcons against The MongolZ, Mirage R11 tick 77923. The model assigned 77% to CT1 killing T2. T2 survived the next second.
 
 For player review, rewind before the shot. Check the player's own view, personal damage, available cover and friendly positioning. Did a teammate have time to help before the next hit? In a separate teammate review, a 50% alert found 37 later hits in 64 calls with 203 ms median lead. A demo cannot establish what was seen, heard or communicated.
+
+## Schefferite | Does the next angle open in time?
+
+In spectator review, pause at the first miss within 250 ms after a kill. Compare the current line with where both players would be in 250 and 500 ms if they kept moving. Scrub forward to check whether either stopped, turned or changed elevation. Keep smoke and flash reports visible as separate cues. A line through estimated smoke can still end in a kill.
+
+The GPU model below uses the current pose, smoke and flash layers. The movement projection was tested separately. Count the first alert in each of 1,759 eligible rounds. Success requires the named opponent to kill the shooter in the next second.
+
+| Threshold | Calls | Hits | False alarms | Mean forecast | Observed | Median lead on hits |
+|---|---:|---:|---:|---:|---:|---:|
+| 35% | 395 | 219 | 176 | 53.5% | 55.4% | 266 ms |
+| 50% | 226 | 149 | 77 | 64.4% | 65.9% | 250 ms |
+| 65% | 94 | 69 | 25 | 75.0% | 73.4% | 156 ms |
+
+At 35%, 120 correct calls left at least 250 ms. Among 42 calls with an estimated smoke intersection, 21 hit. Only eight of those left 250 ms.
+
+- PARIVISION against Spirit, Ancient R18 tick 178054. CT3 had an estimated smoke intersection toward T2. The forecast was 81.5% and CT3 killed T2 62 ticks later. The ray was measured at the miss. It cannot establish a kill through smoke.
+- MOUZ against Vitality, Dust2 R17 tick 147542. T5 had a similar obstruction and a 62.4% forecast against CT2. CT2 survived the next second.
+- Legacy against M80, Dust2 R1 tick 4535. T5 damaged the attacker 30 ticks after T1 was wounded, four ticks after T1 died. Review that as a follow-up, without assuming it could have saved T1.
+
+For the player's own review, use their visible cover, movement and friendly cues. Ask where they could stop or move while a teammate catches up. Leave hidden opponents and inferred sightlines in the spectator replay.
