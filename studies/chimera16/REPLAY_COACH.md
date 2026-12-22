@@ -3774,3 +3774,20 @@ Open dueldesk_local/kosmochlor.html in BRAUNITE_CACHE. Each list takes its first
 Use these low-probability calls to select spectator clips. After a death, a separate screen and gaze model at a 50% cut called 102 of 1,547 rounds, with 61 hits, 41 misses, 60.5% expected and 375 ms median lead. The reading missed 36 faster trades.
 
 For player review, watch the two friendly perspectives separately. Mark the first visible contact, weapon readiness, the teammate's death and the next shot. Check whether the teammate could fire before calling a missed opportunity. Avoid inferring a voice call from aligned cameras.
+
+## Esseneite · Reassess after the trade
+
+In 783 rounds with eligible trades, the first survived wound within 250 ms of the trade flagged 35 rounds. There were 31 counters, four false alarms and 297 ms median lead on hits. Coverage was just 4.5%. Avoid generalizing that hit rate to all trades.
+
+Open dueldesk_local/esseneite.html in BRAUNITE_CACHE for a separate spectator study starting at the kill tick. Each list retains one first qualifying call per round among 1,140 rounds.
+
+| Trade forecast | Calls | Correct | False alarms | Expected | Observed | Median lead |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Surviving opponent already hit killer | 46 | 25 | 21 | 44.3% | 54.3% | 188 ms |
+| At least 30% | 76 | 38 | 38 | 43.5% | 50.0% | 477 ms |
+| At least 50% | 19 | 9 | 10 | 62.7% | 47.4% | 156 ms |
+
+- Falcons against PARIVISION, Mirage R17 tick 161146. T4 killed CT4 and fell 156 ms later to an opponent who had already hit T4.
+- Aurora against The MongolZ, Inferno R1 tick 8318. CT5 killed T5 and avoided the predicted gun trade despite a 67.5% forecast.
+
+For player review start with the kill feed, personal damage feedback and visible cover. Check the timing of the next shot and movement. Keep attacker identity and unseen lines in spectator analysis.

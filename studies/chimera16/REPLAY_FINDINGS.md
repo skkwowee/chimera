@@ -5790,3 +5790,33 @@ On 180,352 directed live pairs predict shots, hits, interruptions and fatal outc
 - Braking before firing improved from .110066 to .104128 Brier with motion and weapon features. Predicting damage and round wins did worse.
 
 Strict development fits exclude both teams, map and event. Intervals resample series at fixed forecasts. Pauses can overlap and several labels can share the same kill. With Omphacite caches run kosmochlorrelay16 and kosmochlorphase16 sequentially on CUDA, then score, name, link, gap, path, cost and deck under the same prefix. Cue, value and view run separately. The value extract retains observed and strict all and first rows.
+
+## Esseneite · When does an injury reveal a counter-trade?
+
+**Fresh damage after a trade was the strongest short-term warning.** Across 10,229 eligible gun kills, 1,042 were trades and 138 traders were countered. A trade here means killing an opponent who gun-killed a teammate within the previous 1.5 seconds. A counter requires the trader to die by an opposing gun in the next 1.5 seconds before round end.
+
+| Forecast time | Trade cases | Reference Brier | With new information | Gain and series interval |
+| --- | ---: | ---: | ---: | ---: |
+| At trade, add injury in preceding 500 ms | 1,042 | .11139 | .10982 | .00156 [.00075, .00235] |
+| At +250 ms, add injury since trade | 1,017 | .09614 | .08612 | .01002 [.00562, .01469] |
+
+The second reading requires survival and an active round. Compare within rows. Only 28 traders had the post-trade injury signal there and 23 were countered. Team and map refits supported the gain. At that reading, adding the injury signal changed win Brier .16184 to .16177 with an interval spanning zero. Triggering immediately on a survived wound can catch some counters before the fixed reading.
+
+### What could be predicted before either kill?
+
+Start at Kosmochlor's quarter-second pause. Train on the 9,635 overlapping death records available across all clocks using only training games per fold. Forecast each of 180,352 live directed pairs under the hypothesis that this shooter kills this victim by the original deadline. Fit the timing of the kill, whether the victim or another player damages the shooter through the kill and the identity and timing of the response. Include survival and non-gun deaths. These forecasts never see the actual future wounds.
+
+- Given the actual victim and finisher in 2,366 cases, reply Brier was .09517 with learned injury branches and .09505 with separate predictions. Kosmochlor Cover did better at .09102. The finisher died in 29 of 62 cases with another opponent already damaging them by the kill, versus 119 of 1,320 cases with neither source damaging them. Selection and differing opportunities prevent a causal interpretation.
+- On 1,920 cases with scheduled visibility samples, 127 had a new teammate line within 375 ms and 47 of those had a reply. Replacing projected movement with teammate motion worsened new-line Brier .05947 to .06121. Learning the relationship between lines and replies did not improve reply prediction. A line can follow a kill and does not establish perception.
+- At the earlier pause without knowledge of the future duel, weight every response forecast by Focus's predicted finisher probabilities. With Augite's later death prices, round Brier was .135962 versus .135963 for Cover and .135980 without the later death flag. No reliable round improvement. Keep Cover for reply forecasts.
+
+### Updating at the kill tick
+
+Retain the latest eligible preceding pause per victim. Require a living killer and an opponent still alive. Of 1,959 such kills, a surviving rival had already damaged the killer in 48. That killer was traded in 25 cases, 21 times by an opponent who had inflicted the earlier damage. When only the victim inflicted gun damage, 71 of 492 killers were traded. Adding damage source and attacker survival to health and context changed trade Brier .10326 to .10257, gain .00069 [−.00035, .00178].
+
+### Other checks
+
+- Across 74,471 misses including cases without another shot, refreshing target survival and alignment improved immediate-hit Brier .08840 to .08795. In 772 stale cases, predicted risk fell from 15.6% to 1.27% against 0.39% observed.
+- Among 1,194 helper readings without damage in the burst audit, the attacker was already dead before the helper fired in 247. The wounded teammate secured 200 of those kills. Separate resolved duels before coaching a late response.
+
+Development only. Strict refits exclude both teams, map and event. Series intervals keep predictions fixed. Use CH16_RESULTS for temporary model files and BRAUNITE_CACHE for existing development inputs. Run esseneiterisk16 and esseneiteline16 sequentially on CUDA, then score, link and path. Post, deck, view, cue and value use existing inputs independently.
