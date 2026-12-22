@@ -4858,3 +4858,27 @@ With only the five teammates' shared telemetry and anonymous cue estimates, seco
 - Keep Lazulite for round wins. Pricing line access via the pooled five-second gain model scored .105630 on later decisions weighted equally by round vs .105685 with blank features and .105626 for Lazulite. Gain over blank was .000055 [−.000015, .000125] and reversed on maps. The new two-kill forecast still needs a separate win test.
 
 Fixed development predictions across 61 series. Intervals omit model selection. Both reserves stayed closed. After Cerussite, run cassiteritebank and flow, then net, pool, next and ear before score, check, price, compare, audit, calls and deck. Use the cassiterite prefix and 16.py suffix. Cue, value and view run separately.
+
+## Chrysoberyl · Does the model know who fights second?
+
+Give both models the same predicted probability of two kills, then let each distribute it over the 50 possible second pairs. Across the first preplant decisions in 1,777 development rounds, Cassiterite Chain beat direct prediction .427298 to .431265 in summed Brier, gain .003966 [.002261, .005716]. Gains transferred to teams (.005136), maps (.004792) and player-clean refits (.004562). Among 539 actual sequences, Chain named the second pair 101 times vs 85 direct. The hit-rate difference was uncertain even though the probability scores improved.
+
+- Most of the original .018279 gain came from estimating whether two kills would happen. Learning two successive event probabilities improved on one by .001682 [.000129, .003249]. At a common rate their pair scores differed by only .000067.
+- A direct model that discounts both players by their predicted chance of being the first victim scored .430254. Using another teammate's risk scored .432613. The sequence model still gained .002955 [.001684, .004266] over the discount.
+- With an explicit quiet-second branch, allowing the dead player back into the second fight worsened ordinary second-pair Brier by .011457. Freezing projected lines cost .003360 and ignoring smoke cost .003025. The learned interaction between two fights gave little extra benefit. For a second pair after a quiet second, sequence scored .088848 vs .089979 direct, gain .001131 [.000560, .001689]. Only .000117 remained at a common event probability.
+- With friendly telemetry, the second role after quiet scored .090146 vs .090563 direct. Removing screen and anonymous report estimates cost .025533 for immediate action, with little effect on this quiet role. The estimates cannot prove perception.
+- On 15,383 separate quiet pauses, modeling damage first gave no clear improvement. Given the observed pair and first hitter, equipment improved conversion Brier from .12668 to .12238. Reassigning gear to teammates cost .00366. This diagnostic depends on facts unavailable before the hit.
+
+### From two kills to a round win
+
+Condition five-second player gains on whether the first killer's side scored again, suffered a reply or had no unique follow-up. A sustained gain requires the opponent to have lost more players at every tick from seconds three through five. At first decisions net Brier improved .514135 → .512385 versus pooling continuations, with uncertainty spanning zero. Across all 7,997 preplant reads, sustained-gain Brier improved from .417229 direct to .411362 with gain .005867 [.002606, .009208].
+
+| Strict round-weighted win Brier | Lazulite | Two-kill blend | Gain and 95% series interval |
+| --- | ---: | ---: | ---: |
+| Later, primary | .105626 | .105590 | .000036 [−.000093, .000165] |
+| First | .179585 | .179678 | −.000093 [−.000393, .000227] |
+| All | .120395 | .120376 | .000020 [−.000110, .000157] |
+
+Later gains were positive across the three transfer refits with intervals crossing zero. A separate six-way continuation model scored .105588 on later rounds. Keep Lazulite as the reference. Splitting out who replied helped tactical prediction much more than round prediction.
+
+After Cassiterite run chrysoberylsplit, pool, track and ear, then score, check, price, mask, compare, audit, calls and deck using the chrysoberyl prefix and 16.py suffix. Cue, view and value run separately. Series intervals condition on fixed development forecasts and omit search. Both reserves stayed closed.

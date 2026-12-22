@@ -3234,3 +3234,22 @@ Of 129 correct second calls, 95 led the kill by a second and only four led the a
 - NAVI–Spirit Dust2 R17 tick 151667. The model gave T5 killing CT1 second 48.5%. CT1 killed T2 and then T5 at +1.58 s. CT won.
 
 For player review, pause on the first teammate taking damage. Check who can cover the angle from their own screen and who would have to cross another lane. Review actual calls, flashes and smoke before judging a delayed response. Estimated reports cannot establish what a player heard. Keep opponent positions in the spectator review.
+
+## Chrysoberyl · How much warning did the call give?
+
+In chrysoberyl.html, each list takes the first qualifying spectator call per round among 1,777 preplant rounds. Quiet means no shot, opposing damage or death before one second. Leads are medians on hits.
+
+| Pair call | Coverage | Forecast | Correct | Misses | To action | To named kill |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Second ≥10% | 49.6% | 15.6% | 133/881 | 748 | 0.08 s | 1.55 s |
+| Quiet second ≥2% | 28.0% | 2.7% | 9/497 | 488 | 1.47 s | 2.58 s |
+| Quiet first ≥8% | 57.8% | 12.4% | 126/1,027 | 901 | 1.83 s | 2.30 s |
+| Trade ≥4% | 55.3% | 7.8% | 88/982 | 894 | 0.09 s | 1.36 s |
+
+Only six ordinary second-pair hits allowed a second before action. Of the 497 quiet second calls, 264 misses had action too soon. Use these forecasts for replay selection. They remain unreliable as predictions to announce.
+
+- G2–MOUZ Vertigo R1 tick 5800. T4 killed CT1 at +1.55 s. CT2 killed T1 at +1.83 s. CT3 traded T4 at +2.59 s. The second kill and the trade came from different teammates. CT sustained the gain and won.
+- G2–Spirit Nuke R6 tick 50568. A quiet CT2–T5 second kill got 6.7%. Action started at +0.36 s. CT3 got both kills.
+- MOUZ–FaZe Overpass R12 tick 98791. CT3's AK hit T4 for 28 HP. T4 answered with an AWP kill 14 ticks later.
+
+For player review, check the weapon in hand, the firing lane and the route back to cover. Across 3,479 injuries with two quiet nearby helpers, ranking by clean reply chance minus exposure selected 86 unanswered hits vs 121 when prioritizing contact. Clean replies were 121 vs 123. Durable gains remained uncertain. Check actual communications before attributing a turn to a sound. No observed ranking shows what would have happened if a different helper had swung.
