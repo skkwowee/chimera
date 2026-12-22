@@ -2965,3 +2965,38 @@ The sequence beat the parallel forecast narrowly on named help and by .001566 on
 In a [friendly information study](development/tupeloview.csv), turning toward a teammate's last possible contact added little. A projected opening from behind cover preceded potential sight of the reported rival in 140 of 375 rounds and gun damage either way in 158. Anonymous step recipients tended to be nearer the report. Tighter distance matching left only 54 pairs and an uncertain delayed response difference. Demos cannot establish perception.
 
 Run tupelobank16 after Salal, then tupelonet16, tupeloscore16 and tupeloplus16. Run tupelovalue16 before tupeloprice16, tupeloshift16 and tupelodeck16. Run tupelocue16 and tupeloview16 independently. All results use development data. Strict exclusions cover clubs, series, event and map. Cross-team stand-ins remain unverified. Panels overlap, map-only training may share series, and intervals hold predictions fixed without accounting for model selection. Both reserves stayed closed.
+
+## Ulmus · Which players could change the numbers?
+
+**Predict each player's next casualty risk and add them up.** At 250 ms after a fresh gun injury we forecast the change in numbers alive through two seconds after impact. Count opposing deaths minus friendly deaths for the injured side. On the same 13,875 development injuries, strict mean squared error fell from .546726 for the linear projection to .515994 using individual risks. This improved 53 of 61 series. The gain persisted on first injuries alone, .489953 to .450158.
+
+The [GPU study](development/ulmusscore.csv) tests all 50 directed opponent pairs. At four horizons through .75 seconds of projected movement, test lines to nine points on each body with static walls, frozen smoke and floor checks. Each player pools the strongest opposing threats. The network predicts the victim's killer among five opponents, other death or survival. It also estimates directed damage timing and whether the player fires first, takes gun damage first or does neither within half a second. Ties go to firing. One of 9,697 attributed gun deaths lacked a matching positive damage report. We kept the two records separate.
+
+The fixed primary uses the expected balance from an eleven-state head. It scored .531101 versus .546726, gain .015625 [.008042, .023144]. Dropping the individual losses gave .519439. The stronger secondary method sums the original network's individual risks with opposing signs. This expectation does not require independent deaths.
+
+| Held out | Linear projection | Eleven states | Individual risks | Gain over linear and 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Both clubs, event and map | .546726 | .531101 | .515994 | .030732 [.021381, .039948] |
+| Both clubs and event | .543770 | .527620 | .516353 | .027417 [.018577, .036101] |
+| Map | .540892 | .532366 | .514819 | .026074 [.017063, .034650] |
+| Strict plus all shared players, live rounds | .554384 | .532258 | .518747 | .035637 [.026531, .044842] |
+
+On 13,779 unresolved clocks, the seven-way killer score improved from .121902 with stationary poses to .119630 with projections. Reassigning projected lines to another opponent scored .121847. The no-pair version scored .141799. The balance gain from motion alone was uncertain. Delaying player event bins cost .021377 on the three-way opening score. Removing listener flags left killer scores essentially unchanged and slightly improved opening scores. Emissions and aggregate fight information remain available. This cannot establish what anyone heard.
+
+### Does the balance forecast improve round odds?
+
+The [objective study](development/ulmusvalue.csv) adds exact carrier, drawn C4, plant zone and kit indicators, route estimates and deadline pressure to Tupelo Context. Its primary strict win result of .146141 versus .146860 was uncertain, gain .000719 [−.000302, .001731]. Rotating the carrier while retaining objective status gave .146270. There is little evidence for identifying the specific carrier as the reason for the gain.
+
+The direct neural correction scored .147012. Integrating training-only win estimates over eleven balance states gave .146991. Combining individual risks under an independence approximation gave .146556. Each comparison with Context included zero. Independence is a simplifying assumption for this distribution, especially questionable when teammates trade.
+
+In an [exploratory combination](development/ulmusblend.csv), add half the change from Context to the individual-risk estimate on top of Objective. The weight was chosen after seeing results from the component studies. Strict Brier improved from .146860 to **.145716**, gain .001144 [.000109, .002163]. Binned calibration error fell from .01100 to .00984. Against Objective alone the gain was .000425 [.000102, .000742]. The team and map refits also improved. On the first injury alone .202214 to .202055 was inconclusive. Keep this candidate for follow-up at injury clocks only. The regular Sumac benchmark remains unchanged.
+
+**Roster audit.** In 62 of 83 strict folds, at least one held player appeared for another club somewhere in training. This affected 482 of 3,458 demo pairs. Identities never enter the forecasts. We removed every training demo with a shared player from both training stages and refit the prior, normalization and GPU models. On the 13,779 unresolved clocks the combination improved .148326 to .147064, gain .001261 [.000208, .002258]. The other 96 clocks use the inherited reference in the standard comparison and are excluded here.
+
+### Earlier signals
+
+At impact, the [navigation study](development/ulmuscue.csv) predicts the first opposing firearm casualty one to three seconds later. Earlier casualties count as misses. Incorporating reachable firing lines for every actor improved summed Brier from .252622 to .248310. At a matched retrospective budget of 500 rounds, 125 names were correct versus 97. At common threshold-selected clocks the advantage shrank to 101 versus 97 in 372. Evidence that reachability itself improves win forecasts was weak.
+
+The [friendly study](development/ulmusview.csv) found that some remembered opponents had already died by the pause. Updating public casualty counts and friendly reports improved first-per-round exchange Brier from .102816 to .097923. Additional gun cues provided little clear gain after that update. Lateral probes alone failed to improve the delayed exchange target.
+
+After Tupelo, run ulmusbank16, ulmusprior16, ulmusnet16 and ulmusvalue16. Run ulmusclean16 with --prepare then without it before ulmusscore16 and ulmusblend16. Run ulmusdeck16, ulmuscue16 and ulmusview16 independently after their inputs. All intervals resample series with fixed predictions and omit model search uncertainty. Panels overlap and map-only training can share series. Both reserves remain closed.

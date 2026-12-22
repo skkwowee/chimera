@@ -2183,3 +2183,22 @@ The [lists](development/tupelodeck.csv) overlap. Helper calls cover 670 of 1,798
 - MOUZ–Vitality, Dust2 round 8, 35.19 s. The projection never opens within .75 s. T2 takes damage at .95 s, then trades CT2 at 1.02 s. The short projection has a real horizon.
 
 For player review, use the last angle actually reported and friendly movement. Ask when the second player could cover the teammate and whether that player's own view was obstructed. Do not infer an enemy location from the spectator diagram or assume a sound was heard.
+
+## Ulmus · A likely kill and the rest of the fight
+
+Use `outputs/chimera16/dueldesk_local/ulmus.html` for offline spectator review. Pause 250 ms after the injury. Check both rings, then look for another fight that could change the numbers. The expected balance covers the next 1.75 seconds from the wounded side's perspective. Win odds use Tupelo Context.
+
+| First call per round | Hits / calls | Misses | Forecast / observed | Median lead | At least 1 s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Named kill ≥45% | 1,001 / 1,447 | 446 | 65.1% / 69.2% | .16 s | 31 |
+| Teammate kills shooter ≥25% | 381 / 814 | 433 | 42.7% / 46.8% | .39 s | 65 |
+| Different pair ≥20% | 340 / 743 | 403 | 36.3% / 45.8% | .52 s | 65 |
+| Delayed gun hit ≥25% | 209 / 621 | 412 | 31.8% / 33.7% | .83 s | 73 |
+
+The [six lists](development/ulmusdeck.csv) overlap. The kill list covered 1,447 of 1,798 rounds. Its short lead makes it useful for slow replay. Cover can succeed while the injured player survives. Late requires first damage in the called direction more than half a second from the pause.
+
+- Spirit–The MongolZ, Dust2 round 3 at 20.89 s. T2 has a clear opening on CT4, but it narrows under continued movement. T2 trades CT4 after .42 s. T4 then kills CT1. T wins.
+- Monte–paiN, Dust2 round 18 at 34.30 s. All nine points stay open in the projection. CT4 has an 82% forecast to kill T1 but falls to T1 after .20 s. An opening can work both ways.
+- The MongolZ–Vitality, Dust2 round 16 at 70 s. T3 hits CT3 after .98 s and finishes the kill. Three other Ts already fell in the first .69 s. The model expected a balance of −1.35 for T despite 81% round odds. CT wins.
+
+For player review, hide all opposing tracks. Update the last friendly report using the public kill feed before discussing a response. Ask who could follow the first contact and whether another teammate needed support elsewhere. Nearby sound events alone cannot answer that question.
