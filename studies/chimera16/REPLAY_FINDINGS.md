@@ -6000,3 +6000,30 @@ Moving two horizons to the correct pose age alone scored .393136. The six-horizo
 * Across 3,540 distinct duel clocks, allied damage arrived before either duelist died in 406 cases, including lethal help under the tie rule. The victim still died within the second in 69. Modeling competing events in four time bins by helper scored .08566 against .08818 for pooled direct prediction [.00013, .00479 gain]. Reversing time scored .09261. The advantage over individual direct prediction (.08704) was uncertain. Win Brier was .16374 versus .16433 direct, also inconclusive.
 
 Run pectoliterays, pectolitenet and pectolitescore after Bustamite and Wollastonite. Then run pectolitekit, pectolitegun, pectoliteprice, pectoliteaudit, pectoliteorder and pectoliteclock. The separate cue, view and value scripts cover the three narrower tests. Keep all per-reading caches local. Validation and independent confirmation remain closed.
+
+## Serandite | How long does an exchange matter?
+
+Across 74,295 development misses, refit the ten-player Pectolite chain to six casualty windows. Keep all short rounds, including 4,609 that ended before two seconds. Score deaths only through round end. Convert the predicted casualty margin to win probability with a separate resource model fit at each horizon. Blend equally with Bustamite's direct focal forecast.
+
+| Window | Strict win Brier | Team refit | Map refit |
+|---|---:|---:|---:|
+| 250 ms | .144763 | .143485 | .144273 |
+| 500 ms | .144465 | .143209 | .143962 |
+| 1 s | .144215 | .142955 | .143675 |
+| 2 s | .144050 | .142803 | .143469 |
+| 4 s | .144054 | .142818 | .143472 |
+| 8 s | .144292 | .143156 | .143674 |
+
+The two-second blend gained .000165 over one second [.000019, .000318] and .001503 over direct focal [.000954, .002067]. At the first miss per round the one-to-two-second gain was uncertain [−.000117, .000554]. After recent kills it was .000198 [.000049, .000346]. Series intervals fix predictions and exclude selection uncertainty. Two and four seconds are close. Validation and confirmation remain closed.
+
+Direct Field on the same pair tensor scored .150184. Adding two-second casualty supervision scored .150575. The chain alone scored .144255 with separate resource pricing. Splitting its first casualty at 500 ms hurt margin loss (.51723 to .51848), though swapping early and late continuation heads hurt more (.52258). Timing matters inside that model. Keep the simpler chain.
+
+### When a second player can cover
+
+Adding other teammates' estimated simultaneous pressure on the same rival improved one-second two-sided death Brier .039905 to .039582 [.000110, .000539 gain]. Rotating targets scored .039823. At two seconds the gain over pair-only was .000320 [.000022, .000622], but the rotated comparison crossed zero. The two-second coordinated blend reached .143887 versus .143940 pair-only, an uncertain difference.
+
+For actual trades, multiply the two-sided death probability by the estimated share that are replies. This scored .061251 versus .065224 direct Field, improving in 56 of 61 series [.003293, .004633 gain]. A fixed training share scored .061260. Most of the improvement came from predicting the exchange. Trade labels here allow any weapon and require another teammate to kill the first victim's opposing killer strictly later within the original window. The separate duel study uses stricter gun and timing rules.
+
+On 6,936 post-kill misses, checking teammate pressure up through projected exposure improved incoming damage source or no-hit Brier .16695 to .16565. Among 1,584 projected threats, teammate-first damage exchange Brier fell .09367 to .06812. Rotating rival identities scored .09222. In a separate helper sample, fine 3D aim beat equally precise horizontal aim for firing within 250 ms by .00497 [.00317, .00686]. Across 3,540 duel clocks, predicting the first event before the terminal outcome improved help followed by victim survival and attacker death from .06556 to .06324. Naming the trader offered no clear further benefit.
+
+Run seranditenet, direct, cover, phase, long and actual after Pectolite. Score with score, price, team, time, joint, audit and reply. Cue, view and value are separate development studies. All scripts carry the serandite prefix and 16.py suffix.

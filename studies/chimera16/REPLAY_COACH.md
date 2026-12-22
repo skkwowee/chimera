@@ -3894,3 +3894,15 @@ A higher threshold changes the moment and sometimes the named player. At 50%, 32
 **Trade review.** B8–MIBR on Ancient, round 15, tick 116,920. T5 gained an estimated line eight ticks later and traded at +24. The team lost the round. At the 15% threshold this line forecast hit 111 of 346 calls across 1,245 eligible rounds, with 235 misses and 375 ms median lead. Separately, a 30% alert for help arriving before either duelist died hit 84 of 197 calls. In the other 113, the victim died first 53 times, the attacker died first 30 times and 30 remained unresolved.
 
 **Player review.** Rewind to your own view before the miss. Was your weapon still recovering when you crossed? What could you see or hear then? Could a teammate cover the crossing before your next shot? Check the replay before drawing conclusions. Demo events cannot establish what you noticed, and the model cannot tell whether waiting would have won the round.
+
+## Serandite | Did anyone trade the kill?
+
+At the first 30% alert per round for losses on both sides within two seconds, 314 of 636 calls were correct across 1,794 eligible rounds. There were 322 false alarms. The mean forecast was 35.9% against 49.4% observed. Only 183 calls included a teammate killing the first victim's killer. Median lead was 211 ms to the first casualty on correct calls and 984 ms to the reply on trades.
+
+**Spectator replay on Dust2**
+
+* The MongolZ–Vitality, round 16, tick 141,053. T4 killed CT1 four ticks later. CT4 killed T4 at +17. This was a trade.
+* Legacy–M80, round 1, tick 4,471. T4 killed CT1 at +26. T1 died at +90. T4 survived the window.
+* G2–Natus Vincere, round 4, tick 34,155. The forecast was 57%. Only T players died.
+
+The separate trade model at 20% hit 169 of 581 calls, with 412 false alarms. Use these forecasts to select replay clips. For player review, switch to your own view. After the first shot, how long did you have a clear angle? Was your crosshair at the right height when you stopped? Demo sound and sight estimates cannot establish what you perceived or whether another choice would have won.
