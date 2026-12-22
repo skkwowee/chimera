@@ -3644,3 +3644,20 @@ Open dueldesk_local/aegirine.html in BRAUNITE_CACHE. The spectator cards name a 
 - MOUZ against Spirit, Mirage R17 tick 158118. An 82% exposed call missed. CT2 took no gun damage and a different CT hit T5 after 938 ms.
 
 Only 159 successful Helper calls gave at least 250 ms of lead. Use these for offline review. From a player's recording check the weapon timer, when a teammate had an angle and whether the two could act together. Spectator probes cannot establish what players saw, heard or intended.
+
+## Augite · Compare the two outcomes before revealing the fight
+
+Open dueldesk_local/augite.html in BRAUNITE_CACHE. Focus selects the player whose possible gun death contributes the most variation to the forecast round odds. The comparison holds the replay at the same pause. Avoiding a gun death includes deaths by other means. Each list keeps its first qualifying call per round among 1,777 development rounds. Lists overlap.
+
+| List | Cut | Calls | Hits | Misses | Forecast | Observed | Median lead to kill |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Focus player dies to gunfire | 40% | 679 | 398 | 281 | 57.3% | 58.6% | 391 ms |
+| Named finisher survives reply | 40% | 701 | 376 | 325 | 54.7% | 53.6% | 266 ms |
+| Finisher falls by deadline | 3.5% | 306 | 18 | 288 | 4.7% | 5.9% | 258 ms |
+| Finisher falls after deadline | 4% | 391 | 13 | 378 | 5.2% | 3.3% | 328 ms |
+
+- Spirit against The MongolZ, Dust2 R21 tick 176702. CT win estimate 92% if T2 died to gunfire and 70% otherwise. CT4 killed T2 four ticks later. CT won.
+- PARIVISION against Vitality, Mirage R16 tick 140041. The model gave T2 an 88% chance of dying to gunfire. T2 lost 34 HP and avoided that death. CT still won.
+- NAVI against Vitality, Inferno R12 tick 116732. CT3 killed T1 after 125 ms but fell 1.203 seconds later, just beyond the original deadline. The 80% Safe call missed.
+
+Of the 398 correct Focus calls, 267 preceded the kill by at least 250 ms. The reply lists are useful for studying errors and have too many misses for confident narration. These conditional estimates use spectator information. In player review, inspect the weapon, visible angles and teammate timing available on the player's own recording. The estimates cannot tell us how the round would have ended after a different decision.

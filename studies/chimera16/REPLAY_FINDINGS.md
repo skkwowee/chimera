@@ -5540,3 +5540,35 @@ Appending explicit same-target readiness summaries worsened player error .748460
 - Retaining +40 gunfire and projected coverage at +48 improved same-opponent sight .06032 to .05811. The same idea hurt at +40. Deceleration alone did not explain the earlier peak.
 
 Strict excludes both teams, event and map. Intervals resample series with predictions fixed. Overlapping clocks and development selection limit inference. No confirmation data. Reuse the Riebeckite cache. Run aegirinecover16, race, order and scale sequentially on CUDA, then score, price, help, gain and deck under the same prefix. Cue, value and view run separately.
+
+## Augite · Connect a player's next fight to the round estimate
+
+**A replay can now show two estimates before the exchange.** For each live player, compute the chance the original killer's team wins conditional on the player dying to opposing gunfire by the original deadline and conditional on avoiding that event. Restrict the matched injury tables to that player's death and integrate the same 36 branch prices. The estimates describe associations in the forecast. A different play could change the entire exchange.
+
+### Can the model predict the connection?
+
+Rank players by the predicted variance between their two branches. The probability gap for the selected player averaged 17.15 percentage points. Score four outcomes crossing death and round result. The comparison uses identical death and win probabilities with independence imposed.
+
+| Development test | Independent | Linked | Gain with paired 95% interval |
+| --- | ---: | ---: | ---: |
+| Strict, 7,891 readings | .387892 | .384982 | .002910 [.001751, .004032] |
+| Strict, first in each of 1,777 rounds | .476737 | .477162 | −.000425 [−.003348, .002569] |
+| Team refit | .381941 | .378947 | .002993 [.001889, .004111] |
+| Map refit | .383188 | .380173 | .003014 [.001875, .004161] |
+
+The gain weakened on first readings. As an offline check, after observing which branch occurred, the round estimate scored .131432 versus .136031 before the exchange. That comparison requires future information. In the 1,095 selected deaths, mean conditional win probability was 69.0% against 69.2% observed. The two pre-exchange forecasts above retain identical marginal round odds by construction.
+
+### Training and reply timing
+
+- Followed one training trajectory through 480, 960, 1,440 and 1,920 steps. Averaged the second half of each prefix and reproduced the earlier 960-step output. Strict ten-player error .740545, .738984, .739380 and .740102. The longer run helped map-only error by .001154 but left strict round Brier almost unchanged at .136045 against .136040. Keep 960 as the reference.
+- Trained through an approximation that adds each player's injury-related change in round probability. Winner supervision at weight four scored .136077, realized injury value .136058 and heavy winner supervision .136318. All were scored with the original full team calculation. None surpassed the reference under strict withholding.
+- In 2,366 gun deaths across overlapping pauses, the finisher also died within 96 ticks on 280 occasions. In 168, that death came after the original deadline. Split the terminal logits into survival, early death and later death. Extend the team law from 36 to 81 outcomes by recording a later fall on each side. The flags assume conditional independence across victims even when they share a finisher. Collapsing them reproduces the original law.
+- The learned split improved early fall error .013810 to .013749 versus allocating a fixed fraction of predicted falls. Late error tied at .020797. Repricing with the extra flags scored .136036 against .136031 using the original prices on the same forecasts. The original prices remain preferable for replay.
+
+### Other evidence
+
+- For 8,796 injuries, projecting movement at impact improved Brier for teammate retaliation 0.5 to 2 seconds later from .101282 to .099425, gain .001856 [.000900, .002860]. Wrong attacker .101493. The victim could die before help arrived.
+- In the outside-shooter study, given that damage occurred, recipient Brier improved .11455 to .06576 versus aim alone across 119 events. Before damage the gain over normalized group roles was inconclusive. Forty-nine of 72 missed calls involved a shot without damage.
+- For 1,112 responders, retaining gunfire direction from ticks 9–16 improved sight error at +48 from .060322 to .059453. About half the gain came from unchanged inputs in silent cases after refitting. The expiry-only test was inconclusive. Test frozen weights next.
+
+Development only. Strict withholds teams, event and map. Fixed-prediction intervals resample 61 series. Repeated readings and selection limit inference. With the Aegirine cache, run augitescale16, reply and utility sequentially on CUDA. Run score, price, link, grad, swing and deck under the same prefix. Cue, view and value are separate CPU studies.
