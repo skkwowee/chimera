@@ -3338,3 +3338,12 @@ The pickup list covered 232/903 rounds. A different teammate retrieved it 24 tim
 - MOUZ–Falcons Mirage R9 tick 75501. CT5 killed carrier T2 after 100 ticks. T1 traded 95 ticks later, recovered C4 at +473 ticks and the team planted at +765. The separate contest model named the right CT on 576/823 calls at 50%. Only 127 hits gave both players a second before firing or exchanging gun damage.
 
 **Friendly review.** On quiet pauses the 40% site warning hit 235/394 times with median lead 5.42 s. Only 168 included a second before any CT gunfire, incoming gun damage or death. Recalibration within training improved Brier for that stricter event by .01356 [.00510, .02151]. Check your own movement, who could cover retrieval and which calls were actually shared. Keep unseen positions in spectator review. These observations cannot show that a rotation would have won.
+
+## Cobaltite · Who meets the carrier group?
+
+Review `outputs/chimera16/dueldesk_local/cobaltite.html` in spectator mode. At 45%, 787/1,074 first calls were right, with 287 misses and .48 s median lead. The model forecast 69.5% and observed 73.3%. Only 154 hits left both participants clear of gunfire and gun damage for a second.
+
+- Aurora–MongolZ Inferno R17 tick 169720. CT2 hit T2 at +1.58 s and killed T2 at +1.69 s. T planted. CT won.
+- MOUZ–Vitality Dust2 R4 tick 29152. The model gave CT4 a 51.3% chance of a contest after a quiet second. No qualifying exchange occurred. T planted and won.
+
+**Friendly review.** At 45%, CT-only calls covered 365/1,777 rounds. Of 214 hits, only 18 offered a full quiet second. A separate quiet-contact watch hit 106/206 with 3.95 s median lead. Review who could turn toward a teammate, cover a withdrawal or return damage. Verify communications before interpreting a possible step. These recordings cannot establish perception or prove that rotating would improve survival.

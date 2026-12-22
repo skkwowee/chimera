@@ -4991,3 +4991,25 @@ The sequence gained .025531 [.007616, .043492] against the approach logit, .0325
 **Round value.** Route checkpoint pressure worsened round-weighted Brier .110174 to .110327 on the loose rounds. A follow-up reducing plant odds to zero when both route budgets expired scored .110110, gain .000064 [.000008, .000150]. This reused the sample that suggested the rule. At 225 units/s none of 76 flagged reads in 59 rounds ended in a plant. At 220 a winning plant slipped through. Treat this as a sensitivity finding. The release marker, radar footprint and travel speed are approximate.
 
 Run titaniteroster, bank, fire, ear, base, calls and deck with the titanite prefix and 16.py suffix after Zunyite. Cue, view and value are independent studies. Both reserves remain closed.
+
+## Cobaltite · Can defenders anticipate the carrier group's next fight?
+
+**Estimated steps helped identify the defender.** On first preplant reads from 1,777 development rounds the CT model's six-state Brier improved from .533590 to .516698 when adding estimated steps to gunfire, screen estimates and shared friendly telemetry. The paired series gain was .016892 [.009514, .024424]. Team and map refits gained .020322 and .017308. Cycling step reports among living listeners cost .007234, using earlier sounds .010215 and muting both sound families .026138. Removing possible sight cost .002589. This is evidence for localizing encounters with demo cues. CT round Brier barely changed, .204503 to .204522.
+
+Sample inventory at the gun death, 16 ticks later and at the 32-tick pause. Carrier flags changed on 170/7,997 reads. Freeze the carrier and Ts within 800 units at the pause. Name the CT in the first unique directed gun HP exchange involving that group within five seconds before plant. Keep ties and loose clocks as no name. No carrier information enters the friendly model. A total of 2,832 exchanges qualified.
+
+**Spectator sequence.** On the first supported carrier read of 1,570 rounds, predict the CT and the specified outcome jointly. Lower scores are better. The last column fixes direct event probability to the sequence's estimate, isolating player choice.
+
+| Task | Direct | Sequence | Direct at equal event odds |
+| --- | ---: | ---: | ---: |
+| Contest | .418818 | .415017 | .420156 |
+| Contest after ≥1 s | .421251 | .398442 | .399083 |
+| CT hits first | .426376 | .403352 | .406595 |
+| CT survives five seconds | .403293 | .391236 | .394300 |
+| CT team wins | .407471 | .400641 | .405903 |
+
+The primary contest gain .003801 [−.001556, .008955] was uncertain. Ignoring smoke cost .007723. Sequence gains on delayed exchanges mostly came from event probability. Survival and first-hit direction retained gains at matched odds. Trade scores were almost identical. The standalone round forecast worsened from .213981 to .225931. Transferring only the change in 16 contest, kill and trade probabilities to the stronger existing model gave .129930 vs .129994 per round [−.000055, .000188 gain].
+
+**Other clocks.** Convoy improved plant Brier .17996 to .17769 across 1,674 rounds, with little clear win benefit. On 6,555 wound clocks a hindsight diagnostic gained .00288 in round Brier by revealing who hit first after revealing the pair, then .00802 more from revealing survival. Actual future survival is unavailable at inference. Prioritize forecasting it. In 11,430 quiet pauses, support movement was more common toward potential step activity, but a similar difference predated the cue. New reaction prediction was inconclusive.
+
+Run cobaltiteroster, bank, fire, ear, price, calls and deck with the cobaltite prefix and 16.py suffix. Cue, value and view run separately. All intervals hold fits fixed across overlapping development comparisons. Both reserves stayed closed.
