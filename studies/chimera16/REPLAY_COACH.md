@@ -4687,3 +4687,16 @@ Spectator replay only. Pause half a second after a qualifying opening gun kill. 
 - Nuke round 9 tick 70738, slot 8. A .659 flag misses despite survival. Initial distances differ by only about 89 units. Check the camera for a short reposition before inferring commitment.
 
 For coaching, replay only the selected player's camera and available team information. Ask which angle they must give up to move, who can cover it, and which cue would make them turn back. The forecast combines both teams' state. Keep hidden opponents and model-derived movement calls out of player-facing advice.
+
+## Onyx — a replay question about backup
+
+Pause half a second after the opening kill and mark the sampled point in front of a player. Ask who else could watch it if that player turns away. Advance 1.5 seconds and check each camera. For spectator commentary use the observed replacement only after checking the replay.
+
+In strict development, requiring the top candidate to hold at least 70% of summed candidate scores and a joint forecast of .10 gives 880 calls across 1,549 rounds. Of 196 observed transfers on those points, the predicted name matches 186. The other 684 calls have no transfer at all. Overall precision is 21.1% versus 19.9% predicted. Candidate share is a ranking aid, not the probability of a transfer.
+
+With no initial support the same filter gives 215 calls, 33 hits, three wrong names and 179 missing events. Two examples use zero-based slots.
+
+- Nuke round 10 tick 80667. Slot 0 covers slot 4's point at the later snapshot. Joint forecast .174 despite an 86% candidate share.
+- Nuke round 12 tick 94173. Same slot pairing, .101 joint forecast and 74% share. No replacement occurs.
+
+For player coaching stay with the player's view and known teammate information. Ask what would confirm that someone else has the angle before turning. A teammate facing the right direction in spectator footage does not prove they called it or saw a threat.
