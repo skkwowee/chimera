@@ -5333,3 +5333,16 @@ For the narrower original-shooter question, the same adjustment gave 131 timely 
 At 700 retrospective calls, allowing a first crossing after either 250 or 500 ms gave 227 timely names against 245 from waiting for the later update. Both rules counted deaths from tick +48. The earlier option gave 175 hits with at least half a second to spare versus 152. If every call requires half a second, the two-clock approach found 192 hits versus 151 from waiting. A useful replay can start earlier even when a later prediction is more accurate.
 
 Use this to choose clips. For a player-facing review, ask which angle was visible and whether a teammate could cover the peek. Do not present hidden positions, inferred hearing or spectator risk as knowledge the player had.
+
+## Euclase Umber — when a prediction is worth interrupting a replay
+
+Spectator use only. Give each round one alert. At 250 ms after the kill require 500 ms of lead. At the 500 ms update require 250 ms. Both target a first opposing gun death in ticks +48 through +128.
+
+At the first 25% crossing, taking either clock produced 273 timely names in 994 rounds. Subtracting the estimated value of the next available call from the early score gave 279 in 920 rounds. Of those calls, 181 named the right player too late and 460 missed. Mean underlying probability 33.3%, observed timely rate 30.3%, coverage 51.7%, median timely lead 641 ms. The decision score after the subtraction is not a probability. Simply waiting for the second clock found 281 in 894 rounds with 594 ms median lead.
+
+**Commentary about advantage.** At 500 ms, look for the first change of at least five percentage points from the survival-adjusted forecast using the full motion update and half health adjustment. This selected 248 of 1,779 strict development rounds. The new favorite won 163 times, below the 69.5% mean confidence. The revision reduced squared error in 155 cases. In just 30 rounds it switched the favorite, and the new favorite won 16. Treat those switches as questions to investigate.
+
+- Round 6167, tick 141466. No living player lost health over the update window. The estimated T chance fell from 58% to 48%, and CT won. Review the sight lines and covering angles before claiming what changed.
+- Round 2929, tick 158129. Slots 1 and 6 lost health. The estimate moved from 46% to 56% for T, but CT won. A swing in risk is no guarantee of conversion.
+
+For a player review, replay their own angle and ask when a teammate could have helped. Keep the spectator model's hidden opponent information out of advice.
