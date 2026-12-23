@@ -4532,3 +4532,11 @@ Pause before showing the spectator overlay. Ask “Which angle did you last clea
 For review only, take the first own-history prediction of at least 35% per eligible round. Strict development caught a gun damage exchange on 241 of 540 calls across 824 eligible rounds, with 299 false alarms. The mean forecast was 44.7% against 44.6% observed. Median hit lead was 58 ticks (0.91 s), with 171 hits at least half a second early. Team and map refits hit 256/552 and 255/563. Raising the threshold to 55% left 51/86. Sparse sampling and spectator selection rule out live recommendations.
 
 Spectator review examples on Vitality–MOUZ Nuke map 1, using demo slots. Round 2 tick 5608, slot 8 vs 4 scored 41.5% after a sample four ticks earlier and exchanged damage 85 ticks later. Round 5 tick 32293, slot 1 vs 9 scored 41.3% after 121 ticks and exchanged damage 48 ticks later. Contrast round 3 tick 16463, slot 3 vs 9 at 49.5% after 68 ticks with no exchange by cutoff.
+
+### Glance · how much warning did the replay actually give?
+
+At the first 55% route-and-facing call per round, 686 of 899 calls hit (213 false alarms, 1,140 eligible rounds). Mean forecast 77.7%, observed 76.3%. Median hit lead was just 17 ticks and only 192 hits gave at least 32 ticks. This broader sample includes open fights. Do not compare its precision directly with Bearing's screened subset.
+
+For a pause point, instead predict first pair damage 32 ticks or more after the feed through four seconds or earlier plant/end. A faster exchange counts as a miss. At 30%, strict development produced 153 hits from 493 calls (35.0% expected, 31.0% observed), 107 too fast and 233 without contact. Median hit lead was 73 ticks. Use these to select review clips, never as live warnings.
+
+Spectator examples on Vitality–MOUZ Nuke map 1. Round 5 tick 32228, slots 1 and 9 scored 33.3% after an estimated personal sighting 56 ticks earlier. Contact followed 113 ticks later. Round 1 tick 3082, the same slots scored 40.7% but exchanged damage just 16 ticks later. Pause the first clip and ask which line the player had personally cleared and what cover they could reach. Keep the unseen rival, predicted direction and spectator cue stream off the player's display.
