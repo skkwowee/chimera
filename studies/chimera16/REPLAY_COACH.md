@@ -4897,3 +4897,13 @@ For spectator review, cue the first actor with at least 8% forecast probability 
 A 20% forecast produced a kill after 11 ticks and a reply 30 ticks later. Another at 19% produced a kill after 21 ticks but the reply came 155 ticks later, outside the window. Use replay timing to explain the difference. This forecast cannot identify the responder.
 
 For player review, ask “When your teammate committed, could you both fire from your angles? What would have let you follow sooner?” Check the player's own view, weapon state and confirmed callouts. Avoid revealing hidden rivals or promising a win from a double peek.
+
+### Who can answer the kill?
+
+For spectator review, freeze on the first sampled pose at or after the kill. Check which surviving opponents are close and already aimed toward the killer. In 75 observed replies where the mesh and camera model gave nobody sight at that instant, distance plus aim picked the eventual responder in 57, versus 46 for distance alone. This comparison selects known replies. It says nothing on its own about whether anyone will answer.
+
+For a more selective spectator cue, start after the kill. At 35% estimated reply risk the motion model flagged 77 of 552 eligible cases (14%). It averaged 53.9% and 44 replies occurred (57.1%), with 33 false alarms. It ranked the correct responder first on 33 hits. Median lead from sampled pose to reply was 719 ms on hits and 28 had over half a second.
+
+A pre-kill replay filter for a kill followed by exposure used a 4% threshold on the joint forecast. It flagged 328 of 1,548 openings, averaged 9.4% and identified 42 cases (12.8%). In 109 misses the kill occurred without sampled exposure, in 177 there was no qualifying kill. On hits the median lead to the kill was 375 ms and only 12 had more than half a second. A 23% flag preceded an exposed kill by four ticks without a qualifying return. A 4.1% flag preceded a kill by 21 ticks with no sampled exposure, yet the reply came 28 ticks later.
+
+For player review, use the player's own recording and confirmed calls. Ask “After the kill, which angle could you break contact with, and who was ready to cover your exit?” Keep hidden opponents and estimated aim in the spectator analysis.
