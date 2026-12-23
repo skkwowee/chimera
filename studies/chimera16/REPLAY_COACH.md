@@ -4187,3 +4187,11 @@ Postplant, first 35% calls after a step hit 91/211 in 640 eligible rounds, 120 m
 For injured-side wins, first 70% calls with all-player pressure hit 1,210/1,432 in 1,798 rounds. There were 222 misses, .839 forecast vs .845 observed and 29.04 seconds median remaining on hits. The report baseline had 1,195 hits and 232 misses on a different set of 1,427 alerts.
 
 **Player review.** Pause before a sound you can identify in your own recording. Mark the angle you were holding and the teammate covering your next move. Replay slowly and check whether you left the angle, then where you aimed. The first decision is easier to predict than the second. Keep hidden positions out of this review.
+
+### Reading the first exchange
+
+Spectator replay only. On a nonfatal report, the first ≥70% call that the victim dies and shooter survives within two seconds hits 308/392 times across 1,784 eligible rounds (84 misses, 74.4% forecast, 78.6% observed). Other players may die too. After HP-exhausting damage, the first ≥25% teammate trade call hits 144/315 across 1,578 rounds (171 misses, 44.3% forecast, 45.7% observed, median successful lead .539 s). On Dust2 FURIA–MongolZ R5 tick 53801 CT5 kills T5 and T4 trades 16 ticks later (.938). On Nuke MOUZ–FaZe R2 tick 15123 T5 kills CT3 with no trade despite .810.
+
+Among initially steady, quiet teammates still active at +32 ticks, compare turning toward the shooter before firing against holding without turning or shooting. Matching range within 300 units, yaw gap within 30° and recent travel within 24 units leaves 216 rounds. Subsequent firearm damage to the shooter at +33…128 ticks occurs 5.79% versus .81% (+4.98 points [2.02, 7.81]). Death is 3.01% in each group with substantial uncertainty. Survivor selection and unmeasured cues prevent causal advice.
+
+A 35% turn alert gets 132/327 right and only 15 of those 132 subsequently hit the shooter. On Mirage Spirit–Vitality R5 tick 32489 T3 turns at +8 and fires at +69, hitting CT1. On Inferno FURIA–Vitality R19 tick 162869 CT3 turns at +16 without firing. Demo geometry cannot establish perception. For player review ask “When your teammate took damage, what could you actually see or hear, and which angle would you leave uncovered by turning?”

@@ -26,7 +26,10 @@ def exchange(z):
     source = z["i"][:, None]
     hit = first(source, z["j"][:, None])
     back = first(np.arange(10), source)
-    trade = (hit < back) & (back <= 128)
+    # Exclude delayed retaliation by the victim and posthumous
+    # projectiles from teammates already dead before the cue.
+    ally = z["live"] & (np.arange(10) != z["j"][:, None]) & (np.arange(10) // 5 == z["j"][:, None] // 5)
+    trade = (hit < back) & (back <= 128) & ally
     return trade, hit[:, 0] <= 128
 
 
