@@ -4721,3 +4721,13 @@ At .30 or higher on strict development, 139 of 1,549 rounds get a bookmark (9.0%
 - Nuke round 7 tick 53458. Slot 4 against slot 5 scores .405. That particular gun kill never arrives in the forecast window. Losing a sampled angle alone cannot tell us which shooter will capitalize.
 
 For a player-facing review, freeze the camera before the movement. Ask which angle opens first and whether a teammate could trade from their last known position. Do not reveal the target, opponent timing or projected sightline from spectator data.
+
+### Lapis · When a visible opportunity doesn't convert
+
+Spectator review only. Take one projected pair per opening without estimated attacker sight at +32. At a .30 threshold for a kill by +160 without an opposing gun kill of the attacker in the following two seconds, 82 of 1,549 strict openings triggered (5.3%). Mean predicted probability was 40.6%, 37 landed, 45 missed. Median lead to the kill on hits was 406 ms. Team and map refits landed 33 of 81 and 33 of 75. These are replay bookmarks. The time budget and false alarms rule out a live warning.
+
+In development opening index 298, the forecast was 38%. Six consecutive samples from +40 to +80 had an estimated sight line. Damage followed at +84 without a kill by +160. In opening 20 the forecast was 52% and the kill arrived at +38, just 94 ms after the read, with no intervening sample. Avoid narrating either as proof of awareness or reflex speed.
+
+For a player reviewing their own POV, ask “Pause on your first clear frame. Where was your crosshair, and could a teammate follow your swing?” Leave hidden positions and model probabilities out of that conversation.
+
+A separate offline budget test ranked the top 100 openings from the second seed without cue history. In strict folds motion projection gave 37 correct calls versus 34 static. Only 11 versus 7 gave at least half a second of lead. The half-second count was 16 versus 7 on team refits and 14 versus 6 on maps. The strict interval includes zero. Intervals condition on the selected list, with no reranking inside resamples. A fixed review budget depends on the entire replay collection.

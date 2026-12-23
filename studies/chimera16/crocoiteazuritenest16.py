@@ -24,7 +24,7 @@ def predict(state, y, tr, te, ix):
     return out
 
 
-def main():
+def main(seed=71, folds=4, output=FILE):
     torch.use_deterministic_algorithms(True)
     z = sample()
     d = development()[0]
@@ -37,14 +37,14 @@ def main():
         np.testing.assert_array_equal(y[ix], b["y"][:, 4])
         frame = d.iloc[z["r"][s]]
         series = frame.groupby("series").ngroup().to_numpy()
-        tags = np.random.default_rng(71).permutation(series.max() + 1)[series] % 4
+        tags = np.random.default_rng(seed).permutation(series.max() + 1)[series] % folds
         out = dict(s=s[ix], tags=tags[ix])
         for split, (tr, te) in g.clocks(d, dict(r=np.array([], int)), z["r"]):
             train, test = tr[:, s], te[:, s]
             assert not (train & test).any()
             held = predict(x, y, train, test, ix).sum(0)
             inner = np.zeros_like(train[:, ix], dtype="f")
-            for k in range(4):
+            for k in range(folds):
                 keep = tags != k
                 inner += predict(x, y, train & keep, train & ~keep, ix)
             np.testing.assert_array_equal(inner > 0, train[:, ix])
@@ -52,7 +52,7 @@ def main():
             out[split + "_direct"] = held
             out[split + "_inner"] = inner
             print(split, inner.shape, flush=True)
-    np.savez(FILE, **out)
+    np.savez(output, **out)
 
 
 if __name__ == "__main__":

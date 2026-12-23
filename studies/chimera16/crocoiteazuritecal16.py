@@ -41,19 +41,19 @@ def models(x, y, w):
         yield name, calibrate(x, y, w, p, reg)
 
 
-def main():
+def main(seed=71, folds=4, output=FILE, nested=NEST):
     z = sample()
     d = development()[0]
-    with np.load(NEST) as a, np.load(ROUTE) as f, np.load(STREAM) as b:
+    with np.load(nested) as a, np.load(ROUTE) as f, np.load(STREAM) as b:
         s = f["s"]
         for obj in (a, b):
             np.testing.assert_array_equal(s, obj["s"])
         ids, inv, prev, net, basis = rounds(dict(r=z["r"][s]), d)
         tags = (
-            np.random.default_rng(71).permutation(d.iloc[ids].series.nunique())[
+            np.random.default_rng(seed).permutation(d.iloc[ids].series.nunique())[
                 d.iloc[ids].groupby("series").ngroup().to_numpy()
             ]
-            % 4
+            % folds
         )
         np.testing.assert_array_equal(tags[inv], a["tags"])
         live = f["live"]
@@ -77,7 +77,7 @@ def main():
             np.testing.assert_array_equal(inner > 0, train[:, inv])
             np.testing.assert_array_equal(test[:, inv], te[:, s])
             for j, mask in enumerate(train):
-                held = np.arange(4)[:, None] == tags
+                held = np.arange(folds)[:, None] == tags
                 inside = mask & ~held
                 assert not np.any(inside & test[j])
                 hp = residuals(ids, net, basis, inside, held)
@@ -89,7 +89,7 @@ def main():
                     for kind, values in outer.items():
                         out.setdefault(key + kind + name, np.zeros(len(s)))[target] = expit(values[target] @ beta)
             print(split, out[key + "coef_fit"].mean(0), flush=True)
-    np.savez(FILE, **out)
+    np.savez(output, **out)
 
 
 if __name__ == "__main__":
