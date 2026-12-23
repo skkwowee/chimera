@@ -4710,3 +4710,14 @@ Spectator replay. Pause 32 ticks after the opening kill. Mark the modeled point 
 - Nuke round 6 tick 44421, slot 2. Forecast .742. The original observer loses the ray but a teammate covers the point. This is a useful false alarm to review from both cameras.
 
 Predicting a specific replacement remains harder. At .30 joint probability, the best named pair per opening gives 94 hits in 255 calls, mean forecast 41.7% and observed 36.9%. In 222 calls someone already had backup coverage. Do not announce an intentional rotation. For player review use only their own information and ask which angle they can still see after moving, and what confirmation they have from a teammate.
+
+## Azurite — review a possible peek before calling it
+
+Spectator only. Pause 32 ticks after the opening kill. Among opposing pairs where the potential shooter lacks an estimated screen view of the target, choose the highest predicted chance of a gun kill against that specific player within two seconds. A miss includes cases where a different pair fights. A shot can land before the next sampled visibility check.
+
+At .30 or higher on strict development, 139 of 1,549 rounds get a bookmark (9.0%). Mean forecast 43.1%, observed 58 hits (41.7%) and 81 false alarms. Ten successful shooters are killed by the other team within two seconds of the predicted kill. Median lead on hits is 0.39 seconds. That is useful for replay scrubbing. It leaves little time for live instruction.
+
+- Nuke round 2 tick 14774. Slot 4 against slot 8 scores .353. The kill arrives 26 ticks later without a rapid return kill. By the half-second sight checkpoint the fight is already over.
+- Nuke round 7 tick 53458. Slot 4 against slot 5 scores .405. That particular gun kill never arrives in the forecast window. Losing a sampled angle alone cannot tell us which shooter will capitalize.
+
+For a player-facing review, freeze the camera before the movement. Ask which angle opens first and whether a teammate could trade from their last known position. Do not reveal the target, opponent timing or projected sightline from spectator data.

@@ -7441,3 +7441,24 @@ At +32 ticks from the opening gun kill, use Onyx's 10,780 forward points. Estima
 - Given an actual replacement, the directed pair model names a covering teammate 92.6% of the time versus 87.7% using aim, line and distance. This conditional result includes backup already present. Projecting only the teammate or only the original observer gives pair Brier .014016 or .013979 versus .013603 projecting both. The timing model's own win head worsens .221891 to .223757 with projections. Keep these findings separate from the online winner correction.
 
 Reproduce after Onyx with crocoiteagate ray, net, pair, form and stream, then score, audit, review, value, checkpoint, cal and temp. Five local banks and seven aggregate tables matched on repeat. Exploratory development only. Validation and independent confirmation remain closed.
+
+## Azurite — nested calibration and opening duels
+
+**Strict ten-bin calibration error drops from .020057 to .008237** relative to Agate's smaller online correction. Brier moves from .124078 to .123915 and log loss from .383735 to .382414. These incremental changes are uncertain across series. Treat this as a candidate for continued development.
+
+### Calibration without reusing the test fold
+
+- On 7,820 half-second updates across 1,779 rounds, nest four series groups inside each permitted training set. Refit direct winner models and equipment-adjusted gun damage baselines without the inner series. Fit round-weighted regularized logistic calibration only on those inner predictions. Never train on the global held prediction table. Histories require completed earlier rounds of the same demo.
+- Transfer the intercept, log-odds slope, survivor form and T-side error coefficients to the held combat forecast. This approximates calibration for the combat model using a cheaper direct forecast inside training. Mean strict coefficients are .088, 1.085, .423 and 1.433. Calibrating active branches before integrating the combat probabilities gives .124099. The 492 observed terminal branches all agree with the winner label. Only training examples select the realized path for fitting. The held forecast integrates every legal path.
+- Held-team ten-bin error falls from .020649 to .007597, held-map from .015888 to .011298. Five and twenty bins show the same direction. Paired strict series bootstrap interval for the ten-bin difference is [−.015469, +.003177]. Strict accuracy moves from 81.58% to 81.62%. A slope and intercept update alone reaches .123844 Brier. The higher fixed history weights remain competitive on strict Brier (.123333).
+- Relative to the original model without online history, strict Brier improves .125624 to .123915, paired gain [.000239, .003308]. The analogous held-team interval crosses zero. The calibrated direct model scores .126208. It lacks the half-second combat updates, so this comparison cannot isolate architecture.
+
+### When the shooter lacks a current view
+
+Use all 61,960 opposing directions from 1,549 eligible opening deaths. Predict at +32 ticks. The model receives positions, aim history, projected eye rays, ally lines toward the attacker, and demo proxies for gunfire, footsteps, damage and flash. Test sight at +64 using recast head and torso lines, smoke estimates, camera angle and flash state. Score damage from +64 through +160, gun kills after +32 through +160 and opposing gun returns on the shooter within two seconds. The endpoints overlap. A sight sample can occur after a kill.
+
+- Strict pair Brier for estimated sight improves .006758 to .006417 with projected rays. Damage improves .015247 to .015084 and kills .010030 to .009851. Trade Brier stays near .002173. Dropping extra event cues does not reliably hurt these predictions. Current geometry and player state remain available in that control.
+- Selecting one directed pair per round without a current estimated view, correct gun kill calls increase from 11.36% to 13.04%. Restricting to pairs with no open ray in either direction at five sampled clocks from the kill through +32 gives 9.56% to 10.78%, paired gain .47 to 2.07 percentage points. The latter gain is uncertain on team and map refits.
+- Of 1,071 positive damage pairs, 816 lack estimated sight at the single +64 checkpoint. Summing forecasts over sight states gives .015107 versus .015131 direct in the same network. The gain is uncertain. Adding projected changes in net gun kills to opening winner log odds worsens strict Brier from .184612 to .185037. Keep the existing winner model separate from this replay diagnostic.
+
+Reproduce after Agate with crocoiteazurite nest, cal, branch, integrate, ray, duel and chain, then score, compare, reliability, audit, value, review, shift and blind. Seven local banks and eight reports matched on repeat. Development only. Validation and independent confirmation remain closed.
