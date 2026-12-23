@@ -4414,3 +4414,17 @@ Review these zero-based slots at the +32 decision clock.
 - Vitality–MOUZ Nuke R3 tick 16075. Slot 2 is forecast at 38% to follow slot 4. Neither checkpoint shows the predicted line.
 
 After observing a handoff, the separate 60% clean damage alert gets just 21 of 37 right in 197 eligible rounds despite a mean forecast of 73.5%. Keep this out of live advice. For a POV review ask “Where did you expect your crosshair to meet the angle? What did your teammate call before you stepped out?” Use only the player's own view and known communications.
+
+### Crocoite Preaim — first hit from a screened angle
+
+Spectator replay search only. At +32, look for a teammate of the original duelist on a side with no current line to the opponent. The question is whether that teammate will deal firearm damage to that opponent before taking any from them during the next 96 ticks or until preplant closure. A qualifying hit need not have a sampled opening.
+
+The reduced two-stage model at the first 40% crossing in each round gives 93 calls in 1,199 eligible rounds. It gets 54 right (58.1% against a mean 51.3% forecast). Nine lose the exchange and 30 have no strictly ordered damage. Median lead on hits is 31.5 ticks. Team and map refits get 53/90 and 55/97. These are exploratory thresholds with limited coverage.
+
+The separate frozen-crosshair forecast gives 46 hits in 77 calls at the same cutoff, 52.2% mean forecast and 32 ticks median lead. Nine lose and 22 have no pair damage. Review these examples from that model using zero-based slots and the +32 decision tick.
+
+- Vitality–Falcons Mirage R2 tick 30647. Slot 7 following slot 8 gets a 68% estimate against slot 0. A line appears 16 ticks later and damage lands at +36 relative to the call.
+- Spirit–MOUZ Dust2 R1 tick 12025. Slot 7 gets a 48% estimate against slot 4. Neither checkpoint shows an opening. Slot 4 hits slot 7 after 40 ticks.
+- Vitality–MOUZ Dust2 R14 tick 126291. Slot 3 gets a 46% estimate against slot 7. Neither player damages the other during the window.
+
+For player review, use only their own POV and available comms. Ask “What were you expecting to see as you cleared that corner? Did you have to correct your aim before firing?” Keep opponent position, unseen movement and model probabilities in spectator analysis.
