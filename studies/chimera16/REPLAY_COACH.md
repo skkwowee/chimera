@@ -5424,3 +5424,18 @@ For review of the setup, score death after half a second through three seconds b
 **Spectator replay.** In development round 118 at tick 64103, slot 0 scores 41.8% and dies 139 ticks later (2.17 seconds). Compare round 21 tick 16416, where slot 3 scores 45.5% and the next gun death for that player is 633 ticks away. A high score alone cannot identify a mistake.
 
 **Player review.** Rewind to the player's own view before the bookmark. Ask “What changed after your last cue? If you swing now, can a teammate follow in time? What would you need to hear on comms to delay?” Check what was actually visible or communicated before offering advice. Keep hidden opponents, spectator risk estimates and inferred audibility out of the player's prompt.
+
+## Euclase Foam — bookmark the setup or the follow-up?
+
+Take the earliest qualifying bookmark per development round at the three-second read, including tied kills. These are spectator filters. The model uses information that individual players may lack.
+
+| Bookmark | Coverage of 1,764 rounds | Hits | False alarms | Predicted | Observed | Median lead on hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First gun kill after 0.5 s through 3 s, cutoff 40% | 269 (15.2%) | 122 | 147 | 46.3% | 45.4% | 1.19 s |
+| Two gun kills within 3 s, cutoff 20% | 364 (20.6%) | 130 | 234 | 33.9% | 35.7% | 1.48 s to second |
+
+Only 46 of the 130 two-kill hits leave more than half a second before the first kill. For timing review use the setup filter. For reaction review start the clip earlier and pause immediately after the first kill. Two kills can be on the same side.
+
+**Spectator examples.** In local round 118 at tick 64103 the setup forecast is 41.2%. The first kill comes 139 ticks later. In round 239 at tick 136328 the setup forecast is 41.4% but the first kill comes just 17 ticks later. A second follows at +62 ticks. The two-kill forecast was 26.1%. Compare round 35 at tick 21202 where that forecast reached 47.1% and only one gun kill followed.
+
+**Player review.** Watch the first player's POV and then the teammate's. Ask each player what cue they had and when they could safely act. Compare the time taken to reach the angle with the actual gap between shots or kills. Avoid naming unseen opponents or assuming a recorded footstep was audible. A short gap alone cannot establish that a trade was available.
