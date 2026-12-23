@@ -7266,3 +7266,29 @@ Redistributing single-loss identity using the predicted first victim in the no-s
 **Round win.** Regress win on feed state and observed loss counts in training folds only, then integrate over predicted masks with terminal outcomes fixed. Weighting losses by health, equipment and killer status before fusion did not improve the refreshed fit (.128642 versus .128511). Using feed prices, fusion improved .128093 to .126773 (gain .000305 to .002402), still behind Riposte .126562 by .000210 (−.000247 to .000668). Likewise .124810 versus .124698 on teams and .126058 versus .125951 on maps. Keep Riposte for round win. Learn a conditional correction for extra deaths and non-gun losses next.
 
 Reproduce with crocoitegarnet*16.py in order relay/audit, joint/value, price/bench, focus/compare, isolate/effect, fuse, assign helpers with review/ablate. Five local prediction banks reproduced by hash and eight small aggregate tables by byte comparison.
+
+### Opal | Project the next sightline for every opponent pair
+
+**The clearest gain is predicting the next duel before a sightline opens.** On 1,094 of 7,820 development boards, at least one directed opponent pair lacked a clear ray but gained one under forward projection. In 498 cases such a pair produced the next directed gun kill. On this selected subset the next-edge Brier fell from .777373 to .725586 (paired series gain .038016 to .065197). Predicting whether any of those pairs supplied the first kill improved from .243571 to .191070. This tests the next event, without requiring that the projected ray actually cleared in the demo.
+
+The clock and roster gate match Garnet. Use the most recent eight ticks of horizontal displacement at +32, capped at 32 game units. Extrapolate by 8, 16 and 32 ticks. Require unobstructed paths between observed and projected eyes and a projected sightline with smoke frozen. Recasting every directed live matchup on eight maps exactly reproduced existing forward and reversed rays involving the feed killer. Static geometry omits movement constraints, changing smoke, player intent and actual perception. The model retains weapon, movement, recent shot, step, damage, flash and support features. Every projection here requires spectator state.
+
+| Strict development Brier | Next killer and victim | Ordered path | Round win |
+| --- | ---: | ---: | ---: |
+| Riposte | .523646 | .526377 | .126562 |
+| Body alignment with zero projection channels | .521728 | .524840 | .126587 |
+| Reverse both movements | .521690 | .525223 | .126632 |
+| Advance shooter only | .517799 | .523123 | .126598 |
+| Advance target only | .517243 | .523127 | .126586 |
+| Advance both | .513616 | .520767 | .126464 |
+| Both plus separate movement channels | .512558 | .520108 | .126395 |
+
+Body alignment uses range-dependent crosshair miss distance to approximate head and torso points. Adding recent speed, lateral drift and held-angle comparisons in a separate model scored .522479 on the next edge versus .521176 for alignment alone. Using another living teammate's gaze gave .524125 for the expanded features. These tests cannot establish reaction or aim quality.
+
+**Transfer to player outcomes.** With both joint and separate movement channels the next-edge gain over zero projection was .009170 (.006878 to .011392). Team and map refits gained .008325 and .009278. Compared with Riposte, probability of a first unambiguous gun loss within 32 ticks improved from .057292 to .053479. Fast exact return stayed flat at .038249 versus .038246. Carrying the new branch forecasts into Garnet's single-victim assignment improved exact death sets from .552090 to .545496 (gain .004159 to .009094) and mean player loss from .065051 to .064055. Exact sets also improved on teams (.550335 to .544114) and maps (.552115 to .544956). Mixing Riposte, alignment and joint projection equally diluted the gain to .547542.
+
+A second strict seed reproduced the next-edge improvement (.523001 to .514042). Averaging the two projected forecasts scored .512344, versus .521474 for matched zero projection. Round-win Brier for the average was .126396 versus .126572 for matched controls and .126562 for Riposte. The latter gain interval spans −.000102 to .000442. Keep the existing round benchmark. This is an exploratory development search with multiple comparisons and no independent confirmation.
+
+**Longer chains.** Additional all-cause deaths beyond the first two gun events appeared in 352 of 1,336 two-kill paths. There were also 37 of 4,082 quiet and 22 of 2,396 single-kill paths with extra losses. Other losses can precede a terminal gun kill. Six tied paths have a separate distribution. Fit smoothed path frequencies and shared logit adjustments for extra losses from training boards only, then integrate every possible path using held-out Riposte probabilities. No observed test path selects a forecast. The three-or-more-death Brier improved from .038347 with frequencies alone to .035645 with refreshed state, versus .036057 with feed state. Garnet still won at .034444. Repricing predicted identities using equipment, health and killer status after assignment scored .126828 versus .126773 without those terms and .126760 rotating roles. No clear role gain.
+
+Reproduce under crocoiteopal*16.py with chain/value, role/bench, track/compare, ray/peek/test/review, pool/propagate and repeat/seed. Six local banks repeated by hash and eight aggregate tables repeated byte for byte. Validation and independent confirmation stayed closed. Next test whether nearby teammates can enter the projected lane quickly enough to return a kill.

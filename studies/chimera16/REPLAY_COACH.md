@@ -4596,3 +4596,25 @@ At .25 the two-sided alert led the first death by only 26 ticks on median hits. 
 In Vitality–MOUZ Nuke round 1 tick 2886, the .366 two-sided forecast preceded losses at +61 and +196 ticks. The earlier Iris slot-5 warning missed at this same board. A useful spectator forecast can still single out the wrong person. Round 9 tick 72036 had .263 risk with a loss at +25 and no opposite loss in the window. Round 4 tick 20743 had a .626 feed killer forecast with no further death.
 
 Review from each player's own camera before showing the spectator timeline. Was a teammate visible and in position to assist? How long would it take to regain cover after firing? Verify damage and kill order before describing a trade. Never supply hidden opponents, inferred callouts or model-only bearings as player advice.
+
+### Opal | Bookmark a potential opening duel
+
+Use the joint forward projection model for offline spectator review only. A projected opening is a currently blocked directed ray that clears in at least one extrapolation. The outcome is a matching next gun kill. An alert can be right about the matchup even if it predicts the wrong route.
+
+First qualifying alert per round across 1,779 development rounds
+
+| Target | Flags | Hits | False alarms | Mean probability | Observed | Median lead to kill |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Any projected opening pair at .50 | 339 | 252 | 87 | .674 | .743 | 42.5 ticks |
+| Highest ranked opening pair at .20 | 513 | 206 | 307 | .373 | .402 | 46 ticks |
+| Highest ranked opening pair at .30 | 348 | 156 | 192 | .447 | .448 | 45.5 ticks |
+
+At .50 the broad alert covered 19% of rounds. Only 161 hits led the kill by more than half a second. The exact .30 alert had 100 such hits. Lead to first visual contact may be much shorter.
+
+Vitality–MOUZ Nuke spectator bookmarks at the exact .20 threshold
+
+- Round 3 tick 16982, slots 9 to 3 at .474, matched 67 ticks later.
+- Round 6 tick 44921, slots 6 to 2 at .223, matched 112 ticks later.
+- Round 11 tick 88933, slots 2 to 5 at .448, a different pair scored after 13 ticks.
+
+Begin with the player's camera and hide the observer overlay. Which angle does continuing this strafe expose? Could a visible teammate cover it? Then compare the actual route and timing with the spectator projection. Do not disclose an unseen opponent or infer that the player saw or heard them.
