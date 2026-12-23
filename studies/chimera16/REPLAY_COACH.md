@@ -4136,3 +4136,17 @@ For losing all enemy lines while surviving another half second in an active figh
 **Player review.** Pause your own recording at first damage. Which exit could you see? What cue, if any, told you a teammate was ready? Replay the next half second to check whether you moved before or after that cue. A teammate landing a shot does not guarantee a safe re-peek.
 
 At the first 80% forecast for the injured side to win using armor and geometry, 947 of 1,037 alerts succeeded in 1,782 rounds (90 misses, .899 forecast vs .913 observed, median 22.36 seconds remaining on successes). Spectator context only. On MongolZ–Falcons Mirage R14 tick 102484 armor moved T win from .476 to .682 correctly. On G2–Vitality Anubis R2 tick 7900 it moved T from .380 to .239 and T won anyway. Both examples were selected for large changes outside the alert analysis.
+
+### Crocoite buy — a plant window and a round win are separate calls
+
+**Spectator replay.** In 1,782 eligible rounds, first 50% calls for a plant within 12 seconds hit 344/511 with 167 false alarms. Mean forecast .676, observed .673, median lead on successes 6.42 seconds. At 80%, 140/168 hit with 28 misses, .869 forecast, .833 observed and 5.70 seconds lead. At 80% for a T win, the site and clock model hit 490/552 (.880 forecast, .888 observed, 62 misses, median 45.05 seconds remaining on hits). Without sites it hit 448/503 with 55 misses. These are different alert populations.
+
+Examples selected for large upward revisions among first calls in each outcome group.
+
+* MOUZ–FaZe Nuke R10 tick 85333. CT1 hit T5. Adding site pressure moved T win .206 to .614. The plant forecast was .649 and the plant followed 3.39 seconds later. T won.
+* Aurora–FURIA Inferno R17 tick 151993. The .860 plant forecast missed the window by .33 seconds. T still won.
+* MOUZ–Vitality Mirage R13 tick 108141. CT1 hit T1. Site pressure moved T win .565 to .813 and the plant arrived after 4.48 seconds. CT won. A successful entry can still leave a difficult hold.
+
+Projecting every opponent's movement improved escape probabilities but at the first 50% crossing yielded the same 617 hits with ten more misses (393 misses across 1,010 alerts in 1,730 rounds, .628 forecast and .611 observed). On G2–Vitality Anubis R14 tick 120644 the initial line broke but another opponent retained a line. The .934 escape call failed.
+
+**Player review.** Pause on your own damage cue. From your radar, callouts and view, which teammate could reach the objective in time to support you? If you cross now, who can trade, and where can you hold after the plant? Check the next few seconds in your own recording. Opponent routes and inferred sightlines belong in spectator review only.
