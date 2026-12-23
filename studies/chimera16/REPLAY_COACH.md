@@ -4785,3 +4785,13 @@ One actor with 67% forecast probability of dying without a kill instead got a ki
 **Earlier warning.** Forecasting first contact specifically in the second half of the next second gave 97 hits from 602 flags at a 15% cut. The 505 timing misses include 158 early contacts. Mean forecast 21.7%, observed 16.1%, median lead on hits 719 ms. That error rate rules out live prompts.
 
 **Player review.** Replay from the player's camera and pause before the swing. Ask “If you get the first kill, can you break line of sight before the reply? Which teammate can cover your exit?” Keep unseen opponent bearings and all spectator risk estimates out of advice.
+
+### Euclase paths · flag a specific duel before the players see each other
+
+**Spectator only.** For each opening, take the first clock with an opposing pair above the cut, breaking ties by highest risk. Neither player has estimated sight of the other at that instant. They may have seen each other earlier. Count a hit only when that pair exchanges enemy gun damage or a gun kill in the next second. Across 1,548 development openings the 40% cut flagged 415 (26.8%), with 258 hits and 157 false alarms. Mean probability 60.4%, observed 62.2%, median lead 375 ms. At 60%, precision rose to 79.1% but coverage fell to 14.5% and lead to 297 ms.
+
+A pair flagged at 78% produced a gun hit 49 ticks later and a kill without a quick return. Another flagged at 43% took 268 ticks to exchange gun damage, over four times the horizon. The second is a false alarm. Inspect the route change or delay on replay before explaining it.
+
+A separate actor model averages the raw and clearance projections. With neither incoming nor outgoing estimated enemy sight, a 15% threshold for first contact specifically in the second half of the next second yielded 619 flags. Of these, 168 were on time, 133 early and 318 had no qualifying event. Mean prediction 25.5%, observed 27.1%, median lead on hits 719 ms. Use for replay search only.
+
+**Player review.** Rewind to the player's view before the swing. Ask “What angle were you clearing as you moved? Could your teammate see that angle when you stepped out?” Show only information available to the player. A projected crossing is no evidence of hearing an enemy.
