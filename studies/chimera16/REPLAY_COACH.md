@@ -4174,3 +4174,16 @@ Two examples selected for large forecast changes when adding approach aim alone 
 **Postplant check.** With a quiet listener and no sampled line, 25.4% turned toward a footstep versus 19.7% in an earlier interval. Reset the 12-degree threshold eight ticks after emission to avoid credit for partial progress. Early yaw then improved Brier .174740 to .169160. First 40% calls hit 145/289 in 656 rounds, 144 false alarms, .512 forecast vs .502 observed and median 203 ms lead on hits. NAVI–Spirit Ancient R1 tick 8019 CT5 turned toward the bearing after 36 ticks. FURIA–Vitality Overpass R9 tick 81259 CT2 turned away after 35. These short leads favor slow replay.
 
 **Player review.** In your recording, pause just before the sound. Was your crosshair already moving? Replay with and without audio. Mark when you first changed direction and what you could actually see or hear. A turn alone does not establish that you detected a particular opponent.
+
+### Crocoite onset — when does the hold break?
+
+**Spectator review.** Among 1,792 rounds with eligible quiet teammates, first 50% calls for any turn hit 102/183 with 81 misses, .546 forecast versus .557 observed and 250 ms median lead to the sampled crossing. First 35% calls for turning in the shooter's direction hit 132/327 with 195 misses, .398 forecast versus .404 observed and 250 ms median lead. Highest-scoring hit and miss among first 25% directional calls follow.
+
+* FURIA–Vitality Inferno R19 tick 162869. CT3 turned toward T3's bearing by +16 ticks (.611). CT3 did not fire in the next half second.
+* PARIVISION–Aurora Dust2 R1 tick 7395. CT5 did not cross the threshold in either direction (.572 toward T3).
+
+Postplant, first 35% calls after a step hit 91/211 in 640 eligible rounds, 120 misses, .420 forecast versus .431 observed and 203 ms median lead. Treat this as a replay cue. On MOUZ–Falcons Dust2 R17 tick 139150 T4 turned toward CT5's step at +25 ticks. A turn two ticks after a shot on NAVI–Spirit Ancient R15 tick 121384 is too fast to attribute confidently to that shot.
+
+For injured-side wins, first 70% calls with all-player pressure hit 1,210/1,432 in 1,798 rounds. There were 222 misses, .839 forecast vs .845 observed and 29.04 seconds median remaining on hits. The report baseline had 1,195 hits and 232 misses on a different set of 1,427 alerts.
+
+**Player review.** Pause before a sound you can identify in your own recording. Mark the angle you were holding and the teammate covering your next move. Replay slowly and check whether you left the angle, then where you aimed. The first decision is easier to predict than the second. Keep hidden positions out of this review.
