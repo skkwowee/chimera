@@ -4961,3 +4961,9 @@ At the first 40% shot-history alert with no current modeled rival line to the ki
 At a 30% threshold for the original shooter's side gaining a positive gun-kill differential over the next two seconds, the .35 signed-loss model flagged 856 of 1,780 rounds once (48.1%). Mean forecast 43.4%, observed 370 hits (43.2%). Among 486 false alarms, 305 finished level and 181 went the other way. Median lead to the first death on hits was 688 ms.
 
 In ten hits the original shooter also died. One 67% alert had deaths at ticks 4, 18 and 122. The original shooter died at 18 and their side still finished one ahead. A 65% alert ended level after deaths at 29 and 114. This is a spectator review cue. On the player's own recording ask “After the first kill, which teammate could cover your exit, and what did you communicate?” Keep predicted rival positions out of the advice.
+
+### Euclase mica · can the next shooter be traded?
+
+A spectator alert asks whether the next gun killer will die to an opposing gun on the very next qualifying death, both within two seconds. At the first 12% flag per round, the exploratory mixture flagged 378 of 1,780 rounds (21.2%). It forecast 17.7% on average. There were 67 hits, 309 false alarms and two unresolved ties. Median leads on hits were 453 ms and 1.17 s. Of the misses, 209 lacked a second death and 41 were repeat kills by the same shooter.
+
+One 19% alert had a trade at ticks 20 and 95. A 24% alert instead had a repeat kill at ticks 36 and 62. Use these for replay selection only. From the player's own footage ask “When the shot came, did you still have a line to support your teammate? What could you verify before swinging?” Do not supply inferred positions or claim the player heard a cue.
