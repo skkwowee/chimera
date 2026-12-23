@@ -9,7 +9,7 @@ from crocoitetriobase16 import K, V, inputs, labels
 FILE = ROOT / "crocoitetrionet-edge-local.npz"
 
 
-def fit(x, allowed, y, tr, te, seed, steps=190):
+def fit(x, allowed, y, tr, te, seed, steps=190, *, separate=False):
     torch.manual_seed(seed)
     folds = len(tr)
     m = x.shape[1]
@@ -49,6 +49,9 @@ def fit(x, allowed, y, tr, te, seed, steps=190):
         out = np.empty((len(x), m + 1), "f")
         ix = tensor(np.stack([np.resize(np.flatnonzero(b), te.sum(1).max()) for b in te]))
         pred = torch.cat([run(j, avg, False).softmax(2) for j in ix.split(128, 1)], 1).cpu().numpy()
+        if separate:
+            return [p[: b.sum()] for p, b in zip(pred, te, strict=True)]
+        assert (te.sum(0) == 1).all()
         for p, b in zip(pred, te, strict=True):
             out[b] = p[: b.sum()]
     return out

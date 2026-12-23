@@ -6964,3 +6964,33 @@ The first 10% call from the combined model covers 832 rounds. It identifies 165 
 Integrate training-fold round odds over first-kill side and whether the exact killer is traded. The geometric model gives .152437 versus direct pressure .153472, gain .001035 [.000038, .002049]. Team/event gain .000677 [−.000274, .001614] and map gain .000803 [−.000120, .001731]. The incremental win gain from probes alone is .000155 [−.000096, .000387]. Pricing identities through resources in the initial model gives .152728 vs .152736 rotating responder identity. We have a stronger forecast of the exchange. Incremental round value from naming the responder remains unresolved. Multiple exploratory comparisons share data.
 
 Run crocoitetrio scripts with suffix 16.py in order net, reply, score, alert, gap, compare, value, ray, peek, corner, first, price after Contest. Base supplies common inputs. Five GPU prediction banks, the ray cache and seven aggregate CSVs repeated byte for byte.
+
+## Clearance · does the line actually open?
+
+Development only on the Trio clocks. Score with equal round weight and series resampling. Counts below are raw updates unless described as first calls. Repeated decisions can cover the same engagement. No validation or independent confirmation.
+
+### What a lateral eye ray captures
+
+Test each successful eye probe with parallel travel rays at 18 and 38 units above the feet and at shoulder height, with 12-unit lateral offsets. Also check destination headroom and floor support over a vertical range from 18 above to 24 below the starting floor. This is a proxy. It omits hull collision, steps, acceleration, moving players and feasible paths around obstructions.
+
+Among 51,435 initially screened teammate-to-shooter updates, 3,726 have a lateral eye opening at 48 or 96 units. The body and floor tests retain 3,163. At +32 ticks, 526 retained and 81 rejected cases have a real-position head or torso line using contemporaneous smoke, versus 238/47,709 without a lateral opening. In 38,369 of the original updates both players remain alive and preplant at +32. A death, plant or round end before follow-up counts as no available line in the prospective target. Recast future lines agree with cached head and torso tests at overlapping times.
+
+When only one 48-unit direction clears (1,949 cases), by +32 ticks the teammate moves at least 24 units laterally toward it in 28.12% vs 10.55% toward its mirror, difference +17.57 points [14.39, 20.69]. Requiring under five units lateral travel in the preceding eight ticks leaves +8.38 points [4.49, 12.01]. Of 408 actual openings in the one-sided group, 146 end within 24 horizontal units of the hypothetical point. A line can appear through other movement.
+
+Replacing eye probes with body clearance worsens joint exact-triple log loss from .394451 to .396640. Adding floor checks gives .396473. Keeping both eye and floor versions gives .394726, without a clear gain over a width-matched .394220 control. Keep the original probes for prediction. Neither version establishes traversability.
+
+### Relative movement, response and survival
+
+For initially screened living teammates of the holder, project the last eight ticks of horizontal displacement of both players to 8, 16, 24 and 32 ticks, capping travel at 32 units per eight ticks and keeping current smoke. Test observer-only, opponent-only and joint lines. Separately reconstruct outcomes with each participant frozen at the decision point. Keep these future outcomes out of inputs.
+
+Geometry reduces half-second opening Brier from .013744 to .012292. Forward projection further improves the matched .012290 to .011771, gain .000519 [.000318, .000738]. Team/event and map gains .000502 and .000430. Reversing travel scores .012291. Projecting only the observer scores .011962. Half-second opening prediction improves more clearly than the same player's eventual trade (.010587 to .010579, unresolved). Adjusting pressure-based round odds for forecast changes in lines, damage, trades and survival gives .153720 vs direct .153472. No win gain.
+
+At the first 30% opening alert in 364 rounds, 149 have the line at +32, 95 lose follow-up and 120 remain blocked then. Among available pairs with no responder damage to that shooter since the decision, subsequent preplant damage by shot onset +128 occurs in 68/114 opened vs 30/117 closed. The responder dies in 32/114 vs 9/117 and their team wins 52/114 vs 51/117. These groups are selected by subsequent events. The tradeoff is descriptive and gives no causal advice to swing.
+
+### First-call calibration
+
+Within each outer training partition, refit both Trio stages in three inner series folds. Use only realized first pairs for response training. At inference prune candidate pairs below .10 since their joint probability cannot reach the lowest cutoff. Reproduce the two original strict banks exactly. Fit a regularized logit offset at each raw first crossing without changing selection.
+
+At .20 strict, 85/247 exact triples match. The mean forecast moves from 24.89% to 29.47% vs 34.41% observed. Brier improves .233632 to .228473, gain .005159 [.000178, .010549]. Team and map improvements have intervals spanning zero. At .10 and .15 strict, Brier improves by .00307 and .00302. Residual underconfidence remains. Cutoffs and comparisons are exploratory.
+
+Run crocoiteclearance scripts with suffix 16.py after Trio. Inputs supplies shared features. Run inner, cal, ray, future, net, score, open, check, track, motion, lead, test, value and after. Four GPU banks, three geometry caches and ten aggregate CSVs repeated byte for byte.

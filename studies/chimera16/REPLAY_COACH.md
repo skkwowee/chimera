@@ -4378,3 +4378,15 @@ These clips use the separate response-only geometry ablation, which freezes the 
 - Vitality–MOUZ Nuke R1, tick 2933. The 10% CT2 / T3 / T1 prediction misses. The window has only a T-side casualty.
 
 For player review hide opponent locations and future events. Ask “Could you reach a supporting angle while your teammate was fighting? What did you know before moving? Where could you stop without exposing yourself to a second angle?”
+
+## Clearance · replay the opening and its cost
+
+Spectator only. The half-second opening model flags 364 rounds at 30%. Mean forecast 42.2%, observed 149/364 (40.9%). Of 215 misses, 95 lost follow-up. A brief earlier line can disappear by the checkpoint.
+
+- Vitality–MOUZ Nuke R11 tick 89059. CT3 has a 53% opening estimate against T4. The line clears at both +16 and +32 and CT3 damages T4 within the study window.
+- Vitality–MOUZ Nuke R16 tick 145083. CT3 gains the line to T2 at +32, deals damage and dies within the window.
+- Vitality–MOUZ Dust2 R5 tick 35983. T3 has a 43% opening estimate against CT1. No line appears at either sample. The participants remain alive at +32.
+
+The separate 20% triple alert gets 85 right and 162 wrong, including 10 different trades. Median lead to the first death among hits is just eight ticks. Use it to find clips.
+
+Ask the player “What made you move into this angle? Could you stop short, or could a teammate cover the next angle while you fired?” Avoid disclosing unseen opponents or describing a geometric probe as a safe path.
