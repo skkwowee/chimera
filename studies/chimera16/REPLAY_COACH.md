@@ -4933,3 +4933,13 @@ In spectator review, pause on the kill. Compare each potential responder's prese
 At a 50% threshold for a return within one second, the projected model flagged 266 of 1,780 rounds (14.9%). It averaged 64.7% and hit 184 times (69.2%). Of 82 misses, 26 returned later within the two-second window and 56 had no qualifying reply. Median lead on hits was 313 ms. Only 41 had more than half a second of lead.
 
 One flag gave 60% by half a second and 74% by one second. The reply came after 17 ticks. Another gave 59% by one second and 63% by two, yet neither deadline saw a return. Use these as replay bookmarks. For player review, ask “From your own view, when did the angle open? Could you stop, fire and get back to cover?” Avoid identifying hidden opponents or assuming the player heard a step.
+
+### Two kills after the landmark
+
+For spectator review, pause at the initial kill and follow the next two opposing gun deaths within two seconds. If the next killer is immediately answered, replay the exchange from the responder's perspective. If the same shooter gets both kills, look for what kept the second player from trading. Check both paths through cover before describing a mistake.
+
+At a 20% threshold the shared-intensity model flagged 599 of 1,780 rounds for at least two more deaths. Its mean forecast was 38.7% and 257 flags hit (42.9%). Of 342 misses, 79 had no further qualifying death and 263 had one. On hits the median leads to the first and second deaths were 453 ms and 1.23 s. The existing projection model was more selective, with 255 hits in 563 flags.
+
+A 36% flag produced deaths at ticks 29 and 114, with the first shooter traded. A 50% flag produced deaths at 19 and 51 by the same shooter. A 43% flag produced just one at tick 17. Distinguishing an immediate trade in advance remains unreliable. The role model's 20% threshold found 38 trades in 148 flags (8.3% coverage), with 110 false alarms and a mean forecast of 26.1%.
+
+For player review, use the player's own footage and verified calls. Ask “When your teammate opened the angle, which part of the fight could you cover? What changed after the first shot?” Keep hidden paths and model-inferred targets in spectator analysis.

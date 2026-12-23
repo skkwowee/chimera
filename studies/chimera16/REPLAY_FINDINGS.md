@@ -7889,3 +7889,27 @@ Integrating over the same train-fold winner prices gave .130608 vs .130854 for t
 **Checks.** The C++ uniformization solver matched 16 independent dense matrix exponential tests to 1e−9. Check no-event probability, total probability, margin expectation, cumulative timing and responder accounting. Five reads contain tied gun deaths. The continuous model has no exact ties. These are effective opposing gun-death rates with other causes and terminal no-events left in exposure. Prices use predicted probabilities only on held rows. Average scores within round, use 61 series for exploratory intervals. Frequency bins weight landmarks directly.
 
 Run crocoiteeuclasehelix net, law, pulse, path, ray, cast and project after Garnet, then test, score, return, compare, watch, entry and cal. Law builds process with g++ in a temporary directory. Ray requires local map meshes. Seven banks and six aggregate tables reproduced byte for byte. Development only.
+
+### Euclase indigo · who gets targeted after a kill?
+
+**Main finding.** Project both players through the map. On the same 8,718 preplant kill landmarks, freezing the possible victim and advancing the shooter alone raised strict two-second margin Brier from .373164 to .375699. Advancing only the possible victim raised it further to .377836. Both one-player variants lost to joint motion across team and map refits. The model benefits from knowing how their paths interact. Providing all three scenarios simultaneously gave .373725.
+
+Removing 20% hidden-layer dropout while retaining weight decay, initializations and minibatches improved margin forecasts in all three refits. This is a better starting point for the next experiments.
+
+| Refit | Helix projected | Without dropout | Difference, series interval |
+|---|---:|---:|---:|
+| Strict | .373164 | .372427 | −.000737 [−.001118, −.000351] |
+| Teams | .372684 | .371906 | −.000778 [−.001158, −.000407] |
+| Maps | .371563 | .370530 | −.001033 [−.001465, −.000602] |
+
+Strict winner Brier went from .130608 to .130581. The small change spans zero, as does the team refit. Multiple gun deaths remained underpredicted at 6.51% vs 7.93% observed across landmarks.
+
+**Intensity.** Integrate a latent factor shared across every active link for the full two seconds, using equally likely half-speed and 1.5× rates. Marginalize paths in training and probabilities after roster propagation. The model forecast 6.77% multiple deaths and 3.69% losses on both sides (4.57% observed). Strict Brier for losses on both sides improved from .032259 to .032136 with the same direction in team and map refits. Strict winner Brier .130617. Applying the mixture to Helix without retraining worsened multiple-death Brier. Other controls vary the spread, split factors by team or alternate them across time.
+
+**Latest shooter.** Start without a mark at the landmark. Following each subsequent gun death, carry the shooter's identity forward until another death. Learn separate shifts on links where that person can be targeted or shoot again. Integrate over the unknown sequence of live rosters and shooter identities. Skip five tied sequences in training this model. The solver matched 16 independent dense matrix exponential cases, including rotations of the mark onto a living teammate.
+
+In a diagnostic with two distinct subsequent kills, reveal the timing, first kill and second shooter, and restrict to cases with multiple eligible targets on the first shooter's side. This prevents an overall change in kill frequency from explaining the result. Of 351 such cases, the first shooter died next in 221. Geometry alone expected 195.5, the role model 212.0 and the rotated-inference control 185.3. Target identity log loss fell from .467692 to .448363 [difference −.033652, −.003253], with improvements across team and map refits. The result is conditional on future information. It cannot show that a player intentionally targeted a prior shooter.
+
+Forecasting from the original landmark is much harder. Across 8,713 untied reads the next two gun deaths formed an immediate trade 242 times. The role model predicted 2.37% vs 2.78% observed. Trade Brier .021464 vs .021481 with only a global post-death adjustment was inconclusive. Winner Brier .130607. Next test whether incoming damage and shot direction before the second death identify a developing exchange earlier than the death-only process can.
+
+Run crocoiteeuclaseindigo net, law, mark, path, ray, peek, project and shrink after Helix, then test, score, cal, choice, links, compare, reg and watch. Path compiles process locally. Eight local banks and seven small tables reproduced byte for byte. Scores weight rounds equally, frequencies count landmarks, and intervals resample 61 development series. Repeated exploration limits interpretation.
