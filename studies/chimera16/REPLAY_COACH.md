@@ -5266,3 +5266,13 @@ Offline spectator review, first qualifying forecast per development round. The p
 - A different question asks whether the first of the next two killers will be the second victim. At 15% the model flagged 106 rounds. One tied ordering was ungraded. Among 105 graded flags, mean 20.7%, 30 hits and 75 misses. Median lead to the second kill was 1.02 s. Key 626 tick 148810 scored 17% and the exchange completed at +95 ticks. Avoid promising a trade.
 
 For player review rewind to their own view. Ask “After that shot, which teammate could still cover your exit?” Show only information they could verify. Keep projected rival attention and unseen attackers in spectator analysis.
+
+## Euclase Opaline — a wider net for replay trades
+
+Offline spectator use. The replay variant uses survival-weighted training and a 1.5× immediate reply rate. At key 626 tick 148810 the first opposing gun death came at +20 ticks. The shooter died at +95. Contrast key 0 tick 2947, where the same shooter took both kills at +36 and +62. The model gave the trade 23% in the first example and 28% in the second.
+
+- At the first 15% trade flag per round, coverage grew from 111 to 238 of 1,780 rounds. Two new-model flags were tied and ungraded. Mean forecast 22%, observed 59/236 with 177 false alarms. Median time to the second kill on hits was 1.16 seconds. This is time to completion, not time available before the opening shot.
+- At a fixed budget of 200 clips selected by highest forecast per round, both models found exactly 44 trades with two ungraded ties. The apparent increase from 31 to 59 hits at the fixed threshold reflects wider coverage. Ranking remains unresolved.
+- The first 65% player death flag covered 519 rounds, with a 78.0% mean forecast, 402 hits and 117 false alarms. Median hit lead 438 ms. At key 118 tick 63717 slot 1 died 17 ticks later. At key 580 tick 126185 slot 3 survived the window despite a 68% forecast.
+
+Use the paired examples to review spacing and timing from each player's own view. Ask “When your teammate made contact, could you follow without crossing their firing line?” Keep unseen enemy positions, inferred sounds and spectator predictions out of player advice.
