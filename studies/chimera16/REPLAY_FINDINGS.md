@@ -6934,3 +6934,33 @@ An equal probability blend of the dynamic margin model and a pressure model augm
 Next identify the first killer, victim and returner rather than assigning the first fight to the original two by default. Check whether same-team multiple casualties explain the remaining error in equal casualty counts. All forecasts concern demo events and associations. They cannot establish perception or the causal effect of swinging.
 
 Run crocoitecontest scripts with suffix 16.py in order inner, joint, path, score, value, pool, test, local, round, film after Escrow. Three GPU banks, two count distribution caches and seven aggregate CSVs repeated byte for byte. Validation and independent confirmation remain closed.
+
+## Trio · forecast the three names
+
+Development only. Keep all 17,764 Contest updates across 1,706 rounds. No validation or independent confirmation. Average losses within rounds and resample series. Report strict results unless marked otherwise. The strict refit excludes both teams, event and map. Alternative team/event and map splits reuse the same development matches.
+
+### Forecast definition
+
+Score every opposing ordered pair among living players and a null outcome. Require a unique first death to an opposing live gun killer strictly after the update, through +128 from onset or the earlier preplant deadline. Of 12,908 unique first deaths, 12,799 qualify. Retain other deaths, ties and no-death cases in the null category. In training folds only, given the realized qualifying pair, train a second model to select a living teammate who later guns down the killer, or no response. At inference evaluate all possible pairs and multiply pair probability by conditional response probability. Sum the complement into no trade. All 1,600 exact trade updates have three distinct live players. Overlapping clocks can describe the same trade.
+
+Joint log loss covers 200 possible triples and no trade, using natural logarithms. Check that on trade outcomes it equals the binary loss plus conditional identity loss. First alerts use absolute time across shots and the highest triple probability, before consulting labels. This is a stricter target than calling an exchange somewhere.
+
+### What simple proximity explains
+
+In 489 rounds with a realized trade and at least two eligible responders, given the actual first pair, nearest to the victim is right 73.23% of the time. A compact model with relative locations, sight, aim and resources reaches 78.32%, gain 5.09 points [1.00, 9.11]. The basic pair model reaches 80.08%. This diagnostic supplies the first pair and conditions on an actual trade. It cannot stand in for live three-name accuracy.
+
+At the first 10% alert using the initial full model, 137/781 calls get all three names right. Another 27 call the correct pair with the wrong responder, 38 see a different first pair traded and 579 see no exact trade. Keeping the predicted pair and choosing the victim's nearest ally gets 135 right. Restricting the prediction to the original duel gets 114. Rotating scores among live responders while preserving every pair's trade mass gets 15. Removing gunfire and step counts jointly slightly improves strict joint log loss here (.409780 vs .410862). The event counts did not establish hearing.
+
+### Nearby sightlines
+
+From the current eye point test lateral offsets of 48 and 96 units either side of the line to each opponent. Also project twice the previous eight ticks of horizontal movement, capped at 64 units, and reverse that displacement as a control. Check map clearance along the displacement, then map and current smoke clearance to the opponent's current eye. Include direct eye lines to teammates. No future pose enters the probes. A point ray does not check collision hulls, floor height, feasible acceleration, aim or actual perception.
+
+With matched feature dimensions, adding these probes to both stages reduces joint log loss from .411002 to **.394451**, gain .016550 [.009488, .023520]. Team/event and map gains .017303 and .015178. The returner stage carries most of the change. Using geometry only for the first pair gets .409655, only for the response .396187. Reversing the movement component in both stages gets .396526, loss .002075 [.000466, .003871] relative to forward. With first-pair predictions fixed, assigning probe features to the wrong responder loses .014999 [.007591, .022411]. First-pair accuracy including null increases from 55.51% to 56.35% when both stages have geometry.
+
+The first 10% call from the combined model covers 832 rounds. It identifies 165 exact triples (19.8%) against a mean forecast of 14.6%. Of 247 calls at 20%, 85 are correct (34.4%) against 24.9% expected. Higher thresholds lose lead time. This tail is underconfident on development. Calibrate inside training folds before offering numerical commentary.
+
+### Round odds
+
+Integrate training-fold round odds over first-kill side and whether the exact killer is traded. The geometric model gives .152437 versus direct pressure .153472, gain .001035 [.000038, .002049]. Team/event gain .000677 [−.000274, .001614] and map gain .000803 [−.000120, .001731]. The incremental win gain from probes alone is .000155 [−.000096, .000387]. Pricing identities through resources in the initial model gives .152728 vs .152736 rotating responder identity. We have a stronger forecast of the exchange. Incremental round value from naming the responder remains unresolved. Multiple exploratory comparisons share data.
+
+Run crocoitetrio scripts with suffix 16.py in order net, reply, score, alert, gap, compare, value, ray, peek, corner, first, price after Contest. Base supplies common inputs. Five GPU prediction banks, the ray cache and seven aggregate CSVs repeated byte for byte.

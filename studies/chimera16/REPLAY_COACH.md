@@ -4366,3 +4366,15 @@ Spectator review. At a 20% threshold the compact forecast flags 402/1,706 rounds
 - Spirit–MOUZ Dust2 R13 tick 127969. A 21% trade forecast, followed by no deaths within the window.
 
 For player review ask “Who can actually swing with you? If your teammate is taking a different fight, which angle can you cover before you commit?” Avoid revealing spectator-only positions. A demo cue is no guarantee of perception.
+
+## Trio · who could return the kill?
+
+Spectator review only. With geometry in both stages, 165/832 first alerts at 10% get the exact triple. There are 667 misses. Median lead among hits is 13 ticks to the first kill and 50 ticks to the response. Use these as replay search suggestions. Never announce that the exchange will happen.
+
+These clips use the separate response-only geometry ablation, which freezes the initial first-pair model. The predicted responder lacks an estimated current line, but a lateral eye probe clears. The probe does not tell us the path taken.
+
+- Vitality–MOUZ Dust2 R17, tick 148794. CT5 kills T3 after 16 ticks. T5 gets CT5 at +36. Forecast 14%.
+- Vitality–Falcons Anubis R15, tick 135936. CT1 kills T5 after 17 ticks. T1 gets CT1 at +64. Forecast 20%.
+- Vitality–MOUZ Nuke R1, tick 2933. The 10% CT2 / T3 / T1 prediction misses. The window has only a T-side casualty.
+
+For player review hide opponent locations and future events. Ask “Could you reach a supporting angle while your teammate was fighting? What did you know before moving? Where could you stop without exposing yourself to a second angle?”
