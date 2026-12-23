@@ -4849,3 +4849,11 @@ One player projected to lose 36 HP lost 11 by 250 ms, scored a kill during the w
 **Spectator replay.** First hybrid forecast of at least 30 HP loss among players who fired in the previous half second. Strict coverage 319/1,548 rounds (20.6%), 184 hits and 135 false alarms including 99 with no damage. Predicted mean loss 47.1 HP vs 48.1 observed. Median sampled crossing was 375 ms, with 35 hits beyond half a second. A player projected to lose 55 HP lost 28 by 125 ms and 55 by 250 ms, killed a rival and was traded. Another projected at 58 HP scored a kill unhurt.
 
 **Player review.** “Was your crosshair already moving before that shot? What made you commit to the angle?” Replay the player's own view and verified audio or calls. Avoid naming an unseen shooter or claiming that the shot caused a turn.
+
+### Euclase onset — a loaded rifle can still be unavailable
+
+**Spectator review.** Flag the first player per round with predicted one-second death risk at least 20% and either no loaded firearm or an estimated wait above 16 ticks. The combined model flagged 80 of 1,548 rounds (5.2%). It recorded 36 deaths and 44 false alerts, with 35.1% mean forecast vs 45% observed. Median sampled lead was 375 ms, an upper bound, and 11 deaths were over half a second away. Only 11 flagged players fired within one second.
+
+A rifle user with a 35-tick delay fired at tick 35 and was dead by tick 48. Another with a 37-tick delay fired at tick 38 and survived the window. A timer by itself cannot tell us whether a peek was a mistake.
+
+**Player review.** “When did your weapon become usable? Could you stay behind cover until then, and what did your teammate call?” Review the player's own weapon, view and confirmed information. Keep inferred opponent timers and hidden positions out of advice.
