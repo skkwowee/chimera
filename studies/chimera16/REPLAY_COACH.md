@@ -5293,3 +5293,15 @@ Spectator review only. Wait 16 ticks. If the roster is unchanged and play is sti
 At a 50% threshold, the first named warning per round covered 709 of 1,779 eligible strict development rounds. It got 435 right and 274 wrong. Mean forecast 65.7%, observed 61.4%, median correct lead 281 ms. Just 140 hits had at least half a second left. The survival-only update covered 466 rounds with 293 hits. Ranking the best 100 rounds in hindsight raised hits from 80 to 86 but reduced hits with at least half a second from 20 to 17. A better highlight selector can still give the viewer less time.
 
 For the narrower question of whether the original shooter dies next, 250 of 402 warnings hit, with 152 false alarms. In development round 4 at tick 9416 the updated forecast for shooter slot 7 rose from 47% to 56% and the shooter died next 109 ticks later. In round 253 at tick 145112 the estimate for shooter slot 1 rose from 42% to 76% but slot 7 died next 22 ticks later. Compare those clips before claiming a teammate missed a trade. Keep hidden positions and the spectator risk ranking out of player advice.
+
+## Euclase Reed — a correct call can still come too late
+
+For spectator review, pause 250 ms after the landmark. Count a hit only if the named player dies next to opposing gunfire with at least another 500 ms of lead and before the original two-second deadline. Earlier deaths stay in the denominator. The late-target sequence update worsened strict development Brier to 0.334286 from the time-adjusted prior's 0.332335. Among the highest-scoring 100 rounds selected retrospectively, it found 24 timely hits versus 38 from that prior. The ordinary next-victim update got 85 names right but only 21 were timely.
+
+At the first 25% threshold crossing, the late-target sequence model flagged 788 of 1,779 eligible rounds. It found 173 timely hits, 220 correct names too late and 395 wrong or absent victims. Mean predicted 32.2%, observed timely 22.0%. Median timely lead 844 ms. Keep these as review candidates.
+
+- Round 21, tick 16966. Slot 3 was forecast at 26% and died next 83 ticks later. Rewind to compare the sight lines before and after the turn.
+- Round 4, tick 5595. Slot 1 was forecast at 38% but died 13 ticks later. A correct name with only 203 ms left misses the review goal.
+- Round 56, tick 33811. Slot 4 was forecast at 48% and no qualifying death followed.
+
+Keep the ranking in the spectator track. For a player reviewing their own footage, ask which angle they checked and which teammate could cover the next peek. Avoid claims that they heard a specific shot or knew an unseen opponent's position.
