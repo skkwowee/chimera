@@ -4907,3 +4907,11 @@ For a more selective spectator cue, start after the kill. At 35% estimated reply
 A pre-kill replay filter for a kill followed by exposure used a 4% threshold on the joint forecast. It flagged 328 of 1,548 openings, averaged 9.4% and identified 42 cases (12.8%). In 109 misses the kill occurred without sampled exposure, in 177 there was no qualifying kill. On hits the median lead to the kill was 375 ms and only 12 had more than half a second. A 23% flag preceded an exposed kill by four ticks without a qualifying return. A 4.1% flag preceded a kill by 21 ticks with no sampled exposure, yet the reply came 28 ticks later.
 
 For player review, use the player's own recording and confirmed calls. Ask “After the kill, which angle could you break contact with, and who was ready to cover your exit?” Keep hidden opponents and estimated aim in the spectator analysis.
+
+### Exact kill-tick spectator cue
+
+Start at the kill tick. Flag the first forecast of at least 50% return risk in a round, with a two-second deadline. The damage-aware model flagged 498 of 1,780 eligible rounds (28%). It averaged 67.3%, with 318 returns (63.9%) and 180 false alarms. It named the responder correctly on 262 of those 318 hits. Median lead was 438 ms, with 136 hits over half a second. Team and map refits each hit about 64%.
+
+A 66% forecast named the eventual responder even though no surviving rival had estimated sight. The player had recently stepped and fired and was aimed about 6° off the killer. The reply arrived 54 ticks later. In another case with estimated sight, the leading candidate was within 2° and had just dealt and taken damage, yet the 60% forecast missed. Scrub through both sequences before assigning intent. The demo cannot confirm what a player heard or a team called.
+
+For player review, start with the player's own footage. Ask “When the kill appeared in the feed, were you already aiming at the angle? Could you shoot immediately, and who could cover you?” Keep opponent state and spectator probabilities out of player advice.

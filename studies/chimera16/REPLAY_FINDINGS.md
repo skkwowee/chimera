@@ -7822,3 +7822,23 @@ Separating HP loss unassigned to rival gun events gave no clear team gain. A con
 Adding shot, step and damage cues to the earlier binary conditional branch worsened strict trade Brier to .004815. Rotated emitters gave .004806, 32-tick older cues .004814 and steps alone .004800. These demo emissions cannot establish what players heard. Next separate turn from approach and test the responder model against a same-clock winner baseline.
 
 Run crocoiteeuclaseecho net, trade and cue after duelist, then score, exposure, react, hazard (also writes alerts), return, price, watch and listen. Three GPU banks and nine tables reproduced byte for byte. Development only, 61 series, exploratory intervals with repeated model selection.
+
+### Euclase flank · exact kill tick and both teams' survival
+
+**The motion finding weakened.** Rebuild on all 8,718 eligible preplant gun kills across 1,780 development rounds with the killer and opponents alive at the exact tick. This drops Echo's one-second follow-up gate and any delay to the next sample. There were 1,256 opposing gun replies against the killer in the next 128 ticks. Include postplant replies, count round end without a reply as no event and weight rounds equally. The population and clock changed, so compare methods within this panel only.
+
+Choose one responder among living opponents or no reply via ridge multinomial logistic regression. Strict reply Brier was .102566 for count and distance and .088232 with angle and estimated sight. The 125 ms changes in range and angle gave .088250. Neither closing nor turning helped reliably, including when separating responder displacement and camera turn from target motion and bearing drift. At +250 ms among still eligible kills, current geometry gave .078819 versus .084773 with frozen kill geometry on the same survivors. Adding recent change gave .078856. The same pattern held at +125 and +500 ms. Do not interpret stale controls as forecasts made before survival was known.
+
+**Damage and attention.** Adding both players' equipment and HP, reciprocal focus, competing threats and support gave .082997. Adding actor damage dealt and taken in the last 16 ticks reached .082357, change −.000641 [−.001040, −.000240]. Team and map refits gave .081778 and .081931. The directed gun-damage link alone over the rich baseline reached .082599, beating wrong-player and older links, but added little beyond actor damage. Steps alone gave .083082 and shots .082996. Shuffling the team features also worked about as well, so specific coordination remains unproven.
+
+**Round winner.** Forecast every live player's opposing gun death in two seconds (58,780 actor reads, 3,976 deaths). Share a choice model across actors, flag killer involvement, average two seeds, then convolve death probabilities assuming independence. Train conditional winner odds on the actual signed gun-loss margin inside each fold and average over forecast margins on held rounds. Compare with direct odds using the same clock, map position, time, manpower, HP, equipment and sight summaries. The conditional branch also has access to finer pair features.
+
+| Refit | Direct | Killer reply only | All live players with damage | All vs direct, series interval |
+|---|---:|---:|---:|---:|
+| Strict | .132927 | .132221 | .131002 | [−.002707, −.001155] |
+| Teams | .130732 | .130140 | .129045 | [−.002382, −.000989] |
+| Maps | .132271 | .131629 | .130492 | [−.002487, −.001093] |
+
+The strict advantage over killer reply alone was .001219 [.000672, .001798]. Against direct odds enriched with killer pressure and motion the gain was .001594 [.000860, .002350]. On the first eligible kill alone, .188769 vs .190462. Adding shot and step cues alongside damage yielded .130949 overall, too small a gap to credit hearing. The full player model improved signed margin MSE from .396236 with static geometry to .359539. These are predictive associations. Next test direct odds with matched pair features and model dependence between adjacent deaths.
+
+Run crocoiteeuclaseflank data, net, team, lag, price, ten and edge, then score, compare, timing, watch, win, margin and pair. All seven local banks and seven aggregate tables reproduced byte for byte. Exploratory intervals over 61 series, no correction for repeated selection. Reserves closed.
