@@ -4566,3 +4566,17 @@ Spectator examples on Vitality–MOUZ Nuke. In round 3 at tick 16950 the model a
 Spectator only. Half a second after a feed kill with rosters unchanged, the first 50% exact duel call hit 307/480 in 1,779 eligible rounds. Expected 62.7%, observed 64.0%, 173 false alarms. Median lead was only 18 ticks. Only 82 hits gave more than half a second.
 
 For a longer pause, require the next duel more than 32 ticks after the update. At 25%, 143/489 hit, 346 missed including 111 earlier events. Mean forecast 31.1% vs 29.2% observed, median hit lead 64 ticks. Teams hit 139/469 and maps 129/432. On Vitality–MOUZ Nuke round 3 tick 16982, slots 9 against 3 scored 30.1% and the duel followed 67 ticks later. Round 4 tick 20743, slots 9 against 0 scored 26.6% but no qualifying kill followed. Ask what line the player personally cleared after the feed. Hide inferred rival positions, identities and unseen turns.
+
+### Iris | Review the first exposed angle
+
+Offline development review only. Use the personal vision model at +32 ticks, first qualifying board per round and highest qualifying risk on that board. The death horizon has at most 3.5 seconds left. At .35 the model flagged 971 of 1,779 rounds with 546 deaths and 425 false alarms. Mean forecast .546 versus observed .562. Median hit lead was 30 ticks and only 257 hits gave more than half a second. At .50 there were 422 hits and 209 false alarms, .648 predicted versus .669 observed and 21.5 ticks median lead.
+
+Predicting deaths more than 32 ticks away at .20 gave 316 hits in 1,219 flags, including 903 misses counting earlier deaths. Median hit lead rose to 98.5 ticks (1.54 seconds), with .278 predicted versus .259 observed. Too noisy for live warnings.
+
+Vitality–MOUZ Nuke review points at the .35 setting
+
+- Round 2 tick 9388, slot 7, .407 risk, death 137 ticks later.
+- Round 3 tick 16119, slot 1, .494 risk, death 73 ticks later.
+- Round 1 tick 2886, slot 5, .599 risk, no qualifying death. Review this miss alongside the hits.
+
+Freeze the player's view. Which angle could you cover from here? Could a visible teammate trade if you swung? Check the next second before proposing a change. Keep hidden positions, emission weights and other players' sightlines out of player advice. A ray is an opportunity to see. It cannot establish awareness.

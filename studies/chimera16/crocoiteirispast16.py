@@ -1,0 +1,79 @@
+"""Older sparse own and potential teammate sightlines at the feed.
+Geo features use only the old sighting position, never current
+hidden coordinates. Sampling clocks depend on spectator events."""
+
+import numpy as np
+from crocoiteglancehistory16 import FILE as HISTORY
+from crocoiteirispersonal16 import FILE as SELF
+from crocoiteirispersonal16 import ROOT, base, development, fit, forward, g, sample, torch, visual
+
+FILE = ROOT / "crocoiteirispast-history-local.npz"
+
+
+def history(z, a):
+    s, q, w = a["s"], a["q"], a["w"]
+    n = len(s)
+    pose = z["x"][s, 8]
+    with np.load(HISTORY) as f:
+        selected = np.searchsorted(f["s"], s)
+        np.testing.assert_array_equal(f["s"][selected], s)
+        index = np.full(len(f["s"]), -1)
+        index[selected] = np.arange(n)
+        use = index[f["q"]] >= 0
+        i = index[f["q"][use]]
+        src = f["w"][use]
+        assert f["own_seen"][use].all()
+        lag = f["own_lag"][use]
+        loc = f["own_loc"][use]
+        wrong = f["own_wrong"][use]
+
+    def fields(observer, point, old=False, ally=False):
+        target = pose[i, observer]
+        diff = point - target[:, :3]
+        gap = np.linalg.norm(diff, axis=1).clip(1)
+        yaw = z["x"][s[i], 4, observer, 3:5] if old else target[:, 3:5]
+        dot = (forward(yaw) * diff).sum(1) / gap
+        aim = np.exp(-np.degrees(np.arccos(dot.clip(-1, 1))) / 15)
+        near = np.exp(-gap / 650)
+        fresh = np.exp(-lag / 128)
+        x = np.stack([fresh, near, aim, near * aim, fresh * near, fresh * aim], 1)
+        out = np.zeros((n, 10, 6))
+        np.maximum.at(out, (i, observer), x)
+        if ally:
+            return out
+        return out[q, w]
+
+    current = fields(src, loc)
+    a["memory"] = current[:, 0] > 0
+    out = dict(current=current, old=fields(src, loc, True), wrong=fields(src, wrong))
+    # Potential relay to every live teammate, without confirmed communication.
+    team = np.zeros((n, 10, 6))
+    for k in range(1, 5):
+        team = np.maximum(team, fields(src // 5 * 5 + (src + k) % 5, loc, ally=True))
+    out["team"] = team[q, w]
+    a["ally"] = out["team"][:, 0] > 0
+    return out
+
+
+def main():
+    torch.use_deterministic_algorithms(True)
+    z = sample()
+    d = development()[0]
+    a, pub, self_ = base(z, d)
+    visual_fields, _ = visual(z, a)
+    u = a["u"]
+    with np.load(SELF) as f:
+        np.testing.assert_array_equal(u, f["u"])
+    h = history(z, a)
+    print(a["memory"].sum(), a["ally"].sum(), (a["memory"] & ~a["seen"]).sum(), flush=True)
+    for split, (tr, te) in g.clocks(d, dict(r=np.array([], int)), z["r"]):
+        for mode in ("none", "current", "old", "wrong", "team", "both"):
+            extra = h.get(mode, h["current"]) * (mode not in ("team", "none"))
+            v = np.c_[pub, self_, visual_fields["vision"], extra, h["team"] * (mode in ("team", "both"))]
+            a[split + "_" + mode] = fit(v.astype("f"), a["y"], tr[:, u], te[:, u], 371, True).sum(0)
+        print(split, flush=True)
+    np.savez(FILE, **a)
+
+
+if __name__ == "__main__":
+    main()
