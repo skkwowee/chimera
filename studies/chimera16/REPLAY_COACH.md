@@ -5305,3 +5305,17 @@ At the first 25% threshold crossing, the late-target sequence model flagged 788 
 - Round 56, tick 33811. Slot 4 was forecast at 48% and no qualifying death followed.
 
 Keep the ranking in the spectator track. For a player reviewing their own footage, ask which angle they checked and which teammate could cover the next peek. Avoid claims that they heard a specific shot or knew an unseen opponent's position.
+
+## Euclase Sable — separate immediate danger from reviewable danger
+
+Spectator review only. Pause 500 ms after a kill, with no roster change and still preplant. First ask whether the next opposing gun death will happen in under 250 ms. Only the remaining probability goes toward naming someone with at least 250 ms to spare before that death. The original two-second deadline stays fixed.
+
+At the first 25% crossing per round, the two-stage model flagged 891 of 1,779 eligible strict development rounds. It found 281 timely hits, 155 correct names too late and 455 other misses. Mean forecast 34.5%, observed timely rate 31.5%, median timely lead 625 ms. The previous single-stage update had 250 timely hits from 847 calls. Even after the improvement, most calls miss the stated goal.
+
+A separate forecast about the original shooter found 153 timely returns in 505 calls, with 85 too late and 267 other misses. Mean forecast 34.8%, observed 30.3%, median timely lead 672 ms.
+
+- In development round 0 at tick 2886, the highest timely probability went to slot 5 at 27%. The original shooter in slot 2 was close at 26% and died next 61 ticks later. The two questions lead to different clip selections.
+- In round 456 at tick 55340, shooter slot 5 scored 28% and died one tick later. That clip can explain a trade after the fact. It provides essentially no warning.
+- In round 35 at tick 20743, shooter slot 0 scored 31% and no qualifying death followed.
+
+For a player review, use the player's own view and ask when they could have broken contact or waited for cover. Keep the names, hidden positions and probabilities on the spectator track. A flash event alone cannot tell us whether they could see the angle.
