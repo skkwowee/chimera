@@ -5256,3 +5256,13 @@ Spectator replay only. At development key 118 tick 63717, slot 1's one-second gu
 - Avoid announcing a trade. At a 2.5% threshold the reply chain flagged 546 rounds, averaged 4.9% and hit just 19 times. Median lead to the first death on hits was 203 ms. A second death cannot establish a planned response.
 
 For player review use only their perspective and confirmed calls. Ask “Before stepping out, could you tell whether your teammate could follow immediately?” Keep hidden positions and estimated enemy attention in the spectator review. Treat even extreme round forecasts as uncertain.
+
+## Euclase Nova — distinguish the current killer from the next trade
+
+Offline spectator review, first qualifying forecast per development round. The projected attention model uses current demo poses and extrapolated lines. Actual voice calls, gaze and audibility remain unknown.
+
+- At 65% risk for the most threatened player, 521 of 1,780 rounds flagged. Mean 78.0%, 403 hits, 118 misses. Median hit lead 453 ms, with 173 hits more than half a second ahead. Key 118 tick 63717 had slot 1 at 74% and a gun death 17 ticks later. At key 0 tick 2947 slot 5 scored 68% and survived the window.
+- At 50% for the current killer to die by opposing gunfire within two seconds, 522 rounds flagged. Mean 69.7%, 359 hits, 163 misses, median hit lead 484 ms. Key 4 tick 9400, slot 7 died 125 ticks later.
+- A different question asks whether the first of the next two killers will be the second victim. At 15% the model flagged 106 rounds. One tied ordering was ungraded. Among 105 graded flags, mean 20.7%, 30 hits and 75 misses. Median lead to the second kill was 1.02 s. Key 626 tick 148810 scored 17% and the exchange completed at +95 ticks. Avoid promising a trade.
+
+For player review rewind to their own view. Ask “After that shot, which teammate could still cover your exit?” Show only information they could verify. Keep projected rival attention and unseen attackers in spectator analysis.
