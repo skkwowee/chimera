@@ -4150,3 +4150,16 @@ Examples selected for large upward revisions among first calls in each outcome g
 Projecting every opponent's movement improved escape probabilities but at the first 50% crossing yielded the same 617 hits with ten more misses (393 misses across 1,010 alerts in 1,730 rounds, .628 forecast and .611 observed). On G2–Vitality Anubis R14 tick 120644 the initial line broke but another opponent retained a line. The .934 escape call failed.
 
 **Player review.** Pause on your own damage cue. From your radar, callouts and view, which teammate could reach the objective in time to support you? If you cross now, who can trade, and where can you hold after the plant? Check the next few seconds in your own recording. Opponent routes and inferred sightlines belong in spectator review only.
+
+### Crocoite C4 — two different replay questions
+
+**Spectator review.** With inventory, reinforcement timing and both current and approach aim, first 50% alerts for a plant within 12 seconds hit 372/535 across 1,782 rounds. There were 163 false alarms, .692 mean forecast vs .695 observed and median 6.48 seconds lead on hits. The clock baseline had 337 hits and 182 misses on 519 alerts. The selected rounds differ.
+
+Two examples selected for large forecast changes when adding approach aim alone to inventory and reinforcements.
+
+* MOUZ–Falcons Mirage R13 tick 112825. After T3 hit CT1 the plant forecast rose from .473 to .668. The plant followed 6.97 seconds later and T won.
+* PARIVISION–Vitality Inferno R21 tick 219969. After T2 hit CT1 the forecast rose from .434 to .536. The plant took 30.36 seconds. T won, but the timing call missed.
+
+**Player movement.** Among 1,771 rounds with a recent nearby enemy shot and no current line between that pair, the first 50% call for a particular player to advance toward a site by the two-second snapshot hit 119/195 (76 misses, .544 forecast vs .610 observed). For off-line steps it hit 77/116 across 1,616 eligible rounds, .542 forecast vs .664 observed. Selection at first crossing matters. Neither alert proves the player heard anything.
+
+**Player review.** Pause your recording at damage. Which footsteps or shots can you actually distinguish? Mark your intended route and the teammate who could follow within three seconds. Replay to check whether that support arrived before you crossed. Keep inferred enemy aim and projected routes out of player advice.
