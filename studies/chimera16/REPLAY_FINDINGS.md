@@ -7762,3 +7762,25 @@ Run crocoiteeuclaseclock net, pool, cal and player after Euclase peel, then scor
 - Strict winner Brier was .181949 without explicit cues and .181966 with steps. Only 81 of 1,548 openings had a clock where steps changed the forecast by at least one percentage point. At the first such clock the side receiving the upgrade won 42 times. The HP differential forecast improved in 36 of 81. Keep the existing winner estimate.
 
 Run crocoiteeuclasecue net and source after clock, then score, cross, shift, control, watch and price. For historical corrections rerun firemotion, firematched, fireturn, fireaction, onsetinput, onsetnet, onsetscore, onsetevent, onsettrace, onsetpace and onsetmotion. Unchanged GPU variants were reused. Eight local banks and twelve aggregate files reproduced byte for byte. Development only, 61 series with repeated preplant clocks selected for sufficient follow-up. Paired intervals are exploratory.
+
+### Euclase stride — opposing damage as a training target
+
+For each living player, split their predicted loss fraction across rivals in proportion to each rival's nonnegative hazard. For each opposing pair, predict the difference between the two allocated fractions. Penalize squared error on that difference alongside the existing player and team losses. An individual control applies the same coefficient to both directional errors squared separately. Subtracting before squaring adds a cross term that penalizes getting the direction of an exchange wrong.
+
+Gun damage comes from hurt records over the following second, divided by the victim's current health. Remove excess damage from the lethal source first and cap remaining amounts proportionally to measured HP lost. In 1,073 of 41,134 reads recorded firearm damage exceeded measured loss. In 930 it fell short. Non-gun losses and simultaneous hits make individual assignments approximate. The main heads retain all-cause HP labels. The extended trainer reproduced the baseline per seed exactly.
+
+**Paired results.** Three seeds, 1,548 development rounds and 61 series. The .25 paired loss reduced strict team differential MSE from .140755 to .139812. Training the directions separately scored .140766. Paired training beat separate training by .000953 [.000526, .001408], with similar gains in team and map refits. Of the .000943 gain over baseline, .000617 came from reducing the opposing error cross term. A label-free projection onto baseline predictions explained only 6.4% of the change's squared magnitude.
+
+| Refit | Baseline HP MSE | Paired weight .50 | Difference and series interval | Winner Brier before and after |
+|---|---:|---:|---|---|
+| Strict | .140755 | .139479 | −.001276 [−.002254, −.000330] | .181949 → .181874 |
+| Teams | .140659 | .139202 | −.001458 [−.002339, −.000598] | .180154 → .180025 |
+| Maps | .139410 | .138067 | −.001343 [−.002148, −.000577] | .180383 → .180294 |
+
+The gain was clearest when projected access connected at most two players per fight and at least one pair existed. Across 561 openings the strict gain was .003802 [.000444, .007320]. The 278 openings with larger components were inconclusive. A round can enter both groups at different clocks. All three clock estimates improved separately, with uncertainty at the first clock. The strict winner change spans zero [−.000194, +.000054]. Treat this as progress on exchange prediction only.
+
+**Alternatives.** Supervising which rival received the credit improved strict death Brier from .019037 to .018971 and per-player summed HP error from .131978 to .131478. Top killer identification among actual gun deaths remained inconclusive. The direct three-output control masks the extra losses in the credit experiment. The earlier stride motion control instead sets extra targets to zero.
+
+Adding speed, vertical movement, braking and approach direction gave .141390 strict team MSE. No clear advantage over the prior .140755, stale motion or rotating movement among teammates. A ridge regression within each training fold reconstructed recent step indicators using motion, crouch and current sight. Strict Brier was .100756 versus .182152 for the training mean. Feeding only the unexpected part of those step indicators raised strict team MSE by .000687 [.000210, .001172]. This measures demo messages, not perception.
+
+Run crocoiteeuclasestride net, label, credit and residual after Euclase cue, then score, edge, watch, scale, stop, compare and component. Four local banks and seven tables reproduced byte for byte. Development only. The interval comparisons are exploratory and the preplant sample requires enough future follow-up.

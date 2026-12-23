@@ -8,7 +8,7 @@ from crocoitephenakitescore16 import STATE
 FILE = ROOT / "crocoiteeuclasebalancenet-local.npz"
 
 
-def train(x, y, mask, hp, tr, te, mode, seed=7731):
+def train(x, y, mask, hp, tr, te, mode, seed=7731, *, heads=None, edge_loss=None, attribution=False, augment=None):
     normalized = isinstance(mode, dict)
     if normalized:
         mode = mode["graph"]
@@ -39,17 +39,24 @@ def train(x, y, mask, hp, tr, te, mode, seed=7731):
 
     def run(ix, weights, training):
         a, b, c = weights
-        z = x[ix].flatten(1, 3)
+        batch = x[ix]
+        if augment is not None:
+            batch = augment(ix, batch)
+        z = batch.flatten(1, 3)
         z = torch.cat([z, torch.ones_like(z[:, :, :1])], 2)
         scores = (F.dropout(F.silu(z @ a), 0.25, training) @ b + z @ c).view(n, -1, 10, 5, m)
-        total = (F.softplus(scores + prior) * mask[ix].unsqueeze(4)).sum(3)
-        return total + torch.log((-torch.expm1(-total)).clamp_min(1e-10))
+        hazard = F.softplus(scores + prior) * mask[ix].unsqueeze(4)
+        total = hazard.sum(3)
+        logits = total + torch.log((-torch.expm1(-total)).clamp_min(1e-10))
+        return logits, hazard
 
     for step, ix in enumerate(draws.unbind(1)):
         opt.zero_grad(set_to_none=True)
-        logits = run(ix, params, True)
+        logits, hazard = run(ix, params, True)
         lab = y[ix]
-        loss = F.binary_cross_entropy_with_logits(logits, lab, reduction="sum") / 180
+        loss = F.binary_cross_entropy_with_logits(logits[..., :heads], lab[..., :heads], reduction="sum") / 180
+        if edge_loss is not None:
+            loss = loss + edge_loss(ix, hazard, logits)
         err = (logits[:, :, :, 0].sigmoid() - lab[:, :, :, 0]) * hp[ix]
         swing = err.sum(2).square().mean()
         if graph is not None:
@@ -71,13 +78,20 @@ def train(x, y, mask, hp, tr, te, mode, seed=7731):
                 for a, b in zip(avg, params, strict=True):
                     a.add_(b / 140)
     with torch.no_grad():
-        out = np.zeros_like(y.cpu().numpy()[:, :, :3])
+
+        def forecast(ix):
+            logits, hazard = run(ix, avg, False)
+            prob = logits[:, :, :, :3].sigmoid()
+            if not attribution:
+                return prob
+            rate = hazard[..., :3]
+            credit = rate / rate.sum(3, keepdim=True).clamp_min(1e-20)
+            return torch.cat([prob, (credit * prob.unsqueeze(3)).flatten(3)], dim=3)
+
+        out = np.zeros((*y.shape[:2], 18 if attribution else 3), dtype=np.float32)
         ids = np.stack([np.resize(np.flatnonzero(h), te.sum(1).max()) for h in te])
         pred = np.concatenate(
-            [
-                run(gpu(piece), avg, False).sigmoid()[:, :, :, :3].cpu().numpy()
-                for piece in np.array_split(ids, 1 + ids.shape[1] // 32, axis=1)
-            ],
+            [forecast(gpu(piece)).cpu().numpy() for piece in np.array_split(ids, 1 + ids.shape[1] // 32, axis=1)],
             axis=1,
         )
         assert np.all(te.sum(0) == 1)
