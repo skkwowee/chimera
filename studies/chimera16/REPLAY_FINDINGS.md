@@ -6291,3 +6291,39 @@ In a separate matched-width experiment, identifying the defender with the strong
 In 4,071 nonlethal contests, competing targets help predict whether the rival's next discharge damages someone other than the shooter, .02045 to .01790. Pooling candidate players reaches .01755. All 11 multi-hit replies occur in 101 overlapping lines. Round-win evidence remains weak.
 
 Across 22,101 quiet readings with a blocked rival, removing a probability floor improves direct rival-death Brier from .001778 to .001765 but assigns zero probability to 11 of 39 deaths. Forecasting helper alignment first reaches .001710, gain .000055 [.000019, .000088]. Mean forecast .179% versus .176% observed. First readings remain uncertain. Only 11 aligned helpers died and all 16 helper-death alerts at 5% were false.
+
+## Carminite | Which teammate is drawing the threat?
+
+### An opponent's alternatives improve injury prediction
+
+At 74,295 development misses, average the squared error across living slots at each decision, then across decisions. Forecast opposing gun damage in the next second. Fit separate injury heads conditional on surviving or dying by two seconds or round end. At scoring, integrate the held Pyromorphite roster probabilities. The direct head sees the same current inputs but lacks this separate roster forecast. With both incoming angles and teammate context the direct head scores .063211 and the integrated prediction .059495. The gain comes primarily from predicting injuries to players who fall. For the joint event of injury and survival the direct head is slightly better (.034246 versus .034356).
+
+For each player identify the strongest estimated threat using smoke-adjusted rays, aim, flash state and recent directed damage. Hold the second opponent's features fixed and compare two directions of support.
+
+| Additional geometry | Injury Brier |
+| --- | ---: |
+| Neither direction | .059744 |
+| Ally covering the threat | .059651 |
+| Threat also lined up on allies | .059489 |
+| Both | .059495 |
+| Both against rotated opponent | .059756 |
+
+Shared exposure gains .000255 [.000188, .000321] across 61 series and .000236 at the first reading per round. Team and map refits gain .000233 and .000229. Adding cover on top of shared exposure does not clearly help. In the simpler one-opponent experiment, dropping projected motion costs .000112 and masking recent individual report, damage, kill and step features together costs .000092. These controls leave other cues and the roster model intact. They do not isolate hearing.
+
+### Damage to survivors carries some round information
+
+Fit the round model with realized casualty changes and gun damage to survivors in training folds. At evaluation, average over the held 36 casualty outcomes. Within each count, combine each player's survival probability with their predicted damage conditional on survival, then use the expected team burden in the logistic equation. This approximation ignores residual dependence on other deaths. Individual losses are capped at 100 HP. The three-seed damage model's two-second mean squared error in units of 100 HP falls from .055647 direct to .051736 staged, but survivor-only error is essentially tied.
+
+| Round forecast | Strict | Team refit | Map refit |
+| --- | ---: | ---: | ---: |
+| Counts and routes | .140290 | .138961 | .139573 |
+| Add one-second injury indicators | .140170 | .138855 | .139437 |
+| Add two-second HP loss instead | .140092 | .138796 | .139365 |
+
+The two-second gain over counts is .000197 [.000058, .000334], positive in 35/61 series. First readings improve .200642 to .199992. The gain persists with armor held fixed (.140219 to .140030), although adding armor to the damage model is uncertain. A constant training rate scores .140344, pooling both teams .140389, a separate mean for each team .140106 and rotating individual forecasts within teams .140100. The evidence supports estimating which team absorbs damage. Identifying exactly who absorbs it adds no reliable round gain yet. Dividing by projected survivors scores .140153. All intervals are pointwise, conditional on development predictions and exploratory model selection.
+
+### Earlier coordination tests
+
+Among 984 surviving trios with a previous overlap, same-discharge double hits in eight ticks occur in 3/358 broken lines versus 41/626 persistent lines. The difference is −5.71 percentage points [−7.88, −3.71]. Either-player damage stays near 25.4% in both groups. Across 18,361 forecasts the staged double-hit model improves .005702 to .005393 but worsens round forecasts.
+
+At 19,964 quiet blocked readings, projecting movement improves helper alignment before danger from .011217 to .009919. Most gains arrive within 250 ms. The 375–500 ms estimate remains uncertain. The trader's side wins 156/238 helper-first cases and 180/328 danger-first cases. This is descriptive. On the separate 1,584 post-kill clocks, distance-weighted counts and timed site pressure improve .14728 to .14629, but untimed pressure ties and first, team and map intervals include zero.

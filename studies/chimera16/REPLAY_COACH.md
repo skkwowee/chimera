@@ -4039,3 +4039,11 @@ For offline spectator review, use the first 50% crossing per eligible round. The
 Restricting the missed shot to another T gives 168 alerts in 1,634 eligible rounds. There were 108 hits, 60 false alarms and 35 hits with at least half a second of lead. The teammate need not be escorting the holder. In FURIA–Vitality Inferno R12 tick 102528, T4 misses and T2 dies 1.61 s later. Compare MOUZ–Vitality Dust2 R1 tick 4725, where the 72% warning misses the window because T1 lives another 2.22 s.
 
 In Aurora–FURIA Inferno R15 tick 133203, CT4 hits T3 and kills T5 three ticks later. Review the overlap from the spectator view. The direct other-target marker at 25% gives 53 hits and 62 false alarms with 47 ms median lead. In player review, freeze before contact and check whether the player could see a teammate crossing their own firing line. Keep enemy positions, inferred hearing and future outcomes out of player advice.
+
+## Carminite | Review the opponent's other options
+
+When the shared-exposure model first drops a player's one-second injury estimate by at least ten percentage points, 102 of 405 flagged players take damage. Mean predicted risk moves from 39.0% to 26.1% against 25.2% observed. These readings were selected by prediction change. They do not establish that a teammate deliberately distracted an opponent.
+
+At each miss, select the highest-risk other teammate who has taken no opposing gun damage for half a second. The first 50% crossing flags 709 of 1,794 rounds, with 469 hits and 240 false alarms. Expected 61.2%, observed 66.1%. Median lead is 219 ms, with 218 hits at least 250 ms early. In MOUZ–Vitality Nuke R9 tick 72017, T1 misses and T3 takes damage 33 ticks later. In R2 tick 9367, T5 takes damage after 149 ticks, outside the forecast.
+
+Spectator replay example. In MOUZ–Vitality Mirage R19 tick 149099, CT5 kills T5 and damages T2 eight ticks later. At 20%, double-hit markers produce 22 hits and 47 false calls with 78 ms median lead. For player review, rewind to the approach and check whether the player could see a teammate crossing the same lane. Review lateral spacing and whether both players could still cover each other. Do not present an unseen opponent's aim or inferred hearing as known.
