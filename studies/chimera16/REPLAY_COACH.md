@@ -5089,3 +5089,26 @@ The .40 queue covers only 1.7% of all rounds. Its precision interval is 48–84%
 - 3623 / 11. Focal death at +33 with no teammate damage inside the window. A false alert is a reason to check the sightline, never evidence of a missed obligation.
 
 **Player review** — “Before you committed, who had a shot at the same lane? Was that angle still available when you took damage?” Answer from the player's view and team communications. Keep inferred enemy identities and unseen positions out of advice.
+
+### Euclase Iolite · Who returns damage first?
+
+Only use this queue after confirming the damage pair in spectator replay. The 81.3% identity score assumes someone helped and had a living alternative. It does not measure how often a prediction of help comes true. The practical test picks the first qualifying contact in a round without earlier teammate damage to this shooter since the landmark. Each candidate's score sums the chances they are first before or after a focal gun death within the next second.
+
+| Strict updated geometry | Selected | Hits | False alarms | Mean score | Observed | Median follow-up on hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Any teammate ≥.40 | 101 | 52 | 49 | .552 | .515 | 227 ms |
+| Particular teammate ≥.20 | 201 | 75 | 126 | .356 | .373 | 312 ms |
+| Particular teammate ≥.30 | 122 | 57 | 65 | .442 | .467 | 297 ms |
+| Before death or survives ≥.20 | 99 | 31 | 68 | .346 | .313 | 219 ms |
+| After focal death ≥.20 | 110 | 26 | 84 | .291 | .236 | 500 ms |
+
+The .20 named queue covered 11.3% of rounds, with series interval 29.7–45.9% for precision. Ten alerts had the wrong helper and 116 had no helper. Of the 75 correct, 36 were before or with survival, 38 after and one tied. Team and map refits found 77/198 and 75/201. The median cached frame was 94 ms old at strict selection. The original frame queue found 52/174 with a median age of 531 ms. Selection differs, so compare the paired Brier scores in REPLAY_FINDINGS to assess the update.
+
+**Spectator clips** (landmark / directed link, zero-based player slots, ticks after contact)
+
+- 3623 / 10. Slot 0 hits the shooter at +3, before the focal death at +36. Check for a pre-existing angle. Three ticks do not establish a conscious response.
+- 3306 / 2. The focal player dies at +17. Slot 1 hits back at +24 and the shooter dies at +36. This is retaliation.
+- 3739 / 39. The model picked slot 9. Slot 5 got there first at +4. Inspect both sightlines.
+- 3651 / 21. The prediction selected slot 0, but nobody returned damage within a second.
+
+**Player review** — “Before you swung, who was ready to follow? Could they see the same lane, and would your spacing let them fire in time?” Review the player's recording and communications before drawing conclusions. Keep hidden positions and inferred perceptions out of advice.
