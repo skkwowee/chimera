@@ -4025,3 +4025,9 @@ The second call got the carrier as first victim 97 times. Only 48 of those led t
 * MOUZ–Vitality, Nuke round 10, tick 82,486. The model gave T3 a 16% chance of trading carrier T1. CT3 died first instead. A likely responder only matters if the opening actually unfolds.
 
 **Player review.** From your own view, mark where you first had a shot at the angle your teammate was clearing. Were you ready to fire then? Compare the time it took to get a second angle with the time your teammate stayed exposed. After a trade, check who could continue toward the objective.
+
+## Wulfenite | Replay markers for plant completion
+
+First crossing of .75 per eligible round. Five seconds flags 204/1,793, with 173 completions, 31 false alarms, 82.4% expected versus 84.8% observed. Median successful lead is 2.47 s, only 45 exceed three seconds. Ten seconds flags 330, with 287 hits and 43 false alarms, 82.1% expected versus 87.0% observed and 3.91 s median lead.
+
+Spectator review only. MOUZ–Vitality Nuke round 9 tick 72908 scores 87% and the plant completes 2.95 s later. FURIA–Vitality Overpass round 11 tick 101739 scores 86% with no completion. Review who could cover the carrier during the stop. Player review should use the player’s own view and available cues. Neither marker proves a player heard a cue or that stopping caused a win.
