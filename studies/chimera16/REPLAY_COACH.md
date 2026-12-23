@@ -4324,3 +4324,14 @@ Examples at the 30% setting, using side-relative slots.
 - Vitality–MOUZ Dust2 R11 tick 92774. CT5 has a 48% forecast of dying to T1. CT5 dies 73 ticks later to a different opponent.
 
 For player review, hide the threat overlay and replay the original view. Ask “When you turned, what did you expect to happen next? Which angle were you leaving?” Compare the answer with available cues. Never identify a screened opponent from the spectator forecast or infer that a turn proves a sound was heard.
+
+## Crocoite | Where did the player turn after gunfire?
+
+Use a spectator replay with the observer's original view. Mark the shot, then check where the observer is aiming 16 and 32 ticks later. Measure a turn as a reduction of at least 12 degrees in aim error toward the original bearing. The shooter may already have moved. An open line and a hit are separate events.
+
+Taking the first 30% alert per round gives 135 calls in 837 matched rounds (16.1% coverage). The model forecasts 40.2% on average, but only 39/135 turn by the half-second sample. There are 96 false alarms and seven recorded replies to the shooter within two seconds. The half-second interval is the forecast horizon, not measured reaction latency.
+
+- Vitality–MOUZ Nuke R2 tick 9315. T4 has a 42% forecast of turning toward CT2. T4 misses the turn threshold at +16 but meets it at +32. T4 does not damage CT2 within the window.
+- Vitality–Falcons Anubis R15 tick 135850. T5 has a 30% forecast of turning toward CT1. T5 misses the threshold at both samples but later damages CT1.
+
+For player review hide the spectator information. Ask “What were you holding when the shot happened? What could you hear or learn from your teammates? If you turned, who could cover the angle you left?” Avoid treating a logged shot as proof the player heard it.

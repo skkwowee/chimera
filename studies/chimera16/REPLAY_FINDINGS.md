@@ -6822,3 +6822,28 @@ With close matching, the gunfire gap is 18.6 points for the original shooter in 
 **Threat ranking.** Rank live opponents by estimated incoming aim through a clear line, range and geometry. Adding the highest-ranked opponent's properties and forecasting death by rank improves Brier for damage given outside the duel .058422 to .057169. Replacing those properties with the second threat when possible gives .058016, gap .000847 [.000251, .001482], with team/map gaps .000764/.000801. Removing rank-specific supervision while retaining those features scores .057189. The resulting round blend .209347 trails the earlier anchored .208876.
 
 Requires the previous flash caches. Run net, score, end, audit, price, split, turn, look, match, place, threat, source and bridge. Prefix crocoitestride and suffix 16.py. Four GPU banks, one local probability bank and nine aggregate CSVs reproduced byte for byte. Comparisons are exploratory after repeated development selection.
+
+## Crocoite | Fresh shots and delayed turns
+
+**Sampling change.** Start from 35,651 preplant firearm onsets in all 83 development demos. A shooter must have no discharge in the preceding 32 ticks and at least one second must have elapsed since freeze time. No injury requirement. Sample exact poses in freeze roster order, including health, view, stance, flash timer and equipment. Estimate static head and body lines and approximate smoke occlusion. Local extracts occupy about 247 MiB. These are new development cohorts and scores cannot be compared directly to injury-selected openings.
+
+**Same observer, same clock.** Match the shooter to a different silent opponent of the same observer. Require no sampled line to either at −16, −8, −1 and 0, range below 1,400, aim error 20–135 degrees, direction cosine below .8, both targets live, observer unflashed and without recent shots or received firearm damage. Match current angle, distance, eight-tick displacement and previous rotation within 35 degrees, 550 units, 24 units and 10 degrees respectively. There are 1,947 pairs in 837 rounds from 61 series. Average within round and bootstrap by series. Pose changes use fixed endpoints at onset. A turn reduces error by at least 12 degrees at the specified sample while alive and still preplant.
+
+| Interval, ticks | Toward shooter | Toward control | Difference in points |
+|---|---:|---:|---:|
+| −32 to −16 | 5.71% | 6.04% | −0.33 |
+| 0 to 8 | 3.58% | 3.45% | 0.13 |
+| 0 to 16 | 6.61% | 6.02% | 0.59 |
+| 0 to 24 | 11.37% | 8.41% | 2.96 |
+| 0 to 32 | 16.47% | 9.62% | 6.84 |
+| 0 to 48 | 22.45% | 13.68% | 8.77 |
+
+At half a second the gap is 6.84 points [4.39, 9.62]. Tight matching (20, 350, 12, 5) leaves a 6.45-point gap over 392 rounds. Restricting to a single recent discharge across the roster and no opposing firearm injury in the previous second through onset leaves 6.50 points across 522 rounds. A joint outcome requiring the turn, neither line opening at sampled updates and no incoming firearm damage gives 15.22% versus 8.80% over the original denominator. The earlier −16 to 0 interval is itself matched. No inference about actual hearing follows from these observational tests. Shared plans, communication and brief unobserved exposures remain possible.
+
+**Prediction and follow-through.** Half-second turn Brier .109467 against .109865 hiding the shooter flag and .110147 randomly flipping it for half the pairs. Improvement over the randomized flag survives team and map refits. Reset at +32 among 1,702 pairs with all three players alive and no observer hit on either target since onset. Of the 1,669 pairs still screened at each sample, 23/246 turning observers hit the shooter by +128 versus 9/1,423 without the turn, a gap of 8.72 points [5.55, 12.01]. These are pair-weighted rates with series resampling. Death also rises from 2.81% to 7.32%. Observer-side win difference −2.79 points [−10.25, 4.65]. Adding rotation history to current aim only improves reply Brier .020281 to .020128 with an interval crossing zero. Do not convert the association into a recommendation.
+
+**All ten and round value.** Sample the first qualifying five-on-five onset in each five-second bin. At +32 require ongoing preplant play, reliable health and both sides alive. Average updates within each of 1,751 rounds. A direct model using updated resources, site access, sight and aim scores .214443 against .219329 frozen. Updating only time and live counts gives .216179, a paired gain for full of .001736 [.000516, .003002]. Updating resources as well gives .215322, gain .000880 [.000163, .001650] with team and map gains .000915 and .000647. Using current visibility but keeping initial aim summaries gives .215274. Rotating view angles among live teammates gives .214717 and retaining original angles on refreshed positions gives .214586. Neither difference reliably isolates correct aim identity.
+
+For the nine other slots, updating player death risks to a common +128 deadline gives .015051 versus .018254 recording known deaths only and .016634 swapping teammates' action features. The model also learns kills, damage, gunfire and trades. An equal blend of the direct probability with the initial prediction adjusted for expected casualty changes gives .214375, only .000068 better than direct [−.000582, .000751]. The all-ten updates help forecast casualties. Added round value beyond current state remains unconfirmed.
+
+Run raw, ray, pair, hide, net, score, ten, price, state, react, answer and link with prefix crocoiteonair and suffix 16.py. The 83 local extracts were built once and checked for event alignment. The ray cache, three GPU banks and eight aggregate CSVs reproduced byte for byte. All comparisons exploratory, development only.
