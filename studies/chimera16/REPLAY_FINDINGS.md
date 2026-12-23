@@ -7152,3 +7152,19 @@ At four seconds the strict round-weighted summed path Brier is .598965 versus .5
 **Refresh.** Revisit the same absolute deadline after 16 and 32 ticks only while preplant, both sides and the killer still alive, and before the next qualifying gun death. All three clocks share training folds, with 24,867 eligible snapshots. At +32 the strict player model improves summed path Brier from .56693 with the original prediction to .54061. A refit using the original inputs plus elapsed time scores .56705. Refreshing the board summary while keeping old individual inputs gives .54332, with a paired gain of .00113 to .00423 for refreshing both. Team and map refits show the same direction. Direct win Brier at the first eligible +32 snapshot is .184789 versus .183851 from the updated paths, with uncertainty crossing zero. Comparing clocks without matching survivors would confound progress with case selection.
 
 Reproduce after Feed and Bond with crocoitefork scripts net, score, long, checklong, set, pool, role, rolescore, refresh, update, live, livescore and fields. Six GPU banks and seven aggregate tables repeated exactly. Comparisons share development evidence and exploratory choices. Validation and independent confirmation remain closed.
+
+### Bearing · what survives a broken sightline?
+
+Development only. At 8,718 Feed kill snapshots in 1,780 rounds, augment Fork's ten-player shared model only for living players with no estimated clear smoke-aware enemy line. Predict the ordered sides of the next two opposing gun deaths within four seconds or earlier plant/end. Round-weighted summed Brier, lower is better.
+
+| Split | Straight proximity | Add routes | Add facing | Full |
+| --- | ---: | ---: | ---: | ---: |
+| Strict | .581449 | .573488 | .566694 | .566003 |
+| Teams | .576676 | .569101 | .562002 | .561656 |
+| Maps | .578696 | .570688 | .563718 | .563171 |
+
+Directed AWPy shortest paths use nearest centers within 180 units, fall back to straight distance and never undercut it. They approximate possible detours. Strict paired series gain intervals were [.005571, .010356] for routes and [.004695, .009003] for current alignment to opponents. Substituting a living teammate's facing gave .573186, stale facing .567835 and travel alone on routes .573120. Full includes movement, angular change and demo cues. Muting cues gave .566161. These spectator features use hidden enemies. First eligible round win Brier improved from direct .189946 to .187730 but the gain over matched .188247 was inconclusive.
+
+Across 187,124 screened player–opponent pairs, 14,660 had earlier own or living ally sightline samples in eight seconds. Sample earlier event snapshots with clear line, within 45 degrees and no estimated observer flash. Sparse coverage and unknown communication preclude claims about perception. Four-second pair gun damage Brier on history rows fell from .107051 with timing to .101564 with location, versus .106932 substituting another enemy at the same tick. Excluding recent pair damage and current killers left 8,158 ally-only rows, .073825 to .067403 versus .072501 substituted.
+
+Refitting exclusively on history rows without present opponent coordinates, timing scored .105058, adding distance and height .099983 and adding current facing toward the remembered point .096395. Paired series gain over distance [.002531, .004661]. Earlier facing scored .097424. Team and map refits gave .095950 and .095850 with current facing. Motion added no clear benefit. Selection still requires spectator geometry. Next compare route distance to past locations and test visibility-independent sampling.

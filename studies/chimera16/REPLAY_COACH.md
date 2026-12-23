@@ -4524,3 +4524,11 @@ The return call hits 244/405. A repeat kill hits 48/85. Even when no rival has a
 * Vitality–MOUZ, map 2 Dust2, round 14, tick 126217. The 41% same-side call expires without another qualifying death.
 
 **Player POV.** Rewind before the feed changed and hide the overlay. Ask “Whose angle were you covering? How far would you have to move to help? What could you check before committing?” Compare your movement with the nearest teammate's timing using only what was available in your view or comms. A two-loss prediction cannot establish blame or prescribe a swing.
+
+### Bearing · ask about the last known line
+
+Pause before showing the spectator overlay. Ask “Which angle did you last clear, how long ago, and which exit could your teammate cover?” Show only the player's own confirmed evidence in their view. Never put a hidden opponent on screen or assume a teammate called.
+
+For review only, take the first own-history prediction of at least 35% per eligible round. Strict development caught a gun damage exchange on 241 of 540 calls across 824 eligible rounds, with 299 false alarms. The mean forecast was 44.7% against 44.6% observed. Median hit lead was 58 ticks (0.91 s), with 171 hits at least half a second early. Team and map refits hit 256/552 and 255/563. Raising the threshold to 55% left 51/86. Sparse sampling and spectator selection rule out live recommendations.
+
+Spectator review examples on Vitality–MOUZ Nuke map 1, using demo slots. Round 2 tick 5608, slot 8 vs 4 scored 41.5% after a sample four ticks earlier and exchanged damage 85 ticks later. Round 5 tick 32293, slot 1 vs 9 scored 41.3% after 121 ticks and exchanged damage 48 ticks later. Contrast round 3 tick 16463, slot 3 vs 9 at 49.5% after 68 ticks with no exchange by cutoff.
