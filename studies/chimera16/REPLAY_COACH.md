@@ -4618,3 +4618,20 @@ Vitality–MOUZ Nuke spectator bookmarks at the exact .20 threshold
 - Round 11 tick 88933, slots 2 to 5 at .448, a different pair scored after 13 ticks.
 
 Begin with the player's camera and hide the observer overlay. Which angle does continuing this strafe expose? Could a visible teammate cover it? Then compare the actual route and timing with the spectator projection. Do not disclose an unseen opponent or infer that the player saw or heard them.
+
+### Beryl | Review the gap between opening and return
+
+Offline spectator bookmarks only. Take the first qualifying alert in each of 1,779 development rounds. Use the field mixture and average projected and reverse-edge ranks. Impossible trades count as no return.
+
+| Prediction | Flags | Hits | False alarms | Expected | Observed | Median ticks to first kill / reply |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Any rapid trade at .12 | 489 | 92 | 397 | .180 | .188 | 27 / 75.5 |
+| Named trader at .08 | 222 | 24 | 198 | .122 | .108 | 16 / 43.5 |
+| Exact three-player chain at .08 | 191 | 25 | 166 | .125 | .131 | 17 / 45 |
+
+Only four exact hits led the opening by more than 32 ticks. The forecasts can be reasonably calibrated while still being poor live warnings.
+
+- Vitality–Falcons Anubis round 11 tick 93786. The .177 chain matched when slot 7 killed slot 3 after 13 ticks and slot 1 returned the kill after 45 ticks from observation.
+- Vitality–MOUZ Nuke round 2 tick 9388. The .156 forecast had the right opening pair, slots 7 and 3. The killer died 125 ticks after that opening, outside the rapid window. Review this as a timing miss.
+
+Replay both perspectives independently. When did the teammate first have a clear angle? Did the original swing leave enough time to assist? Check the actual footage before inferring intention. Keep projected opponents, hidden angles and inferred sound knowledge out of player-facing advice.

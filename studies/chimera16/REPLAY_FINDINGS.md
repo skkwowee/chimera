@@ -7292,3 +7292,25 @@ A second strict seed reproduced the next-edge improvement (.523001 to .514042). 
 **Longer chains.** Additional all-cause deaths beyond the first two gun events appeared in 352 of 1,336 two-kill paths. There were also 37 of 4,082 quiet and 22 of 2,396 single-kill paths with extra losses. Other losses can precede a terminal gun kill. Six tied paths have a separate distribution. Fit smoothed path frequencies and shared logit adjustments for extra losses from training boards only, then integrate every possible path using held-out Riposte probabilities. No observed test path selects a forecast. The three-or-more-death Brier improved from .038347 with frequencies alone to .035645 with refreshed state, versus .036057 with feed state. Garnet still won at .034444. Repricing predicted identities using equipment, health and killer status after assignment scored .126828 versus .126773 without those terms and .126760 rotating roles. No clear role gain.
 
 Reproduce under crocoiteopal*16.py with chain/value, role/bench, track/compare, ray/peek/test/review, pool/propagate and repeat/seed. Six local banks repeated by hash and eight aggregate tables repeated byte for byte. Validation and independent confirmation stayed closed. Next test whether nearby teammates can enter the projected lane quickly enough to return a kill.
+
+### Beryl | Who can contest the second fight?
+
+Same 7,820 intact development boards at feed +32. Hold Opal's first-duel distribution fixed. For each possible first kill, remove the hypothetical casualty and project the remaining lines at 8, 16 and 32 ticks using frozen smoke and fixed viewing angles. Separate opportunities for a return against the killer, a repeat kill, and other duels on either side. All of this uses spectator geometry.
+
+Train a separate follow-up model on observed training edges, marginalizing four predicted delay bins at evaluation. The six branches are no second event, rapid or slower exact return, other answer, repeat killer and other same-side loss. Rapid means the second gun kill eliminates the first shooter within 96 ticks. The deadline remains feed +256 or earlier plant or end. Ties retain their separate path. A second head trained jointly with first-edge prediction supplies conditional branch probabilities. Average the two heads equally. In the final comparison, move impossible continuations to no second kill in both systems, preserving first-edge probabilities. This matters when one side has no surviving responder.
+
+| Strict development Brier | Opal with correction | Beryl with correction | Paired series interval for gain |
+| --- | ---: | ---: | ---: |
+| Ordered path | .517446 | .515202 | .001141 to .003405 |
+| Exact casualty set | .544080 | .542560 | .000674 to .002426 |
+| Individual death | .063871 | .063539 | .000225 to .000444 |
+| Rapid trade | .038205 | .037842 | −.000006 to .000750 |
+| Round win | .126354 | .126375 | −.000132 to .000089 |
+
+Team and map refits improved path Brier by .003124 and .001970 and exact set Brier by .001956 and .001357. The rapid-trade gain cleared zero only on team refits. No reliable win improvement. Use the continuation model for replay sequences and keep the existing win benchmark. Development search only, with both reserves closed.
+
+**Mechanism checks.** Before mixing, the field model scored .516828 for ordered paths versus .518993 without survivor opportunities, .518095 pooling all lanes, .518864 substituting different live teammates for the hypothetical pair, .517802 reversing motion and .517532 using static positions. With only projected teammate access, adding delay bins changed .519085 to .519061. These tests support tracking which fights remain possible. They do not establish that a player noticed a cue or chose to coordinate.
+
+**Trader identity.** There were 362 rapid and 96 slower exact returns here. Given an observed first pair and a known rapid return with multiple candidates (329 boards), uniform rank Brier was .649149, range .354797, pose .320218, projected access .329245, reversed .342138, wrong opponent .319702 and projected plus shots, steps and damage .335737. Transferring reverse duel probabilities scored .324193. Averaging transfer and projected rank reached .314869. The prospective actor score including no rapid return moved only from .078820 for transfer to .078807 for the blend. Avoid interpreting conditional rank as forecast accuracy.
+
+The earlier Riposte trader timing bug was fixed and its two dependent aggregates regenerated in a1f258f. Beryl uses its identity label helper only. Reproduction order under crocoiteberyl*16.py is net/compare, rank/which, branch/score/review, field/follow/call/price. Four prediction banks reproduced by hash and seven aggregate tables by byte comparison.
