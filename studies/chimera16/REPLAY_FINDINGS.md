@@ -6423,3 +6423,36 @@ For round odds, integrate predicted reports and conditional damage with predicte
 
 - Restrict to 18,376 readings where the helper had exchanged no damage with other opponents for one second. Predicting an exchange with another opponent within 250 ms improved from .012327 to .008340, gain .003987 [.002193, .005969]. Geometry alone scored .008262. Even excluding recent shots along aligned competing lines, Brier went from .008555 to .006087. First readings and helper arrival remained inconclusive. The win comparison also varies with rival count.
 - In 1,182 overlapping trios the step-report gain for return damage shrank from .002448 to .000744 [−.000016, .001495] after adding one second of motion history. Team, map and first-reading intervals included zero. Movement explains much of the apparent signal. No evidence here establishes that anyone heard steps.
+
+## Crocoite order — Who lands damage first?
+
+Development only, 61 series. **Recent injuries retained predictive value after controlling for stale health.** The earlier comparison of shooting and damage timing was sensitive to repeated observations. Separate those two findings.
+
+### Update survivors' health before valuing the round
+
+Of 1,584 post-kill misses, 57 had recorded damage to a survivor after the last pose through the miss. For 41 of 61 affected slots we recovered the reported remaining health. Elsewhere we subtracted logged damage and tested a one-point rounding adjustment per event. Updating health alone moved win Brier from .143232 to .143221. The survival forecast remained fixed.
+
+Exclude all such updates from both price fitting and scoring. On the remaining 1,527 readings, adding recent injuries and incoming aim weighted by recent damage dealt improved .144007 to .143170. Series gain .000837 [.000154, .001523], team refit .000692 [.000019, .001367], map refit .000790 [.000109, .001486]. This narrows one explanation for the association. It cannot identify a causal effect of a player's reaction.
+
+Give the 988 remaining rounds equal weight by averaging losses within round. Separate injury recency for the shooter, teammates and opponents improved .148113 to .147143, gain .000969 [.000107, .001837]. Team and map gains were .000811 and .000927. Teammates alone gained .000391 [.000063, .000756]. Separating the three groups beat a single injury difference by only .000196 [−.000073, .000514]. The incremental role and aim effects remain uncertain.
+
+### Correct the timing comparison
+
+The 11,611 observations cover 6,142 miss triggers and 5,713 round-ticks. The busiest 90 rounds supplied 4,776 observations. Average losses over triggers sharing the same round, tick and three player roles, then average distinct tuples per round. This handles 858 repeats while retaining different shooter context. For first-tick scoring average all tied tuples, which matters in 489 of 900 rounds. Selection requires an eligible trio in the preplant miss sample.
+
+On the previous nine-class damage task, the report model's apparent gain over direct prediction fell from .002188 per row to .000760 [−.001255, .002671] per round. Team and map refits reversed to −.000528 and −.000273. Retain the direct baseline.
+
+### Separate hit order from time bins
+
+Of 1,809 dual hits, 964 share a timing bin. The rival hit first 1,318 times, the helper first 429 times and 62 were tied. Use ten classes covering no hit, either single hit early or late, either player first with a gap of at most 16 ticks or longer, and same tick. Single-hit classes count as first for their respective shooter. These are firearm injuries within a second, with no kill or trade requirement.
+
+| Equal-round ten-class Brier | Strict | Team refit | Map refit |
+|---|---:|---:|---:|
+| Prior bins with training-fold order frequencies | .696904 | .695166 | .698144 |
+| Predict order via ordered reports | .700527 | .696876 | .698325 |
+| Two timing forecasts with frequency conversion | .693212 | .691799 | .693772 |
+| Two timing forecasts with learned order | .692717 | .691221 | .693023 |
+
+One branch samples with the square root of each row's equal-round weight and predicts timing bins plus feasible order within each bin. The other combines the previous report-based timing forecast with order learned under uniform sampling. Average their probabilities equally. Strict gain over the prior .004187 [.002226, .006121], first tick .003400 [.001042, .005775]. Replacing square-root sampling with uniform sampling cost .002585 [.001244, .003981]. Against the same two timing forecasts with frequency conversion, learned order gained only .000494 [−.000110, .001057]. Most of the improvement came from the timing forecasts. The square-root branch alone scored .692816.
+
+**Transfer to round wins remains weak.** Explicitly swap friendly and hostile resource blocks when the trigger comes from the other side. Distinguish friendly and hostile shooter attributes. On equal-weight rounds, integrating predicted order independently of casualty margin moved win Brier from .143588 to .143681. The earlier signed design moved from .143116 to .143201. Adding injury recency alone to the reoriented baseline gained .000210 [−.000648, .001135]. The post-kill result does not clearly extend to this sample. Intervals condition on fitted predictions and omit search correction.

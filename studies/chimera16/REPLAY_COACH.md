@@ -4086,3 +4086,19 @@ When the helper had been quiet for half a second, only 15 of 732 rounds reached 
 - Falcons–FURIA map two Mirage R16, tick 135903. T2 and T4 had taken hits nine and three ticks earlier. The shot-weighted injury model lowered T odds from .382 to .229 and T lost. Across first 80% win forecasts it flagged 486 of 1,006 rounds, winning 440 with 46 misses. Mean forecast .917, observed .905, median 15.23 seconds to round end.
 
 **Player review.** Freeze your recording before you swing. Did you have a clear angle when your teammate first took contact? Check whether you were ready to fire or already occupied. Use the recording and comms to separate what you could act on from what the observer learned afterward.
+
+## Crocoite order — Review the opening hit and the reply separately
+
+**Observer replay.** Across 900 eligible rounds, take the first crossing, choosing the highest forecast on that tick. A helper-first alert includes a helper hit with no rival hit in the following window. A same-tick exchange is unresolved.
+
+| Alert | Flagged | Correct | False | Mean forecast | Observed | Median lead on hits |
+|---|---:|---:|---:|---:|---:|---:|
+| Helper first at 75% | 108 | 94 | 14 | 78.8% | 87.0% | 63 ms |
+| Helper first at 50% | 545 | 349 | 196 | 60.4% | 64.0% | 109 ms |
+| Rival first then helper at 50% | 23 | 16 | 7 | 52.5% | 69.6% | 63 ms to first, 219 ms to reply |
+
+Vitality–Falcons Inferno R12, tick 96106. CT5 hit T1 two ticks later. T2 landed a reply at +13. Compare R3, tick 27776. CT3 hit T1 at +1 and T5 never landed the predicted reply within the second. The 54% and 52% estimates were close. These timings make good replay bookmarks and leave little time for a live warning.
+
+The separate post-kill model with updated health flagged 491 of 1,006 rounds at 80% shooter-side win probability. It averaged 91.6% and won 444 times (90.4%), with 47 false alarms and median 15.45 seconds to round end on correct calls. Falcons–FURIA map two Mirage R1, tick 2313. CT3 and CT4 had taken damage one and seven ticks earlier. Adding injury and damage-weighted aim moved CT from .572 to .444. CT lost. On MongolZ–PARIVISION Dust2 R8 at 63419 the CT forecast rose from .688 to .789 after T3 took damage. CT still lost.
+
+**Player review.** From your own recording, find the first shot you could hear or see. Was your weapon ready and your teammate in a position to help? Mark your first available angle separately from the time you fired. Check communications before inferring why a teammate waited. Observer geometry and demo events alone cannot establish perception.
