@@ -4508,3 +4508,19 @@ The return call hits 244/405. A repeat kill hits 48/85. Even when no rival has a
 * Vitality–Falcons, map 1 Inferno, round 3, tick 27777. The 70% return call expires without a qualifying gun kill.
 
 **Player POV.** Keep the spectator forecast hidden. Freeze on your first kill. Which sightline could you still hold with your remaining ammo? Could you break contact before resetting your aim? Check the next half-second in your own view and listen for recorded calls. The result alone cannot tell you whether continuing the fight was a good decision.
+
+## Fork | Two losses on one side or one on each?
+
+**Spectator replay.** Start the four-second window at an eligible opposing gun kill. Recheck at 16 and 32 ticks only if no further qualifying gun death has occurred and the board remains eligible. Stop at plant or round end. Each question uses its own first 35% call per round. Calls can overlap, so do not add their totals.
+
+* Will there be two more ordered gun deaths? The updated model flags 1,182 of 1,780 rounds and gets 599 right. Mean forecast 51.4%, observed 50.7%. In 151 flagged rounds there is no qualifying death before cutoff. Median lead to the second death on hits is 133 ticks. In 498 hits the call precedes the first death by at least 16 ticks.
+* Will the same side lose both players? 159/394 correct, mean forecast 42.7%, observed 40.4%. Median lead to the second death 113 ticks. Only 68 of the 159 hits involve the same player scoring both kills.
+* Will each side lose one? 100/317 correct, mean forecast 40.9%, observed 31.5%. Only 61 of the 100 hits are exact returns on the first subsequent killer. This forecast is overconfident. Keep it as a review prompt.
+
+**Replay examples**
+
+* Vitality–MOUZ, map 1 Nuke, round 1, tick 2870. Sixteen ticks after slot 2 killed slot 7, both next losses fall on slot 2's team, 77 and 113 ticks after the pause. Slot 6 kills slot 2, then slot 5 kills slot 4.
+* Vitality–MOUZ, map 1 Nuke, round 7, tick 48589. Slot 7 has just killed slot 4. Slot 7 kills slot 3 at tick 48605. Slot 2 kills slot 7 at tick 48752, 163 ticks after the pause.
+* Vitality–MOUZ, map 2 Dust2, round 14, tick 126217. The 41% same-side call expires without another qualifying death.
+
+**Player POV.** Rewind before the feed changed and hide the overlay. Ask “Whose angle were you covering? How far would you have to move to help? What could you check before committing?” Compare your movement with the nearest teammate's timing using only what was available in your view or comms. A two-loss prediction cannot establish blame or prescribe a swing.
