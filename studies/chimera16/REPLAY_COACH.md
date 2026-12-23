@@ -4865,3 +4865,11 @@ For spectators, select the first clock with a blended teammate-hit forecast of a
 In one delayed-weapon example the conditional model alone gave 62%. A teammate hit 29 ticks later and the exposed player survived the second. Another 56% case took 119 ticks, a miss for this horizon. Describe the sequence without assigning intent or credit for a save.
 
 Subtracting early from one-second probabilities to target ticks 33–64 beat halving the blended forecast (.033947 versus .035293 strict Brier), but predicting zero scored .033920. At a 20% cut only 7 of 113 alerts landed in that window, 38 came early and 68 missed completely. Suppress timed calls. For player review, ask “When you switched weapons, had a teammate confirmed they were holding your angle?” Use only a verified switch and player-accessible information. Spectator rays and weapon timers stay off the player display.
+
+### Euclase clock — the timing trap
+
+The balanced transfer forecast at 30% flagged 199 of 1,548 openings. Mean forecast 57.0%, observed 112 hits and 87 misses. The top teammate was among the first to land damage 104 times. Median lead was 242 ms. Only 23 hits came after half a second.
+
+Explicitly selecting late probabilities of at least 15% gave 69 alerts averaging 18.9%. Ten landed on time, 13 came early and 46 missed. One replay had a death at tick 28 followed by teammate damage at tick 51. Describe the follow-up hit. Calling it a trade requires a kill. Another forecast missed the window with damage at tick 84.
+
+Even on the previous 200 blended alerts, the transfer model favored late contact just nine times and only one arrived late. Use timing to find replay clips. Withhold countdowns and unseen threats from player advice. Review whether the second player had time to join before the first committed, using only recorded local cues and confirmed comms.
