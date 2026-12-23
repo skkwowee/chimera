@@ -6267,3 +6267,27 @@ With routes, combat and projected casualties, adding carrier motion, stance, fla
 Round impact remains uncertain (.143455 to .143372 via casualties). Joint plant pricing moves .140666 to .140593 but reverses on team refits. Across all clocks uniform weighting .140290 beats inverse round frequency .140594 and first-only training .151877.
 
 Parallel tests. On 1,584 post-kill clocks, smoothed gear ratio and lower ridge improve transferred survival pricing .15271 to .14988, gain .00283 [.00116,.00458], fixed ridge gain .00226. Identity swaps tie. Across 4,071 nonlethal contests, separate aim offsets and staged fire and accuracy improve rival next-hit .18717 to .17104 with uncertain win impact. Across 22,101 quiet blocked-rival readings, projecting both movements at fixed camera improves 250 ms helper alignment .010522 to .008148. Reversed and wrong assignments lose. Only 39 deaths limit inference.
+
+## Stolzite | Who is at risk, and what does that change?
+
+### The strongest win result is confined to post-kill fights
+
+Across 1,584 development misses following a kill, the model prices four possible combinations of shooter and rival survival over one second. It learns prices from 6,936 broader post-kill misses before fold exclusions. Adding armor and nearest teammate and enemy distances to the gear model lowers round Brier from .14988 to .14728. The gain is .00260 [.00070, .00439] across 61 series. It persists at the first reading per round (.16568 to .16257), in team refits (.14820 to .14546) and map refits (.14888 to .14625). Armor alone reaches .14824. The extra .00096 from spacing is uncertain and rotating teammate proximity ties. Distance through a wall cannot establish support.
+
+On all 74,295 misses a separate transfer test with the two-second model gives .140290 to .140219 for smoothed log armor ratio, gain .000071 [−.000310, .000388]. Adding log gear and proximity reaches .140360. Amplifying site pressure as the clock runs down reaches .140609. Modeling which health, armor and gear are lost at fixed casualty counts worsens .140219 to .140499, with deterioration on team and map refits too. Keep the simpler reference. Intervals here are pointwise series estimates on development predictions, without correction for selecting among experiments.
+
+### The C4 carrier's next two seconds
+
+On 55,667 preplant misses in 1,750 rounds with a live holder, score the event that the current holder dies within two seconds and no plant completes in that window. This includes deaths away from a site and excludes a death followed by rapid completion. It cannot identify a canceled plant.
+
+Three-seed forecasts integrating the 36 two-sided casualty counts reduce risk Brier from .078459 direct to .073607. Ten-second plant Brier improves .074980 to .074011. Adding carrier readiness to the combat model helps plant prediction on 3,470 still readings without a recognized firearm (.123784 to .090471). On 52,197 readings with movement or a firearm the change reverses (.072286 to .072916). This supports the concern that near-completion cues explain much of the previous gain.
+
+Explicitly splitting each casualty outcome by holder survival cuts risk Brier from .073512 to .068657, gain .004855 [.003514, .006189]. Train on actual deaths and integrate held predictions using the four-seed roster distribution conditional on T death count. This assumes the carrier's death and CT count are independent given T count. Uniform assignment scores .082831 and rotated identities .112441. The existing carrier marginal already achieves .068715. The extra .000058 [−.000147, .000259] is uncertain. Ten-second plant (.073708 to .073713) and round win via plant (.151684 to .151612) show no reliable improvement.
+
+In a separate matched-width experiment, identifying the defender with the strongest estimated line or recent damage to the carrier improves .073519 to .072774, gain .000745 [.000331, .001191]. We use smoke-adjusted geometry, sampled flash state, aim and directed damage. Adding the best aligned ally gives .072755 and adding recent gunfire, damage and step emissions gives .072802. Masking step emissions (.072789), delaying histories half a second (.072888) and rotating histories (.072900) do not separate reliably. Demo cues do not establish what a player perceived.
+
+### Rival choices and helper alignment
+
+In 4,071 nonlethal contests, competing targets help predict whether the rival's next discharge damages someone other than the shooter, .02045 to .01790. Pooling candidate players reaches .01755. All 11 multi-hit replies occur in 101 overlapping lines. Round-win evidence remains weak.
+
+Across 22,101 quiet readings with a blocked rival, removing a probability floor improves direct rival-death Brier from .001778 to .001765 but assigns zero probability to 11 of 39 deaths. Forecasting helper alignment first reaches .001710, gain .000055 [.000019, .000088]. Mean forecast .179% versus .176% observed. First readings remain uncertain. Only 11 aligned helpers died and all 16 helper-death alerts at 5% were false.

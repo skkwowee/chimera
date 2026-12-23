@@ -4031,3 +4031,11 @@ The second call got the carrier as first victim 97 times. Only 48 of those led t
 First crossing of .75 per eligible round. Five seconds flags 204/1,793, with 173 completions, 31 false alarms, 82.4% expected versus 84.8% observed. Median successful lead is 2.47 s, only 45 exceed three seconds. Ten seconds flags 330, with 287 hits and 43 false alarms, 82.1% expected versus 87.0% observed and 3.91 s median lead.
 
 Spectator review only. MOUZ–Vitality Nuke round 9 tick 72908 scores 87% and the plant completes 2.95 s later. FURIA–Vitality Overpass round 11 tick 101739 scores 86% with no completion. Review who could cover the carrier during the stop. Player review should use the player’s own view and available cues. Neither marker proves a player heard a cue or that stopping caused a win.
+
+## Stolzite | How early is the carrier warning?
+
+For offline spectator review, use the first 50% crossing per eligible round. The explicit carrier model flags 750 of 1,750 rounds with 498 hits and 252 false alarms. Mean forecast 65.1%, observed 66.4%. Median lead to death is 328 ms. Only 178 of 750 warnings precede a qualifying death by at least half a second. This is usually too late for advice.
+
+Restricting the missed shot to another T gives 168 alerts in 1,634 eligible rounds. There were 108 hits, 60 false alarms and 35 hits with at least half a second of lead. The teammate need not be escorting the holder. In FURIA–Vitality Inferno R12 tick 102528, T4 misses and T2 dies 1.61 s later. Compare MOUZ–Vitality Dust2 R1 tick 4725, where the 72% warning misses the window because T1 lives another 2.22 s.
+
+In Aurora–FURIA Inferno R15 tick 133203, CT4 hits T3 and kills T5 three ticks later. Review the overlap from the spectator view. The direct other-target marker at 25% gives 53 hits and 62 false alarms with 47 ms median lead. In player review, freeze before contact and check whether the player could see a teammate crossing their own firing line. Keep enemy positions, inferred hearing and future outcomes out of player advice.
