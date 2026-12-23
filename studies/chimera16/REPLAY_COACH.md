@@ -4074,3 +4074,15 @@ G2–MOUZ Vertigo R2 tick 13188. A helper who just took 45 damage slowed from 15
 - MongolZ–Falcons Mirage R18, tick 132762. Exposed T1 had 9 HP opposite full-health CT4. Accounting for exposed resources shifted the T forecast from .203 to .090. T lost. In Vitality–Falcons R11 at tick 87170, T won despite a .188 forecast.
 
 **Player review.** From your own recording, pause before committing to the swing. What could you see or hear? Did your teammate confirm they could cover the angle? Check when your weapon was ready and whether your lines overlapped. Demo events and estimated sightlines cannot establish what anyone noticed or what was communicated.
+
+## Crocoite fire — When did the help arrive?
+
+Spectator playback only. Across 900 eligible rounds, the first 75% helper-hit alert fired in 241. Mean forecast was 79.0% and 208 hit (86.3%), with 33 false alarms and a median 94 ms to the hit. Of the 208, 148 saw no rival hit on the threatened teammate within one second, 19 landed before it, five tied and 36 came after. Absence of incoming damage cannot establish a save.
+
+When the helper had been quiet for half a second, only 15 of 732 rounds reached 75%. All 15 hit, but nine followed the incoming damage. At 50%, 253 of 426 alerts hit against 58.8% forecast, leaving 173 false alarms and 250 ms median lead. A separate firing alert at 75% caught a report on 590 of 678 quiet-helper alerts. A gun report alone cannot establish a response to a particular player.
+
+- FURIA–Vitality Inferno R7, tick 53993. CT4 hit T1 at +6 ticks. T4 fired at +8 and damaged CT4 at +15. The 84% hit forecast was correct. Calling it protection would overstate what happened.
+- FaZe–MOUZ Overpass R23, tick 203729. Slot 3 was projected toward slot 7 but hit slot 5 six ticks later. The fresh competing-fight test flagged 47 of 715 eligible rounds at 50%, with 27 hits, 20 false alarms and 125 ms median lead. Falcons–MOUZ Mirage R25, tick 200350, was a false alarm at 73%.
+- Falcons–FURIA map two Mirage R16, tick 135903. T2 and T4 had taken hits nine and three ticks earlier. The shot-weighted injury model lowered T odds from .382 to .229 and T lost. Across first 80% win forecasts it flagged 486 of 1,006 rounds, winning 440 with 46 misses. Mean forecast .917, observed .905, median 15.23 seconds to round end.
+
+**Player review.** Freeze your recording before you swing. Did you have a clear angle when your teammate first took contact? Check whether you were ready to fire or already occupied. Use the recording and comms to separate what you could act on from what the observer learned afterward.

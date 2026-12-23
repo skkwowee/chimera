@@ -6399,3 +6399,27 @@ During fitting we condition on the two teammates' survival over two seconds. At 
 - On 1,584 post-kill misses, accounting for exposed survivors' health and gear moved win Brier from .143900 to .143232, a gain of .000669 [.000059, .001352]. Team and map gains were .000434 and .000586 with the team interval crossing zero. Rotating health cost .000571 versus .000040 for gear. The exposure approximation freezes positions and checks geometry and smoke. Next test recent injury and aim weighted by recent shots.
 - On 19,964 readings with the original line blocked, predicting a helper's damage exchange with another rival within 250 ms improved from .020045 to .012623 [.004902, .010221 gain]. Other rivals' geometry alone reached .012628. Team and map refits agreed, first readings were inconclusive and there was no clear improvement in predicting braking or arrival. Ongoing fights count. Isolate fresh engagements next.
 - Across 1,182 overlapping trios, step reports improved return damage from .14337 to .14093 [.00080, .00412 gain]. Older steps were comparable and the broader win model worsened. Test longer motion histories before attributing this to hearing. Among 175 exits and 309 holds matched on initial angle, health, side, economy and live counts, double hits occurred in 0% versus 6.2%. The win difference was +4.3 points [−8.2, +14]. Only four covered cases matched. This comparison cannot determine whether moving caused a win.
+
+## Crocoite fire — Does modeling who shoots next improve the forecast?
+
+Development only, 61 series. Use the same 11,611 trios as Crocoite. Share a network across direct damage, the rival and helper's next gun reports, and damage conditional on either those reports or the two teammates' survival. At evaluation integrate over the predicted events. A report identifies the shooter but says nothing about intended target. The two time bins remain 1–16 and 17–64 ticks with a third category for no event. A damage pair and a report pair each have nine possible outcomes.
+
+**The most promising round result came from injury history.** On the separate 1,584 post-kill misses, adding recent injuries and weighting incoming aim by how recently attackers dealt damage improved round Brier from .143232 to .142233. The pointwise series gain was .000999 [.000228, .001772]. Team and map refits gained .000821 and .000977. Injury alone reached .142393. Weighting by shots reached .142421 and did not clearly differ from weighting by damage. The history cutoff one tick before the miss was explored here. Check whether the extra information merely refreshes stale pose health before attributing it to pressure.
+
+| Paired timing test | Reference Brier | With report model | Gain interval |
+|---|---:|---:|---:|
+| Equipment for predicting gun reports | .596546 | .561131 | [.028453, .042641] |
+| Direct damage from shared network | .712602 | .710414 | [.000374, .003898] |
+| Rotated shooters for intermediate labels | .716526 | .710414 | [.003738, .008688] |
+| Intermediate window shifted 16 ticks later | .712932 | .710414 | [.000639, .004412] |
+| Previous weapon model | .712360 | .710414 | [−.000827, .004666] |
+| First observation per round versus direct | .721297 | .720871 | [−.002721, .003547] |
+
+The strongest subgroup was 3,415 observations where the helper had no gun report in the past half second. Joint damage Brier improved over direct by .004495 [.001574, .007040]. Team and map refits gained .003026 and .002223, with the map interval touching zero. First eligible readings alone gave .001325 [−.002415, .004884]. Independent report probabilities performed similarly to joint ones. One rival hit preceded its logged report bin, so a hard timing restriction can exclude a real observation. The restriction offered no clear advantage. Extra event histories for each role and team gained .000382 [−.000647, .001411] and lost on team and map refits.
+
+For round odds, integrate predicted reports and conditional damage with predicted casualty margins. This path assumes independence of margin and the sequence. Binary win Brier went from .125069 with counts to .124992 with the sequence, gain .000078 [−.000254, .000413]. The map refit reversed direction. Report forecasts improve local timing, with no convincing broader win gain. All intervals condition on fitted predictions and omit correction for exploratory selection.
+
+**Two checks on interpretation**
+
+- Restrict to 18,376 readings where the helper had exchanged no damage with other opponents for one second. Predicting an exchange with another opponent within 250 ms improved from .012327 to .008340, gain .003987 [.002193, .005969]. Geometry alone scored .008262. Even excluding recent shots along aligned competing lines, Brier went from .008555 to .006087. First readings and helper arrival remained inconclusive. The win comparison also varies with rival count.
+- In 1,182 overlapping trios the step-report gain for return damage shrank from .002448 to .000744 [−.000016, .001495] after adding one second of motion history. Team, map and first-reading intervals included zero. Movement explains much of the apparent signal. No evidence here establishes that anyone heard steps.
