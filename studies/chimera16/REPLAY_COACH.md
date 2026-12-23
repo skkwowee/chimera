@@ -4857,3 +4857,11 @@ One player projected to lose 36 HP lost 11 by 250 ms, scored a kill during the w
 A rifle user with a 35-tick delay fired at tick 35 and was dead by tick 48. Another with a 37-tick delay fired at tick 38 and survived the window. A timer by itself cannot tell us whether a peek was a mistake.
 
 **Player review.** “When did your weapon become usable? Could you stay behind cover until then, and what did your teammate call?” Review the player's own weapon, view and confirmed information. Keep inferred opponent timers and hidden positions out of advice.
+
+### Euclase peel — replay a possible crossfire
+
+For spectators, select the first clock with a blended teammate-hit forecast of at least 30%, then the highest probability exposure there. This flags 200/1,548 openings. The mean forecast was 54.0%, with 111 hits and 89 false alarms. The top teammate was among the first shooters to land damage in 101 hits. Median lead was only 250 ms and just 22 hits came more than half a second later.
+
+In one delayed-weapon example the conditional model alone gave 62%. A teammate hit 29 ticks later and the exposed player survived the second. Another 56% case took 119 ticks, a miss for this horizon. Describe the sequence without assigning intent or credit for a save.
+
+Subtracting early from one-second probabilities to target ticks 33–64 beat halving the blended forecast (.033947 versus .035293 strict Brier), but predicting zero scored .033920. At a 20% cut only 7 of 113 alerts landed in that window, 38 came early and 68 missed completely. Suppress timed calls. For player review, ask “When you switched weapons, had a teammate confirmed they were holding your angle?” Use only a verified switch and player-accessible information. Spectator rays and weapon timers stay off the player display.
