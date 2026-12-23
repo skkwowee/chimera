@@ -5003,3 +5003,15 @@ Requiring positive teammate response above 1e−6 at selection gave 176 rounds (
 * Row 3665 scored higher at 24.2%. A first death at +17 ticks had no qualifying second death by +128.
 
 For a player review, stop before the first death. Ask “What angle were you covering as your teammate turned? Could you see their line from where you stood?” Check the player's view and comms if available. Do not infer an enemy location or call a missed trade from the alert.
+
+## Euclase Ruby — flag the moment an angle opens
+
+**Spectator replay only.** Pick the strongest forecast in each round, then take the top 100 rounds. This ranking needs the complete replay. On strict development, 58 of the 100 predicted pairs entered the exposed state, 42 did not. On 41 hits it lasted for consecutive samples. Of the 58 hits, 37 ended in a gun kill by that attacker within the two-second forecast window. Median time to first exposure was 0.125 s and to the qualifying death on those 37 clips was 0.844 s. Mean score 33.6% vs 58% observed. Use ranks, not those numbers as calibrated odds.
+
+A chronological alternative takes the first score ≥25% per round after excluding already exposed pairs. Strict development flagged 83/1,780 rounds (4.7%), with 48 hits, 35 misses and mean score 35.3%. On team and map refits the same rule found 45/70 and 53/89 hits. The short lead makes this useful for retrospective review.
+
+* Row 925 entered the exposed state at +8 ticks. The attacker got the kill at +35.
+* Row 8533 met the criterion at +8, +16 and +24 without that kill within two seconds.
+* Row 3544 was a false alarm despite a kill at +35. None of the four samples showed the specified exposure.
+
+Start the player review before the landmark, from the player's POV. Ask “Which line were you holding when you turned? What could your teammate still cover from their position?” Check visible geometry and team calls before suggesting changes. An unseen opponent, an assumed sound or the final kill alone cannot justify blaming the turn.
