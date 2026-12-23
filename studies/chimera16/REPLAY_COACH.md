@@ -5285,3 +5285,11 @@ In development key 626 the original landmark was tick 148810. Freeze again at 14
 - At a fixed offline budget of 100 clips, taking the strongest flag per round before ranking, matched logistic models found 27 trades with earlier features and 52 with updated features. The updated full model found 64 with 36 misses, mean forecast 66.7% and median lead 375 ms. The earlier conditional model found 31, with longer median lead among its hits (609 ms).
 
 For spectator review, compare which supporting lines were open at each freeze. For player review use the player's own view and confirmed calls. Ask “After that kill, could you break contact before another angle opened?” Never reveal an unseen attacker or claim someone heard a demo cue.
+
+## Euclase Quill — pause the replay a quarter second after a kill
+
+Spectator review only. Wait 16 ticks. If the roster is unchanged and play is still preplant, ask who is most likely to die to opposing gunfire by two seconds after the original kill. Rewind through the teammate angles and changes in aim, health and gunfire. The demo cannot establish which cue someone perceived.
+
+At a 50% threshold, the first named warning per round covered 709 of 1,779 eligible strict development rounds. It got 435 right and 274 wrong. Mean forecast 65.7%, observed 61.4%, median correct lead 281 ms. Just 140 hits had at least half a second left. The survival-only update covered 466 rounds with 293 hits. Ranking the best 100 rounds in hindsight raised hits from 80 to 86 but reduced hits with at least half a second from 20 to 17. A better highlight selector can still give the viewer less time.
+
+For the narrower question of whether the original shooter dies next, 250 of 402 warnings hit, with 152 false alarms. In development round 4 at tick 9416 the updated forecast for shooter slot 7 rose from 47% to 56% and the shooter died next 109 ticks later. In round 253 at tick 145112 the estimate for shooter slot 1 rose from 42% to 76% but slot 7 died next 22 ticks later. Compare those clips before claiming a teammate missed a trade. Keep hidden positions and the spectator risk ranking out of player advice.
