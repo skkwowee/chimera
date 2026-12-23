@@ -4755,3 +4755,9 @@ For spectators, select one of the four surviving teammates half a second after t
 In opening 30, the 45% pick dealt or received damage six ticks after the forecast. The trade landed at +60, and the responder was killed in return. In opening 12 a similar 43% pick exchanged damage at +59 without killing the opener by +160. A short trade chain can consume the apparent advantage.
 
 For a player's own review, pause when the teammate dies. Ask “What did you know about the fight, and which angle did you leave when you turned?” Use the player's footage and available calls to answer. Keep the exact shooter bearing, spectator probabilities and hidden positions out of player advice.
+
+### Kornerupine · An angle can be covered after the opponent leaves
+
+Spectator review, one newly covering teammate per opening at most. With a .30 threshold the strict location forecast flagged 192 of 1,549 openings (12.4%). It averaged 54.0% confidence and landed 87 times with 105 false alarms. Median lead on hits was half a second. Only 48 of those 87 had estimated sight of the opponent on the first frame covering the original location. Team and map refits landed 94 of 192 and 98 of 208. Explicit replacement of a teammate's lost coverage yielded just six hits from 12 calls.
+
+In development opening 24, the selected player covered the old position at +64 and first had estimated sight of the opponent at +80, a quarter second later. In opening 11, an 89% location forecast missed entirely despite estimated sight of the opponent from +64 through +80 and a return kill. Replay commentary should distinguish those two events. For a player reviewing their own footage ask “When you picked up that angle, what was the last position you could verify? Who had the exit?” Keep hidden movements out of the prompt.
