@@ -7865,3 +7865,27 @@ The strict gain over the product was .004716 [.003512, .005901]. Against the zer
 **Step controls.** Score the 8,551 landmarks with sound coverage. Remove only the last 16 ticks of step emissions, keeping fire and damage. Summed individual death Brier rose from .293758 to .294615 [increase .000276, .001425]. Using the previous 16 ticks also yielded .294614. Rotating emitters among living teammates gave .294394 with a strict difference interval touching zero. Removing shots alone gave .293874. Step removal changed strict winner Brier by +.000019 [−.000095, +.000130]. Demo emissions may capture movement or commitment. These tests cannot identify what was heard.
 
 Run crocoiteeuclasegarnet data, board, net, chain, sound, field and parts after Flank, then score, mass, listen, joint, watch, reply and price. Seven local banks and seven aggregate tables reproduced byte for byte. All intervals exploratory after repeated selection. Next model elapsed time to the return and remaining risk time separately, and test order-aware interactions.
+
+### Euclase helix · movement through geometry and the order of deaths
+
+**The change that mattered.** At each of 8,718 eligible preplant gun kills, estimate four successive half-second rates for every live ordered victim–shooter pair. Learn by charging each link for the time both endpoints remain at risk of opposing gun death. Propagate over all possible live rosters. Each gun death immediately removes that player's outgoing and incoming links. Track which opponent returned the landmark kill and whether that opponent subsequently went down. No realized future event enters the forecast.
+
+Use 125 ms of prior motion to project each player's horizontal displacement, capped at 32 game units per sample. At 125, 250 and 500 ms test eye movement against the static mesh, reverting a blocked player to the initial pose at that horizon. Recast head and torso access with smoke, gaze and flash state frozen. Supply access and angular focus in both directions. Projected geometry can change even if range and angular error barely move. This is a simple extrapolation, with no guarantee of a legal path or actual perception.
+
+| Two-second gun-loss margin, multiclass Brier | Strict | Teams | Maps |
+|---|---:|---:|---:|
+| Garnet pair field | .383330 | .382569 | .382646 |
+| Ordered deaths | .380354 | .379378 | .379165 |
+| Ordered deaths with projected access | .373164 | .372684 | .371563 |
+
+Strict improvement over the field was .010167 [.007333, .012945]. Removing links mattered. Keeping the identical four-bin rates but allowing dead shooters to continue independently gave .390434. Reversing time bins gave .381271. A shift after the first subsequent death, trained on observed exposure and marginalized at forecast, did not consistently help. With width matched, zero projections gave .380402, reversed motion .380502, rotating projected rival identities .379960 and repeated current access .380022. The specific projected link carries information beyond simply adding features.
+
+**Return timing and winner.** With projections, strict return Brier improved from .080358 to .078338 and mean cumulative Brier over four deadlines from .053899 to .052579. Without step cues, margin Brier on sound-covered cases rose .000516 [−.000120, .001182]. Removing gunfire alone changed it by −.000063. These emissions include the kill tick and do not establish hearing.
+
+Integrating over the same train-fold winner prices gave .130608 vs .130854 for the field. The strict difference narrowly excluded zero but team (.128723 vs .128916) and map (.130007 vs .130226) refits did not. The strict difference against the ordered model without projections also spans zero. Single-death frequency was well matched across landmarks (28.50% vs 28.49%). Multiple deaths were underpredicted (6.34% vs 7.93%), especially exchanges costing both sides (3.41% vs 4.57%). Next test shared engagement intensity and localized rate increases after contact.
+
+**Screened opponents.** Select one unflashed rival without a current line by combined distance and angular rank at the first eligible kill per round. Overlap weight on coarse distance, aim, ammo without reload, smoke and killer HP. With projected line and aim within 45° at any horizon, later sampled sight was 62.4% vs 6.5%, damage within a second 32.6% vs 8.6% and return within two seconds 22.6% vs 7.8% [gap 6.7, 24.0 points]. The rival also died more, 26.5% vs 10.4%. Round wins were uncertain. Only 99 projected entries versus 1,357 overlapping controls. Selection and geometry confounding preclude advice to swing.
+
+**Checks.** The C++ uniformization solver matched 16 independent dense matrix exponential tests to 1e−9. Check no-event probability, total probability, margin expectation, cumulative timing and responder accounting. Five reads contain tied gun deaths. The continuous model has no exact ties. These are effective opposing gun-death rates with other causes and terminal no-events left in exposure. Prices use predicted probabilities only on held rows. Average scores within round, use 61 series for exploratory intervals. Frequency bins weight landmarks directly.
+
+Run crocoiteeuclasehelix net, law, pulse, path, ray, cast and project after Garnet, then test, score, return, compare, watch, entry and cal. Law builds process with g++ in a temporary directory. Ray requires local map meshes. Seven banks and six aggregate tables reproduced byte for byte. Development only.

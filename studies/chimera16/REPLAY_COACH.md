@@ -4925,3 +4925,11 @@ For spectator replay, flag the first held-return forecast of at least 50% per ro
 A 54% forecast picked a responder who got the return 54 ticks later and avoided an opposing gun death through tick 128. Elsewhere an 18% forecast for both deaths captured a return at tick 20 and the responder going down at tick 95. That double-death filter at 5% had 43 hits in 569 flags, far too noisy for an automatic call.
 
 For player review, use their own POV and confirmed calls. Ask “After you got the trade, did you have time to leave the angle? Who could cover the next peek?” Never infer an audible footstep or reveal an unseen opponent from the spectator estimate.
+
+### A player can be screened and already moving into the fight
+
+In spectator review, pause on the kill. Compare each potential responder's present angle with where their current movement would put them in the next half second. Check the actual path before narrating a trade setup. Projected access was associated with both more returns and more deaths for the responder.
+
+At a 50% threshold for a return within one second, the projected model flagged 266 of 1,780 rounds (14.9%). It averaged 64.7% and hit 184 times (69.2%). Of 82 misses, 26 returned later within the two-second window and 56 had no qualifying reply. Median lead on hits was 313 ms. Only 41 had more than half a second of lead.
+
+One flag gave 60% by half a second and 74% by one second. The reply came after 17 ticks. Another gave 59% by one second and 63% by two, yet neither deadline saw a return. Use these as replay bookmarks. For player review, ask “From your own view, when did the angle open? Could you stop, fire and get back to cover?” Avoid identifying hidden opponents or assuming the player heard a step.
