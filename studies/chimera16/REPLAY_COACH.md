@@ -4218,3 +4218,13 @@ Spectator replay at +16 ticks. First ≥50% any-helper call gets 318/466 right a
 On MongolZ–Vitality Mirage R2 tick 18584, CT3 hits T5. T5 dies at +18, an ally damages CT3 at +35 and trades at +68. On NAVI–G2 Dust2 R4 tick 34141, CT1 hits T3. T3 dies at +20 and support lands at +22, yet CT1 survives the window. Both had estimated trade chances above 33%.
 
 Round-weighted subsequent support rates are 32.5% for teammates opening fire in +1…16 after no shots over −31…0, 21.1% for continuing shooters and 5.3% for those silent during the update. Selection and prior commitment matter. For player review use only their own perspective. Ask “Were you already committed before the hit, and what did you see or hear that changed your angle?”
+
+### Crocoite relay — separate the trade from the trader
+
+When a trade happened and at least two teammates were eligible, the highest-ranked ally was correct 79.5% of the time across 321 rounds. Picking the nearest teammate to the victim got 73.7%, nearest to shooter 71.2%. This retrospective comparison skips every fight without a trade.
+
+At the first ≥25% call for **a specific teammate** in each round, the model called 130/1,718 rounds. It named 52 traders correctly, five trades came from someone else and 73 calls had no trade. Mean forecast 33.4%, observed 40%. Median lead on correct calls was 508 ms and 41 led by at least 250 ms. Calling **any trade** at ≥25% reached 224 rounds with 86 hits and 138 misses. For first supporting damage with at least 250 ms lead, the ≥25% timing call got 255/763, with 105 too early and 403 absent.
+
+Spectator examples use impact ticks. On MOUZ–FaZe Overpass R19 tick 160625, CT3 hits T3, T3 dies at +19 and T4 trades at +23. The correct T4 call leaves only seven ticks after the update. On NAVI–Spirit Ancient R12 tick 81566 the model gives T2 a 56% chance, but CT4 survives. On FURIA–Falcons Mirage R16 tick 125435 it names T5 and T3 gets the trade instead.
+
+For player review, replay only the player’s perspective. Ask “Before contact, which teammate could you follow into the angle? When they fired, how long would it take you to get a shot?” Do not infer unseen positions or hearing from spectator estimates.
