@@ -4943,3 +4943,11 @@ At a 20% threshold the shared-intensity model flagged 599 of 1,780 rounds for at
 A 36% flag produced deaths at ticks 29 and 114, with the first shooter traded. A 50% flag produced deaths at 19 and 51 by the same shooter. A 43% flag produced just one at tick 17. Distinguishing an immediate trade in advance remains unreliable. The role model's 20% threshold found 38 trades in 148 flags (8.3% coverage), with 110 false alarms and a mean forecast of 26.1%.
 
 For player review, use the player's own footage and verified calls. Ask “When your teammate opened the angle, which part of the fight could you cover? What changed after the first shot?” Keep hidden paths and model-inferred targets in spectator analysis.
+
+### Euclase jasper · a hit and a trade are different outcomes
+
+At the first 40% flag per round for the original killer dying to an opposing gun within two seconds, the model with extra shot and step timing flagged 695 of 1,780 development rounds (39%). The mean forecast was 59.3%. There were 421 hits (60.6%), with median lead 516 ms. The highest-ranked responder got 347 of those kills. Of 274 false alarms, 128 still involved gun damage to the original killer. The padded control caught 425 with 284 false alarms.
+
+Spectator examples from that model include a 79% flag with damage after 11 ticks and the predicted responder killing at 17, a 52% flag where a different opponent killed at 91 and a 60% flag with damage at tick 9 but no qualifying return kill. These predictions include delayed deaths and do not require the next kill to be a trade.
+
+For player review, replay only the player's own perspective and confirmed comms. Ask “After the first shot, did you still have an angle to support your teammate? When did you lose it?” Do not use the predicted responder or an inferred sound as a fact about what the player knew.
