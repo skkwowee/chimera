@@ -1,0 +1,88 @@
+"""Contrast estimated step range, prior movement and another teammate turning."""
+
+import numpy as np
+from crocoiteeuclasejaspercue16 import rotate
+from crocoiteeuclasemicanet16 import OUT, data
+from crocoitefeednet16 import degrees, events, sample
+
+FILE = OUT / "crocoiteeuclasepearlrange-local.npz"
+MODES = ("pad", "step", "inside", "outside", "swap", "past", "move", "both", "ally", "isolated", "quiet", "damage")
+
+
+def main():
+    b = data()
+    s = b["s"]
+    z = sample()
+    before = z["x"][s, 1]
+    now = z["x"][s, 4]
+    np.testing.assert_array_equal(z["off"][[1, 4]], [-16, 0])
+    assert z["hs"][0] == -16
+    clock = (100 * z["r"][s, None].astype(np.int64) + np.arange(10)) * 10**7 + z["t"][s, None]
+    count = events(z)
+    perm = rotate(b["alive"])
+    n = np.arange(len(s))[:, None, None]
+    i = np.arange(10)[:, None]
+    j = 5 * (1 - i // 5) + np.arange(5)
+    rival = (i // 5 != np.arange(10) // 5) & b["alive"][:, None, :]
+    dist = np.linalg.norm(before[:, :, None, :3] - before[:, None, :, :3], axis=-1)
+    assert z["off"][0] == -32
+
+    hold = now.copy()
+    hold[:, :, 3:5] = before[:, :, 3:5]
+    pose = np.exp(-degrees(hold) / 18)
+    gain = np.exp(-degrees(now) / 18) - pose
+
+    def build(mode):
+        end = -48 if mode == "past" else -16
+
+        def sound(name, scale):
+            src = count(name, end - 24, end, clock) > 0
+            if mode == "swap":
+                src = np.take_along_axis(src, perm, axis=1)
+            return src[:, None, :] * np.exp(-dist / scale)
+
+        pulse = sound("step", 650)
+        near = dist <= 1100
+        if mode == "move":
+            moved = np.linalg.norm(before[:, :, :3] - z["x"][s, 0, :, :3], axis=-1)
+            pulse = (moved[:, None, :] > 30) * np.exp(-dist / 650)
+        if mode == "quiet":
+            pulse = pulse * (count("shot", -40, -16, clock)[:, None, :] == 0)
+        if mode == "damage":
+            pulse = pulse * (count("give", -40, -16, clock)[:, None, :] > 0)
+        if mode == "outside":
+            near = ~near
+        weight = pulse * rival * near
+        turn = gain
+        # Other friendly observers turning toward the same opponent.
+        response = weight * gain * b["alive"][:, :, None]
+        mates = (i // 5 == np.arange(10) // 5) & (i != np.arange(10))
+        support = (response[:, None, :, :] * mates[None, :, :, None]).max(2)
+        if mode == "both":
+            turn = gain * np.clip(support * 5, 0, 1)
+        if mode == "ally":
+            turn = support
+        if mode == "isolated":
+            turn = gain * (support < 0.05)
+
+        def pair(obs, target):
+            own = weight[n, obs, target]
+            change = turn[n, obs, target]
+            other = weight[n, obs] * (np.arange(10) != target[..., None])
+            improvement = other * turn[n, obs]
+            return np.stack(
+                [own, own * change, other.max(-1), improvement.max(-1), improvement.min(-1), other.max(-1) * change], -1
+            )
+
+        return np.concatenate([pair(i, j), pair(j, i)], -1).astype("f")
+
+    out = {m: build(m) for m in MODES if m != "pad"}
+    out["pad"] = out["step"] * 0
+    for v in out.values():
+        v[~b["mask"]] = 0
+        assert np.isfinite(v).all()
+    np.savez(FILE, **out)
+
+
+if __name__ == "__main__":
+    main()

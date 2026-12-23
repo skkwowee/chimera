@@ -4982,3 +4982,13 @@ Spectator replay only. At the first 12% ordered trade flag per round the strict 
 * Row 3624 scored higher at 17.9%. The shooter took both kills at +36 and +62 ticks. Freeze before contact and compare how quickly the second teammate could contest from cover.
 
 Player review question using only the player's own perspective and team information — “When your teammate stepped out, could you cover the same angle immediately, or did you still need to clear another angle?” Check the POV before drawing conclusions about sound or intent. Neither clip establishes which choice would have won.
+
+## Euclase Pearl — separate the alert from the name
+
+Spectator review. Taking the first 12% step-mix trade flag per round covered 254/1,780 strict development rounds (14.3%). Mean predicted risk 17.2%, observed 53 hits (20.9%), 199 clear misses and 2 ambiguous orders. Of the misses, 133 lacked a second qualifying kill and 30 were repeats by the same shooter. Median lead on hits was 0.41 s to first death and 1.09 s to second death. The separate ordered head's top responder matched 31/53 actual trades (58.5% against 59.7% mean conditional confidence). Only 31/254 flags got both event and name right.
+
+* Development row 3810 had 17.0% trade risk. The top candidate held 92.4% of conditional responder probability and returned the kill at +95 ticks after a first death at +20.
+* Row 3076 had similar risk (17.3%). A different teammate answered at +74 after the first death at +48. The top candidate had only 44.9% conditional probability.
+* Row 3624 had 16.6% trade risk. The first shooter killed again 26 ticks later.
+
+Keep names and forecasts in spectator review. For the player, rewind to their own POV and ask “When your teammate moved out, what could you cover without moving your crosshair? How long would it take to cover the other angle?” Review visible lines and available team calls. A demo step flag cannot establish what someone heard.

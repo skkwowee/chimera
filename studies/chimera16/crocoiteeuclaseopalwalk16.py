@@ -45,7 +45,9 @@ def main():
                 p = a[k]
                 v = a[k + "_rate"]
                 x = np.zeros((len(p), 6, 46))
-                assert call(len(p), 4, np.ascontiguousarray(v.transpose(0, 3, 1, 2), dtype=float), roster, x) == 0
+                status = call(len(p), 4, np.ascontiguousarray(v.transpose(0, 3, 1, 2), dtype=float), roster, x)
+                if status:
+                    raise ValueError(status)
                 np.testing.assert_allclose(x.sum(1), np.c_[p[:, 39:], p[:, :10]], atol=1e-8)
                 mass = x[:, :, :36].sum(2)
                 np.testing.assert_allclose(mass[:, 2:4], solve(v)[:, -1, :2], atol=1e-8)

@@ -21,7 +21,7 @@ def law(h, allowed, reply):
     return (second * (e @ reply.T)).sum(1), (second * total).sum(1)
 
 
-def evaluate(model, refnames, stem):
+def evaluate(model, refnames, stem, prefix="crocoiteeuclaseopal"):
     b, z, d, plan = load()
     y = targets(b)
     _, _, _, _, normal, reply, again = graph(b)
@@ -68,7 +68,7 @@ def evaluate(model, refnames, stem):
                 )
             for ref in refnames:
                 score(rows, d, {"all": plan["all"]}, split, stem, values, [*NAMES, "volume"], ref)
-    pd.DataFrame(rows).to_csv(OUT / ("crocoiteeuclaseopal" + stem + ".csv"), index=False, float_format="%.10f")
+    pd.DataFrame(rows).to_csv(OUT / (prefix + stem + ".csv"), index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
