@@ -5236,3 +5236,13 @@ First qualifying alert per round, zero-based slots. Distinguish covering a defen
 - A plant within 12 seconds at a 40% threshold flagged 158 rounds. Mean 66.8%, 113 hits and 45 misses. Median lead 5.22 seconds. Key 96 tick 52666 was followed by a plant at +294 ticks.
 
 Use the player's own view to ask “Which approach could you watch while your teammate picked up the bomb?” Stay silent about unseen defenders and unverified voice calls. A damage event alone cannot show why someone chose that angle.
+
+## Euclase Larch — replay the second angle
+
+Offline spectator review only. In development key 0, tick 2983, slot 6 versus slot 0, the support forecast was 73%. A teammate hit the rival 26 ticks later, with no incoming damage from that rival in two seconds. Replay both perspectives and freeze just before the shot. For contrast, key 176 tick 89107, slot 1 versus slot 7, scored 75% and neither the teammate hit nor incoming hit occurred.
+
+- First support flag per round at 65% covered 144 of 1,638 eligible rounds. Mean forecast 74.8%, observed 102/144, 42 false alarms, median lead 203 ms on hits. Only 30 flags succeeded more than half a second ahead. At 45% the model flagged 321 rounds with 200 hits and 121 misses.
+- Requiring the teammate to beat both duelists to first damage changes the question. At 55%, 146 of 251 flags succeeded against a mean forecast of 68.7%. Of 105 misses, 52 had no qualifying damage. Median hit lead was 234 ms.
+- At 65%, incoming damage flagged 562 rounds with 408 hits, 154 false alarms and mean forecast 74.2%. Only 66 hits came more than half a second later. Death to that rival flagged 149 rounds with 111 hits, 38 misses and mean forecast 72.5%.
+
+Use this to select clips. In player review stick to their own view and confirmed teammate information. Ask “When you swung, what told you your teammate was ready to follow?” Keep hidden lines, enemy locations and inferred audio out of advice. A teammate hit preceding incoming damage cannot establish a save.
