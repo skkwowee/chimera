@@ -4795,3 +4795,11 @@ A pair flagged at 78% produced a gun hit 49 ticks later and a kill without a qui
 A separate actor model averages the raw and clearance projections. With neither incoming nor outgoing estimated enemy sight, a 15% threshold for first contact specifically in the second half of the next second yielded 619 flags. Of these, 168 were on time, 133 early and 318 had no qualifying event. Mean prediction 25.5%, observed 27.1%, median lead on hits 719 ms. Use for replay search only.
 
 **Player review.** Rewind to the player's view before the swing. Ask “What angle were you clearing as you moved? Could your teammate see that angle when you stepped out?” Show only information available to the player. A projected crossing is no evidence of hearing an enemy.
+
+### Euclase cover · review the opportunity to trade
+
+**Spectator replay.** After each of 760 gun deaths, select the teammate with highest predicted chance to kill the shooter within two seconds. At a 30% cut this produced 91 flags (12% coverage), 36 exact returns and 55 false alarms. Median time to a correct return was 578 ms. The model was overconfident, averaging 52.4% against 39.6% observed. Shrinking probabilities a quarter of the way toward 5% gave 40.5% on the same flags. That correction was tried after seeing the errors and remains unverified.
+
+In one flagged clip, the responder hit the shooter eight ticks after the death and finished the trade at tick 27. Another flagged player landed damage at tick 23 without securing a return. Across all 91 flags, 51 selected players dealt gun damage to the shooter. Check what interrupted the follow-up before calling it a missed trade.
+
+**Player review.** Pause before the first player commits. Ask “Could you cover the same angle when your teammate swung? If you needed another step, when could you have called for a delay?” Use the player's view and team information. Avoid exposing the predicted responder, shooter location or unseen opponents.
