@@ -5380,3 +5380,9 @@ At 500 ms, flag the first exact shooter–victim prediction per round above a 40
 **Smoke openings deserve extra skepticism.** Among 52 rounds with an estimated smoke-blocked line becoming clear, a 10% pair threshold flagged 39. Only eight hit, against 33.4% average confidence. In round 6475 at tick 12464 the estimate was 39.2% and the pair landed exactly half a second later. In round 2929 at tick 158129 the estimate was 27.1% and no qualifying kill occurred in the window.
 
 Replay both POVs from a quarter second before the bookmark. Ask “When the angle opened, could a teammate cover the exit?” Verify what each player could see. Neither the demo ray nor the flash timer establishes perception. Keep hidden positions and predictions in the spectator review.
+
+## Euclase Zenith — use the pause button
+
+First qualifying exact shooter–victim call per round across 1,779 development rounds. At +16 ticks the advance model uses the earlier interval timing and direct motion endpoint. At a 40% cutoff through +64 it flags 556 rounds (31.3%), hits 316 (56.8% against 58.3% predicted), misses 240 and gives only 219 ms median lead on hits. Just 40 hits give at least half a second. At +32 current rays hit 215 of 407 (52.8% against 55.8%, 192 misses, 188 ms median). For the later window after +64 through +128 at 20%, current rays buy 734 ms median lead with 430 misses in 557 calls. Keep these for replay review.
+
+Spectator examples using local round indices and decision ticks. Round 4 at tick 9388 scores 65% with current rays and the pair connects 12 ticks later. Round 189 at 100346 scores 52% and misses despite a gun death 18 ticks later. Freeze both and compare who already holds the line and whether a teammate could respond. For player review ask “When you stopped, which angle were you holding, and could a teammate follow your peek?” Use only their own view and available team information. Geometry and sound proxies cannot establish attention or hearing.
