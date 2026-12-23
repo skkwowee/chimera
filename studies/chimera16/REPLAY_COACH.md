@@ -4665,3 +4665,14 @@ Vitality–MOUZ Nuke spectator review points
 - Round 19 tick 169235, .876 forecast, no plant and T win.
 
 Freeze the carrier's camera. Which route fits the displayed clock? Which teammate can cover the crossing from a position the player knows about? Check the replay before judging the answer. Spectator estimates of defender travel, hidden positions and previous carrier assignments must stay out of player advice.
+
+## Coral — look past the nearest site
+
+Spectator replay only. Freeze on the first eligible gun-kill update where the model favors the farther site with at least .65 probability **given a plant**. Require a feed carrier outside the recorded plant zone with C4 unequipped. On strict development this flags 137 of 1,779 rounds. Only 58 produce a plant. Of those, 45 land at the farther site (77.6%, series bootstrap 66.1–88.2%). Median time to plant among the 58 is 34.35 seconds. The unconditional hit rate is 32.8% against 25.4% predicted. Use this for replay selection. Calling a committed rotation here would overstate the evidence.
+
+- Nuke round 9 tick 72036. Estimated routes about 2,387 and 2,831 units. Conditional forecast .818 for the longer route, eventual plant there 16.58 seconds later.
+- Nuke round 14 tick 124951. Conditional forecast .779 for the longer route. They planted at the nearer site 49.64 seconds later. A long window gives teams time to change plans.
+
+For a time-specific bookmark, multiply the estimated probability of planting within 16 seconds by the higher conditional site probability. This approximates short-horizon choice with eventual choice. First early read above or equal to .50 covers 621 rounds (34.9%), with 441 on-time correct sites, 180 misses on timing or absence of plant and zero opposite-site plants within the window. Mean forecast 71.7%, observed 71.0%, median successful lead 9.47 seconds. Nuke round 7 tick 52064 hits after 14 seconds. Round 16 tick 143215 misses despite correctly favoring the eventual site, because the plant takes 34.73 seconds.
+
+For player review, use the carrier's own camera and known teammates. Ask who can clear the next angle, who can trade that player, and how much time a route change would consume. Keep defender positions, inferred destination and spectator probabilities out of player advice.
