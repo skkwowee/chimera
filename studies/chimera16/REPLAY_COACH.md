@@ -4291,3 +4291,14 @@ Spectator review at +16. The top ≥35% first-responder call fires in 121/898 op
 - Vitality–MOUZ Nuke R15 tick 136088. The model picks T4 at 36%. T2 dies 16 ticks later and T4 never damages the shooter in the window.
 
 For the player's review, pause before the hit and hide spectator overlays. Ask “Where could you stand to cover your teammate's first step? Would that expose you to another angle?” Then check the actual view. A hypothetical ray through a nearby gap cannot tell us the player knew where to aim.
+
+## Crocoite | Did cover arrive before the kill?
+
+Use this as a spectator replay filter. At a 20% threshold the calibrated single-task model selects one teammate in 56 of 898 openings (6.2%). It predicts 27.0% on average. Only 17/56 get the pre-death line (30.4%), with 14 aligned and unflashed. Of 39 false alarms, four get a late line within the second. Median lead on successes is 0.25 s. Keep live alerts off.
+
+Two spectator examples use the nine-head forecast at the update.
+
+- Vitality–Falcons Mirage R14 tick 135266. T1 gets 39% for a line before T5 dies. The first sample 16 ticks later shows an aligned line. T1 damages CT2 another 23 ticks later.
+- Vitality–MOUZ Nuke R15 tick 136088. T4 gets 26%. At the next sample, T4 has the line on CT4 on the exact tick T2 dies. That misses the deadline. T4 does not damage CT4 in the window.
+
+For player review hide the overlays and pause before contact. Ask “When your teammate stepped out, how long would it take you to cover the same angle? What did you actually hear or see?” Replay their view before suggesting a spacing change. A late line alone cannot establish a mistake.
