@@ -5479,3 +5479,14 @@ Take the earliest read per round where one side has at least 50% probability of 
 **Spectator review.** Local round 309 at tick 169859 scores 62% for the team of slots 0–4. Slot 3 kills slot 5 after 50 ticks. Compare round 1098 at tick 32080. The same team scores 86%, yet slot 8 kills slot 2 after 119 ticks. Replay from before the prediction to see how the angle changes. The forecast identifies a side, with no guarantee about the specific duel.
 
 **Player review.** Rewind before the peek and use only your own POV, available sound and documented calls. Ask “When I committed, could a teammate cover my angle? Which cue changed my decision?” Leave the answer open if the replay lacks audio or comms. Use the score to select clips for review. The lead is too short for reliable live advice.
+
+## Euclase Knell | Rewind to the wound
+
+Use the first qualifying score in each of 1,052 strict development rounds with a recent gun hit and both players still alive.
+
+- At 12% predicted chance that a teammate hits the attacker next, the logistic model selects 60 rounds (5.7%). Eleven hit and 49 miss. Observed frequency is 18.3% versus 25.0% predicted. Median hit lead is just 0.14 seconds. None leave half a second.
+- At 50% chance of the attacker dying to gunfire within three seconds, it selects 218 rounds (20.7%). There are 119 hits and 99 misses, with 54.6% observed versus 62.2% predicted. Median hit lead is 0.42 seconds and 48 hits leave half a second.
+
+**Spectator clips.** At round 4037 tick 131332, slot 3 hit slot 7 twelve ticks earlier. The teammate-answer score is 45.4%. Slot 8 hits slot 3 ten ticks later. Compare round 1535 tick 135777, where slot 2 hit slot 7 fourteen ticks earlier. Despite a 37.5% teammate score, slot 2 hits slot 7 again six ticks later. The ordering alone cannot establish a rescue or missed trade.
+
+**Player review.** Rewind before the first damage. From your own POV, which angle could you cover before the shot? Which sound or call can you actually verify? Check whether movement had already started before contact. Ten ticks is only 156 ms. A teammate might already have been firing. These are offline bookmarks with frequent false alarms.
