@@ -4312,3 +4312,15 @@ Spectator review only. Take the earliest threshold crossing per opening, then hi
 - Vitality–MOUZ Nuke R15 tick 136088. T4 gets a 25% reply forecast and never hits CT4 in the window. T2 dies 16 ticks after the update.
 
 Player review should start with their own view and sound. Ask “When did you first have a reason to turn? What other angle were you holding then?” Hide remote events and opponent positions. Never infer audibility or blame a player for missing a cue based on these logs.
+
+## Crocoite | Who is exposed outside the opening duel?
+
+For spectator replay, take the earliest update crossing the threshold and select the highest risk among players outside the initial duel. The event is death to the top-ranked opponent within two seconds before plant or round end. At 50%, 66 of 898 openings trigger. The mean estimate is 57.6% and 37/66 are correct, with median lead 0.25 seconds. Of 29 errors, eight die to a different source and 21 do not die in the window. At 30%, 50/170 are correct against a mean estimate of 42.7%. This wider filter is overconfident.
+
+Examples at the 30% setting, using side-relative slots.
+
+- Vitality–Falcons Mirage R10 tick 91117. T2 has a 36% forecast of dying to CT2. It happens 11 ticks later.
+- Vitality–MOUZ Nuke R13 tick 119566. T2 has a 47% forecast of dying to CT4. T2 takes damage but survives the window.
+- Vitality–MOUZ Dust2 R11 tick 92774. CT5 has a 48% forecast of dying to T1. CT5 dies 73 ticks later to a different opponent.
+
+For player review, hide the threat overlay and replay the original view. Ask “When you turned, what did you expect to happen next? Which angle were you leaving?” Compare the answer with available cues. Never identify a screened opponent from the spectator forecast or infer that a turn proves a sound was heard.
