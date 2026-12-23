@@ -5364,3 +5364,11 @@ Round 137 at tick 72898 scored 41.2%. A ray opened eight ticks later, but the pa
 Offline replay only. At 500 ms after an eligible kill, take the first qualifying prediction per round. A 50% threshold for the exact next shooter and victim flagged 451 of 1,779 development rounds (25.4%). It hit 276 times, with 175 misses including 67 quiet outcomes. The mean forecast was 62.8% and the observed hit rate was 61.2%. Median lead on hits was just 266 ms. Only 71 hits had at least half a second of warning. Asking specifically for a later pair at a 20% threshold yielded 98 hits in 518 calls (18.9% versus 26.0% forecast).
 
 Use the replay to ask who could cover the shooter. A 10% threshold for that next shooter dying second flagged 204 rounds, with 35 hits and 169 false alarms (17.2% observed versus 16.8% predicted). Median lead to the reply was 891 ms. In round 1870 at tick 129248 the estimate was 24.2%. The first kill followed 250 ms later and the reply 406 ms after that. In round 0 at tick 2886 the estimate was 24.1%, but only one kill followed in the window. Check POV, utility and teammate spacing before discussing alternatives. Keep unseen positions and inferred sounds out of player advice.
+
+## Euclase Yarrow — a replay call with a short shelf life
+
+At 500 ms after a kill, use the first exact shooter–victim prediction reaching 50% per round. In strict development, 483 of 1,779 rounds qualified (27.2%). The model averaged 63.6% confidence and hit 302 times (62.5%). Of 181 misses, 67 had no qualifying gun kill. Only 77 hits gave at least half a second of warning. Median lead was 266 ms.
+
+In round 4 at tick 9388, the 65.2% call landed 12 ticks later. In round 56 at tick 32920, a 53.3% call was followed by a quiet window. Rewind to the first kill and ask which teammate could cover the next angle. A separate 10% trade-reply threshold gave 35 hits and 169 false alarms with 891 ms median lead on hits. Keep these as spectator bookmarks. Review each POV before describing what a player saw or heard.
+
+Avoid “he heard the flank and turned.” The measured gain survived reversing the turn direction. A better review question is “When the fight started, who could trade without crossing another angle?” Check both POVs and the utility timeline before drawing a conclusion.
