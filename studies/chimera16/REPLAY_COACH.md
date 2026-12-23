@@ -4246,3 +4246,15 @@ Spectator review only. Start a quarter second after the hit with both players al
 - G2–Spirit Mirage R10, tick 82383. The forecast is 86%. T wins without planting. A missed plant forecast can still describe a successful push.
 
 For commentary, describe the opportunity and leave the outcome open. “The bomb can follow this push. Watch whether the first player through can cover the crossing.” For individual review, hide the spectator score and enemy positions. Ask the carrier “What did you see or hear from your teammates that told you it was time to cross? Who did you expect to cover you?” Check their POV and available comms before attributing a decision.
+
+## Is the plant still the likely finish?
+
+The first ≥50% forecast of a T elimination win without planting within 12 seconds hits 61/84 in 1,716 eligible rounds. Forecast 73.0%, observed 72.6%, but median useful lead is just 0.422 seconds. This is often a recap of the last duel.
+
+For earlier commentary, use a separate model targeting an ending more than two and at most twelve seconds away. At ≥40%, the first T elimination call hits 11/30, with six endings too early and seven still open. It averages 50% against 36.7% observed. Median lead among hits is seven seconds. Use this to select clips, not to announce a winner.
+
+- Vitality–Falcons Inferno R22 tick 192946. The 43% T clearance call lands 4.14 seconds before the final CT death.
+- Vitality–Spirit Nuke R21 tick 183171. A 50% clearance forecast misses. T plants 10.20 seconds later and wins anyway.
+- Vitality–MOUZ Nuke R13 tick 121530. The model gives 61% to a plant in the later window. T eliminates the defense 11 ticks later.
+
+Spectator prompt for a replay pause — “Do they need to chase the last fight, or can they cover the plant?” In the player's POV, ask who had the bomb according to their HUD, what their teammate called, and which angle they could actually cover. Do not infer an enemy location or a heard footstep from the model.
