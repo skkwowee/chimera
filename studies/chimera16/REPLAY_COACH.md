@@ -4635,3 +4635,21 @@ Only four exact hits led the opening by more than 32 ticks. The forecasts can be
 - Vitality–MOUZ Nuke round 2 tick 9388. The .156 forecast had the right opening pair, slots 7 and 3. The killer died 125 ticks after that opening, outside the rapid window. Review this as a timing miss.
 
 Replay both perspectives independently. When did the teammate first have a clear angle? Did the original swing leave enough time to assist? Check the actual footage before inferring intention. Keep projected opponents, hidden angles and inferred sound knowledge out of player-facing advice.
+
+### Zircon | Bookmark the follow-up fight
+
+Spectator replay only. The first qualifying alert per round gives the following development results across 1,779 rounds. Exact chains require both shooter-victim pairs in order, regardless of the gap between kills within the window.
+
+| Target | Flags | Hits | False alarms | Expected | Observed | Median ticks to first / second kill |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Any ordered second duel at .50 | 499 | 352 | 147 | .657 | .705 | 26 / 93.5 |
+| Exact second pair at .12 | 455 | 91 | 364 | .189 | .200 | 17 / 71 |
+| Both exact pairs at .08 | 567 | 89 | 478 | .144 | .157 | 18 / 84 |
+
+Only 27 of the 89 exact-chain hits preceded the first kill by more than half a second. In 232 of the 478 misses another chain occurred. Prefer broad review bookmarks over live identity calls.
+
+- MOUZ–Falcons Dust2 round 2 tick 8364. At .211, slot 9 eliminated 2 after 65 ticks and slot 1 returned the kill after 135 ticks from the bookmark.
+- Vitality–MOUZ Nuke round 2 tick 9388. The .353 chain matched slots 7 to 3 and 4 to 7. The 125-tick gap explains why this correct sequence was a miss for the rapid-trade forecast.
+- Vitality–MOUZ Nuke round 11 tick 88933. The .105 forecast had the first duel right but predicted slot 9 returning against 2. Slot 0 instead eliminated 5.
+
+Pause before the opening fight and check each player's visible route and crosshair placement. Replay the gap before judging whether a return was available. Keep the observer forecast, hidden opponents and inferred intent out of player advice.

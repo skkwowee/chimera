@@ -7314,3 +7314,27 @@ Team and map refits improved path Brier by .003124 and .001970 and exact set Bri
 **Trader identity.** There were 362 rapid and 96 slower exact returns here. Given an observed first pair and a known rapid return with multiple candidates (329 boards), uniform rank Brier was .649149, range .354797, pose .320218, projected access .329245, reversed .342138, wrong opponent .319702 and projected plus shots, steps and damage .335737. Transferring reverse duel probabilities scored .324193. Averaging transfer and projected rank reached .314869. The prospective actor score including no rapid return moved only from .078820 for transfer to .078807 for the blend. Avoid interpreting conditional rank as forecast accuracy.
 
 The earlier Riposte trader timing bug was fixed and its two dependent aggregates regenerated in a1f258f. Beryl uses its identity label helper only. Reproduction order under crocoiteberyl*16.py is net/compare, rank/which, branch/score/review, field/follow/call/price. Four prediction banks reproduced by hash and seven aggregate tables by byte comparison.
+
+### Zircon | Predict the exact second gun duel
+
+Development only, 7,820 intact boards and 1,779 rounds at feed +32. Keep the same endpoint as Beryl. Of 1,336 ordered double events, 458 were returns against the first killer, 248 other answers, 247 repeat kills and 383 other losses on the same side. A tie on either tick precludes an unambiguous two-event sequence. The 51st outcome therefore means no ordered second gun duel. It does not guarantee survival.
+
+Hold the first-event distribution fixed. For each hypothetical first shooter and victim, mask the victim out of the 50 possible follow-ups. Learn four scores per candidate second edge, selected by its relationship to that first edge. Compete against a learned stop score. Training uses observed first events and an auxiliary shooter-victim ranking loss. At evaluation integrate over all possible first pairs before scoring. The transfer reference keeps Beryl's legal branch masses and uses relative first-duel probabilities to assign identities within each branch.
+
+| Strict round-balanced Brier | Transfer | Zircon | Series interval for gain |
+| --- | ---: | ---: | ---: |
+| Exact second edge | .251249 | .245539 | .004123 to .007350 |
+| Two ordered edges or no chain | .254449 | .249501 | .003464 to .006492 |
+| Second event occurs | .096148 | .092120 | .002751 to .005395 |
+| Ordered side path | .515202 | .508339 | .005008 to .008776 |
+| Round win | .126375 | .126247 | −.000103 to .000362 |
+
+**Most of the gain comes from predicting continuation.** Keeping branch masses fixed and only replacing within-branch ranks scored .251309. Uniform identity assignment scored .255541 and rotating live identities .259608. Given the observed first pair and knowledge of a second event, top-choice accuracy was 34.6% versus 32.7% for transfer. That diagnostic uses future information.
+
+**Movement and timing.** Averaging two seeds reached .245579 versus .247271 without projected lines in the second model, with the same first forecasts. Team and map refits reached .244295 and .245293 versus .250557 and .251088 for transfer. Removing recent shot, step and damage channels in the second model scored .245243 strict. No clear extra benefit from those channels or evidence of hearing. Adding relative distance and angular separation at the hypothetical killer scored .245508 versus .245505 substituting other teammates. Forward extrapolation reached .245490. Splitting second events at a 96-tick gap and averaging over four predicted first-delay bins scored .245549 versus .245531 without bin-specific shifts. Rapid return Brier improved from .037842 to .037734 with an interval spanning zero. Only this timing variant distinguishes rapid and slow returns.
+
+**Survival and win.** Project the new paths into Garnet's exact death masks. Replacing single-victim identity reached .538502. Reassigning both victims for exact doubles within each side count reached .538087 versus .542560 previously (gain .003102 to .005811). Rotated identities worsened it to .549701. Individual Brier fell from .063539 to .062782. Exact sets improved to .535968 teams and .537115 maps. The mapping is approximate when additional or non-gun casualties occur.
+
+Two-seed win Brier reached .126232, with the gain interval still spanning zero. Refitting prices on the intact subset scored .126407. Distinguishing return and repeat branches beyond the side counts gave .126397, also uncertain. Keep the win benchmark. Next test whether pressure near the objective and time remaining explain outcomes after similar fights.
+
+Reproduce crocoitezircon*16.py in order net/score, turn/angle, roster, time/gap, price, review and rep/seed. Four local prediction banks repeated by hash and seven aggregate tables by byte comparison. An initial angle evaluation overlapped a repeat write and failed reading the archive. Both completed evaluations used the verified final bank. Validation and independent confirmation stayed closed.
