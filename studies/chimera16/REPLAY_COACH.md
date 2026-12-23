@@ -4258,3 +4258,14 @@ For earlier commentary, use a separate model targeting an ending more than two a
 - Vitality–MOUZ Nuke R13 tick 121530. The model gives 61% to a plant in the later window. T eliminates the defense 11 ticks later.
 
 Spectator prompt for a replay pause — “Do they need to chase the last fight, or can they cover the plant?” In the player's POV, ask who had the bomb according to their HUD, what their teammate called, and which angle they could actually cover. Do not infer an enemy location or a heard footstep from the model.
+
+## Was the defender already moving?
+
+Spectator only. At the first qualifying hit plus 250 ms with ten alive, pick the most likely eligible defender outside the duel to make a sustained shift toward the victim's nearer site. The simpler movement model at ≥60% flags 227 of 1,065 rounds, hits 169 and misses 58. Mean forecast 75.9%, observed 74.4%. Team and map refits hit 172/224 and 171/225. Median time to the second confirming sample is 2.75 seconds. Movement can start before the forecast.
+
+In 183 calls the defender had already made over 75 units of relative route progress from −32 to −1 ticks. Those hit 145 times. The other 44 hit just 24 times against 69.8% forecast. With no positive prior progress and over 75 units gained from −1 to +16, the model hits 14 of 22. That small subset is worth reviewing.
+
+- FURIA–Vitality Overpass R13 tick 128980. CT5 switches from losing 113 units of relative ground to gaining 321. The model gives 66%. The shift is confirmed 3.75 seconds later.
+- Spirit–MOUZ Mirage R46 tick 420741. CT4 gains 206 after no prior progress. The 75% call misses, although a different defender shifts.
+
+On the replay, rewind half a second before the hit. Ask “Were you already leaving your angle? What changed your plan, and who was covering the position you left?” Check the player's view and available comms. Avoid attributing the movement to a footstep or gunshot from demo timing alone.
