@@ -8934,3 +8934,29 @@ Allowing the likelihood of continuation to depend on teammate activity while pre
 **Hindsight diagnostic only.** Hold the training-fold outcome prices fixed and reveal parts of the actual sequence. Floor probabilities at 1e−12 for conditioning because reconciliation can leave a realized branch with zero mass. The standalone winner score is 0.114671 prospectively. Revealing only the number of kills capped at two gives 0.114639. Revealing whether a first kill occurred and which side lost that player gives 0.108051. Revealing both casualty sides gives 0.106762. Adding repeat and reply roles gives 0.106813. These are retrospective contrasts, not attainable forecast gains. Next prioritize predicting the first casualty side while keeping fight probability fixed.
 
 After Hinge run crocoiteeuclaseinlet scripts ending in 16.py in order choice, prior, roll, score, field, helper, route, contrast, continue, assign, compare, orient, swing, result, audit, alert, win, value. Ten local arrays and eight aggregate tables reproduced byte for byte. Validation and independent confirmation remain closed.
+
+## Euclase Jolt | Which team loses the next player?
+
+**Development only.** Predict quiet, a first gun casualty on one side, or a first gun casualty on the other over three seconds. Keep Inlet's event probability fixed. At the usual three-second delay from Drift's half-second freeze, 7,181 reads across 1,764 rounds have usable order, 2,440 have a first event and 573 a second. Score reads within rounds, then weight rounds equally. Intervals resample 61 series and do not correct for trying many designs. The strict and team folds separate series. All eight map folds allow training on other maps from the same series. These refits reuse development data.
+
+**Train at several ages of contact.** Pool preplant reads at 64, 96, 192 and 320 ticks after the freeze. Among 28,979 eligible observations, 10,383 usable first-event observations represent 10,351 distinct round/read ticks, 4,334 distinct round/first-death ticks and 1,580 rounds. These are repeated views of fights. Share fold membership, split duplicate read weights and compare balancing by round, balancing by first death, omitting the target delay and using that delay alone. Normalize effective training weight to 2,440 per fold for the side regressions.
+
+The guard model combines roster resources, two quarter-second windows of demo activity, current aim and heading change, estimated sight, smoke, flash impairment and readiness. It asks whether a teammate covers the potential victim against this shooter and discounts that cover when another attacker lines up the helper. Geometry uses the latest available snapshot through the read, often stale. The estimates cannot establish what a player perceived.
+
+- With guard features, strict three-class Brier falls from 0.426881 at one training delay to 0.425417 pooled. The paired improvement is 0.001464 [0.000532, 0.002458]. Round balancing gives 0.424954. Separately supervising side in a directed-pair model yields 0.425634 with context versus 0.425820 without that extra loss.
+- Averaging the round-balanced side probability equally with Inlet gives 0.424760 versus Inlet's 0.426126. Conditional on a kill the side Brier changes from 0.222725 to 0.221927, with the interval spanning zero. Simple halfway shrinkage toward 50% worsens the all-read score to 0.429722.
+- Matched round-balanced blends give 0.425144 for resources, 0.424930 with activity and geometry, 0.424831 with actor links, 0.425145 with reassigned activity and 0.425096 with reversed activity windows. Plain cover gives 0.424732 and rotating which helper is threatened gives 0.424726. The specific helper mechanism fails this control.
+
+**Enforce legal paths.** Shift directional odds within each unordered matchup, preserving matchup probabilities and total second-event mass. Back off when continuation would become impossible, affecting seven strict guard blend reads. Reapply Inlet's legal second-event model. The resulting strict three-class Brier is 0.424910, a change of −0.001216 [−0.002411, −0.000252]. Team and map differences are −0.001206 and −0.001053. Of the strict improvement, 0.000468 comes from deaths within half a second, 0.000159 from the next second, 0.000185 from the final 1.5 seconds and 0.000405 from quieter directional predictions when nobody dies. These are contributions using a common denominator, classified in hindsight. Each individual death-time interval crosses zero.
+
+| Strict endpoint | Inlet | Jolt blend | Paired change interval |
+| --- | ---: | ---: | ---: |
+| First directed pair Brier | 0.478982 | 0.478712 | −0.000706 to 0.000153 |
+| First shooter dies next | 0.025265 | 0.025257 | −0.000042 to 0.000023 |
+| Individual death Brier | 0.054365 | 0.054232 | −0.000288 to −0.000005 |
+| Net gun casualty squared error | 0.386241 | 0.382894 | −0.006958 to −0.000611 |
+| Round winner Brier with roster shape | 0.114131 | 0.114097 | −0.000164 to 0.000089 |
+
+Net error also falls by 0.003108 on teams and 0.003116 on maps. Direct winner refits using roster shape score 0.114292 at one delay and 0.114337 pooled. Adding guard and balancing rounds gives 0.114341. No convincing winner gain. Next isolate how much a predicted casualty changes the odds at different roster sizes and equipment asymmetries, with fold-local prices and a matched direct control.
+
+After Inlet run crocoiteeuclasejolt scripts ending in 16.py in order side, pool, team, score, roll, trial, win, alert, direct, bench, match, ablate, lead. Six local arrays and seven aggregate tables reproduced byte for byte. Validation and independent confirmation remain closed.

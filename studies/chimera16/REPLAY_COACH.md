@@ -5471,3 +5471,11 @@ Use separate spectator searches for the first killer dying next and the first ki
 **Spectator review.** At local round 2218 tick 95095 the repeat score is 10.6%. Slot 5 kills slot 3 after 51 ticks, then slot 1 another 19 ticks later. In round 608 at tick 143547 a similar 11.5% alert precedes two kills by different players, slots 8 and 7.
 
 **Player review.** Start before first contact. From each teammate's POV ask “Could you see the same angle when the first shot came? What changed before your next move?” Use only the player's own cues and documented calls. A reply prediction alone cannot establish an available trade or a missed responsibility.
+
+## Euclase Jolt | Bookmark the first casualty side
+
+Take the earliest read per round where one side has at least 50% probability of scoring the next gun kill within three seconds. Strict development flags 262 of 1,764 rounds (14.9%). One is ambiguous. Of 261 resolved flags, 170 hit and 91 miss. Observed frequency is 65.1% versus 62.2% predicted. Median hit lead is only 0.28 seconds and just 57 hits leave at least half a second. Raising the threshold to 60% yields 107 hits, 38 misses and one ambiguous order, with median lead down to 0.19 seconds.
+
+**Spectator review.** Local round 309 at tick 169859 scores 62% for the team of slots 0–4. Slot 3 kills slot 5 after 50 ticks. Compare round 1098 at tick 32080. The same team scores 86%, yet slot 8 kills slot 2 after 119 ticks. Replay from before the prediction to see how the angle changes. The forecast identifies a side, with no guarantee about the specific duel.
+
+**Player review.** Rewind before the peek and use only your own POV, available sound and documented calls. Ask “When I committed, could a teammate cover my angle? Which cue changed my decision?” Leave the answer open if the replay lacks audio or comms. Use the score to select clips for review. The lead is too short for reliable live advice.
