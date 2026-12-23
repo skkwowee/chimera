@@ -5206,3 +5206,12 @@ Select the first flag per round, then set aside timing ties. Of 1,780 strict rou
 - Key 1144, tick 52808. Slot 5 was priced at 78.8% to answer slot 3 and avoid a countertrade. The return came at +10, then slot 5 fell at +51. A replay can ask “After the return, where could you break contact?” Check the player's actual view and cues first. Do not reveal hidden opponents or infer what the player heard.
 
 Summed responder Brier .074590 vs .075492 without projected lanes, .075709 with reversed rate bins and .090313 with uniform live responders. The advantage over flat timing is uncertain. Deliberately compare with a fixed follow-up window next, since late replies benefit from the shared deadline.
+
+### Euclase Gale • spectator replay bookmarks
+
+Use the first threshold crossing per round. All slot numbers below are zero-based. Avoid exposing hidden C4, opponent locations or hearing assumptions in player advice.
+
+- **Plant within 12 seconds.** Route race at 65% flagged 472/1,780 rounds. Mean forecast 80.1%, observed 358/472 (75.8%), median lead 6.71 seconds on hits. Of 114 misses, 19 planted within two seconds after the deadline, 24 still later and 71 never planted. Team and map refits hit 363/471 and 365/470. Key 137 tick 72686 forecast 79.7%, plant +411 ticks. Key 276 tick 152636 forecast 84.8%, plant +843 ticks, a deadline miss.
+- **C4 carrier gun death within two seconds.** At 50%, 85/122 strict calls hit, 37 missed, mean forecast 67.1%, median lead 516 ms. Key 4 tick 5579 slot 1 fell +29 ticks. Key 253 tick 145096 slot 1 had similar risk and did not fall to gunfire within the window.
+- **Pickup within five seconds.** At 65%, the motion model flagged 144 of 972 eligible rounds. Mean forecast 74.9%, 105 hits and 39 misses. Review a teammate's route only after confirming they had a cue about the drop.
+- **Return within one second without immediate countertrade in the following second.** At 35%, 403 rounds flagged with one tied sequence excluded. Mean 53.8%, 219/402 hits, 183 misses and 344 ms median lead to return. Key 118 tick 63717 slot 6 answered slot 1 at +17. Key 1144 tick 52808 slot 5 returned at +10 but fell at +51. The label checks the very next gun victim only. It cannot establish full survival. Countertrade itself hit just 8 of 87 untied flags at 5%, too noisy for a confident warning.

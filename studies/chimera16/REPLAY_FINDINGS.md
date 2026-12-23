@@ -8388,3 +8388,25 @@ A cheap proxy multiplies exposure weights of casualties within each count pair. 
 Integrating a return by a named opponent improves strict direct state Brier .132927 to .132079. Splitting immediate countertrades out gives .132085 and adding responder geometry .132069. Neither increment is resolved. See coaching notes for the late-return deadline effect.
 
 Reproduce with crocoiteeuclasejade*16.py in order role → eval → proxy → scale/audit/parts/phase, bridge → test, return → chain. GPU fits and local prediction caches repeated with matching hashes. Aggregate tables matched byte for byte. Next freeze the scale and test a full second of follow-up after each early return.
+
+### Euclase Gale • C4 movement and the race to a site
+
+Development only. Reparsed exact kill and previous tick inventories and drop/pickup events from 83 local demos. Joined by round, tick and actor slots, checked both ticks against stored health and restricted carrier identity to live T players. Of 8,718 preplant landmarks, 6,109 had a carrier and 2,561 had no carrier plus a usable last drop. The dropper's coordinates approximate the drop location. A tossed C4 can travel. Future pickups and plants are labels only.
+
+**The strongest new signal is objective timing.** Starting with the existing 34-variable state, measure T and CT access to two anonymous radar sites, the better numerical matchup, defenders near the carrier's likely destination and how many players could arrive before the carrier. Access uses exponential decay in route distance with fallback to straight distance. Relative arrival uses smooth distance ratios. The carrier weights sites by cubed access. This is a static estimate, with no observed future paths.
+
+| Refit | Plant within 12s, state | With route race | Gain and paired series interval |
+|---|---:|---:|---:|
+| Strict | .097830 | .084213 | .013617 [.010395, .016890] |
+| Teams | .095854 | .083562 | .012291 [.009174, .015432] |
+| Maps | .096808 | .083429 | .013380 [.010254, .016534] |
+
+Replacing only the race term with straight distances reached .083756 strict. Its difference from route timing is unresolved. Reassigning the carrier to another live teammate for just the race term worsened strict Brier by .001326 [.000369, .002321]. The initial team feature subtracts peak carrier access. Subtracting the exact weighted contribution instead changed strict winner Brier by about .000001.
+
+**Round odds.** Holding Jade's 4× identity adjustment fixed, three simpler site statistics performed better for winning than the full race. Use the larger T minus CT access sum, largest nearest-player access advantage and summed product of side access across both sites. Strict Brier .129065 → .127950, teams .127351 → .126024, maps .128571 → .127542. Strict gain interval [−.000019, .002286] and map interval [−.000100, .002173] cross zero. In the full race design, conditioning on plant then integrating its forecast only moved direct strict .131698 to .131628. Integrating predicted casualty counts reached .129046 and the frozen adjustment .128391. Pricing a carrier death separately at fixed counts was inconclusive.
+
+**Movement matters after an earlier drop.** On 972 rounds with known drop context, predicting pickup within five seconds improved from .193018 to .153847 strict by adding both sides' proximity to the last dropper. Using the current killer's location instead scored .191293. Adding the last 16 ticks of proximity change reached .152272. On earlier drops the motion gain was .002575 [.001132, .003977], .002642 [.001126, .004086] and .002767 [.001054, .004410] across refits. No clear gain on the 873 same-tick drops. The history there precedes the drop. These are associations, with no evidence yet of a winner gain or of what players perceived.
+
+**Equal follow-up.** Restrict the first return to 64 ticks then follow the next gun death for 64 ticks from that return. Analytic integration across fractional 32-tick rate bins matched independent quadrature on synthetic hazards. Among untied sequences 657 returns included 44 immediate countertrades. Strict responder Brier for an uncountered return .042579 vs .043293 without projected lanes, .043729 with flat rates and .076702 after rotating responders. Pricing the countertrade separately only moved winner Brier .132225 to .132213.
+
+Exploratory comparisons, round weighted, with no adjustment for selection. Both reserves closed. Run crocoiteeuclasegale*16.py in order return → chain, items + route → net → score → loss, race → compare → plant → verify, drop → ground → control and recover. Field is shared. GPU fold fits checked against selected CPU solves. Repeated prediction hashes and CSV bytes matched using cached demo extracts.
