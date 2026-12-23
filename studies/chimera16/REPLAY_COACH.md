@@ -4210,3 +4210,11 @@ The new timing model explicitly targets the victim dying after 250 ms and by two
 - NAVI–G2 Ancient R3 tick 17358. CT4 hits T5. T2 and T5 are both forecast at high risk but nobody dies in the window. The blend lowers T to 38.1% from 50.1% and T wins.
 
 Keep enemy risks in spectator analysis. For the player’s own review, pause at the first cue available from their perspective. Ask “Which teammate could you cover without leaving your current angle, and what information did you have before turning?” Estimated geometry and recorded sounds cannot establish awareness.
+
+### Crocoite pulse — who can answer the hit?
+
+Spectator replay at +16 ticks. First ≥50% any-helper call gets 318/466 right across 1,718 rounds, 148 misses, 69.2% forecast vs 68.2% observed. Median lead 203 ms, only 143 hits lead by ≥250 ms. At ≥70%, 169/227 succeed against 81.5% forecast. Trade calls at ≥15% give longer median lead (938 ms) but only 63/283 hit.
+
+On MongolZ–Vitality Mirage R2 tick 18584, CT3 hits T5. T5 dies at +18, an ally damages CT3 at +35 and trades at +68. On NAVI–G2 Dust2 R4 tick 34141, CT1 hits T3. T3 dies at +20 and support lands at +22, yet CT1 survives the window. Both had estimated trade chances above 33%.
+
+Round-weighted subsequent support rates are 32.5% for teammates opening fire in +1…16 after no shots over −31…0, 21.1% for continuing shooters and 5.3% for those silent during the update. Selection and prior commitment matter. For player review use only their own perspective. Ask “Were you already committed before the hit, and what did you see or hear that changed your angle?”
