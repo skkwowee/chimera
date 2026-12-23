@@ -5352,3 +5352,9 @@ For a player review, replay their own angle and ask when a teammate could have h
 At 500 ms, the first alignment-weighted revision of at least five probability points per round flagged 316 of 1,779 eligible strict development rounds (17.8%). Median time left was 35.6 seconds. The new favorite won 212 and lost 104 (67.1% observed against 70.1% forecast). The update moved toward the outcome in 190 cases. Brier on those selected moments went from 0.2155 to 0.2035. Requiring a favorite change left 24 correct and 20 wrong in 44 rounds.
 
 In round 5825 at tick 156714, T moved from 49.5% to 60.2% and won. Round 2929 at tick 158129 went from 46.5% to 57.2% and CT won 14.3 seconds later. Use the bookmark to rewind and ask “Who could trade immediately, and who had to move first?” Review each POV before describing a response. Hidden coordinates stay in spectator analysis. Never tell a player they heard a step or received a call from these estimates.
+
+## Euclase Wake — bookmark the approach to contact
+
+Offline spectator use only. At 250 ms after an eligible kill, take the strongest predicted blocked pair at the first qualifying moment per round. At a 30% opening threshold, 153 of 1,779 development rounds qualified (8.6%). Mean forecast was 38.8%. A ray opened in 58 (37.9%), with 44 first clear at 125 ms and 14 at 250 ms. That leaves **95 false alarms**. Only 34 flagged pairs produced the specified next gun kill. At a 40% threshold, 27 of 62 opened and 35 missed.
+
+Round 137 at tick 72898 scored 41.2%. A ray opened eight ticks later, but the pair did not produce the next kill. Round 2235 at tick 102568 scored 60.3% and stayed negative at both checks. Replay both at quarter speed. Ask “Who had a teammate ready to trade as the angle opened?” Check each POV for the actual information available. A negative can include an intervening casualty or phase exit. Keep hidden pair geometry out of player advice.
