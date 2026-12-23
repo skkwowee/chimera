@@ -5164,3 +5164,12 @@ Spectator replay only. After observing the next kill, update the risk of a trade
 - Round key 96 at tick 48573. “CT slot 7 could find a second.” The repeat forecast is 45.1% and the second kill comes 500 ms later. Across 33 strict repeat calls at 40%, 19 hit and 14 miss, with a mean prediction of 51.5%.
 
 For the shooter’s own review, pause on their POV and ask “Which angle did you clear, and how much cover could you reach before taking another fight?” For the teammate, ask “Could you cover the recovery from where you stood?” Keep opponent identities, inferred sound sources and unseen angles out of player advice. These forecasts cannot tell us whether repositioning would have won the round.
+
+### Euclase Azurite · Flag a possible new angle before the next kill
+
+Offline spectator review only. The event is a new line from any surviving opponent to the next shooter at the time of their kill. It is rarer than a trade. At the first forecast ≥10% per round, the forward projection model flags 401 of 1,780 strict development rounds. Six calls cannot be graded. On the other 395 the mean forecast is 16.6% and 65 hit (16.5%). That leaves 330 false alarms at this threshold. Only 32 calls identify a correct shooter and observer pair. Of the 65 hits, 24 lead to a trade by the deadline. Median lead to the next kill on hits is 719 ms. Teams hit 65/385 graded calls and maps 64/379. Use as a clip filter, not a live warning.
+
+- Round key 626, tick 148810. The top candidate is T slot 4 coming into CT slot 5’s sightline. T slot 4 gets the kill 20 ticks later. The line opens and CT slot 5 trades 75 ticks after that. The model gave any opening only 10.4%. This is an interesting replay, not a confident prediction.
+- Round key 0, tick 2854. The 11.1% alert misses. The next kill comes 93 ticks later with no qualifying new line. No trade follows within the original window.
+
+For a player review, show only their own recorded view. Ask “If you keep moving after the shot, which angle will you need to clear next? Where could you stop with cover?” Do not reveal unseen opponents or treat a logged footstep as proof that the player heard it.

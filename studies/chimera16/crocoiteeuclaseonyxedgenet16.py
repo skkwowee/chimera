@@ -37,7 +37,7 @@ def balance(death, m, mode):
     return ((sign - truth) ** 2).sum()
 
 
-def fit(b, split, mode, seed, supplement=None):
+def fit(b, split, mode, seed, supplement=None, sight=None):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     tr, te = b[split + "_tr"], b[split + "_te"]
@@ -55,6 +55,8 @@ def fit(b, split, mode, seed, supplement=None):
     params = [new(x.shape[-1], 4), new(x.shape[-1], 12, x.shape[-1] ** -0.5), new(12, 4, 0.05)]
     params.extend([new(x.shape[-1], 1), new(12, 1, 0.05)])
     params.extend([new(x.shape[-1], 4), new(12, 4, 0.05)])
+    if sight is not None:
+        params.extend([new(x.shape[-1], 1), new(12, 1, 0.05)])
     aux = labels()
     f, g, _, tie, normal, reply, again = [gpu(v.astype("f")) for v in graph(b)]
     allowed = normal + reply + again
@@ -76,7 +78,10 @@ def fit(b, split, mode, seed, supplement=None):
         code = hidden
         extra = (a @ w[5] + code @ w[6]).reshape(*idx.shape, 10, 5, 4)
         extra = extra.masked_fill(~eligible[idx].unsqueeze(-1), -50)
-        return rate, side, order, extra, death
+        forecast = None
+        if sight is not None:
+            forecast = (a @ w[7] + hidden @ w[8]).reshape(*idx.shape, 50) - 3
+        return rate, side, order, extra, death, forecast
 
     def timing(o, label=None):
         gate = o[..., 0] - 4
@@ -111,7 +116,7 @@ def fit(b, split, mode, seed, supplement=None):
         return torch.cat([p.unsqueeze(-1), help], -1)
 
     for step, idx in enumerate(draws.unbind(1)):
-        rate, side, order, extra, death = run(idx, params)
+        rate, side, order, extra, death, forecast = run(idx, params)
         s = side[..., 1] - side[..., 0]
         m = margin[idx]
         hazard = (rate.exp() * length[idx] - rate * y[idx]).sum()
@@ -137,6 +142,12 @@ def fit(b, split, mode, seed, supplement=None):
             joint = joint + 3 * ((side.sum(-1) - volume[idx]) ** 2).sum()
         if supplement is not None:
             joint = joint + supplement(idx, rate, order, f[idx], tie[idx])
+        if sight is not None:
+            mask, label, weight_sight = sight
+            joint = (
+                joint
+                + weight_sight * (mask[idx] * (torch.nn.functional.softplus(forecast) - label[idx] * forecast)).sum()
+            )
         loss = (joint + coeff * binary) / 32
         opt.zero_grad(set_to_none=True)
         loss.backward()
@@ -149,7 +160,7 @@ def fit(b, split, mode, seed, supplement=None):
     pred = np.zeros((*out.shape[:-1], 3), dtype="f")
     ids = np.stack([np.resize(np.flatnonzero(k), te.sum(1).max()) for k in te])
     for part in np.array_split(ids, 1 + ids.shape[1] // 64, axis=1):
-        v, _, h, score, _ = run(gpu(part), avg)
+        v, _, h, score, _, _ = run(gpu(part), avg)
         pred[part] = timing(score).cpu().numpy()
         out[part] = v.exp().cpu().numpy()
         seq[part] = h.exp().cpu().numpy()
