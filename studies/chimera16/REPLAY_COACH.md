@@ -4478,3 +4478,18 @@ For the player, hide the overlay and replay only their own view and available au
 * Vitality–Falcons, map 1 Inferno, round 11, tick 90569. Slot 6 kills slot 3 and the 52% call for slot 0 expires without a return.
 
 **Player POV.** Rewind before the first death. Ask “When did you last have a line to help your teammate? What could you confirm from your view, the kill feed or a call? Was your crosshair already set before the kill?” Check the player's own footage before drawing conclusions. A missed trade inside this short window does not establish a mistake.
+
+## Feed | Replay the second angle
+
+At each qualifying gun death, check the killer's exposure again after 16 and 32 ticks. All three forecasts expire 96 ticks after the kill or earlier at plant or round end. Take the first chronological 50% named call across all kills in a round, breaking simultaneous calls by confidence.
+
+In strict development the kill-only rule flags 317/1,780 rounds, with 217 correct names, 21 other responders and 79 without a return. Median correct lead 24 ticks. Allowing updates flags 510 rounds (28.7%). Of those, 322 name the correct teammate, 36 get a different responder and 152 have no qualifying return. Mean forecast 61.4%, observed 63.1%. Median correct lead 23 ticks (0.36 seconds), with 211 correct calls more than 16 ticks early. Team refit 333/502 and map refit 323/490. Earlier updates sometimes replace a later kill's flag. These samples overlap.
+
+**Spectator replay pauses**
+
+* Vitality–MOUZ, map 2 Dust2, round 15, tick 132842. Sixteen ticks after slot 8 killed slot 4, slot 2 is the 63% pick. Slot 2 gets the return 45 ticks later.
+* Vitality–Falcons, map 1 Inferno, round 19, tick 171402. At half a second after slot 5 killed slot 4, the model puts slot 2 at 81%. The return follows 31 ticks later.
+* Vitality–MOUZ, map 1 Nuke, round 1, tick 2886. The update picks slot 5 at 55% after slot 2 killed slot 7. Slot 6 gets the return instead.
+* Vitality–MOUZ, map 2 Dust2, round 10, tick 83614. The 61% call for slot 1 expires without a qualifying trade.
+
+**Player review** — Hide the spectator overlay. Rewind to the player's own view before the kill feed changes. Ask “Which angle were you holding? When did you start moving, and what information did you have then?” Compare the next quarter-second with the prior one. Check visible movement, the player's own available audio and recorded calls. A model flag alone cannot establish whether a swing was available or advisable.
