@@ -4440,3 +4440,19 @@ Wait for the first clear sampled line before damage and the question changes. In
 - Vitality–Falcons Inferno R13 tick 118725. Slot 3 gets 73% against slot 5 and neither damages the other during the window.
 
 In player review, use only their view and available calls. Freeze before the corner and ask “Where do you expect your crosshair to be when you stop? Which angle did your teammate say they had?” Then replay their actual turn.
+
+### Crocoite Front — which player joins a fight next?
+
+Spectator replay search at shot +32. Consider live players outside the starting pair with no current clear line to any enemy. At the first 50% threshold crossing per round pick the highest probability at that tick. The forecast is firearm damage given or taken before the preplant deadline, up to 96 ticks ahead.
+
+- Strict development calls cover 407 of 1,507 rounds. Mean forecast 66.4%, observed 270/407 (66.3%). Median lead on hits is 33 ticks, with 143 at least half a second ahead. Of 137 misses, 51 have no shot recorded from the named player. Team and map refits get 270/411 and 268/405.
+- Of 270 hits, 138 involve the original opponent at the first damage tick. The other 132 first engage someone else. Only three of those later exchange damage with the original opponent. Avoid claiming an incoming trade. A separate original-opponent alert gets just 14/30 right at the same threshold.
+- Forcing one name every round at the first eligible clock reduces accuracy to 21.1%. Without forward projections the same-clock accuracy is 19.4%. Keep an abstention option.
+
+Vitality–MOUZ Nuke, zero-based slots, decision ticks.
+
+- R1 tick 2946. Slot 0 has a 91% forecast. Damage comes 14 ticks later. Slot 0 dies after 63 ticks.
+- R11 tick 89059. Slot 7 has a 72% forecast and deals damage 53 ticks later.
+- R3 tick 16173. Slot 2 has a 67% forecast and fires, but no damage involving slot 2 follows in the study window.
+
+For POV coaching, ask “What could you hear before you moved? Which angle did you expect to clear first?” Check the player's own replay and available communications. Keep the unseen opponent and the predicted fight in spectator commentary.
