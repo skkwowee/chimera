@@ -6493,3 +6493,34 @@ Fixed history gained .001419 [.000256, .002525], .001249 [.000073, .002377] and 
 Damage amount, attacker count and a subsequent shot did not show clear incremental value. Only 90 of 1,527 readings in 84 rounds had two available post-injury poses for a living non-shooter teammate. Adding that player's speed, yaw and change in distance above general teammate movement worsened .147635 to .148091. Sample a fixed interval after injury next and test whether a sightline closed.
 
 **Transfer check.** The preplant trio sample had .143588 binary win Brier from casualty margins and context. Adding hit counts gave .143702. Integrating the physical aim order predictions independently of casualty margin gave .143644. Neither helped reliably. Keep the post-kill finding scoped to those rounds.
+
+## Crocoite arc — Does breaking one sightline remove the threat?
+
+Development only. **The next attacker matters most for predicting immediate danger.** Among players who broke the original line without a hit from another attacker by the half-second mark, the next two seconds looked very different depending on the remaining lines.
+
+| At half a second | Episodes | Rounds | Another opponent hits | Injured player dies |
+|---|---:|---:|---:|---:|
+| Another opponent has a line | 66 | 62 | 60.5% | 58.9% |
+| No remaining opponent line | 1,058 | 697 | 9.9% | 22.2% |
+
+These are within-group averages giving each represented round equal weight. Rounds may occur in both groups. The smaller group includes 39 episodes where the alternative line was absent at impact. A ray can change because either player moved, smoke changed or the approximation missed something. Neither the contrast nor the models establish that moving to cover caused survival.
+
+**Who entered the study.** Start at a fresh preplant gun injury with a living teammate and an estimated clear shooter line. Require both participants alive and still preplant half a second later. Forecast from that landmark, retaining subsequent deaths and short rounds. The full sample has 2,289 episodes in 1,127 rounds. The table excludes additional attackers who already landed damage between impact and the landmark. No sightline is evidence of perception.
+
+**Evaluation.** Given resources, movement, aim and the original shooter's line, adding the other opponents' lines and alignment improved alternate-hit Brier from .101200 to .092226, gain .008974 [.004473, .013596]. Earlier competing lines scored .099380. Death Brier improved from .185495 to .181359, gain .004136 [.001943, .006358]. Team and map death gains were .003723 and .003553. Win Brier worsened from .156840 to .157201. Conditioning death or win on a predicted alternate hit, including separate early and late branches, showed no clear benefit over direct predictions with those same inputs.
+
+Most of the hit improvement came from the first 250 ms. For the 726 rounds with a fresh break, predict that the first alternate hit occurs after 250 ms but within two seconds. Earlier hits count as negatives. Adding proximity and broad aim even without an open ray improved .088451 to .086117, gain .002334 [.000325, .004535]. Team and map gains were .002456 and .002114. Further motion, footstep and gunfire reports together scored .086120. Across all episodes recent reports beat stale and wrong-player reports for alternate hits, but their added gain over geometry and motion was uncertain at .000675 [−.000367, .001710]. Step and shot events record emissions only.
+
+### Ten-player transfer test
+
+For 1,794 rounds with eligible misses, train two-seed GPU models for the next two seconds. Integrate over opening killer and victim, possible trade and remaining deaths. Predict round odds by averaging over the resulting casualty margins. Compare to a direct logistic fit on the same resources and objective context. The direct fit has fewer inputs than the neural casualty model. Scores average misses within round, with a separate first-tick analysis averaging all ties.
+
+| Strict development comparison | Two-side count Brier | Binary win Brier |
+|---|---:|---:|
+| Stride and existing pair features | .529389 | .142430 |
+| Add physical aim and competing targets | .529612 | .142350 |
+| Equipment, readiness and projected lines | .521262 | .142161 |
+| Equipment plus physical aim and competing targets | .521360 | .142118 |
+| Direct logistic comparison | — | .144609 |
+
+The full equipment model beat the direct comparison by .002491 [.001698, .003322] in round Brier. Team and map gains were .002169 and .002458. At first ticks the comparison was .206966 to .202782. Adding physical aim to equipment alone gained only .000043 [−.000063, .000150]. In the separate 988-round clean post-kill sample, adding physical alignment to fixed recent hit counts moved .146694 to .146564, gain .000130 [−.000287, .000549]. Keep the simpler round model. Pointwise intervals resample 61 series with predictions fixed and do not correct for exploration.

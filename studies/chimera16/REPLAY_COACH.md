@@ -4112,3 +4112,17 @@ The 50% rival-then-helper alert fired 43 times with 28 correct and 15 false. Mea
 **Post-kill context.** On NAVI–PARIVISION map three Mirage R5 at 48364, T3 missed after taking one recent hit while T5 had taken three. Adding the half-second hit count shifted T odds from .544 to .400. T lost. Falcons–FURIA map one Mirage R10 at 86612 is the counterexample. T1 had taken three hits and T odds fell from .612 to .479, but T won. Across 988 eligible rounds the first 80% shooter-side win forecast flagged 470. It averaged 91.9%, won 428 (91.1%), missed 42 and preceded round end by a median 15.13 seconds on wins.
 
 **Player review.** Pause your recording just before the swing. Which angle was your crosshair covering at that distance? If you took several hits, check when you could break contact and whether a teammate had confirmed cover. Compare that moment with your next shot. The replay cannot tell you that disengaging would have won the round.
+
+## Crocoite arc — Check the second angle
+
+**Observer replay.** Pause half a second after a fresh injury. Check the original shooter's line and every other opponent's line independently. A second angle may already be open or may have opened during the retreat. The replay cannot tell which opponents the injured player knew about.
+
+- Aurora–MongolZ Inferno R16, tick 162308. CT4's line to T3 had closed. The model gave an 87% chance of another opponent hitting T3. CT3 hit 122 ticks later.
+- NAVI–FaZe Mirage R16, tick 111577. CT2 lost the line to T3. The 70% warning pointing to CT1 was a false alarm.
+- Vitality–Falcons Mirage R5, tick 49217. No other line was open at the landmark. The model with movement and emissions gave a 24% chance of a delayed hit by another opponent. CT3 took one 61 ticks later. On Vitality–MOUZ Nuke R1 at 2946 the corresponding 29% forecast had no such hit.
+
+For fresh breaks, the first 50% alternate-hit forecast flagged 42 of 726 rounds. Of these, 25 were correct, 17 were false alarms and the highest-ranked opponent matched the first alternate attacker on 21 of the 25 hits. Mean forecast 62.2%, observed 59.5%, median lead 234 ms.
+
+A separate 20% delayed-hit forecast using proximity and aim flagged 134 rounds. It averaged 29.8%, with 46 correct (34.3%), median lead 844 ms. Of the 88 misses, 13 had an earlier hit. The high false alarm count makes this a replay filter. It would be distracting as a live warning.
+
+**Player review.** From your own recording, pause as the original angle disappears. Which exit routes had you or a teammate actually checked? Replay the next second with comms. Mark any audible steps, gunfire or call that could have changed your choice. If there was no cue, leave the second threat in observer analysis.
