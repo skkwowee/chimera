@@ -5501,3 +5501,14 @@ Use the first qualifying alert in each of 1,052 development rounds with an obser
 **Spectator clips.** In local round 4037 at tick 131332, slot 3 hit slot 7 twelve ticks ago. With a five-tick-old snapshot the helper score is 35.3%. Slot 8 hits slot 3 ten ticks later. Contrast round 608 at tick 143547, where the shot refresh replaces a three-second-old pose with the current tick. Even at 44.0%, slot 8 hits slot 2 again three ticks later, before a teammate answers. A fresh angle can still lose a very short race.
 
 **Player review.** Start the clip before the first shot. From each player's own POV check whether their crosshair was already covering the angle and whether they could act before the second hit. Only use demonstrable cues or recorded communication. These scores are for choosing replay clips. They cannot establish that someone heard the fight or missed a save.
+
+## Euclase Merit | Who breaks a half-second firing lull?
+
+For offline review, bookmark the earliest qualifying read in each of 1,764 development rounds. Among simultaneous candidates take the highest predicted probability of a particular quiet player damaging a particular opponent first. The threshold is 20%.
+
+- Within one second, the model flags 296 rounds (16.8%), with 123 hits and 173 false alarms. Observed frequency is 41.6% against 39.6% predicted. Median lead on hits is 0.27 seconds. Only 29 leave at least half a second.
+- Within half a second, it flags 184 rounds (10.4%), with 77 hits and 107 misses. Observed frequency is 41.8% against 40.5% predicted. Median lead is 0.17 seconds.
+
+**Spectator clips.** Revisit round 608 at tick 143547. Lumen's teammate-answer alert missed because slot 8 hit slot 2 again first. Merit asks a different question. It gives slot 0 a 75% chance of damaging slot 8 as its own first target within one second. That happens nine ticks later. In round 239 at tick 136328, slot 5 is forecast to hit slot 2 at 51.8%, yet damages slot 3 first after 35 ticks. Review the intervening change in angle.
+
+**Player review.** From the player's own POV, pause before the first shot. Which angle were you holding? What did you see or hear before you moved the crosshair? Verify the replay audio or a recorded call before attributing a reaction. The 69.7% target accuracy in the research notes applies only when a hit is already known to occur under the stated roster restrictions. Use the false alarm counts above when judging bookmarks.
