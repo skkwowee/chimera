@@ -5346,3 +5346,9 @@ At the first 25% crossing, taking either clock produced 273 timely names in 994 
 - Round 2929, tick 158129. Slots 1 and 6 lost health. The estimate moved from 46% to 56% for T, but CT won. A swing in risk is no guarantee of conversion.
 
 For a player review, replay their own angle and ask when a teammate could have helped. Keep the spectator model's hidden opponent information out of advice.
+
+## Euclase Verge — a replay bookmark after a kill
+
+At 500 ms, the first alignment-weighted revision of at least five probability points per round flagged 316 of 1,779 eligible strict development rounds (17.8%). Median time left was 35.6 seconds. The new favorite won 212 and lost 104 (67.1% observed against 70.1% forecast). The update moved toward the outcome in 190 cases. Brier on those selected moments went from 0.2155 to 0.2035. Requiring a favorite change left 24 correct and 20 wrong in 44 rounds.
+
+In round 5825 at tick 156714, T moved from 49.5% to 60.2% and won. Round 2929 at tick 158129 went from 46.5% to 57.2% and CT won 14.3 seconds later. Use the bookmark to rewind and ask “Who could trade immediately, and who had to move first?” Review each POV before describing a response. Hidden coordinates stay in spectator analysis. Never tell a player they heard a step or received a call from these estimates.
