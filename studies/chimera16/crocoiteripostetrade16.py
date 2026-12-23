@@ -97,7 +97,7 @@ def fit(x, board, a, tr, te, seed, mode):
         logits, out, reply, branch = run(ix, params, True)
         truth = y[ix].flatten()
         index = truth.clamp_max(49)
-        picked = out.reshape(-1, 50, 8)[torch.arange(len(index), device="cuda"), index]
+        picked = out.flatten(0, 1)[torch.arange(len(index), device="cuda"), index]
         loss = F.cross_entropy(logits.flatten(0, 1), truth, reduction="sum")
         ii = torch.arange(len(index), device="cuda")
         picked_branch = branch.reshape(-1, 50, 6)[ii, index]
