@@ -6847,3 +6847,27 @@ At half a second the gap is 6.84 points [4.39, 9.62]. Tight matching (20, 350, 1
 For the nine other slots, updating player death risks to a common +128 deadline gives .015051 versus .018254 recording known deaths only and .016634 swapping teammates' action features. The model also learns kills, damage, gunfire and trades. An equal blend of the direct probability with the initial prediction adjusted for expected casualty changes gives .214375, only .000068 better than direct [−.000582, .000751]. The all-ten updates help forecast casualties. Added round value beyond current state remains unconfirmed.
 
 Run raw, ray, pair, hide, net, score, ten, price, state, react, answer and link with prefix crocoiteonair and suffix 16.py. The 83 local extracts were built once and checked for event alignment. The ray cache, three GPU banks and eight aggregate CSVs reproduced byte for byte. All comparisons exploratory, development only.
+
+## Relief · who takes over after the shot?
+
+Development only, 61 series. Estimates of sight use map geometry, smoke and demo poses. A clear ray does not establish perception. Event counts do not establish hearing. All horizons stop at plant or round end.
+
+### Recovering the abandoned angle
+
+At fresh gunfire trace a point 600 units along each unflashed player's aim, clipped 16 units before a wall. Require at least 200 units, a quiet steady hold over the preceding quarter-second, no initial teammate coverage and a turn of at least 20 degrees by +32 ticks. Require the original holder still has a clear line to that point and has turned off it. Across 1,786 eligible rounds, averaging candidates within round, an ally aims within 10 degrees at +32 in 3.37% versus 2.06% replaying the ally's old orientation at the new position. Series interval on the difference +0.88 to +1.71 percentage points. The same ally at +32 and +48 gives 2.25% versus 1.42%. Left and right 30 degree controls on shared support also trail the true bearing by 1.06 and 1.56 points. Little separation at 300 or 900 units. The evidence favors a direction, with no proof of an intentional handoff.
+
+### Same target, different teammate
+
+Require exactly one opponent aligned within 15 degrees of the shooter at onset on an estimated open line. In the descriptive +32 panel where the shooter has killed that holder and another teammate has a clear unflashed line, there are 132 rounds. On first alignment within 10 degrees per round, 79 of 104 allies damage that shooter and 51 kill them by +128. Median time to damage is only 10 ticks. This sample conditions on the developing fight.
+
+The prospective model instead includes all living teammates of that sole holder while the shooter is alive, sampled at 0, 8, 16, 24 and 32 ticks. 102,150 player updates across 8,413 shots in 1,707 rounds. Predict damage, kill, exact trade, death, holder loss and rapid damage. A trade requires this shooter to kill the original holder from onset onward and this teammate to gun down the shooter on a strictly later tick by +128. Swap the sight, movement and event blocks among responding allies while retaining core state and distances. Strict reply Brier rises from .033851 to .038584 and trade from .014101 to .014786. Trade gap .000685 [.000463, .000904], also positive with team and map refits. Removing short motion history alone or muting event counts leaves trade differences unresolved.
+
+At the first 30% trade call without prior damage to that shooter by the responder since onset, 50/102 convert. Team and map refits give 47/98 and 56/114. Strict average forecast 36.6%, observed 49.0%, series gap +5.4 to +20.1 points. Underconfident in this selected tail. 87/102 calls come after the original holder is down. Only 5 of the other 15 convert. On trades the responding side wins 26/50 and the responder dies by the deadline in 2/50. On misses these counts are 18/52 and 18/52. The win contrast reverses in the small screened subset (8/21 vs 11/25). Outcomes select for opportunity and survival. No causal estimate.
+
+### What carries into round value?
+
+On the same one-holder cohort, estimate associations of actual future events with round wins in training folds, then adjust direct log odds using forecast deviations from a state-based linear expectation. Full adjustment Brier .147629 vs direct .147247, trade component alone .147246. No reliable gain. This cohort includes later fights and cannot be compared to opening-only scores.
+
+Separately on five-on-five openings, longer training with fold-specific base-rate logits cuts living-player death Brier from the previous .018728 to .017581 and trade from .004307 to .004053 at +32. The same model without those logits gets .018512 and .004232. Repeating the current sight graph instead of using earlier graphs gets .017472 and .004045. Its win blend gets .214271 vs direct .214443, improvement .000172 [−.000558, .000926]. Keep the simpler graph as a control. Next test pre-death opportunities before the teammate fires, calibrate first crossings inside training folds and distinguish immediate survival from a second opponent's countertrade.
+
+Run crocoiterelief scripts with suffix 16.py in order map, hold, pass, net, prior, price, early, score, review, win after the Onair caches. One ray bank, three GPU banks and seven aggregate CSVs reproduced byte for byte. Validation and independent confirmation remain closed.

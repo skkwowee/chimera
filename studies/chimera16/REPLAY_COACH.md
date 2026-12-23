@@ -4335,3 +4335,13 @@ Taking the first 30% alert per round gives 135 calls in 837 matched rounds (16.1
 - Vitality–Falcons Anubis R15 tick 135850. T5 has a 30% forecast of turning toward CT1. T5 misses the threshold at both samples but later damages CT1.
 
 For player review hide the spectator information. Ask “What were you holding when the shot happened? What could you hear or learn from your teammates? If you turned, who could cover the angle you left?” Avoid treating a logged shot as proof the player heard it.
+
+## Relief · trade review
+
+Spectator only. First 30% trade flag covers 102/1,707 rounds. Of 50 correct calls, 42 lead the kill by at least a quarter-second and median lead is 36.5 ticks (0.57 s). Of 52 misses, 24 still deal damage. The selected forecasts run low. Use clips for review and avoid announcing certain kills.
+
+- Vitality–Falcons Anubis R11, tick 93803. CT3 just killed T4. T2 has an estimated line and a 39% trade forecast. T2 gets the trade 28 ticks later.
+- NAVI–Spirit Dust2 R19, tick 185359. CT1 has killed T4. T1 has a similar 39% forecast and deals damage but dies without the trade.
+- Vitality–MOUZ Nuke R20, tick 171585. CT2 turns 46 degrees. CT1 lines up within 4.3 degrees of the old point by +32 and is still aligned at +48. This is a geometric overlap. Check the replay before describing coordination.
+
+Player prompt, without spectator locations or probabilities. “Pause when your teammate goes down. What did you see or hear? Can you swing while your teammate’s information is fresh? Who covers your original angle if you move?”
