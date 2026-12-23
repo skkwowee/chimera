@@ -4428,3 +4428,15 @@ The separate frozen-crosshair forecast gives 46 hits in 77 calls at the same cut
 - Vitality–MOUZ Dust2 R14 tick 126291. Slot 3 gets a 46% estimate against slot 7. Neither player damages the other during the window.
 
 For player review, use only their own POV and available comms. Ask “What were you expecting to see as you cleared that corner? Did you have to correct your aim before firing?” Keep opponent position, unseen movement and model probabilities in spectator analysis.
+
+### Crocoite Dense — the first clear frame
+
+At +32 the early 30% sustained handoff alert gets 42 of 98 first calls right. Of those, 22 teammates hit first and eight are hit first. Median lead to the second aligned sample is 20 ticks. A handoff alone offers no guarantee of damage.
+
+Wait for the first clear sampled line before damage and the question changes. In 538 eligible rounds, a 60% first-hit threshold on the full board model flags 119. It gets 83 right (69.7% observed, 70.5% mean forecast). Of 36 false calls, nine lose the race and 27 have no strictly ordered pair damage. Median lead among hits is 20 ticks, about 0.31 seconds. Teams get 78/107 and maps 70/98. Use this to select spectator clips. It gives little time to react.
+
+- Vitality–MOUZ Dust2 R2 tick 9730. Slot 2 gets a 70% forecast against slot 6 and hits 27 ticks later.
+- MOUZ–FaZe Nuke R16 tick 134208. Slot 8 gets 67%, but slot 2 deals damage five ticks later.
+- Vitality–Falcons Inferno R13 tick 118725. Slot 3 gets 73% against slot 5 and neither damages the other during the window.
+
+In player review, use only their view and available calls. Freeze before the corner and ask “Where do you expect your crosshair to be when you stop? Which angle did your teammate say they had?” Then replay their actual turn.
