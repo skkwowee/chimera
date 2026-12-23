@@ -5372,3 +5372,11 @@ At 500 ms after a kill, use the first exact shooter–victim prediction reaching
 In round 4 at tick 9388, the 65.2% call landed 12 ticks later. In round 56 at tick 32920, a 53.3% call was followed by a quiet window. Rewind to the first kill and ask which teammate could cover the next angle. A separate 10% trade-reply threshold gave 35 hits and 169 false alarms with 891 ms median lead on hits. Keep these as spectator bookmarks. Review each POV before describing what a player saw or heard.
 
 Avoid “he heard the flank and turned.” The measured gain survived reversing the turn direction. A better review question is “When the fight started, who could trade without crossing another angle?” Check both POVs and the utility timeline before drawing a conclusion.
+
+## Euclase Zephyr — bookmark the moment a line opens
+
+At 500 ms, flag the first exact shooter–victim prediction per round above a 40% threshold for the following half second. The new timing model flagged 357 of 1,779 strict development rounds (20.1%), with 193 hits and 164 misses. It forecast 53.7% against 54.1% observed. Median lead on hits was 188 ms. The previous model flagged 263 rounds and hit 147. For a later kill, a 20% threshold produced 127 hits in 552 calls with 719 ms median lead.
+
+**Smoke openings deserve extra skepticism.** Among 52 rounds with an estimated smoke-blocked line becoming clear, a 10% pair threshold flagged 39. Only eight hit, against 33.4% average confidence. In round 6475 at tick 12464 the estimate was 39.2% and the pair landed exactly half a second later. In round 2929 at tick 158129 the estimate was 27.1% and no qualifying kill occurred in the window.
+
+Replay both POVs from a quarter second before the bookmark. Ask “When the angle opened, could a teammate cover the exit?” Verify what each player could see. Neither the demo ray nor the flash timer establishes perception. Keep hidden positions and predictions in the spectator review.
