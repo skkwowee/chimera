@@ -7338,3 +7338,23 @@ Hold the first-event distribution fixed. For each hypothetical first shooter and
 Two-seed win Brier reached .126232, with the gain interval still spanning zero. Refitting prices on the intact subset scored .126407. Distinguishing return and repeat branches beyond the side counts gave .126397, also uncertain. Keep the win benchmark. Next test whether pressure near the objective and time remaining explain outcomes after similar fights.
 
 Reproduce crocoitezircon*16.py in order net/score, turn/angle, roster, time/gap, price, review and rep/seed. Four local prediction banks repeated by hash and seven aggregate tables by byte comparison. An initial angle evaluation overlapped a repeat write and failed reading the archive. Both completed evaluations used the verified final bank. Validation and independent confirmation stayed closed.
+
+### Jasper | Does the carrier have time to reach either site?
+
+Development only. Reuse Zircon's predicted engagement paths on all 7,820 intact feed +32 boards. Use elapsed time since freeze end, a nominal 115-second clock, 220 units per second and 3.2 seconds of plant allowance as proxies. The actual end tick and plant tick enter labels only. Inventory was observed half a second earlier at the feed. Follow the updated position of that carrier (5,483 boards), or approximate recovery from the last release origin (2,332). Five boards had neither. Site regions use radar estimates and navigation paths, falling back to straight distance when needed. Compare arrival time, player concentration, health, movement and defender access at both sites. All inputs are spectator evidence.
+
+**Late rounds show the strongest win signal.** On 1,327 boards from 508 rounds at least 85 seconds after freeze end, strict round-win Brier moved from .101019 to .098355 (paired series gain .000786 to .004648). Without movement it was .098392. Rotating the carrier to another live teammate scored .100989. The clock is nominal and no future round duration selects the subset.
+
+After inspecting this slice, switch from Zircon to the objective model only at 85 seconds. Results are exploratory and intervals ignore selection.
+
+| Development refit | Zircon | Late switch | Paired gain interval |
+| --- | ---: | ---: | ---: |
+| Strict | .126247 | .125917 | .000020 to .000641 |
+| Teams | .124420 | .123912 | .000152 to .000864 |
+| Maps | .125504 | .125310 | −.000152 to .000521 |
+
+Always applying the new prices scored .125953 strict, .123275 teams and .125340 maps. The strict gain over Zircon was uncertain. With the same objective inputs, direct strict win scored .128343 and modeling plant and separate winners after plant or no plant scored .126514. The strongest transfer was on eventual plant. Keeping movement at zero and integrating predicted combat paths improved .164233 to .157881, with gains .006109 on teams and .005177 on maps.
+
+**Controls.** Reversing movement scored .125801 strict versus .125963 without movement. Removing the more distant site's block scored .126340 and removing the nearer one .125677. Swapping defender-related features between sites on half the boards scored .126211. No clear evidence isolates direction or site choice. Integrating predicted survivor masks and weighting exact casualties by equipment, health, estimated site access and carrier status scored .126028 versus .126012 for counts alone. Retain the simple path model. Test late-round behavior on fresh development partitions before promoting the switch.
+
+Run crocoitejasper*16.py in order route/race/audit, prior/price/bench, focus/compare, survive/utility, lane/parts, review/verify/gate. Seven local banks repeated by hash and eight tables by byte comparison. Independent CPU fits on the largest test fold per split matched GPU probabilities within .000002 for both main designs. Validation and independent confirmation stayed closed.

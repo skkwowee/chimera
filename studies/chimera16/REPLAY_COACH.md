@@ -4653,3 +4653,15 @@ Only 27 of the 89 exact-chain hits preceded the first kill by more than half a s
 - Vitality–MOUZ Nuke round 11 tick 88933. The .105 forecast had the first duel right but predicted slot 9 returning against 2. Slot 0 instead eliminated 5.
 
 Pause before the opening fight and check each player's visible route and crosshair placement. Replay the gap before judging whether a return was available. Keep the observer forecast, hidden opponents and inferred intent out of player advice.
+
+### Jasper | Plant window or elimination?
+
+At the feed, the C4 was held outside a site zone and unequipped on 5,088 boards in 1,657 rounds. Review the first .50 forecast per round from the model without movement. The 16-second plant alert flagged 639 rounds with 448 hits and 191 false alarms. Mean forecast .726, observed .701. Median hit lead was 9.55 seconds. In 63 misses the plant happened later. The eight-second alert hit 115 of 197 with 5.84 seconds median lead, .659 forecast and .584 observed.
+
+Vitality–MOUZ Nuke spectator review points
+
+- Round 7 tick 52064, .602 forecast, plant 14 seconds later and T win.
+- Round 17 tick 152668, .744 forecast, plant 12.67 seconds later and T loss.
+- Round 19 tick 169235, .876 forecast, no plant and T win.
+
+Freeze the carrier's camera. Which route fits the displayed clock? Which teammate can cover the crossing from a position the player knows about? Check the replay before judging the answer. Spectator estimates of defender travel, hidden positions and previous carrier assignments must stay out of player advice.
