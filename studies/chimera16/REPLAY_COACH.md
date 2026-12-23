@@ -5414,3 +5414,13 @@ Three seconds after the original +32 freeze, take the first qualifying player bo
 For extra review time, subtract the predicted first half-second risk from three-second risk and floor at zero. This approximate later-window score at 15% flags 792 rounds, hits 179 (22.6% against 19.0% predicted) and misses 613. In 95 misses the player dies too soon. Median hit lead rises to 1.39 seconds. Keep the wider search for offline clip selection.
 
 Spectator examples use local round indices. At round 309 tick 169859, slot 5 has a 50.2% forecast and dies 50 ticks later. In round 21 at tick 16416 slot 3 has a 38.9% forecast and survives the window. Review both from each player's POV. Ask “After your last burst, did you have cover for the next half second, and which teammate could follow?” Restrict player advice to their own view and known calls. No unseen enemy locations or claims about what they heard.
+
+## Euclase Ember — give the reviewer time to see the decision
+
+In development, take the first qualifying read per round at Drift's three-second delay, breaking simultaneous alerts by highest risk. At a 30% cutoff, the reconciled survival model selects 555 of 1,764 rounds (31.5%). It identifies 282 gun deaths in the next three seconds and raises 273 false alarms. Observed frequency is 50.8% versus 47.6% predicted. Median lead on hits improves from 328 to 516 ms versus Drift. Hits with at least half a second to review increase from 83 to 143, partly because the new model flags more rounds.
+
+For review of the setup, score death after half a second through three seconds by subtracting cumulative risks. At 20% this selects 573 rounds (32.5%), with 159 hits, 414 misses including any too-early deaths, 27.7% observed versus 27.3% predicted and 1.36 seconds median hit lead. These are selected-group averages, not complete calibration curves. Use for replay search only.
+
+**Spectator replay.** In development round 118 at tick 64103, slot 0 scores 41.8% and dies 139 ticks later (2.17 seconds). Compare round 21 tick 16416, where slot 3 scores 45.5% and the next gun death for that player is 633 ticks away. A high score alone cannot identify a mistake.
+
+**Player review.** Rewind to the player's own view before the bookmark. Ask “What changed after your last cue? If you swing now, can a teammate follow in time? What would you need to hear on comms to delay?” Check what was actually visible or communicated before offering advice. Keep hidden opponents, spectator risk estimates and inferred audibility out of the player's prompt.

@@ -8796,3 +8796,31 @@ Reconstruct live slots and health from the last snapshot, reported damage and de
 **Round outcome.** Logistic winner models at the five-second read score 0.111242 with resources and 0.110793 with recent actions [gain 0.000054, 0.000826]. Team and map gains are 0.000318 and 0.000454, with the team interval crossing zero. Damage alone scores 0.110759. Pooling all four delays within rounds gives 0.117236 to 0.117031 [gain −0.000008, 0.000407]. Compare models within each read because later reads select different rounds and have more information. The clearest contribution remains individual survival. Next reconcile individual risks to the direct net count while retaining the correct player ranking, then test conditional trade outcomes.
 
 Reproduce with prior development caches and crocoiteeuclasedrift scripts ending in 16.py in order data, net, score, clock, refresh, policy, stream, live, signal, logit, winner, ablate, source, slot, slotcost, alert, lead. Nine local arrays and eight aggregate tables reproduced byte for byte. Validation and independent confirmation remain closed.
+
+### Euclase Ember · Can individual risk predict the next exchange?
+
+**Keep the players' estimate of which side loses more people. Let a team model estimate how busy the fight will be.** At Drift's three-second read, this division of labor lowered individual three-second gun death Brier from 0.057853 to 0.056018 (3.2% relative). It also beat direct regression for the expected net casualty count. Round winner gains remain uncertain.
+
+Development only. The clock starts 32 ticks after a qualifying preplant gun kill. Recheck the live roster and preplant status 96, 192 or 320 ticks later. The middle delay supplies 7,184 decisions across 1,764 rounds and 45,053 living player observations. Average losses within rounds and use paired uncertainty over 61 series. Team and map refits reuse development data. Intervals are exploratory given the many comparisons.
+
+**Survival.** Fit three GPU logistic models on the players still at risk at the start of each interval. Multiply conditional survival through 0.5, 1.5 and 3 seconds using only information at the read. The same player's cumulative risk cannot decline. Relative to the separate ridge predictions, three-second Brier falls to 0.057035 [gain 0.000518, 0.001127]. Removing reaction interactions gives 0.057189. Rotating the two quarter-second histories of footsteps, shots and damage among surviving teammates in that simpler model gives 0.058015. The interactions help localize danger but barely change signed team error.
+
+Sum risks separately by side. Squared error for the difference falls from 0.407285 to 0.389218, beating direct regression at 0.397573 [gain 0.002387, 0.014930]. Replacing both totals with predictions from a regression including pooled resources and activity sacrifices this advantage. Instead shift both team expectations equally toward its predicted combined deaths, subject to live capacity. Solve for one log-odds offset per team and horizon, starting at three seconds. Cap shorter predictions to preserve cumulative order and within-team ordering, relaxing 441 and 219 team targets at 0.5 and 1.5 seconds respectively. The three-second net stays fixed. Player Brier improves another 0.001017 [0.000720, 0.001332], with team and map gains of 0.001045 and 0.000977.
+
+**Who shoots whom?** Exclude three ambiguous orderings. Of 7,181 reads, 2,440 have a first opposing gun kill within three seconds and 573 have a second. Share slopes across two directed pair competitions with a no-kill option. Integrate over every hypothetical first pair, removing its victim before the second competition. Classify continuations by whether the first killer dies, kills again, or a different pair continues for either side.
+
+| Inputs | First pair or quiet | Second pair or quiet | Sequence Brier |
+| --- | ---: | ---: | ---: |
+| Recent player activity | 0.514157 | 0.154260 | 0.487904 |
+| Add directed damage | 0.508557 | 0.154011 | 0.485044 |
+| Add rotated damage instead | 0.514156 | 0.154257 | 0.487884 |
+| Activity and age-weighted geometry | 0.503409 | 0.151673 | 0.479986 |
+| Activity, geometry, directed damage and reactions | 0.498459 | 0.151215 | 0.476913 |
+
+The full model improves first-pair Brier by 0.015699 [0.012368, 0.019128] and second-pair Brier by 0.003045 [0.001362, 0.004855] over activity. Team and map first-pair gains are 0.015624 and 0.016009. A direct pooled regression on the eleven sequence outcomes scores 0.483593 with different inputs, so this comparison mixes feature and architecture effects. Predicting specifically that the first killer dies next remains flat (0.025460 to 0.025487). Recent geometry decays with a one-second time constant. Sight proxies and demo events cannot establish what a player perceived or why they acted.
+
+**Round value.** Convolve individual risks under conditional independence to forecast the full net count. Fit a logistic round model on training state and realized net count, then average over predicted counts on held-out reads. Replacing ridge risks with reconciled hazards improves this standalone model from 0.115259 to 0.114754 [gain 0.000185, 0.000856]. Applying the change in log odds to Drift's direct winner instead gives 0.114879 to 0.114639 [gain −0.000064, 0.000575].
+
+On the common untied subset, a 50/50 mixture with the two-kill distribution reduces net-count Brier from 0.448886 (ridge) to 0.425918 [gain 0.020128, 0.025856]. Independence alone scores 0.427785 and truncation alone 0.434340. Tilting the mixture back to the independent mean scores 0.427412. The mixture's incremental benefit over independence is unresolved. Adjusted winner Brier moves from 0.114867 to 0.114570 [gain −0.000039, 0.000658]. Team and map gains of 0.000278 and 0.000253 also span zero. Next test how much time remains for a reply after each hypothetical first kill and whether another teammate was already positioned to respond.
+
+Run crocoiteeuclaseember scripts ending in 16.py after Drift in order hazard, team, align, score, volume, test, pair, race, roll, sequence, alert, price, blend. Seven local arrays and six aggregate tables reproduced byte for byte. Validation and independent confirmation remain closed.
