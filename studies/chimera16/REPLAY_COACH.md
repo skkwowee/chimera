@@ -4047,3 +4047,11 @@ When the shared-exposure model first drops a player's one-second injury estimate
 At each miss, select the highest-risk other teammate who has taken no opposing gun damage for half a second. The first 50% crossing flags 709 of 1,794 rounds, with 469 hits and 240 false alarms. Expected 61.2%, observed 66.1%. Median lead is 219 ms, with 218 hits at least 250 ms early. In MOUZ–Vitality Nuke R9 tick 72017, T1 misses and T3 takes damage 33 ticks later. In R2 tick 9367, T5 takes damage after 149 ticks, outside the forecast.
 
 Spectator replay example. In MOUZ–Vitality Mirage R19 tick 149099, CT5 kills T5 and damages T2 eight ticks later. At 20%, double-hit markers produce 22 hits and 47 false calls with 78 ms median lead. For player review, rewind to the approach and check whether the player could see a teammate crossing the same lane. Review lateral spacing and whether both players could still cover each other. Do not present an unseen opponent's aim or inferred hearing as known.
+
+## Fornacite | Check whether both teammates can still shoot
+
+NAVI–Spirit Mirage R21 tick 189068. T3 and T5 spread while covering CT2. T5 deals 34 damage 14 ticks later and T3 finishes two ticks after that. In player review, use the player's own view to check when the teammate clears the firing lane and whether the angle remains available. A single replay cannot establish that spreading caused the kill.
+
+At an 80% threshold, the post-kill spectator model flags a shooter-side win in 472 of 1,006 rounds. It gets 428 right with 44 false alarms, mean forecast 91.5% versus 90.7% observed and 14.86 seconds median remaining.
+
+For delayed injury, take the highest forecast across live players at the first 25% crossing. Of 1,488 flagged rounds, 454 hit the target window and 538 register damage too early. Excluding slots with estimated early risk above 15% gives 282 hits and 418 false alarms in 700 rounds, median successful lead 516 ms. Observed 40.3% exceeds predicted 27.5%. This filter changes selection and needs calibration. Keep these as replay markers only.

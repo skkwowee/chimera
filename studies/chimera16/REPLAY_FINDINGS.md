@@ -6327,3 +6327,23 @@ The two-second gain over counts is .000197 [.000058, .000334], positive in 35/61
 Among 984 surviving trios with a previous overlap, same-discharge double hits in eight ticks occur in 3/358 broken lines versus 41/626 persistent lines. The difference is −5.71 percentage points [−7.88, −3.71]. Either-player damage stays near 25.4% in both groups. Across 18,361 forecasts the staged double-hit model improves .005702 to .005393 but worsens round forecasts.
 
 At 19,964 quiet blocked readings, projecting movement improves helper alignment before danger from .011217 to .009919. Most gains arrive within 250 ms. The 375–500 ms estimate remains uncertain. The trader's side wins 156/238 helper-first cases and 180/328 danger-first cases. This is descriptive. On the separate 1,584 post-kill clocks, distance-weighted counts and timed site pressure improve .14728 to .14629, but untimed pressure ties and first, team and map intervals include zero.
+
+## Fornacite | Lateral movement and pressure on the attacking team
+
+### What changes when two players separate?
+
+Across 1,182 overlapping trios, projecting movement cuts Brier for a lateral exit within 125 ms from .18465 to .13409, gain .05056 [.03971, .06123]. Among surviving trios, a double hit followed 0/266 lateral exits versus 41/626 persistent lines. Of those with both teammates initially covering the shooter, 15/24 exits retained coverage versus 61/75 persistent lines. Checking for possible teammate obstruction changes that comparison to 15/24 versus 36/75. Reply damage was similar. The small subgroup's 14/24 versus 17/75 wins could reflect side, resources or initial sightlines. No reliable round forecast improvement emerged here.
+
+At 74,295 development misses, extra overlap geometry leaves one-second injury Brier effectively unchanged (.059495 to .059497). Projecting movement reaches .059492, but reversing it reaches .059489. Alternative-target gunfire, damage and step histories score .059509 versus .059501 without them. These are incremental tests over existing smoke, flash, motion and shared exposure features. They cannot identify what players heard.
+
+### Where the carrier matters
+
+Across 1,584 post-kill forecasts, adding the last recorded holder's status, route and nearby CT pressure improves round Brier from .146294 to .145102, gain .001192 [.000425, .002029]. First per round improves .000943. Team and map refits gain .000541 and .000539, with the team interval crossing zero. Removing pressure costs .000753 and delaying inventory by half a second costs .000785. A site-matched substitute scores .145247. These snapshots may already be five seconds old.
+
+Across all misses, use current inventory instead and keep two-second survivor damage forecasts fixed. With possession status included, holder pressure scores .140247 versus .139697 for CT proximity averaged across live attackers during possession. The average wins by .000551 [.000107, .000988]. Extending average pressure to every reading scores .139722. Neither average clearly beats the .140092 damage baseline across series. Treat these as development comparisons with pointwise intervals.
+
+In a separate Serandite comparison, extending the casualty and damage horizon from two to four and eight seconds worsens round Brier from .140511 to .140815 and .141502. This uses a single expected damage adjustment across margins. Under the stronger count-conditioned model, including all damage sources scores .140109 versus .140092 for opposing gun damage alone. Separate coefficients score .140091.
+
+### Earlier warnings
+
+Predict the first incoming gun injury in ticks 17–64, retaining earlier hits as negatives. Integrating predicted survival improves Brier from .050646 direct to .048997, gain .001649 [.001538, .001767]. Rotating the alternative teammate's cue history ties. At 19,964 quiet blocked readings, averaging movement projections improves 375–500 ms helper-first Brier from .004881 to .004743. At 10% it catches 6/46 alerts, with only one credited kill in the window.
