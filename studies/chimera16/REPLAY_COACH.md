@@ -5319,3 +5319,17 @@ A separate forecast about the original shooter found 153 timely returns in 505 c
 - In round 35 at tick 20743, shooter slot 0 scored 31% and no qualifying death followed.
 
 For a player review, use the player's own view and ask when they could have broken contact or waited for cover. Keep the names, hidden positions and probabilities on the spectator track. A flash event alone cannot tell us whether they could see the angle.
+
+## Euclase Talc — how much warning does the reviewer need?
+
+For spectator review, wait half a second after a kill, then ask who will die next with at least 250 ms left before that death. Keep the original two-second deadline. In 1,779 strict development rounds, a first 25% crossing yielded 894 calls, 281 timely hits, 160 correct names too late and 453 misses. Subtracting 0.2 from the logit reduced calls to 721 and false alarms including late names from 613 to 473. That also lost 33 timely hits. The remaining 248 hits had median lead 594 ms. Coverage was 40.5%, mean forecast 32.6% and observed timely rate 34.4%.
+
+For the narrower original-shooter question, the same adjustment gave 131 timely hits in 389 calls, 76 correct but late and 182 misses. Keep that question separate from picking the highest-risk player.
+
+- Round 137 at tick 72036. The adjusted estimate for slot 2 was 28%. That player died next 25 ticks later, leaving 391 ms.
+- Round 0 at tick 2886. The original estimate for slot 2 was 27.5%. It would have caught the death 61 ticks ahead. The stricter rule skipped it, then selected slot 3 at tick 3142 with just six ticks left. A higher threshold can delay a call.
+- Round 35 at tick 21010. Slot 9 scored 26% after adjustment, but no qualifying death followed.
+
+At 700 retrospective calls, allowing a first crossing after either 250 or 500 ms gave 227 timely names against 245 from waiting for the later update. Both rules counted deaths from tick +48. The earlier option gave 175 hits with at least half a second to spare versus 152. If every call requires half a second, the two-clock approach found 192 hits versus 151 from waiting. A useful replay can start earlier even when a later prediction is more accurate.
+
+Use this to choose clips. For a player-facing review, ask which angle was visible and whether a teammate could cover the peek. Do not present hidden positions, inferred hearing or spectator risk as knowledge the player had.
