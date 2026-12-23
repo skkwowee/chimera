@@ -5226,3 +5226,13 @@ Spectator review only. The coordinate is the previous dropper's position, which 
 - At the kill tick, the two-second distance-budget model flagged only 22 rounds above 50%. Fifteen were correct, three pickups came late and four never arrived by five seconds. Key 4929 tick 34200 named slot 1 correctly but the pickup took 209 ticks.
 
 For a player review, first confirm what the player knew about C4. Ask “Who was going for the pickup, and which angle could you cover?” Avoid inferring a call from movement alone or exposing hidden defender positions.
+
+### Euclase Kite • pickup review from the spectator view
+
+First qualifying alert per round, zero-based slots. Distinguish covering a defender from preventing damage to the carrier.
+
+- At a 20% threshold for teammate damage on a specific defender before that defender hits the carrier, 48 of 1,276 rounds flagged. Mean forecast 36.9%, observed 25/48, 23 misses and 234 ms median lead. Team and map refits hit 31/56 and 28/55. In five strict hits the carrier also took gun damage. Key 1723 tick 47139, carrier slot 1, a teammate hit defender 7 after nine ticks. Key 837 tick 90556, carrier 0, defender 6 hit the carrier at +38 with no qualifying teammate hit.
+- Incoming gun damage within two seconds at a 20% threshold flagged 75 rounds. Mean 46.7%, 45 hits, 30 misses, 38 correct first attackers among hits. Median lead 219 ms. These are replay bookmarks with little time for a live warning.
+- A plant within 12 seconds at a 40% threshold flagged 158 rounds. Mean 66.8%, 113 hits and 45 misses. Median lead 5.22 seconds. Key 96 tick 52666 was followed by a plant at +294 ticks.
+
+Use the player's own view to ask “Which approach could you watch while your teammate picked up the bomb?” Stay silent about unseen defenders and unverified voice calls. A damage event alone cannot show why someone chose that angle.

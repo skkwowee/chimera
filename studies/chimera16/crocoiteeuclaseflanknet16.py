@@ -9,7 +9,7 @@ from crocoitefeednet16 import g, torch
 FILE = ROOT / "crocoiteeuclaseflanknet-local.npz"
 
 
-def fit(x, live, y, tr, te, penalty=3, independent=False):
+def fit(x, live, y, tr, te, penalty=3, independent=False, *, iterations=15, limit=2):
     assert not (tr & te).any() and (te.sum(0) == 1).all()
     assert not y[~live].any() and (y.sum(1) <= 1).all()
 
@@ -35,7 +35,7 @@ def fit(x, live, y, tr, te, penalty=3, independent=False):
             a = eta.exp() * mask
             return a / (1 + a.sum(2, keepdim=True))
 
-        for _ in range(15):
+        for _ in range(iterations):
             p = predict()
             grad = x.flatten(0, 1).T @ ((p - lab) * train).flatten(1).unsqueeze(2) + ridge @ w
             scale = p * (1 - p) if independent else p
@@ -46,7 +46,7 @@ def fit(x, live, y, tr, te, penalty=3, independent=False):
                 h = h - mean.transpose(1, 2) @ mean
             step = torch.linalg.solve(h, grad)
             norm = step.abs().amax((1, 2), keepdim=True)
-            w -= step / (norm / 2).clamp_min(1)
+            w -= step / (norm / limit).clamp_min(1)
             if norm.max().item() < 1e-7:
                 break
         assert norm.max().item() < 1e-6

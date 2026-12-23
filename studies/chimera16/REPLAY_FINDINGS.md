@@ -8432,3 +8432,23 @@ Conditioning retrospectively on an actual pickup with multiple eligible Ts, the 
 **All ten slots.** Across 15,657 living player observations the approach target requires being alive and at least 40 units closer to the dropper after 32 ticks. Strict motion Brier .072329 improved to .071676 with reload, scope, crouch and flash state, .070755 with contact geometry, .070091 with both. Combined gains appeared on T and CT. Adding recent demo step, shot and damage proxies worsened this to .070235. This measures movement and availability, without establishing perception, coordination or intention.
 
 Run crocoiteeuclaseiris*16.py in order name and path, motion → approach, view → ablate, chase → choice and identity, clock → bridge and safe, reach → deadline. Repeated local hashes and aggregate bytes matched. Development sweeps remain exploratory with paired series intervals. Next examine whether teammates holding firing lanes protect the retriever, with explicit wrong-lane and timing controls.
+
+### Euclase Kite • who covers a C4 pickup?
+
+Development only. Two separate clocks. First, keep the Iris retrieval question and cast smoke-aware sight rays from each player to head and body height at the last observed dropper position. The C4 itself may have moved. Second, reparse actual pickup events and forecast what happens from the pickup onward. No post-pickup pose enters either forecast.
+
+**Before recovery.** At 16 ticks after a gun kill, movement-only named retrieval Brier .190565 falls to .187508 with contact, virtual drop sight and cover in the strict refit. Gains .003057 [.000637, .005346], .002767 [.000198, .005157] and .002645 [.000269, .004814] across strict, team and map refits. Rotating which CT gets teammate coverage costs only .000132 strict with an interval crossing zero. At the kill itself the full model slightly trails movement. The evidence here favors general exposure over an exact protective pairing. On fresh drops, historical sight to the current location is a retrospective geometric control. It cannot establish anyone knew the drop was coming.
+
+**After recovery.** Rebuilt 2,214 distinct observed pickups in 1,276 rounds across the 83 development demos. Require a same-round drop, pickup at least a second after round start and before plant, live T possession at that tick and a live CT. Include short tosses. Raw extraction initially repeated pickups for every history row. We selected the canonical first row for each demo round before fitting, checked uniqueness of round and tick, and verified carrier ownership. For each of 9,556 live defender opportunities, forecast whether a different T from the carrier will damage that CT by gunfire in the next two seconds before the CT damages the carrier. No CT hit is required. Simultaneous first damage does not qualify. There are 155 positives.
+
+| Refit | Carrier and CT | Add teammate lanes | Gain and paired series interval |
+|---|---:|---:|---:|
+| Strict | .017825 | .016083 | .001743 [.001032, .002548] |
+| Teams | .017787 | .015694 | .002093 [.001268, .003016] |
+| Maps | .017830 | .015831 | .001999 [.001175, .002942] |
+
+Strict Brier worsened to .017777 when teammate features were reassigned across defenders and .017009 with 16-tick-old support. Adding aligned teammate aim through smoke-aware rays to proximity alone improves .017513 to .016136. Reverse aim alone scores .017334. Recent demo footstep, gun and damage proxies gave no convincing further lift. These are predictive relationships. They do not establish deliberate protection or what players heard.
+
+**Limits on value.** Only 100 pickups had incoming gun damage within two seconds, 61 had a carrier gun death, and four of those were answered by killing that opponent within a further second, allowing intervening kills. For carrier damage, adding direct sight, aim and flash state improved strict .032868 to .023696. Adding teammate support reached .023689 with no clear advantage. Site pressure plus actual carrier access improved 12-second plant Brier .040612 to .039440, beating a rotated carrier (.040407). But integrating a predicted plant, damage or death branch into carrier-aware win odds barely changed .196755. Different cohorts prevent comparison with winner scores on gun-kill landmarks.
+
+Round-weighted exploratory comparisons only. Both reserves closed. Reproduce with crocoiteeuclasekite*16.py in order ray → guard → judge, raw → cast and data → pair → score, value → result, cue → assist → test, lane → angle. The shared multinomial solver now accepts smaller Newton steps and additional iterations for rare targets, preserving defaults. Repeated local hashes and aggregate bytes matched.
