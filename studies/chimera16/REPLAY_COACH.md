@@ -5173,3 +5173,14 @@ Offline spectator review only. The event is a new line from any surviving oppone
 - Round key 0, tick 2854. The 11.1% alert misses. The next kill comes 93 ticks later with no qualifying new line. No trade follows within the original window.
 
 For a player review, show only their own recorded view. Ask “If you keep moving after the shot, which angle will you need to clear next? Where could you stop with cover?” Do not reveal unseen opponents or treat a logged footstep as proof that the player heard it.
+
+### Euclase Zincite · Predicting an angle opening
+
+In spectator replays, flag the first currently blocked pair per round expected to gain a clear ray 250 ms later. Require an unflashed observer facing within 55 degrees and prioritize the closest aim angle. Last-tick projection flags 491/1,780 rounds. Of 464 gradable calls, 315 open (67.9%, mean forecast 67.2%) and 149 miss. In 309 hits the observer is still facing within the cone without a recorded flash. The other 27 calls are ungraded because of death or missing endpoints. At 125 ms the hit rate rises to 246/307 but there is very little lead. At 500 ms it falls to 316/622. This predicts a geometric opportunity, not recognition or a won fight.
+
+- Round key 4, tick 5579. “Watch the angle between CT slot 8 and T slot 1.” It clears 16 ticks later and the observer remains within the cone.
+- Round key 0, tick 2854. The projected CT slot 6 to T slot 1 opening fails. The same 65.3% forecast applies to both examples.
+
+A separate movement flag selects the player most likely to fall short of half their projected forward progress. Require at least ten units of previous displacement over 16 ticks. At 80% confidence it flags 1,636 rounds, with 27 censored and 1,466/1,609 graded hits (91.1% vs mean 91.5%). That is 143 false calls. In round key 0 at tick 2983, CT slot 6 makes 15% of projected progress. In key 221 at tick 124919, CT slot 7 makes 82% despite an 89% slowdown warning. A turn can produce this label even at full speed.
+
+For player review use only their POV. Ask “Where would your momentum take you if you kept going? When did you start to slow or turn?” Keep rival identifiers and hidden geometry in the spectator review.
