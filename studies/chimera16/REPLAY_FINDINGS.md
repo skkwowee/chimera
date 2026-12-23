@@ -8984,3 +8984,41 @@ The logistic attacker gain beyond range repeats on teams (−0.001826) and maps 
 **Transfer to winning.** On 457 qualifying three-second reads in 402 rounds, move Jolt's victim and attacker death forecasts halfway toward the logistic specialists. Apply the change in expected signed losses to the round forecast at half the price spread between opposite single casualties. This local approximation compares full-window individual risks against two-event risks and does not rebuild the path distribution. Victim Brier falls 0.234802 → 0.213001, attacker 0.192916 → 0.183735 and winner 0.106774 → 0.105103 [change −0.003352, −0.000107]. Across all reads winner Brier falls 0.113573 → 0.113469 [−0.000196, −0.000016]. Team and map changes are −0.000067 and −0.000091, with the team interval spanning zero. A range-only specialist reaches 0.113476. Thus the winner improvement attributable specifically to aim or exposure is unresolved.
 
 Next test fresher observations independent of kills, and reconcile the two player risks with the full joint event forecast. After Jolt run crocoiteeuclaseknell scripts ending in 16.py in order price, score, race, answer, test, scale, control, pulse, audit, alert, risk, bridge, cast, contrast. Six arrays and eight tables reproduced byte for byte. Validation and independent confirmation remain closed.
+
+## Euclase Lumen | Refreshing the fight when someone fires
+
+**Development only.** The strongest improvement is in who dies and how the exchange unfolds. The round winner is still difficult to improve. We kept the same development series, held-out predictions and three-second forecast horizon. Paired intervals resample 61 series after averaging observations within rounds. They do not adjust for repeated searches. Team and map refits are sensitivity tests, and map folds can share series.
+
+**Fresher observations.** Merge the last available kill snapshot with the most recent shot-start snapshot. The shot bank covers each player's first gunshot after a gap over 32 ticks. Use only offsets 0, 8, 16, 24 and 32 with the resulting tick at or before the read. Choosing a negative offset could reveal the existence of a future burst. Match the same round and freeze roster. Refresh 1,906 of the 2,093 unique Knell reads, reducing median age from 64 ticks to three. There are 1,798 observations within eight ticks, including 378 at the read itself. On the full panel refresh 2,930 of 7,184 reads and reduce median age from 192 to 90 ticks. Shot starts still favor active fights.
+
+**Which player has an angle?** Use current range, heading alignment and estimated static line of sight through smoke, attenuated for elapsed time and estimated flash remainder. Include the most threatening live teammate on each side in addition to the two participants. An age-matched baseline retains resources, wound timing, source, recent steps, fire and damage. We cannot infer hearing, intent or a teammate call from these fields.
+
+On the 2,091 ordered contacts, strict full-window gun death Brier improves from 0.206940 to 0.194262 for the wounded player and 0.186111 to 0.175032 for the attacker versus the old specialist. This comparison also adds attacker-side help and fresh clock features. With the same fresh inputs, the following controls isolate what matters. Positive differences mean the control does worse.
+
+| Control against current aim | Wounded death | Attacker death | Helper hits attacker next |
+| --- | ---: | ---: | ---: |
+| Range only | +0.007956 | +0.012219 | +0.003086 |
+| Rotate headings within live teams | +0.005742 | +0.009411 | +0.003008 |
+| Use geometry at least 16 ticks old | +0.005741 | +0.008258 | +0.001381 |
+| Remove teammate angles, retain range | +0.004801 | +0.005270 | +0.003011 |
+
+The attacker-death penalty for wrong headings is [0.004753, 0.014118]. Removing teammate angles costs [0.000844, 0.005358] on a helper landing the next hit, but **improves** direct winner Brier by 0.001739. Movement and extra heading history did not beat current aim on individual deaths.
+
+**Legal two-event forecasts.** Train the specialists again to predict deaths among just the first two enemy gun kills. Verify the two labels match the sequence data on all 457 scored contacts at the main delay. Rebuild Jolt's joint probabilities over no event, one ordered duel and two compatible duels. Reproduce both original marginals and the 11-category outcome law. Group by whether neither, either or both members of the damage pair die. For the primary pair test move both marginals halfway toward the specialists while retaining the original two-by-two odds ratio. Preserve conditional paths inside each cell and let total engagement probability change. Leave three contacts with near-empty cells unchanged.
+
+On those 457 reads the exchange Brier falls from 0.731719 to 0.692506 [change −0.048825, −0.029285]. Reassigning headings costs 0.006205, older timing costs 0.009487 and range alone costs 0.010560. The first shooter dying next improves 0.082398 → 0.078384. Across all 7,181 scored reads, fully matching the pair forecasts gives winner Brier 0.113337 versus 0.113573 [change −0.000439, −0.000031]. Team and map changes are −0.000213 and −0.000194. Range alone gives 0.113343 on strict. Specific evidence that the extra aim information improves the winner remains weak.
+
+**All ten slots.** Refit each living player's death risk, pool threats from both directions and substitute the pair specialists on qualifying contacts. Group legal paths by victim set and sequence role. Multiply each path by the exponential of half the summed changes in victim log odds, clipping each change to ±4, then renormalize. This soft adjustment preserves structural zeros. Independent risks can sum to more than two, which happens on 28 strict reads before the adjustment.
+
+| Endpoint | Jolt with Knell prices | All-slot adjustment | Strict paired change interval |
+| --- | ---: | ---: | ---: |
+| Exchange Brier | 0.459324 | 0.445060 | −0.016464 to −0.012120 |
+| Any kill Brier | 0.182793 | 0.172760 | −0.011730 to −0.008424 |
+| First shooter dies next | 0.025257 | 0.024641 | −0.000969 to −0.000300 |
+| Player death, full window | 0.054232 | 0.052330 | −0.002197 to −0.001608 |
+| Net error, first two kills | 0.370497 | 0.363433 | −0.010174 to −0.004068 |
+| Round winner Brier | 0.113573 | 0.113397 | −0.000437 to 0.000073 |
+
+Team and map exchange gains are 0.013693 and 0.013741. The matched direct winner model scores 0.113824 and the difference remains uncertain. Outside recent wounds the generic update reduces exchange Brier by 0.024701 on 2,502 refreshed reads versus 0.005812 on 4,222 others. These groups differ in engagement rate. Next evaluate how much comes from detecting an encounter versus assigning victims, holding event count fixed, and test predicted readiness before the first shot.
+
+After Knell run crocoiteeuclaselumen scripts ending in 16.py in order cap, snap, field, net, score, tree, tilt, bridge, risk, mass, wide, test, cast, blend. Nine local arrays and five aggregate tables reproduced byte for byte. Validation and independent confirmation remain closed.

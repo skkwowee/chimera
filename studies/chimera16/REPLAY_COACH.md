@@ -5490,3 +5490,14 @@ Use the first qualifying score in each of 1,052 strict development rounds with a
 **Spectator clips.** At round 4037 tick 131332, slot 3 hit slot 7 twelve ticks earlier. The teammate-answer score is 45.4%. Slot 8 hits slot 3 ten ticks later. Compare round 1535 tick 135777, where slot 2 hit slot 7 fourteen ticks earlier. Despite a 37.5% teammate score, slot 2 hits slot 7 again six ticks later. The ordering alone cannot establish a rescue or missed trade.
 
 **Player review.** Rewind before the first damage. From your own POV, which angle could you cover before the shot? Which sound or call can you actually verify? Check whether movement had already started before contact. Ten ticks is only 156 ms. A teammate might already have been firing. These are offline bookmarks with frequent false alarms.
+
+## Euclase Lumen | Review the teammate's angle before the hit
+
+Use the first qualifying alert in each of 1,052 development rounds with an observed wound and both participants still alive.
+
+- At 12% predicted chance of a teammate landing the next relevant hit on the attacker, fresh aim flags 104 rounds (9.9%). There are 29 hits and 75 false alarms, 27.9% observed versus 25.7% predicted. Median lead is 0.14 seconds. Only two hits allow at least half a second.
+- At 50% predicted chance of the attacker dying to gunfire within three seconds, 295 rounds qualify (28.0%). There are 180 hits and 115 false alarms, 61.0% observed versus 64.4% predicted. Median lead is 0.45 seconds and 81 hits allow half a second.
+
+**Spectator clips.** In local round 4037 at tick 131332, slot 3 hit slot 7 twelve ticks ago. With a five-tick-old snapshot the helper score is 35.3%. Slot 8 hits slot 3 ten ticks later. Contrast round 608 at tick 143547, where the shot refresh replaces a three-second-old pose with the current tick. Even at 44.0%, slot 8 hits slot 2 again three ticks later, before a teammate answers. A fresh angle can still lose a very short race.
+
+**Player review.** Start the clip before the first shot. From each player's own POV check whether their crosshair was already covering the angle and whether they could act before the second hit. Only use demonstrable cues or recorded communication. These scores are for choosing replay clips. They cannot establish that someone heard the fight or missed a save.
