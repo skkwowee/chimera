@@ -4811,3 +4811,11 @@ In one flagged clip, the responder hit the shooter eight ticks after the death a
 Thirty misses briefly had a lead. In one 93% forecast, a one-on-one approach became two-on-one after 125 ms, then returned to a tie before the one-second endpoint. A 67% forecast went from zero nearby players on either side to one against zero after half a second and held. Use the count to find clips, then check actual lines, timing and utility. Distance alone cannot tell whether both players could fight together.
 
 **Player review.** Pause as the second teammate arrives. Ask “Were you close enough to trade before the first player crossed? When one of you turned away, who still held the angle?” Keep opponent counts, paths and projected sightlines out of player-facing advice unless already known to the player.
+
+### Euclase duel · distinguish a clean exit from a trade
+
+**Spectator replay.** Pick the most likely opposing pair by contact probability. At the first 50% forecast for one specific player dying and the other surviving the next second, 240 of 1,548 openings were flagged. Mean forecast 63.7%, observed 60.4%, 145 hits and 95 misses. Of those misses, 41 had no casualty in the pair, 41 lost the opposite player and 13 lost both. Median lead on hits was 281 ms. The selected rival need not be the killer.
+
+One 86% forecast went wrong when the expected survivor died at tick 21 and the other player was traded at tick 49. Review how the third player arrived. Naming the full kill and return sequence ahead of time was unreliable, with nine exact hits in 128 flags at a 2.5% cut.
+
+**Player review.** Rewind before the first shot. Ask “After you took the fight, which angle could you leave immediately? When did your teammate have a line to follow up?” Show only the player's own view and available calls. Demo events alone cannot establish perception.
