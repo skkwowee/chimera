@@ -4731,3 +4731,11 @@ In development opening index 298, the forecast was 38%. Six consecutive samples 
 For a player reviewing their own POV, ask “Pause on your first clear frame. Where was your crosshair, and could a teammate follow your swing?” Leave hidden positions and model probabilities out of that conversation.
 
 A separate offline budget test ranked the top 100 openings from the second seed without cue history. In strict folds motion projection gave 37 correct calls versus 34 static. Only 11 versus 7 gave at least half a second of lead. The half-second count was 16 versus 7 on team refits and 14 versus 6 on maps. The strict interval includes zero. Intervals condition on the selected list, with no reranking inside resamples. A fixed review budget depends on the entire replay collection.
+
+### Kyanite · How early is early?
+
+The simple event model picked one next pair at +32. At .30 it flagged 310 of 1,549 openings (20%), averaged 47.9% confidence and got 158 correct with 152 false alarms. Median lead was 320 ms to the kill but only 156 ms to first post-read damage between those players. Just 17 calls landed at least half a second before that damage. Earlier exchanges may already have occurred.
+
+In spectator replay 235, the pair lacked estimated sight at +32. The 55% call preceded the kill by 938 ms but the attacker dealt damage just 31 ms after the read. Replay 36 had a 41% call and no qualifying kill. Avoid claiming the player anticipated a peek. For POV review ask “At the first damage frame, were you already committed to the fight? Where could you break contact?”
+
+Training explicitly for at least half a second before post-read damage improved the top 100 review slots from 3 to 16 correct strict, 5 to 17 on team refits and 2 to 15 on maps versus ranking the same network by any next kill. Strict mean probability was 19.5%, with 84 misses. At a quarter second the strict count rose from 11 to 28. These are exploratory fixed-budget replay results without reranking uncertainty. Keep them spectator-only.
