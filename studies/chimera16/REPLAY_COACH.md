@@ -4580,3 +4580,19 @@ Vitality–MOUZ Nuke review points at the .35 setting
 - Round 1 tick 2886, slot 5, .599 risk, no qualifying death. Review this miss alongside the hits.
 
 Freeze the player's view. Which angle could you cover from here? Could a visible teammate trade if you swung? Check the next second before proposing a change. Keep hidden positions, emission weights and other players' sightlines out of player advice. A ray is an opportunity to see. It cannot establish awareness.
+
+### Garnet | Two-sided losses and the player who just scored a kill
+
+Spectator replay bookmarks only. First qualifying prediction per round among 1,779 development rounds, at +32 ticks. The two-sided forecast uses fused counts. The feed killer forecast uses single and double identity assignment. Neither identifies an actual trade by itself.
+
+| Review target | Flags | Hits | False alarms | Mean forecast | Observed | Median hit lead |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Both sides lose someone, .25 | 453 | 166 | 287 | .315 | .366 | 100 ticks to second side |
+| Feed killer dies, .25 | 1,112 | 562 | 550 | .434 | .505 | 58.5 ticks |
+| Feed killer dies, .50 | 463 | 335 | 128 | .643 | .724 | 29 ticks |
+
+At .25 the two-sided alert led the first death by only 26 ticks on median hits. Only 63 hits led it by more than half a second. Selected forecasts understate observed rates. Avoid live alerts.
+
+In Vitality–MOUZ Nuke round 1 tick 2886, the .366 two-sided forecast preceded losses at +61 and +196 ticks. The earlier Iris slot-5 warning missed at this same board. A useful spectator forecast can still single out the wrong person. Round 9 tick 72036 had .263 risk with a loss at +25 and no opposite loss in the window. Round 4 tick 20743 had a .626 feed killer forecast with no further death.
+
+Review from each player's own camera before showing the spectator timeline. Was a teammate visible and in position to assist? How long would it take to regain cover after firing? Verify damage and kill order before describing a trade. Never supply hidden opponents, inferred callouts or model-only bearings as player advice.

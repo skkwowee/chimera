@@ -7240,3 +7240,29 @@ Use demo shots and player_sound steps in the first two eight-tick windows, with 
 - Convolving independent player death forecasts into CT minus T losses improved margin Brier from .550840 to .546006 with mixed cues. Integrated round win worsened from .129608 to .129823, trailing refreshed direct .128153 and Riposte pair .126562. Keep the pair forecast. Test correlated trade and survival outcomes next.
 
 Reproduction order under crocoiteiris*16.py is clock/compare, personal/score, sound/audit, source/origin, team, past/recall and space/control. Six prediction banks repeated by hash and seven aggregate tables repeated byte for byte. Validation and independent confirmation stayed closed.
+
+### Garnet | Does the order of fights explain who survives?
+
+Development only. Same 7,820 intact boards in 1,779 rounds at feed +32 as Iris, with at most 3.5 seconds remaining before the original horizon, plant or round end. Lower round-balanced Brier is better. Intervals use paired series. All models here are spectator tools. Validation and independent confirmation remain closed.
+
+**Ordered gun forecasts carried most of the improvement.** Predict a probability for each of 1,024 possible subsets of ten players dying after observation. Slots already dead cannot die again. The target counts deaths by any mechanism. A shared player network estimates individual log odds. Learned interactions between pairs adjust the score when both die. Normalize over masks and train by exact likelihood with secondary targets for timing, damage, kills, fast replies and win.
+
+| Strict development model | Exact set | Mean player | Loss margin | Both sides lose players |
+| --- | ---: | ---: | ---: | ---: |
+| Independent training | .573008 | .067262 | .511165 | .080457 |
+| Joint training | .569385 | .067251 | .506044 | .076784 |
+| Joint with aim and support | .567163 | .066859 | .503032 | .076532 |
+| Reweighted by ordered branches | .553082 | .065444 | .488957 | .074190 |
+| Also assign single victims | .552090 | .065051 | .488957 | .074190 |
+
+Removing dependence while preserving the original joint model's individual probabilities cost .003426 exact Brier (interval .002933 to .003925). Both-side loss Brier improved versus independent training by .003674, .003836 and .003339 on strict, team and map splits. Two-sided losses can occur in unrelated fights. They do not establish a trade.
+
+**Which context matters?** Before fusion, adding friendly cover of an incoming threat, common targets and exposure to a shared attacker on top of range and direct engagement features improved exact Brier by .000563 (.000182 to .000933). Feed-time cover and live teammate substitution lost .000662 and .000405 respectively. Team and map refit gains over range were .000598 and .000692. Round-win gain over range was uncertain at .000056 (−.000099 to .000220). A separate Iris relay retest on players with only an earlier teammate sighting found .056714 without that history versus .056610 with it after controlling for hidden threat. Wrong contact locations scored .056604. The earlier sample requires surviving contacts. No inference of voice communication, hearing or perception is warranted.
+
+**Fusion test.** Remove simultaneous elimination of both teams and renormalize for pricing and fusion (roughly .028% mean mass in the initial joint model). Collapse Riposte's held-out ordered gun paths to quiet, one loss by side, multiple losses on one side or both sides losing players. Allocate tie probability using the roster model's own proportions. Scale masks to match these six masses while keeping relative probabilities within each group. This is approximate because later and non-gun deaths can change groups. Strict exact Brier moved from .567140 after legal filtering to .553082, gain .014057 (.009640 to .018628).
+
+Redistributing single-loss identity using the predicted first victim in the no-second-kill branch reached .552090 strict, .550335 teams and .552115 maps. Reassigning doubles as well using exact returns and conditional second victims gave .552215 strict, an uncertain difference. Rotating assignments among living teammates scored .627148. These identity changes preserve side counts. With identical branch and single-victim adjustments, a flat .1 prior on each living player scored .556945, independent marginals .552404 and removing the extra cover features .552087. Dependence still helped by .000314 (.000131 to .000549), but extra cover added no clear information after fusion.
+
+**Round win.** Regress win on feed state and observed loss counts in training folds only, then integrate over predicted masks with terminal outcomes fixed. Weighting losses by health, equipment and killer status before fusion did not improve the refreshed fit (.128642 versus .128511). Using feed prices, fusion improved .128093 to .126773 (gain .000305 to .002402), still behind Riposte .126562 by .000210 (−.000247 to .000668). Likewise .124810 versus .124698 on teams and .126058 versus .125951 on maps. Keep Riposte for round win. Learn a conditional correction for extra deaths and non-gun losses next.
+
+Reproduce with crocoitegarnet*16.py in order relay/audit, joint/value, price/bench, focus/compare, isolate/effect, fuse, assign helpers with review/ablate. Five local prediction banks reproduced by hash and eight small aggregate tables by byte comparison.
