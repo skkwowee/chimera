@@ -4973,3 +4973,12 @@ One 19% alert had a trade at ticks 20 and 95. A 24% alert instead had a repeat k
 At the first 12% flag for two consecutive gun deaths forming a trade, the shared sequence model flagged 261 of 1,780 development rounds (14.7%). It predicted 17.2% on average and hit 56 (21.5%). There were 203 false alarms and two unresolved ties. Of the misses, 136 lacked a second death and 29 had a repeat kill. Median leads to the two deaths on hits were 414 ms and 1.125 s. The Mica mixture caught 67 trades at the same threshold but needed 378 flags.
 
 A 17% flag led to a trade at ticks 20 and 95. An 18% flag instead saw the same shooter kill again at ticks 36 and 62. For player review, pause at the first shot and use that player's recording and confirmed comms. Ask “Could you cover the angle before your teammate lost contact? What information did you have then?” Reserve all predicted enemy movements for spectator analysis.
+
+## Euclase Opal — the second kill can go either way
+
+Spectator replay only. At the first 12% ordered trade flag per round the strict split flagged 253 of 1,780 rounds (14.2%). Mean forecast 17.3%, observed hits 56 (22.1%), 195 clear misses and two ties. Of the misses, 132 lacked two qualifying kills and 27 featured the same shooter twice. Median hit lead was 0.44 seconds to the first kill and 1.09 to the trade. The continuous head flagged 198 rounds for 45 hits. These are separate heads before trajectory correction. Keep this as a review filter.
+
+* Development row 3810 scored 16.4%. At +20 ticks the first kill landed and at +95 the shooter was traded.
+* Row 3624 scored higher at 17.9%. The shooter took both kills at +36 and +62 ticks. Freeze before contact and compare how quickly the second teammate could contest from cover.
+
+Player review question using only the player's own perspective and team information — “When your teammate stepped out, could you cover the same angle immediately, or did you still need to clear another angle?” Check the POV before drawing conclusions about sound or intent. Neither clip establishes which choice would have won.
