@@ -4767,3 +4767,11 @@ In development opening 24, the selected player covered the old position at +64 a
 Spectator bookmarks only. Take the first forecast at or above .30 per loss episode. For the observer dealing gun damage to the same rival within half a second, 121 of 623 episodes triggered (19.4%). Average forecast was 43.8%, with 40 hits and 81 false alarms. Median lead on hits was 180 ms and only 14 gave at least 250 ms. Team and map refits hit 42 of 119 and 40 of 109. For next-frame sight alone the strict model landed 13 of 38 alerts. Episodes can overlap.
 
 In episode 14, sight returned two samples after the alert and damage followed one sample later. In episode 20 a kill followed five ticks after the alert without another sampled sighting. A demo sampled every eight ticks can miss the decisive frame. Avoid inferring a blind shot. For player review ask “Where did you last see movement, and what part of the exit did you check before moving your aim?” Keep projected hidden positions and spectator health information out of advice.
+
+### Phenakite · flag fights for replay review
+
+Use the first half-second death estimate above or equal to 30% for any live player, choosing the highest at that clock. In strict development this flags 361 of 1,548 openings (23%). Mean forecast 48.5%, observed 52.1%, median lead on 188 hits **203 ms**. With a 40% cut, coverage drops to 17%, precision rises to 61% and lead falls to 188 ms. These are retrospective windows requiring a full half-second before plant or round end.
+
+**Spectator.** At 30%, 312 of 361 players lost HP or dealt gun damage. Of 173 false death alerts, 51 players actually got a gun kill in that window and 13 of those died to enemy gunfire within two seconds of their kill. In one replay the flagged player had 72% predicted risk, got the kill, and died 49 ticks after the alert, outside the 32-tick horizon. In another, the player had 62% risk, got the kill and survived the reply window. Review the attempted trade before calling an exposed player doomed.
+
+**Player review.** Rewind before the contact and ask “When you fired, which teammate could follow your peek? What cover could you reach if they couldn't?” Use only the player's own view and known teammate information. Never surface these spectator probabilities or infer that a player heard a step. The lead is far too short for live instruction.
