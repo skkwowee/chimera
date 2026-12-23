@@ -11,7 +11,7 @@ from crocoiteeuclaseopalall16 import OUT, SPLITS
 FILE = OUT / "crocoiteeuclaseopaltags-local.npz"
 
 
-def compile_process(*, by_count=False):
+def compile_process(*, by_count=False, responder=False):
     with tempfile.TemporaryDirectory(dir=Path.home()) as temp:
         lib = Path(temp) / "opal.so"
         source = Path(__file__).with_name("crocoiteeuclaseopaltags16.cpp")
@@ -25,6 +25,7 @@ def compile_process(*, by_count=False):
                 "-shared",
                 "-O3",
                 *(["-DCH16_BY_COUNT"] if by_count else []),
+                *(["-DCH16_RESPONDER"] if responder else []),
                 source,
                 "-o",
                 lib,
@@ -35,7 +36,7 @@ def compile_process(*, by_count=False):
         call = ctypes.CDLL(str(lib)).partition
         real = np.ctypeslib.ndpointer(dtype=np.float64, flags="C_CONTIGUOUS")
         integer = np.ctypeslib.ndpointer(dtype=np.int32, flags="C_CONTIGUOUS")
-        call.argtypes = [ctypes.c_int, ctypes.c_int, real, integer, real]
+        call.argtypes = [ctypes.c_int, ctypes.c_int, real, integer, *([integer] if responder else []), real]
         call.restype = ctypes.c_int
         return call
 

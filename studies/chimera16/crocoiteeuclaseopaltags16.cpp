@@ -9,6 +9,9 @@ struct State { double p, tag[5]; };
 struct Row { double rate[10], self; };
 static inline int bit(int i) { return __builtin_ctz(unsigned(i)); }
 extern "C" int partition(int n, int bins, const double* rates, const int* rosters,
+#ifdef CH16_RESPONDER
+                         const int* killers,
+#endif
                          double* out) {
     State v[1024], sum[1024];
     Row trans[1024];
@@ -68,6 +71,16 @@ extern "C" int partition(int n, int bins, const double* rates, const int* roster
                         if(!pr) continue;
                         State &a=v[s^(1<<i)];
                         a.p+=pr*x.p;
+#ifdef CH16_RESPONDER
+                        // Retain the responding slot only if the landmark killer falls first.
+                        if(depth>0) {
+                            for(int j=0;j<5;j++) a.tag[j]+=pr*x.tag[j];
+                        } else if(i==killers[sample]) {
+                            for(int j=0;j<5;j++) {
+                                if(s&(1<<(5*(1-i/5)+j)))a.tag[j]+=x.p*inv*rates[5*i+j];
+                            }
+                        }
+#else
                         if(depth>=2) {
                             for(int j=0;j<4;j++) a.tag[j]+=pr*x.tag[j];
                         } else if(depth==0) {
@@ -83,6 +96,7 @@ extern "C" int partition(int n, int bins, const double* rates, const int* roster
                             a.tag[1]+=repeated;
                             a.tag[3]+=std::max(0.,pr*x.p-repeated);
                         }
+#endif
                     }
                     x.p*=t.self;
                     if(tagged) for(double &q:x.tag) q*=t.self;
@@ -102,7 +116,12 @@ extern "C" int partition(int n, int bins, const double* rates, const int* roster
             if(!p) continue;
             int a=__builtin_popcount(dead&31), b=__builtin_popcount(dead>>5);
             for(int k=0;k<6;k++) {
+#ifdef CH16_RESPONDER
+                double z=k<5?v[s].tag[k]:p;
+                if(k==5) for(double q:v[s].tag) z-=q;
+#else
                 double z=a+b<2 ? (k==a+b?p:0.) : (k>=2?v[s].tag[k-2]:0.);
+#endif
                 if(z<=0) continue;
 #ifdef CH16_BY_COUNT
                 // Keep each death indicator conditional on the terminal score.

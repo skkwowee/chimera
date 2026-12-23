@@ -5143,3 +5143,14 @@ At 50%, ordered covers 698 rounds with 448 hits and 250 misses. Two development 
 - Round key 0, tick 2947. “Barely leaning T.” Two Ts fall at +36 and +62 ticks. CT wins. The model's 50.8% lean is a poor excuse to narrate a confident read.
 
 For player review, hide the spectator estimate. Ask “When you committed, could a teammate cover your next step? Which cue did you have yourself?” Only cite information established in that player's POV. Demo footsteps, gunfire and geometry alone cannot establish perception.
+
+### Euclase Feldspar · A trade call has two ways to be wrong
+
+Offline spectator use. After a gun kill, look for its killer to be the next gun casualty within two seconds. In strict development, take the first cover-model call per round above 60%, discarding ambiguous first-death ties after selection. That flags 280 of 1,780 rounds (15.7%). The mean forecast is 73.4%, with 212 actual replies (75.7%). The model names the correct responder on 186 calls (66.4% of all calls). That leaves 68 event false alarms and 26 right events with the wrong responder. Team refits get both right on 202/293 and map refits on 191/285. Median lead on hits is just 375 ms for all three. Use the replay pause button.
+
+At the more permissive 40% cutoff, the strict model calls 601 rounds, gets 354 events and 305 identities right, with 484 ms median lead on hits. Two examples at this cut:
+
+- Round key 4, tick 9400. “CT slot 7 just scored. Look for T slot 4 to answer.” The event forecast was 50.4%. That player gets the reply 125 ticks later, yet CT wins the round.
+- Round key 75, tick 43072. The model gives a 45.1% chance that T slot 4 is the next gun casualty. No further gun casualty occurs within two seconds. A threshold crossing alone is weak grounds to name a responder.
+
+Player review should stay in the recorded POV. Ask “When your teammate went down, what did you know about that angle? If you stepped out, who could cover your recovery?” Never pass the spectator slot predictions, unseen threats or inferred sound sources into player advice.

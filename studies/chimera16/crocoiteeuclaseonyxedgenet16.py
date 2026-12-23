@@ -37,7 +37,7 @@ def balance(death, m, mode):
     return ((sign - truth) ** 2).sum()
 
 
-def fit(b, split, mode, seed):
+def fit(b, split, mode, seed, supplement=None):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     tr, te = b[split + "_tr"], b[split + "_te"]
@@ -135,6 +135,8 @@ def fit(b, split, mode, seed):
             joint = joint + (2 if mode == "exact" else 6) * balance(death, m, mode)
         if mode == "volume":
             joint = joint + 3 * ((side.sum(-1) - volume[idx]) ** 2).sum()
+        if supplement is not None:
+            joint = joint + supplement(idx, rate, order, f[idx], tie[idx])
         loss = (joint + coeff * binary) / 32
         opt.zero_grad(set_to_none=True)
         loss.backward()

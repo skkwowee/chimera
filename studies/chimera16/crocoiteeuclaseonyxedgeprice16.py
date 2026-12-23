@@ -10,7 +10,7 @@ from crocoiteeuclaserubyalert16 import FILE as BASE
 from crocoiteeuclaserubyalert16 import OUT, SPLITS
 
 
-def evaluate(file, modes, refs, suffix):
+def evaluate(file, modes, refs, suffix, prefix="crocoiteeuclaseonyxedge"):
     b, z, d, plan = load()
     trade, streak, _, groups, _ = labels(b, z)
     call = compile_process()
@@ -52,7 +52,7 @@ def evaluate(file, modes, refs, suffix):
                     ["trade", "trade_log", "streak", "streak_log"],
                     ref,
                 )
-    pd.DataFrame(rows).to_csv(OUT / ("crocoiteeuclaseonyxedge" + suffix + ".csv"), index=False, float_format="%.10f")
+    pd.DataFrame(rows).to_csv(OUT / (prefix + suffix + ".csv"), index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
