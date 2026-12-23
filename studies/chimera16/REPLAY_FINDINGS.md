@@ -8344,3 +8344,25 @@ Using Bernoulli relative entropy instead of squared distance for that projection
 **Player reaction.** Predict whether movers continue at least halfway along the prior direction by each horizon. The geometry model adds estimated current and earlier sight, reciprocal threats, smoke obstruction and projected openings to motion and player state. Strict +16 Brier drops from 0.098806 to 0.097773. Adding historical rival footsteps, shots and damage with aim changes worsens this to 0.097917. Stale and rotated player controls are in the result table. These are demo events, not confirmed hearing. Using learned continuation weights to mix the four observer and target motion cases yields +16 ray Brier 0.009388, close to raw last-tick rays and behind calibrated last-tick rays.
 
 Development only, with two GPU seeds and exploratory round-weighted comparisons clustered by series. Run crocoiteeuclasezincite suffixes clean → action, final → cost, motion → result, sight, pool, alerts, transfer, identity, project and odds. The next question is whether calibrated last-tick exposure along the expected route to a trade improves the timing of team advantage.
+
+### Euclase Agate • who survives at fixed counts?
+
+Development only, 8,718 preplant gun-kill landmarks, 1,780 rounds, 61 series. Round-weighted refits and paired series intervals are exploratory after multiple comparisons. Both reserves remain closed.
+
+Freeze 3D positions and enumerate 1,678,232 feasible gun-casualty subsets over the next 128 ticks. Keep the pad mixture's joint team count probabilities and use instant hazards to distribute probability within each count pair. Fit a fold-local logistic round price on training outcomes with state, count terms and survivor geometry centered against uniform feasible subsets of identical counts. Integrate held-out predictions over possible subsets. No realized future roster at inference.
+
+The best correction adds the difference between learned and uniform identity pricing to the original count forecast, clipping to [0,1]. This retains the baseline instead of accepting intercept and count changes from refitting. Using six proximity features at 1,600 units, winner Brier fell as follows.
+
+| Refit | Count | Corrected | Gain and series interval |
+|---|---:|---:|---:|
+| Strict | .129977 | .129599 | .000378 [.000225, .000553] |
+| Teams | .128150 | .127810 | .000340 [.000192, .000508] |
+| Maps | .129373 | .129010 | .000363 [.000200, .000555] |
+
+Strict mean absolute shift .00309, with 732 landmarks exceeding one percentage point. Rotated assignments still gain .000065, so some generic positional signal survives. Direct integration without the correction gains .000191 and pad identities work about as well there. No specific motion credit.
+
+One term nearly explains the direct improvement. Weight local ally minus rival proximity by nearest threat using exponential distance decay, ignoring walls. At 2,400 units the strict gain is .000184. Project this centered term onto individual casualty indicators within count pairs and refit. The additive component gains .000180 and the interaction residual alone rounds to zero across all refits. This suggests context-dependent individual risk matters more here than special combinations of casualties. It does not measure causal player value.
+
+GPU alternatives were weaker. Projecting incoming aim rays after shots worsened strict trade Brier from .021417 to .021432. Supervising the ordered two-kill tree with round log loss at weight 8 improved strict winner Brier .130305 to .130173 and margin MSE across refits, but the map winner interval crosses zero and the full hazard forecast barely moved.
+
+Reproduce with crocoiteeuclaseagate*16.py using route/net/law/score, table/joint/tree/value and mask/cover/price/shape/space/range/sweep/delta/anova/isolated. Repeated cache hashes and aggregate bytes matched. Next compare the correction to direct per-player risk weighted by role and geometry, with matched within-team swaps.

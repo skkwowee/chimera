@@ -5184,3 +5184,14 @@ In spectator replays, flag the first currently blocked pair per round expected t
 A separate movement flag selects the player most likely to fall short of half their projected forward progress. Require at least ten units of previous displacement over 16 ticks. At 80% confidence it flags 1,636 rounds, with 27 censored and 1,466/1,609 graded hits (91.1% vs mean 91.5%). That is 143 false calls. In round key 0 at tick 2983, CT slot 6 makes 15% of projected progress. In key 221 at tick 124919, CT slot 7 makes 82% despite an 89% slowdown warning. A turn can produce this label even at full speed.
 
 For player review use only their POV. Ask “Where would your momentum take you if you kept going? When did you start to slow or turn?” Keep rival identifiers and hidden geometry in the spectator review.
+
+### Euclase Agate • losing nearby backup
+
+Spectator replay only. Flag a player predicted to survive gun losses for two seconds while all current allies within 800 units die to guns and at least one current rival within 600 survives. Distances are frozen and ignore walls. This cannot establish actual sight, sound, isolation or a missed trade.
+
+At the first 40% flag per round, strict development covered 142/1,780 rounds (8%). Mean forecast 54.5%, observed 85/142 (59.9%), 57 false alarms. Median lead to final nearby ally loss on hits was 547 ms. Team and map refits hit 82/138 and 79/134. At 60%, strict hit 29/41 with only 344 ms median lead. Summed player Brier .030373 versus .036410 for uniform identities at identical counts and .030575 for pad.
+
+- Round key 96, tick 48573. T2 at 48.1%. T3, the only nearby ally, falls 32 ticks later and T2 survives the window.
+- Key 779, tick 61519. T1 at 68.1%. T3 falls 13 ticks later but T1 also falls. Counting only the first loss would falsely reward the warning.
+
+Keep this as a replay review filter. For player review, ask “When your teammate went down, what cover could you reach?” Omit hidden opponent positions and require a player-visible or audible cue before attributing a reaction.

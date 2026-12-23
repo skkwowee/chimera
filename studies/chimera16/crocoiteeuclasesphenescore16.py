@@ -53,7 +53,7 @@ def price(b, lost, tie, split):
     return table, state
 
 
-def evaluate(file, modes, refs, suffix):
+def evaluate(file, modes, refs, suffix, prefix="crocoiteeuclasesphene"):
     b, z, d, _ = load()
     trade, repeat, times, groups, tie = labels(b, z)
     f, g, *_ = graph(b)
@@ -118,7 +118,7 @@ def evaluate(file, modes, refs, suffix):
                 score(rows, d, {"all": cuts["all"]}, split, "price", win, ["win", "log"], ref)
                 if ref != "sequence":
                     score(rows, d, {"all": cuts["all"]}, split, "short", early, ["trade64", "repeat64"], ref)
-    pd.DataFrame(rows).to_csv(OUT / ("crocoiteeuclasesphene" + suffix + ".csv"), index=False, float_format="%.10f")
+    pd.DataFrame(rows).to_csv(OUT / (prefix + suffix + ".csv"), index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
