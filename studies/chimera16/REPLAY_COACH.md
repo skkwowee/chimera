@@ -4236,3 +4236,13 @@ Spectator analysis at +16. Among living players outside the reported duel, the f
 Requiring more than half a second of lead changes the target to death at +49…128. Explicit timing improves Brier from .027567 to .026586 versus scaling ordinary death risk by the training fraction of late deaths. At ≥20% the first call hits only 51/243, with 56 early deaths and 136 survivors. Forecast 22.9%, observed 21.0%, median successful lead 1.016 s. On MOUZ–Vitality Mirage R3 tick 23091 T5 dies 57 ticks after the update. On Dust2 R9 tick 63674 CT5 dies exactly 32 ticks after it, too early by one tick. Use these to find review clips. The false call rate is too high for live warnings.
 
 Before the exchange resolves, review the player’s own POV. Ask “Which angle were you responsible for when your teammate made contact? What made you stay or turn?” The spectator model can rank risks but cannot establish who noticed whom.
+
+## When the C4 can follow the entry
+
+Spectator review only. Start a quarter second after the hit with both players alive, before a completed plant and with no C4 selected at impact. At the first forecast of at least 70% for a plant in the next 12 seconds, the timing model flags 139 of 1,691 rounds (8.2%). It hits 108, averaging 78.8% forecast versus 77.7% observed, with median successful lead 7.21 seconds. Of 31 false calls, 17 complete after the deadline but within 20 seconds. Team and map refits hit 97/126 and 95/124. The 80% threshold gives 51/60. These thresholds are exploratory.
+
+- Vitality–MOUZ Nuke R12, tick 100256. The forecast is 84%. Plant follows in 7.73 seconds and T wins.
+- Vitality–Falcons Inferno R9, tick 75927. The forecast is 79%. The plant arrives in 13.02 seconds and T loses.
+- G2–Spirit Mirage R10, tick 82383. The forecast is 86%. T wins without planting. A missed plant forecast can still describe a successful push.
+
+For commentary, describe the opportunity and leave the outcome open. “The bomb can follow this push. Watch whether the first player through can cover the crossing.” For individual review, hide the spectator score and enemy positions. Ask the carrier “What did you see or hear from your teammates that told you it was time to cross? Who did you expect to cover you?” Check their POV and available comms before attributing a decision.
