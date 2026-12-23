@@ -4951,3 +4951,7 @@ At the first 40% flag per round for the original killer dying to an opposing gun
 Spectator examples from that model include a 79% flag with damage after 11 ticks and the predicted responder killing at 17, a 52% flag where a different opponent killed at 91 and a 60% flag with damage at tick 9 but no qualifying return kill. These predictions include delayed deaths and do not require the next kill to be a trade.
 
 For player review, replay only the player's own perspective and confirmed comms. Ask “After the first shot, did you still have an angle to support your teammate? When did you lose it?” Do not use the predicted responder or an inferred sound as a fact about what the player knew.
+
+### Kyanite · check intervening kills
+
+At the first 40% shot-history alert with no current modeled rival line to the killer, 314 of 1,780 rounds qualified. Mean forecast 52.9%, observed 163 returns (51.9%), 151 false alarms, median lead 766 ms. Of those returns 142 were next and 21 followed another gun death. A 60% flag returned at tick 54. A 59% flag returned at 87 after another death at 63. Keep this spectator-only. Ask the player what cover and verified calls they had after firing.
