@@ -4466,3 +4466,15 @@ Spectator review only. At the first screened nonduelist with at least 50% joint 
 * Vitality–MOUZ, map 1 Nuke, round 3, tick 16173. Slot 9 drew a 70% call for slot 2. No exchange before cutoff.
 
 For the player, hide the overlay and replay only their own view and available audio. Ask “What did you see or hear before moving? Which angle did you expect your teammate to cover? Where could you stop if the call was wrong?” Leave missing comms unknown. The forecast cannot tell us that changing the move would have won the round.
+
+## Cost | Two pauses for a trade review
+
+**Spectator, before either kill.** At the first 10% three-player call in each round, 61/238 strict calls got the victim, killer and returning teammate right. The model averaged 15.45% against 25.63% observed. Eight more had the wrong returning teammate, 42 had the named death without a return and 127 missed the named death. Coverage 238/1,507. Correct calls led the first death by a median seven ticks and the return by 32 ticks. Only 12 led the first death by at least 16 ticks.
+
+**Spectator, pause on the kill feed.** Using the conditional model at 50% yields 67 flags across 1,277 eligible rounds. It names 39 responders correctly, misses the responder on two trades and finds no qualifying trade on 26. Mean forecast 63.85%, observed 58.21%. Median lead to correct returns is 18 ticks (0.28 s), with 21 at least 16 ticks ahead. Teams 38/58 and maps 45/61. The blended model at the same cutoff gets 22/30 with narrower coverage. Keep the forecast overlay out of player review.
+
+* Vitality–Falcons, map 3 Mirage, round 19, tick 174792. Slot 6 kills slot 2. The model gives slot 4 a 62% chance of answering. Slot 4 gets the return 28 ticks later.
+* Vitality–Falcons, map 1 Mirage, round 3, tick 20571. After slot 5 kills slot 2, the forecast favors slot 4 at 65%. Slot 1 gets the return 79 ticks later.
+* Vitality–Falcons, map 1 Inferno, round 11, tick 90569. Slot 6 kills slot 3 and the 52% call for slot 0 expires without a return.
+
+**Player POV.** Rewind before the first death. Ask “When did you last have a line to help your teammate? What could you confirm from your view, the kill feed or a call? Was your crosshair already set before the kill?” Check the player's own footage before drawing conclusions. A missed trade inside this short window does not establish a mistake.
