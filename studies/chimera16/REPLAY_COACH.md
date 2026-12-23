@@ -4700,3 +4700,13 @@ With no initial support the same filter gives 215 calls, 33 hits, three wrong na
 - Nuke round 12 tick 94173. Same slot pairing, .101 joint forecast and 74% share. No replacement occurs.
 
 For player coaching stay with the player's view and known teammate information. Ask what would confirm that someone else has the angle before turning. A teammate facing the right direction in spectator footage does not prove they called it or saw a threat.
+
+## Agate — will anyone still have this angle in half a second?
+
+Spectator replay. Pause 32 ticks after the opening kill. Mark the modeled point in front of the observer with the highest team vacancy forecast. Check the next 32 ticks from multiple cameras. A point with no estimated coverage may still be safe, irrelevant or deliberately conceded.
+
+- A .70 cutoff gives 159 calls across 1,549 openings, 10.3% coverage. Mean forecast 76.4%, observed 124/159 (78.0%), 35 false alarms. Held-team and map refits give 80.1% and 80.5% on their selected calls.
+- Nuke round 7 tick 53458, slot 5. Forecast .827. The observer is gone by the checkpoint and nobody on their team covers the sample. Avoid attributing it to a deliberate turn.
+- Nuke round 6 tick 44421, slot 2. Forecast .742. The original observer loses the ray but a teammate covers the point. This is a useful false alarm to review from both cameras.
+
+Predicting a specific replacement remains harder. At .30 joint probability, the best named pair per opening gives 94 hits in 255 calls, mean forecast 41.7% and observed 36.9%. In 222 calls someone already had backup coverage. Do not announce an intentional rotation. For player review use only their own information and ask which angle they can still see after moving, and what confirmation they have from a teammate.

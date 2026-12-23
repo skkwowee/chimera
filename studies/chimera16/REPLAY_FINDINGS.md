@@ -7419,3 +7419,25 @@ Run crocoitemarble grid, path, net, face, focus, site and price after Coral. The
 - Across all 7,820 Jasper updates, adding forward coverage and opposition to combat path pricing worsens strict winner Brier from .125879 to .126447. Team and map refits also worsen. Keep the previous winner forecast.
 
 After Marble, run crocoiteonyx ray, net, pair, field, price and follow. Evaluate with score, audit, rank, bench, compare, review, watch, robust, confidence and why. Six banks and ten aggregate tables repeated byte for byte. Validation and independent confirmation remain closed.
+
+## Agate — predicting loss of coverage and updating winner odds during a demo
+
+**Winner probabilities improve with completed-round history.** On 7,820 half-second reads across 1,779 development rounds, the Coral symmetric feed model with Zircon combat forecasts scores .125624 Brier. Adding earlier player and side information gives .124078, paired series improvement .001546 [.000574, .002681]. Team refits go from .123181 to .122258 and map refits from .125305 to .123857. All three paired intervals favor this correction. Strict improves on 36 of 61 series. The benefit is in probabilities. At a .5 cutoff accuracy slips from 81.77% to 81.58% and ten-bin calibration error rises from .0154 to .0201.
+
+### How history enters
+
+Adapt the Columbite corrections to kill updates. On the log odds scale, add one quarter of the gap in mean surviving-player form plus a running side error. Form is earlier net gun damage in hundreds of HP above expected damage for freeze equipment, reset at side changes. Fit equipment expectations on training rounds. Use anonymous slot continuity. The side term averages actual T win minus round-average forecast over prior eligible rounds of the same demo, maintaining T perspective at halftime. Both terms shrink toward zero with five neutral rounds. Require replay from the start for the full result.
+
+- Verify by a separate chronological loop computing each forecast before updating with that round. Check each demo lies within one test fold per split, with no overlapping training rows. First rounds receive no correction. The estimates depend on which earlier rounds have been observed.
+- With updated symmetric site state, strict .125879 becomes .124326, log loss .388709 becomes .384352. Removing the immediately preceding round still yields .124616. With the same side term, replacing survivor-specific form with all teammates gives .124455 and shifting identities gives .124567. The individual contribution is small but positive in all three refits. Adding past survival surprises gives .124221 with an interval crossing zero.
+- Doubling both weights on the feed model gives .123333 strict, though the team refit interval crosses zero. Prefer the smaller correction for further tests. A post hoc calibration grid applied to the smaller correction shows slope 1.1 and intercept .06 giving strict ten-bin error .0098 and Brier .123871. That incremental Brier change remains uncertain. Fit calibration inside training folds before adopting it.
+
+### Timing a coverage gap
+
+At +32 ticks from the opening gun kill, use Onyx's 10,780 forward points. Estimate horizontal movement from the last eight ticks, trace projected eyes against the map and current smoke at four horizons and extrapolate limited camera motion. Hold the position if the eye path crosses a wall. These are geometric estimates, with no future grenade information or perception labels. Cast actual rays separately at +64 ticks for a half-second forecast. Reuse +128 and +192 only as later labels.
+
+- Strict loss of the original observer's coverage improves from .171783 to .159023 Brier. Reversing motion gives .171143, freezing the ray .169043 and using half-second instead of eighth-second velocity .165759. Removing sound proxies gives .158960. Most of the benefit is geometry. Prediction of a vacancy across the entire team improves .143312 to .132857 [.008680, .012256 gain], with similar team and map improvements.
+- Predict loss and individual teammate coverage separately, then multiply loss probability by one minus the product of teammate failure probabilities. This independence approximation improves replacement Brier from .040400 direct to .039346. It also improves both refits.
+- Given an actual replacement, the directed pair model names a covering teammate 92.6% of the time versus 87.7% using aim, line and distance. This conditional result includes backup already present. Projecting only the teammate or only the original observer gives pair Brier .014016 or .013979 versus .013603 projecting both. The timing model's own win head worsens .221891 to .223757 with projections. Keep these findings separate from the online winner correction.
+
+Reproduce after Onyx with crocoiteagate ray, net, pair, form and stream, then score, audit, review, value, checkpoint, cal and temp. Five local banks and seven aggregate tables matched on repeat. Exploratory development only. Validation and independent confirmation remain closed.
