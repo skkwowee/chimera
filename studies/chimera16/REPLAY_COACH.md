@@ -4269,3 +4269,15 @@ In 183 calls the defender had already made over 75 units of relative route progr
 - Spirit–MOUZ Mirage R46 tick 420741. CT4 gains 206 after no prior progress. The 75% call misses, although a different defender shifts.
 
 On the replay, rewind half a second before the hit. Ask “Were you already leaving your angle? What changed your plan, and who was covering the position you left?” Check the player's view and available comms. Avoid attributing the movement to a footstep or gunshot from demo timing alone.
+
+## Can the teammate answer in time?
+
+Spectator replay bookmarks only. A turn toward the hit is a weak call. For defenders previously moving away, the top ≥40% reversal pick hits 35/84 across 709 eligible rounds. Average forecast 47.5%, observed 41.7%. Of those 35 hits, 27 still meet the reversal definition at +192.
+
+On 898 openings with a nearby supporter lacking an estimated open line, the sequence model's top ≥30% counterfire call hits 64/190. It averages 40.5% forecast against 33.7% observed and misses 126 times. Median successful lead is 0.79 seconds. In 43 hits the victim has already died or dies on the same tick. Only 19 hits precede both victim death and new gun damage to the supporter. Avoid promising a rescue.
+
+- Vitality–MOUZ Dust2 R18 tick 154532. CT2 hits T4. The T5 counterfire forecast is 62%. T5 damages CT2 42 ticks after the update, before fresh damage to T5. The victim survives the window.
+- FURIA–Vitality Inferno R12 tick 98389. CT3 hits T5. T5 dies ten ticks after the update. T1 hits CT3 eight ticks later and completes the trade within the window.
+- Vitality–MOUZ Nuke R4 tick 20708. T1 hits CT3. The model gives CT5 a 38% chance of answering. CT3 dies three ticks later and CT5 never damages T1 in the window.
+
+For a player review, rewind before the damage and use only the player's view and available comms. Ask “When your teammate made contact, could you swing with them? What did you know about their angle before you committed?” Check whether the first realistic opportunity came after the teammate died.
