@@ -6902,3 +6902,35 @@ Give both models recent gunfire, step and damage counts plus the two duelists' r
 **Diagnostic for the next experiment.** Independent survival predicts equal additional casualties 47.44% of the time against 32.68% observed, including zero deaths on both sides. It predicts deaths on both sides 23.66% vs 15.24% observed, excess 8.42 points [7.46, 9.38]. Implied margin variance .595 falls below realized mean squared error .873. Both other splits show the same pattern. This can reflect marginal miscalibration as well as dependence. In a duel one kill may prevent the opposite kill. Test competing first deaths followed by a trade or an unanswered kill, with recalibrated independent probabilities as a control.
 
 Run crocoiteescrow scripts with suffix 16.py in order net, score, nest, cal, return, ten, cue, value, stress, spread after the Relief caches. Four GPU banks and six CSVs repeated byte for byte. Validation and independent confirmation remain closed.
+
+## Contest · model two sides together
+
+Development only. Same Escrow decision points, with 17,764 shot updates across 1,706 rounds. Score once per round by averaging its eligible updates, then resample the 61 series. Outer strict folds withhold the two teams, event and map. Team/event and map refits are correlated robustness checks. All comparisons are exploratory.
+
+### Where the excess came from
+
+For any T and CT death indicators A and B, and probabilities p and q, the difference AB − pq averages to the sum of (A − p)(B − q) and p(B − q) + q(A − p). The two terms are −7.21 and −1.21 percentage points on the raw independent model. The first term can also contain omitted context. This identity alone cannot establish interference between players.
+
+Refit the player model in three series groups inside every outer training partition. Recalibrate individual probabilities using role, side and clock, then each team's probability of losing someone using both sides' logits, clock, side and live counts. Under independence the predicted rate of deaths on both sides moves from 23.66% to 23.14% and then 20.80%. Observed 15.24%.
+
+Hold both marginal casualty count distributions fixed and fit one cross-team odds ratio using inner predictions. With a median strict ratio of 0.244, the predicted rate becomes 15.43%, gap +0.19 points [−0.80, +1.15]. Equal additional casualties remain high at 36.44% versus 32.68%. Four-cell Brier (neither, T only, CT only, both) falls from .622958 after side calibration to .598659, gain .024300 [.021237, .027119]. Reconstruct each count distribution conditional on a nonzero count. Verify that the new joint law preserves both marginals.
+
+Let the odds ratio vary with the two duelists' risks, risks and aim of other living players, spacing and clock. Four-cell Brier improves again to .593631, gain .005028 [.003571, .006447] over the constant moment fit. The constant likelihood fit alone gives .598451. The dynamic gain versus the moment fit is .005011 and .005252 in the team and map refits. This improves a joint forecast without changing how many deaths either side expects.
+
+### Who is actually fighting?
+
+Count any death after the update through +128 from onset, ending at plant minus one tick or round end. Keep ties. Of 33 tied first deaths, 24 span both teams and get a separate path. Require a unique first victim and an opposing gun kill followed by a strictly later opposing gun kill on that killer for the exact trade label. Another opponent dying alone is insufficient.
+
+A network using the broad action features scores .626931 on four cells. The compact network uses held player forecasts, keeping the two duelists separate from the highest, total and any-death risks among their teammates, with current resources. It scores .602892. Compact exact trade Brier .086409 vs .087732 using the duel risks alone, .087517 using only the others' risks and .086686 collapsing player risks to side totals. The duel-only gap is .001323 [.000662, .001990], with .001365 and .001591 on the other refits. The compact model retains team resources even in controls.
+
+At the first eligible decision in each round, when the original two account for at least 80% of summed risk, 75/80 subsequent exact trades start with those two. Below 60% it is only 9/39. A wider fight can produce the right event for a different pair. Always audit identities before narrating.
+
+### Round outcome
+
+Integrate training-fold conditional round odds over the predicted casualty margin. The pressure baseline includes current resources, site approach, sight, damage, gunfire, steps and duelists' aim. Strict win Brier improves from .153823 with independent raw forecasts to .152835 with calibrated, coupled forecasts, gain .000988 [.000420, .001593]. The calibrated independent result is already .152915. The improvement attributable to coupling alone is inconclusive for round wins.
+
+An equal probability blend of the dynamic margin model and a pressure model augmented with distinct duel and other-player risk differences scores .152866 vs .153472 direct. Gain .000606 [.000055, .001188], also .000606 under the team refit. The map gain .000457 [−.000014, .000959] includes zero. These searches share data and the intervals are unadjusted. Treat the round result as a candidate. The same blend using just the duel risk difference gets .152868 and using total risk difference .152869. The separate roles help forecast trades. Their extra contribution to round wins is unresolved.
+
+Next identify the first killer, victim and returner rather than assigning the first fight to the original two by default. Check whether same-team multiple casualties explain the remaining error in equal casualty counts. All forecasts concern demo events and associations. They cannot establish perception or the causal effect of swinging.
+
+Run crocoitecontest scripts with suffix 16.py in order inner, joint, path, score, value, pool, test, local, round, film after Escrow. Three GPU banks, two count distribution caches and seven aggregate CSVs repeated byte for byte. Validation and independent confirmation remain closed.

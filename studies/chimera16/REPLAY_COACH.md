@@ -4356,3 +4356,13 @@ Spectator review only. The first 30% responder-kill alert covers 303/1,706 eligi
 - Vitality–MOUZ Nuke R14 tick 125392. CT3 has a 34% forecast of killing T5. CT3 deals no damage to T5 in the window. CT still wins.
 
 For player review pause before the swing. Ask “What could you see or hear from here? Could you help your teammate while they were still fighting? Where could you get back into cover after firing?” Keep hidden locations, future outcomes and the spectator score out of the prompt.
+
+## Contest · an exchange somewhere is not a named trade
+
+Spectator review. At a 20% threshold the compact forecast flags 402/1,706 rounds. First alert only. Mean 23.2% vs 110/402 exact trades, 292 misses. Median lead to the first death is 12 ticks and to the return kill 51.5 ticks among hits. Only 44 hits lead the first death by at least 16 ticks. Of 110 hits just 63 start with the original duelists.
+
+- Spirit–MOUZ Nuke R12 tick 108527. T5 and CT4 are the original pair. CT4 kills T5 after 18 ticks. T4 kills CT4 after 58 ticks from the alert.
+- Vitality–MOUZ Dust2 R9 tick 74769. The initial pair is T2 and CT5. T4 kills CT5 after 22 ticks, then CT4 kills T4 at +70. Correct trade event, different first killer.
+- Spirit–MOUZ Dust2 R13 tick 127969. A 21% trade forecast, followed by no deaths within the window.
+
+For player review ask “Who can actually swing with you? If your teammate is taking a different fight, which angle can you cover before you commit?” Avoid revealing spectator-only positions. A demo cue is no guarantee of perception.
