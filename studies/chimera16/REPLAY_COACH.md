@@ -5195,3 +5195,14 @@ At the first 40% flag per round, strict development covered 142/1,780 rounds (8%
 - Key 779, tick 61519. T1 at 68.1%. T3 falls 13 ticks later but T1 also falls. Counting only the first loss would falsely reward the warning.
 
 Keep this as a replay review filter. For player review, ask “When your teammate went down, what cover could you reach?” Omit hidden opponent positions and require a player-visible or audible cue before attributing a reaction.
+
+### Euclase Jade • who gets the return and avoids the next countertrade?
+
+Spectator replay review. Name the opponent who will kill the landmark shooter in the next gun kill, provided the named responder is not the next gun victim after that. Both events have the same 128-tick deadline. If there is no second gun kill before the deadline, the return qualifies. This says nothing about survival after another victim falls. Five tied sequences are unscored, leaving 1,102 immediate returns and 92 immediate countertrades.
+
+Select the first flag per round, then set aside timing ties. Of 1,780 strict rounds, a 35% threshold flagged 540 (30%), including one tie. Forecast 53.6%, observed 283/539 (52.5%). Among 256 misses, 20 got the named return but were immediately traded back. Median lead to the return on hits was 438 ms. Team and map refits hit 276/534 and 283/519. Raising the threshold to 65% reached 115/155 with 40 false alarms and 344 ms median lead. Countertrade alone is sparse. At a 10% threshold it hit 15/64 untied flags against 17.6% forecast, with 49 false alarms.
+
+- Key 4, tick 9400. Slot 4 was priced at 50.7% to answer slot 7 without an immediate countertrade. The kill came 125 ticks later. Only three ticks remained for a countertrade, so avoid praising the escape.
+- Key 1144, tick 52808. Slot 5 was priced at 78.8% to answer slot 3 and avoid a countertrade. The return came at +10, then slot 5 fell at +51. A replay can ask “After the return, where could you break contact?” Check the player's actual view and cues first. Do not reveal hidden opponents or infer what the player heard.
+
+Summed responder Brier .074590 vs .075492 without projected lanes, .075709 with reversed rate bins and .090313 with uniform live responders. The advantage over flat timing is uncertain. Deliberately compare with a fixed follow-up window next, since late replies benefit from the shared deadline.

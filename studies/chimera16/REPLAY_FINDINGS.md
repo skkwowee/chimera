@@ -8366,3 +8366,25 @@ One term nearly explains the direct improvement. Weight local ally minus rival p
 GPU alternatives were weaker. Projecting incoming aim rays after shots worsened strict trade Brier from .021417 to .021432. Supervising the ordered two-kill tree with round log loss at weight 8 improved strict winner Brier .130305 to .130173 and margin MSE across refits, but the map winner interval crosses zero and the full hazard forecast barely moved.
 
 Reproduce with crocoiteeuclaseagate*16.py using route/net/law/score, table/joint/tree/value and mask/cover/price/shape/space/range/sweep/delta/anova/isolated. Repeated cache hashes and aggregate bytes matched. Next compare the correction to direct per-player risk weighted by role and geometry, with matched within-team swaps.
+
+### Euclase Jade • fixed counts, responder identity and numerical advantage
+
+Development only. Same 8,718 landmarks, 1,780 rounds and 61 series as Agate. Keep its count-only prediction B and identity-adjusted forecast A. Add four times the log-odds difference between A and B to the log odds of B, limiting that addition to ±1.5. Four was selected after trying 2, 4, 8 and 16 on development. Series intervals are paired and exploratory, without selection correction. Both reserves remain closed.
+
+| Refit | Count Brier | Agate | Scaled | Gain vs count and series interval |
+|---|---:|---:|---:|---:|
+| Strict | .129977 | .129599 | .129065 | .000911 [.000386, .001511] |
+| Teams | .128150 | .127810 | .127351 | .000799 [.000285, .001380] |
+| Maps | .129373 | .129010 | .128571 | .000802 [.000222, .001468] |
+
+Strict log loss also falls from .402427 to .400839 vs Agate. The gain over counts concentrates after the first eligible landmark (.001098) and with even numbers (.002155). First eligible landmarks alone gain .000112 with a series interval spanning zero and lose slightly on team and map refits. Opening calibration needs work. Strict forecasts averaging .841 won only .752 of 206 opening cases. Extra phase and lead terms in the count table did not transfer consistently.
+
+**Mechanism checks.** Restricting the correction to predicted single casualties retains .000777 strict gain. Losses on the previous killer's side alone gain .000395, losses on the other side .000407. These are forecast components, not subsets selected on realized kills. Swapping predicted identities within each team while keeping the price fixed worsens strict Brier to .131034. Swaps minimize differences in nearest-rival proximity but force a derangement when possible, so matches can be poor. This differs from retraining a price on swapped inputs.
+
+A cheap proxy multiplies exposure weights of casualties within each count pair. Weights combine proximity, incoming and outgoing aim with projected lanes. Squared weights with a separately swept 5× adjustment reach .129248 strict, only .000182 behind the learned model with an interval crossing zero. Removing the latest motion projection from the learned identity law gives .129066. The winner gain cannot be assigned specifically to motion.
+
+**GPU and sequence tests.** Fold-local player values using five geometric features gain .000204 strict over counts. Adding gear, contact, movement and cue history cuts this to .000023. A ridge death forecast feeding a logistic winner model uses in-sample risks inside each training fold. Moving demo step, shot and damage cues from an older window to the recent one improves summed death Brier by .000456/.000484/.000427 across refits but does not reliably improve round odds. The still control retains projected lanes. Estimated cues cannot establish perception.
+
+Integrating a return by a named opponent improves strict direct state Brier .132927 to .132079. Splitting immediate countertrades out gives .132085 and adding responder geometry .132069. Neither increment is resolved. See coaching notes for the late-return deadline effect.
+
+Reproduce with crocoiteeuclasejade*16.py in order role → eval → proxy → scale/audit/parts/phase, bridge → test, return → chain. GPU fits and local prediction caches repeated with matching hashes. Aggregate tables matched byte for byte. Next freeze the scale and test a full second of follow-up after each early return.
