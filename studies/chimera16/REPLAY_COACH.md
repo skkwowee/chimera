@@ -4493,3 +4493,18 @@ In strict development the kill-only rule flags 317/1,780 rounds, with 217 correc
 * Vitality–MOUZ, map 2 Dust2, round 10, tick 83614. The 61% call for slot 1 expires without a qualifying trade.
 
 **Player review** — Hide the spectator overlay. Rewind to the player's own view before the kill feed changes. Ask “Which angle were you holding? When did you start moving, and what information did you have then?” Compare the next quarter-second with the prior one. Check visible movement, the player's own available audio and recorded calls. A model flag alone cannot establish whether a swing was available or advisable.
+
+## Bond | Will the killer get another pick?
+
+**Spectator rule.** After an eligible preplant kill, forecast whether the same player takes the next opposing gun kill or dies to the other side first. Require at least 40% for the chosen outcome and a lead of at least 20 percentage points over the alternative. Other players can get the next kill, and the window can close without one. Take the first qualifying forecast per round, resolving simultaneous calls by confidence.
+
+Strict development yields 490 calls in 1,780 rounds (27.5% coverage). Mean forecast 61.3%, observed 292/490 (59.6%). The opposite outcome happens 60 times, another outcome including tied kills 51 times, and no qualifying gun death 87 times. Median lead on correct calls is 24 ticks (0.38 s), with 200 at least 16 ticks early. Teams 303/498 and maps 306/511. Without the separation rule, coverage rises to 545 rounds with 314 correct and 79 opposite outcomes. These are overlapping exploratory thresholds.
+
+The return call hits 244/405. A repeat kill hits 48/85. Even when no rival has a clear estimated line to the killer, 52/88 calls are right. In 47 calls at least one rival has a smoke-obstructed line, with 26 correct. In 127 calls at least one rival has a positive flash field, with 76 correct. These groups overlap and the affected player need not be the next participant.
+
+* Vitality–MOUZ, map 1 Nuke, round 8, tick 63717. Slot 1 kills slot 5. The model gives a return 55% and a repeat 13%. Slot 1 falls 17 ticks later.
+* Vitality–MOUZ, map 1 Nuke, round 7, tick 48554. Slot 7 kills slot 0. Repeat 71%, return 25%. Slot 7 gets another kill 19 ticks later.
+* Vitality–MOUZ, map 2 Dust2, round 5, tick 36132. Return 61%, repeat 13%. Slot 5 gets another kill after 45 ticks.
+* Vitality–Falcons, map 1 Inferno, round 3, tick 27777. The 70% return call expires without a qualifying gun kill.
+
+**Player POV.** Keep the spectator forecast hidden. Freeze on your first kill. Which sightline could you still hold with your remaining ammo? Could you break contact before resetting your aim? Check the next half-second in your own view and listen for recorded calls. The result alone cannot tell you whether continuing the fight was a good decision.
