@@ -4676,3 +4676,14 @@ Spectator replay only. Freeze on the first eligible gun-kill update where the mo
 For a time-specific bookmark, multiply the estimated probability of planting within 16 seconds by the higher conditional site probability. This approximates short-horizon choice with eventual choice. First early read above or equal to .50 covers 621 rounds (34.9%), with 441 on-time correct sites, 180 misses on timing or absence of plant and zero opposite-site plants within the window. Mean forecast 71.7%, observed 71.0%, median successful lead 9.47 seconds. Nuke round 7 tick 52064 hits after 14 seconds. Round 16 tick 143215 misses despite correctly favoring the eventual site, because the plant takes 34.73 seconds.
 
 For player review, use the carrier's own camera and known teammates. Ask who can clear the next angle, who can trade that player, and how much time a route change would consume. Keep defender positions, inferred destination and spectator probabilities out of player advice.
+
+## Marble — which defender is already turning toward the other site?
+
+Spectator replay only. Pause half a second after a qualifying opening gun kill. Pick the defender with the highest modeled chance of surviving and making substantial progress toward their farther site. A flag requires .65 or more. The forecast looks 4.5 seconds ahead to the sampled position. It cannot date the decision to move.
+
+- Strict development gives 482 flags in 1,549 rounds (31.1%). Of those, 384 meet the movement threshold and 98 miss. Mean forecast 83.2% versus 79.7% observed. Only 33.0% satisfy the stricter rule of making the farther site the nearer one as well. Avoid announcing a site switch on this cue.
+- For the shorter 1.5-second lookahead, 257 of 302 qualify. Mean forecast 83.1%, observed 85.1%, coverage 19.5%. These calls favor movement already underway.
+- Nuke round 2 tick 14774, defender slot 5 on the zero-based ten-player board. A .711 flag precedes both substantial movement and a change in nearest site at five seconds. The defender survives that interval but loses the round.
+- Nuke round 9 tick 70738, slot 8. A .659 flag misses despite survival. Initial distances differ by only about 89 units. Check the camera for a short reposition before inferring commitment.
+
+For coaching, replay only the selected player's camera and available team information. Ask which angle they must give up to move, who can cover it, and which cue would make them turn back. The forecast combines both teams' state. Keep hidden opponents and model-derived movement calls out of player-facing advice.
