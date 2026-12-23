@@ -4163,3 +4163,14 @@ Two examples selected for large forecast changes when adding approach aim alone 
 **Player movement.** Among 1,771 rounds with a recent nearby enemy shot and no current line between that pair, the first 50% call for a particular player to advance toward a site by the two-second snapshot hit 119/195 (76 misses, .544 forecast vs .610 observed). For off-line steps it hit 77/116 across 1,616 eligible rounds, .542 forecast vs .664 observed. Selection at first crossing matters. Neither alert proves the player heard anything.
 
 **Player review.** Pause your recording at damage. Which footsteps or shots can you actually distinguish? Mark your intended route and the teammate who could follow within three seconds. Replay to check whether that support arrived before you crossed. Keep inferred enemy aim and projected routes out of player advice.
+
+### Crocoite echo — review the start of the turn
+
+**Spectator replay.** In 1,640 eligible rounds with a recent shot from the nearest opponent, first 40% alerts for closing the yaw gap within half a second hit 466/889 with 423 false alarms (.528 forecast, .524 observed). Examples below select the highest-scoring hit and miss.
+
+* MongolZ–Falcons Mirage R23 tick 171837. CT2 narrowed the angle toward T1's previous position as forecast (.879). CT2 did not shoot in that half second.
+* FURIA–MongolZ Dust2 R17 tick 159369. T3 failed to narrow the angle toward CT2 despite a .916 forecast.
+
+**Postplant check.** With a quiet listener and no sampled line, 25.4% turned toward a footstep versus 19.7% in an earlier interval. Reset the 12-degree threshold eight ticks after emission to avoid credit for partial progress. Early yaw then improved Brier .174740 to .169160. First 40% calls hit 145/289 in 656 rounds, 144 false alarms, .512 forecast vs .502 observed and median 203 ms lead on hits. NAVI–Spirit Ancient R1 tick 8019 CT5 turned toward the bearing after 36 ticks. FURIA–Vitality Overpass R9 tick 81259 CT2 turned away after 35. These short leads favor slow replay.
+
+**Player review.** In your recording, pause just before the sound. Was your crosshair already moving? Replay with and without audio. Mark when you first changed direction and what you could actually see or hear. A turn alone does not establish that you detected a particular opponent.
