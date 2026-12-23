@@ -5048,3 +5048,23 @@ Median lead was 0.25 s to first sampled exposure and 1.03 s to the kill among th
 - 3661 / 38 opens by +8, too early for the target. 3721 / 19 never opens at the four samples. Keep both in the false-alarm reel.
 
 **Player-facing review prompt** — “Which lane were you responsible for? If you switched, did a teammate confirm they had it?” Use only the player's view and available communications to answer. No live warning or claims about what anyone saw or heard.
+
+### Euclase Zircon · When is a correct alert already too late?
+
+The strong joint model's spectator score adds sampled exposure at any of four ticks and incoming-first damage by tick 32 on links without exposure. These categories are exclusive. At the first top score ≥.50 per round it found 384/552 on strict development (69.6%, series interval 65.8–73.0%, mean score 64.8%, coverage 31.0%). There were 168 false alerts. Of the hits, 315 were damage without an angle opening, 38 opened early and 31 opened late. Team and map refits found 399/563 and 396/554.
+
+**The catch is time.** Stop the clock at the first of a sampled exposure and either direction of gun damage. In 11 hits contact preceded a sampled opening. Median lead was just 125 ms. Only 100/552 alerts (18.1%) hit with at least 250 ms of lead. The Topaz health, damage and aim filter raised that to 22/60 but cut coverage to 3.4%. Hidden aim makes this a replay filter only.
+
+Among the 384 hits, 274 ended in a direct kill within two seconds and 258 had that kill uniquely first. The next distinctly ordered gun death traded the shooter in 28 and extended the shooter's streak in 17. Other outcomes include no clear second death. These counts do not measure missed trade opportunities.
+
+**Spectator clips** (zero-based landmark / flattened link, ticks from snapshot)
+
+- 3629 / 8. Incoming damage at +6, kill at +29, trade at +114. Rewind before contact to review the spacing that made a reply possible.
+- 3019 / 18. Damage at +3, kill at +16, same shooter kills again at +67. Check the second player's sightline before calling the follow-up a mistake.
+- 3715 / 7. The predicted victim deals damage first. Treat this as a direction error even though the pair fought.
+
+**Player review** — “Before contact, who could follow your peek? What could you see or hear that made you commit?” Use the player's recording and comms to answer. No enemy location or inferred sound cue belongs in a live prompt.
+
+**Give the reviewer more time.** Train explicitly for the opponent dealing the pair's first damage 0.25–1 s later. The factor model's first score ≥.30 in each round produced 211 hits and 308 misses across 519 strict rounds (29.2% coverage, mean forecast 37.8%, observed 40.7%, series interval 36.8–44.3%). Of the misses, 72 were too early. Median lead on hits was 0.484 s to damage and 0.727 s to a direct kill among the 142 that ended that way. The retrospective top 100 reached 54 hits, including 43 direct kills. These selections use different rules.
+
+For a paired replay exercise, use the early/late softmax at .20 after excluding recent damage to the focal player. At 3448 / 45 the opponent hits at +28, the focal player returns damage at +47 and dies at +57. The shooter is traded at +125. At 3454 / 8 the opponent hits at +31 and kills at +48, then scores again at +125. Compare who could help before the first hit. Clip 3629 / 8 counts as a miss here because +6 leaves almost no lead.
