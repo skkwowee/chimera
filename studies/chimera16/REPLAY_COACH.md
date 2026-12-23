@@ -4843,3 +4843,9 @@ One actor killed 48 ticks after the read and died at tick 95. The forecast named
 One player projected to lose 36 HP lost 11 by 250 ms, scored a kill during the window and was dead by 875 ms after losing 43 HP total. Another projected to lose 55 HP killed an opponent and took zero damage. Never narrate the forecast as inevitable.
 
 **Player review.** “At the first damage cue, what cover could you reach? Did your teammate have time to follow your peek?” Only use player-visible events and corroborated calls. Enemy rankings, camera projections and global demo cues stay in spectator analysis.
+
+### Euclase fire — rewind before interpreting a turn
+
+**Spectator replay.** First hybrid forecast of at least 30 HP loss among players who fired in the previous half second. Strict coverage 319/1,548 rounds (20.6%), 184 hits and 135 false alarms including 99 with no damage. Predicted mean loss 47.1 HP vs 48.1 observed. Median sampled crossing was 375 ms, with 35 hits beyond half a second. A player projected to lose 55 HP lost 28 by 125 ms and 55 by 250 ms, killed a rival and was traded. Another projected at 58 HP scored a kill unhurt.
+
+**Player review.** “Was your crosshair already moving before that shot? What made you commit to the angle?” Replay the player's own view and verified audio or calls. Avoid naming an unseen shooter or claiming that the shot caused a turn.
