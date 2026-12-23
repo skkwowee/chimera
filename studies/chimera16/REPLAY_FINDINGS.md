@@ -8751,3 +8751,30 @@ Against Arc with recent flags, the 11-class sequence score improves from 0.32099
 Applying the exact versus uniform log-odds difference to Arc shifts winner Brier to 0.125767 [change −0.000021, 0.000080]. Second casualty alone moves it by less than 0.000001. Testing anchor-time carrier, inventory and unique site access gives 0.125766 together and 0.125810 after teammate rotation. There is no clear win gain. Next separate the projected volume of fights from which side suffers the casualties, and test if partial pooling improves signed advantage when reply probabilities are kept fixed.
 
 Reproduce with prior local caches and crocoiteeuclasebow scripts ending in 16.py in order net, cue, law, score, price, win, role, relay, expand, eval, share, pool, compare, alert. Seven local arrays and seven aggregate tables reproduced byte for byte. Validation and independent confirmation remain closed.
+
+## Euclase Cord — how long does the advantage signal last?
+
+Development only. Freeze 7,816 eligible preplant landmarks 500 ms after the anchor gun death. Retain the ten original slots and count opposing gun casualties among surviving players until each deadline or round end, including play after a subsequent plant. The first 1.5 seconds reproduce the existing casualty masks exactly. Positive means more CT casualties, negative means more T casualties and zero includes both trades and quiet. Estimates average within round. Paired intervals across 61 series are exploratory after repeated searches.
+
+**A longer deadline can disguise a short-lived signal.** Fit fold-specific ridge models for each sign and net count with a common state baseline including resources, inventory and site access. Add geometry across all eligible opposing pairs, teammate proximity and cover, alignment, opening lines, smoke and flash proxies. Then add interactions of early and recent footstep, gunfire and damage flags with turns, alignment changes, projected aim and support. These flags describe demo actions. They do not establish hearing, attention or causation. Clip and normalize sign probabilities. Score their expected sign by squared error. Independent CPU fits check GPU predictions on cumulative windows.
+
+| Seconds from freeze | State | Geometry and both action windows | Change |
+| --- | ---: | ---: | ---: |
+| 0–1.5 | 0.244531 | 0.231589 | −0.012941 |
+| 0–3 | 0.349372 | 0.338277 | −0.011095 |
+| 0–5 | 0.419722 | 0.413185 | −0.006537 |
+| 0–10 | 0.499159 | 0.494104 | −0.005054 |
+| 1.5–3 | 0.202337 | 0.203572 | +0.001235 |
+| 3–5 | 0.196008 | 0.197971 | +0.001963 |
+| 5–10 | 0.281161 | 0.284577 | +0.003416 |
+| 1.5–10 | 0.437663 | 0.441889 | +0.004226 |
+
+The three-second gain is 0.011095 [0.006930, 0.015216], with gains of 0.012174 and 0.011823 on team and map refits. Adding both windows to geometry gains 0.004349. Rotating only the early flags among living teammates costs 0.002703 [0.001256, 0.004215], also positive in both refits. The independently fitted 1.5–10 second target gets worse [cost 0.002146, 0.006387]. Increasing the added-feature penalty from 2,000 to 32,000 shrinks that cost to 0.000277 with an interval spanning zero. This family shows little incremental evidence for later fights once the initial exchange is excluded. It leaves open what a refreshed observation can predict.
+
+**Why the tactical gain stalls at the winner.** Hold the first casualty distribution fixed and swap components of Bow's pooled forecast into Arc separately within each first casualty side. Second casualty signed error drops from 0.049651 to 0.048143. Swapping just the conditional side gives 0.048503 and swapping only event volume gives 0.049339. The volume swap slightly worsens winner Brier to 0.125785. The side swap gives 0.125733 against 0.125738, an uncertain gain. Preserving Arc's direct reply mass where feasible and capping it at total return mass gives 0.125776.
+
+For the full pooled update, decompose Brier improvement into twice the probability change times the old residual, less the squared change. Split that residual at the fold-fitted price of the realized sequence for diagnosis only. Raw expected sequence prices move by 0.000793 on average in absolute terms, with winner gain 0.000002. After applying the update to the existing winner estimate, mean absolute movement is 0.000720, alignment with realized price contributes −0.000020, remaining outcome residual −0.000013 and squared movement costs 0.000005. The total gain is −0.000038 [−0.000088, 0.000010]. Three-second sign-based pricing with both cue windows gives 0.126024 and the direct ridge probability adjustment gives 0.126659. Keep the winner estimate unchanged.
+
+**Second-fight controls.** Varying the scale of the extra continuation features from 0.25 through 2 yields second-pair Brier 0.084558, 0.084399, 0.084267 and 0.084294 at successive doublings. Early gunfire alone gives 0.084404, steps 0.084630 and damage 0.084580. Swapping the early gunfire flags between live teammates costs 0.000099 [−0.000110, 0.000309]. Early action flags multiplied by later alignment gains yield 0.084381 against 0.084359 with the added flags rotated. The exact second duel still offers weak evidence for a reaction to any specific cue. Next compare frozen forecasts with refreshed snapshots on identical later intervals and a policy that waits for a fresh contact.
+
+Reproduce with prior local caches and crocoiteeuclasecord scripts ending in 16.py in order share, pool, compare, mix, resid, horizon, forecast, value, tail, interval, shrink, alert, source, follow, control. Six local arrays and nine aggregate tables reproduced byte for byte. Validation and independent confirmation remain closed.
