@@ -4803,3 +4803,11 @@ A separate actor model averages the raw and clearance projections. With neither 
 In one flagged clip, the responder hit the shooter eight ticks after the death and finished the trade at tick 27. Another flagged player landed damage at tick 23 without securing a return. Across all 91 flags, 51 selected players dealt gun damage to the shooter. Check what interrupted the follow-up before calling it a missed trade.
 
 **Player review.** Pause before the first player commits. Ask “Could you cover the same angle when your teammate swung? If you needed another step, when could you have called for a delay?” Use the player's view and team information. Avoid exposing the predicted responder, shooter location or unseen opponents.
+
+### Euclase joint · when a local numbers advantage lasts
+
+**Spectator replay.** Flag the first clock when a team without a numerical lead near a site reaches a 40% chance of leading one second later. Choose the highest qualifying side and site at that clock. In 1,548 development openings this gave 274 flags (17.7% coverage), 172 hits and 102 false alarms. Mean forecast 58.6%, observed 62.8%. Median time to the first sampled lead on hits was 375 ms. Of the hits, 139 occurred without a death and 152 held through the final three 125 ms samples.
+
+Thirty misses briefly had a lead. In one 93% forecast, a one-on-one approach became two-on-one after 125 ms, then returned to a tie before the one-second endpoint. A 67% forecast went from zero nearby players on either side to one against zero after half a second and held. Use the count to find clips, then check actual lines, timing and utility. Distance alone cannot tell whether both players could fight together.
+
+**Player review.** Pause as the second teammate arrives. Ask “Were you close enough to trade before the first player crossed? When one of you turned away, who still held the angle?” Keep opponent counts, paths and projected sightlines out of player-facing advice unless already known to the player.
