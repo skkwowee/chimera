@@ -5112,3 +5112,23 @@ The .20 named queue covered 11.3% of rounds, with series interval 29.7–45.9% f
 - 3651 / 21. The prediction selected slot 0, but nobody returned damage within a second.
 
 **Player review** — “Before you swung, who was ready to follow? Could they see the same lane, and would your spacing let them fire in time?” Review the player's recording and communications before drawing conclusions. Keep hidden positions and inferred perceptions out of advice.
+
+### Euclase Beryl Gate · Review the angle just around the corner
+
+This queue starts after confirming a damage pair in spectator replay. Use the latest cached frame strictly before the hit and the first qualifying fresh contact per round. A named success requires the selected teammate to be first to damage that same shooter within one second. A lateral probe only tests whether a sightline could open from a nearby eye position.
+
+| Strict criterion | Selected | Hits | False alarms | Mean score | Observed | Median time to help on hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Any teammate ≥.40 | 115 | 63 | 52 | .531 | .548 | 250 ms |
+| Named teammate ≥.20 | 240 | 94 | 146 | .362 | .392 | 367 ms |
+| Named teammate ≥.30 | 160 | 78 | 82 | .441 | .488 | 312 ms |
+
+The .20 named queue covered 13.5% of all rounds. Its precision interval was 32.0–46.8%. Eight misses involved another helper and 138 had none. The 94 correct calls included 44 before focal death or with survival, 49 after death and one tie. Team and map refits found 87/237 and 93/237. At a fixed retrospective budget of 100 rounds the lateral and obstruction-only models each found 49 correct helpers on strict. The lateral model selected 29 blocked candidates with a nearby opening and got 13 right, versus 5 of 13 for obstruction alone.
+
+**Spectator examples** (landmark / link, zero-based slots, times from contact)
+
+- 2747 / 41. Slot 7 had no clear current probe. A 24-unit lateral offset opened one. Slot 7 returned damage at +15 ticks while the focal player survived the window.
+- 4026 / 39. The focal player died on contact. Slot 6 returned damage at +36 ticks and the shooter died then. This was retaliation.
+- 2983 / 4. Slot 1 scored .748 and a lateral probe opened, but no teammate returned damage within a second. Review what else demanded attention before assigning blame.
+
+**Player review** — “Before committing, did your teammate already have the lane, or would they have needed to move first?” Check the player's view and comms. Avoid prescribing an offset or revealing an unseen opponent.

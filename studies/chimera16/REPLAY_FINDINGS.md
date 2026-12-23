@@ -8214,3 +8214,36 @@ The refresh particularly helped the before-death or survival outcome, from .0369
 **Final 16 ticks before damage.** Adding shot, gun damage and step event summaries ending one tick before the trigger to updated geometry improved strict conditional identity accuracy from 80.1% to 83.0%. The gain interval was −1.5 to +6.9 points. Any-help Brier worsened by .000915/.000578/.000269 versus matched padding, and rotating the event fields among teammates did not hurt that outcome. This remains exploratory.
 
 Reproduce under crocoiteeuclaseiolite with the existing development caches. Run net → reprice. Run cue → race → score, then refresh → update → value, watch and round. Lane → ablate uses the original frame. Pulse → test uses updated frames. Seven local caches matched repeat hashes and seven aggregate tables matched byte for byte. Comparisons are exploratory with no selection correction. Validation and independent confirmation stayed closed.
+
+### Euclase Beryl Gate · How far is the next sightline?
+
+**Hypothesis.** Two teammates can both be behind cover, yet one can see the shooter after a small sidestep. For each living candidate we offset the eye position 24 and 48 map units in both horizontal directions perpendicular to the shooter line. We require an unobstructed eye path to the offset and at least one clear eye-to-head or torso ray from there with smoke held fixed. We verified unshifted casts against cached sightlines. These tests say nothing about player hull clearance, walkable floor, movement time or whether moving is wise.
+
+**Development observations.** On the latest cached frame strictly before each confirmed incoming contact, 5,009 candidate links were eligible under the Iolite fresh rule. A first helper dealt positive gun damage or killed the shooter within one second. These descriptive counts overlap within contact and series.
+
+| Candidate's geometric line to shooter | First helper | Rate |
+| --- | ---: | ---: |
+| Clear under the smoke proxy | 83/232 | 35.8% |
+| Obscured only by modeled smoke | 16/132 | 12.1% |
+| Solid obstruction, lateral ray available | 66/237 | 27.8% |
+| Solid obstruction, no lateral ray | 79/4,408 | 1.8% |
+
+The contrast can reflect distance, posture, intent and map geometry. A smoke-only ray means the modeled smoke blocks every geometrically open probe. Flash is a separate field. The model cannot know what anyone perceived.
+
+**Forecast tests.** We separated any support, helper identity and timing before or after focal death. Pooling the strongest candidate logit for any support produced strict Brier .066027 versus .066398 for the previous joint race. That small advantage was uncertain. We calibrated support logits and conditional identity temperature on three nested series groups inside every outer training fold. Recalibration increased strict Brier by .000050, with no gain in the other two splits.
+
+With width and training held fixed, adding the two lateral clearance indicators to current and prior obstruction, flash and Iolite geometry reduced round-weighted support Brier on fresh contacts. The comparison uses the same max model, two seeds and identical candidates.
+
+| Refit | Obstruction | Plus lateral | Improvement, series interval |
+| --- | ---: | ---: | ---: |
+| Strict | .066091 | .064699 | .001391 [.000143, .002792] |
+| Teams | .065616 | .064279 | .001338 [.000114, .002608] |
+| Maps | .064940 | .063617 | .001324 [.000254, .002478] |
+
+Among 216 fresh assisted contacts with multiple candidates, strict helper identity log loss fell from .402895 to .352715. Team and map reductions were .053795 and .049397. These contrasts are exploratory after comparing several projections. Against plain padding the strict Brier improvement was .001220 with interval −.000394 to .002924. Smoke alone, backward projections and rotating the extra fields among living teammates did not consistently help. No inference of causation.
+
+**Why survival improved while winner prediction stalled.** We repeated lateral casts at the original 8,718 preplant landmarks across all live opponents, without selecting future contacts. The focal player's own lateral features reduced ten-player summed death Brier from .282876 to .281490 strict, with gains of .001120 on teams and .001240 on maps. All three intervals excluded zero. Rotating opponent identity erased the gain.
+
+We decomposed squared error exactly into deviations from each team's mean, squared error in the total death count divided by ten and squared error in the difference between team death counts divided by ten. Of the .001386 strict gain, .001030 came from distinguishing players within teams, .000316 from predicting total deaths and only .000040 from the team difference. The team difference component worsened slightly on both alternative refits. This gives a concrete reason to target changes in team advantage directly. Trade Brier improved by .000036/.000029/.000023 with all intervals crossing zero. Winner Brier worsened by .000018/.000059/.000056. Keep the incumbent winner model.
+
+Reproduce under crocoiteeuclaseberylgate with existing development caches. Run net → score and nest → cal → checkcal. Run ray → space → value, contrast, audit, watch and budget. Run map → joint → price, links and decompose. Seven caches matched repeat hashes and ten tables matched byte for byte. Validation and independent confirmation remained closed.
