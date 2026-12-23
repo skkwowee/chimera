@@ -4992,3 +4992,14 @@ Spectator review. Taking the first 12% step-mix trade flag per round covered 254
 * Row 3624 had 16.6% trade risk. The first shooter killed again 26 ticks later.
 
 Keep names and forecasts in spectator review. For the player, rewind to their own POV and ask “When your teammate moved out, what could you cover without moving your crosshair? How long would it take to cover the other angle?” Review visible lines and available team calls. A demo step flag cannot establish what someone heard.
+
+## Euclase Quartz — a review cue for the next two seconds
+
+Spectator only. In strict development, the first pooled-model trade forecast ≥12% per round flagged 257 of 1,780 rounds. It averaged 17.1% predicted risk and hit 54 times (21.0%). There were 201 clear misses and two ambiguous orders. Median time to first and second deaths on hits was 0.41 and 1.13 seconds.
+
+Requiring positive teammate response above 1e−6 at selection gave 176 rounds (9.9% coverage), 40 hits, 136 false alarms, 17.1% mean predicted vs 22.7% observed. On hits the median lead was 0.44 s to first death and 1.16 s to return. Among misses, 81 lacked two qualifying kills and 18 were repeat kills. Raising the response threshold to 0.1 yielded five hits in 22 alerts. No precision advantage there.
+
+* Development row 3362 scored 19.6%. The shooter was traded at +122 ticks after the first death at +25.
+* Row 3665 scored higher at 24.2%. A first death at +17 ticks had no qualifying second death by +128.
+
+For a player review, stop before the first death. Ask “What angle were you covering as your teammate turned? Could you see their line from where you stood?” Check the player's view and comms if available. Do not infer an enemy location or call a missed trade from the alert.
