@@ -7989,3 +7989,24 @@ Compute first-death timing jointly with final counts by subtracting the probabil
 A post hoc mixture gives weight 1/(1+p/.05) to a process with 2.75 times the hazard against the first shooter and the rest to the original process, where p is the baseline two-second trade forecast. It predicted 226.0 trades. Strict trade log loss fell from .091423 to .088301 [difference −.005030, −.001168], with similar improvements under team and map refits. Brier fell .000140 but its interval crossed zero. The reverse weighting predicted a similar number while worsening Brier. This calibration experiment was designed after looking at the misses. It does not demonstrate learned player reactions. Compare with a simple probability recalibration before adopting it.
 
 Run Mica net, cue, path and side, then time, price, trade, mark and test. Eight local banks and eleven aggregate tables repeated byte for byte. Scores weight rounds equally, paired intervals resample development series, and calibration counts use landmarks unless explicitly round-based. No validation or independent confirmation.
+
+### Euclase nacre · calibration or better identification of trades?
+
+Development only. Inside every outer training fold, split the available series into three groups. Refit the signed roster model twice per inner split with the usual two seeds, averaging rates before computing trade probabilities. Each calibration row comes from models excluding that series. Fit the calibrators on these rows and apply them to the original outer predictions. Exclude five ambiguous sequences from trade scores. Force impossible trades to zero when fewer than three players remain.
+
+| Strict trade forecast | Brier | Log loss |
+| --- | ---: | ---: |
+| Raw roster | .021547 | .091423 |
+| Nested intercept and slope | .021509 | .088941 |
+| Round-weighted nested fit | .021454 | .088700 |
+| Mica exploratory mixture | .021406 | .088301 |
+| Shared ordered links | .021301 | .088111 |
+| Direct trade objective | .021863 | .094186 |
+
+Simple calibration explained most of the log-loss change. The round-weighted fit trailed the mixture by .000399 [−.000151, +.000966]. A diagnostic kept the mixture's exact set of probabilities but reassigned them in the raw model's rank order within each held fold. Strict log loss rose by .000124 [.000030, .000226]. This uses the entire unlabeled held batch. It is a ranking check, unsuitable for a live prediction. Neither the original mixture nor this check independently confirms a learned response.
+
+**Ordered events.** Predict the first directed kill or no kill. Sum over every possible first link, remove the dead player and predict the second link or no further death. A trade requires the second victim to be the first shooter. With the same four output heads, sequence supervision improved trade Brier over binary-only training by .000361 strict, .000524 teams and .000426 maps. Sharing one score across both steps reduced strict Brier further. Predicting two deaths this way lowered strict trade Brier versus the raw roster by .000245 [−.000412, −.000088] but raised round winner Brier by .000297 [.000127, .000462]. Separately pricing balanced exchanges with an immediate trade recovered only .000015. Retain the roster model for winners.
+
+**What about the third player?** For a possible A killing B and C answering A, learn a multiplier on the C-to-A score. Test proximity to B, projected focus on A, shot and step history, stale timing and living-teammate substitution. Strict cue Brier .021298 versus .021295 with a constant multiplier. Separate calibration features for projected three-player opportunities, gunfire and damage also failed to improve reliably. No evidence here that the model distinguished what C perceived. Demo signals remain estimates.
+
+Run Nacre net, cal, sign, context, bend, chain, two and react after Mica. The test script checked all 2,500 ordered link combinations, training masks and inner series separation. Eight local banks and ten small aggregate tables reproduced byte for byte. Intervals resample 61 development series with equal round weights. Multiple explorations share the same games. Validation and independent confirmation remain closed.

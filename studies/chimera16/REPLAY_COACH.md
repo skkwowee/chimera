@@ -4967,3 +4967,9 @@ In ten hits the original shooter also died. One 67% alert had deaths at ticks 4,
 A spectator alert asks whether the next gun killer will die to an opposing gun on the very next qualifying death, both within two seconds. At the first 12% flag per round, the exploratory mixture flagged 378 of 1,780 rounds (21.2%). It forecast 17.7% on average. There were 67 hits, 309 false alarms and two unresolved ties. Median leads on hits were 453 ms and 1.17 s. Of the misses, 209 lacked a second death and 41 were repeat kills by the same shooter.
 
 One 19% alert had a trade at ticks 20 and 95. A 24% alert instead had a repeat kill at ticks 36 and 62. Use these for replay selection only. From the player's own footage ask “When the shot came, did you still have a line to support your teammate? What could you verify before swinging?” Do not supply inferred positions or claim the player heard a cue.
+
+### Euclase nacre · when to review a possible trade
+
+At the first 12% flag for two consecutive gun deaths forming a trade, the shared sequence model flagged 261 of 1,780 development rounds (14.7%). It predicted 17.2% on average and hit 56 (21.5%). There were 203 false alarms and two unresolved ties. Of the misses, 136 lacked a second death and 29 had a repeat kill. Median leads to the two deaths on hits were 414 ms and 1.125 s. The Mica mixture caught 67 trades at the same threshold but needed 378 flags.
+
+A 17% flag led to a trade at ticks 20 and 95. An 18% flag instead saw the same shooter kill again at ticks 36 and 62. For player review, pause at the first shot and use that player's recording and confirmed comms. Ask “Could you cover the angle before your teammate lost contact? What information did you have then?” Reserve all predicted enemy movements for spectator analysis.
