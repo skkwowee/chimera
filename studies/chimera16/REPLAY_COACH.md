@@ -4827,3 +4827,11 @@ Only 23 of 946 kill reads ending alive outside estimated enemy views began with 
 **Spectator replay only.** First blended alert per opening at 30% for a currently exposed player to kill and finish alive outside estimated sight yields 179 alerts (11.6% coverage), 79 hits vs 40.1% mean forecast, 100 false alarms and just 11 hits over half a second before the kill. A separate 5% kill-then-damage flag within the original second gets 29/251 (11.6% forecast, 222 false alarms). Median lead to damage is .53 s. One player got the kill at tick 48 and took damage seven ticks later. Another got the kill at tick 20 and took no further gun damage in the window despite a 21% forecast. Keep these as review filters.
 
 **Player review.** “Pause as you finish the duel. Where was your nearest cover, and what could you confirm from your own view or calls before taking another fight?” Keep rival rankings off the player display. Demo cues cannot establish what someone heard or noticed.
+
+### Euclase chain — why the second player matters
+
+**Spectator replay.** First 10% joint alert per round using the victim mixture. For kill then gun death within two seconds, 254 alerts cover 16.4% of 1,548 rounds. There were 49 hits (19.3% vs 17.6% forecast), 205 false alarms, including 150 with no initial kill. Median leads were 0.33 s to the kill and 1.23 s to the return. Only 32 hits also named the correct responder. For kill then damage within one second, 53 of 299 alerts hit (17.7% vs 19.9% forecast), with 246 false alarms and median 0.89 s to damage. These are replay search filters.
+
+One actor killed 48 ticks after the read and died at tick 95. The forecast named the responder. In another sequence the kill came at tick 60 and the death at 87, but the top responder was wrong. A 44.7% prediction got the kill four ticks later and no qualifying return death. Use the recorded sequence to narrate the outcome.
+
+**Player review.** “Rewind to your first shot. What did you know about a second fight? Could you reach cover or wait for a teammate before re-peeking?” Show the player's own view and confirmed communications only. Demo sound events and camera estimates cannot establish perception or the effect of a different decision.
