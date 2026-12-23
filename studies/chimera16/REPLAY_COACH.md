@@ -4456,3 +4456,13 @@ Vitality–MOUZ Nuke, zero-based slots, decision ticks.
 - R3 tick 16173. Slot 2 has a 67% forecast and fires, but no damage involving slot 2 follows in the study window.
 
 For POV coaching, ask “What could you hear before you moved? Which angle did you expect to clear first?” Check the player's own replay and available communications. Keep the unseen opponent and the predicted fight in spectator commentary.
+
+## Route | Freeze before the second fight
+
+Spectator review only. At the first screened nonduelist with at least 50% joint probability for one opponent, strict development produces 316 calls in 1,507 rounds. Mean forecast 62.0%, actual 203/316 (64.2%). Thirteen involved someone else and 100 had no firearm damage exchange. Of the correct calls, 78 involved an opponent outside the original duel. Median lead 25 ticks (0.39 s), with 153 correct calls at least 16 ticks ahead. Team refit 205/331 and map refit 201/324. Use a replay pause, not a live instruction.
+
+* Vitality–Falcons, map 2 Anubis, round 9, tick 78100. Freeze on slot 9. Slot 3 was the predicted next exchange at 54%, despite slot 4 being the original opposing duelist. Damage followed with slot 3 after 28 ticks.
+* Vitality–Falcons, map 3 Mirage, round 16, tick 146601. Slot 4 drew a 77% call for slot 5. Slot 8 was first after 54 ticks.
+* Vitality–MOUZ, map 1 Nuke, round 3, tick 16173. Slot 9 drew a 70% call for slot 2. No exchange before cutoff.
+
+For the player, hide the overlay and replay only their own view and available audio. Ask “What did you see or hear before moving? Which angle did you expect your teammate to cover? Where could you stop if the call was wrong?” Leave missing comms unknown. The forecast cannot tell us that changing the move would have won the round.
