@@ -4055,3 +4055,11 @@ NAVI–Spirit Mirage R21 tick 189068. T3 and T5 spread while covering CT2. T5 de
 At an 80% threshold, the post-kill spectator model flags a shooter-side win in 472 of 1,006 rounds. It gets 428 right with 44 false alarms, mean forecast 91.5% versus 90.7% observed and 14.86 seconds median remaining.
 
 For delayed injury, take the highest forecast across live players at the first 25% crossing. Of 1,488 flagged rounds, 454 hit the target window and 538 register damage too early. Excluding slots with estimated early risk above 15% gives 282 hits and 418 false alarms in 700 rounds, median successful lead 516 ms. Observed 40.3% exceeds predicted 27.5%. This filter changes selection and needs calibration. Keep these as replay markers only.
+
+## Raspite | Replay warnings and braking
+
+The compact injury clock flags 920 of 1,794 rounds at the first 25% delayed forecast with at most 15% early risk. It records 355 hits and 565 false alarms, including 129 hits too early. Median successful lead is 516 ms. Expected 28.3% versus 38.6% observed. In MOUZ–Vitality Nuke R2 tick 9350, T5 misses and T4 takes damage 33 ticks later. In R3 tick 16944, T4 takes damage only after 105 ticks.
+
+The post-kill spectator model flags a win at 80% in 480 of 1,006 rounds with 435 correct and 45 false alarms, 91.5% expected versus 90.6% observed. Median time remaining is 15.3 seconds. FURIA–Falcons Mirage R1 tick 4949 is a correct 88.9% T call. FURIA–MOUZ Mirage R10 tick 83679 is an incorrect 87.6% T call.
+
+G2–MOUZ Vertigo R2 tick 13188. A helper who just took 45 damage slowed from 15.6 to 1.3 units per interval. Braking reduced the false arrival estimate from 10.1% to 0.3%. In player review, check the player's own damage and movement before assuming they could continue into support. Keep hidden rival locations and inferred awareness out of advice.

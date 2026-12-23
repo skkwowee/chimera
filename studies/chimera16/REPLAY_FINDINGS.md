@@ -6347,3 +6347,29 @@ In a separate Serandite comparison, extending the casualty and damage horizon fr
 ### Earlier warnings
 
 Predict the first incoming gun injury in ticks 17–64, retaining earlier hits as negatives. Integrating predicted survival improves Brier from .050646 direct to .048997, gain .001649 [.001538, .001767]. Rotating the alternative teammate's cue history ties. At 19,964 quiet blocked readings, averaging movement projections improves 375–500 ms helper-first Brier from .004881 to .004743. At 10% it catches 6/46 alerts, with only one credited kill in the window.
+
+## Raspite | When will a player take damage?
+
+### A single clock for three outcomes
+
+At 74,295 development misses, give each living slot three mutually exclusive outcomes for first incoming gun damage. Score ticks 1–16, ticks 17–64, or no injury through tick 64. Fit direct and conditional distributions and average the latter using forecasts of survival to two seconds or round end. The compact two-seed casualty model integrates the first kill, trade and later deaths. It uses geometry, resources and recent events without parsed weapon state. Earlier injuries remain negatives for the delayed endpoint.
+
+| Forecast | Delayed injury Brier |
+| --- | ---: |
+| Direct | .050748 |
+| Survival assigned to another teammate | .054209 |
+| Static movement projection in the survival model | .049787 |
+| Reversed movement projection | .049790 |
+| Recent firing, injury, kill and step channels removed from survival model | .049310 |
+| Compact survival | .049214 |
+| Prior four-seed weapon-aware survival | .048868 |
+
+The richer survival forecast gains .000345 [.000295, .000396] over compact across 61 series. This combines feature and ensemble changes. Past speed and turning added to the injury clock alone gain only .000006 [−.000010, .000023]. Event masking does not isolate hearing. Adding vertical separation and open lines to all-attacker proximity worsens compact round Brier from .140095 to .140306.
+
+With a 15% cap on early risk and the first miss per round, reviewing 500 highest delayed-risk slots across distinct rounds retrieves 107 hits versus 72 direct. Dropping the cap retrieves 130. The cap changes the population and should not be assumed to improve retrieval. On first crossings at 25% with the cap, multiplying any-injury odds by 1.5 at fixed selection improves delayed Brier .243442 to .232831. Team and map refits improve too. This exploratory adjustment still underpredicts. All intervals are pointwise development comparisons.
+
+### Where geometry helps
+
+On 1,584 post-kill clocks, adding vertical separation, estimated CT lines, aim and site context around the last recorded carrier improves round Brier .145102 to .143900, gain .001202 [.000329, .002040]. First per round gains .001538. Team and map gains are .000843 and .000817 with team uncertainty crossing zero. Rotating the carrier costs .002144 but substituting a teammate with similar site access is inconclusive. Inventory can be five seconds old.
+
+Across 28,990 moving player readings, steering, pose and firing history improve 125 ms braking Brier .063667 to .052915. In the stronger helper-arrival ensemble the gain is inconclusive. Matching lateral exits on side, numbers and equipment retains just 13 exits and 25 holds. Requiring clear lines now and eight ticks earlier leaves one exit. Including deaths gives no dependable win advantage for projected exits.
