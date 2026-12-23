@@ -5450,3 +5450,13 @@ Select the earliest qualifying bookmark per round at the three-second read. Keep
 **Compare two spectator clips.** In local round 1849 at tick 109078 the model gives a 24.6% chance of a reply. Slot 5 kills slot 0 at +66 ticks and slot 3 kills slot 5 at +179. In round 349 at tick 4764 the reply score is 15.3%. Slots 2 and 0 kill different opponents at +1 and +12 ticks. The second clip has two quick kills without a reply.
 
 **Player review.** Start before the first shot. In each teammate's POV, identify the earliest visible cue or confirmed call and measure time to the next available angle. Ask “Could you cover the same angle before your teammate committed? What cue would have changed your timing?” Keep spectator-only locations out of the advice. The gap between kills cannot by itself establish that a player could safely respond.
+
+## Euclase Hinge — pick two POVs for a replay
+
+Use the most probable unordered first matchup at the earliest read clearing 20%. Count either direction as a matchup hit. Only a hit with the predicted shooter counts as an exact result. Use all 1,764 development rounds for selection and mark ambiguous ordering separately.
+
+With both updated heads the filter selects 755 rounds (42.8%). One is ambiguous. Of the other 754, 349 match the predicted opponents and 405 are false alarms. Observed frequency is 46.3% against 41.2% predicted. Only 233 match the exact shooter and victim. Median lead on hits is 0.50 seconds and 175 hits give at least half a second. Glint selected 589 rounds with 284 hits and 304 false alarms plus one ambiguous case. The new filter finds more clips at lower precision.
+
+**Spectator comparison.** In local round 309 at tick 169859 the matchup of slots 3 and 5 scores 56.2%. Slot 3 kills slot 5 after 50 ticks. In round 0 at tick 3078 slots 3 and 5 score 24.8%, but slot 3 kills slot 6 four ticks later. The second clip illustrates why a likely shooter can still be paired with the wrong opponent.
+
+**Player review.** Rewind before the first turn. Watch both POVs separately and ask “What was the first cue you could act on? Was your crosshair already covering the angle, and could you stop before firing?” Check visible movement and the player's own weapon state. Avoid inferring an unseen position or telling the player they heard a recorded step.

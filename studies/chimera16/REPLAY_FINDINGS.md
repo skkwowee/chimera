@@ -8883,3 +8883,30 @@ Team and map sequence gains are 0.015543 and 0.014905. Adjusting only the second
 **Round outcome.** Assuming independent victims with the same marginals worsens net distribution Brier to 0.425147 despite identical expected net counts. Both path estimates truncate after two kills while the target counts all gun casualties. Pricing the net distribution with a training-only logistic outcome model and applying the change relative to Drift's ridge distribution gives winner Brier 0.114555 to 0.114509 [gain −0.000061, 0.000154]. Team and map gains of 0.000088 and 0.000099 also span zero. Next predict which side wins a specific encounter using asymmetric readiness and teammate exposure, fixing total engagement probability.
 
 After Foam run crocoiteeuclaseglint scripts ending in 16.py in order rate, roll, score, count, mass, cross, align, trial, alert, win, ablate, onset, identity. Six local arrays and seven aggregate tables reproduced byte for byte. Validation and independent confirmation remain closed.
+
+### Euclase Hinge · Who meets and who converts?
+
+**Newer distance and heading estimates help identify the first two opponents. The signal for which of them gets the kill is weaker once the matchup is uncertain.** Keep Glint's probabilities of at least one and at least two gun kills fixed. Use the same three-second read and horizon, 7,181 untied development reads, 2,440 first kills and paired uncertainty over 61 series. All comparisons are exploratory.
+
+**Refresh.** Search within each round for the latest available snapshot at 0, 8, 16, 24 or 32 ticks after an already recorded gun death. This updates 541 untied reads. Measure heading change from eight ticks earlier against the same current target location. Reconstruct damage to the read and discount stale positional features. Ammo, reload, scope, crouch, flash and heading describe the snapshot. Neither facing an opponent nor a recorded sound proves perception. A cue preceding a turn cannot establish its cause.
+
+**Conversion diagnostic.** For each of the 25 possible cross-team pairings, predict the T player's chance of winning if that pair supplies the first gun kill. Train with observed pairs inside each training fold. For diagnosis score only the pair that actually met. Direction Brier improves from 0.208554 to 0.205253 [gain 0.000452, 0.006039]. Team and map gains are 0.003440 and 0.002601. Adding the turn and proximity features to the current-heading model improves 0.206204 to 0.205253. Replacing the current heading with a teammate's in the simpler model gives 0.208919. With snapshots at most half a second old the gain over Glint is 0.010670, but the interval includes zero.
+
+Detailed shot, footstep and damage ordering gives 0.209211. Combining the turn model with earlier proximity-weighted sound cues gives 0.205730. Integrating time-dependent slopes over predicted first-kill times scores 0.205565. Reversing the predicted time bins gives 0.208694. These tests provide no clear extra benefit over the turn model.
+
+**Prospective checks.** Marginalizing over Glint matchups gives shooter-side Brier 0.223268 versus 0.223831 [gain −0.001275, 0.002502] on reads with a first kill. A direct pooled action model gives 0.226460. Across all reads, replacing direction alone scores 0.482971 versus 0.482923 on the exact first pair or quiet. Correctly forecasting who meets remains essential.
+
+Fit a separate GPU softmax over legal unordered opponents given a fight. Before enforcing continuation feasibility, baseline first-pair Brier is 0.483491. Refreshed distance gives 0.480940, adding current headings gives 0.478917 and adding turn terms gives 0.478903. Teammate headings give 0.480543. The main gains come from distance and aim.
+
+Recompute every legal reply after removing the hypothetical victim. If killing a last survivor first would make the second-event target impossible, shrink the change toward Glint just enough to restore feasibility. Then adjust continuation odds to recover the original total second-event probability.
+
+| Development Brier | Glint | New matchup | New matchup and direction |
+| --- | ---: | ---: | ---: |
+| First directed pair or quiet | 0.482923 | 0.478982 | 0.479033 |
+| Second directed pair or quiet | 0.148606 | 0.148819 | 0.148819 |
+| Individual gun death | 0.054861 | 0.054443 | 0.054519 |
+| Sequence-adjusted round winner | 0.114799 | 0.114777 | 0.114794 |
+
+The matchup-only first-pair gain is 0.003941 [0.002852, 0.005121], with team and map gains 0.003873 and 0.003554. Individual survival improves by 0.000418 [0.000287, 0.000553]. Second-pair loss rises and the winner interval crosses zero. Next update the geometry of the hypothetical reply itself and test whether that repairs the second-pair regression. Keep the direction model diagnostic.
+
+After Glint run crocoiteeuclasehinge scripts ending in 16.py in order duel, field, kit, pulse, time, score, roll, trial, win, diag, match, fuse, compare, alert, range. Eight local arrays and seven aggregate tables reproduced byte for byte. Validation and independent confirmation remain closed.
