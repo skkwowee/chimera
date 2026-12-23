@@ -5215,3 +5215,14 @@ Use the first threshold crossing per round. All slot numbers below are zero-base
 - **C4 carrier gun death within two seconds.** At 50%, 85/122 strict calls hit, 37 missed, mean forecast 67.1%, median lead 516 ms. Key 4 tick 5579 slot 1 fell +29 ticks. Key 253 tick 145096 slot 1 had similar risk and did not fall to gunfire within the window.
 - **Pickup within five seconds.** At 65%, the motion model flagged 144 of 972 eligible rounds. Mean forecast 74.9%, 105 hits and 39 misses. Review a teammate's route only after confirming they had a cue about the drop.
 - **Return within one second without immediate countertrade in the following second.** At 35%, 403 rounds flagged with one tied sequence excluded. Mean 53.8%, 219/402 hits, 183 misses and 344 ms median lead to return. Key 118 tick 63717 slot 6 answered slot 1 at +17. Key 1144 tick 52808 slot 5 returned at +10 but fell at +51. The label checks the very next gun victim only. It cannot establish full survival. Countertrade itself hit just 8 of 87 untied flags at 5%, too noisy for a confident warning.
+
+### Euclase Iris • who goes back for C4?
+
+Spectator review only. The coordinate is the previous dropper's position, which can differ from where a tossed bomb lands. Use the first qualifying prediction per round and score the named player against the first pickup.
+
+- At the kill tick a 65% threshold flagged 107/972 eligible rounds. Mean 73.5%, 73 correct, nine other retrievers and 25 with no pickup by five seconds. Median lead on hits was 1.17 seconds.
+- At +32 ticks the same threshold flagged 78/930 still-eligible rounds. Mean 73.1%, 52 correct, six other retrievers and 20 quiet. Median lead 1.09 seconds. Team and map refits hit 53/79 and 58/83. The original deadline still applies.
+- Key 157 tick 83917, slot 4 at 81.1% picked up 61 ticks later. Key 8968 tick 17332, slot 3 at 72.5% lost the race to slot 0 after 48 ticks. Key 1022 tick 192994, slot 4 at 67.8% had no qualifying pickup.
+- At the kill tick, the two-second distance-budget model flagged only 22 rounds above 50%. Fifteen were correct, three pickups came late and four never arrived by five seconds. Key 4929 tick 34200 named slot 1 correctly but the pickup took 209 ticks.
+
+For a player review, first confirm what the player knew about C4. Ask “Who was going for the pickup, and which angle could you cover?” Avoid inferring a call from movement alone or exposing hidden defender positions.

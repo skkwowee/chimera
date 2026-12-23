@@ -8410,3 +8410,25 @@ Replacing only the race term with straight distances reached .083756 strict. Its
 **Equal follow-up.** Restrict the first return to 64 ticks then follow the next gun death for 64 ticks from that return. Analytic integration across fractional 32-tick rate bins matched independent quadrature on synthetic hazards. Among untied sequences 657 returns included 44 immediate countertrades. Strict responder Brier for an uncountered return .042579 vs .043293 without projected lanes, .043729 with flat rates and .076702 after rotating responders. Pricing the countertrade separately only moved winner Brier .132225 to .132213.
 
 Exploratory comparisons, round weighted, with no adjustment for selection. Both reserves closed. Run crocoiteeuclasegale*16.py in order return → chain, items + route → net → score → loss, race → compare → plant → verify, drop → ground → control and recover. Field is shared. GPU fold fits checked against selected CPU solves. Repeated prediction hashes and CSV bytes matched using cached demo extracts.
+
+### Euclase Iris • who retrieves dropped C4?
+
+Development only, 83 demos, 61 series. Matched round-start T slots to pickup events with zero unresolved identities or timing ties. The 2,561 eligible gun-kill landmarks span 972 rounds. The 688 positive labels represent 470 unique round/tick pickups because the same event can follow several landmarks. We weight rounds equally and use paired series intervals. Both reserves remain closed.
+
+**Recent movement helps identify the retriever.** A shared GPU choice model assigns probability to each living T and to no pickup by +320 ticks. Starting variables include distance to the previous dropper, directed nav distance with a straight fallback, aim relative to the drop and route, HP, team sizes, nearest players and drop age. Add speed and projected closing distance over the most recent 16 ticks. At +32 ticks, 2,431 landmarks across 930 rounds still have a live contest without a pickup. Each forecast has 4.5 seconds left. No later position enters that forecast.
+
+| Refit at +32 | Named Brier without motion | With motion | Gain vs motion at kill and series interval |
+|---|---:|---:|---:|
+| Strict | .191923 | .183978 | .003730 [.000360, .007112] |
+| Teams | .190661 | .182898 | .003834 [.000397, .007315] |
+| Maps | .191653 | .183987 | .003639 [.000062, .007233] |
+
+Named Brier sums five actor errors. At the original kill tick, movement improved strict .208812 to .202834. At +32, holding total pickup probability fixed still gives .004364 strict gain over omitting movement [.002060, .006751]. First eligible landmark per round alone gains .002905 [.000297, .005548]. Rotating movement between living teammates costs .007673. Prior drops drive this result, with strict .010345 gain versus .000640 on same-tick drops, where uncertainty spans zero. This does not establish an immediate reaction to the drop.
+
+Conditioning retrospectively on an actual pickup with multiple eligible Ts, the strict identity score improves .293986 to .269094 across 326 rounds. The top-choice error difference versus nearest player alone remains uncertain. The conditional score cannot be used as live accuracy.
+
+**Timing and winning.** Four competing time bins end at 1, 2, 3 and 5 seconds. Explicit travel budgets beat their time-reversed control but did not beat freely fitted bin slopes on mean 1–3 second named Brier (.109283 vs .109025). Of 308 two-second retrieval labels, 285 retrievers avoided an opposing gun death through +128 ticks. Multiplying pickup and survival forecasts assumes independence and failed to beat a wrong-player control. With casualty counts integrated, adding this branch shifted winner Brier only .114770 to .114753 strict, .112660 to .112675 teams and .112856 to .112823 maps on this subset. Five-second identity and timing prices likewise gave no convincing win gain. These subgroup scores are not comparable to all-landmark scores.
+
+**All ten slots.** Across 15,657 living player observations the approach target requires being alive and at least 40 units closer to the dropper after 32 ticks. Strict motion Brier .072329 improved to .071676 with reload, scope, crouch and flash state, .070755 with contact geometry, .070091 with both. Combined gains appeared on T and CT. Adding recent demo step, shot and damage proxies worsened this to .070235. This measures movement and availability, without establishing perception, coordination or intention.
+
+Run crocoiteeuclaseiris*16.py in order name and path, motion → approach, view → ablate, chase → choice and identity, clock → bridge and safe, reach → deadline. Repeated local hashes and aggregate bytes matched. Development sweeps remain exploratory with paired series intervals. Next examine whether teammates holding firing lanes protect the retriever, with explicit wrong-lane and timing controls.
