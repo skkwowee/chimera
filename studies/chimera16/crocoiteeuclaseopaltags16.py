@@ -11,12 +11,24 @@ from crocoiteeuclaseopalall16 import OUT, SPLITS
 FILE = OUT / "crocoiteeuclaseopaltags-local.npz"
 
 
-def compile_process():
+def compile_process(*, by_count=False):
     with tempfile.TemporaryDirectory(dir=Path.home()) as temp:
         lib = Path(temp) / "opal.so"
         source = Path(__file__).with_name("crocoiteeuclaseopaltags16.cpp")
         subprocess.run(
-            ["g++", "-std=c++17", "-Wall", "-Wextra", "-fPIC", "-shared", "-O3", source, "-o", lib],
+            [
+                "g++",
+                "-std=c++17",
+                "-Wall",
+                "-Wextra",
+                "-fPIC",
+                "-shared",
+                "-O3",
+                *(["-DCH16_BY_COUNT"] if by_count else []),
+                source,
+                "-o",
+                lib,
+            ],
             check=True,
             timeout=15,
         )

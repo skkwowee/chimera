@@ -104,11 +104,22 @@ extern "C" int partition(int n, int bins, const double* rates, const int* roster
             for(int k=0;k<6;k++) {
                 double z=a+b<2 ? (k==a+b?p:0.) : (k>=2?v[s].tag[k-2]:0.);
                 if(z<=0) continue;
+#ifdef CH16_BY_COUNT
+                // Keep each death indicator conditional on the terminal score.
+                double* dest=out+(36*k+6*a+b)*11;
+                dest[0]+=z;
+                for(int m=dead;m;m&=m-1)dest[1+bit(m)]+=z;
+#else
                 out[k*46+6*a+b]+=z;
                 for(int m=dead;m;m&=m-1)out[k*46+36+bit(m)]+=z;
+#endif
             }
         }
+#ifdef CH16_BY_COUNT
+        out+=6*36*11;
+#else
         out+=6*46;
+#endif
     }
     return 0;
 }

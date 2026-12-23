@@ -5132,3 +5132,14 @@ The .20 named queue covered 13.5% of all rounds. Its precision interval was 32.0
 - 2983 / 4. Slot 1 scored .748 and a lateral probe opened, but no teammate returned damage within a second. Review what else demanded attention before assigning blame.
 
 **Player review** — “Before committing, did your teammate already have the lane, or would they have needed to move first?” Check the player's view and comms. Avoid prescribing an offset or revealing an unseen opponent.
+
+### Onyx Edge · Who comes out ahead in the next two seconds?
+
+Offline spectator replay only. At the first strict ordered forecast of at least 70% for either side to gain more gun kills than it loses, flag 254/1,780 rounds (14.3%). Mean prediction 79.0%, observed 199/254 (78.3%). Of 55 false calls, 41 end level and 14 swing the other way. The named side wins 80.3% of these rounds, a separate outcome. Team and map refits hit 205/263 and 195/246. Median time to the first opposing casualty on correct strict calls is 359 ms, too short for reliable live instruction. The unconstrained mean tilt hits 198/253 at this cut. These are separate alert tests from the trade-constrained scorecard.
+
+At 50%, ordered covers 698 rounds with 448 hits and 250 misses. Two development examples from this lower cut illustrate why the replay needs both sides of the exchange.
+
+- Round key 118, tick 63717. “Slight CT edge here.” A T falls 17 ticks later, no matching CT gun death within two seconds. CT wins.
+- Round key 0, tick 2947. “Barely leaning T.” Two Ts fall at +36 and +62 ticks. CT wins. The model's 50.8% lean is a poor excuse to narrate a confident read.
+
+For player review, hide the spectator estimate. Ask “When you committed, could a teammate cover your next step? Which cue did you have yourself?” Only cite information established in that player's POV. Demo footsteps, gunfire and geometry alone cannot establish perception.
