@@ -6604,3 +6604,31 @@ Development only, 14,942 preplant injuries in 1,798 rounds. Equal round weightin
 Keeping only the reported shooter–victim interaction while retaining all ten player inputs scores .638061, a gain of .018342 [.016212, .020348] over independence in 58/61 series. Removing only that pair scores .661362. Two-second casualty margin improves from .610107 to .583780 (+.026327 [.023779, .028736], 60/61), also improving on team (.607624 to .581525) and map (.609020 to .582294) refits. This is evidence for modeling the duel jointly, not proof other players are irrelevant.
 
 **Win prediction.** Duel margin integration .143014 still trails direct .142592 (gain −.000422 [−.001468, .000634]). Repricing frozen survivor sets with site and equipment information scores .143465 versus counts .144003 and rotated .143946. Adding site access lost and threatened HP directly gives .142449 (gain .000143 [−.000213, .000522], rotated .142450). Next test whether the *identity* of the surviving duelist changes round value within the same casualty margin.
+
+### Crocoite role — when does a tactical forecast improve the round estimate?
+
+Development only, 14,942 preplant injury reports from 1,798 rounds. Score injuries within round, then rounds equally. Intervals resample 61 series with forecasts fixed. Pointwise estimates after exploring alternatives on the same data, including the choice to simplify the model. Team and map refits and new seeds reuse these rounds. Validation and confirmation stay closed.
+
+**A small gain on the actual round target.** Keep direct T-win probability from the state and report. Separately train a ten-player model for the next two seconds of deaths, with joint dependence restricted to the shooter and victim. Fit a second win model on training rows with the observed casualty margin. At test time integrate its 11 possible values over the forecast distribution. Average the resulting probability with the direct estimate, 50/50 without fitting a mixer on held predictions.
+
+| Strict development, round Brier | Score |
+|---|---:|
+| Direct | .142592 |
+| Direct plus nonlinear manpower terms | .142530 |
+| Mean of both direct fits | .142519 |
+| Original duel margin alone | .143014 |
+| Reduced model margin alone, fresh seeds | .142155 |
+| Direct plus reduced model, original seeds | .141965 |
+| Direct plus reduced model, fresh seeds | .141960 |
+
+The fresh blend gains .000632 [.000202, .001066] over direct, positive in 38/61 series. Log loss falls from .432534 to .430476. Team refit .140726 to .140068, map .142112 to .141489. First injury only .208425 to .207491, gain [.000005, .001880], close to zero at the lower end. Blending beats the two-direct average by .000559 [.000100, .001021]. Compared with using the reduced forecast alone, gain .000195 [−.000245, .000631] remains uncertain.
+
+**Which inputs helped?** Add opposite-side directed alignment at two angular scales across −32, −16 and −1 ticks, gated by estimated smoke-adjusted lines and flash state. Drop raw motion summaries, shot/step channels, explicit angles to the incident and raw bearing/elevation while retaining distance, aim, sightline history, damage and actor flags. Two-second margin Brier falls from .583780 to .565786 (+.017994 [.015367, .020697], 56/61 series). Fresh seeds give .566389. Restricting alignment and sight to the duel gives .587592, rotating those edges among living teammates .604686, removing rays and gated traces .578615. Restoring motion gives .575388 and restoring shot/step proxies .568670. Current-only extra traces and rays .566855 are close. These tests concern this encoding, not whether movement or sound matters to players.
+
+All-player alignment and sight versus duel-only adds .000248 [.000012, .000487] to blended round performance. Rotating those edges costs .000509 [.000216, .000809]. Removing rays and gated traces while retaining raw aim gives .141875, statistically tied with the full blend. The stronger tactical results do not establish a separate round benefit from modeled visibility.
+
+**Pricing and teammates.** Identifying which duelist died at fixed team loss counts fails to improve win Brier (.143009 counts, .143137 role, .142996 rotated). Allowing nonlinear manpower effects in both arms with the movement-ablated forecast yields .142041 blended. For which ally damages the shooter within two seconds, direct per-ally logistic Brier .046653 beats the earlier graph .059009, which also lacks reported damage. Matched direct controls give .049119 without sight, .048993 with stale geometry, .055645 with rotated shooter, .046672 without source gunfire/steps and .046628 without motion. Conditional on someone helping and at least two candidates, first-ranked teammate misses fall from 25.8% to 15.8%. This last comparison uses future outcomes to select rows.
+
+**Warning time.** On 1,784 rounds with nonfatal reports, classify 13 outcomes jointly. One is neither duelist dying. For the other three death patterns, split the first death by +8, +16, +32 and +128 ticks. Predicting victim death strictly after +16 through +128 while the shooter survives scores .182229 versus .185724 for direct binary training on the same inputs, gain .003495 [.002596, .004390], 54/61 series. First eligible injury .189749 to .183704. Team and map gains .003181 and .003301. After observing both alive at +16, renormalizing the surviving branches scores .214301 versus .223191 for the stale duel forecast. The latter comparison changes both model and conditioning. No future poses enter training inputs.
+
+Reproduction uses onset rays and the prior onset and branch banks. Run rolenet, roleclock, roleslim and roleref sequentially, then rolescore, roletime, rolecompact, rolecheck, rolelever, rolevalue, rolecounter, rolealert and rolereplay (all with crocoite prefix and 16.py suffix). GPU banks and aggregate CSVs reproduced byte for byte.

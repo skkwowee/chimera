@@ -4195,3 +4195,18 @@ Spectator replay only. On a nonfatal report, the first ≥70% call that the vict
 Among initially steady, quiet teammates still active at +32 ticks, compare turning toward the shooter before firing against holding without turning or shooting. Matching range within 300 units, yaw gap within 30° and recent travel within 24 units leaves 216 rounds. Subsequent firearm damage to the shooter at +33…128 ticks occurs 5.79% versus .81% (+4.98 points [2.02, 7.81]). Death is 3.01% in each group with substantial uncertainty. Survivor selection and unmeasured cues prevent causal advice.
 
 A 35% turn alert gets 132/327 right and only 15 of those 132 subsequently hit the shooter. On Mirage Spirit–Vitality R5 tick 32489 T3 turns at +8 and fires at +69, hitting CT1. On Inferno FURIA–Vitality R19 tick 162869 CT3 turns at +16 without firing. Demo geometry cannot establish perception. For player review ask “When your teammate took damage, what could you actually see or hear, and which angle would you leave uncovered by turning?”
+
+### Crocoite role — a useful replay pause can still be a late warning
+
+**Spectator timing.** Among the 308 correct ≥70% victim-only calls, just 107 lead death by at least 250 ms. Median lead is 188 ms. The shooter gets the kill on 253. If delivery takes 250 ms and already resolved calls are dropped without replacement, only 106/167 remaining calls succeed (74.4% forecast, 63.5% observed). At 500 ms it is 39/83. These are simulated delays.
+
+The new timing model explicitly targets the victim dying after 250 ms and by two seconds with the shooter surviving. The first ≥45% call occurs in 255/1,784 eligible rounds, 147 hits and 108 misses, 48.7% forecast against 57.6% observed, median successful lead 406 ms. Direct binary prediction at the same cut gets 162/305. At ≥35% the timing model reaches 1,177 rounds but gets just 505 right. On MongolZ–Vitality Mirage R7 tick 57917, CT4 hits T1 and T1 dies 36 ticks later (.590). In R9 tick 71907 CT2 hits T5, who dies after only 11 ticks (.628). That counts as a timing miss. Treat these as review candidates.
+
+**Teammate support.** First ≥50% call for a particular teammate damaging the shooter within two seconds succeeds 441/718 times (277 false, 64.9% forecast, 61.4% observed). Among teammates without a shot in the previous 32 ticks, 291/519 succeed versus 63.2% forecast. A new reaction cannot be inferred from subsequent damage alone.
+
+**Round commentary.** At the first report where the blend differs from direct by at least four points, 620/1,798 rounds qualify. The side receiving the increase wins 307 (49.5%, direct 43.0%, blend 48.4%). The predicted favorite changes in just 79. Brier improves .00427 [.00051, .00819], team .00451 and map .00394 on separately selected cases. At six points there is no clear improvement. Both forecasts use the same injury. Their difference cannot be attributed to the play.
+
+- Spirit–MOUZ Mirage R28 tick 257352. CT4 hits T2. The two-second model flags T2 and CT1 at 75% and 68% death risk. Both die, as does T3. The blend gives T 50.9% versus 34.5% direct and T wins.
+- NAVI–G2 Ancient R3 tick 17358. CT4 hits T5. T2 and T5 are both forecast at high risk but nobody dies in the window. The blend lowers T to 38.1% from 50.1% and T wins.
+
+Keep enemy risks in spectator analysis. For the player’s own review, pause at the first cue available from their perspective. Ask “Which teammate could you cover without leaving your current angle, and what information did you have before turning?” Estimated geometry and recorded sounds cannot establish awareness.
