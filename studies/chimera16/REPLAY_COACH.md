@@ -4560,3 +4560,9 @@ At the first 35% exact attacker–victim call per round, the board-context model
 For more time to pause, the two-seed local model subtracts probability of the first kill by tick 32 from each next-kill probability using its kill timing head. At 25%, strict development hit 221/777 (31.8% expected, 28.4% observed), median lead 71 ticks. Of 556 misses, 158 had an earlier qualifying gun death. Teams hit 216/770 and maps 231/764.
 
 Spectator examples on Vitality–MOUZ Nuke. In round 3 at tick 16950 the model assigned 34.0% to slot 9 eliminating slot 3 after the half-second cutoff. It happened 99 ticks later. Round 4 tick 20711 scored 43.7% for 9 against 0 but no qualifying kill followed. Ask the player which teammate could cover their next peek from confirmed positions. Keep opponent identities, hidden angles and the forecast off the player view.
+
+### Riposte · pause before the next duel
+
+Spectator only. Half a second after a feed kill with rosters unchanged, the first 50% exact duel call hit 307/480 in 1,779 eligible rounds. Expected 62.7%, observed 64.0%, 173 false alarms. Median lead was only 18 ticks. Only 82 hits gave more than half a second.
+
+For a longer pause, require the next duel more than 32 ticks after the update. At 25%, 143/489 hit, 346 missed including 111 earlier events. Mean forecast 31.1% vs 29.2% observed, median hit lead 64 ticks. Teams hit 139/469 and maps 129/432. On Vitality–MOUZ Nuke round 3 tick 16982, slots 9 against 3 scored 30.1% and the duel followed 67 ticks later. Round 4 tick 20743, slots 9 against 0 scored 26.6% but no qualifying kill followed. Ask what line the player personally cleared after the feed. Hide inferred rival positions, identities and unseen turns.
