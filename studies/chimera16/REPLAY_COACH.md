@@ -5068,3 +5068,24 @@ Among the 384 hits, 274 ended in a direct kill within two seconds and 258 had th
 **Give the reviewer more time.** Train explicitly for the opponent dealing the pair's first damage 0.25–1 s later. The factor model's first score ≥.30 in each round produced 211 hits and 308 misses across 519 strict rounds (29.2% coverage, mean forecast 37.8%, observed 40.7%, series interval 36.8–44.3%). Of the misses, 72 were too early. Median lead on hits was 0.484 s to damage and 0.727 s to a direct kill among the 142 that ended that way. The retrospective top 100 reached 54 hits, including 43 direct kills. These selections use different rules.
 
 For a paired replay exercise, use the early/late softmax at .20 after excluding recent damage to the focal player. At 3448 / 45 the opponent hits at +28, the focal player returns damage at +47 and dies at +57. The shooter is traded at +125. At 3454 / 8 the opponent hits at +31 and kills at +48, then scores again at +125. Compare who could help before the first hit. Clip 3629 / 8 counts as a miss here because +6 leaves almost no lead.
+
+### Euclase Quartz contact · Separate help from retaliation
+
+Use confirmed incoming damage to start **spectator review**. Retrieve the latest qualifying forecast made 16–64 ticks earlier for that directed link. Deduplicate repeated contacts by round, tick and pair. Exclude cases where another teammate already damaged the shooter since the snapshot, including the contact tick. Select the first contact above threshold per round. The forecast is frozen, but selection uses the observed contact. It cannot serve as an advance warning.
+
+| Strict support threshold | Rounds flagged | Hits | False alarms | Mean score | Observed | Median time to support on hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| No cutoff | 1,105 | 141 | 964 | 11.5% | 12.8% | 547 ms |
+| .15 | 358 | 91 | 267 | 23.4% | 25.4% | 438 ms |
+| .25 | 121 | 35 | 86 | 34.8% | 28.9% | 297 ms |
+| .40 | 30 | 20 | 10 | 49.8% | 66.7% | 344 ms |
+
+The .40 queue covers only 1.7% of all rounds. Its precision interval is 48–84% by series, with 20/27 in team refits and 16/26 in map refits. The readiness-only model also found 20/30 on strict. Of those 20 full-model hits, seven came before a focal gun death or while the focal player survived, 13 afterward. Only six met the trade definition. At .25, forecasts were a median 516 ms old when contact happened. Avoid inferring a decision from a fast follow-up.
+
+**Replay examples at .25** (landmark / link, all delays from initial damage)
+
+- 3739 / 39. A teammate hits the shooter four ticks later. The focal player survives the one-second gun window. Look for an angle already held before contact.
+- 2737 / 23. Teammate damage at +8 ticks, focal death at +19 and shooter death at +59. Support and a later trade can occur in the same sequence.
+- 3623 / 11. Focal death at +33 with no teammate damage inside the window. A false alert is a reason to check the sightline, never evidence of a missed obligation.
+
+**Player review** — “Before you committed, who had a shot at the same lane? Was that angle still available when you took damage?” Answer from the player's view and team communications. Keep inferred enemy identities and unseen positions out of advice.
