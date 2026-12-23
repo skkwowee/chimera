@@ -6373,3 +6373,29 @@ With a 15% cap on early risk and the first miss per round, reviewing 500 highest
 On 1,584 post-kill clocks, adding vertical separation, estimated CT lines, aim and site context around the last recorded carrier improves round Brier .145102 to .143900, gain .001202 [.000329, .002040]. First per round gains .001538. Team and map gains are .000843 and .000817 with team uncertainty crossing zero. Rotating the carrier costs .002144 but substituting a teammate with similar site access is inconclusive. Inventory can be five seconds old.
 
 Across 28,990 moving player readings, steering, pose and firing history improve 125 ms braking Brier .063667 to .052915. In the stronger helper-arrival ensemble the gain is inconclusive. Matching lateral exits on side, numbers and equipment retains just 13 exits and 25 holds. Requiring clear lines now and eight ticks earlier leaves one exit. Including deaths gives no dependable win advantage for projected exits.
+
+## Crocoite — Can a teammate land a hit in time?
+
+Development only. Across 74,295 missed shots we found 11,611 eligible player, rival and helper combinations in 900 rounds. Select a threatened player and a teammate with a line to the same rival using information through the miss. Allow the fight to end immediately. For both rival damage to the player and helper damage to the rival, predict the first firearm hit in ticks 1–16, 17–64 or never within the second. The nine-class Brier score sums squared errors across both clocks. Within a shared bin the order is unresolved. Damage alone does not establish a trade.
+
+| Development comparison | Brier before | Brier after |
+|---|---:|---:|
+| Add the specific helper | .744693 | .718464 |
+| First eligible reading per round | .760997 | .731701 |
+| Team refit | .740761 | .715873 |
+| Map refit | .743832 | .717262 |
+| Integrate predicted joint survival instead of direct timing | .721400 | .718464 |
+| Separate matched weapon readiness test | .718989 | .712360 |
+| Add movement history to weapon readiness | .712360 | .715816 |
+
+The helper gain was .026230 [.021004, .031331] across 61 series. Wrong teammate features scored .746968. Removing projected motion scored .723963 and masking recent shot, injury, kill and step cues together scored .720623. Extra threats to the helper had uncertain incremental value (.719189 to .718464). These pointwise intervals do not adjust for development searches.
+
+During fitting we condition on the two teammates' survival over two seconds. At inference we average over Pyromorphite's predicted roster outcomes, including opening kills, trades and subsequent deaths. This improved timing by .002936 [.000622, .005355]. Breaking survival dependence cost .000119 [.000020, .000222]. Factoring the two damage times independently scored .719273 with an uncertain difference. Weapon readiness gained .006629 [.003102, .010078] and helped in team and map refits. Averaging alternative pairs of survival forecasts reached .710968, an uncertain .001392 gain [−.000224, .002917].
+
+**Round outcome.** Fit round odds on casualty margins and observed timing in training. Integrate over predictions at scoring, approximating rival losses as independent of specific teammate losses given their count. Binary win Brier shifted from .125069 with counts to .125002 with linked timing, a gain of .000067 [−.000157, .000301]. Direct prediction scored .124978. Keep the direct baseline.
+
+### Three complementary tests
+
+- On 1,584 post-kill misses, accounting for exposed survivors' health and gear moved win Brier from .143900 to .143232, a gain of .000669 [.000059, .001352]. Team and map gains were .000434 and .000586 with the team interval crossing zero. Rotating health cost .000571 versus .000040 for gear. The exposure approximation freezes positions and checks geometry and smoke. Next test recent injury and aim weighted by recent shots.
+- On 19,964 readings with the original line blocked, predicting a helper's damage exchange with another rival within 250 ms improved from .020045 to .012623 [.004902, .010221 gain]. Other rivals' geometry alone reached .012628. Team and map refits agreed, first readings were inconclusive and there was no clear improvement in predicting braking or arrival. Ongoing fights count. Isolate fresh engagements next.
+- Across 1,182 overlapping trios, step reports improved return damage from .14337 to .14093 [.00080, .00412 gain]. Older steps were comparable and the broader win model worsened. Test longer motion histories before attributing this to hearing. Among 175 exits and 309 holds matched on initial angle, health, side, economy and live counts, double hits occurred in 0% versus 6.2%. The win difference was +4.3 points [−8.2, +14]. Only four covered cases matched. This comparison cannot determine whether moving caused a win.

@@ -4063,3 +4063,14 @@ The compact injury clock flags 920 of 1,794 rounds at the first 25% delayed fore
 The post-kill spectator model flags a win at 80% in 480 of 1,006 rounds with 435 correct and 45 false alarms, 91.5% expected versus 90.6% observed. Median time remaining is 15.3 seconds. FURIA–Falcons Mirage R1 tick 4949 is a correct 88.9% T call. FURIA–MOUZ Mirage R10 tick 83679 is an incorrect 87.6% T call.
 
 G2–MOUZ Vertigo R2 tick 13188. A helper who just took 45 damage slowed from 15.6 to 1.3 units per interval. Braking reduced the false arrival estimate from 10.1% to 0.3%. In player review, check the player's own damage and movement before assuming they could continue into support. Keep hidden rival locations and inferred awareness out of advice.
+
+## Crocoite — Who can actually help?
+
+**Spectator replay only.** On the first 75% helper-hit forecast per round, the weapons model flagged 256 of 900 eligible rounds. It averaged 79.7% and hit 214 times (83.6%), with 42 false alarms and 94 ms median lead on hits. At 50%, coverage rose to 773 rounds with 501 hits, 272 false alarms and 172 ms median lead. Use these as review bookmarks. The target is firearm damage within one second. A hit may arrive too late to save a teammate.
+
+- MOUZ–Vitality Nuke R10, tick 82486. T3 hit CT3 at +11 ticks and CT3 still hit T1 at +13. Both hits occupy the early bin. Replay order comes from the demo.
+- MOUZ–Vitality Dust2 R9, tick 74777. The forecast gave T2 an 80% chance to hit CT5. Neither modeled hit occurred within a second.
+- MOUZ–Vitality Mirage R1, tick 7979. Helper 4 was moving toward an angle on rival 8. Rival 7 had just fired and dealt 27 damage to helper 4 twelve ticks later. Across the separate competing-fight test, 47 of 77 first alerts at 50% were correct, with 30 false alarms and 94 ms median lead. In 39 true alerts with multiple candidates the ranking picked the right rival 37 times.
+- MongolZ–Falcons Mirage R18, tick 132762. Exposed T1 had 9 HP opposite full-health CT4. Accounting for exposed resources shifted the T forecast from .203 to .090. T lost. In Vitality–Falcons R11 at tick 87170, T won despite a .188 forecast.
+
+**Player review.** From your own recording, pause before committing to the swing. What could you see or hear? Did your teammate confirm they could cover the angle? Check when your weapon was ready and whether your lines overlapped. Demo events and estimated sightlines cannot establish what anyone noticed or what was communicated.
