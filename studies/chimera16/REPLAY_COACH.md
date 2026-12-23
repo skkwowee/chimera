@@ -4126,3 +4126,13 @@ For fresh breaks, the first 50% alternate-hit forecast flagged 42 of 726 rounds.
 A separate 20% delayed-hit forecast using proximity and aim flagged 134 rounds. It averaged 29.8%, with 46 correct (34.3%), median lead 844 ms. Of the 88 misses, 13 had an earlier hit. The high false alarm count makes this a replay filter. It would be distracting as a live warning.
 
 **Player review.** From your own recording, pause as the original angle disappears. Which exit routes had you or a teammate actually checked? Replay the next second with comms. Mark any audible steps, gunfire or call that could have changed your choice. If there was no cue, leave the second threat in observer analysis.
+
+### Crocoite aid — replay prompts after damage
+
+**Spectator review only.** At the first 50% alert for an ally hitting the shooter within two seconds, 39 of 59 alerts succeeded across 726 eligible rounds. There were 20 false alarms, .644 mean forecast versus .661 observed and 344 ms median lead on hits. On NAVI–Spirit Ancient R14 tick 113770, CT3 had hit T4. Allies fired four shots and hit CT3 once. The .882 follow-up forecast landed when T2 hit CT3 after 78 ticks. T4 still died after 95 ticks. On MongolZ–NAVI Ancient R14 tick 119496 the .897 forecast missed. Help arrived after 168 ticks, beyond the 128-tick window.
+
+For losing all enemy lines while surviving another half second in an active fight, 617 of 1,000 first alerts succeeded across 1,730 rounds (.621 forecast, .617 observed). Of 383 false alarms, 204 involved victim death. On Vitality–MOUZ Nuke R9 tick 70782 CT3 broke exposure (.659) and CT lost. In R4 tick 20692 CT3 died (.742 predicted cover) and CT won.
+
+**Player review.** Pause your own recording at first damage. Which exit could you see? What cue, if any, told you a teammate was ready? Replay the next half second to check whether you moved before or after that cue. A teammate landing a shot does not guarantee a safe re-peek.
+
+At the first 80% forecast for the injured side to win using armor and geometry, 947 of 1,037 alerts succeeded in 1,782 rounds (90 misses, .899 forecast vs .913 observed, median 22.36 seconds remaining on successes). Spectator context only. On MongolZ–Falcons Mirage R14 tick 102484 armor moved T win from .476 to .682 correctly. On G2–Vitality Anubis R2 tick 7900 it moved T from .380 to .239 and T won anyway. Both examples were selected for large changes outside the alert analysis.
