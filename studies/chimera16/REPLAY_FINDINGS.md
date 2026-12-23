@@ -6456,3 +6456,40 @@ Of 1,809 dual hits, 964 share a timing bin. The rival hit first 1,318 times, the
 One branch samples with the square root of each row's equal-round weight and predicts timing bins plus feasible order within each bin. The other combines the previous report-based timing forecast with order learned under uniform sampling. Average their probabilities equally. Strict gain over the prior .004187 [.002226, .006121], first tick .003400 [.001042, .005775]. Replacing square-root sampling with uniform sampling cost .002585 [.001244, .003981]. Against the same two timing forecasts with frequency conversion, learned order gained only .000494 [−.000110, .001057]. Most of the improvement came from the timing forecasts. The square-root branch alone scored .692816.
 
 **Transfer to round wins remains weak.** Explicitly swap friendly and hostile resource blocks when the trigger comes from the other side. Distinguish friendly and hostile shooter attributes. On equal-weight rounds, integrating predicted order independently of casualty margin moved win Brier from .143588 to .143681. The earlier signed design moved from .143116 to .143201. Adding injury recency alone to the reoriented baseline gained .000210 [−.000648, .001135]. The post-kill result does not clearly extend to this sample. Intervals condition on fitted predictions and omit search correction.
+
+## Crocoite path — Alignment, competing targets and recent hit volume
+
+Development only. Keep the equal-round and tied-first-tick comparisons from Crocoite order. The two samples answer different questions. On 900 preplant rounds estimate the order of firearm hits in a specific trio. On 988 post-kill rounds estimate the chance that the shooter's side wins. All intervals are pointwise over 61 series at fixed predictions, with no correction for exploration.
+
+### Physical alignment improves hit order
+
+An angular miss of one degree puts a ray about 5 units off at distance 300 and 26 units off at 1,500. Estimate the perpendicular distance of a forward aim ray to the other player's eye and two trunk points adjusted for crouch. Combine these distances with estimated sight, smoke and flash gates. For the rival and helper, include the strongest and total alignments toward and from alternative opponents among all ten slots. This approximates aim and competing threats. It cannot determine where anyone was looking on screen, actual bullet spread, hearing or intent.
+
+| Equal-round ten-class order Brier | Strict | Team refit | Map refit |
+|---|---:|---:|---:|
+| Previous order ensemble | .692717 | .691221 | .693023 |
+| Matched input size with additions zeroed | .692447 | .691263 | .691388 |
+| Alignment for the selected pairs | .688900 | .688021 | .688542 |
+| Alignment including competing targets | .686991 | .686682 | .687004 |
+
+The strict gain over the prior ensemble was .005726 [.002145, .009330] and .005024 [.000521, .009794] at the first tick. Adding competing targets gained .001908 [.000456, .003457]. Rotating the added shooter features among teammates cost .005361. Binary rival-first Brier improved by .002075 [.000637, .003563] over zeroed inputs. At ranges of at least 1,000 units the gain was .003307 [.000600, .006180]. Short-range and helper-first effects were less certain. Subgroup intervals do not test whether these ranges differ.
+
+Projecting current velocity by pose age plus eight ticks added only .000361 [−.000721, .001328] over static features. A second model added horizontal and vertical offsets around estimated weapon readiness. It scored .686435, comparable to .686236 for stationary targets and .686227 after rotating weapon delays among teammates. Retain the simpler geometry for interpretation. Both projections freeze current aim and screen estimates and ignore collisions.
+
+**Training controls.** All matched arms sampled with square-root round weights. The gun-report auxiliary task scored .692816 against .695862 without it, a .003046 gain [−.000447, .006706]. A 16-tick delay in report labels cost .004611 and wrong shooters cost .006800. Mixing gun-report and direct fits beat two direct seed groups by .002560 [.000780, .004406], uncertain in team and map refits. This does not establish that players heard or reacted to shots.
+
+### Half-second hit count improves post-kill forecasts
+
+Keep the clean pricing restriction on pose health in both fitting and evaluation. At a miss, count positive opposing firearm damage records received in ticks −32 through −1 by each living player. Subtract the opposing team's sum from the shooter's team sum. Keep this historical count fixed when integrating over possible future casualties. All other survivor features still change with those outcomes.
+
+| Post-kill win Brier | Strict | Team refit | Map refit |
+|---|---:|---:|---:|
+| Health and exposure baseline | .148113 | .147824 | .148007 |
+| Recompute counts for modeled survivors | .147019 | .146871 | .147001 |
+| Keep observed counts fixed | .146694 | .146575 | .146649 |
+
+Fixed history gained .001419 [.000256, .002525], .001249 [.000073, .002377] and .001358 [.000206, .002484] respectively over baseline. Its advantage over recomputation is uncertain. A 16-tick window cost .000783 and using ticks −64 through −33 cost .001767. Grouping successive hits from the same attacker within 12 ticks scored .147017. Adding reciprocal damage to counts scored .146688. Neither clearly beat the simple count. The sample contains 496 rounds with a hit on a survivor, 200 with repeated hits and only 28 with multiple attackers hitting the same survivor.
+
+Damage amount, attacker count and a subsequent shot did not show clear incremental value. Only 90 of 1,527 readings in 84 rounds had two available post-injury poses for a living non-shooter teammate. Adding that player's speed, yaw and change in distance above general teammate movement worsened .147635 to .148091. Sample a fixed interval after injury next and test whether a sightline closed.
+
+**Transfer check.** The preplant trio sample had .143588 binary win Brier from casualty margins and context. Adding hit counts gave .143702. Integrating the physical aim order predictions independently of casualty margin gave .143644. Neither helped reliably. Keep the post-kill finding scoped to those rounds.
