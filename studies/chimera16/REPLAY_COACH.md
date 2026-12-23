@@ -4302,3 +4302,13 @@ Two spectator examples use the nine-head forecast at the update.
 - Vitality–MOUZ Nuke R15 tick 136088. T4 gets 26%. At the next sample, T4 has the line on CT4 on the exact tick T2 dies. That misses the deadline. T4 does not damage CT4 in the window.
 
 For player review hide the overlays and pause before contact. Ask “When your teammate stepped out, how long would it take you to cover the same angle? What did you actually hear or see?” Replay their view before suggesting a spacing change. A late line alone cannot establish a mistake.
+
+## Crocoite | Watch the next half-second
+
+Spectator review only. Take the earliest threshold crossing per opening, then highest probability and lowest slot for ties. At 20% the counterfire model picks 91/898 openings. It expects 33.5% hits and gets 27/91 (29.7%), leaving 64 false alarms. Twenty hits precede the victim's death and seven come at or after it. Median successful lead is 15 ticks. Among players outside the original duel a 50% threshold for dealing any firearm damage in two seconds gets 159/278 with mean forecast 63.8% and median lead 18 ticks. Those are replay bookmarks, too noisy and late for live instructions.
+
+- Vitality–MOUZ Dust2 R18 tick 154556. T5 has an estimated line to CT2 and a 31% forecast of answering within half a second. T5 hits CT2 18 ticks later while T4 is still alive.
+- FURIA–Vitality Inferno R12 tick 98389. T1 has no estimated line at the update. T5 dies ten ticks later. T1 answers CT3 eight ticks after that. The model's 35% reply forecast covers both timings. A hit after death is not automatically a trade kill.
+- Vitality–MOUZ Nuke R15 tick 136088. T4 gets a 25% reply forecast and never hits CT4 in the window. T2 dies 16 ticks after the update.
+
+Player review should start with their own view and sound. Ask “When did you first have a reason to turn? What other angle were you holding then?” Hide remote events and opponent positions. Never infer audibility or blame a player for missing a cue based on these logs.
