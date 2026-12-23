@@ -8850,3 +8850,36 @@ The seven-way first-time forecast including quiet scores 0.486145 versus 0.50133
 **Round outcome.** The sequence adjustment barely moves winner Brier (0.114824 to 0.114822). A second test prices casualties by pre-read HP, gear and armor and integrates over 1,024 possible casualty subsets assuming independent player risks from the first two events. Adjusting Drift's winner by the change from its ridge count forecast gives 0.114487 versus 0.114867 [gain −0.000065, 0.000850]. Rotating those risks among living teammates gives 0.114490. There is little support for a resource-specific attribution claim. In direct winner fits pooled across 1.5, 3 and 5 second reads, nonlinear roster counts give 0.114311 versus 0.114773 [gain −0.000105, 0.001005]. Adding clock, inventory and proximity interactions together scores 0.116013. Keep the simple count control.
 
 After Ember run crocoiteeuclasefoam scripts ending in 16.py in order time, field, answer, roll, cond, score, joint, path, trial, value, alert, roster, winner, splice. Seven local arrays and seven aggregate tables reproduced byte for byte. Validation and independent confirmation remain closed.
+
+### Euclase Glint · Separate fight frequency from who wins
+
+**Chimera is learning when players are exposed. Predicting which team converts that exposure remains the bottleneck.** Adding separate predictions for at least one and at least two opposing gun kills improves forecasts of a three-second exchange and individual survival. The conditional first pair distribution stays identical by construction. The estimated round winner improvement remains smaller than its uncertainty.
+
+Use Foam's three-second read, 7,181 untied development decisions, 2,440 first gun kills and 573 second kills. Compare matched forecasts averaged within rounds with paired uncertainty over 61 series. Team and map refits reuse development data. Intervals are exploratory across many comparisons.
+
+**Time between kills.** Fit a piecewise exponential competing risk for every legal second pair using observed time at risk through the earlier of the second kill and the fixed deadline. Remove the first victim. There were 353 first kills leaving no legal next pair. Absorb early round endings without another kill as quiet through the deadline. Never use the realized round end for prediction. Integrate over Foam's predicted first pair and time bin, treating ticks within each bin as uniform. The six half-second gap intervals contain 168, 150, 132, 71, 42 and 10 events including partial exposures.
+
+The separate gap model with helper actions and timing interactions scores 0.151817 for the second pair or quiet, worse than Foam's shared model at 0.150400. Reassigning timing across possible first pairs within each read and first-victim side preserves both marginals and gives 0.151812. Replacing personalized timing with a fold-level distribution gives 0.152214 but helps the specific reply event from 0.025380 to 0.025253. The extra clock complexity has little support.
+
+**Estimate the amount of fighting separately.** Pool masked candidate features by taking the two largest victim scores and the sum across victims for each channel. Fit GPU logistic models for one or more and two or more kills. For any kill, the state model scores 0.197253. Recent player actions and directed damage improve it to 0.184834. Adding geometry gives 0.182316 and motion gives 0.181735. The full model including helper, smoke transition and flash proxies scores 0.182069. Removing action features from the full model costs 0.010843 [0.008944, 0.012659]. The demo cannot establish which cues a player saw or heard.
+
+For the two-event forecast also test a product of the first-event probability and the conditional second probability, plus logistic calibration of both direct and product logits using three inner series groups within each outer training set. Raw two-event Brier is 0.068489 direct, 0.068360 product and 0.068158 calibrated. None clearly beats Foam's 0.068717 alone.
+
+**Reconcile the paths.** Average each direct probability with Foam's corresponding estimate. Scale first-pair probabilities proportionally. Shift the conditional odds of continuing after each hypothetical first pair by a common factor until total second-event mass matches the feasible target. Keep the relative second-pair probabilities within that branch. The unchanged control reproduces Foam's probabilities. Check probability mass, legal survivors and cumulative victim risk.
+
+| Development Brier, lower is better | Foam | Equal blend | Gain interval |
+| --- | ---: | ---: | ---: |
+| Any gun kill | 0.193856 | 0.182794 | 0.008982 to 0.013184 |
+| First pair or quiet | 0.495309 | 0.482923 | 0.010091 to 0.014788 |
+| Second pair or quiet | 0.150400 | 0.148606 | 0.000614 to 0.003051 |
+| Eleven sequence outcomes | 0.474228 | 0.460380 | 0.010940 to 0.016838 |
+| Individual gun death | 0.055831 | 0.054861 | 0.000738 to 0.001217 |
+| Net gun casualty distribution | 0.432488 | 0.420356 | 0.009443 to 0.015033 |
+
+Team and map sequence gains are 0.015543 and 0.014905. Adjusting only the second probability worsens sequence Brier to 0.475235. Adding products of readiness for replies, repeat shooters and disjoint pairs gives 0.460371. Rotating player histories within the extra products gives 0.460267 and reversing the recent windows gives 0.460267. No evidence that the new products isolate coordination.
+
+**Check identity separately.** On reads with a first kill, normalize away quiet probability. Foam improves conditional pair Brier over Ember's action model from 0.884860 to 0.849620. Rotating action histories gives 0.914806. Yet shooter-side Brier is 0.223308 for actions and 0.223831 for Foam. Reconciliation leaves 0.849620 unchanged. Conditional second-pair Brier moves from 0.923018 to 0.923068. A specific reply against the first killer also stays flat prospectively (0.025468 to 0.025470).
+
+**Round outcome.** Assuming independent victims with the same marginals worsens net distribution Brier to 0.425147 despite identical expected net counts. Both path estimates truncate after two kills while the target counts all gun casualties. Pricing the net distribution with a training-only logistic outcome model and applying the change relative to Drift's ridge distribution gives winner Brier 0.114555 to 0.114509 [gain −0.000061, 0.000154]. Team and map gains of 0.000088 and 0.000099 also span zero. Next predict which side wins a specific encounter using asymmetric readiness and teammate exposure, fixing total engagement probability.
+
+After Foam run crocoiteeuclaseglint scripts ending in 16.py in order rate, roll, score, count, mass, cross, align, trial, alert, win, ablate, onset, identity. Six local arrays and seven aggregate tables reproduced byte for byte. Validation and independent confirmation remain closed.

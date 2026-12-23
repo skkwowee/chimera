@@ -5439,3 +5439,14 @@ Only 46 of the 130 two-kill hits leave more than half a second before the first 
 **Spectator examples.** In local round 118 at tick 64103 the setup forecast is 41.2%. The first kill comes 139 ticks later. In round 239 at tick 136328 the setup forecast is 41.4% but the first kill comes just 17 ticks later. A second follows at +62 ticks. The two-kill forecast was 26.1%. Compare round 35 at tick 21202 where that forecast reached 47.1% and only one gun kill followed.
 
 **Player review.** Watch the first player's POV and then the teammate's. Ask each player what cue they had and when they could safely act. Compare the time taken to reach the angle with the actual gap between shots or kills. Avoid naming unseen opponents or assuming a recorded footstep was audible. A short gap alone cannot establish that a trade was available.
+
+## Euclase Glint — find exchanges before grading a trade
+
+Select the earliest qualifying bookmark per round at the three-second read. Keep all 1,764 eligible development rounds available for selection.
+
+- **Two opposing gun kills within three seconds.** At a 20% cutoff the equal blend selects 389 rounds (22.1%), hits 136 and raises 253 false alarms. Observed frequency is 35.0% against 34.6% predicted. Median lead to the second kill is 1.56 seconds, but only 53 hits leave more than half a second before the first. Foam selected 364 rounds with 130 hits and 234 false alarms.
+- **First killer dies next.** A 10% cutoff selects 229 rounds (13.0%). One has ambiguous ordering. The other 228 yield 29 hits and 199 false alarms, 12.7% observed against 17.1% predicted. Median lead to a hit is 1.16 seconds and the median gap between kills is 0.91 seconds. Use this only as a spectator search filter. The false alarm rate makes it a poor basis for judging a missed trade.
+
+**Compare two spectator clips.** In local round 1849 at tick 109078 the model gives a 24.6% chance of a reply. Slot 5 kills slot 0 at +66 ticks and slot 3 kills slot 5 at +179. In round 349 at tick 4764 the reply score is 15.3%. Slots 2 and 0 kill different opponents at +1 and +12 ticks. The second clip has two quick kills without a reply.
+
+**Player review.** Start before the first shot. In each teammate's POV, identify the earliest visible cue or confirmed call and measure time to the next available angle. Ask “Could you cover the same angle before your teammate committed? What cue would have changed your timing?” Keep spectator-only locations out of the advice. The gap between kills cannot by itself establish that a player could safely respond.
