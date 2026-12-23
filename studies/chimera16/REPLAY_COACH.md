@@ -4775,3 +4775,13 @@ Use the first half-second death estimate above or equal to 30% for any live play
 **Spectator.** At 30%, 312 of 361 players lost HP or dealt gun damage. Of 173 false death alerts, 51 players actually got a gun kill in that window and 13 of those died to enemy gunfire within two seconds of their kill. In one replay the flagged player had 72% predicted risk, got the kill, and died 49 ticks after the alert, outside the 32-tick horizon. In another, the player had 62% risk, got the kill and survived the reply window. Review the attempted trade before calling an exposed player doomed.
 
 **Player review.** Rewind before the contact and ask “When you fired, which teammate could follow your peek? What cover could you reach if they couldn't?” Use only the player's own view and known teammate information. Never surface these spectator probabilities or infer that a player heard a step. The lead is far too short for live instruction.
+
+### Spodumene · a replay bookmark with very little warning
+
+**Spectator review.** Pick the highest actor forecast at the first half-second clock reaching 75% contact probability. Averaging the two trees and two softmax models flagged 484 of 1,548 openings (31%). Mean forecast 86.8%, observed 86.4%, 66 false alarms. Of 418 hits, 85 got a gun kill without a quick return, 40 got a kill and were traded, 165 died without a kill and 128 exchanged damage without dying or getting a kill. Median lead was only 94 ms. Only 65 hits had at least 250 ms of lead. Two of 54,466 actor labels differed from the event-time check, neither affecting hit timing at this cut.
+
+One actor with 67% forecast probability of dying without a kill instead got a kill and was traded. Another with 47% had no qualifying event for 58 ticks. Use this to locate contested moments, then rewind to the setup.
+
+**Earlier warning.** Forecasting first contact specifically in the second half of the next second gave 97 hits from 602 flags at a 15% cut. The 505 timing misses include 158 early contacts. Mean forecast 21.7%, observed 16.1%, median lead on hits 719 ms. That error rate rules out live prompts.
+
+**Player review.** Replay from the player's camera and pause before the swing. Ask “If you get the first kill, can you break line of sight before the reply? Which teammate can cover your exit?” Keep unseen opponent bearings and all spectator risk estimates out of advice.
