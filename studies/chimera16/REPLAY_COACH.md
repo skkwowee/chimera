@@ -4835,3 +4835,11 @@ Only 23 of 946 kill reads ending alive outside estimated enemy views began with 
 One actor killed 48 ticks after the read and died at tick 95. The forecast named the responder. In another sequence the kill came at tick 60 and the death at 87, but the top responder was wrong. A 44.7% prediction got the kill four ticks later and no qualifying return death. Use the recorded sequence to narrate the outcome.
 
 **Player review.** “Rewind to your first shot. What did you know about a second fight? Could you reach cover or wait for a teammate before re-peeking?” Show the player's own view and confirmed communications only. Demo sound events and camera estimates cannot establish perception or the effect of a different decision.
+
+### Euclase balance — a forecast of damage can miss a clean kill
+
+**Spectator replay only.** Use the first player per round with at least 30 HP of expected loss over one second from the .25 model. Select the largest expectation at the first qualifying clock. On strict development reads this covers 500 of 1,548 rounds (32.3%). Mean forecast 46.0 HP, observed 51.0. The 30 HP threshold was reached on 294 alerts, leaving 206 false alarms including 149 with no loss. Median first recorded crossing was 375 ms and 84 hits crossed after 500 ms. Sampling every 125 ms rounds lead up. The reconciled forecast fired 511 times with 298 hits and 213 false alarms. A more accurate overall forecast need not make a better alert.
+
+One player projected to lose 36 HP lost 11 by 250 ms, scored a kill during the window and was dead by 875 ms after losing 43 HP total. Another projected to lose 55 HP killed an opponent and took zero damage. Never narrate the forecast as inevitable.
+
+**Player review.** “At the first damage cue, what cover could you reach? Did your teammate have time to follow your peek?” Only use player-visible events and corroborated calls. Enemy rankings, camera projections and global demo cues stay in spectator analysis.
