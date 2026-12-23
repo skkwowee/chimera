@@ -5015,3 +5015,14 @@ A chronological alternative takes the first score ≥25% per round after excludi
 * Row 3544 was a false alarm despite a kill at +35. None of the four samples showed the specified exposure.
 
 Start the player review before the landmark, from the player's POV. Ask “Which line were you holding when you turned? What could your teammate still cover from their position?” Check visible geometry and team calls before suggesting changes. An unseen opponent, an assumed sound or the final kill alone cannot justify blaming the turn.
+
+## Euclase Spinel — separate a delayed opening from an immediate one
+
+For spectator review only, take the first top-pair score ≥15% per round after calibrating on the strongest pair per training landmark. Strict development flagged 139/1,780 rounds (7.8%). Mean forecast was 23.9% and 36/139 hit (25.9%). There were 103 false alarms for the delayed target, including 34 where the angle opened at the first sample, too early to qualify. Median lead was 0.25 s to the opening. On the 23 hits followed by a matching gun kill, median lead to death was 0.98 s. The uncalibrated threshold caught 28 hits in 95 flags. Calibration expanded coverage at a cost in precision.
+
+* Row 3744 scored 25.9%. Exposure appeared at +16 ticks, persisted through +32 and the kill came at +63.
+* Row 3660 scored 18.7%. Exposure appeared at +24 and +32 without that kill inside two seconds.
+* Row 3695 scored 20.0%. The angle was already open at +8 and the kill came at +16. A timing miss.
+* Row 3721 scored 17.7%. Neither the predicted exposure nor the corresponding kill appeared.
+
+Rewind before the landmark and review from the player's perspective. Ask “What were you aiming at before you turned? Which angle did your teammate agree to hold?” Use POV evidence and available comms. A quarter-second lead makes this a review aid. Never turn an unseen opponent or an inferred sound into a player callout.
