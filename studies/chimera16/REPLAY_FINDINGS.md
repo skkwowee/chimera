@@ -8910,3 +8910,27 @@ Recompute every legal reply after removing the hypothetical victim. If killing a
 The matchup-only first-pair gain is 0.003941 [0.002852, 0.005121], with team and map gains 0.003873 and 0.003554. Individual survival improves by 0.000418 [0.000287, 0.000553]. Second-pair loss rises and the winner interval crosses zero. Next update the geometry of the hypothetical reply itself and test whether that repairs the second-pair regression. Keep the direction model diagnostic.
 
 After Glint run crocoiteeuclasehinge scripts ending in 16.py in order duel, field, kit, pulse, time, score, roll, trial, win, diag, match, fuse, compare, alert, range. Eight local arrays and seven aggregate tables reproduced byte for byte. Validation and independent confirmation remain closed.
+
+### Euclase Inlet · Reassign the second encounter
+
+**The second-pair regression is largely repaired. Round winner prediction barely moves.** Keep Hinge's first encounter and total probability of a second kill. For each hypothetical first kill, remove the victim and condition on a second kill occurring. Fit a softmax over the remaining unordered opponents with slopes shared across the first and second events, a smaller second-event adjustment and an indicator for involvement of the surviving first shooter. Retain the original probability of each direction within the proposed second pair. Integrate over all first pairs without supplying a realized future kill at inference.
+
+Use 7,181 untied development reads, 2,440 first kills and 573 second kills inside three seconds. Average within rounds and compare over 61 series. Intervals are exploratory. Team and map refits reuse development data.
+
+| Development Brier | Glint | Hinge | Inlet |
+| --- | ---: | ---: | ---: |
+| Second directed pair or quiet | 0.148606 | 0.148819 | 0.148511 |
+| First shooter dies next | 0.025470 | 0.025424 | 0.025265 |
+| Eleven sequence outcomes | 0.460380 | 0.460130 | 0.459809 |
+| Individual gun death | 0.054861 | 0.054443 | 0.054365 |
+| Sequence-adjusted round winner | 0.114799 | 0.114777 | 0.114774 |
+
+Second-pair gain over Hinge is 0.000308 [0.000090, 0.000530], with team and map gains of 0.000286 and 0.000198. The comparison to Glint spans zero. A diagnostic swap of just the second matchup distribution gives 0.148509, while swapping only direction gives 0.148821. Marginal swaps are diagnostic because they need not describe legal paths. On reads with a snapshot at most half a second old the new score is 0.187042 versus Glint's 0.186950. This slice remains unresolved.
+
+**What matters for replies?** Replacing headings with a teammate's costs 0.000117 [0.000037, 0.000233] on the first shooter dying next. Using the previous heading gives 0.025244 versus current 0.025265, so precise turn timing is unproven. A separate helper model includes distances to the first victim, heading, static sight, smoke, estimated flash remaining and movement after nearby demo cues. It scores 0.148774 on second pairs. Rotating extra helper features costs 0.000130 [0.000027, 0.000246]. Reversing the action windows costs only 0.000001. These associations cannot establish hearing or a conscious response.
+
+Allowing the likelihood of continuation to depend on teammate activity while preserving global second-event mass gives 0.148523. A separate second-direction model gives 0.148467, with an interval crossing zero versus Inlet. Net-distribution winner Brier shifts from 0.114490 to 0.114483 [gain −0.000012, 0.000027].
+
+**Hindsight diagnostic only.** Hold the training-fold outcome prices fixed and reveal parts of the actual sequence. Floor probabilities at 1e−12 for conditioning because reconciliation can leave a realized branch with zero mass. The standalone winner score is 0.114671 prospectively. Revealing only the number of kills capped at two gives 0.114639. Revealing whether a first kill occurred and which side lost that player gives 0.108051. Revealing both casualty sides gives 0.106762. Adding repeat and reply roles gives 0.106813. These are retrospective contrasts, not attainable forecast gains. Next prioritize predicting the first casualty side while keeping fight probability fixed.
+
+After Hinge run crocoiteeuclaseinlet scripts ending in 16.py in order choice, prior, roll, score, field, helper, route, contrast, continue, assign, compare, orient, swing, result, audit, alert, win, value. Ten local arrays and eight aggregate tables reproduced byte for byte. Validation and independent confirmation remain closed.

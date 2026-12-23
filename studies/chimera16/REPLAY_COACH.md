@@ -5460,3 +5460,14 @@ With both updated heads the filter selects 755 rounds (42.8%). One is ambiguous.
 **Spectator comparison.** In local round 309 at tick 169859 the matchup of slots 3 and 5 scores 56.2%. Slot 3 kills slot 5 after 50 ticks. In round 0 at tick 3078 slots 3 and 5 score 24.8%, but slot 3 kills slot 6 four ticks later. The second clip illustrates why a likely shooter can still be paired with the wrong opponent.
 
 **Player review.** Rewind before the first turn. Watch both POVs separately and ask “What was the first cue you could act on? Was your crosshair already covering the angle, and could you stop before firing?” Check visible movement and the player's own weapon state. Avoid inferring an unseen position or telling the player they heard a recorded step.
+
+## Euclase Inlet — distinguish a reply from a second kill by the same shooter
+
+Use separate spectator searches for the first killer dying next and the first killer shooting someone else next. Take the earliest read above 10% for each search in 1,764 eligible development rounds. No future order filter is used to select clips.
+
+- **Reply.** The pooled second-matchup model flags 231 rounds (13.1%). One order is ambiguous. Of the remaining 230, 31 hit and 199 are false alarms. The observed 13.5% trails the predicted 16.9%. Median hit lead to the second death is 1.17 seconds and the median gap is 0.92 seconds. Only six hits leave more than half a second before the first death. Hinge found 30 hits with 199 false alarms.
+- **Repeat shooter.** Only five of 59 alerts hit, with 54 false alarms. Observed frequency is 8.5% against 14.5% predicted. Median hit lead is 1.09 seconds. The sample is too small to rate player decisions.
+
+**Spectator review.** At local round 2218 tick 95095 the repeat score is 10.6%. Slot 5 kills slot 3 after 51 ticks, then slot 1 another 19 ticks later. In round 608 at tick 143547 a similar 11.5% alert precedes two kills by different players, slots 8 and 7.
+
+**Player review.** Start before first contact. From each teammate's POV ask “Could you see the same angle when the first shot came? What changed before your next move?” Use only the player's own cues and documented calls. A reply prediction alone cannot establish an available trade or a missed responsibility.
