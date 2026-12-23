@@ -4955,3 +4955,9 @@ For player review, replay only the player's own perspective and confirmed comms.
 ### Kyanite · check intervening kills
 
 At the first 40% shot-history alert with no current modeled rival line to the killer, 314 of 1,780 rounds qualified. Mean forecast 52.9%, observed 163 returns (51.9%), 151 false alarms, median lead 766 ms. Of those returns 142 were next and 21 followed another gun death. A 60% flag returned at tick 54. A 59% flag returned at 87 after another death at 63. Keep this spectator-only. Ask the player what cover and verified calls they had after firing.
+
+### Lapis · returning a kill can still leave a team ahead
+
+At a 30% threshold for the original shooter's side gaining a positive gun-kill differential over the next two seconds, the .35 signed-loss model flagged 856 of 1,780 rounds once (48.1%). Mean forecast 43.4%, observed 370 hits (43.2%). Among 486 false alarms, 305 finished level and 181 went the other way. Median lead to the first death on hits was 688 ms.
+
+In ten hits the original shooter also died. One 67% alert had deaths at ticks 4, 18 and 122. The original shooter died at 18 and their side still finished one ahead. A 65% alert ended level after deaths at 29 and 114. This is a spectator review cue. On the player's own recording ask “After the first kill, which teammate could cover your exit, and what did you communicate?” Keep predicted rival positions out of the advice.

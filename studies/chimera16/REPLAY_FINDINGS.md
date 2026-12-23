@@ -7955,3 +7955,23 @@ Aligned timing beat padding directionally in all twelve interval-by-refit compar
 **Why no winner gain?** Reflect signed margin errors around zero. The symmetric component improved by .000504 strict while the directional component worsened by .000207. Both patterns repeated across teams and maps. Taking shot-based magnitude probabilities and preserving baseline sign proportions improved strict margin Brier .372471 to .372025 but winner Brier rose .130582 to .130604. Preserving sign differences with clipping instead assigned zero probability to one realized strict outcome. Avoid that variant.
 
 Separating total victim hazard from shooter shares with two networks also failed to improve winner Brier. Substituting only the shot model's victim totals before roster integration improved strict joint responder Brier .180897 to .180341 with an interval touching zero. Adding burst cadence proxies yielded a negligible strict winner change of −.000007. Exploratory, round weighted with 61 series. Run Kyanite turn, shot, dual, mix, burst then test, first, bins, eval, price, fold, reply, watch and pace. Five banks and eight tables reproduced.
+
+### Euclase lapis · training for a favorable exchange
+
+Development only. The useful signal was a **signed team loss during training**, coupled with the existing live-roster process at prediction. For each living player, sum the four bins of incoming gun hazard from all live rivals. Approximate that player's death probability by one minus the exponential of the negative sum. Sum these probabilities within side and subtract T deaths from CT deaths. Add squared error against the realized two-second differential to the original link likelihood. This differentiable approximation ignores future shooter removal. The inference solver still removes dead shooters.
+
+At unit weight, strict margin Brier fell from .372427 to .371818 and winner Brier from .130581 to .130395 [paired difference −.000307, −.000063]. Team and map winner gains were .000169 and .000122. Penalizing the total number of deaths instead made all three winner scores worse. Reversing the sign was actively harmful. Individual death penalties helped less. At weight four winner forecasts improved further, but strict margin Brier worsened by .001186 and individual death scores deteriorated. Use weight one as the balanced candidate.
+
+**What failed.** A separate sign classifier pooled link hazards and scaled the log ratio by each possible absolute margin. It assigned the shot-based magnitude distribution across feasible signs. It lost to keeping the reference sign proportions. Diagnostics cover 2,845 nonzero cases where both signs are feasible and 480 equal-roster unit-margin cases (240 each way). Future magnitude is available only to training and conditional scoring. For projected support, measure how other teammates might focus on the same victim or cover the shooter, including prior 16-tick firing. Extra support barely moved the joint model, and stale or rotated shots were competitive. These projections cannot establish perception or intent.
+
+**Survivor prices.** An optional Helix export now gives probabilities for all 1,024 casualty subsets. Its player and margin marginals matched the saved predictions, and the original interface reproduced its outputs. Train conditional winner models on realized gun deaths inside training folds, then integrate over held-out forecast rosters. Giving players different loss values by current health, equipment and armor hurt strict Brier by .000126. Allowing total deaths alongside net deaths helped by .000201. A separate interaction for multi-kill margins explained little.
+
+For a combined test use the signed model's distribution over margins, splitting zero into quiet and balanced exchanges. Within those groups retain the Kyanite padded model's conditional casualty counts. This is a hybrid. The new model's exact joint distribution still needs testing.
+
+| Winner Brier | Padded reference | Unit weight with total deaths | Series interval for difference |
+| --- | ---: | ---: | ---: |
+| Strict | .130582 | .130195 | −.000574 to −.000206 |
+| Teams | .128664 | .128374 | −.000498 to −.000095 |
+| Maps | .129944 | .129559 | −.000597 to −.000185 |
+
+These modest gains are exploratory. Scores weight rounds equally and paired intervals resample 61 series. Repeated comparisons on the same development games limit confidence. Run Lapis net, team, law, scale and mask after Kyanite, then value, count, isolate and the corresponding evaluation scripts. The actor control matched Indigo and the .35 weight repeated across training scripts.

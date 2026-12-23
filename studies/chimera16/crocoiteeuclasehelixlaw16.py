@@ -13,7 +13,7 @@ from crocoiteeuclasehelixnet16 import FILE as NET
 FILE = ROOT / "crocoiteeuclasehelixlaw-local.npz"
 
 
-def compile_process():
+def compile_process(*, rosters=False):
     with tempfile.TemporaryDirectory(dir=Path.home()) as temp:
         lib = Path(temp) / "helix.so"
         source = Path(__file__).with_name("crocoiteeuclasehelixprocess16.cpp")
@@ -22,10 +22,11 @@ def compile_process():
             check=True,
             timeout=15,
         )
-        call = ctypes.CDLL(str(lib)).propagate
+        library = ctypes.CDLL(str(lib))
+        call = library.propagate_rosters if rosters else library.propagate
         real = np.ctypeslib.ndpointer(dtype=np.float64, flags="C_CONTIGUOUS")
         integer = np.ctypeslib.ndpointer(dtype=np.int32, flags="C_CONTIGUOUS")
-        call.argtypes = [ctypes.c_int, ctypes.c_int, real, real, integer, integer, real]
+        call.argtypes = [ctypes.c_int, ctypes.c_int, real, real, integer, integer, real] + ([real] if rosters else [])
         call.restype = ctypes.c_int
         return call
 

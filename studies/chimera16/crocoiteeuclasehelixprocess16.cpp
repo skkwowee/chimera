@@ -6,8 +6,8 @@
 struct State { double p, tag[5]; };
 struct Row { double rate[10], self; };
 static inline int bit(int i) { return __builtin_ctz(unsigned(i)); }
-extern "C" int propagate(int n, int bins, const double* rates, const double* later, const int* rosters,
-                         const int* killers, double* out) {
+extern "C" int propagate_rosters(int n, int bins, const double* rates, const double* later, const int* rosters,
+                         const int* killers, double* out, double* deaths) {
     State v[1024], sum[1024];
     Row trans[1024];
     int masks[1024];
@@ -101,6 +101,7 @@ extern "C" int propagate(int n, int bins, const double* rates, const double* lat
             double p=v[s].p;
             if(!p) continue;
             int a=__builtin_popcount(dead&31), b=__builtin_popcount(dead>>5);
+            if(deaths) deaths[1024*sample+dead]=p;
             out[15+b-a]+=p;
             out[31+std::min(2,a+b)]+=p;
             if(a && b) out[34]+=p;
@@ -113,4 +114,8 @@ extern "C" int propagate(int n, int bins, const double* rates, const double* lat
         out+=35+bins;
     }
     return 0;
+}
+extern "C" int propagate(int n, int bins, const double* rates, const double* later, const int* rosters,
+                         const int* killers, double* out) {
+    return propagate_rosters(n,bins,rates,later,rosters,killers,out,nullptr);
 }
