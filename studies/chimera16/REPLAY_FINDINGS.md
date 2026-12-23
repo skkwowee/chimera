@@ -7842,3 +7842,26 @@ Choose one responder among living opponents or no reply via ridge multinomial lo
 The strict advantage over killer reply alone was .001219 [.000672, .001798]. Against direct odds enriched with killer pressure and motion the gain was .001594 [.000860, .002350]. On the first eligible kill alone, .188769 vs .190462. Adding shot and step cues alongside damage yielded .130949 overall, too small a gap to credit hearing. The full player model improved signed margin MSE from .396236 with static geometry to .359539. These are predictive associations. Next test direct odds with matched pair features and model dependence between adjacent deaths.
 
 Run crocoiteeuclaseflank data, net, team, lag, price, ten and edge, then score, compare, timing, watch, win, margin and pair. All seven local banks and seven aggregate tables reproduced byte for byte. Exploratory intervals over 61 series, no correction for repeated selection. Reserves closed.
+
+### Euclase garnet · what changes when deaths depend on each other?
+
+At each of Flank's 8,718 preplant kill landmarks, use the current ten slots and two seconds of subsequent opposing gun deaths as labels. Include replies after a plant. A terminal round can end follow-up early. No gun death by the deadline does not guarantee survival. Scores average within round before comparing 1,780 rounds across 61 development series.
+
+**Where the dependence helps.** Enumerate all 1,024 binary death patterns, with inactive players effectively excluded. A shared neural model scores each possible shooter. Add pair terms for distance, geometry, mutual focus and shared threats, then normalize over patterns. The model can still put mass on physically impossible sequences because it does not enforce kill order. Compare against the same architecture with zero pair terms, the product of the fitted joint model's own marginals, and pair features rotated among living teammates while retaining individual inputs.
+
+| Two-second signed gun-loss margin, multiclass Brier | Strict | Teams | Maps |
+|---|---:|---:|---:|
+| Flank cue model | .393727 | .392819 | .393002 |
+| Joint model's marginals treated independently | .388046 | .387373 | .387715 |
+| Rotated pairs | .385292 | .384665 | .384673 |
+| Joint model | .383330 | .382569 | .382646 |
+
+The strict gain over the product was .004716 [.003512, .005901]. Against the zero-pair model (.389558), opposing-player interactions alone reached .383472, teammate interactions alone .389338 and side indicators alone .385278. Much of the gain comes from knowing that opponents' deaths are dependent. The rotated comparison supports additional information from who is fighting whom. This does not establish deliberate coordination.
+
+**Winner check.** Pricing the joint margin gave .130854 strict winner Brier versus .130949 for Flank and .130813 for the same marginals treated independently. Both differences span zero. Adding manpower, balance and nonlinear margin terms yielded .130745, also uncertain. A direct winner model with signed summaries of the same pair inputs reached .131828. Flank's advantage over that stronger direct baseline includes zero [−.002332, +.000552 for Flank minus direct]. With identical neural inputs, pooling and fixed odds adjustment, adding death supervision to winner training gave .131750 vs .132040, again uncertain in strict refits. The improvement in tactical distributions is clearer than the evidence for better round odds.
+
+**Responder survival.** Marginalize over no return or one of five possible responders. During training only, the observed branch shifts other players' shooter logits. At inference average over predicted branches. Out of 1,256 returns, 109 responders also died to opposing guns by the original deadline. The neural model reduced strict Brier for this two-event sequence from .011071 to .010072 [difference −.001195, −.000801]. Return without subsequent gun death improved from .078006 to .076884. Both gains held in team and map refits. Predicting any return barely changed (.080867 to .080879).
+
+**Step controls.** Score the 8,551 landmarks with sound coverage. Remove only the last 16 ticks of step emissions, keeping fire and damage. Summed individual death Brier rose from .293758 to .294615 [increase .000276, .001425]. Using the previous 16 ticks also yielded .294614. Rotating emitters among living teammates gave .294394 with a strict difference interval touching zero. Removing shots alone gave .293874. Step removal changed strict winner Brier by +.000019 [−.000095, +.000130]. Demo emissions may capture movement or commitment. These tests cannot identify what was heard.
+
+Run crocoiteeuclasegarnet data, board, net, chain, sound, field and parts after Flank, then score, mass, listen, joint, watch, reply and price. Seven local banks and seven aggregate tables reproduced byte for byte. All intervals exploratory after repeated selection. Next model elapsed time to the return and remaining risk time separately, and test order-aware interactions.

@@ -4915,3 +4915,13 @@ Start at the kill tick. Flag the first forecast of at least 50% return risk in a
 A 66% forecast named the eventual responder even though no surviving rival had estimated sight. The player had recently stepped and fired and was aimed about 6° off the killer. The reply arrived 54 ticks later. In another case with estimated sight, the leading candidate was within 2° and had just dealt and taken damage, yet the 60% forecast missed. Scrub through both sequences before assigning intent. The demo cannot confirm what a player heard or a team called.
 
 For player review, start with the player's own footage. Ask “When the kill appeared in the feed, were you already aiming at the angle? Could you shoot immediately, and who could cover you?” Keep opponent state and spectator probabilities out of player advice.
+
+### What happened to the responder?
+
+Use one two-second clock starting at the initial gun kill. A held return means a rival killed the killer without subsequently dying to an opposing gun before the deadline. Late returns have less time to be answered. A round ending also closes the window.
+
+For spectator replay, flag the first held-return forecast of at least 50% per round. The neural branch model flagged 321/1,780 rounds. It averaged 61.0% and hit 222 times (69.2%), naming the responder on 190 hits. Of 99 false alarms, 88 had no return and 11 had a return followed by the responder's gun death. Median lead to the return was 422 ms on hits, with 92 over half a second.
+
+A 54% forecast picked a responder who got the return 54 ticks later and avoided an opposing gun death through tick 128. Elsewhere an 18% forecast for both deaths captured a return at tick 20 and the responder going down at tick 95. That double-death filter at 5% had 43 hits in 569 flags, far too noisy for an automatic call.
+
+For player review, use their own POV and confirmed calls. Ask “After you got the trade, did you have time to leave the angle? Who could cover the next peek?” Never infer an audible footstep or reveal an unseen opponent from the spectator estimate.
