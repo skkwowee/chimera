@@ -4739,3 +4739,11 @@ The simple event model picked one next pair at +32. At .30 it flagged 310 of 1,5
 In spectator replay 235, the pair lacked estimated sight at +32. The 55% call preceded the kill by 938 ms but the attacker dealt damage just 31 ms after the read. Replay 36 had a 41% call and no qualifying kill. Avoid claiming the player anticipated a peek. For POV review ask “At the first damage frame, were you already committed to the fight? Where could you break contact?”
 
 Training explicitly for at least half a second before post-read damage improved the top 100 review slots from 3 to 16 correct strict, 5 to 17 on team refits and 2 to 15 on maps versus ranking the same network by any next kill. Strict mean probability was 19.5%, with 84 misses. At a quarter second the strict count rose from 11 to 28. These are exploratory fixed-budget replay results without reranking uncertainty. Keep them spectator-only.
+
+### Euclase · What qualifies as an early replay bookmark?
+
+Resampling 61 series 3,000 times and reranking fixed forecasts each time, Kyanite's strict top 100 gain was 13 picks (95% interval about 5 to 19) with half a second before post-read pair damage. The interval conditions on trained forecasts. Removing 1,222 directed rows with gun damage between the pair through +32 leaves 266 eligible next kills. Also excluding any sampled sight in either direction from −16 through +56 leaves 199.5 after half weight for simultaneous first kills. The sight proxy can miss brief contacts.
+
+On that stricter target, the top 100 attacker bookmarks covered 6.5% of openings. Strict forecasts averaged 18.4%, with 20 correct, 80 misses, three return kills and median lead 875 ms to the first sampled sight or damage on hits. Team and map refits got 16 and 15 correct. Ranking by any next kill got 10, 9 and 9. Naming the exact pair reduced strict hits to 12. Keep these as spectator search results.
+
+Opening 388 had first sampled sight at +136, damage at +138 and a kill at +144 followed by a trade. In 945 the predicted attacker got the next kill, but damage at +51 left only 297 ms of warning. Count it as a miss. For player review ask “When the opening kill came in, what made you turn, and who was covering the angle you left?” Never infer that a player heard a particular shot from the demo alone.
