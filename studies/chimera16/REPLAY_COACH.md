@@ -4281,3 +4281,13 @@ On 898 openings with a nearby supporter lacking an estimated open line, the sequ
 - Vitality–MOUZ Nuke R4 tick 20708. T1 hits CT3. The model gives CT5 a 38% chance of answering. CT3 dies three ticks later and CT5 never damages T1 in the window.
 
 For a player review, rewind before the damage and use only the player's view and available comms. Ask “When your teammate made contact, could you swing with them? What did you know about their angle before you committed?” Check whether the first realistic opportunity came after the teammate died.
+
+## Could a short peek open a shot?
+
+Spectator review at +16. The top ≥35% first-responder call fires in 121/898 openings. It picks a first responder 51 times with 70 false calls. Mean forecast 46.0%, observed 42.1%, median successful lead 0.69 seconds. Only 16 correct picks hit before the victim dies and before taking fresh gun damage themselves. At ≥45% the model gets 29/57 with 0.63 seconds median lead. Count a tied first hit as correct for clip review.
+
+- Vitality–Falcons Mirage R14 tick 135266. CT2 hits T5. The model gives T1 a 40% chance of being first to answer. T1 hits CT2 39 ticks later. T5 survives the forecast window.
+- Vitality–Falcons Mirage R18 tick 161286. CT4 hits T5. T5 dies four ticks after the update. T2 answers 47 ticks after the update and trades CT4 within the window.
+- Vitality–MOUZ Nuke R15 tick 136088. The model picks T4 at 36%. T2 dies 16 ticks later and T4 never damages the shooter in the window.
+
+For the player's review, pause before the hit and hide spectator overlays. Ask “Where could you stand to cover your teammate's first step? Would that expose you to another angle?” Then check the actual view. A hypothetical ray through a nearby gap cannot tell us the player knew where to aim.
