@@ -4552,3 +4552,11 @@ First 50% eight-second plant call per round hit 252/360 with 108 misses (75.7% e
 First 35% fatal release call per round hit 240/532 across 1,698 eligible rounds, 292 misses. Strict development expected 53.5%, observed 45.1%. Median lead 86 ticks, 197 hits at least half a second early. In Vitality–MOUZ Nuke round 1 tick 2947, slot 4 lost the C4 36 ticks later with quick recovery. Round 7 tick 48554, slot 3 lost it 51 ticks later without quick recovery. Round 10 tick 82378, slot 0 scored 55% but no qualifying loss occurred. Pause before the outcome and ask which teammate could safely retrieve the C4 from that position. Show only confirmed team information.
 
 For unresolved drops, first 50% individual pickup calls from the independent player model hit 160/286 across 986 rounds. Forecast 64%, observed 55.9%. Of 126 misses, 19 had another collector within five seconds. Median hit lead 99.5 ticks and 128 hits had at least 32 ticks. Simply choosing the nearest by estimated route hit 159 on those same calls. Use as a spectator clip filter only.
+
+### Pinch · replay a duel before revealing the trade
+
+At the first 35% exact attacker–victim call per round, the board-context model hit 503/980 across 1,780 eligible rounds. That leaves 477 misses. Expected 49.8%, observed 51.3%, median lead 27 ticks and 213 hits at least half a second ahead. A 12% rapid trade flag hit 50/336 (13.8% forecast, 14.9% observed). Requiring the exact first duel plus a quick return at 8% yielded just 14/109. Keep this spectator-only.
+
+For more time to pause, the two-seed local model subtracts probability of the first kill by tick 32 from each next-kill probability using its kill timing head. At 25%, strict development hit 221/777 (31.8% expected, 28.4% observed), median lead 71 ticks. Of 556 misses, 158 had an earlier qualifying gun death. Teams hit 216/770 and maps 231/764.
+
+Spectator examples on Vitality–MOUZ Nuke. In round 3 at tick 16950 the model assigned 34.0% to slot 9 eliminating slot 3 after the half-second cutoff. It happened 99 ticks later. Round 4 tick 20711 scored 43.7% for 9 against 0 but no qualifying kill followed. Ask the player which teammate could cover their next peek from confirmed positions. Keep opponent identities, hidden angles and the forecast off the player view.
