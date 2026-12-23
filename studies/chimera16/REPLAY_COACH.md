@@ -5276,3 +5276,12 @@ Offline spectator use. The replay variant uses survival-weighted training and a 
 - The first 65% player death flag covered 519 rounds, with a 78.0% mean forecast, 402 hits and 117 false alarms. Median hit lead 438 ms. At key 118 tick 63717 slot 1 died 17 ticks later. At key 580 tick 126185 slot 3 survived the window despite a 68% forecast.
 
 Use the paired examples to review spacing and timing from each player's own view. Ask “When your teammate made contact, could you follow without crossing their firing line?” Keep unseen enemy positions, inferred sounds and spectator predictions out of player advice.
+
+## Euclase Pearl continuation — replay the second angle at the kill tick
+
+In development key 626 the original landmark was tick 148810. Freeze again at 148830 when slot 4 scores the next kill. With 108 ticks left on the original clock, the model using earlier positions and the now-known pair gave a 15% trade chance. The updated full model gave 69%. Slot 4 died next, 75 ticks later. Compare key 0 tick 2983. Slot 5 had a refreshed 32% risk and scored another kill 26 ticks later. A warning can be wrong even when the exchange continues immediately.
+
+- First refreshed 30% flag per eligible round covered 214 of 1,380 rounds. Mean forecast 50.8%, observed 112 hits and 102 false alarms. Median hit lead from the new kill was 461 ms. Only 51 hits came more than half a second later.
+- At a fixed offline budget of 100 clips, taking the strongest flag per round before ranking, matched logistic models found 27 trades with earlier features and 52 with updated features. The updated full model found 64 with 36 misses, mean forecast 66.7% and median lead 375 ms. The earlier conditional model found 31, with longer median lead among its hits (609 ms).
+
+For spectator review, compare which supporting lines were open at each freeze. For player review use the player's own view and confirmed calls. Ask “After that kill, could you break contact before another angle opened?” Never reveal an unseen attacker or claim someone heard a demo cue.
