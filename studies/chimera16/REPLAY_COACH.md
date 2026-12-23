@@ -4873,3 +4873,11 @@ The balanced transfer forecast at 30% flagged 199 of 1,548 openings. Mean foreca
 Explicitly selecting late probabilities of at least 15% gave 69 alerts averaging 18.9%. Ten landed on time, 13 came early and 46 missed. One replay had a death at tick 28 followed by teammate damage at tick 51. Describe the follow-up hit. Calling it a trade requires a kill. Another forecast missed the window with damage at tick 84.
 
 Even on the previous 200 blended alerts, the transfer model favored late contact just nine times and only one arrived late. Use timing to find replay clips. Withhold countdowns and unseen threats from player advice. Review whether the second player had time to join before the first committed, using only recorded local cues and confirmed comms.
+
+### Euclase cue — replay danger before visual contact
+
+Spectator filter only. A living rival within 1,200 units produced a step message in the last half second and the player has no current estimated sight of any rival. Take the first clock with at least 20% one-second death risk, breaking ties by risk. Use the forecast without explicit cue inputs so the step selects the situation independently of that input channel.
+
+This flagged 333/1,548 openings. Mean forecast 36.6%, observed 157 deaths (47.1%) and 176 false alarms. Median sampled death time was 500 ms, an upper bound. 74 deaths came beyond half a second. In 55 false alarms the player killed someone and survived the second. A 24% case was dead by tick 56. A 27% case secured a kill and survived. Both are useful clips for studying how the angle was taken. Neither identifies what the player heard or which rival mattered.
+
+For the player's review, replay their own audio and view first. Ask “What was the first cue you could verify, and where was your teammate when you moved?” Keep the hidden rival and spectator risk out of player advice.

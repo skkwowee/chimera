@@ -4,6 +4,7 @@ Later views, shots and casualties are outcomes only."""
 
 import numpy as np
 from crocoitebondscore16 import OUT
+from crocoiteeuclasecuesight16 import aligned
 from crocoiteeuclaseonsetinput16 import ROOT, keys, sample
 from crocoiteeuclaseray16 import degrees
 from crocoitephenakiteroll16 import RAW, RAY
@@ -18,7 +19,7 @@ def main():
         s = a["s"]
         np.testing.assert_array_equal(s, c["s"])
         x = np.concatenate([z["x"][s, 4:8], a["x"]], 1)
-        line = np.concatenate([z["view"][s, 4:8], c["line"]], 1)
+        line = aligned(z, s, c)
         rnd, tick, src, dst, gun, kind, amt = f["events"].T
     np.testing.assert_array_equal(z["off"][4:], np.arange(5) * 8)
     match = z["r"][s].astype(np.int64)

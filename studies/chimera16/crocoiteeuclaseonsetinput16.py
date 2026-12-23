@@ -1,6 +1,7 @@
 """Exact quiet-gap firearm and footstep onsets. All features through clock."""
 
 import numpy as np
+from crocoiteeuclasecuesight16 import aligned
 from crocoiteeuclaseexitgrid16 import OUT
 from crocoiteeuclasefirenet16 import GRID, ROOT, sample
 from crocoiteeuclaseray16 import degrees, grid
@@ -30,7 +31,7 @@ def main():
         np.testing.assert_array_equal(a["q"], q[t])
         np.testing.assert_array_equal(a["j"], j[t])
         np.testing.assert_array_equal(c["s"], s)
-        lines = np.concatenate([z["view"][s, 4:8], c["line"]], 1)
+        lines = aligned(z, s, c)
         rays = lines[q[:, None], 4 * j[:, None] + np.arange(5)]
     clock = (
         (100 * z["r"][s[q], None].astype(np.int64) + np.arange(10)) * 10**7 + z["t"][s[q], None] + 32 * (1 + j[:, None])

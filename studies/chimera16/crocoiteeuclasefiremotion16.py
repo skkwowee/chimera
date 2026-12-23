@@ -1,6 +1,7 @@
 """Turn toward an earlier position following a demo cue."""
 
 import numpy as np
+from crocoiteeuclasecuesight16 import aligned
 from crocoiteeuclaseexitgrid16 import events
 from crocoiteeuclasefirenet16 import GRID, ROOT, sample
 from crocoiteeuclaseray16 import degrees, grid
@@ -21,7 +22,7 @@ def main():
         np.testing.assert_array_equal(c["s"], s)
         np.testing.assert_array_equal(j[t], a["j"])
         np.testing.assert_array_equal(q[t], a["q"])
-        lines = np.concatenate([z["view"][s, 4:8], c["line"]], 1)
+        lines = aligned(z, s, c)
         line = lines[q[:, None], 4 * j[:, None] + np.arange(5)]
         np.testing.assert_array_equal(a["x"][ix, h, 17], line[rows, -1, u[ix], v[ix, h]])
     np.testing.assert_array_equal(z["off"][4:], np.arange(5) * 8)
