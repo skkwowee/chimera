@@ -4390,3 +4390,15 @@ Spectator only. The half-second opening model flags 364 rounds at 30%. Mean fore
 The separate 20% triple alert gets 85 right and 162 wrong, including 10 different trades. Median lead to the first death among hits is just eight ticks. Use it to find clips.
 
 Ask the player “What made you move into this angle? Could you stop short, or could a teammate cover the next angle while you fired?” Avoid disclosing unseen opponents or describing a geometric probe as a safe path.
+
+### Crocoite Break — a half-second replay cue
+
+Spectator only. At the first 80% crossing in each round, the line was blocked with both players alive 173 times in 203 calls across 1,769 eligible rounds. Mean forecast 84.3%, observed 85.2%. Of 30 misses, 15 involved a casualty, 14 retained the line and one lost eligibility. Lead to assessment is 32 ticks. Only 44 calls met the exposed-player movement test. Avoid saying someone chose to retreat.
+
+Examples at the broader 60% threshold, Vitality–MOUZ Nuke, zero-based demo slots.
+
+- R4 tick 20514. The 79% estimate for slot 3 losing the line to slot 7 comes through at +16 and +32. Moving slot 7 alone suffices in the frozen geometry.
+- R16 tick 143875. The 63% call fails. The line to slot 0 closes at +16 but returns by +32. Slot 0 subsequently takes damage from slot 6 and dies in the window.
+- R14 tick 125376. The 70% call fails because slot 4 dies before the checkpoint.
+
+Player review prompt using only their own POV and comms — “When you moved after the shot, what angle could you still hold? What did you know about who could cover your next peek?”
