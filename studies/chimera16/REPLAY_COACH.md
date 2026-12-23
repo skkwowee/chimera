@@ -5154,3 +5154,13 @@ At the more permissive 40% cutoff, the strict model calls 601 rounds, gets 354 e
 - Round key 75, tick 43072. The model gives a 45.1% chance that T slot 4 is the next gun casualty. No further gun casualty occurs within two seconds. A threshold crossing alone is weak grounds to name a responder.
 
 Player review should stay in the recorded POV. Ask “When your teammate went down, what did you know about that angle? If you stepped out, who could cover your recovery?” Never pass the spectator slot predictions, unseen threats or inferred sound sources into player advice.
+
+### Euclase Sphene · Reassess immediately after the shot
+
+Spectator replay only. After observing the next kill, update the risk of a trade within what remains of the original two seconds. At the first refreshed trade forecast ≥40% per matched round, strict development flags 118 of 1,381 rounds (8.5%). Mean forecast 56.8%, actual 71 hits (60.2%), 47 false alarms. Team and map refits hit 78/132 and 78/130. Median lead on strict hits is 375 ms. At 60% only 42 rounds qualify and the median lead drops to 242 ms. Use this for replay selection. There is little time to react to a spoken alert.
+
+- Round key 554 at tick 102412. “T slot 4 gets the pick, but the trade is still on.” The refreshed forecast gives 64.5% trade risk. CT slot 7 answers 11 ticks later, about 172 ms.
+- Round key 0 at tick 2983. CT slot 5 gets the kill. A 45.2% trade alert fires, but the same CT takes a second T down 26 ticks later. A warning is a reason to review the exposure, not evidence of a mistake.
+- Round key 96 at tick 48573. “CT slot 7 could find a second.” The repeat forecast is 45.1% and the second kill comes 500 ms later. Across 33 strict repeat calls at 40%, 19 hit and 14 miss, with a mean prediction of 51.5%.
+
+For the shooter’s own review, pause on their POV and ask “Which angle did you clear, and how much cover could you reach before taking another fight?” For the teammate, ask “Could you cover the recovery from where you stood?” Keep opponent identities, inferred sound sources and unseen angles out of player advice. These forecasts cannot tell us whether repositioning would have won the round.
