@@ -4747,3 +4747,11 @@ Resampling 61 series 3,000 times and reranking fixed forecasts each time, Kyanit
 On that stricter target, the top 100 attacker bookmarks covered 6.5% of openings. Strict forecasts averaged 18.4%, with 20 correct, 80 misses, three return kills and median lead 875 ms to the first sampled sight or damage on hits. Team and map refits got 16 and 15 correct. Ranking by any next kill got 10, 9 and 9. Naming the exact pair reduced strict hits to 12. Keep these as spectator search results.
 
 Opening 388 had first sampled sight at +136, damage at +138 and a kill at +144 followed by a trade. In 945 the predicted attacker got the next kill, but damage at +51 left only 297 ms of warning. Count it as a miss. For player review ask “When the opening kill came in, what made you turn, and who was covering the angle you left?” Never infer that a player heard a particular shot from the demo alone.
+
+### Hambergite · Review the attempted trade
+
+For spectators, select one of the four surviving teammates half a second after the opening death. At .30 probability of killing the opener by the two-second mark, competition flagged 144 of 1,549 rounds (9.3%). It averaged 49.7% confidence and got 65 correct with 79 false alarms. Of those 65, 49 avoided a subsequent opposing gun kill within two seconds or by round end. Team and map refits got 58 of 139 and 59 of 138. Strict median lead to the return kill was 344 ms but only 156 ms to first post-read damage between the pair. Only eight hits gave half a second before that damage.
+
+In opening 30, the 45% pick dealt or received damage six ticks after the forecast. The trade landed at +60, and the responder was killed in return. In opening 12 a similar 43% pick exchanged damage at +59 without killing the opener by +160. A short trade chain can consume the apparent advantage.
+
+For a player's own review, pause when the teammate dies. Ask “What did you know about the fight, and which angle did you leave when you turned?” Use the player's footage and available calls to answer. Keep the exact shooter bearing, spectator probabilities and hidden positions out of player advice.

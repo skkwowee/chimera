@@ -35,7 +35,7 @@ def fit(x, y, tr, te, seed, independent=False):
     mu = tensor(mean[:, None])
     sd = tensor(np.sqrt(var.clip(0.0001))[:, None])
     prob = w @ y.mean(1)
-    base = 1 - prob if independent else 1 - prob.sum(1, keepdims=True) * 40
+    base = 1 - prob if independent else 1 - prob.sum(1, keepdims=True) * x.shape[1]
     bias = tensor(np.log(prob.clip(1e-6) / base.clip(0.01))[:, None])
     x = tensor(x)
     y = tensor(y)
@@ -71,7 +71,7 @@ def fit(x, y, tr, te, seed, independent=False):
             p = logits.sigmoid() if independent else F.pad(logits, (0, 1)).softmax(2)[:, :, :-1]
             preds.append(p.cpu().numpy())
         for h, a in zip(te, np.concatenate(preds, 1), strict=True):
-            out[h] = a[: h.sum()].reshape(-1, 40, out.shape[-1])
+            out[h] = a[: h.sum()].reshape(-1, out.shape[1], out.shape[-1])
         return out
 
 
