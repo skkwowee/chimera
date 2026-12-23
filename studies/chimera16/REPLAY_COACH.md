@@ -4345,3 +4345,14 @@ Spectator only. First 30% trade flag covers 102/1,707 rounds. Of 50 correct call
 - Vitality–MOUZ Nuke R20, tick 171585. CT2 turns 46 degrees. CT1 lines up within 4.3 degrees of the old point by +32 and is still aligned at +48. This is a geometric overlap. Check the replay before describing coordination.
 
 Player prompt, without spectator locations or probabilities. “Pause when your teammate goes down. What did you see or hear? Can you swing while your teammate’s information is fresh? Who covers your original angle if you move?”
+
+## Escrow · before the responder fires
+
+Spectator review only. The first 30% responder-kill alert covers 303/1,706 eligible rounds. Mean forecast 38.7%, observed 120/303 (39.6%), 183 misses. Median lead to a correct kill 26 ticks. Of those 120 kills, 38 are exact trades and 66 leave the original holder alive at the preplant deadline. Another opponent kills the responder within two seconds in 16 cases.
+
+- Vitality–MOUZ Nuke R20 tick 175664. CT3 has no estimated clear line to T4 at the alert. T4 kills CT1 26 ticks later. CT3 trades 19 ticks after that. CT loses the round.
+- Spirit–MOUZ Mirage R10 tick 82761. T2 has an estimated line to CT3 and kills CT3 21 ticks later. T3 survives the forecast window. Calling this a failed trade would miss the point.
+- FURIA–Vitality Overpass R21 tick 192615. CT1 kills T2 after 14 ticks. CT2 survives the initial window, but another opponent kills CT1 87 ticks after the kill.
+- Vitality–MOUZ Nuke R14 tick 125392. CT3 has a 34% forecast of killing T5. CT3 deals no damage to T5 in the window. CT still wins.
+
+For player review pause before the swing. Ask “What could you see or hear from here? Could you help your teammate while they were still fighting? Where could you get back into cover after firing?” Keep hidden locations, future outcomes and the spectator score out of the prompt.
