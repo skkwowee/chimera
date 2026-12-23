@@ -4228,3 +4228,11 @@ At the first ≥25% call for **a specific teammate** in each round, the model ca
 Spectator examples use impact ticks. On MOUZ–FaZe Overpass R19 tick 160625, CT3 hits T3, T3 dies at +19 and T4 trades at +23. The correct T4 call leaves only seven ticks after the update. On NAVI–Spirit Ancient R12 tick 81566 the model gives T2 a 56% chance, but CT4 survives. On FURIA–Falcons Mirage R16 tick 125435 it names T5 and T3 gets the trade instead.
 
 For player review, replay only the player’s perspective. Ask “Before contact, which teammate could you follow into the angle? When they fired, how long would it take you to get a shot?” Do not infer unseen positions or hearing from spectator estimates.
+
+### Crocoite tempo — pause before a second player dies
+
+Spectator analysis at +16. Among living players outside the reported duel, the first ≥50% death call per round gets 149/224 right with 75 misses across 1,718 eligible rounds. Mean forecast 63.5%, observed 66.5%. Median successful lead 250 ms. On NAVI–Spirit Ancient R19 tick 147289, CT1 hits T1 and the model flags CT2 at 88%. CT2 dies 54 ticks after the update. On MIBR–B8 Ancient R4 tick 22074, it flags T1 at 83% and T1 survives the window.
+
+Requiring more than half a second of lead changes the target to death at +49…128. Explicit timing improves Brier from .027567 to .026586 versus scaling ordinary death risk by the training fraction of late deaths. At ≥20% the first call hits only 51/243, with 56 early deaths and 136 survivors. Forecast 22.9%, observed 21.0%, median successful lead 1.016 s. On MOUZ–Vitality Mirage R3 tick 23091 T5 dies 57 ticks after the update. On Dust2 R9 tick 63674 CT5 dies exactly 32 ticks after it, too early by one tick. Use these to find review clips. The false call rate is too high for live warnings.
+
+Before the exchange resolves, review the player’s own POV. Ask “Which angle were you responsible for when your teammate made contact? What made you stay or turn?” The spectator model can rank risks but cannot establish who noticed whom.
