@@ -5026,3 +5026,25 @@ For spectator review only, take the first top-pair score ≥15% per round after 
 * Row 3721 scored 17.7%. Neither the predicted exposure nor the corresponding kill appeared.
 
 Rewind before the landmark and review from the player's perspective. Ask “What were you aiming at before you turned? Which angle did your teammate agree to hold?” Use POV evidence and available comms. A quarter-second lead makes this a review aid. Never turn an unseen opponent or an inferred sound into a player callout.
+
+### Euclase Topaz · A review queue for late angles
+
+For spectator review, rank eligible directed pairs after each preplant gun kill. With the strong four-bin model, take the first snapshot per round with top delayed score ≥0.15. The exploratory filter requires defender HP ≥50, no received damage event in the last 16 ticks and incoming aim error ≥5° before ranking. It uses hidden aim and must stay in the replay room. Treat 0.15 as a ranking threshold. The mean selected score was 0.214 for an observed 0.450.
+
+| Strict development | Alerts | Delayed | Early | No sampled onset | Same shooter kills within 2 s among delayed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| No filter | 101 | 34 | 22 | 45 | 22 |
+| Current filter | 60 | 27 | 11 | 22 | 16 |
+| Filter 16 ticks earlier | 70 | 32 | 10 | 28 | 20 |
+
+The current filter covers 3.4% of 1,780 rounds. Its 45% precision has a series bootstrap interval of 35–56%. Team and map refits hit 22/54 and 26/50. The wrong-defender control got 27/82 on strict. At a fixed retrospective budget of 100 rounds the current filter got 34 versus 31 unfiltered, with a paired interval of −4.5 to +10.5 percentage points. The older filter got 38. This could reflect persistent danger. There is little evidence the exact reaction tick matters here.
+
+Median lead was 0.25 s to first sampled exposure and 1.03 s to the kill among the 16 direct kills. Only 12 of those 16 were the unique next gun death and just four had a clearly ordered second death inside two seconds. None of those four was a trade and one was a streak. That sample cannot establish whether cover failed. Six of 22 no-onset alerts still ended in a direct kill.
+
+**Spectator examples** (zero-based landmark and flattened pair, strict current filter)
+
+- 3761 / 37. The angle opens at +24 ticks and persists at +32. The shooter gets the kill at +71. Freeze before the opening and inspect which teammate could cover the turn.
+- 3205 / 8. The angle opens at +16 and is gone by +32. No direct kill in the horizon. Avoid calling the angle fatal.
+- 3661 / 38 opens by +8, too early for the target. 3721 / 19 never opens at the four samples. Keep both in the false-alarm reel.
+
+**Player-facing review prompt** — “Which lane were you responsible for? If you switched, did a teammate confirm they had it?” Use only the player's view and available communications to answer. No live warning or claims about what anyone saw or heard.

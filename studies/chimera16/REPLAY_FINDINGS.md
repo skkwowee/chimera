@@ -8128,3 +8128,24 @@ Adding signed delayed exposure risk to a state-only logistic winner predictor re
 Recent aim change, projected pre-aim, competing visible targets and step, shot and damage history were tested on equal-width inputs. In 786 eligible links where the attacker was already aimed toward a facing-away defender without a current attacker ray, both flash fields were clear and the defender was focused on another visible opponent, 12 opened late. The corresponding no-focus count was 108/21,030. The contrast is descriptive. The focus features alone did not reliably improve forecasts. The sound and damage variant improved delayed Brier by 0.000050 over aim alone on strict, with weaker evidence on team and map splits. Its winner Brier worsened versus padding in all three. Demo events do not establish perception.
 
 Reproduce using crocoiteeuclasespinel scripts with the development caches. Run angle → net → fix → repair, then proxy → pairs and budget, plus reprice and action (also writes review). Nest → cal → checkcal (also writes watch) and value use nested scores. Cue → rich → rank, round and slice test competing targets. Nine local caches matched repeated hashes and eleven aggregate tables matched byte for byte. Validation and independent confirmation stayed closed.
+
+### Euclase Topaz · Who damages whom when the angle never opens?
+
+Development only. Reused Spinel's corrected four future samples at +8, +16, +24 and +32 ticks on 8,718 preplant landmarks from 1,780 rounds and 61 series. A new exposure requires a clear estimated attacker ray, no recorded attacker flash duration, aim error under 25°, a defender facing over 45° away and no other defender covering the attacker by the ray and aim proxy. Already exposed links are excluded. The target is first sampled onset after +8. Among 199,591 eligible directed links, 106 opened early and 302 opened late, spanning 251 late-positive rounds. There were 131 direct kills within two seconds of the landmark among those 302. A missing onset includes terminated opportunities. These are demo proxies.
+
+**Training result.** Teach the specialist to distinguish early from late. On links without either onset, further distinguish the first direction of positive gun damage or a gun kill within 32 ticks, assigning same-tick ties to the incoming direction. These outcomes enter training labels only. The baseline specialist has identical inputs and network capacity. Two seeds per refit. Lower round-weighted summed pair Brier is better.
+
+| Model | Strict | Teams | Maps |
+| --- | ---: | ---: | ---: |
+| Spinel delayed | .030861 | .030836 | .030784 |
+| Specialist binary | .030656 | .030640 | .030473 |
+| Early / late / neither | .030561 | .030434 | .030312 |
+| Split damage by random bit | .030568 | .030453 | .030320 |
+| Split damage by time | .030568 | .030447 | .030309 |
+| Split damage by direction | .030466 | .030384 | .030203 |
+
+The direction model improved strict Brier by .000395 over Spinel (series interval .000184 to .000619) and found 34 versus 26 delayed openings in 100 retrospectively ranked rounds. Its gain over early/late alone was .000095 (−.000073 to .000242). Direction beat the time and random splits on strict and maps with intervals above zero, while teams was inconclusive. The random split is one fixed fair coin per link. Changing the damage horizon to 16 or 64 ticks gave no consistent advantage. The promising part is distinguishing competing outcomes. The specific contribution of direction needs replication with more seeds and frequency-matched controls.
+
+**Transfer check.** In the joint survival, margin and ordered kill model, raising four-bin timing weight from 0.5 to 2 moved strict delayed Brier from .030928 to .030622. Against the Ruby peak mixture the strong timing mixture scored .130031 versus .130029 on winner Brier and .021339 versus .021337 on untied trade Brier. Winner scores also worsened slightly on team and map refits. The standalone direction specialist has no winner output. Keep the incumbent winner model. On width-matched early/late refits, adding HP, recent damage, close aim, sight and distance-weighted shot and step indicators together increased Brier by .000021/.000031/.000029 versus padding. The screening result in REPLAY_COACH is post hoc and does not establish perception or causal effects.
+
+Reproduce under crocoiteeuclasetopaz with prior development caches. Run net → pairs, budget and reprice using bank. Run cue → review, watch and follow. Run race → contest and rank, rich → value and slice, then duel → test. Five caches matched repeated hashes and eleven tables matched byte for byte. Intervals are exploratory, without model-selection adjustment. Validation and independent confirmation remain closed.
