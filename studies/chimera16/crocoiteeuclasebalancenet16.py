@@ -8,7 +8,22 @@ from crocoitephenakitescore16 import STATE
 FILE = ROOT / "crocoiteeuclasebalancenet-local.npz"
 
 
-def train(x, y, mask, hp, tr, te, mode, seed=7731, *, heads=None, edge_loss=None, attribution=False, augment=None):
+def train(
+    x,
+    y,
+    mask,
+    hp,
+    tr,
+    te,
+    mode,
+    seed=7731,
+    *,
+    heads=None,
+    edge_loss=None,
+    attribution=False,
+    augment=None,
+    outputs=None,
+):
     normalized = isinstance(mode, dict)
     if normalized:
         mode = mode["graph"]
@@ -17,6 +32,10 @@ def train(x, y, mask, hp, tr, te, mode, seed=7731, *, heads=None, edge_loss=None
     n = len(tr)
     d = x.shape[-1] + 1
     m = y.shape[-1]
+    if outputs is None:
+        outputs = min(3, m)
+    if not 1 <= outputs <= m or (attribution and outputs != 3):
+        raise ValueError("Use three outputs for attribution or select up to the target width")
 
     def gpu(v):
         return torch.as_tensor(v, device="cuda")
@@ -81,14 +100,14 @@ def train(x, y, mask, hp, tr, te, mode, seed=7731, *, heads=None, edge_loss=None
 
         def forecast(ix):
             logits, hazard = run(ix, avg, False)
-            prob = logits[:, :, :, :3].sigmoid()
+            prob = logits[:, :, :, :outputs].sigmoid()
             if not attribution:
                 return prob
             rate = hazard[..., :3]
             credit = rate / rate.sum(3, keepdim=True).clamp_min(1e-20)
             return torch.cat([prob, (credit * prob.unsqueeze(3)).flatten(3)], dim=3)
 
-        out = np.zeros((*y.shape[:2], 18 if attribution else 3), dtype=np.float32)
+        out = np.zeros((*y.shape[:2], 18 if attribution else outputs), dtype=np.float32)
         ids = np.stack([np.resize(np.flatnonzero(h), te.sum(1).max()) for h in te])
         pred = np.concatenate(
             [forecast(gpu(piece)).cpu().numpy() for piece in np.array_split(ids, 1 + ids.shape[1] // 32, axis=1)],

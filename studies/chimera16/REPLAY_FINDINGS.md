@@ -7784,3 +7784,25 @@ The gain was clearest when projected access connected at most two players per fi
 Adding speed, vertical movement, braking and approach direction gave .141390 strict team MSE. No clear advantage over the prior .140755, stale motion or rotating movement among teammates. A ridge regression within each training fold reconstructed recent step indicators using motion, crouch and current sight. Strict Brier was .100756 versus .182152 for the training mean. Feeding only the unexpected part of those step indicators raised strict team MSE by .000687 [.000210, .001172]. This measures demo messages, not perception.
 
 Run crocoiteeuclasestride net, label, credit and residual after Euclase cue, then score, edge, watch, scale, stop, compare and component. Four local banks and seven tables reproduced byte for byte. Development only. The interval comparisons are exploratory and the preplant sample requires enough future follow-up.
+
+### Euclase duelist — keep team advantage and individual forecasts consistent
+
+**Which pairing matters?** At equal weight one, predicting opposite directions of the same fight together gave strict one-second team HP differential MSE .139203 versus .141081 for separate errors and .141027 after cycling one endpoint among living teammates. The latter control retains individual squared weights. The paired advantage over separate errors was .001878 [.000910, .002952]. It persisted across all three seeds, team and map refits. Raising paired weight to four increased strict summed player error by .003369 versus baseline. Absolute HP weighting, a whole-team error and masking incomplete gun labels failed to resolve this tradeoff. Gun records leave some HP loss unattributed. Per-rival kill shares also cannot represent multiple kills as separate marginal probabilities.
+
+**Reconciliation.** Start with independently supervised player estimates. Impose the weight-one paired differential by bisection, bounding predicted losses by remaining health. Weight each player's adjustment by predicted loss times remaining predicted HP plus .002 times current HP, in hundreds. This allows larger changes where the forecast is uncertain. No outcomes enter the adjustment.
+
+| Development refit | Summed player MSE before → after | Team differential MSE before → after | Winner Brier before → after |
+|---|---|---|---|
+| Strict | .131978 → .130626 | .140755 → .139203 | .181949 → .181862 |
+| Teams | .131748 → .130150 | .140659 → .138822 | .180154 → .180003 |
+| Maps | .131383 → .129892 | .139410 → .137881 | .180383 → .180274 |
+
+Strict player MSE improved .000566 [.000259, .000901] beyond independent supervision alone. The strict winner change spans zero [−.000244, +.000085]. The same applies to the other winner refits.
+
+**Isolated fights.** In a connected group of three formed by current or projected sight, one player faces two opponents. Combining their exchange errors around the shared player preserved each edge weight. Strict local differential MSE .299196 versus .299053 with separate duels was inconclusive, as was rotating membership. At the first such fight in 213 openings, 68 saw the lone player kill a member of the pair within a second. In 19 the other member returned that kill within two seconds.
+
+With both teammates projected to have sight and loaded weapons ready within eight ticks of the same sample, both landed damage in 19.2% versus 3.7% after overlap weighting. Match on current access in either direction, lone player aim, readiness and HP. Among 110 versus 73 overlapping openings the difference was +15.5 points [6.7, 24.1]. Damage taken by the pair also rose. The local HP differential, trades and round wins were inconclusive. Selection and remaining geometry differences preclude a causal interpretation.
+
+**Trade sequence.** Train a conditional return-death classifier only among first gun kills, then multiply by the predicted chance of a kill. Strict trade Brier .004782 versus .004854 with a training-fold constant conditional rate. The difference against the full multitask model (.004820) remains uncertain. Charging expected return risk above the fold rate at current HP moved winner Brier to .181772, with little change in team or map refits. The adjustment may count near-term damage twice.
+
+Run crocoiteeuclaseduelist net, group and trade after stride, then score, seed, merge, trio, contrast, local, match, return, watch and price. Development only, 61 series, exploratory intervals. Three GPU banks and ten tables reproduced byte for byte.

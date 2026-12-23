@@ -4889,3 +4889,11 @@ For the player's review, replay their own audio and view first. Ask “What was 
 One 25% forecast led to a hit at tick 15 and the kill at tick 26. A 49% forecast had the predicted rival land damage at tick 31, but the player died without that rival scoring the kill. A caster can describe who opened the fight after checking the replay. Do not give the player a hidden location or predicted killer.
 
 **Did stopping help?** Among the earliest moving players with current or projected access, a sharp drop from over 12.8 units to under 8 units per 125 ms preceded a shot within 250 ms in 58% of 72 openings, versus 27% of 539 continuing above 16 units. Matching on incoming and outgoing access, aim, weapon readiness, movement penalty and prior speed left 72 versus 289. With overlap weights the firing gap fell to 7.3 points [−3.9, +20.0]. Death, trade and winner differences were inconclusive. Displacement cannot identify a counter-strafe input. For player review, ask “When you slowed down, were you ready to shoot, and could your teammate follow the peek?”
+
+### Euclase duelist — two guns on the same angle
+
+For spectator review, cue the first actor with at least 8% forecast probability of a gun kill in one second followed by a return gun death within two seconds. The conditional forecast flagged 301/1,548 openings. It averaged 13.0% and hit 54 times (17.9%). Of 247 misses, 152 had no initial kill and 95 had no qualifying reply. Median lead to the kill on hits was 266 ms, with a further median 906 ms to the reply. Only 17 hits had over half a second of initial lead.
+
+A 20% forecast produced a kill after 11 ticks and a reply 30 ticks later. Another at 19% produced a kill after 21 ticks but the reply came 155 ticks later, outside the window. Use replay timing to explain the difference. This forecast cannot identify the responder.
+
+For player review, ask “When your teammate committed, could you both fire from your angles? What would have let you follow sooner?” Check the player's own view, weapon state and confirmed callouts. Avoid revealing hidden rivals or promising a win from a double peek.
