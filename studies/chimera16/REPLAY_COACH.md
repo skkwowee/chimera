@@ -5246,3 +5246,13 @@ Offline spectator review only. In development key 0, tick 2983, slot 6 versus sl
 - At 65%, incoming damage flagged 562 rounds with 408 hits, 154 false alarms and mean forecast 74.2%. Only 66 hits came more than half a second later. Death to that rival flagged 149 rounds with 111 hits, 38 misses and mean forecast 72.5%.
 
 Use this to select clips. In player review stick to their own view and confirmed teammate information. Ask “When you swung, what told you your teammate was ready to follow?” Keep hidden lines, enemy locations and inferred audio out of advice. A teammate hit preceding incoming damage cannot establish a save.
+
+## Euclase Mist — who could punish the swing?
+
+Spectator replay only. At development key 118 tick 63717, slot 1's one-second gun-death risk was 85%. The highest-ranked attacker, slot 6, killed them 17 ticks later. Contrast key 0 tick 2983 where slot 5 scored 64% and survived the two-second gun-death window. Pause before contact and compare which teammates had an angle on the same opponent.
+
+- First 45% one-second alert per round covered 480/1,780 rounds. Mean forecast 63.6%, 304 hits and 176 false alarms. The predicted attacker matched 274 of the 304 hits. Median lead was 313 ms and only 78 hits came more than half a second ahead.
+- Extending to two seconds at the same cut flagged 669 rounds with a 63.7% mean forecast. There were 429 hits, 240 misses and 343 correct attackers among hits. Median lead was 469 ms. At key 4 tick 9400, slot 7 died to predicted slot 4 after 125 ticks.
+- Avoid announcing a trade. At a 2.5% threshold the reply chain flagged 546 rounds, averaged 4.9% and hit just 19 times. Median lead to the first death on hits was 203 ms. A second death cannot establish a planned response.
+
+For player review use only their perspective and confirmed calls. Ask “Before stepping out, could you tell whether your teammate could follow immediately?” Keep hidden positions and estimated enemy attention in the spectator review. Treat even extreme round forecasts as uncertain.
