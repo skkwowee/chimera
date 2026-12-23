@@ -4819,3 +4819,11 @@ Thirty misses briefly had a lead. In one 93% forecast, a one-on-one approach bec
 One 86% forecast went wrong when the expected survivor died at tick 21 and the other player was traded at tick 49. Review how the third player arrived. Naming the full kill and return sequence ahead of time was unreliable, with nine exact hits in 128 flags at a 2.5% cut.
 
 **Player review.** Rewind before the first shot. Ask “After you took the fight, which angle could you leave immediately? When did your teammate have a line to follow up?” Show only the player's own view and available calls. Demo events alone cannot establish perception.
+
+### Euclase exit — did the angle actually close?
+
+Only 23 of 946 kill reads ending alive outside estimated enemy views began with an observer who was still alive at the end. In 660 cases nobody had estimated sight initially, in 261 only eventual victims did, and in two all other initial observers died. Avoid crediting evasive movement from the endpoint alone. Even a blocked line may reflect someone else's movement or smoke.
+
+**Spectator replay only.** First blended alert per opening at 30% for a currently exposed player to kill and finish alive outside estimated sight yields 179 alerts (11.6% coverage), 79 hits vs 40.1% mean forecast, 100 false alarms and just 11 hits over half a second before the kill. A separate 5% kill-then-damage flag within the original second gets 29/251 (11.6% forecast, 222 false alarms). Median lead to damage is .53 s. One player got the kill at tick 48 and took damage seven ticks later. Another got the kill at tick 20 and took no further gun damage in the window despite a 21% forecast. Keep these as review filters.
+
+**Player review.** “Pause as you finish the duel. Where was your nearest cover, and what could you confirm from your own view or calls before taking another fight?” Keep rival rankings off the player display. Demo cues cannot establish what someone heard or noticed.
