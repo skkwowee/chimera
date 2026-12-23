@@ -4402,3 +4402,15 @@ Examples at the broader 60% threshold, Vitality–MOUZ Nuke, zero-based demo slo
 - R14 tick 125376. The 70% call fails because slot 4 dies before the checkpoint.
 
 Player review prompt using only their own POV and comms — “When you moved after the shot, what angle could you still hold? What did you know about who could cover your next peek?”
+
+### Crocoite Take — did someone else get the angle?
+
+Spectator replay finder, one call per round. At the first 30% crossing for a named teammate, the competing model flags 142 of 1,199 eligible rounds. It gets 66 right (46.5% against 46.6% forecast). Median lead to the sampled opening among hits is 16 ticks, a quarter second. Of 76 false calls, 18 named players do get a line but miss the handoff definition, 58 never show a line at either checkpoint and seven of those involve a casualty by +64. Team and map refits get 61/131 and 62/126. Among the 66 hits, 43 deal later damage to the opponent and 18 take it, possibly both. None makes a qualifying return kill in the window.
+
+Review these zero-based slots at the +32 decision clock.
+
+- Vitality–Falcons Mirage R2 tick 30647. Slot 7 has a 79% estimate to follow slot 8. The line to slot 0 opens 16 ticks later. Slot 7 deals damage without taking any back from that opponent in the remaining window.
+- Vitality–Falcons Inferno R1 tick 8576. Slot 0 follows slot 1 after 32 ticks. The frozen geometry attributes the opening to slot 6 moving. Slot 0 takes damage and dies. A new line can be dangerous.
+- Vitality–MOUZ Nuke R3 tick 16075. Slot 2 is forecast at 38% to follow slot 4. Neither checkpoint shows the predicted line.
+
+After observing a handoff, the separate 60% clean damage alert gets just 21 of 37 right in 197 eligible rounds despite a mean forecast of 73.5%. Keep this out of live advice. For a POV review ask “Where did you expect your crosshair to meet the angle? What did your teammate call before you stepped out?” Use only the player's own view and known communications.
