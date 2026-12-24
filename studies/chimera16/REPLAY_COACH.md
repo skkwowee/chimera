@@ -5924,3 +5924,10 @@ Use both clips together. From the player's view, pause when the teammate takes d
 * Round 10163 tick 91345. The ray from slot 7 to helper 0 opened at +64 ticks. No firearm damage to the helper followed within the two-second window from the wound.
 
 From the player POV, ask what the movement was meant to cover and what information was available before the step. Keep hidden positions and the future ray out of the prompt.
+
+**Spectator clip selection at the opening.** The opponent-aim model flagged 22 of 361 openings at 70%. Six were false alarms. It caught 16 of 103 qualifying first hits, with median lead 16 ticks (0.25 seconds). Mean forecast among flags was 80.2%, observed 72.7%. This leaves little time for a warning.
+
+* Round 21170 tick 199048. Slot 3 hit helper 7 four ticks after the sampled opening (76.1% forecast).
+* Round 15681 tick 105215. Slot 2 did not hit helper 6 within the remaining window despite a 79.9% forecast.
+
+Rewind before exposure and ask the player which angle they were prepared to clear. Show opponent aim only in the spectator pass.
