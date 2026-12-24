@@ -5,7 +5,7 @@ import pandas as pd
 from crocoiteeuclaseaixtapupdate16 import OUT, compare, data, folds, grid, models, sample, updates
 
 
-def main():
+def prepare():
     b, d, src, n, _ = data()
     entry = dict(sample(d))[200]
     ids, lag, o = updates(d, entry)
@@ -50,13 +50,18 @@ def main():
     mapped = np.array([lookup[x] for x in code[n["r"]]])
     for (_, tr, te), (_, m, f) in zip(folds(b, src), folds(b, mapped), strict=True):
         assert (tr == m).all() and (te == f).all()
+    return b, d, r, ids, lag, delay, y, z, np.array([lookup[x] for x in code[r]])
+
+
+def main():
+    b, d, r, ids, lag, delay, y, z, source = prepare()
     rows = []
     rates = []
     contrasts = []
     series = np.unique(d.iloc[r].series, return_inverse=True)[1]
     size = series.max() + 1
     draws = np.random.default_rng(299).multinomial(size, np.full(size, 1 / size), size=2500)[:, series]
-    for k, tr, te in folds(b, np.array([lookup[x] for x in code[r]])):
+    for k, tr, te in folds(b, source):
         assert not tr[te, np.arange(len(r))].any()
         history = {name: np.full(len(ids), np.nan) for name in z}
         for t in np.unique(lag):
