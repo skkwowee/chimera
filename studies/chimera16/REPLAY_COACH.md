@@ -5557,3 +5557,17 @@ Across 477 eligible development rounds, take the first 40% forecast naming a tea
 **Spectator clips.** In local round 4067 tick 146754, slot 7 has just hit slot 0. Slot 3 hits slot 7 eleven ticks later, two ticks before slot 0 dies. This counts as support despite the death. At round 1111 tick 40164 the model gives slot 4 a 77.6% chance of helping slot 0 against slot 6. Slot 0 dies six ticks later with no qualifying hit from slot 4.
 
 **Player review.** Rewind a second before the hit. Could you already cover your teammate's crossing? What changed in your view, and was a shot or call available before you turned? Keep hidden opponents and spectator probabilities out of the advice.
+
+## Euclase Relay | Turning toward a noisy angle
+
+Start half a second after plant and check once each second until the first defuse attempt or round end. Select the first threshold crossing per round, taking the highest score at that tick. Keep the source's bearing frozen at forecast time. A turn means reducing angular error by at least ten degrees within a second. A player can do that without seeing or shooting the opponent.
+
+| Offline bookmark | Eligible rounds | Alerts | Correct | Misses | Mean forecast | Observed | Median lead on hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Turn after steps alone, 40% | 584 | 429 | 211 | 218 | 49.3% | 49.2% | 0.500 s |
+| Turn after gunfire, 40% | 390 | 295 | 153 | 142 | 52.0% | 51.9% | 0.375 s |
+| Damage the source within two seconds, 10% | 589 | 145 | 34 | 111 | 14.9% | 23.4% | 1.086 s |
+
+**Spectator comparison.** In local round 253 at tick 145662, slot 2 has a 42.6% turn forecast toward slot 8 following a step report. The turn threshold is crossed 24 ticks later, then damage arrives at +116. In round 399 at tick 29998, slot 8 scores 49.7% toward slot 0 but does not reach the threshold within a second. Neither example establishes which cues were heard.
+
+**Player review.** Watch from the player's perspective. Which lane was already covered? What sound or call, if any, would justify leaving the angle? Compare the cost of a turn with holding for the teammate. Do not tell the player where the unseen opponent stood.

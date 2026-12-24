@@ -9148,3 +9148,39 @@ The strict gain from knowing who dealt damage and how much, at fixed current hea
 Given a qualifying hit and multiple alternatives, the top helper is correct 87.5% of the time across 89 rounds versus 66.6% for distance and 43.5% random. Rotating the sight features gives 48.1%. Smallest aim angle alone reaches 84.1%, an uncertain gap. For hits more than half a second away, accuracy falls to 73.3% across 50 rounds. This retrospective ranking cannot establish awareness, intent or the causal effect of helping.
 
 Average held-out losses within rounds. Intervals resample series with predictions fixed. Refits reuse development data. After Pivot run crocoiteeuclasequiver scripts ending in 16.py in order land, ray, hp, health, field, net, score, bridge, value, ally, assist, rank, alert, quiet, aim, veil, pool, mix. Ten local arrays and eight aggregates repeated byte for byte. Validation and confirmation remain closed. Next match regularization per effective sample, thin overlapping wounds, and test support before anyone starts aiming.
+
+## Euclase Relay | Does tactical information move a strong round forecast?
+
+**Training control.** Keep Quiver's 365 nonlethal postplant openings fixed for scoring. In each training fold normalize sample weights to sum to 1,000 and apply variance-scaled ridge at penalties 10, 40 and 100. This matches relative regularization across different numbers of wounds. It cannot make repeated observations independent. Use the same cover features throughout.
+
+| Training sample at penalty 40 | Examples | Strict opening win Brier |
+| --- | ---: | ---: |
+| Original openings | 365 | 0.128755 |
+| Repeated wounds within those rounds, equal weight per round | 1,847 | 0.121082 |
+| Earliest eligible wound in each expanded round | 477 | 0.120468 |
+| One wound per opposing pair per round, balance rounds | 1,071 | 0.114861 |
+| At least a second apart, balance rounds | 1,011 | 0.116431 |
+| All wounds, balance rounds | 2,367 | 0.116432 |
+| All wounds, equal weight per wound | 2,367 | 0.113838 |
+
+Pooling gains 0.014917 [0.004799, 0.025090] over openings alone, 0.015169 on team refits and 0.017461 on map refits. The gain holds at the other penalties. Keeping just the earliest wound per unordered pair costs 0.001023 [−0.004357, 0.006439] on strict folds. Repeated damage to the same opponent does not appear essential. Expansion also adds rounds outside the original opening cohort.
+
+**A clock independent of contact.** Take the first half-second after plant, then every second before the first defuse attempt or round end, with both sides alive. The North development panel gives 17,176 reads across 679 rounds. Use actual live HP, earlier equipment estimates, observed kit proxies and the planted objective. Current lines use head and torso rays, estimated smoke, heading and a flash-duration proxy. The compact winner model uses live counts, HP, equipment, kits, time and interactions including relative numbers and last-player states.
+
+Forecast which sides lose anyone in the next two seconds, retaining short rounds. Fit T losses and conditional CT losses, then integrate all four outcomes. Learn branch win probabilities on training folds using access, resources, counts and whether a loss removes a side's last player. Apply only the difference between the full and access-only casualty probabilities, weighted by those same branch values, to the compact winner forecast. This isolates the update from changes in baseline calibration.
+
+| Strict round-win Brier | Compact | With tactical update |
+| --- | ---: | ---: |
+| All reads | 0.086414 | 0.085650 |
+| First read only | 0.114734 | 0.113247 |
+| Equal numbers | 0.216875 | 0.213341 |
+| Both teams have at least two players | 0.116232 | 0.114053 |
+| At least one lone player | 0.068173 | 0.067504 |
+
+The all-read gain is 0.000764 [0.000279, 0.001252]. Team and map refits gain 0.000653 and 0.000966. Reversing the update gives 0.087774. Current sight alone gives 0.085722. The remaining difference from adding pair cues and activity is small. The full update's advantage over a richer direct model at 0.086891 is uncertain. The lone-player interval also crosses zero. These are postplant results only.
+
+**Turns before damage.** Require an opposing pair within 1,500 units and a player with no firearm shot over the previous half-second. Aim error must be 15–140 degrees now and at least ten degrees at three earlier samples. Focus on 49,888 observations across 636 rounds where aim changed at most three degrees over eight ticks and neither the current nor half-second-old sample had an estimated clear line. Exclude two demos missing postplant step reports for the pair models. A turn reduces error to the source's frozen bearing by ten degrees within one second, sampled every eight ticks. Alignment requires finishing within ten degrees at a sample and moving at least ten degrees. Both require the turning player alive at that sample. These labels measure movement, not intent.
+
+Adding source-specific steps and shots to motion, team activity and cover improves turn Brier from 0.209214 to 0.208751. Rotating source reports among living opponents costs 0.000449 [0.000146, 0.000763]. With extra displacement and approach controls, current half-second reports beat the preceding half-second by 0.000328 [0.000110, 0.000551]. Given the older reports, the added gunfire contribution is clearer than the step contribution. The 1,100-unit step feature is a geometric proxy. No player hearing is verified. Directed damage within two seconds remains essentially unchanged at 0.023877 versus 0.023871. Passing through predicted alignment gives 0.023853, an uncertain gain.
+
+Average losses within round, then resample series with predictions fixed. Overlapping subgroups and exploratory search limit interpretation. Map folds can share series. After Quiver run crocoiteeuclaserelay scripts ending in 16.py in order weight, score, grid, ray, pair, net, read, roster, exchange, value, chain, transfer, control, audit, alert, time, shift, test. Ten arrays and eight tables reproduced byte for byte. Validation and independent confirmation remain closed. Next distinguish an immediate isolated death from a traded loss at equal numbers and price the time needed to reach the bomb afterward.
