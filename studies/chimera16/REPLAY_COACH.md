@@ -5715,3 +5715,14 @@ A control exchanging motion and facing among live teammates across both stages h
 - Round 359 at tick 12038. The forecast favored slot 8 at 58.1%. There was no attempt. The replay label alone cannot tell us why.
 
 **Player review.** “Pause when you enter the site. Who has the kit, who is closest, and who has called the defuse? If you’re covering, which angle can you hold without blocking your teammate?” Keep the model's spectator-only information out of the prompt.
+
+### Euclase Bobbin · The next move after a death
+
+Spectator replay only. Wait half a second after the kill. Require both sides alive, the shooter alive, no intervening casualty and no tap yet. Select the most likely eligible player on the first qualifying call per round. All lead times start at this later read.
+
+- **Approach.** At .50 with multiple CTs left after losing a CT, 43 of 57 calls were correct, 14 false, across 177 eligible rounds. Of those, 87 rounds contained an advance target. Mean forecast 71.1%, observed 75.4%, median lead .422 s and ten correct calls at least half a second early. The earlier-motion model hit 29/42. Closing distance is different from committing to the defuse.
+- **Trade.** At .20, the current alignment and exposure model named the right teammate on 34/75 calls, with 41 false alarms across 436 eligible rounds. There were 82 rounds with a target. Mean forecast 42.6%, observed 45.3%, median lead .234 s and nine hits at least half a second early. Too late for a dependable live warning.
+- Round 2068, tick 23720. After slot 5 fell, CT 6 was forecast at 61.4% to advance. The player met the distance threshold 43 ticks later. No defuse attempt followed and T won.
+- Round 96, tick 53997. Slot 8 had a 74.5% estimated chance of returning the kill. The player dealt damage after 19 ticks and died after 28 without the return. Review the cost of a second exposure before calling it a missed trade.
+
+**Player review.** “Pause on your own view after your teammate falls. Were you already moving toward the bomb? Which angle could you actually see, and could another teammate cover your crossing?”

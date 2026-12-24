@@ -9478,3 +9478,31 @@ Predicting initiation then conditional conversion gave .081107 for the route bas
 Strict current vs exchanged −.000448 [−.000880, −.000071]. Current vs half-second-old gaze on today's bearings −.000260 [−.000594, +.000030]. Neither comparison establishes reaction or intent. A thresholded first-call check in REPLAY_COACH shows why this is still exploratory.
 
 Reproduce after Weave using crocoiteeuclaseshuttle…16.py in order law, value, integrate, score, identity, access, gate, result, actor, rank, finish, compete, terminal, calls, watch, contest, watchscore, bearing. Next test event-aligned changes in who approaches and who covers after an ally dies or reaches the site. Measure role switches before the tap with matched clocks and live counts.
+
+### Euclase Bobbin · The half-second after a teammate falls
+
+Development only. Deduplicate Weave's overlapping forecasts by round and exact death tick. From 1,805 distinct qualifying deaths retain 1,208 landmarks with the shooter and at least one opponent alive, no further loss and no defuse attempt through +32 ticks. This excludes the fastest returns. The 842 original landmarks span 436 rounds in 61 series. Extra development rounds enter training folds only. Scores average the eligible player reads within round, then rounds equally. Intervals resample series 2,500 times with fitted predictions frozen. Selection, refitting and multiple testing add uncertainty.
+
+**Which CT advances?** After a CT dies with at least two CTs remaining, predict for each survivor whether they close 80 straight-line units toward the bomb or start defusing within another second. Short windows keep any observed positive and otherwise count as negative. Current motion adds half-second and eighth-second velocity projections and crouch to roster, equipment, clock, proximity, route and role controls. Replacing motion with the preceding window holds today's bearings fixed. Exchanging raw motion with a living teammate recomputes projections from the recipient's position.
+
+| Advance Brier | Strict | Teams | Maps |
+|---|---:|---:|---:|
+| Spatial control | .163180 | .162506 | .162604 |
+| Earlier motion | .136105 | .135580 | .136085 |
+| Current motion | .115253 | .115435 | .114878 |
+
+Strict current vs earlier difference −.020852 [−.030713, −.010301]. Exchanged motion gave .159725. This is largely a continuation forecast. To check whether CT deaths themselves mark a change, match 712 surviving CT observations to other rounds without losses using exact post-loss counts and kit flags, ±2 seconds on age and best CT margin, then nearest distance, prior speed, inward movement and clock. Inward speed changed by +3.82 units/s around losses and +5.02 in controls. The difference was −1.20 [−7.95, +5.55] and changed sign on same-map matches. Initial inward speeds still differed by 7.39 units/s. Controls can recur and uncertainty clusters only by the event series. No general acceleration claim follows.
+
+**Who returns the kill?** On the victim's team, score a firearm kill of the shooter within the remaining 96 ticks. With current bearings, exposure estimates and movement held fixed, current gaze beat gaze at the original kill (.039312 vs .042676 strict, difference −.003364 [−.005965, −.000915]). Team and map refits agree. Multi-frame summaries and shooter gunfire and step flags did not reliably improve the current model. Wall, smoke, flash and demo events estimate opportunities. They cannot establish awareness.
+
+**What reaches round victory?** Predict any opposing damage over the next second, then whether both teams deal it and which team deals it if unilateral. Integrate all four outcomes using branch victory probabilities learned only on training folds. At the post-kill landmarks, strict side Brier fell from .388305 to .329032 with alignment and visibility. Local victory Brier moved from .087520 spatial to .085284 via the tree [difference −.003985, −.000497]. A direct aim model reached .086238 and its difference from the tree remained uncertain. The exploratory net-count model instead inserts expected signed counts into a nonlinear link, so it need not reproduce the integrated forecast.
+
+| Train on the scheduled grid, test at +32 | Strict | Teams | Maps |
+|---|---:|---:|---:|
+| Route only | .084663 | .082308 | .086135 |
+| Integrated damage | .083784 | .081345 | .084894 |
+| Direct with aim | .082730 | .080201 | .083944 |
+
+The integrated model beat route on each split. The direct model has better point scores but the strict direct vs route interval still crosses zero [−.004504, +.000415]. Training sources use different feature sets. The grid omits explicit shooter identity and includes reciprocal focus. On the original 17,176 scheduled reads, integrated damage reached .078859 vs Warp .078101. Keep Warp. Never compare these populations as if their base rates matched.
+
+Reproduce after Shuttle using crocoiteeuclasebobbin…16.py in order data, ray, task, field, predict, score, match, shift, value, transfer, impact, payoff, pivot, pair, grid, audit, calls, bridge, cross. Next vary time since death using fixed survivor cohorts and a common forecast deadline. Test whether damage adds value before, during or after the first turn.
