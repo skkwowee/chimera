@@ -6,11 +6,7 @@ from crocoiteeuclaseaixtapreplywin16 import OUT, compare, degrees, folds, grid, 
 from crocoiteeuclaseaixtaptrade16 import outcomes
 
 
-def run(b, d, source, r, tick, u, v, frame, recent, clear, wall, view, bank, aim, target, history):
-    order = np.lexsort((u, tick, r))
-    first = order[np.unique(r[order], return_index=True)[1]]
-    last = order[::-1][np.unique(r[order[::-1]], return_index=True)[1]]
-    y = outcomes(r, tick, u, v, bank, target)
+def context(r, u, v, frame, recent, clear, view, aim, history):
     j = np.arange(len(r))
     slots = np.arange(10)
     ally = (frame[:, :, 0] > 0) & (slots // 5 == u[:, None] // 5) & (slots != u[:, None])
@@ -39,6 +35,16 @@ def run(b, d, source, r, tick, u, v, frame, recent, clear, wall, view, bank, aim
     early = angles(history[:, 0])
     shot = angles(history[:, 2])
     now = angles(frame)
+    return base, early, shot, now, ally, visible
+
+
+def run(b, d, source, r, tick, u, v, frame, recent, clear, wall, view, bank, aim, target, history):
+    order = np.lexsort((u, tick, r))
+    first = order[np.unique(r[order], return_index=True)[1]]
+    last = order[::-1][np.unique(r[order[::-1]], return_index=True)[1]]
+    y = outcomes(r, tick, u, v, bank, target)
+    j = np.arange(len(r))
+    base, early, shot, now, ally, _ = context(r, u, v, frame, recent, clear, view, aim, history)
     designs = dict(
         base=base,
         shot=np.c_[base, shot],
