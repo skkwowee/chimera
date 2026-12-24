@@ -10066,3 +10066,5 @@ Adding helper state and geometry lowered strict support Brier from .07841 to .06
 **Plant destinations.** Comparing access to both sites reduced strict three-outcome Brier from .552303 to .516138 versus a training-frequency split around the favored site. The joint reply and plant model did not improve round wins. See worldobjective16.py.
 
 **Converting access into a plant.** Across 1,041 development openings, site access reduced 15-second plant Brier from .101004 to .082411. The two-second duel model added little to this endpoint. A small strict winner improvement from transferring the duel adjustment did not hold across splits. See worldconvert16.py.
+
+**Opening carrier risk.** A model trained on noncarriers predicted deaths of the opening C4 holder within five seconds at .087779 Brier in strict development, versus .096967 training only on carriers. Explicit teammate cover did not reliably improve on defender threat features. The player may have handed off C4 before dying. See worldguard16.py.
