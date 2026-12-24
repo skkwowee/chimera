@@ -5583,3 +5583,17 @@ For spectator replay only. Start the clip before contact and ask which teammates
 Take only the first crossing per round on 679 development rounds. A 15% trade threshold flagged 126, with 27 hits and 99 false alarms. Mean forecast 20.3%, observed 21.4%. On hits the median lead was 1.08 seconds to the return but only 0.28 to the opening. At 50% for an exact ordered opening, 96 of 182 were correct, 86 false alarms, mean 57.9% versus 52.7% observed. Only 22 correct calls led by at least half a second. These are clip selectors.
 
 **Player perspective.** Pause before swinging. Which teammate can cover your lane from their current position? Would they need to cross cover first? Check what you could actually see and what was communicated. Keep opposing locations, ray tests and model probabilities out of player advice.
+
+### Euclase Wane · One exposed player or a collapsing defense?
+
+Use the first threshold crossing per development round for each spectator bookmark. The survival model uses recent health loss and estimated sight. Defuse attempts use projected route closure.
+
+| Mark | Eligible rounds | Alerts | Hits | False alarms | Mean forecast | Observed | Median lead on hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Highest-risk slot dies within two seconds, 40% | 679 | 377 | 239 | 138 | 58.7% | 63.4% | 0.36 s |
+| Entire side of two or more dies within two seconds, 5% | 663 | 111 | 21 | 90 | 12.6% | 18.9% | 1.03 s |
+| First defuse attempt within five seconds, 40% | 679 | 148 | 87 | 61 | 53.0% | 58.8% | 2.88 s |
+
+**Spectator examples.** Round 535 at tick 94215 is a 3v2. The model gives only 9.3% to a wipe. Slot 6 falls after 14 ticks and slot 8 after 66. Contrast round 253 at tick 145790. The forecast correctly marks slot 2 at 70.8% risk. Slot 9 dies first, slot 2 falls to the return at +29, and both teams still have a survivor after two seconds. In round 96 at tick 54016, the 79.6% call on slot 1 misses even though two other players die within the window. Check identities before narrating a successful warning.
+
+**Player review.** Freeze the clip before the first peek. Could you and your teammate cover each other without both committing to the same angle? Which of you could still reach the objective if one had to fall back? Review from your own camera and available calls. Only 97 of 239 correct individual marks led by at least half a second, so use them to find clips for review.
