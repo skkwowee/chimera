@@ -9,7 +9,7 @@ from crocoiteeuclaseaixopening16 import OUT, audit, compare, fit, folds, main, r
 from crocoiteeuclasequiverally16 import next_damage
 
 
-def detail(b, d, index, a, i, j, r, t, h, v, seen, features, core, near, speed, targets, earliest):
+def detail(b, d, index, a, i, j, r, t, h, v, seen, features, core, near, speed, targets, earliest, review=None):
     times = np.stack([next_damage(a, i, np.full_like(j, s), j) for s in range(10)], 1)
     hit = times.min(1)[h]
     when = np.where(seen.any(1), seen.argmax(1) * 8, 9999)
@@ -66,6 +66,9 @@ def detail(b, d, index, a, i, j, r, t, h, v, seen, features, core, near, speed, 
             pred = {name: fit(design[take], y, w, te) for name, design in models.items()}
             pred["uniform"] = fit(models["aim"][take], y, tr.astype("f"), te)
             pred["root"] = fit(models["aim"][take], y, np.sqrt(w), te)
+            if review is not None:
+                review(d, k, int(lag), rr, t[take], u[take], v[take], first[take], hit[take] - lag, y, pred)
+                continue
             vals = {name: np.c_[(p - y) ** 2, -np.log(np.where(y, p, 1 - p).clip(1e-8))] for name, p in pred.items()}
             for scope, mask in dict(all=rr >= 0, first=first[take]).items():
                 compare(
@@ -107,6 +110,8 @@ def detail(b, d, index, a, i, j, r, t, h, v, seen, features, core, near, speed, 
                                     lead=np.median(hit[take][good] - lag) if good.any() else np.nan,
                                 )
                             )
+    if review is not None:
+        return
     for name, records in [("warning", reports), ("warningrates", alerts)]:
         pd.DataFrame(records).to_csv(OUT / ("crocoiteeuclaseaix" + name + ".csv"), index=False, float_format="%.10f")
 

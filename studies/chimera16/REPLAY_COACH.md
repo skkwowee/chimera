@@ -5933,3 +5933,5 @@ From the player POV, ask what the movement was meant to cover and what informati
 Rewind before exposure and ask the player which angle they were prepared to clear. Show opponent aim only in the spectator pass.
 
 **Earlier flags are noisy.** At 16 ticks after the wound and a 10% cutoff, the round-balanced aim model caught 38 of 89 qualifying sequences with 292 false alarms. Weighting each pair by the inverse square root of its round's pair count caught 37 with 182 false alarms. Median lead to the hit among those 37 was 39 ticks (0.61 seconds). The mean forecast on 219 flags was 19.2%, with 16.9% observed. These are pair-level counts with repeated situations. Use for spectator review only.
+
+**One spectator clip per episode.** With uniform training weights and a 55-clip budget at +16 ticks, 10 clips identified the correct pair, four contained a qualifying hit on a different pair, and 41 had no qualifying sequence. Median lead on correct flags was 35.5 ticks (0.55 seconds). Scores over overlapping pairs overstate the number of distinct clips available. Keep these rankings for offline review.
