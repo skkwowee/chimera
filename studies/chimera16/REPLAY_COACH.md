@@ -5769,3 +5769,7 @@ At a fixed .50 cutoff the route model called 296 of 663 eligible development rou
 **Replay examples.** In round 276 tick 153703, slots 3 and 6 were only 334 units apart in a straight line, with an obstructed ray. Estimated route lengths were 1,548 and 609 in opposite directions. The .531 call found the pair 385 ticks (6.02 s) before the kill. In round 399 tick 30382, the .552 call for 3 and 8 failed when a different pair resolved the next death 119 ticks later. No prediction of the winner is implied.
 
 **Player review.** Show only the player's view and confirmed team information. Ask “Which entrance can you actually reach in time to help? If you turn to cover it, who takes your current angle?” The spectator model uses positions the player may never have known.
+
+### Euclase Twill
+
+Freezing first .50 multi-pair calls and fitting an offset on three inner series folds per outer training set moved mean strict forecast .561 to .461 against 140/296 correct within 1–8 seconds. Brier .258496 to .257165 remains worse than constant .50. Full named chain at .06 called 279/679 rounds, 27 correct, 252 false. Only five hits led the opening death by a second. Spectator review only. Round 7151 tick 187028 saw slot 1 kill 7 after 35 ticks and 5 answer 77 ticks later. Round 399 tick 31854 predicted 3 killing 6 then 9 replying, but no firearm reply followed. After the kill the base review caught 50/124 with median .398 seconds remaining. For player review ask what they could see and what teammates called before choosing to swing or hold.
