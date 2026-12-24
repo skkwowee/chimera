@@ -5611,3 +5611,20 @@ Mark the first eligible forecast of at least 45% per development round. If sever
 **Spectator script.** Round 96 at tick 53952, slot 8 turns toward slot 1 by +8 ticks and deals damage at +64. The forecast rose from 48.8% to 63.6% with source features. Look back at Spur's example. This damage did not produce a return kill within the trade window. In round 7151 at tick 186964, a step report precedes slot 1 turning toward slot 7 at +16 and damaging that player at +80. In round 5050 at tick 109845, a 69.3% forecast for slot 7 toward slot 4 misses entirely within the second.
 
 **Player review.** Watch only your perspective. What information was available before you moved your crosshair? Did anyone cover the angle you left? Pause before the outcome and compare the decision with holding. Avoid telling a player the unseen source's position or claiming they heard a particular sound.
+
+### Euclase Vane · Check the sightline before calling a handoff
+
+**Spectator replay.** In round 10428 at tick 5842, slot 0 begins aligned toward slot 5. At +24, slot 0 has turned away and teammate 1 has a newly aligned, estimated clear line. Slot 1 hits 5 at +62. Keep the clip rolling. Slot 9 damages 1 at +85, +94 and +102. Review the risk the second player took as well as the initial hit. The demo does not tell us whether the switch was called.
+
+In round 137 at tick 73193, the model gives slot 3 a 64.2% chance of a clear, aligned opportunity within one second. Checking every 16 ticks misses it. The eight-tick check catches the line at +8, and slot 3 damages 8 at +15. Contrast round 359 at tick 12102, where the 52.6% call has no quarter-second confirmation or damage to the marked opponent in the next two seconds.
+
+| First spectator mark per round | Eligible rounds | Calls | Correct | False alarms | Forecast | Observed | Median lead |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| No teammate aimed at the old bearing on departure, 40% | 662 | 442 | 226 | 216 | 47.2% | 51.1% | 0.375 s |
+| Newly aligned teammate, 10% | 662 | 215 | 25 | 190 | 12.3% | 11.6% | 0.625 s |
+| Actor gains an aligned clear line, 40%, 16-tick check | 648 | 206 | 102 | 104 | 50.8% | 49.5% | 0.375 s |
+| Same calls, eight-tick check | 648 | 206 | 117 | 89 | 50.8% | 56.8% | 0.250 s |
+
+Only one of the 25 correct new-alignment marks passed the moving-target check for the first newly aligned teammate. Use the broad marks to find clips, then inspect the cameras.
+
+**Player review.** Before changing angles, what could you confirm about your teammate's line? If they took contact, could you help them without crossing another exposed lane? Check the timing from both friendly perspectives without supplying unseen opponent locations.
