@@ -5597,3 +5597,17 @@ Use the first threshold crossing per development round for each spectator bookma
 **Spectator examples.** Round 535 at tick 94215 is a 3v2. The model gives only 9.3% to a wipe. Slot 6 falls after 14 ticks and slot 8 after 66. Contrast round 253 at tick 145790. The forecast correctly marks slot 2 at 70.8% risk. Slot 9 dies first, slot 2 falls to the return at +29, and both teams still have a survivor after two seconds. In round 96 at tick 54016, the 79.6% call on slot 1 misses even though two other players die within the window. Check identities before narrating a successful warning.
 
 **Player review.** Freeze the clip before the first peek. Could you and your teammate cover each other without both committing to the same angle? Which of you could still reach the objective if one had to fall back? Review from your own camera and available calls. Only 97 of 239 correct individual marks led by at least half a second, so use them to find clips for review.
+
+### Euclase Cleat · A turn can end without damage
+
+Mark the first eligible forecast of at least 45% per development round. If several qualify together take the highest. The event is a ten-degree improvement in aim toward the source's position at the read within one second. Bearings can overlap. A follow-up requires the player's first subsequent firearm damage to that source to occur strictly after crossing the turn threshold and within two seconds of the read.
+
+| Spectator filter | Eligible rounds | Marks | Correct turns | False alarms | Mean estimate | Observed | Median lead | Follow-ups |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Step without a shot | 601 | 472 | 283 | 189 | 60.1% | 60.0% | 0.375 s | 10 |
+| Shot | 428 | 337 | 218 | 119 | 62.7% | 64.7% | 0.375 s | 16 |
+| Either, report model adds ≥10 points | 91 | 85 | 60 | 25 | 66.4% | 70.6% | 0.250 s | 11 |
+
+**Spectator script.** Round 96 at tick 53952, slot 8 turns toward slot 1 by +8 ticks and deals damage at +64. The forecast rose from 48.8% to 63.6% with source features. Look back at Spur's example. This damage did not produce a return kill within the trade window. In round 7151 at tick 186964, a step report precedes slot 1 turning toward slot 7 at +16 and damaging that player at +80. In round 5050 at tick 109845, a 69.3% forecast for slot 7 toward slot 4 misses entirely within the second.
+
+**Player review.** Watch only your perspective. What information was available before you moved your crosshair? Did anyone cover the angle you left? Pause before the outcome and compare the decision with holding. Avoid telling a player the unseen source's position or claiming they heard a particular sound.
