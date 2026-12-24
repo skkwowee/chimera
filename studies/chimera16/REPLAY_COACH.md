@@ -5759,3 +5759,13 @@ Strict development produced 100 bookmarks in 679 rounds, 49 hits and 51 false al
 **Earlier forecasts.** With multiple pairs possible, first .40 crossing of an equal mix of the contact model and Filament's lead estimate gave 90 timely pairs in 261 calls. Of 171 failures, 30 got the pair right too late. Median hit lead 2.68 s, forecast .450 vs observed .345 [.302,.387]. Keep these overconfident calls offline. The .40 focus-filter cutoff gave 62/161. Its score describes raw event risk before the lead requirement.
 
 **Player review.** Show only the player's view and own angle change. Ask “What prompted that turn? Which part of your previous angle was still covered, and what could you hear or confirm with a teammate?”
+
+### Euclase Ply — who might meet in the next one to eight seconds?
+
+**Spectator only.** Restrict to reads with more than one opposing pair possible. At each read estimate survival to one second, then a qualifying next death by eight seconds conditional on reaching the one-second mark, then allocate that probability over unordered pairs using directed map distances. Select the highest scoring pair at the first crossing in each round. A kill before one second fails the lead requirement.
+
+At a fixed .50 cutoff the route model called 296 of 663 eligible development rounds. It got 140 right (47.3%, series interval 40.8–53.5%, mean forecast 56.1%). Of 156 false alarms, 46 had the right pair too late. Median successful lead was 2.42 s. Team and map refits got 142/290 and 138/296. At a retrospective equal volume of 200 calls per model, strict timely hits rose from 73 with Hank to 99 (+26 [9,45]), including a median 2.47 s of warning. Team and map gains were +27 and +32. This comparison matches thresholds by unlabeled round maxima, so it does not specify a live cutoff. On blocked pairs alone the route model scored 100/200 vs 72/200 for Hank.
+
+**Replay examples.** In round 276 tick 153703, slots 3 and 6 were only 334 units apart in a straight line, with an obstructed ray. Estimated route lengths were 1,548 and 609 in opposite directions. The .531 call found the pair 385 ticks (6.02 s) before the kill. In round 399 tick 30382, the .552 call for 3 and 8 failed when a different pair resolved the next death 119 ticks later. No prediction of the winner is implied.
+
+**Player review.** Show only the player's view and confirmed team information. Ask “Which entrance can you actually reach in time to help? If you turn to cover it, who takes your current angle?” The spectator model uses positions the player may never have known.
