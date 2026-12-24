@@ -5749,3 +5749,13 @@ At the first .75 crossing per round, name the highest-probability unordered pair
 **Earlier warnings.** At 346 calls across all rounds, retrospective thresholds matched by unlabeled round maxima, a one-second lead model gave 117 timely hits vs 68 raw (+49 [27,71]). The 229 failures included 34 correct pairs called too late. Mean forecast .416 vs .338 observed. Filtering raw scores to blocked rays already gave 108 hits, and requiring both flash-discounted focus scores below .5 gave 125. Neither difference from learned timing was clear. At fixed .30 the timing model gave 147/436, median successful lead 2.78 s. Next test reliability against simple focus filters.
 
 **Player review.** Keep names and unseen positions in the spectator track. Ask “Which lane did you have covered? What did your teammate call, and what could you still see when you turned?”
+
+### Euclase Hank — spectator bookmarks for a change in aim
+
+Compare the same read using current angles vs replacing only one live player's yaw and pitch with values from half a second earlier. Keep the first read per round where the player's probability of scoring the next qualifying kill rises by at least .20 and their team's direct round forecast rises by at least .02. Break simultaneous ties by largest shooter increase. These are differences between model inputs at one instant, not measured gains from a decision.
+
+Strict development produced 100 bookmarks in 679 rounds, 49 hits and 51 false alarms. Mean current forecast .480 vs observed .490 [series interval .391,.594], median correct lead .438 s, 21 hits at least .5 s early and 11 at least one second early. Team and map refits gave 45/100 and 39/96. In round 663 at tick 9333, slot 1 turned from −43° yaw to roughly 0°. The shooter estimate rose .150 to .400 and the T forecast by .137. Slot 1 scored the kill 104 ticks later. In round 189 at tick 101807 slot 7's shooter estimate rose .112 to .341, but someone else scored the kill 39 ticks later.
+
+**Earlier forecasts.** With multiple pairs possible, first .40 crossing of an equal mix of the contact model and Filament's lead estimate gave 90 timely pairs in 261 calls. Of 171 failures, 30 got the pair right too late. Median hit lead 2.68 s, forecast .450 vs observed .345 [.302,.387]. Keep these overconfident calls offline. The .40 focus-filter cutoff gave 62/161. Its score describes raw event risk before the lead requirement.
+
+**Player review.** Show only the player's view and own angle change. Ask “What prompted that turn? Which part of your previous angle was still covered, and what could you hear or confirm with a teammate?”
