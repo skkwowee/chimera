@@ -5571,3 +5571,15 @@ Start half a second after plant and check once each second until the first defus
 **Spectator comparison.** In local round 253 at tick 145662, slot 2 has a 42.6% turn forecast toward slot 8 following a step report. The turn threshold is crossed 24 ticks later, then damage arrives at +116. In round 399 at tick 29998, slot 8 scores 49.7% toward slot 0 but does not reach the threshold within a second. Neither example establishes which cues were heard.
 
 **Player review.** Watch from the player's perspective. Which lane was already covered? What sound or call, if any, would justify leaving the angle? Compare the cost of a turn with holding for the teammate. Do not tell the player where the unseen opponent stood.
+
+### Euclase Spur · Who is ready to trade?
+
+For spectator replay only. Start the clip before contact and ask which teammates already cover the same lane. The closest survivor may need a fresh peek while a distant teammate can fire immediately.
+
+* **Round 2068, tick 24574.** The trade forecast is 19.7%. Slot 6 kills slot 3 after 17 ticks. Slot 1 returns the kill at +101 ticks. At the forecast, slot 1 was about 1,802 units away and already aimed within one degree along an estimated clear line. Slot 4 was closer at 1,132 units but the ray was blocked. Review the shared angle before attributing the reply to a fast reaction.
+* **Round 96, tick 53952.** The forecast is 18.0%. Slot 1 kills slot 5 at +13 ticks. Slots 8 and 9 are both within 500 units of slot 1, but both estimated lines are blocked. Neither trades within two seconds.
+* **Round 253, tick 145790.** Revisit the earlier step clip two seconds later. The most likely ordered pair was 2 against 8. In fact 2 kills 9 at +7 ticks and 8 kills 2 at +29. A successful trade forecast can still tell the wrong story about the victim.
+
+Take only the first crossing per round on 679 development rounds. A 15% trade threshold flagged 126, with 27 hits and 99 false alarms. Mean forecast 20.3%, observed 21.4%. On hits the median lead was 1.08 seconds to the return but only 0.28 to the opening. At 50% for an exact ordered opening, 96 of 182 were correct, 86 false alarms, mean 57.9% versus 52.7% observed. Only 22 correct calls led by at least half a second. These are clip selectors.
+
+**Player perspective.** Pause before swinging. Which teammate can cover your lane from their current position? Would they need to cross cover first? Check what you could actually see and what was communicated. Keep opposing locations, ray tests and model probabilities out of player advice.
