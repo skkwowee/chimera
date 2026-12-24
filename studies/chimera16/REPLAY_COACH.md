@@ -5869,3 +5869,11 @@ Spectator only. Take the first scheduled read per round with at least two alive 
 * Round 28692 tick 31898. The delayed prediction changed from slot 7 killing 1 to 7 killing 4 (28.3%). The latter happened 40 ticks later. Round 10621 tick 101155 reversed 8 killing 3 into 3 killing 8 (36.4%). The original call was right at 65 ticks.
 
 Use these to select clips. In the player's POV, check which angles a short strafe might expose and whether the player had a teammate able to cover. Verify the path, visible utility and recorded calls before offering feedback. Do not name an unseen opponent or assume that demo cues were perceived.
+
+### Arles — forecasting which side loses more players
+
+Spectator replay only. On the first read per round with two or more alive on both sides and at least 45% probability of one side losing more players within two seconds, Arles flagged 254 of 679 rounds. Counts cap at two per side. Correct on 140, with 114 false alarms including ties. Mean forecast 56.3%, observed 55.1% (series interval 48.1–62.1%). Correct calls led the first death by a median .34 s. Only 18 had a full second. Cant flagged 167 rounds at this threshold, 88 correct. Different coverage prevents a paired accuracy claim.
+
+Round 27694 tick 34074 gave 90.3% for more CT losses. One CT died 11 ticks later and no T died within the window. Round 19984 tick 118959 gave 78.1% for more CT losses. Nobody died until tick +192. Avoid turning the model's confidence into a claim that a player made a mistake.
+
+The stricter delayed ordered-pair call at 40% event probability got 71 of 296 correct, 225 false, matching Oxford's hit count. For player discussion, review the visible crossing angle and whether a teammate could follow safely using the player's own POV and available communication. Never reveal unseen opponents or infer a heard cue from a demo flag.
