@@ -5522,3 +5522,20 @@ The model flags 539 rounds (30.6%). There are 424 hits and 115 misses. Mean pred
 **Spectator clips.** At local round 276 tick 152860 the model assigns 81.3% to footprint 2, with slot 0 the last estimated carrier. The plant follows 619 ticks later. Round 253 at tick 143407 has the same estimated carrier slot and footprint and scores 75.2%, but the plant comes 2,031 ticks later. Review what delayed the commitment. The score cannot explain it alone.
 
 **Player review.** From the player's POV, what information supported a commitment? If a teammate left their angle, which route could you still cover? Use only observed cues and documented calls. The carrier estimate and opposing positions belong to spectator analysis.
+
+## Euclase Orbit | A plant can be likely while the retake is wide open
+
+**Spectator only.** Take the first joint probability of at least 35% per round for each event. Each requires a plant within 12 seconds. Score all 1,764 development rounds. Lead is measured to the plant on hits.
+
+| Subsequent event | Alerts | Hits | False alarms | Mean forecast | Observed | Median lead |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Detonation | 266 | 123 | 143 | 48.0% | 46.2% | 5.61 s |
+| Completed defuse | 111 | 49 | 62 | 46.0% | 44.1% | 5.47 s |
+| Named CT alive one second before blast | 203 | 87 | 116 | 48.0% | 42.9% | 5.92 s |
+| Named CT starts the first attempt | 15 | 5 | 10 | 41.7% | 33.3% | 2.08 s |
+
+The named survivor alert covers 11.5% of rounds. Of 116 misses, 29 have no timely plant, 74 have a timely plant without a blast and 13 have a blast with the wrong survivor. Use these as review bookmarks. The first-attempt sample is too small for dependable live calls.
+
+**Compare two clips.** At local round 433 tick 45188, the model gives CT slot 7 a 47.7% joint chance of lasting until one second before the blast. The plant follows 341 ticks later and the forecast hits. In round 936 at tick 152024 it gives the same slot number 37.6%. A plant follows 414 ticks later and the bomb detonates, but that defender is already dead by the checkpoint. The same slot number does not imply the same player.
+
+**Player POV review.** Pause when the plant becomes apparent. Who called a kit? Who could cover the first player crossing, and how long would a trade take from your angle? Check only the recorded POV and available communications. Keep hidden positions, inferred enemy inventory and future outcomes out of player advice.
