@@ -5897,3 +5897,5 @@ For advance review, take the first one-second forecast per round at or above 25%
 * Round 22330 tick 132736. Slot 1 began 27.1 degrees off slot 9's bearing. Despite an 80.6% forecast, the qualifying alignment never occurred within one second.
 
 For a player review, hide enemy outlines and ask which angle the player was clearing, what they could hear on their own recording and which angle a teammate covered. A turn toward a blocked bearing alone cannot establish a sound reaction or a good decision.
+
+**Review trade spacing from the teammate’s POV.** Pause before first contact, hide enemy outlines and ask which lane the teammate could cover on the entry and how far they would have to move to cover it. Then replay their POV with utility visible. In the spectator audit, 378 of 580 candidate reads with a clear geometry ray did not yield the credited return kill within two seconds. A clear ray alone cannot justify a missed-trade warning. The audit uses the eventual shooter and victim identities, so keep its score out of live player advice.
