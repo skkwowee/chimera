@@ -8,7 +8,7 @@ from crocoiteeuclaseaixtaporient16 import OUT, angle, compare, folds, grid, roun
 from recoverfield16 import rays
 
 
-def sample(d):
+def sample(d, trace=False):
     with np.load(OUT / "fusekit-local.npz") as z:
         starts = dict(zip(z["r"], z["tick"] - np.rint(z["clock"] * 64).astype(int), strict=True))
     records = []
@@ -44,6 +44,13 @@ def sample(d):
                 future = x[t + 1 : t + 33, u]
                 align = ((angle(future[:, None, :], direction[None]) <= 15) & (future[:, None, 0] > 0)).any(0)
                 for w in np.flatnonzero(good):
+                    extra = ()
+                    if trace:
+                        history = x[t - 16 : t + 33, u]
+                        frames = np.arange(49).clip(max=len(history) - 1)
+                        valid = (history[frames, 0] > 0) & (np.arange(49) < len(history))
+                        errors = angle(history[frames, None, :], direction[None, [v, w]])
+                        extra = (errors, valid)
                     records.append(
                         (
                             r,
@@ -54,14 +61,15 @@ def sample(d):
                             x[[t - 16, t - 8, t]],
                             align[[v, w]],
                             e[t - 15 : t + 1, :, 6].any(0),
+                            *extra,
                         )
                     )
     return map(np.array, zip(*records, strict=True))
 
 
-def main():
+def panel(trace=False):
     b, d, src, n, _ = data()
-    r, elapsed, u, v, w, x, y, steps = sample(d)
+    r, elapsed, u, v, w, x, y, steps, *extra = sample(d, trace)
     code = d.groupby(["series", "demo"]).ngroup().to_numpy()
     lookup = dict(zip(code[n["r"]], src, strict=True))
     mapped = np.array([lookup[x] for x in code[n["r"]]])
@@ -103,6 +111,11 @@ def main():
         ]
 
     base = np.stack([design(v), design(w)], axis=1).reshape(len(j) * 2, -1)
+    return b, d, r, u, v, w, y, base, wall, j, damage, lookup, code, view, extra
+
+
+def main():
+    b, d, r, u, v, w, y, base, wall, j, damage, lookup, code, view, _ = panel()
     shooter = np.tile([1, 0], len(j))
     fake = np.random.default_rng(219).integers(0, 2, len(j))
     designs = dict(base=base, shot=np.c_[base, shooter], random=np.c_[base, np.c_[fake, 1 - fake].ravel()])
