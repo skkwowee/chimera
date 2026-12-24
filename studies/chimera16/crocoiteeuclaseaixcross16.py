@@ -6,7 +6,7 @@ from crocoiteeuclaseaixrescue16 import OUT, compare, fit, folds, main, store
 from crocoiteeuclaseloomlabel16 import events
 
 
-def audit(b, d, src, n, a, i, j, live, motion, pooled):
+def prepare(b, d, src, n, a, i, j, live, motion, pooled):
     r = a["r"][i]
     t = a["tick"][i]
     g = a["g"][i]
@@ -64,6 +64,13 @@ def audit(b, d, src, n, a, i, j, live, motion, pooled):
     earliest = np.full(r.max() + 1, 10**9)
     np.minimum.at(earliest, r, t)
     index = dict(zip(n["r"], src, strict=True))
+    return r, t, g, valid, targets, designs, earliest, index
+
+
+def audit(b, d, src, n, a, i, j, live, motion, pooled):
+    r, t, g, valid, targets, designs, earliest, index = prepare(b, d, src, n, a, i, j, live, motion, pooled)
+    h = np.arange(len(i))
+    hit = targets["hit"]
     rows = []
     for key, tr, te in folds(b, np.array([index[rid] for rid in r])):
         assert not tr[te, h].any()
@@ -75,7 +82,7 @@ def audit(b, d, src, n, a, i, j, live, motion, pooled):
             vals[tag] = np.stack([(p[name] - y) ** 2 for name, y in targets.items()] + [(summed - hit) ** 2], 1)
             vals[tag + "sum"] = ((summed - hit) ** 2)[:, None]
             vals[tag + "direct"] = ((p["hit"] - hit) ** 2)[:, None]
-        for scope, take in dict(all=i >= 0, first=t == earliest[r], alternate=g != alt).items():
+        for scope, take in dict(all=i >= 0, first=t == earliest[r], alternate=valid.sum(1) > 1).items():
             if key == "strict_":
                 print(scope, take.sum(), [int(y[take].sum()) for y in targets.values()])
             compare(
