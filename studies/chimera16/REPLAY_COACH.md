@@ -5841,3 +5841,12 @@ Round 7223 tick 222496 flagged a possible opening between slots 4 and 9. Slot 9 
 At .20, the combined model marked 263 of 328 eligible rounds, finding 100 of 184 possible hits. It expected 38.0% and hit 38.0% [31.2%, 44.9%] in 3,000 series draws. Of 163 misses, 25 were premature deaths, 109 had no qualifying death, and 29 involved other players. Median lead was .97 seconds. Of 100 hits, 47 gave at least a second of warning, 63 picked the winner correctly and nine led to trades. At .30 there were 96 hits and 116 misses. Selection time changes with the threshold.
 
 Round 23961 tick 140657 scored slots 1 and 7 at 57%. Slot 1 killed slot 7 after 69 ticks. In round 10846 tick 5539 slot 9 killed slot 2 after 41 ticks and slot 1 traded 87 ticks later. Round 19984 tick 118895 scored slots 1 and 9 at 71%, but no qualifying death occurred in the window. In player review, stick to their own view and communications. Ask when they expected contact and who could cover the angle. Leave opponent forecasts in the spectator analysis.
+
+### Oxford — a better duel forecast still misses most calls
+
+Spectator replay only. On strict development, take the first eligible call per round at 20% delayed pair probability (ticks 33–128) in the blocked, projected opening group with at least two survivors each side. The pair was right on 100 of 263 calls. Updating direction fixed eight and broke three, taking exact calls from 63 to 68. That leaves 195 false alarms. Mean forecast 24.92%, observed 25.86% (series interval 20.44–31.37%). Median correct lead .96 s, 32 correct with a full second. Even at 70% conditional direction confidence only 28 of 84 were exact.
+
+* Round 24062 tick 28458. Slot 1's conditional chance against 5 moved from .593 to .395. Slot 5 killed 1 after 52 ticks.
+* Round 6454 tick 283062. Slot 3's chance against 6 moved from .554 to .419. Slot 3 killed 6 after 35 ticks. Same kind of switch, wrong result.
+
+For player review, freeze on the player's own POV. Ask which angle they could cover and whether a teammate could trade based on visible information and actual comms. Keep predicted opponents and demo-only cues out of advice.
