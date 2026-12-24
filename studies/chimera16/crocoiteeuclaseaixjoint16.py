@@ -36,7 +36,8 @@ def score(p, y, h, count):
         )
 
 
-def main():
+def main(export=False):
+    out = {}
     b, d, src, *_ = data()
     a = read("data", weave)
     l = read("label", store)
@@ -68,6 +69,10 @@ def main():
             ).items():
                 p = np.zeros(len(y))
                 p[keep] = fit(x[keep], y[keep], w, te[i])
+                if export:
+                    full = np.zeros(len(a["i"]))
+                    full[order] = p
+                    out[k + tag + name] = full
                 for rho, value in score(p, y, h, count):
                     if rho == 0:
                         vals[name] = value
@@ -88,6 +93,8 @@ def main():
                 ["subset", "any", "multiple"],
             )
             print(k, flush=True)
+    if export:
+        return out
     pd.DataFrame(rows).to_csv(OUT / "crocoiteeuclaseaixjoint.csv", index=False, float_format="%.10f")
 
 
