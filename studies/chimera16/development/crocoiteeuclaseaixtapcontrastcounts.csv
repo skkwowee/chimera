@@ -1,0 +1,7 @@
+scope,pairs,reads,rounds,series,source_only,other_only,both
+gun_all,21,11,10,9,5,0,2
+gun_blocked,18,8,7,6,4,0,2
+gun_isolated,2,1,1,1,0,0,2
+step_all,37,25,17,13,0,4,1
+step_blocked,31,23,15,12,0,1,1
+step_isolated,18,14,8,8,0,0,1
