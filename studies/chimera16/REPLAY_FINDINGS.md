@@ -10064,3 +10064,5 @@ Adding helper state and geometry lowered strict support Brier from .07841 to .06
 **Duration of the signal.** A two-second forecast of the next duel helped predict which team would lose more players five seconds after the opening, even against a direct model with projected sight lines, aim, cues and prior score. Ten-second evidence depended on the baseline. Round-win gains remain uncertain. See worldhorizon16.py.
 
 **Plant destinations.** Comparing access to both sites reduced strict three-outcome Brier from .552303 to .516138 versus a training-frequency split around the favored site. The joint reply and plant model did not improve round wins. See worldobjective16.py.
+
+**Converting access into a plant.** Across 1,041 development openings, site access reduced 15-second plant Brier from .101004 to .082411. The two-second duel model added little to this endpoint. A small strict winner improvement from transferring the duel adjustment did not hold across splits. See worldconvert16.py.

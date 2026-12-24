@@ -5981,3 +5981,5 @@ Rewind before exposure and ask the player which angle they were prepared to clea
 **After a reply kill.** Count new kills on both sides until two seconds after the opening. In 385 cases with a unique next gun kill, that killer's side led the additional gun exchanges in 327, tied in 52 and fell behind in six. These counts exclude the opening and say nothing on their own about who won the round.
 
 **Reviewing a rotation.** Freeze the replay at the opening kill. Compare the carrier's route to each site and how quickly surviving teammates and defenders could get there. Check the eventual plant separately. In the 518 rounds that reached a plant, the route model favored the eventual site 418 times. This is spectator analysis and cannot establish what the carrier knew.
+
+**Fast plant review.** The top 50 spectator clips ranked by Route included 27 plants within 15 seconds, against 29 expected. Of these, 22 had at least five seconds of lead. The shortlist missed 97 of 124 plants and included 23 false alarms. Review the carrier's path and defender access before suggesting that an opening kill enabled the plant.
