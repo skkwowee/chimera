@@ -42,3 +42,28 @@ The synthetic checks exercise within-team permutation symmetry, inactive players
 | Maps | .083287 | .083176 | .083136 | .082719 | .082946 | .083289 |
 
 World improved point estimates against Direct on all three splits, but each interval included zero. Strict World versus Direct was −.001160 [−.002395, +.000013]. World beat Aux on team and map refits, while strict was nearly tied. Swapping player histories actually lowered team-split winner loss. At 32 ticks on strict, true versus swapped histories improved gunfire Brier from .05756 to .05128 and footstep Brier from .14787 to .12163. Predicting personal behavior benefits from aligned histories. This experiment cannot establish that the win head uses those histories to value coordinated actions. Test explicit attacker-victim predictions and a stronger existing postplant reference next.
+
+## First hit and teammate response
+
+Run `worldeventcheck16.py` and then `worldrace16.py --split strict` under studies/chimera16 using the same environment and working directory as above. Repeat with teams and maps. Use a 460-second timeout per split. The model reuses the ten-player latent transitions. A shared scorer uses each directed pair's final hidden states and observed geometry to distribute probability over 50 possible attacker-victim pairs and no hit. Dead participants receive zero mass. The model predicts three subsequent outcomes for each candidate pair. Team sums of the predicted joint probabilities enter the winner head. The realized future never enters the win prediction.
+
+- The first opposing firearm hit with positive damage in ticks 1–128 defines the pair. Duplicate packets collapse. The 42 tied snapshots split mass equally across distinct pairs. All 14,249 no-hit snapshots remain in overall scoring.
+- Support means a different teammate of the victim damages the attacker with a gun strictly after the first hit and within 128 ticks of it.
+- Kill means the shooter kills that victim with a firearm by the same deadline, including the first hit tick.
+- Trade requires the kill and a subsequent firearm kill of that shooter by a different teammate of the victim by that same deadline. This leaves less time to trade after a late kill. It is a specific sequence definition, not a universal trade statistic.
+
+There are 1,833 distinct first-hit tuples after deduplicating by round, tick and pair across overlapping snapshots. Of those, 237 had support, 1,237 had a kill and 106 had a trade. The forecasts model any qualifying teammate response and do not identify which teammate responds.
+
+The wrong-identity control rotates training labels within live teammates on both sides, preserving event counts, timing and side. The disconnected control learns the pair task but omits its explicit win adjustment. A further baseline keeps each predicted hit probability and multiplies it by the training fold's round-weighted outcome rate given a hit. This separates anticipating contact from predicting how it develops. Scores use squared error on the seed-averaged pair probabilities and conditional heads. The joint event forecasts multiply those averages before summing over pairs.
+
+### Pair choice and winner comparison
+
+For 2,739 reads with one unambiguous next hit and multiple possible pairs, renormalize over hits and compare with a rule proportional to (0.01 + proximity) × (0.01 + aim focus) × (1 + 5 × clear ray). This is an outcome-selected diagnostic. It does not measure how often a live alert would be right. Strict multiclass Brier fell from 0.65829 to 0.64251, paired change −0.01578 [−0.02955, −0.00295]. Team and map changes were −0.02173 and −0.02157. Strict round-weighted top-choice accuracy was 48.52% versus 49.14% for the rule. Top-choice differences spanned zero on all splits.
+
+| T win Brier | World | Directed | Warp | Equal Directed and Warp |
+|---|---:|---:|---:|---:|
+| Strict | .080460 | .081470 | .078101 | .076683 |
+| Teams | .085028 | .084864 | .076334 | .077866 |
+| Maps | .082719 | .082682 | .078081 | .077825 |
+
+Warp uses the existing Poplin value cache with the same scheduled targets. The blend improves the strict point estimate but loses ground on held teams. Retain Warp. The comparison does not support causal player advice. The next test should represent individual potential responders and their access to each fight before reducing the forecast to team totals.

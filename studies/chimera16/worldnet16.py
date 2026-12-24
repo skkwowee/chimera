@@ -72,10 +72,13 @@ class World(torch.nn.Module):
             path = path * 0
         value = F.silu(self.linear("value", torch.cat([c, initial, path], -1)))
         win = (self.linear("win", value) + self.linear("skip", c)).squeeze(-1)
+        if hasattr(self, "directed"):
+            win, pair = self.directed(z, e, m, win)
+            return win, future, pair
         return win, future
 
 
-def fit(arrays, r, folds, mode, seed, steps=220, batch=48):
+def fit(arrays, r, folds, mode, seed, steps=220, batch=48, pairs=None):
     tr, te = folds
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
@@ -89,12 +92,16 @@ def fit(arrays, r, folds, mode, seed, steps=220, batch=48):
         global_state[:, -6:] = 0
     x, h, e, m, c, target, valid, label = map(gpu, (static, hist, edge, live, global_state, y, mask, win))
     dims = [a.shape[-1] for a in (x, h, e, c)]
-    out = np.full((len(r), 121), np.nan, "f")
+    if pairs is not None:
+        from worlddirected16 import Directed, cost, shuffle
+
+        pair_targets = gpu(shuffle(pairs, live) if mode == "wrong" else pairs)
+    out = np.full((len(r), 121 if pairs is None else 205), np.nan, "f")
     count = np.bincount(r)[r]
-    roll = mode in ("world", "swap", "silent", "latent")
+    roll = pairs is not None or mode in ("world", "swap", "silent", "latent")
     for lo in range(0, len(tr), 16):
         train = tr[lo : lo + 16]
-        net = World(len(train), dims)
+        net = World(len(train), dims) if pairs is None else Directed(len(train), dims, mode)
         opt = torch.optim.AdamW(net.parameters(), lr=0.006, weight_decay=0.08, fused=True)
         prob = train / count
         draws = np.stack([rng.choice(len(r), (steps, batch), p=w / w.sum()) for w in prob])
@@ -110,11 +117,13 @@ def fit(arrays, r, folds, mode, seed, steps=220, batch=48):
         for step in range(steps):
             ids = draws[:, step]
             opt.zero_grad(set_to_none=True)
-            value, forecast = predict(ids)
+            value, forecast, *directed = predict(ids)
             loss = F.binary_cross_entropy_with_logits(value, label[ids], reduction="none").mean(1)
             if mode not in ("direct", "latent"):
                 err = (forecast - target[ids]).square() * valid[ids]
                 loss = loss + 8 * err.sum((1, 2, 3, 4)) / valid[ids].sum((1, 2, 3, 4)).clamp_min(1)
+            if pairs is not None:
+                loss = loss + cost(directed[0], pair_targets[ids])
             loss.sum().backward()
             opt.step()
         with torch.no_grad():
@@ -123,7 +132,9 @@ def fit(arrays, r, folds, mode, seed, steps=220, batch=48):
                 subset = [ids[start : start + 256] for ids in groups]
                 size = max(map(len, subset))
                 ii = np.stack([np.pad(ids, (0, size - len(ids))) for ids in subset])
-                pred, states = predict(torch.as_tensor(ii, device="cuda"))
+                pred, states, *directed = predict(torch.as_tensor(ii, device="cuda"))
+                if directed:
+                    states = directed[0]
                 block = torch.cat([pred.sigmoid().unsqueeze(-1), states.flatten(2)], 2).cpu().numpy()
                 for j, ids in enumerate(subset):
                     out[ids] = block[j, : len(ids)]
