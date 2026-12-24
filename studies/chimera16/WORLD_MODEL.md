@@ -221,3 +221,15 @@ At five seconds, strict Brier was .096967 carrier-only, .090075 pooled with the 
 Lag zero in the tables denotes the next scheduled inventory check, 128 to 319 ticks after the opening. Among 842 continuing preplant rounds with a known holder at opening, 744 retained the same observed holder, 25 had a different holder and 73 had no observed live holder. Nine of the 25 changes occurred in rounds where the first holder was dead at the check. Snapshots cannot identify the exact sequence of possession, intent or an unobserved drop.
 
 Forecast the chance the original holder is no longer observed by combining predicted death with a conditional change model for survivors. The diagnostic conditions on reaching the check still preplant. Pooled Brier .085435 versus .097378 for direct state and .089483 for a direct fit with the same player features. The latter interval includes zero. On all 846 held openings, using five-second defender-trained mortality in a winner regression worsened strict winner Brier from .194640 to .196234. Do not promote.
+
+## Who holds C4 at the next check?
+
+Run worldrecipient16.py with the Worldguard, inventory, Commitgrid, Gapcarrier, Gapc4drop and Forkdrops development caches. Lag zero denotes the next scheduled check, 128 to 319 ticks after the opening. Restrict to 1,037 rounds still preplant at that check. A conditional logit assigns probabilities across all living attackers except the current holder, plus no new observed holder. This is a retrospective diagnostic conditional on continuing play.
+
+Locate the most recent observed holder using opening and earlier inventory poses and the verified pre-drop position when newer. This is a proxy for C4 position. Base uses current possession, availability and age of the last point, horizon, sampled owner identity and proximity to the nearer site. Near adds distance to that point. Move adds approach in the last half second and horizontal facing. Wrong rotates those two features among candidates. Stale uses the preceding half-second change in clipped distances with current facing.
+
+Of 842 held cases, 25 showed another holder. All 25 matched that player's recorded pickup during the interval. Of 195 unheld cases, 46 showed a holder. Among the 181 with a location proxy, all 44 new holders matched recorded pickups. Two further inventory changes had no matching event under the strict drop linkage. Event logs were used only for this audit. The later holder need not be the first person to pick up C4.
+
+Strict unheld recipient Brier fell from .426994 to .375333 with distance. Team and map differences had the same sign and wider intervals spanning zero. Among the 44 pickups with a location proxy, Move ranked 34 recipients first versus 33 for nearest. It did not reliably beat distance alone. On 25 switches, nearest ranked 21 first versus 19 for Move.
+
+A winner model integrates new holder probability, current possession and the recipient's site proximity over candidates. Strict winner Brier .200598 versus .200109 direct. Spreading the same change probability uniformly over eligible players was effectively identical. No winner upgrade.

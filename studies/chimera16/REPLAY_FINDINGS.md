@@ -10070,3 +10070,5 @@ Adding helper state and geometry lowered strict support Brier from .07841 to .06
 **Opening carrier risk.** A model trained on noncarriers predicted deaths of the opening C4 holder within five seconds at .087779 Brier in strict development, versus .096967 training only on carriers. Explicit teammate cover did not reliably improve on defender threat features. The player may have handed off C4 before dying. See worldguard16.py.
 
 **Cross-side transfer.** The defender-trained model scored .085531 Brier on five-second mortality of opening T-side C4 holders. The carrier-only model scored .096967. This did not improve round wins. At the next continuing inventory check, only 25 of 842 holders had been replaced by another observed player. See worldtransfer16.py.
+
+**C4 recipient.** Location of the last observed carrier improved predictions when nobody currently held C4. In 44 event-linked pickups with a location proxy, approach and facing identified 34 recipients versus 33 for nearest. Winner integration did not help. See worldrecipient16.py.

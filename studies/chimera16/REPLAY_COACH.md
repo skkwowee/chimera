@@ -5987,3 +5987,5 @@ Rewind before exposure and ask the player which angle they were prepared to clea
 **Reviewing a threatened carrier.** In 846 openings with a C4 holder, the shared survival model's highest 50 forecasts included 33 of the 111 holders who died within five seconds before a plant. It predicted 32.2 and missed 78 elsewhere. Review the actual handoff before describing a bomb drop. These rankings use spectator information.
 
 **Holder changes.** Check the replay between inventory snapshots before calling a handoff. Of 25 different holders observed roughly two to five seconds after the opening, 16 original holders were still alive and nine were dead by the check. Another 73 clips showed no live holder at the check. Neither pattern alone establishes a deliberate pass.
+
+**Checking recoveries.** In the 20 highest-ranked unheld cases with a previous holder location, nine had a new holder at the next check versus 11 expected. Review whether C4 moved after the recorded drop before discussing who could recover it. A pickup by another player does not establish that a pass was intended.
