@@ -5959,3 +5959,5 @@ Rewind before exposure and ask the player which angle they were prepared to clea
 **Warning time matters.** At a 50% threshold, waiting eight ticks before calling a short attempt reduced false alarms from 11 to nine, but only seven calls had a quarter second to spare versus 13 at entry. Calling on either forecast gave 13 timely hits and 12 false alarms. Keep the entry forecast for advance warnings. The later forecast better estimates probability during a replay pause.
 
 **Equal review budget.** At first proximity, ranking 25 clips by the chance of a short attempt yielded 13 with a quarter second of lead, one late and 11 misses. Training explicitly for that lead yielded 11 timely, one late and 13 misses. Keep the simpler ranking for offline review. The top 25 cutoff requires the full replay set.
+
+**After a short release.** Follow the original defuser in spectator review. Among 34 attempts followed by another activation, that player was first back 32 times. Median gap to the next attempt was 3.08 seconds. Seventeen other rounds had no further activation. Avoid assuming a teammate will take over or that the first tap was a deliberate fake.
