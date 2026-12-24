@@ -30,6 +30,7 @@ def detail(
     review=None,
     competition=None,
     pose_features=None,
+    team_features=None,
 ):
     times = np.stack([next_damage(a, i, np.full_like(j, s), j) for s in range(10)], 1)
     hit = times.min(1)[h]
@@ -42,11 +43,16 @@ def detail(
     t = t[h]
     offsets = np.array([-16, -8, 0, 8, 16, 24, 32])
     poses = np.zeros((len(h), len(offsets), 2, 14), "f")
+    if team_features is not None:
+        team = np.zeros((len(h), len(offsets), 10, 8), "f")
+        wounded = a["v"][i[h]]
     for rid, start, _, frames, _ in rounds(d):
         ids = np.flatnonzero(r == rid)
         offset = (t[ids, None] - start + offsets).clip(0)
         left, right = np.where(offset < len(frames))
         k = ids[left]
+        if team_features is not None:
+            team[k, right] = frames[offset[left, right]]
         f = frames[offset[left, right, None], np.c_[v[k], u[k]]]
         poses[k, right, :, :5] = f[:, :, 2:7]
         poses[k, right, :, 5] = f[:, :, 0]
@@ -90,6 +96,10 @@ def detail(
             if competition is not None:
                 if pose_features is not None:
                     pred["pose_features"] = pose_features(poses[take, : col + 1], lag)
+                if team_features is not None:
+                    pred["pose_features"] = team_features(
+                        team[take, col - 1 : col + 1], v[take], u[take], wounded[take]
+                    )
                 competition(
                     d,
                     k,
