@@ -5549,3 +5549,11 @@ At 8% probability of a timely plant with the opening killer traded within two se
 **Compare replies.** Local round 722 tick 36846 precedes the plant by 386 ticks. CT slot 7 kills T slot 2 at plant +1481 ticks. T slot 3 kills CT slot 7 just three ticks later. In round 2137 tick 53909 the plant follows 568 ticks later. CT slot 5 kills T slot 2 at plant +412, and T slot 3 replies 28 ticks later. Three ticks alone cannot establish a reaction to the death.
 
 **Player review.** Rewind before contact. Was your teammate already covering the angle? What could you see, what sound was actually available, and was there a call? Separate an existing crossfire from a deliberate response. Keep unseen enemy positions and inferred knowledge out of advice.
+
+## Euclase Quiver | Was the second player already holding the angle?
+
+Across 477 eligible development rounds, take the first 40% forecast naming a teammate who will hit the enemy in the duel within two seconds while their ally is still alive. Either side can trigger. With multiple possible helpers this flags 85 rounds (17.8%), with 42 hits and 43 misses. Mean prediction 50.6%, observed 49.4%. Median lead on hits is 0.156 seconds. Only two hits leave half a second. Use this for replay review. A live warning would usually arrive too late.
+
+**Spectator clips.** In local round 4067 tick 146754, slot 7 has just hit slot 0. Slot 3 hits slot 7 eleven ticks later, two ticks before slot 0 dies. This counts as support despite the death. At round 1111 tick 40164 the model gives slot 4 a 77.6% chance of helping slot 0 against slot 6. Slot 0 dies six ticks later with no qualifying hit from slot 4.
+
+**Player review.** Rewind a second before the hit. Could you already cover your teammate's crossing? What changed in your view, and was a shot or call available before you turned? Keep hidden opponents and spectator probabilities out of the advice.
