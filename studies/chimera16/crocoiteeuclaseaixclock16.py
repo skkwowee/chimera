@@ -6,7 +6,7 @@ from crocoiteeuclaseaixburst16 import OUT, compare, data, fit, folds, rounds
 from crocoiteeuclaseaixfit16 import read, store, weave
 
 
-def main():
+def prepare():
     b, d, src, n, f = data()
     a = read("data", weave)
     z = read("field", store)
@@ -70,6 +70,12 @@ def main():
     core = np.c_[base, motion]
     own = a["cues"][i, :, u].any(1)
     state = np.c_[core, own]
+    damage = np.c_[x[i, 0, u, 0] - x[i, 1, u, 0], x[i, 1, u, 0] - x[i, -1, u, 0]] / 100
+    return b, d, src, n, i, u, r, state, damage, targets, first, death, pool, z
+
+
+def main():
+    b, d, src, n, i, u, r, state, damage, targets, first, death, pool, z = prepare()
     gun = pool(z["gun"])
     foot = pool(z["foot"])
     designs = dict(
@@ -82,7 +88,6 @@ def main():
         recent=np.c_[state, pool(z["recent"])],
     )
     # Separate the earlier and later halves of the history and account for recent health loss.
-    damage = np.c_[x[i, 0, u, 0] - x[i, 1, u, 0], x[i, 1, u, 0] - x[i, -1, u, 0]] / 100
     past = pool(z["older"])
     fresh = pool(z["recent"])
     designs.update(
