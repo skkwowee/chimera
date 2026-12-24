@@ -5,7 +5,7 @@ import pandas as pd
 from crocoiteeuclaseaixtapupdate16 import OUT, compare, data, folds, grid, models, sample, updates
 
 
-def prepare():
+def prepare(extra=None):
     b, d, src, n, _ = data()
     entry = dict(sample(d))[200]
     ids, lag, o = updates(d, entry)
@@ -44,6 +44,8 @@ def prepare():
         brake=np.c_[base, seq[:, :2]],
         turn=np.c_[base, seq[:, 2:]],
     )
+    if extra is not None:
+        z = extra(d, o, z, mate)
     print("reads, teammate available", len(j), other.any(1).sum())
     code = d.groupby(["series", "demo"]).ngroup().to_numpy()
     lookup = dict(zip(code[n["r"]], src, strict=True))
