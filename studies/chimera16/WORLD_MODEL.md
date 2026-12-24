@@ -75,3 +75,17 @@ Run worldmix16.py with --split strict, teams and maps separately. The two-seed d
 Fit winner log odds on global context plus observed signed hit, support and trade indicators in training folds. For scoring, average hypothetical wins over no hit and each side's hit with no support, support without a trade, or trade. Cap trade mass at support mass for this winner calculation. The Warp update adds half the predicted change from pair to context. No realized matchup or future response enters held-out scoring. Tied hits use fractional targets, including in the training winner regression.
 
 Strict support Brier improved from .031444 for the neural response head to .030228 for Context. Trade improved from .016462 to .015819. Against Space, the aim increment was clearer for support than trades. The aggregate update to Warp was negligible across splits. Do not promote a winner-model change.
+
+## Preplant with all ten alive
+
+Run worldopen16.py separately with --split teams, maps and strict, then worldmarginal16.py. Requires the Oak and Isle development grids. Row, round, winner and fold alignment are checked. Strict excludes both teams, event and map from training. Teams and maps use the smaller core scoring cohort. These are overlapping development tests.
+
+The two steps now predict player roles in first gun damage by 1.5 and 3 seconds and first and second gun kills by 2.5 and 5 seconds. The directed head predicts one of 50 opening gun kill pairs or no unique opening within five seconds. Same-side and counter outcomes refer to the next unique gun kill within that original window. A trade requires that counter to kill the opener within two seconds of the opening. Late openings have less reply time. Same-side includes repeat kills by the opener. None of these labels identifies an intentional reaction.
+
+Wrong rotates the directed labels within sides but keeps role supervision intact. Swap rotates movement and action history within teammates while preserving edge and current features. Disconnected blocks only the directed probabilities from the winner head. Strict opening Brier was .414917 versus .455317 for Wrong and .415033 for Swap. Trade Brier was .028512 versus .028475 for Swap, with 174 trade observations. Win Brier was .232314 versus .231944 direct, paired difference +.000371 (95% series interval -.001540 to +.002188). No support for a winner upgrade or for a distinct effect of matching histories.
+
+### Is the identity of the opponent informative?
+
+Refit the directed model and verify its original score. Within each attacking side, replace the 5 by 5 joint distribution with the outer product of its shooter and victim marginals divided by side mass. This preserves both individual probabilities and the full event and side forecasts. Shooter and victim controls each spread the other role uniformly. Side spreads both uniformly. The unique diagnostic renormalizes over the 50 pairs and scores only windows with a unique opener. It is retrospective.
+
+Strict Brier on 11,581 reads improved from .415983 for the product to .414917 joint. Among the 1,702 unique openings it improved from .835003 to .824018 (difference -.010984, 95% series interval -.013392 to -.008649). The direction held for teams and maps. Most of the gain over a uniform matchup comes from identifying the two players individually. This comparison isolates pairing in the output of one model, not the benefit over an independently trained architecture.
