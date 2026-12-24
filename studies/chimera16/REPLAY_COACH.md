@@ -5859,3 +5859,13 @@ A spectator can freeze a known traded kill and ask which teammate had the best o
 * Round 27466 tick 11596. Slot 3 killed 7 after 48 ticks. Slot 6 got 92.8% conditional probability, but slot 5 answered after 18 ticks. Inspect both POVs before interpreting a clear lateral ray as an available swing.
 
 Without those future facts, take the first Oxford + view forecast per round above a 10% inclusive threshold. Predicting any return covered 235 of 679 rounds with 46 hits, 189 false alarms, 16.3% expected and 19.6% observed (series interval 14.1–25.0%). Median correct lead to the opening death was 0.56 s. Naming a helper covered 142 rounds with 18 hits, 124 misses, 16.4% expected and 12.7% observed (7.1–19.1%). None of the 18 had a full second of lead. Keep these as spectator review filters. For player feedback, use the player's own view and recorded calls to ask whether they could follow their teammate's contact safely. Never supply hidden positions or assume a recorded step was heard.
+
+### Nimes — next duel replay calls
+
+Spectator only. Take the first scheduled read per round with at least two alive on both teams and at least 40% predicted probability of any qualifying death in the chosen window. Compare the most probable ordered pair at identical call times.
+
+* Ticks 1–128 covered 378 of 679 rounds. The joint model gained seven and lost five versus Oxford, giving 128 correct and 250 misses. Forecast 34.1%, observed 33.9% (series interval 28.4–39.0%). Median correct lead .61 s, 31 with a full second.
+* Delayed calls (ticks 33–128) covered 296 rounds. Eight gains and five losses gave 74 correct and 222 misses. Forecast 24.4%, observed 25.0% (19.8–30.6%). Median correct lead .98 s, 36 with a full second. Both changes in accuracy are uncertain.
+* Round 28692 tick 31898. The delayed prediction changed from slot 7 killing 1 to 7 killing 4 (28.3%). The latter happened 40 ticks later. Round 10621 tick 101155 reversed 8 killing 3 into 3 killing 8 (36.4%). The original call was right at 65 ticks.
+
+Use these to select clips. In the player's POV, check which angles a short strafe might expose and whether the player had a teammate able to cover. Verify the path, visible utility and recorded calls before offering feedback. Do not name an unseen opponent or assume that demo cues were perceived.
