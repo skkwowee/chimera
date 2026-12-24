@@ -5877,3 +5877,12 @@ Spectator replay only. On the first read per round with two or more alive on bot
 Round 27694 tick 34074 gave 90.3% for more CT losses. One CT died 11 ticks later and no T died within the window. Round 19984 tick 118959 gave 78.1% for more CT losses. Nobody died until tick +192. Avoid turning the model's confidence into a claim that a player made a mistake.
 
 The stricter delayed ordered-pair call at 40% event probability got 71 of 296 correct, 225 false, matching Oxford's hit count. For player discussion, review the visible crossing angle and whether a teammate could follow safely using the player's own POV and available communication. Never reveal unseen opponents or infer a heard cue from a demo flag.
+
+### Avignon — can we flag a fight before sightlines open?
+
+Spectator review filter. With at least two alive per team and no clear static wall ray between opponents, take the first read per round forecasting at least 50% chance of any death within two seconds. Avignon flagged 229 of 679 rounds with 149 hits and 80 false alarms. Predicted 65.8%, observed 65.1% (series interval 57.9–71.9%). Correct warnings led by a median .95 s and 67 gave a full second. Arles had 144 hits and 78 misses on 222 calls. Coverage changed, so these are different sets of clips.
+
+* Round 18594 tick 107511. The model gave 91.8% for any death. Slot 4 killed 9 after 48 ticks. The model did not identify those players in this call.
+* Round 19511 tick 14514. Even at 96.7%, the first death took 503 ticks. Treat confidence as a reason to inspect the replay, never as proof of a mistake.
+
+In player review, replay the approaching angle from the player's POV. Check whether the teammate was close enough to follow the swing and what was actually communicated. Leave unseen positions and inferred hearing out of advice.
