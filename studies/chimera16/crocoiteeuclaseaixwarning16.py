@@ -29,6 +29,7 @@ def detail(
     earliest,
     review=None,
     competition=None,
+    pose_features=None,
 ):
     times = np.stack([next_damage(a, i, np.full_like(j, s), j) for s in range(10)], 1)
     hit = times.min(1)[h]
@@ -87,6 +88,8 @@ def detail(
             pred["uniform"] = fit(models["aim"][take], y, tr.astype("f"), te)
             pred["root"] = fit(models["aim"][take], y, np.sqrt(w), te)
             if competition is not None:
+                if pose_features is not None:
+                    pred["pose_features"] = pose_features(poses[take, : col + 1], lag)
                 competition(
                     d,
                     k,

@@ -10,7 +10,7 @@ from crocoiteeuclaseaixwarning16 import OUT, audit, compare, detail, main
 from crocoiteeuclasecalicofit16 import fit
 
 
-def experiment(bank, rows, rates, d, k, lag, r, t, u, v, first, lead, y, pred, x, tr, te):
+def experiment(bank, rows, rates, d, k, lag, r, t, u, v, first, lead, y, pred, x, tr, te, variants=None):
     keys = list(zip(r, t, u, v, strict=True))
     if lag == 0:
         bank[k] = {}
@@ -29,6 +29,9 @@ def experiment(bank, rows, rates, d, k, lag, r, t, u, v, first, lead, y, pred, x
         z = initial.copy()
         z[:, cols] = now[:, cols]
         designs[label] = z
+    pairs = [(tag, "frozen") for tag in designs if tag != "frozen"] + [("current", "motion"), ("current", "gaze")]
+    if variants is not None:
+        designs, pairs = variants(initial, now, pred["pose_features"], order)
     w = mask.astype(float)
     w *= 500 / w.sum(1, keepdims=True)
     positive = w * event
@@ -54,7 +57,6 @@ def experiment(bank, rows, rates, d, k, lag, r, t, u, v, first, lead, y, pred, x
             vals[tag] = np.c_[np.bincount(h, (p - target) ** 2) + (mass - event) ** 2, (mass - event) ** 2]
             scores[tag] = np.zeros(len(answer))
             scores[tag][order] = p
-        pairs = [(tag, "frozen") for tag in designs if tag != "frozen"] + [("current", "motion"), ("current", "gaze")]
         compare(rows, d, r[ix], ix >= 0, lag, mode, k[:-1], vals, pairs, ["joint", "event"])
         scores["aim"] = scores["frozen"]
         clips = []
