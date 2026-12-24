@@ -12,7 +12,7 @@ def angle(p, bearing):
     return np.rad2deg(np.arccos((view * bearing).sum(-1).clip(-1, 1)))
 
 
-def features(d, o, z, mate):
+def features(d, o, z, mate, extra=None):
     x = o["x"]
     u = o["u"]
     j = np.arange(len(u))
@@ -72,6 +72,8 @@ def features(d, o, z, mate):
         newstep=np.c_[base, fresh[:, 1]],
     )
     keep = now >= 35
+    if extra is not None:
+        return extra(d, o, h[keep], v[keep], {k: a[keep] for k, a in designs.items()}, np.c_[turn, lock][keep])
     return (
         h[keep],
         {k: a[keep] for k, a in designs.items()},
