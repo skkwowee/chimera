@@ -5512,3 +5512,13 @@ For offline review, bookmark the earliest qualifying read in each of 1,764 devel
 **Spectator clips.** Revisit round 608 at tick 143547. Lumen's teammate-answer alert missed because slot 8 hit slot 2 again first. Merit asks a different question. It gives slot 0 a 75% chance of damaging slot 8 as its own first target within one second. That happens nine ticks later. In round 239 at tick 136328, slot 5 is forecast to hit slot 2 at 51.8%, yet damages slot 3 first after 35 ticks. Review the intervening change in angle.
 
 **Player review.** From the player's own POV, pause before the first shot. Which angle were you holding? What did you see or hear before you moved the crosshair? Verify the replay audio or a recorded call before attributing a reaction. The 69.7% target accuracy in the research notes applies only when a hit is already known to occur under the stated roster restrictions. Use the false alarm counts above when judging bookmarks.
+
+## Euclase North | Will the plant arrive in twelve seconds?
+
+For offline review take the first read per round where the predicted probability of a plant at one specific footprint within twelve seconds reaches 60%. Combine the carrier model's timing with the coverage model's conditional destination forecast. Score all 1,764 development rounds before excluding any ordering ties.
+
+The model flags 534 rounds (30.3%). There are 423 hits and 111 misses. Mean predicted probability is 79.7% against 79.2% observed. Median lead is 5.34 seconds and 240 hits leave at least five seconds. All 111 misses are timing or no-plant failures. At 90% there are 181 hits and 15 misses with median lead down to 4.09 seconds.
+
+**Spectator clips.** At local round 276 tick 152860 the model assigns 82.4% to footprint 2, with slot 0 the last estimated carrier. The plant follows 619 ticks later. Round 253 at tick 143407 has the same estimated carrier slot and footprint and scores 72.7%, but the plant comes 2,031 ticks later. Review what delayed the commitment. The score cannot explain it alone.
+
+**Player review.** From the player's POV, what information supported a commitment? If a teammate left their angle, which route could you still cover? Use only observed cues and documented calls. The carrier estimate and opposing positions belong to spectator analysis.
