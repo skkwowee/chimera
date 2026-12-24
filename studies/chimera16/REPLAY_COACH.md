@@ -5666,3 +5666,11 @@ First strict crossing per eligible round, highest probability on ties. At 50% fo
 **Coverage.** Take the first crossing each round, highest probability on simultaneous calls. At 25% for a specific next casualty, 135 of 456 eligible rounds trigger, 67 correct and 68 false alarms. Average prediction 44.0%, observed 49.6%. Median correct lead 0.50 seconds, with 34 at least that early. The immediate trade cue at 40% gives 31 hits and 22 false alarms in 53 rounds. Mean estimate 53.9%, observed 58.5%, median lead 0.31 seconds. With multiple CTs but only one estimated feasible defuser, the next-death cue at 25% fires twice in 25 rounds and misses both. Suppress this specialist alert.
 
 **Player review.** “When your teammate went down, how much time did you have left after allowing for your route and your kit? Who had agreed to cover the defuse?” Review only the player's own clock cues, kit, route and known teammate calls. Spectator travel estimates and opponent locations stay out of player advice.
+
+## Euclase Warp • Keep the trade window in the replay
+
+**Spectator replay.** Round 2068, tick 24591. Slot 6 kills slot 3. The combined next-casualty model puts 32% on slot 6, who dies 84 ticks later. “The shooter goes down just over a second later. Rewind to see when a second angle opened.” In round 722 at tick 38713, slot 7 kills slot 2. The model flags slot 3 at 47%, yet slot 7 dies three ticks later. At 64 ticks per second that gives under 50 ms. Inspect what was underway before the kill.
+
+**Bookmark quality.** Average the local next-death estimates and the transferred estimates with fire and step reports. Take the first 30% crossing per round, choosing the highest probability on simultaneous calls. Across 456 eligible rounds the blend flags 112, with 56 hits and 56 false alarms. Predicted 49%, observed 50%. Median correct lead is 414 ms and 26 hits lead by at least half a second. The local model alone gets 57 of 110 correct. Keep the local model for now.
+
+**Player review.** “Back up half a second before the first kill. Were you already holding the angle or moving into it? Where could you break contact after the shot?” Show the player's own movement and crosshair. Do not assign a reaction to footsteps or gunfire from demo timing alone.

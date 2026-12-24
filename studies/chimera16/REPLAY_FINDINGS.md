@@ -9359,3 +9359,37 @@ Among the 1,766 candidate teammates, first predict whether that candidate and th
 **Defuse access.** Estimate remaining time as 41 seconds minus bomb age. Subtract travel beyond 60 units at 230 units/s on directed routes, then five seconds with kit or ten without. For active defusers subtract only remaining work using uninterrupted live progress. Two kit reconstructions agree on all live CTs. Six landmarks have active defusers. Clock sensitivity, straight-line travel and rotated kit checks fail to isolate a reliable specific kit effect. In 118 cases no CT has a nonnegative margin and T wins all 118. Treat this as an estimate. Among 311 untied landmarks with exactly one feasible defuser, only 30 have multiple living CTs. The rare case that would distinguish keeping a kit holder alive from simply preserving the last player needs more data.
 
 After Loom run crocoiteeuclasekeel scripts ending in 16.py in order access, next, clock, duel, time, control, score, risk, paired, price, transfer, pool, vulnerable, cross, alert, route, carry, audit. Nine arrays and nine tables reproduced byte for byte. Development only, 2,500 fixed-prediction series resamples and exploratory comparisons without multiplicity correction. Validation and confirmation stay closed. Next separate the effect of training on more rounds from more timestamps by fitting the same grid on kill-containing training rounds only and thinning within rounds.
+
+## Euclase Warp • Wider round coverage improves the original win forecast
+
+**Development candidate.** Added 214 development rounds (5,848 scheduled reads) to the training pool without changing the 679 evaluation rounds. A regularized T victory model uses manpower interactions, live plant equipment, health, kit and bomb routes. Average its prediction with Cant's forecast, add half of Cant's individual and team casualty adjustment and clip to [0,1]. This preserves approximately the original tactical adjustment. The formula uses the already clipped Cant prediction. The selected setting is keeprich1, penalty 0.1 at fold weight mass 500.
+
+| Original grid, 17,176 reads | Cant | Warp | Gain and paired 95% series interval |
+|---|---:|---:|---:|
+| Strict | 0.079722 | 0.078101 | 0.001621 [0.000611, 0.002659] |
+| Teams | 0.077878 | 0.076334 | 0.001544 [0.000618, 0.002512] |
+| Maps | 0.078828 | 0.078081 | 0.000747 [0.000134, 0.001365] |
+
+The penalty-0.5 version gives 0.078105 strict. Omitting the additional half adjustment gives 0.078300 at penalty 0.1. The difference between adjustment strengths is uncertain. These settings were explored on development data. Intervals treat fitted forecasts as fixed and do not adjust for selection. The three refits share rounds. No promotion to validation or independent confirmation.
+
+**Why did training on regular reads help at kills?** Hold penalty, total weight and round balancing fixed. Fit only on training folds and always evaluate on the same 934 held-out kill landmarks. Reproduced Keel's compact grid model and kill-only model. The strict Brier decomposition follows.
+
+| Training sample | Strict Brier |
+|---|---:|
+| Kill observations only | 0.093336 |
+| Random scheduled reads matching each round's kill count | 0.093609 |
+| All scheduled reads in those same 457 rounds | 0.091969 |
+| All scheduled reads in the original 679 rounds | 0.087887 |
+| All scheduled reads after expansion to 893 rounds | 0.085492 |
+
+The random result averages losses over twelve seeds. The strict gain from denser coverage in the same rounds is 0.001640 [0.000600, 0.002780]. Adding the original 222 rounds without eligible kills gains 0.004082 [0.001120, 0.007146]. On map refits that latter gain is uncertain. The additional 214 rounds improve this compact forecast by 0.002396, 0.001441 and 0.001605 on strict, team and map refits respectively. More rounds also change the type of situations observed.
+
+**Timing control.** Match 842 kills in 432 rounds to the next scheduled read within 63 ticks with identical living players and no intervening death. Median lag is 29 ticks. Training at those kills versus those scheduled reads scores 0.094295 versus 0.094081, indistinguishable. The last scheduled observation strictly before each kill gives 0.106759. Training matches exclude 62 of 80 cases with another death within half a second and all nine with a previous or current defuse attempt. Matching affects training only. Future survival never enters the forecast.
+
+**Player-specific evidence.** At penalty 3, add net pressure on low-HP opponents and pressure on CTs whose removal would reduce the best remaining defuse margin. Estimate pressure with current static sightlines, smoke, flash and aim. On the expanded training set, strict grid Brier is 0.079122 versus 0.079597 after rotating aim and flash among live teammates. The gain over rotation is 0.000474 [0.000127, 0.000810], with team and map gains of 0.000387 and 0.000401. Against the same model with neither pressure term, the strict gain interval still includes zero. Explicit mutual aim and potential teammate replies give 0.079042. The strongest blend above uses the route model without these extra terms. Its gain cannot establish that the model learned player reactions.
+
+**Transfer depends on the target.** For next-death identity, sample every fourth scheduled read for training and score all surviving players at the original untied kill landmarks. Strict joint Brier is 0.368642 with sight, aim and motion, 0.379125 rotating players and 0.378424 using earlier gaze at the frozen current bearing. Recent fire and step reports improve this to 0.364404 versus 0.366551 rotating the reports, an uncertain identity effect. Keel's local fit remains better at 0.356949. Demo reports do not establish hearing, vision or intent.
+
+Each added round comes from a development demo with identical fold membership across all its existing examples. Use the demo only to recover training masks and the actual round for its label. Assert no train/test round overlap. Map folds may share series across maps. Primary scores average within rounds with 2,500 series resamples.
+
+After Keel run crocoiteeuclasewarp scripts ending in 16.py in order sample, match, factor, phase, support, expand, ray, grow, gain, contact, survive, constrain, help, test, alert, blend. Nine arrays and seven tables reproduced byte for byte. Next run leave-one-series influence checks and refit next-casualty models on a mixture of kill and ordinary reads with explicit landmark indicators.
