@@ -5674,3 +5674,11 @@ First strict crossing per eligible round, highest probability on ties. At 50% fo
 **Bookmark quality.** Average the local next-death estimates and the transferred estimates with fire and step reports. Take the first 30% crossing per round, choosing the highest probability on simultaneous calls. Across 456 eligible rounds the blend flags 112, with 56 hits and 56 false alarms. Predicted 49%, observed 50%. Median correct lead is 414 ms and 26 hits lead by at least half a second. The local model alone gets 57 of 110 correct. Keep the local model for now.
 
 **Player review.** “Back up half a second before the first kill. Were you already holding the angle or moving into it? Where could you break contact after the shot?” Show the player's own movement and crosshair. Do not assign a reaction to footsteps or gunfire from demo timing alone.
+
+## Euclase Weft • Did the turn start before the tap?
+
+**Spectator replay.** Round 20351 at tick 124493. Slot 9 starts defusing. Slot 3 is 25.7° off the bomb bearing, moves farther away at +8 ticks, then closes to 7.3° at +32 and deals damage at +43. A footstep from slot 9 is recorded in the preceding quarter second. “The turn comes after the start, but there was already movement near the bomb.” Round 20751, tick 164576, makes a useful counterexample. Slot 3 had already turned from 51.8° off to 28.2° before slot 9 started. At +8 the angle is 7.3°. The first subsequent gunshot from slot 3 arrives only at +131. Avoid claiming what the player heard.
+
+**Next-casualty bookmarks.** Use the first 30% crossing per round, highest probability on ties. The 25% kill-weight model with sound reports triggers in 128 of 456 eligible rounds. It identifies the next casualty correctly 63 times with 65 false alarms. Mean prediction 51.4%, observed 49.2%. Median correct lead is 578 ms and 33 hits lead by at least half a second. Keel's local model calls 110 with 57 hits, 53 false alarms and 406 ms median lead. The mixed model gets six more right and twelve more wrong. Keep these for offline review.
+
+**Player review.** “Start half a second before the defuse. Which angle were you already holding? When you turned, who was covering the angle you left?” Use the player's own view and known calls. A demo marker alone cannot tell us the sound reached a player.
