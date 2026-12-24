@@ -5906,3 +5906,10 @@ For a player review, hide enemy outlines and ask which angle the player was clea
 * Round 5553 tick 6678. Slot 9 moved 64 units in the opposite direction despite a 98.2% forecast toward slot 1.
 
 For player review, hide outlines and ask which angle the player was already moving to clear and what new information justified continuing or stopping. Keep the shooter location and model score in spectator review.
+
+**First wound review, spectator only.** Among 853 teammates at the first eligible wound in each round, a 20% risk cutoff flagged 52 reads. The average forecast was 38.1% and 18 of 52 died within two seconds (34.6%). This caught 18 of 48 deaths with 34 false alarms. Median lead among hits was 71.5 ticks, about 1.12 seconds. At 50% only 5 of 11 flagged players died despite an average forecast of 69.7%. These small samples do not support live warnings.
+
+* Round 27433 tick 179764. Slot 9 was assigned 93.4% risk and died 45 ticks later.
+* Round 19015 tick 173708. Slot 9 was assigned 88.0% risk and had no recorded death within two seconds.
+
+Use both clips together. From the player's view, pause when the teammate takes damage and ask which angles are already covered, what information reached the player and which route allows a trade. Reserve opponent positions and scores for the spectator pass.

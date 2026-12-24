@@ -7,7 +7,7 @@ from crocoiteeuclaseaixfit16 import data, folds
 from crocoiteeuclasequiverassist16 import store
 
 
-def main():
+def main(audit=None):
     b, d, src, n, _ = data()
     with np.load(store("land")) as a, np.load(store("ally")) as z, np.load(store("ray")) as ray:
         keep = z["defensive"] & (a["lag"][z["i"]] == 0) & np.isin(a["r"][z["i"]], n["r"])
@@ -57,6 +57,8 @@ def main():
         models.update(
             pool=np.c_[motion, pooled], joint=np.c_[core, pooled], fakejoint=np.c_[motion, exposure(wrong), pooled]
         )
+        if audit is not None:
+            return audit(b, d, src, n, a, i, j, live, motion, pooled)
         rows = []
         index = dict(zip(n["r"], src, strict=True))
         for key, tr, te in folds(b, np.array([index[rid] for rid in r])):
