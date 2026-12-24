@@ -5977,3 +5977,5 @@ Rewind before exposure and ask the player which angle they were prepared to clea
 **Interpreting the shortlist.** With recalibration, the highest 50 spectator forecasts expected 11.6 targets to take damage from multiple players and 10 did. The original ranking expected 24.3 and produced 11. The revised estimate is more realistic for this group but still leaves 40 false alarms. Treat these clips as candidates for review.
 
 **Calling a busy fight.** A replay reviewer can flag that several players are exposed at once. Avoid naming the likely winning side on that evidence alone. The model improved predictions of total deaths within two seconds without improving which team lost more players.
+
+**After a reply kill.** Count new kills on both sides until two seconds after the opening. In 385 cases with a unique next gun kill, that killer's side led the additional gun exchanges in 327, tied in 52 and fell behind in six. These counts exclude the opening and say nothing on their own about who won the round.
