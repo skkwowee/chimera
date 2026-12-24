@@ -1,0 +1,6 @@
+scope,rounds,listeners,pairs,source_only,other_only,both
+all,469,1307,1950,190,114,73
+blocked,431,1117,1643,113,87,59
+clean,429,1110,1633,112,84,58
+ct,351,640,951,90,49,28
+t,322,667,999,100,65,45
