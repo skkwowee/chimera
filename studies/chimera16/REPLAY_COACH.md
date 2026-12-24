@@ -5985,3 +5985,5 @@ Rewind before exposure and ask the player which angle they were prepared to clea
 **Fast plant review.** The top 50 spectator clips ranked by Route included 27 plants within 15 seconds, against 29 expected. Of these, 22 had at least five seconds of lead. The shortlist missed 97 of 124 plants and included 23 false alarms. Review the carrier's path and defender access before suggesting that an opening kill enabled the plant.
 
 **Reviewing a threatened carrier.** In 846 openings with a C4 holder, the shared survival model's highest 50 forecasts included 33 of the 111 holders who died within five seconds before a plant. It predicted 32.2 and missed 78 elsewhere. Review the actual handoff before describing a bomb drop. These rankings use spectator information.
+
+**Holder changes.** Check the replay between inventory snapshots before calling a handoff. Of 25 different holders observed roughly two to five seconds after the opening, 16 original holders were still alive and nine were dead by the check. Another 73 clips showed no live holder at the check. Neither pattern alone establishes a deliberate pass.
