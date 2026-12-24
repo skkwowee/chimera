@@ -107,6 +107,7 @@ def main(extra=None):
             bank,
             aim,
             target,
+            x,
         )
     designs = dict(
         base=base, turn=np.c_[base, change(0)], wrong=np.c_[base, change(1)], aim=aim, full=np.c_[aim, change(0)]

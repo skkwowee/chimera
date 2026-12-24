@@ -5,15 +5,7 @@ import pandas as pd
 from crocoiteeuclaseaixtapreplywin16 import OUT, compare, folds, grid, main
 
 
-def run(b, d, source, r, tick, u, v, frame, recent, clear, wall, view, bank, aim, target):
-    j = np.arange(len(r))
-    slots = np.arange(10)
-    live = frame[:, :, 0] > 0
-    ally = live & (slots // 5 == u[:, None] // 5) & (slots != u[:, None])
-    wrong = v.copy()
-    for step in range(4, 0, -1):
-        alt = v // 5 * 5 + (v + step) % 5
-        wrong = np.where(live[j, alt], alt, wrong)
+def outcomes(r, tick, u, v, bank, target):
     labels = []
     for rid, t, l, s in zip(r, tick, u, v, strict=True):
         lo, hi = np.searchsorted(bank[0], [rid, rid + 1])
@@ -27,7 +19,19 @@ def run(b, d, source, r, tick, u, v, frame, recent, clear, wall, view, bank, aim
         first = kill & (actor == s) & (victim >= 0) & (victim < 10) & (victim // 5 == l // 5)
         lost = et[first].min(initial=t + 129)
         labels.append([help_hit.any(), retaliation.any(), (retaliation & (et > lost)).any()])
-    y = np.c_[labels, target[:, 2:]].astype(float)
+    return np.c_[labels, target[:, 2:]].astype(float)
+
+
+def run(b, d, source, r, tick, u, v, frame, recent, clear, wall, view, bank, aim, target, history):
+    j = np.arange(len(r))
+    slots = np.arange(10)
+    live = frame[:, :, 0] > 0
+    ally = live & (slots // 5 == u[:, None] // 5) & (slots != u[:, None])
+    wrong = v.copy()
+    for step in range(4, 0, -1):
+        alt = v // 5 * 5 + (v + step) % 5
+        wrong = np.where(live[j, alt], alt, wrong)
+    y = outcomes(r, tick, u, v, bank, target)
 
     def geometry(a):
         dist = np.linalg.norm(frame[:, :, 2:5] - frame[j, a, None, 2:5], axis=2)
