@@ -5642,3 +5642,11 @@ Use the first threshold crossing per round. The last row starts a separate clock
 **Spectator clips.** Round 295 at tick 160713, projecting both players raises the opportunity estimate from 23.5% to 52.2%. Slot 3 gains the estimated opening at +57 ticks and damages 7 at +80. Slot 7 hits back three ticks later. Slot 3 kills 7 at +93. Three ticks cannot distinguish a conscious reaction from fire already underway. In round 399 at tick 30766, slot 6 against 3 scores 53.3% but neither the opening nor damage arrives in the forecast window.
 
 **Player review.** Rewind before contact. Did you have room to stop before firing? Could a teammate have traded if you lost the duel? Check the friendly cameras and calls. Only three correct return marks led by half a second or more. Use these for replay review.
+
+## Euclase Cant • Was the burst already underway?
+
+**Spectator replay.** Round 295, tick 160905. Slot 3's estimated line to slot 6 opens 46 ticks later. Fire and damage follow another 16 ticks later. In round 663 at tick 9141 the model gives 76% for an opening within a second and misses. Show the model as a replay bookmark. Even a clear geometric line cannot tell us who noticed whom.
+
+First strict crossing per eligible round, highest probability on ties. At 50% for an opening within one second, 302/648 rounds trigger, 211 correct and 91 false. Mean prediction 69.1%, observed 69.9%. Median correct lead 188 ms with only 33 at least half a second early. At 35% for a damaging reply from the later landmark, 124/310 rounds trigger, 61 correct and 63 false. Mean prediction 44.2%, observed 49.2%. Median correct lead 156 ms, just three at least half a second early. Suppress the slow-shot cue entirely at 20% with 51 misses in 54 calls.
+
+**Player review.** “Rewind a quarter second before you took damage. Were you already firing? Step through your next two shots and check where your crosshair went as you slowed down.” Use the player's own view and shot timestamps. A regular firing interval alone cannot show that the hit triggered a reaction, that footsteps were audible or that a teammate called the play.
