@@ -5729,3 +5729,13 @@ Spectator replay only. Wait half a second after the kill. Require both sides ali
 
 ### Euclase Spool — spectator trade watch
 First .20 crossing every eight ticks through +32 named 69 correct in 166 calls across 456 rounds (97 false, mean forecast 38.52%, observed 41.57%). Median correct lead .4375 s, 30 at least half a second vs 22 at death only. Round 7151 tick 187071 flagged slot 5 with 69 ticks to spare. Round 96 tick 53965 flagged slot 8 who damaged the killer without trading. Keep names spectator-only. Ask players what their own angle and comms allowed them to cover.
+
+### Euclase Braid — call the return and survival separately
+
+**Spectator replay.** After a qualifying kill, check every eight ticks through +32. At the first .50 crossing per round take the highest-scoring surviving ally of the victim. The target is a firearm return on the killer by +128 with no recorded death of the returner through that deadline. A separate kill can occur in between. At 64 Hz the deadline is two seconds from the original kill, so a late return has less survival time to satisfy.
+
+On 456 eligible development rounds, 108 contained a possible success. The strict cover model called 74 rounds and got 49 right (66.2%, series interval 56.3–75.9%, mean forecast 68.3%). Three of 25 false alarms got the return but died. Correct calls had median lead .344 s, with 32 at least .25 s early and only 13 at least .50 s early. Round 1251 tick 123783 rated slot 0 at .817 to return on slot 6. The return came 79 ticks later and slot 0 survived the deadline. In round 2666 tick 11973 the .551 call on slot 2 got the return on slot 9 after 17 ticks, but slot 2 died before the deadline.
+
+**Early warning remains weak.** For the separate task of naming any return with at least half a second of lead, match 166 calls retrospectively by unlabeled round maxima. Strict hits were 30 using raw return risk, 22 using a direct lead target and 32 combining return probability with conditional timing and cover (difference vs raw +2 [−5,+9]). Team and map refits gave +2 and −3. At a fixed .10 for the latter model, 33 of 172 calls were timely, 28 more named the right player too late, and the mean forecast was .167 against .192 observed. These results support replay review only.
+
+**Player review.** “Freeze your POV as your teammate falls. Which angle can you clear from here? If you swing, what can your teammate cover, and where can you fall back?” Keep opponent locations, slot forecasts and spectator rays out of player prompts.
