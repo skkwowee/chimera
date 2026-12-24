@@ -5833,3 +5833,11 @@ Round 7026 tick 121200 is a useful trade clip. Slot 1 killed slot 7 after 97 tic
 The specialist blend on projected openings hit 102 of 259 with 157 misses and .98 seconds median lead. It expected 35.1% versus 39.4% observed [32.8%, 46.8%]. There were 51 hits at least one second ahead. The race picked the correct winner in 64 of the 102 hits. Prefer marking the potential encounter over predicting a winner.
 
 Round 7223 tick 222496 flagged a possible opening between slots 4 and 9. Slot 9 killed slot 4 after 107 ticks. Round 17225 tick 41938 flagged slots 0 and 6, but the kill came after only 27 ticks. For player review show only their POV and known communications. Ask when they expected the angle to open and whether a teammate was ready to follow. A demo footstep flag alone cannot establish that they heard it.
+
+### Euclase Tartan
+
+**Spectator replay.** Require two or more live players per side and a currently blocked, smoke-free pair whose projected line opens within a second. Bookmark the first qualifying read per round. A hit means this pair supplies the next death by opposing firearm in ticks 33–128, in either direction.
+
+At .20, the combined model marked 263 of 328 eligible rounds, finding 100 of 184 possible hits. It expected 38.0% and hit 38.0% [31.2%, 44.9%] in 3,000 series draws. Of 163 misses, 25 were premature deaths, 109 had no qualifying death, and 29 involved other players. Median lead was .97 seconds. Of 100 hits, 47 gave at least a second of warning, 63 picked the winner correctly and nine led to trades. At .30 there were 96 hits and 116 misses. Selection time changes with the threshold.
+
+Round 23961 tick 140657 scored slots 1 and 7 at 57%. Slot 1 killed slot 7 after 69 ticks. In round 10846 tick 5539 slot 9 killed slot 2 after 41 ticks and slot 1 traded 87 ticks later. Round 19984 tick 118895 scored slots 1 and 9 at 71%, but no qualifying death occurred in the window. In player review, stick to their own view and communications. Ask when they expected contact and who could cover the angle. Leave opponent forecasts in the spectator analysis.
