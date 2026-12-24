@@ -5682,3 +5682,13 @@ First strict crossing per eligible round, highest probability on ties. At 50% fo
 **Next-casualty bookmarks.** Use the first 30% crossing per round, highest probability on ties. The 25% kill-weight model with sound reports triggers in 128 of 456 eligible rounds. It identifies the next casualty correctly 63 times with 65 false alarms. Mean prediction 51.4%, observed 49.2%. Median correct lead is 578 ms and 33 hits lead by at least half a second. Keel's local model calls 110 with 57 hits, 53 false alarms and 406 ms median lead. The mixed model gets six more right and twelve more wrong. Keep these for offline review.
 
 **Player review.** “Start half a second before the defuse. Which angle were you already holding? When you turned, who was covering the angle you left?” Use the player's own view and known calls. A demo marker alone cannot tell us the sound reached a player.
+
+### Euclase Heddle · Replay the reply
+
+**Spectator replay only.** Before any tap, flag the first scheduled read where the CT with most estimated defuse slack has at least .30 modeled risk of dying within two seconds. Duel uses both teams' poses, including obstructed bearings. With equal training weight per read, strict development calls covered 320/679 rounds. Of 370 rounds with at least one eligible positive read, 135 were correctly flagged. Mean forecast 46.2%, observed 42.2%, 185 false calls, median true lead 0.344 s and only 59 hits with at least half a second. Team and map precision was 43.2% and 42.4%. Equal training weight per round gave 120/367 hits against a 45.9% mean forecast. Lowering the frame threshold to .20 gave 153/420 hits, 35.3% predicted and 0.578 s median lead. These are replay bookmarks.
+
+- Round 6499, tick 26767. Slot 7 has the most estimated slack. The model gives 42.8% risk. The CT dies 20 ticks later, a teammate kills the shooter within two seconds and CT wins. Review the spacing before the first death.
+- Round 189, tick 101423. Slot 7 takes damage but survives the window despite a 45.6% estimate. Count this as a false alarm. In total 57 of 185 false alarms included damage from a T.
+- Among .30 calls with another live CT and a T firearm kill of the selected player, CT won 6/8 with a teammate firearm reply on the killer within two seconds versus 8/58 without one. The .20 cut gives 14/17 and 10/69. Small overlapping samples, different rosters and clocks, and replies observed only afterward. These numbers cannot estimate the effect of forcing a trade.
+
+**Player review prompt.** “Before you cross, who has the kit, and can your teammate cover the same angle in time? Pause on your own view and check the gap.” Keep spectator risk and enemy locations out of the prompt.
