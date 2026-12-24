@@ -12,7 +12,7 @@ from crocoiteeuclaselyonlink16 import bank
 from crocoiteeuclaselyonprice16 import branch
 
 
-def forecasts(b, a, d, rows):
+def forecasts(b, a, d, rows, controls=False):
     z = read("field", store)
     labels = read("sight", store)
     i, u, v = [a[k] for k in ("i", "u", "v")]
@@ -44,6 +44,8 @@ def forecasts(b, a, d, rows):
     spacing = np.c_[np.log1p(gap), np.exp(-gap / 300), np.log1p(length(axis - delta))]
     angle = np.c_[cosine, cosine**2]
     x = dict(state=base, space=np.c_[base, spacing], angle=np.c_[base, angle], shape=np.c_[base, spacing, angle])
+    if controls:
+        x = dict(state=base, space=x["space"], helper=np.c_[base, spacing[:, :2]], duel=np.c_[base, spacing[:, 2]])
     j = t[actual]
     r = a["r"][j]
     targets = dict(trade=a["responder"][j] == helper[actual], sight=labels["visible"][:, 1:].any(1))
@@ -52,6 +54,8 @@ def forecasts(b, a, d, rows):
         assert not tr[te[t], t].any()
         w = tr[:, j].astype("f") / np.bincount(r)[r].astype("f")
         for target, y in targets.items():
+            if controls and target == "trade":
+                continue
             vals = {}
             for tag, design in x.items():
                 p = fit(design[actual], y, w, te[t], predict=design)
@@ -69,17 +73,25 @@ def forecasts(b, a, d, rows):
                 "given_pair",
                 k[:-1],
                 vals,
-                [("shape", "state"), ("shape", "space"), ("shape", "angle"), ("angle", "state"), ("space", "state")],
+                [("space", "state"), ("helper", "state"), ("duel", "state"), ("space", "helper"), ("space", "duel")]
+                if controls
+                else [
+                    ("shape", "state"),
+                    ("shape", "space"),
+                    ("shape", "angle"),
+                    ("angle", "state"),
+                    ("space", "state"),
+                ],
                 [target],
             )
     return result
 
 
-def main():
+def main(control=None):
     b, d, src, n, f = data()
     a = read("data", weave)
     rows = []
-    net = forecasts(b, a, d, rows)
+    net = forecasts(b, a, d, rows, control is not None)
     pack = bank()
     z = shares()
     parts = correction()
@@ -105,15 +117,25 @@ def main():
         cost = price[k + "slack128"]
         vals = {}
 
-        models = dict(base=rate)
-        for tag in ("state", "space", "angle", "shape"):
-            direct = net[k + "trade" + tag].clip(0, 1)
-            models[tag] = direct
-            models["blend" + tag] = (direct + rate) / 2
-            for target in ("trade", "sight"):
-                shift = net[k + target + tag] - net[k + target + "state"]
-                factor = np.exp(shift.clip(-2, 2))
-                models[target + tag] = rate * factor / (1 - rate + rate * factor)
+        if control is not None:
+            models, plans = control(a, net, k, rate)
+        else:
+            models = dict(base=rate)
+            for tag in ("state", "space", "angle", "shape"):
+                direct = net[k + "trade" + tag].clip(0, 1)
+                models[tag] = direct
+                models["blend" + tag] = (direct + rate) / 2
+                for target in ("trade", "sight"):
+                    shift = net[k + target + tag] - net[k + target + "state"]
+                    factor = np.exp(shift.clip(-2, 2))
+                    models[target + tag] = rate * factor / (1 - rate + rate * factor)
+            plans = [(tag, "base") for tag in models if tag not in ("base", "tradestate", "sightstate")] + [
+                ("shape", "state"),
+                ("shape", "space"),
+                ("shape", "angle"),
+                ("blendshape", "blendstate"),
+                ("sightshape", "tradeshape"),
+            ]
         for tag, response in models.items():
             late = p
             allp = q + late
@@ -131,13 +153,6 @@ def main():
                 ((dist - np.eye(9)[obs]) ** 2).sum(1),
                 (pred - y) ** 2,
             ]
-        plans = [(tag, "base") for tag in models if tag not in ("base", "tradestate", "sightstate")] + [
-            ("shape", "state"),
-            ("shape", "space"),
-            ("shape", "angle"),
-            ("blendshape", "blendstate"),
-            ("sightshape", "tradeshape"),
-        ]
         compare(
             rows,
             d,
@@ -150,7 +165,8 @@ def main():
             plans,
             ["order", "unanswered", "return", "given", "counts", "win"],
         )
-    pd.DataFrame(rows).to_csv(OUT / "crocoiteeuclaseaixtriangle.csv", index=False, float_format="%.10f")
+    name = "triangle" if control is None else "offset"
+    pd.DataFrame(rows).to_csv(OUT / ("crocoiteeuclaseaix" + name + ".csv"), index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
