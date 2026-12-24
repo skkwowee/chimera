@@ -11,10 +11,12 @@ def gpu(x):
     return torch.as_tensor(x, device="cuda", dtype=torch.float32)
 
 
-def fit(x, y, w, te):
+def fit(x, y, w, te, predict=None):
     X = gpu(x)
     Y = gpu(y)
-    pred = np.zeros(len(y), "f")
+    predict = x if predict is None else predict
+    assert len(predict) == len(te)
+    pred = np.zeros(len(te), "f")
     for start in range(0, len(w), 32):
         m = gpu(w[start : start + 32])
         m = m / m.sum(1, keepdims=True)
@@ -38,7 +40,7 @@ def fit(x, y, w, te):
             coef = beta / scale
             bias = alpha - (mean * coef).sum(1)
             local = te[rows] - start
-            pred[rows] = expit(bias.cpu().numpy()[local] + (coef.cpu().numpy()[local] * x[rows]).sum(1))
+            pred[rows] = expit(bias.cpu().numpy()[local] + (coef.cpu().numpy()[local] * predict[rows]).sum(1))
     assert np.isfinite(pred).all()
     return pred
 
