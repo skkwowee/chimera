@@ -7,7 +7,7 @@ import pandas as pd
 from crocoiteeuclaseaixwarning16 import OUT, audit, detail, main
 
 
-def review(records, d, k, lag, r, t, u, v, first, lead, y, pred):
+def episodes(r, t, u, v):
     order = np.lexsort((v, u, t, r))
     start = np.r_[0, np.flatnonzero((np.diff(t[order]) != 0) | (np.diff(r[order]) != 0)) + 1]
     groups = []
@@ -18,6 +18,11 @@ def review(records, d, k, lag, r, t, u, v, first, lead, y, pred):
             continue
         last[r[a]] = t[a]
         groups.append(h)
+    return groups
+
+
+def review(records, d, k, lag, r, t, u, v, first, lead, y, pred):
+    groups = episodes(r, t, u, v)
     ix = np.array([h[0] for h in groups])
     series = np.unique(d.iloc[r[ix]].series.to_numpy(), return_inverse=True)[1]
     rng = np.random.default_rng(117)
