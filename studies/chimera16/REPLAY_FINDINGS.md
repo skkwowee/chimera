@@ -9452,3 +9452,29 @@ Development only, same folds and scheduled reads as Heddle. Across 893 rounds, 3
 **Round value remains difficult.** A 17-way tree distinguishes the residual plus victim side × early/late × involvement of the CT with most slack × return. Fit pooled victory values using route features and observed training branches, including casualty counts, team depletion and slack interactions. Integrating the rolling helper law scored .078624 strict vs .079083 direct and .078101 Warp. Adding the change from uniform eligible responders to individualized responder predictions (including the change in total reply mass) to Warp gave .078047 strict, .076276 teams, .078015 maps. Strict difference −.000054 [−.000120, +.000007]. Removing any one series kept the point gain, but space alone gave .078060. Keep Warp. All intervals use 2,500 frozen-prediction series resamples, excluding training and search uncertainty. These are predictive comparisons.
 
 Run crocoiteeuclaseweave…16.py after Heddle in order data, features, race, choice, reply, price, law, score, pairs, effect, third, return, who, alert, frame, lead, scale, isolate. Next test whether the exact returning player's survival, kit and route change value after conditioning on casualty counts. The present win model sums over responder identity.
+
+### Euclase Shuttle · Who answers, who taps and who finishes?
+
+Development only. Same 23,024 scheduled reads and 893 rounds for fold construction, scoring 17,176 original reads across 679 rounds and 61 series. Lower Brier is better. Average within round first. Intervals use 2,500 frozen-prediction series resamples and omit search and refit uncertainty.
+
+**Isolate responder identity.** Keep Weave's estimated first pair, time bin and rolling reply probability fixed. Redistribute only conditional responder shares over live teammates of the hypothetical victim excluding that victim. Shares are time-invariant under Weave's shared time coefficient. Learn training-fold branch values with signed HP, equipment, route proximity, kit, slack, margin over the next CT and sole-kit status for the players lost. Add the responder's resources relative to eligible teammates. Use current inventory and route proxies throughout, without assuming a future kit pickup. Reconstructed player masses and collapsed value forecasts match Weave. Removing responder terms makes all redistributions identical.
+
+- Given that a reply occurred with multiple eligible teammates, uniform identity Brier was .580192 vs .390849 for current focus, .409541 for space and .412637 for exchanged gaze. Correct vs exchanged difference −.021788 [−.039487, −.002192]. Only 93 distinct first kills in 84 rounds qualify. Just 18 have CT responders with mixed kit status across candidates.
+- Across the entire grid, assigning responder identity instead of uniform shares moved estimated win probability by .000140 on average, at most .031459. Strict win Brier difference −.000004 [−.000027, +.000018]. Changing reply frequency too and applying the combined delta to Warp yielded .078048 vs .078101 [difference −.000122, +.000014]. Keep Warp. The identity prediction is useful for describing a trade, but its incremental win signal is tiny.
+
+**Separate first touch from completion.** The grid covers 281 rounds with a tap. All 232 CT wins have an event-confirmed finisher. Only eight switched away from the first starter. A categorical model competes five possible finishers against T victory. Center actor features within the live CT group and subtract log live count from CT logits. With actor features zeroed, the marginal prediction matches binary route logistic regression. Adding movement and facing changed strict victory Brier from .079542 to .079534. Exchanged motion scored .079530.
+
+Predicting initiation then conditional conversion gave .081107 for the route baseline. Separating taps by whether a T remains alive gave .080715 with a smoothed training-fold conversion rate for uncontested starts. Static rays from T eyes to the bomb area and flash-adjusted facing hurt direct win estimates (.079542 to .080324). Those rays omit smoke and give no evidence of what a player perceived.
+
+**Timing matters for the role forecast.** Predict the chance of an attempt within four seconds, then distribute that mass over living CTs. Score five slots plus no attempt. The incidence model uses route, current geometry, movement and bomb facing. A conditional starter model using state and bomb facing without the extra speed terms performed best among these selected comparisons.
+
+| First starter within four seconds | Strict | Teams | Maps |
+|---|---:|---:|---:|
+| Route baseline for both stages | .065541 | .064447 | .065996 |
+| Movement and facing in both | .063059 | .061836 | .063040 |
+| State and facing for role selection | .062725 | .061525 | .062780 |
+| Exchange live CT gaze vectors, same incidence | .063173 | .061986 | .063139 |
+
+Strict current vs exchanged −.000448 [−.000880, −.000071]. Current vs half-second-old gaze on today's bearings −.000260 [−.000594, +.000030]. Neither comparison establishes reaction or intent. A thresholded first-call check in REPLAY_COACH shows why this is still exploratory.
+
+Reproduce after Weave using crocoiteeuclaseshuttle…16.py in order law, value, integrate, score, identity, access, gate, result, actor, rank, finish, compete, terminal, calls, watch, contest, watchscore, bearing. Next test event-aligned changes in who approaches and who covers after an ally dies or reaches the site. Measure role switches before the tap with matched clocks and live counts.

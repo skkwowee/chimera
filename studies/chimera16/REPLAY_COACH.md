@@ -5703,3 +5703,15 @@ For any teammate returning the kill within two seconds of the first kill, .10 ga
 - Round 96, tick 54016. The 44.3% call had 8 killing 1. Nine ticks later 1 killed 8. The contact was imminent but the direction was wrong. Avoid declaring a duel won before it resolves.
 
 Player review prompt using only friendly information and the player's own view — “Freeze before the peek. Which teammate can follow you, and how long until they have the same angle?”
+
+### Euclase Shuttle · Who will start the defuse?
+
+**Spectator replay.** Mark the first time any CT has at least .15 estimated probability of being the first starter within four seconds. Choose the most likely slot. The state and facing model issued 187 calls in 679 strict development rounds. It identified the right starter in 62 of 161 rounds containing a target. Among 125 false alarms, 10 had the wrong starter and 115 had no tap within four seconds. Mean forecast 28.6%, observed 33.2%. Median correct lead 2.31 seconds, 53 hits at least a second early and 38 with a T still alive at the tap. Team and map refits hit 60/189 and 65/187.
+
+A control exchanging motion and facing among live teammates across both stages hit 69/189 at the same cutoff. The full-grid score advantage did not guarantee better first calls. Use the estimate to select clips for review.
+
+- Round 3815 at tick 198079. Slot 7 was 217 units away without a recorded kit. Estimated first-start probability 53.5%. Slot 7 started 107 ticks later with a T still alive. CT won.
+- Round 2853 at tick 103732. The forecast picked slot 9 at 19.1%. Slot 7 started 213 ticks later. Review when the two players settled on their roles.
+- Round 359 at tick 12038. The forecast favored slot 8 at 58.1%. There was no attempt. The replay label alone cannot tell us why.
+
+**Player review.** “Pause when you enter the site. Who has the kit, who is closest, and who has called the defuse? If you’re covering, which angle can you hold without blocking your teammate?” Keep the model's spectator-only information out of the prompt.
