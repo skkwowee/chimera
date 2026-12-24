@@ -5628,3 +5628,17 @@ In round 137 at tick 73193, the model gives slot 3 a 64.2% chance of a clear, al
 Only one of the 25 correct new-alignment marks passed the moving-target check for the first newly aligned teammate. Use the broad marks to find clips, then inspect the cameras.
 
 **Player review.** Before changing angles, what could you confirm about your teammate's line? If they took contact, could you help them without crossing another exposed lane? Check the timing from both friendly perspectives without supplying unseen opponent locations.
+
+### Euclase Flint · How fast does the encounter unfold?
+
+Use the first threshold crossing per round. The last row starts a separate clock immediately after both players survive a hit.
+
+| Spectator bookmark | Eligible | Calls | Correct | False alarms | Forecast | Observed | Median lead |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Clear aligned opportunity within 1 s, 50% | 648 | 298 | 207 | 91 | 70.0% | 69.5% | 0.203 s |
+| Damage within 2 s, 35% | 648 | 312 | 143 | 169 | 50.6% | 45.8% | 0.578 s |
+| Return damage before death within 1 s, 50% | 375 | 133 | 85 | 48 | 57.4% | 63.9% | 0.125 s |
+
+**Spectator clips.** Round 295 at tick 160713, projecting both players raises the opportunity estimate from 23.5% to 52.2%. Slot 3 gains the estimated opening at +57 ticks and damages 7 at +80. Slot 7 hits back three ticks later. Slot 3 kills 7 at +93. Three ticks cannot distinguish a conscious reaction from fire already underway. In round 399 at tick 30766, slot 6 against 3 scores 53.3% but neither the opening nor damage arrives in the forecast window.
+
+**Player review.** Rewind before contact. Did you have room to stop before firing? Could a teammate have traded if you lost the duel? Check the friendly cameras and calls. Only three correct return marks led by half a second or more. Use these for replay review.

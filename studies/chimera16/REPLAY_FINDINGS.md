@@ -9271,3 +9271,27 @@ Strict gap Brier improves from 0.130876 with player motion, proximity, reports a
 **Short exposures.** Start with 24,715 currently blocked actor–opponent pairs from the aim cohort after excluding two demos missing step reports. Check for a line to head or torso, estimated smoke clearance, aim within 15 degrees of the opponent's current torso and no remaining flash report. Over the next second 1,659 meet these conditions on a 16-tick grid and 1,867 on an eight-tick grid. Of 1,610 cases with subsequent directed firearm damage by two seconds, the detector registers an opportunity by first damage in 813 versus 898. A missing sample does not prove the shot was impossible. Using the coarse forecast as an intermediate step gives worse damage Brier than the direct cue model, 0.088739 versus 0.088326. Next evaluate exact fire and damage ticks and separately score the time between exposure and response.
 
 All fits are development only. Intervals resample series 2,500 times after averaging within round, predictions fixed and search unadjusted. Future pose and ray data are for outcomes and audits only. After Cleat use crocoiteeuclasevane scripts ending in 16.py in order sector, model, leave, guard, direction, verify, chain, hold, reveal, value, scores, line, audit, convert, alert, combat, mid, dense. Eleven arrays and seven tables reproduced byte for byte. Validation and independent confirmation remain closed.
+
+### Euclase Flint · Predict when moving players gain a sightline
+
+**Development only.** Start with Vane's 24,715 initially blocked player pairs. At the read, project both players' horizontal velocities from the last eight ticks, capped at 250 units/s. Probe static head and torso rays at 4, 8, 16, 32 and 48 ticks ahead. Require unobstructed eye paths for moving endpoints. These straight-line probes omit future counterstrafes, jumps and smoke changes. Compare with matched velocity features and sideways map probes at 180 units/s in both directions. Only current and earlier inputs enter the forecasts.
+
+| Strict Brier | Basic | Motion + sideways probes | Project both |
+| --- | ---: | ---: | ---: |
+| Aligned clear line by 0.25 s | 0.035869 | 0.033179 | 0.028621 |
+| Aligned clear line by 1 s | 0.087825 | 0.083708 | 0.079070 |
+| Directed firearm damage by 2 s | 0.088601 | 0.087281 | 0.085067 |
+
+Projecting both gains 0.004638 [0.002181, 0.007227] over sideways probes on one-second exposure and 0.002214 [0.000603, 0.003978] on damage. Damage gains are 0.002315 for team and 0.002194 for map refits. Reversing velocity gives 0.086890 and rotating teammate velocities gives 0.087562. Predicting early, late or absent exposure and averaging conditional damage gives 0.085259, close to the direct forecast.
+
+**Exact tick audit.** Reconstruct all paired poses through two seconds. Match Vane's sampled checks, including reported flash, smoke ellipsoids, static line to head or torso and aim within 15 degrees. All 1,610 first-hit observations have shooter fire and target HP loss on the event tick. Both live just before impact. Counting live players on the damage tick drops clear cases from 1,139 to 718. At one tick before impact 1,148 pass. Of the other 462, the static rays block 258, smoke flags 172 and flash flags 32 in that order. No remaining failures come from aim. These checks cannot establish what was seen.
+
+A qualifying live sample strictly before damage occurs in 1,259 observations with every tick versus 1,070 every 16 ticks through two seconds. Taking the earliest read per unique hit leaves 958 of 1,214. The median lead among those 958 is 20 ticks. Overlapping reads and the requirement of initial alignment limit generalization.
+
+**After the hit.** Reset the prediction time to the end of the damage tick for 790 distinct hits with both players surviving, across 375 rounds. Within one second, 271 victims damage the original attacker before dying, 312 die first and seven tie. Count ties with neither outcome. Of the 271 responses, 132 arrive within eight ticks. A separate trade check finds 25 cases where the shooter kills the target within two seconds of the first hit and is then killed by opposing gunfire within two more seconds.
+
+Adding victim aim, line, smoke and flash to the ten-player impact state reduces return-damage Brier from 0.211482 to 0.185418. Rewinding that block 16 ticks gives 0.197920 and rotating aim and flash among living teammates gives 0.208791. Team and map refits improve by 0.027854 and 0.027927. The direct victim-side victory estimate changes only from 0.106798 to 0.105907 with an interval spanning zero.
+
+**Round prediction.** Pool projected incoming threats across all live opponents on the full 679-round grid. Wane's two-second individual death Brier moves from 0.048022 to 0.046917. Team loss-count Brier improves from 0.351588 to 0.334527. Substituting both forecasts into Cleat's penalty-3 transfer changes strict T victory Brier from 0.080091 to 0.079770. The gain interval [−0.000276, 0.000860] includes zero. Sideways probes alone reach 0.079785.
+
+Round means and 2,500 fixed-prediction series resamples are exploratory. After Vane run crocoiteeuclaseflint scripts ending in 16.py in order pose, ray, probe, events, model, audit, score, risk, reply, value, answer, alert, team, anchor, race, transfer, fight, convert, bridge, counter. Eleven arrays and nine tables reproduced byte for byte. Validation and confirmation remain closed. Next distinguish an ongoing burst from a new response with exact last-shot timing and test braking before exposure.
