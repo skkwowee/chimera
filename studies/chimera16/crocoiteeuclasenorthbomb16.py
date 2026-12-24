@@ -89,7 +89,7 @@ def main():
         path = z["dist"][r, 1, slot, :, int(name == "line")]
         reach = np.exp(-path / 850)
         first = path.argmin(1)
-        gate = guard[r, slot, first].max(1)
+        gate = (guard[r, slot, first] * live[:, 5:]).max(1)
         value = reach.max(1)
         ally = site[:, :5][r, :, first].sum(1) - site[r, slot, first]
         gap = value - defend[r, first]

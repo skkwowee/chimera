@@ -5517,8 +5517,8 @@ For offline review, bookmark the earliest qualifying read in each of 1,764 devel
 
 For offline review take the first read per round where the predicted probability of a plant at one specific footprint within twelve seconds reaches 60%. Combine the carrier model's timing with the coverage model's conditional destination forecast. Score all 1,764 development rounds before excluding any ordering ties.
 
-The model flags 534 rounds (30.3%). There are 423 hits and 111 misses. Mean predicted probability is 79.7% against 79.2% observed. Median lead is 5.34 seconds and 240 hits leave at least five seconds. All 111 misses are timing or no-plant failures. At 90% there are 181 hits and 15 misses with median lead down to 4.09 seconds.
+The model flags 539 rounds (30.6%). There are 424 hits and 115 misses. Mean predicted probability is 79.9% against 78.7% observed. Median lead is 5.33 seconds and 239 hits leave at least five seconds. All 115 misses are timing or no-plant failures. At 90% there are 190 hits and 15 misses with median lead down to 4.13 seconds.
 
-**Spectator clips.** At local round 276 tick 152860 the model assigns 82.4% to footprint 2, with slot 0 the last estimated carrier. The plant follows 619 ticks later. Round 253 at tick 143407 has the same estimated carrier slot and footprint and scores 72.7%, but the plant comes 2,031 ticks later. Review what delayed the commitment. The score cannot explain it alone.
+**Spectator clips.** At local round 276 tick 152860 the model assigns 81.3% to footprint 2, with slot 0 the last estimated carrier. The plant follows 619 ticks later. Round 253 at tick 143407 has the same estimated carrier slot and footprint and scores 75.2%, but the plant comes 2,031 ticks later. Review what delayed the commitment. The score cannot explain it alone.
 
 **Player review.** From the player's POV, what information supported a commitment? If a teammate left their angle, which route could you still cover? Use only observed cues and documented calls. The carrier estimate and opposing positions belong to spectator analysis.
