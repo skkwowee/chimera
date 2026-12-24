@@ -10056,3 +10056,5 @@ Adding helper state and geometry lowered strict support Brier from .07841 to .06
 **Shared targets.** Matching two teammates' lines to the same hypothetical target movement helped predict damage by multiple shooters in strict development testing. It did not reliably improve next-kill or round-win forecasts. Only 74 targets took fire from multiple players. See worldoverlap16.py and worldfocus16.py.
 
 **Multiple attackers.** Training-fold recalibration reduced strict summed error from .070069 to .065587. Explicit first-hit lethality did not clearly improve on a single follow-up model. Replacing shared-damage forecasts with training frequencies was equally effective for round wins. See worldsecond16.py.
+
+**Fight intensity and advantage diverge.** On 1,041 development openings, projected lines and context cut two-second total death count MSE by 37% relative to resources and roles. The same forecasts did not improve the difference between teams' death counts or round wins. Separately modeling which side takes the losses gave an uncertain gain. See worldresource16.py.

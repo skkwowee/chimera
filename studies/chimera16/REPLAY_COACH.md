@@ -5975,3 +5975,5 @@ Rewind before exposure and ask the player which angle they were prepared to clea
 **Checking a possible crossfire.** In spectator review, move through one target's path and check whether both teammates could cover the same position at the same instant. Two lines that require opposite strafes do not demonstrate simultaneous coverage. Only 11 of the 50 highest-ranked targets took gun damage from two or more players within two seconds, versus 24 predicted. Keep this as a review question.
 
 **Interpreting the shortlist.** With recalibration, the highest 50 spectator forecasts expected 11.6 targets to take damage from multiple players and 10 did. The original ranking expected 24.3 and produced 11. The revised estimate is more realistic for this group but still leaves 40 false alarms. Treat these clips as candidates for review.
+
+**Calling a busy fight.** A replay reviewer can flag that several players are exposed at once. Avoid naming the likely winning side on that evidence alone. The model improved predictions of total deaths within two seconds without improving which team lost more players.
