@@ -5913,3 +5913,5 @@ For player review, hide outlines and ask which angle the player was already movi
 * Round 19015 tick 173708. Slot 9 was assigned 88.0% risk and had no recorded death within two seconds.
 
 Use both clips together. From the player's view, pause when the teammate takes damage and ask which angles are already covered, what information reached the player and which route allows a trade. Reserve opponent positions and scores for the spectator pass.
+
+**First-wound alert follow-up.** At the same 20% cutoff, restricting proximity to clear opponents as an extra feature flagged 54 of 853 helper reads. It caught 19 of 48 deaths with 35 false alarms. Median lead among hits was 79 ticks (1.23 seconds). Separately recalibrating the original model caught 16 deaths with 32 false alarms. The small reduction in false alarms came with fewer correct alerts. Keep this for spectator clip selection.

@@ -1,0 +1,82 @@
+"""Threat identity controls of two-second teammate death risk after nonlethal hits."""
+
+import numpy as np
+import pandas as pd
+from crocoiteeuclaseaixrescue16 import OUT, compare, fit, folds, main, store
+
+
+def audit(b, d, src, n, a, i, j, live, motion, pooled):
+    r = a["r"][i]
+    tick = a["tick"][i]
+    delay = a["lost"][i, j]
+    y = delay <= 128
+    earliest = np.full(r.max() + 1, 10**9)
+    np.minimum.at(earliest, r, tick)
+    first = tick == earliest[r]
+    x = np.c_[motion, pooled]
+    with np.load(store("ray")) as ray:
+        angle = ray["angle0"][i]
+        clear = ray["wall0"][i, j] & ~ray["smoke0"][i, j]
+        flash = ray["flash0"][i]
+    valid = live & (np.arange(10) // 5 != j[:, None] // 5)
+    clear &= valid
+    pos = a["pose"][i, -1, :, 2:5]
+    proximity = np.exp(-np.linalg.norm(pos - pos[np.arange(len(j)), j, None], axis=2) / 800) * valid
+    aim = np.exp(-angle[np.arange(len(j)), :, j] / 10)
+    near = (clear * proximity).max(1)
+    np.testing.assert_allclose(proximity.max(1), pooled[:, 0], atol=1e-6)
+    np.testing.assert_allclose((clear * aim).max(1), pooled[:, 4], atol=1e-6)
+    same = (clear * proximity * aim).max(1)
+    fake = pooled[:, 0] * pooled[:, 4]
+    ready = (clear * proximity * aim * (1 - flash.clip(0, 1))).max(1)
+    models = dict(
+        raw=x, near=np.c_[x, near], same=np.c_[x, near, same], fake=np.c_[x, near, fake], ready=np.c_[x, near, ready]
+    )
+    index = dict(zip(n["r"], src, strict=True))
+    rows = []
+    alerts = []
+    for k, tr, te in folds(b, np.array([index[rid] for rid in r])):
+        assert not tr[te, np.arange(len(i))].any()
+        w = tr.astype("f") / np.bincount(r)[r].astype("f")
+        pred = {tag: fit(design, y, w, te) for tag, design in models.items()}
+        vals = {tag: np.c_[(v - y) ** 2, -np.log(np.where(y, v, 1 - v).clip(1e-8))] for tag, v in pred.items()}
+        for scope, take in dict(all=i >= 0, first=first).items():
+            compare(
+                rows,
+                d,
+                r,
+                take,
+                0,
+                scope,
+                k[:-1],
+                vals,
+                [("near", "raw"), ("same", "raw"), ("same", "near"), ("same", "fake"), ("ready", "same")],
+                ["brier", "log"],
+            )
+            for tag, v in pred.items():
+                for cut in (0, 0.1, 0.2, 0.3, 0.5):
+                    flag = take & (v >= cut)
+                    hit = flag & y
+                    if not flag.any():
+                        continue
+                    alerts.append(
+                        dict(
+                            split=k[:-1],
+                            scope=scope,
+                            model=tag,
+                            cut=cut,
+                            eligible=take.sum(),
+                            deaths=y[take].sum(),
+                            alerts=flag.sum(),
+                            hits=hit.sum(),
+                            mean=v[flag].mean(),
+                            observed=y[flag].mean(),
+                            median_ticks=np.median(delay[hit]) if hit.any() else np.nan,
+                        )
+                    )
+    for name, records in [("threat", rows), ("threatrates", alerts)]:
+        pd.DataFrame(records).to_csv(OUT / ("crocoiteeuclaseaix" + name + ".csv"), index=False, float_format="%.10f")
+
+
+if __name__ == "__main__":
+    main(audit)
