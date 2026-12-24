@@ -1,0 +1,9 @@
+scope,signal,pairs,positives,alerts,correct,median_ticks
+all,open,5957,103,382,103,21.0
+all,prehit,5957,103,361,103,21.0
+all,projected,5957,103,152,24,40.5
+all,reverse,5957,103,91,5,51.0
+first,open,1469,19,74,19,19.0
+first,prehit,1469,19,65,19,19.0
+first,projected,1469,19,26,2,43.5
+first,reverse,1469,19,15,0,

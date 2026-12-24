@@ -23,7 +23,7 @@ def lines(d, r, x):
     return answer
 
 
-def audit(b, d, src, n, a, i, j, live, motion, pooled):
+def audit(b, d, src, n, a, i, j, live, motion, pooled, detail=None):
     r, t, g, valid, targets, baseline, earliest, index = prepare(b, d, src, n, a, i, j, live, motion, pooled)
     with np.load(store("ray")) as ray:
         blocked = ~ray["wall0"][i].transpose(0, 2, 1)[np.arange(len(i)), j]
@@ -82,6 +82,10 @@ def audit(b, d, src, n, a, i, j, live, motion, pooled):
         outcomes["open"].sum(),
         sum(outcomes["open"] & targets["other"]),
     )
+    if detail is not None:
+        return detail(
+            b, d, index, a, i, j, r, t, h, v, seen[:, :9] & alive, features, core, near, speed, targets, earliest
+        )
     rows = []
     for key, tr, te in folds(b, np.array([index[rid] for rid in r])):
         assert not tr[te, np.arange(len(i))].any()

@@ -5917,3 +5917,10 @@ Use both clips together. From the player's view, pause when the teammate takes d
 **First-wound alert follow-up.** At the same 20% cutoff, restricting proximity to clear opponents as an extra feature flagged 54 of 853 helper reads. It caught 19 of 48 deaths with 35 false alarms. Median lead among hits was 79 ticks (1.23 seconds). Separately recalibrating the original model caught 16 deaths with 32 false alarms. The small reduction in false alarms came with fewer correct alerts. Keep this for spectator clip selection.
 
 **Review the second angle.** When a teammate takes damage, freeze the replay in the helper’s POV and ask which lane would be left uncovered if they turned to help. Check the actual call and utility before judging the decision. In the spectator pass, among 92 first-wound helper reads followed by gun damage, another opponent landed the next hit in 50. This is a reason to review coverage, not evidence that the helper should have anticipated an unseen opponent.
+
+**A new angle can open without a hit.** At the wound tick, straight-line projection flagged 152 potentially opening pairs. Only 24 met the full opening-then-first-hit criterion, leaving 128 false alarms and missing 79 qualifying sequences. Median lead from the projection to damage among hits was 40.5 ticks. On first wounds only, the rule caught 2 of 19 sequences with 24 false alarms. Use these as spectator review examples.
+
+* Round 4067 tick 146754. The static ray from slot 9 to helper 2 opened 24 ticks later. Slot 9 dealt the first firearm damage at +47 ticks.
+* Round 10163 tick 91345. The ray from slot 7 to helper 0 opened at +64 ticks. No firearm damage to the helper followed within the two-second window from the wound.
+
+From the player POV, ask what the movement was meant to cover and what information was available before the step. Keep hidden positions and the future ray out of the prompt.
