@@ -54,7 +54,7 @@ def objective(a, i, pose, alive, base):
     return dict(distance=dist, coverage=roles, shuffle=wrong, fake_distance=fake, clock=clock, control=control)
 
 
-def test(a, b, d, src, n, lag, rows, stats, custom=None):
+def test(a, b, d, src, n, lag, rows, stats, custom=None, outcome=None, smoothing=0):
     keep = np.flatnonzero((a["lag"] == lag) & np.isin(a["r"], n["r"]))
     keep = keep[np.argsort(a["tick"][keep], kind="stable")]
     r, idx = np.unique(a["r"][keep], return_index=True)
@@ -78,7 +78,8 @@ def test(a, b, d, src, n, lag, rows, stats, custom=None):
         designs = objective(a, i, pose, alive, base)
     else:
         designs, tests = custom(d.iloc[r], a, i, pose, alive, base)
-    y = d.win.to_numpy()[r].astype(float)
+    endpoint, y = ("round", d.win.to_numpy()[r].astype(float)) if outcome is None else outcome(a, i, r)
+    fit_y = (1 - smoothing) * y + smoothing * 0.5
     series = np.unique(d.series.to_numpy()[r], return_inverse=True)[1]
     inner = np.random.default_rng(981).permutation(series.max() + 1)[series] % 4
     levels = np.array([0.25, 1, 2, 5, 20])
@@ -90,7 +91,7 @@ def test(a, b, d, src, n, lag, rows, stats, custom=None):
         assert not mask[:, 1 + inner, j].any()
 
         def evaluate(z, pen, mask=mask, train=train):
-            p = grid(z, y, mask.reshape(-1, len(j)), np.repeat(pen, 5, axis=0)).reshape(mask.shape)
+            p = grid(z, fit_y, mask.reshape(-1, len(j)), np.repeat(pen, 5, axis=0)).reshape(mask.shape)
             score = (((p[:, 1 + inner, j] - y) ** 2) * train).sum(1) / train.sum(1)
             return score, p[:, 0]
 
@@ -141,7 +142,7 @@ def test(a, b, d, src, n, lag, rows, stats, custom=None):
             ("clock", "distance"),
         ]
         compare(
-            rows, d, r, r >= 0, lag, "first", k[:-1], losses, pairs if custom is None else tests, ["round", "logloss"]
+            rows, d, r, r >= 0, lag, "first", k[:-1], losses, pairs if custom is None else tests, [endpoint, "logloss"]
         )
         print(lag, k, flush=True)
 
