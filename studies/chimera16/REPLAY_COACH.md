@@ -5931,3 +5931,5 @@ From the player POV, ask what the movement was meant to cover and what informati
 * Round 15681 tick 105215. Slot 2 did not hit helper 6 within the remaining window despite a 79.9% forecast.
 
 Rewind before exposure and ask the player which angle they were prepared to clear. Show opponent aim only in the spectator pass.
+
+**Earlier flags are noisy.** At 16 ticks after the wound and a 10% cutoff, the round-balanced aim model caught 38 of 89 qualifying sequences with 292 false alarms. Weighting each pair by the inverse square root of its round's pair count caught 37 with 182 false alarms. Median lead to the hit among those 37 was 39 ticks (0.61 seconds). The mean forecast on 219 flags was 19.2%, with 16.9% observed. These are pair-level counts with repeated situations. Use for spectator review only.
