@@ -5886,3 +5886,14 @@ Spectator review filter. With at least two alive per team and no clear static wa
 * Round 19511 tick 14514. Even at 96.7%, the first death took 503 ticks. Treat confidence as a reason to inspect the replay, never as proof of a mistake.
 
 In player review, replay the approaching angle from the player's POV. Check whether the teammate was close enough to follow the swing and what was actually communicated. Leave unseen positions and inferred hearing out of advice.
+
+### Aix — replay attribution and advance warnings are different questions
+
+Spectator retrospective. Given the identity of an opposing source and exactly one half-second turn among eligible teammates, the relative-axis model selected the right teammate on 316 of 488 first qualifying rounds versus 266 for state alone. Mean forecast 64.6%, observed 64.8% (series interval 60.3–69.5%). If multiple sources qualified at the same tick each model selected its highest-confidence candidate.
+
+For advance review, take the first one-second forecast per round at or above 25% for an off-angle pair blocked at all four samples. The linear model produced 595 calls among 679 rounds, 169 hits and 426 false alarms. Mean forecast 35.7%, observed 28.4% (25.0–31.7%). Correct calls led alignment onset by a median .375 seconds. High confidence can reflect gaze already moving.
+
+* Round 11817 tick 273029. Slot 9 began 28.3 degrees off slot 3's frozen bearing and aligned after four ticks. The forecast was 84.2%.
+* Round 22330 tick 132736. Slot 1 began 27.1 degrees off slot 9's bearing. Despite an 80.6% forecast, the qualifying alignment never occurred within one second.
+
+For a player review, hide enemy outlines and ask which angle the player was clearing, what they could hear on their own recording and which angle a teammate covered. A turn toward a blocked bearing alone cannot establish a sound reaction or a good decision.

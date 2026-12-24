@@ -13,10 +13,12 @@ def allocate(x, p):
     return np.c_[1 - p, x[:, 1:] * (p / x[:, 1:].sum(1))[:, None]]
 
 
-def judge(key, name, tests):
+def judge(key, name, tests, extra=None):
     b, d, src, n, f = data()
     bridge = read("bridge", path)
     net = read(key, cache)
+    if extra is not None:
+        net.update(extra)
     price = read("price", wane)
     parts = correction()
     y = read("price", path)["y"]
