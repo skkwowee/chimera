@@ -5692,3 +5692,14 @@ First strict crossing per eligible round, highest probability on ties. At 50% fo
 - Among .30 calls with another live CT and a T firearm kill of the selected player, CT won 6/8 with a teammate firearm reply on the killer within two seconds versus 8/58 without one. The .20 cut gives 14/17 and 10/69. Small overlapping samples, different rosters and clocks, and replies observed only afterward. These numbers cannot estimate the effect of forcing a trade.
 
 **Player review prompt.** “Before you cross, who has the kit, and can your teammate cover the same angle in time? Pause on your own view and check the gap.” Keep spectator risk and enemy locations out of the prompt.
+
+### Euclase Weave · Call the duel before the kill
+
+Spectator replay only. Use one first crossing per round. At .35 the strict exact shooter and victim call fired in 446/679 rounds, with 189 hits and 257 false alarms. The mean forecast was 49.8% against 42.4% observed. Median correct lead was .313 s, with 74 hits at least half a second ahead. For a longer opening, subtract the estimated first 32 ticks of risk within the early bin, assuming the same conditional pair mix. At .15 this gave 76 correct calls beyond half a second in 397 calls, 321 misses and median hit lead .781 s. Mean forecast 20.5%, observed 19.1%.
+
+For any teammate returning the kill within two seconds of the first kill, .10 gave 35 hits in 235 calls across 113 rounds containing a target. Mean 14.8%, observed 14.9%, median lead .547 s to first kill and 1.266 s to reply. Naming the responder at .10 gave 12/90 hits, 78 false calls, 13.7% mean vs 13.3% observed. Only four hits gave at least half a second before the first death. Use for replay selection, skip live warnings.
+
+- Round 7151, tick 187028. The top pair was 1 attacking 7. Slot 5 led the independent responder ranking at 25.4%. Slot 7 fell 35 ticks later and slot 5 killed 1 another 77 ticks later. CT won.
+- Round 96, tick 54016. The 44.3% call had 8 killing 1. Nine ticks later 1 killed 8. The contact was imminent but the direction was wrong. Avoid declaring a duel won before it resolves.
+
+Player review prompt using only friendly information and the player's own view — “Freeze before the peek. Which teammate can follow you, and how long until they have the same angle?”
