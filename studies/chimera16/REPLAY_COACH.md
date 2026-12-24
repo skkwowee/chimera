@@ -5979,3 +5979,5 @@ Rewind before exposure and ask the player which angle they were prepared to clea
 **Calling a busy fight.** A replay reviewer can flag that several players are exposed at once. Avoid naming the likely winning side on that evidence alone. The model improved predictions of total deaths within two seconds without improving which team lost more players.
 
 **After a reply kill.** Count new kills on both sides until two seconds after the opening. In 385 cases with a unique next gun kill, that killer's side led the additional gun exchanges in 327, tied in 52 and fell behind in six. These counts exclude the opening and say nothing on their own about who won the round.
+
+**Reviewing a rotation.** Freeze the replay at the opening kill. Compare the carrier's route to each site and how quickly surviving teammates and defenders could get there. Check the eventual plant separately. In the 518 rounds that reached a plant, the route model favored the eventual site 418 times. This is spectator analysis and cannot establish what the carrier knew.
