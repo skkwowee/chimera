@@ -6,7 +6,7 @@ from crocoiteeuclaseaixtapwide16 import OUT, compare, data, degrees, folds, grid
 from crocoiteeuclaseloomlabel16 import events
 
 
-def main():
+def main(extra=None):
     b, d, src, n, _ = data()
     code = d.groupby(["series", "demo"]).ngroup().to_numpy()
     lookup = dict(zip(code[n["r"]], src, strict=True))
@@ -90,6 +90,24 @@ def main():
         return np.c_[(err[:, 16, a] - err[:, -1, a]) / 90, np.exp(-lo / 15), lo <= 15]
 
     aim = np.c_[base, np.exp(-view[j, u, v] / 15), view[j, u, v] / 90]
+    if extra is not None:
+        return extra(
+            b,
+            d,
+            np.array([lookup[c] for c in code[r]]),
+            r,
+            tick,
+            u,
+            v,
+            frame,
+            recent,
+            clear,
+            wall,
+            view,
+            bank,
+            aim,
+            target,
+        )
     designs = dict(
         base=base, turn=np.c_[base, change(0)], wrong=np.c_[base, change(1)], aim=aim, full=np.c_[aim, change(0)]
     )
