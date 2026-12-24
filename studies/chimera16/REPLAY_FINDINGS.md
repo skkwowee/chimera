@@ -10052,3 +10052,5 @@ Adding helper state and geometry lowered strict support Brier from .07841 to .06
 **Forecasting the delay.** At the opening tick, predicting each possible matchup over two seconds and then its timing improved half-second minimum lead pair Brier from .421471 to .402641 over a direct delayed forecast. This held across the overlapping development splits. No consistent winner improvement. See worldtime16.py.
 
 **Potential sight lines.** Short movement and lateral probes improved delayed matchup Brier from .402641 to .391382 and beat reversed motion. The clearer follow-up gain was for another kill by the opener's teammate. Forecasting early damage separately did not consistently help the next kill. See worldpath16.py.
+
+**Shared targets.** Matching two teammates' lines to the same hypothetical target movement helped predict damage by multiple shooters in strict development testing. It did not reliably improve next-kill or round-win forecasts. Only 74 targets took fire from multiple players. See worldoverlap16.py and worldfocus16.py.
