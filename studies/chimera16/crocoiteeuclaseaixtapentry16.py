@@ -5,7 +5,7 @@ import pandas as pd
 from crocoiteeuclaseaixtapsmoke16 import OUT, compare, controls, data, folds, grid, store
 
 
-def main():
+def main(extra=None):
     b, d, src, n, _ = data()
     with np.load(store("tap")) as a, np.load(store("ray")) as ray:
         take = ~a["actual"]
@@ -53,6 +53,8 @@ def main():
     )
     for name in ("current", "flash", "global", "stale"):
         models[name] = np.c_[models["move"], xs[name][:, 9:]]
+    if extra is not None:
+        return extra(b, d, np.array([lookup[x] for x in code[r]]), o, models)
     pairs = [
         ("distance", "state"),
         ("move", "distance"),
