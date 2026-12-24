@@ -5726,3 +5726,6 @@ Spectator replay only. Wait half a second after the kill. Require both sides ali
 - Round 96, tick 53997. Slot 8 had a 74.5% estimated chance of returning the kill. The player dealt damage after 19 ticks and died after 28 without the return. Review the cost of a second exposure before calling it a missed trade.
 
 **Player review.** “Pause on your own view after your teammate falls. Were you already moving toward the bomb? Which angle could you actually see, and could another teammate cover your crossing?”
+
+### Euclase Spool — spectator trade watch
+First .20 crossing every eight ticks through +32 named 69 correct in 166 calls across 456 rounds (97 false, mean forecast 38.52%, observed 41.57%). Median correct lead .4375 s, 30 at least half a second vs 22 at death only. Round 7151 tick 187071 flagged slot 5 with 69 ticks to spare. Round 96 tick 53965 flagged slot 8 who damaged the killer without trading. Keep names spectator-only. Ask players what their own angle and comms allowed them to cover.
