@@ -5850,3 +5850,12 @@ Spectator replay only. On strict development, take the first eligible call per r
 * Round 6454 tick 283062. Slot 3's chance against 6 moved from .554 to .419. Slot 3 killed 6 after 35 ticks. Same kind of switch, wrong result.
 
 For player review, freeze on the player's own POV. Ask which angle they could cover and whether a teammate could trade based on visible information and actual comms. Keep predicted opponents and demo-only cues out of advice.
+
+### Lyon — replay attribution versus advance calls
+
+A spectator can freeze a known traded kill and ask which teammate had the best opportunity to answer. Among 93 such deaths with multiple candidates, lateral access and escape probes picked 67 correct at the earliest read (72.0% mean confidence, median 92 ticks before the kill) and 73 at the last read (76.1%, 35 ticks). Both tests supply the opening pair and the fact that someone traded.
+
+* Round 22650 tick 154809. Slot 9 killed 2 after 83 ticks. The model put 99.2% conditional probability on slot 4, who answered 47 ticks later.
+* Round 27466 tick 11596. Slot 3 killed 7 after 48 ticks. Slot 6 got 92.8% conditional probability, but slot 5 answered after 18 ticks. Inspect both POVs before interpreting a clear lateral ray as an available swing.
+
+Without those future facts, take the first Oxford + view forecast per round above a 10% inclusive threshold. Predicting any return covered 235 of 679 rounds with 46 hits, 189 false alarms, 16.3% expected and 19.6% observed (series interval 14.1–25.0%). Median correct lead to the opening death was 0.56 s. Naming a helper covered 142 rounds with 18 hits, 124 misses, 16.4% expected and 12.7% observed (7.1–19.1%). None of the 18 had a full second of lead. Keep these as spectator review filters. For player feedback, use the player's own view and recorded calls to ask whether they could follow their teammate's contact safely. Never supply hidden positions or assume a recorded step was heard.
