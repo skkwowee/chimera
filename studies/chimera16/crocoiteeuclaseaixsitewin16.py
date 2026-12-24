@@ -54,7 +54,7 @@ def objective(a, i, pose, alive, base):
     return dict(distance=dist, coverage=roles, shuffle=wrong, fake_distance=fake, clock=clock, control=control)
 
 
-def test(a, b, d, src, n, lag, rows, stats):
+def test(a, b, d, src, n, lag, rows, stats, custom=None):
     keep = np.flatnonzero((a["lag"] == lag) & np.isin(a["r"], n["r"]))
     keep = keep[np.argsort(a["tick"][keep], kind="stable")]
     r, idx = np.unique(a["r"][keep], return_index=True)
@@ -74,7 +74,10 @@ def test(a, b, d, src, n, lag, rows, stats):
         return x.reshape(len(i), 2, 5).sum(2)
 
     base = np.c_[count(alive), count(hp), a["now"][i] / 640, g // 5]
-    designs = objective(a, i, pose, alive, base)
+    if custom is None:
+        designs = objective(a, i, pose, alive, base)
+    else:
+        designs, tests = custom(d.iloc[r], a, i, pose, alive, base)
     y = d.win.to_numpy()[r].astype(float)
     series = np.unique(d.series.to_numpy()[r], return_inverse=True)[1]
     inner = np.random.default_rng(981).permutation(series.max() + 1)[series] % 4
@@ -137,7 +140,9 @@ def test(a, b, d, src, n, lag, rows, stats):
             ("clock", "control"),
             ("clock", "distance"),
         ]
-        compare(rows, d, r, r >= 0, lag, "first", k[:-1], losses, pairs, ["round", "logloss"])
+        compare(
+            rows, d, r, r >= 0, lag, "first", k[:-1], losses, pairs if custom is None else tests, ["round", "logloss"]
+        )
         print(lag, k, flush=True)
 
 
