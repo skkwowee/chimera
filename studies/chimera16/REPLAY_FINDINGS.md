@@ -10050,3 +10050,5 @@ Adding helper state and geometry lowered strict support Brier from .07841 to .06
 **Opening tick.** Updating at the kill improved strict trade Brier from .105359 to .083940 on the same 1,041 rounds. Aim ranked 111 of 133 actual traders first versus 96 nearest. Recent combined emissions and damage improved next-pair scores over older records across splits. Individual cue effects, awareness and winner gains remain unresolved. See worldcontact16.py.
 
 **Forecasting the delay.** At the opening tick, predicting each possible matchup over two seconds and then its timing improved half-second minimum lead pair Brier from .421471 to .402641 over a direct delayed forecast. This held across the overlapping development splits. No consistent winner improvement. See worldtime16.py.
+
+**Potential sight lines.** Short movement and lateral probes improved delayed matchup Brier from .402641 to .391382 and beat reversed motion. The clearer follow-up gain was for another kill by the opener's teammate. Forecasting early damage separately did not consistently help the next kill. See worldpath16.py.
