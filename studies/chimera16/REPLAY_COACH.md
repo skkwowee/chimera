@@ -5899,3 +5899,10 @@ For advance review, take the first one-second forecast per round at or above 25%
 For a player review, hide enemy outlines and ask which angle the player was clearing, what they could hear on their own recording and which angle a teammate covered. A turn toward a blocked bearing alone cannot establish a sound reaction or a good decision.
 
 **Review trade spacing from the teammate’s POV.** Pause before first contact, hide enemy outlines and ask which lane the teammate could cover on the entry and how far they would have to move to cover it. Then replay their POV with utility visible. In the spectator audit, 378 of 580 candidate reads with a clear geometry ray did not yield the credited return kill within two seconds. A clear ray alone cannot justify a missed-trade warning. The audit uses the eventual shooter and victim identities, so keep its score out of live player advice.
+
+**Spectator replay exercise.** At a shot after half a second without gunfire, pause and forecast motion one second ahead. At a 70% advance threshold, 379 of 5,070 player reads qualified. Of these, 311 met the target and 68 were false alarms (82.1% observed versus 85.6% predicted on average). The threshold caught 311 of 1,145 advances. Overlapping reads count separately.
+
+* Round 10028 tick 3365. Slot 5 moved 132 units along the frozen bearing toward slot 1 (99.3% forecast).
+* Round 5553 tick 6678. Slot 9 moved 64 units in the opposite direction despite a 98.2% forecast toward slot 1.
+
+For player review, hide outlines and ask which angle the player was already moving to clear and what new information justified continuing or stopping. Keep the shooter location and model score in spectator review.
