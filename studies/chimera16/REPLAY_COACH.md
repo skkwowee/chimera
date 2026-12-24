@@ -5973,3 +5973,5 @@ Rewind before exposure and ask the player which angle they were prepared to clea
 **Reviewing a second angle.** At the opening kill, pause and trace which sight lines a short strafe could open for each side. Then watch whether a different teammate takes the next fight. This replay exercise uses spectator geometry. A projected line alone cannot tell us that a player saw the opponent, chose to swing or had a safe route.
 
 **Checking a possible crossfire.** In spectator review, move through one target's path and check whether both teammates could cover the same position at the same instant. Two lines that require opposite strafes do not demonstrate simultaneous coverage. Only 11 of the 50 highest-ranked targets took gun damage from two or more players within two seconds, versus 24 predicted. Keep this as a review question.
+
+**Interpreting the shortlist.** With recalibration, the highest 50 spectator forecasts expected 11.6 targets to take damage from multiple players and 10 did. The original ranking expected 24.3 and produced 11. The revised estimate is more realistic for this group but still leaves 40 false alarms. Treat these clips as candidates for review.

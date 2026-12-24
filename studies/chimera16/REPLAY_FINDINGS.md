@@ -10054,3 +10054,5 @@ Adding helper state and geometry lowered strict support Brier from .07841 to .06
 **Potential sight lines.** Short movement and lateral probes improved delayed matchup Brier from .402641 to .391382 and beat reversed motion. The clearer follow-up gain was for another kill by the opener's teammate. Forecasting early damage separately did not consistently help the next kill. See worldpath16.py.
 
 **Shared targets.** Matching two teammates' lines to the same hypothetical target movement helped predict damage by multiple shooters in strict development testing. It did not reliably improve next-kill or round-win forecasts. Only 74 targets took fire from multiple players. See worldoverlap16.py and worldfocus16.py.
+
+**Multiple attackers.** Training-fold recalibration reduced strict summed error from .070069 to .065587. Explicit first-hit lethality did not clearly improve on a single follow-up model. Replacing shared-damage forecasts with training frequencies was equally effective for round wins. See worldsecond16.py.
