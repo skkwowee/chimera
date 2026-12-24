@@ -5961,3 +5961,5 @@ Rewind before exposure and ask the player which angle they were prepared to clea
 **Equal review budget.** At first proximity, ranking 25 clips by the chance of a short attempt yielded 13 with a quarter second of lead, one late and 11 misses. Training explicitly for that lead yielded 11 timely, one late and 13 misses. Keep the simpler ranking for offline review. The top 25 cutoff requires the full replay set.
 
 **After a short release.** Follow the original defuser in spectator review. Among 34 attempts followed by another activation, that player was first back 32 times. Median gap to the next attempt was 3.08 seconds. Seventeen other rounds had no further activation. Avoid assuming a teammate will take over or that the first tap was a deliberate fake.
+
+**Reviewing support.** Once a replay shows the first hit, pause and compare teammates' earlier sight lines and aim toward the shooter. With multiple potential helpers these angles improved the forecast of who returned damage. The review uses spectator information and a known matchup. Avoid inferring that a teammate saw the shooter or could safely trade.

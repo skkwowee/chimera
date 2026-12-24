@@ -5,14 +5,14 @@ from crocoiteeuclaseloomlabel16 import events
 from crocoiteeuclaserelayweight16 import store
 
 
-def labels(r, live):
+def labels(r, live, responders=None):
     with np.load(store("grid")) as n:
         np.testing.assert_array_equal(n["r"], r)
         tick = n["tick"]
-    return from_events(r, live, tick, events())
+    return from_events(r, live, tick, events(), responders)
 
 
-def from_events(r, live, tick, bank):
+def from_events(r, live, tick, bank, responders=None):
     rr, t, a, v, gun, kind, hp = bank
     legal = (a >= 0) & (a < 10) & (v >= 0) & (v < 10) & (a // 5 != v // 5) & (gun == 1)
     hit = legal & (kind == 0) & (hp > 0)
@@ -40,6 +40,10 @@ def from_events(r, live, tick, bank):
                 mates = seq[(v[seq] == shooter) & (a[seq] != victim) & (t[seq] > when)]
                 help_hit = hit[mates].any()
                 trade = len(dead) > 0 and (kill[mates] & (t[mates] > t[dead[0]])).any()
+                if responders is not None and len(pairs) == 1:
+                    helpers = a[mates[hit[mates]]]
+                    returns = a[mates[kill[mates] & (t[mates] > t[dead[0]])]] if len(dead) else []
+                    responders.append((i, when - start, shooter, victim, helpers, returns))
                 distinct.add((rid, when, shooter, victim, help_hit, len(dead) > 0, trade))
                 out[i, edge] = [1 / len(pairs), help_hit, len(dead) > 0, trade]
     np.testing.assert_allclose(out[:, :, 0].sum(1), 1)
