@@ -67,3 +67,11 @@ For 2,739 reads with one unambiguous next hit and multiple possible pairs, renor
 | Maps | .082719 | .082682 | .078081 | .077825 |
 
 Warp uses the existing Poplin value cache with the same scheduled targets. The blend improves the strict point estimate but loses ground on held teams. Retain Warp. The comparison does not support causal player advice. The next test should represent individual potential responders and their access to each fight before reducing the forecast to team totals.
+
+## From triples to unknown matchups
+
+Run worldmix16.py with --split strict, teams and maps separately. The two-seed directed model supplies all 50 matchup probabilities plus no hit. Fit individual responder models only on unique first hits in training folds. Score all possible live attacker, victim and teammate triples at inference. Combine teammate predictions as one minus the product of their nonresponse probabilities, an independence approximation. The pair control knows how many helpers are available. Space adds individual location, health, flash, static and smoke-aware lines. Context adds reciprocal aim. The rate control multiplies predicted hit probability by training-fold outcome prevalence given a hit.
+
+Fit winner log odds on global context plus observed signed hit, support and trade indicators in training folds. For scoring, average hypothetical wins over no hit and each side's hit with no support, support without a trade, or trade. Cap trade mass at support mass for this winner calculation. The Warp update adds half the predicted change from pair to context. No realized matchup or future response enters held-out scoring. Tied hits use fractional targets, including in the training winner regression.
+
+Strict support Brier improved from .031444 for the neural response head to .030228 for Context. Trade improved from .016462 to .015819. Against Space, the aim increment was clearer for support than trades. The aggregate update to Warp was negligible across splits. Do not promote a winner-model change.
