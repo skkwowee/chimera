@@ -5539,3 +5539,13 @@ The named survivor alert covers 11.5% of rounds. Of 116 misses, 29 have no timel
 **Compare two clips.** At local round 433 tick 45188, the model gives CT slot 7 a 47.7% joint chance of lasting until one second before the blast. The plant follows 341 ticks later and the forecast hits. In round 936 at tick 152024 it gives the same slot number 37.6%. A plant follows 414 ticks later and the bomb detonates, but that defender is already dead by the checkpoint. The same slot number does not imply the same player.
 
 **Player POV review.** Pause when the plant becomes apparent. Who called a kit? Who could cover the first player crossing, and how long would a trade take from your angle? Check only the recorded POV and available communications. Keep hidden positions, inferred enemy inventory and future outcomes out of player advice.
+
+## Euclase Pivot | How long did a teammate have to respond?
+
+**Spectator bookmarks.** Take the first qualifying forecast in each of 1,764 development rounds. At 25% probability of a plant in 12 seconds followed by an opposing gun kill within eight seconds of planting and before any defuse attempt, 480 rounds qualify (27.2%). There are 155 hits and 325 misses, including 103 late or absent plants. Mean forecast 33.8%, observed 32.3%. Median warning on hits is 5.14 seconds to plant and 8.66 seconds to the kill.
+
+At 8% probability of a timely plant with the opening killer traded within two seconds before any tap, 256 qualify. Only 25 hit (9.8% versus 9.6% forecast). With 231 false alarms this is a weak search filter.
+
+**Compare replies.** Local round 722 tick 36846 precedes the plant by 386 ticks. CT slot 7 kills T slot 2 at plant +1481 ticks. T slot 3 kills CT slot 7 just three ticks later. In round 2137 tick 53909 the plant follows 568 ticks later. CT slot 5 kills T slot 2 at plant +412, and T slot 3 replies 28 ticks later. Three ticks alone cannot establish a reaction to the death.
+
+**Player review.** Rewind before contact. Was your teammate already covering the angle? What could you see, what sound was actually available, and was there a call? Separate an existing crossfire from a deliberate response. Keep unseen enemy positions and inferred knowledge out of advice.
