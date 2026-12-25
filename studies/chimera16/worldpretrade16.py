@@ -26,7 +26,7 @@ def history(row, p, q, tick, after):
     return recent[row, p, q], recent[row, q, p], recent[row, peer[row, p], q]
 
 
-def main(extension=None, prefix="worldpretrade16", motion=False):
+def main(extension=None, prefix="worldpretrade16", motion=False, matched=None):
     rows = []
     calls = []
     groups = []
@@ -104,6 +104,7 @@ def main(extension=None, prefix="worldpretrade16", motion=False):
                 )
             )
         scores = {}
+        masses = {}
 
         def model(z):
             x = np.c_[designs["update"], z]
@@ -127,6 +128,8 @@ def main(extension=None, prefix="worldpretrade16", motion=False):
             mass[np.arange(n), 1 + dead] = 1 - total(prob)
             np.add.at(mass, (row, lookup[dead[row], q]), prob)
             win = forecast(extra, prob=mass)
+            if matched is not None:
+                masses[name] = mass
             scores[name] = np.c_[
                 total((quick - early) ** 2 + (fixed - late) ** 2) + (total(prob) - total(second)) ** 2,
                 (risk - fast) ** 2,
@@ -186,6 +189,30 @@ def main(extension=None, prefix="worldpretrade16", motion=False):
             tests,
             ["timed_edge", "early_trade", "early_trader", "winner"],
         )
+        if matched is not None:
+            matched(
+                split,
+                meta,
+                g,
+                eligible,
+                w,
+                fold,
+                row,
+                p,
+                actor,
+                dead,
+                current,
+                after,
+                role,
+                designs,
+                delta,
+                y,
+                context,
+                extra,
+                target,
+                masses,
+                scores,
+            )
         print(split, eligible.sum(), flush=True)
 
     run(study=study, motion=motion)

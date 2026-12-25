@@ -10240,3 +10240,5 @@ Twenty of Full's 32 hits at 81 calls involved a pair already exchanging gun dama
 **Recent fire can precede a trade without damage.** In 13 of 39 immediate trades the finisher fired in the prior quarter second and aimed near the killer one tick before the death. Eight had no recorded prior hit on that opponent in the preceding half second. Describe the visible firing and aim separately. Neither proves the intended target, a missed shot, hearing a cue or a reaction to the death.
 
 **Movement explains much of the apparent footstep signal.** After accounting for how a potential responder moved relative to the killer, their own recorded steps changed immediate trade Brier by only .000007. When reviewing a replay, describe visible movement. A recorded step alone cannot establish what the opponent heard.
+
+**Closing speed is weak evidence for an imminent trade.** Relative motion caught 34 of 81 calls, while replacing the opponent's movement with a teammate's where possible caught 35. Avoid attributing a trade to how the opponent moved based on this forecast.
