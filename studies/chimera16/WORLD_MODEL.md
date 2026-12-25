@@ -735,3 +735,13 @@ Shared signs the eight predicted action probabilities by helper side. It exclude
 Across 4,918 strict reads, Shared scored .136172 and .136047 respectively versus .135940 Site. The stronger penalty reduced the average absolute probability change to .0030. Shared beat Peer but did not separate from Detach. The two-feature Main correction scored .135965 at penalty 1000. Both smaller refits also failed to establish an improvement over Site.
 
 Exploratory intercept checks compared Bias (constant log-odds shift per fold) with Adjust (intercept and action predictions). On strict development at penalty 1000, Bias scored .135953 and Adjust .136061. No improvement over Site. The changes table gives unweighted read averages. They differ from the round-weighted scoring population. Retain Site.
+
+## Route margins and covering both bombsites
+
+worldmargin16.py uses route distances from the tick 16 positions of all surviving players. For each possible casualty set, compare the first two defenders' route lengths to the bomb carrier's route and the first two attackers' routes at each site. If the earlier carrier is absent, use the nearest attacker as a proxy. Fixed freezes those margins before casualties. Site retains the existing exponential proximity features. These distances do not establish travel time or intent.
+
+Assign adds two features. Gap measures how much combined coverage falls when each site requires a different defender. Anchor measures how well each site's best-positioned defender can cover the opposite site. Reach uses a smooth comparison with the carrier's distance. Swap permutes surviving defenders' reach at one site, preserving both sites' individual reach distributions. Casualty probabilities stay fixed across models.
+
+On 5,332 strict development reads, multiclass Brier for A, B or no plant fell from .392133 Site to .384538 Margin and .381174 Assign (paired series difference versus Site -.015515 to -.006911). Freezing route margins scored .386476. Swap scored .383605. Both smaller refits favored Assign over Site, with intervals spanning zero. The additional assignment features worsened winner Brier versus Margin across all three splits. Keep Site for winner prediction.
+
+In exploratory ablations Gap alone with Margin scored .382753 and Anchor alone with Margin .382483. The combined forecast improved on each in strict development. This measures the predictive value of route relationships. It cannot identify the defenses teams actually assigned.
