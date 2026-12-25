@@ -9,7 +9,7 @@ from worldreadiness16 import main as run
 from worldturngate16 import read
 
 
-def main(duration=None):
+def main(duration=None, joint=None):
     rows = []
     calls = []
 
@@ -102,6 +102,8 @@ def main(duration=None):
             "killer": motion(6),
         }
 
+        if joint is not None:
+            return joint(line, aimed, blocked, later, designs, survived[loc], trade, fire[h], fire[z], helper, opener)
         if duration is not None:
             return duration(line, aimed, blocked, damage, later, designs)
 
@@ -197,7 +199,7 @@ def main(duration=None):
         return score
 
     run(disengage=study)
-    if duration is not None:
+    if duration is not None or joint is not None:
         return
     pd.DataFrame(rows).to_csv(OUT / "worldreopen16.csv", index=False, float_format="%.10f")
     pd.DataFrame(calls).to_csv(OUT / "worldreopen16_calls.csv", index=False, float_format="%.6f")
