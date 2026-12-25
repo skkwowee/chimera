@@ -14,7 +14,7 @@ from worldsupportgate16 import support
 from worldturngate16 import read
 
 
-def main(evaluate=None):
+def main(evaluate=None, observe=None):
     d, meta, r, g, u, s, v, rev, keep, _, _, x, _, ctx, _, _, _, opener = panel()
     t = core()
     n = len(g)
@@ -41,7 +41,7 @@ def main(evaluate=None):
     y = d.win.to_numpy()[r]
     ctx = np.c_[ctx, now[:, :, 5].reshape(n, 2, 5).sum(2) / 100]
     data = angles(old, now, mid, prior, u, s, v, rev, x, hurt)
-    _, wall, _, ready = rays(d, r, t, old, mid, now, u, s, v)
+    line, wall, _, ready = rays(d, r, t, old, mid, now, u, s, v)
 
     def add(z, visible):
         return np.c_[z, visible[:, 1:], visible[rev, 2], ready, visible[:, 2] * ready]
@@ -169,6 +169,8 @@ def main(evaluate=None):
     shifts = np.concatenate([diff, diff[:, :, ::-1]], axis=3)
     # Permute live casualty identities within each team at inference only.
     peer = np.where(alive, peer, np.arange(10))
+    if observe is not None:
+        observe(old, u, s, v, line, ready, peer)
     code = 2 ** np.arange(10)
     remap = pd.Index(sets @ code).get_indexer((code[peer] @ sets.T).ravel()).reshape(n, -1)
     assert (remap >= 0).all()

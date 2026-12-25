@@ -23,8 +23,28 @@ def labels(d, t, r):
 def main():
     rows = []
     alerts = []
+    strata = []
     t = core()
     d = development()[0]
+    exposure = {}
+
+    def observe(old, u, s, v, line, ready, peer):
+        # Screened rays and flash readiness are spectator proxies only.
+        n = len(old)
+        seen = np.zeros((n, 10, 10), bool)
+        seen[u, s, v] = line[:, 2] & ready
+        incoming = seen[:, 5:, :5].transpose(0, 2, 1)
+        outgoing = seen[:, :5, 5:]
+        cover = (outgoing.sum(1)[:, None, :] - outgoing) > 0
+        for name, carrier in [
+            ("carrier", old[:, :5, 15]),
+            ("peer", np.take_along_axis(old[:, :, 15], peer, axis=1)[:, :5]),
+        ]:
+            mask = (carrier > 0) & (old[:, :5, 5] > 0)
+            risk = incoming & mask[:, :, None]
+            exposure[name] = np.c_[
+                mask.any(1), risk.sum((1, 2)), (risk & cover).sum((1, 2)), (risk & ~outgoing).sum((1, 2))
+            ]
 
     def evaluate(
         split,
@@ -70,9 +90,11 @@ def main():
         b = fit(design, y * 0.998 + 0.001, ix, w * planted, True, pen=30)[fold]
         plantwin = expit(np.einsum("nmk,nk->nm", state, b))
 
-        def compete(separate, placebo=False, pen=30):
+        def compete(separate, placebo=False, pen=30, pooled=False, feature=None):
             # T elimination is the reference category in the split model.
             flags = [ctout & no] + ([timer] if separate else [])
+            if pooled:
+                flags = []
             if placebo:
                 # Reassign the two competing labels together at round level.
                 rounds, inv = np.unique(g, return_inverse=True)
@@ -84,6 +106,10 @@ def main():
             local = np.concatenate([np.broadcast_to(level[:, None], extra_site.shape), extra_site], 3)
             common = state[:, :, : context.shape[1] + 3]
             path = np.concatenate([np.broadcast_to(common[:, :, None], (*local.shape[:3], common.shape[2])), local], 3)
+            if feature is not None:
+                path = np.concatenate(
+                    [path, np.broadcast_to(exposure[feature][:, None, None, :], (*path.shape[:3], 4))], 3
+                )
             x = path[ix, target]
             count = 2 + len(flags)
             a = np.zeros((n, count, x.shape[2] + len(flags) * design.shape[1]))
@@ -95,6 +121,8 @@ def main():
             assert (truth[use].sum(1) <= 1).all()
             beta = fit(a.reshape(n * count, -1), truth.ravel(), np.repeat(ix, count), w, True, pen=pen)[fold]
             intensity = np.exp(np.einsum("nmjk,nk->nmj", path, beta[:, : x.shape[2]]))
+            if pooled:
+                return intensity / (1 + intensity.sum(2, keepdims=True)), None
             other = np.exp(np.einsum("nmk,njk->nmj", state, beta[:, x.shape[2] :].reshape(n, len(flags), -1)))
             denom = 1 + intensity.sum(2) + other.sum(2)
             z = intensity / denom[:, :, None]
@@ -114,6 +142,27 @@ def main():
         for key, placebo, pen in [("placebo", True, 30), ("weak", False, 10), ("strong", False, 60)]:
             z, _ = compete(True, placebo, pen)
             forecasts[key] = (z * prob[:, :, None]).sum(1)
+        pairs = []
+        for pen, name in [(10, "weak"), (30, "split"), (60, "strong"), (32, "check")]:
+            z, _ = compete(True, pen=pen, pooled=True)
+            if pen == 32:
+                np.testing.assert_allclose(z[use], by_path[use], atol=1e-6)
+                continue
+            forecasts["pool" + name] = (z * prob[:, :, None]).sum(1)
+            if pen != 30:
+                z, _ = compete(True, True, pen)
+                forecasts["fake" + name] = (z * prob[:, :, None]).sum(1)
+                pairs.append((name, "fake" + name))
+            pairs.append((name, "pool" + name))
+        for feature in exposure:
+            z, _ = compete(True, pen=10, feature=feature)
+            forecasts[feature] = (z * prob[:, :, None]).sum(1)
+            # Refit the Site winner regression with the same risk terms.
+            features = exposure[feature]
+            b1 = fit(np.c_[design, features], y * 0.998 + 0.001, ix, w, True, pen=30)[fold]
+            raw = np.einsum("nmk,nk->nm", state, b1[:, :-4]) + (features * b1[:, -4:]).sum(1)[:, None]
+            wins[feature] = (prob * expit(raw)).sum(1)
+        pairs.extend([("carrier", "weak"), ("carrier", "peer")])
         scores = {}
         policies = {}
         for name, est in forecasts.items():
@@ -124,6 +173,30 @@ def main():
                 ids = first(use & (conf >= cutoff))
                 correct = goal[ids, est[ids].argmax(1)]
                 if cutoff == 0.75:
+                    if name in ("weak", "split"):
+                        live, risk, cover, _ = exposure["carrier"][ids].T
+                        bins = np.select(
+                            [live == 0, risk == 0, cover < risk],
+                            ["unavailable", "clear", "uncovered"],
+                            default="covered",
+                        )
+                        for bucket in np.unique(bins):
+                            m = bins == bucket
+                            j = ids[m]
+                            strata.append(
+                                dict(
+                                    split=split,
+                                    model=name,
+                                    bucket=bucket,
+                                    calls=len(j),
+                                    expected=conf[j].sum(),
+                                    correct=correct[m].sum(),
+                                    t_out=tout[j].dot(no[j].astype(int)),
+                                    ct_out=(ctout[j] & no[j]).sum(),
+                                    other=timer[j].sum(),
+                                    wrong_site=(planted[j] & ~correct[m]).sum(),
+                                )
+                            )
                     policy = np.zeros((n, 3))
                     policy[initial[np.searchsorted(g[initial], g[ids])]] = np.c_[
                         correct, ~correct, correct & (lead[ids] >= 320)
@@ -157,7 +230,7 @@ def main():
             "calls75",
             split,
             policies,
-            [("split", "base"), ("split", "placebo")],
+            pairs + [("split", "base"), ("split", "placebo")],
             ["hit_rate", "error_rate", "five_seconds"],
         )
         for scope, mask in [("all", use), ("initial", np.isin(ix, initial)), ("deep", use & ~thin)]:
@@ -170,7 +243,8 @@ def main():
                 scope,
                 split,
                 scores,
-                [
+                pairs
+                + [
                     ("split", "base"),
                     ("sides", "base"),
                     ("split", "sides"),
@@ -189,11 +263,13 @@ def main():
                 scope,
                 split,
                 {k: ((v - y) ** 2)[:, None] for k, v in wins.items()},
-                [(a, b0) for a in ["sides", "split", "blend_plant"] for b0 in ["site", "generic"]],
+                [(a, b0) for a in ["sides", "split", "blend_plant"] for b0 in ["site", "generic"]]
+                + [("carrier", "site"), ("carrier", "peer")],
                 ["win"],
             )
 
-    run(evaluate)
+    run(evaluate, observe)
+    pd.DataFrame(strata).to_csv(OUT / "worldendgate16_cover.csv", index=False, float_format="%.6f")
     pd.DataFrame(rows).to_csv(OUT / "worldendgate16.csv", index=False, float_format="%.10f")
     pd.DataFrame(alerts).to_csv(OUT / "worldendgate16_alerts.csv", index=False, float_format="%.6f")
 

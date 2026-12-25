@@ -417,3 +417,11 @@ Run studies/chimera16/worldendgate16.py with the worldrotategate16 development i
 On 5,332 observations from 1,729 rounds in 59 series with teams, event and map held out, three-class Brier fell from .39213 to .37968 (paired 95% series bootstrap difference -.01699 to -.00849). Placebo scored .39067 at the same penalty of 30 as Split, versus 32 for the original baseline. Binary plant Brier fell from .17705 to .17040. Smaller team and map refits improved by .01242 and .01184 respectively. These refits share data. Reducing the penalty to 10 gave .37482 but needs a matched baseline sweep. Intervals condition on fitted development predictions.
 
 Recombining CT elimination probability and conditional T wins after plants worsened winner Brier to .13892 versus .13756 Site (difference interval +.00026 to +.00253). Substituting the new plant probability in the generic plant model gave .13768. Retain Site for winner comparisons. Validation and confirmation remain closed.
+
+## Matching regularization and testing carrier exposure
+
+The pooled model reproduced the original conditional site probabilities at penalty 32. With both fits at penalty 10, strict development site Brier was .38822 pooled, .38790 random subgroups and .37482 with real endings (paired series difference against pooled -.01340, 95% interval -.01854 to -.00884). The improvement persisted at 30 and 60, and at 10 on smaller team and map refits (-.01424 and -.01381). Penalty selection remains exploratory.
+
+The carrier test adds earlier live C4 inventory availability and counts of estimated incoming lines, lines covered by another T against that same CT and lines without reciprocal access. Rays at +16 ticks account for geometry, estimated smoke and flash. They omit aim direction and do not establish perception or trade feasibility. The peer control rotates the carrier indicator among live Ts only for these added features. Solo carriers stay fixed.
+
+Adding exposure to the penalty 10 site logits gave .37531 versus .37482 without and .37562 with peer assignment. Neither difference resolved. Adding the same features to Site winner regression gave .13782 versus .13756 (paired difference +.00026, interval +.00002 to +.00051) and .13784 for peer. Keep the existing winner benchmark. All previously recorded aggregate rows reproduced exactly.
