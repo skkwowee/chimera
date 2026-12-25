@@ -11,7 +11,7 @@ from worldrotategate16 import main as run
 from worldturngate16 import read
 
 
-def main():
+def main(study=None):
     rows = []
     summary = []
 
@@ -59,6 +59,9 @@ def main():
         wrong_shooter = threats(aim[attacker])
         wrong_target = threats(aim[victim])
 
+        if study is not None:
+            evaluate = study(d, r, t, old, now, u, s, v, wall, ready, aim, attacker, cue, strongest, a, b)
+
         def score(
             split,
             meta,
@@ -95,6 +98,10 @@ def main():
             own = np.c_[cue[a, b], (old[a, b, 5] - hp) / 100, now[a, b, 9], now[a, b, 14]]
             x = np.c_[before, motion, own, threat]
             labels = np.c_[surv & (hp > later), surv & (change >= 20), surv & (change <= -20)]
+
+            if study is not None:
+                evaluate(split, meta, g, use, w, fold, x, labels[:, 0], context, extra, target, prob, y, winner)
+                return
 
             def model(features):
                 pred = []
@@ -177,6 +184,8 @@ def main():
         return score
 
     run(chain=chain)
+    if study is not None:
+        return
     pd.DataFrame(rows).to_csv(OUT / "worldsurvivor16.csv", index=False, float_format="%.10f")
     pd.DataFrame(summary).to_csv(OUT / "worldsurvivor16_calls.csv", index=False, float_format="%.6f")
 
