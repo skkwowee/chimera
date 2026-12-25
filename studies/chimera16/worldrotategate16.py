@@ -14,7 +14,7 @@ from worldsupportgate16 import support
 from worldturngate16 import read
 
 
-def main(evaluate=None, observe=None):
+def main(evaluate=None, observe=None, chain=None):
     d, meta, r, g, u, s, v, rev, keep, _, _, x, _, ctx, _, _, _, opener = panel()
     t = core()
     n = len(g)
@@ -181,6 +181,29 @@ def main(evaluate=None, observe=None):
     rows = []
     alerts = []
 
+    if chain is not None:
+        score_chain = chain(
+            d,
+            r,
+            old,
+            now,
+            u,
+            s,
+            v,
+            rev,
+            edge,
+            wall,
+            ready,
+            data["full"][:, -2],
+            dt,
+            first,
+            second,
+            i,
+            j,
+            opener,
+            lookup,
+            sets,
+        )
     ref = pd.read_csv(OUT / "worldlocalgate16.csv")
     for split in ["teams", "maps", "strict"]:
         use, blocks = folds(d, r, len(load_forecasts()[0]), split)
@@ -194,9 +217,9 @@ def main(evaluate=None, observe=None):
         coef = np.vstack(
             [fit(edge[j[train]], second[j[train]], grp, w[b : b + 6, u[h]], True, pen=32) for b in range(0, len(w), 6)]
         )
-        rate = np.exp((edge * coef[fold[u]]).sum(1))[j]
-        stop = p / (1 + np.bincount(i, rate, minlength=len(p)))
-        joint = stop[i] * rate
+        second_rate = np.exp((edge * coef[fold[u]]).sum(1))[j]
+        stop = p / (1 + np.bincount(i, second_rate, minlength=len(p)))
+        joint = stop[i] * second_rate
         prob = np.zeros((n, len(sets)))
         prob[:, 0] = 1 - group(p)
         np.add.at(prob, (u, 1 + v), stop)
@@ -245,6 +268,25 @@ def main(evaluate=None, observe=None):
                 value = without + (prob * by_path.sum(2) * step).sum(1)
             winners[name] = ((value - y) ** 2)[:, None]
             if name == "joint":
+                if chain is not None:
+                    score_chain(
+                        split,
+                        meta,
+                        g,
+                        use,
+                        w,
+                        fold,
+                        p,
+                        second_rate,
+                        prob,
+                        target,
+                        by_path,
+                        goal,
+                        y,
+                        winner,
+                        forecast,
+                        extra,
+                    )
                 if evaluate is not None:
                     evaluate(
                         split,
