@@ -11,7 +11,7 @@ from worldrotategate16 import main as run
 from worldturngate16 import read
 
 
-def main():
+def main(sectors=None):
     rows = []
     calls = []
 
@@ -101,6 +101,10 @@ def main():
         }
         stamp = later[h, s[a], v[a]]
         hit = stamp <= 128
+        if sectors is not None:
+            return sectors(
+                n, h, s[a], gap[a] / distance[a, None], finish[a], target, stamp, {k: z[a] for k, z in design.items()}
+            )
 
         def count(z):
             return np.bincount(h, z, minlength=n)
@@ -170,6 +174,8 @@ def main():
         return score
 
     run(chain=chain)
+    if sectors is not None:
+        return
     pd.DataFrame(rows).to_csv(OUT / "worldorient16.csv", index=False, float_format="%.10f")
     pd.DataFrame(calls).to_csv(OUT / "worldorient16_calls.csv", index=False, float_format="%.6f")
 
