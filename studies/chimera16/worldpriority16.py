@@ -6,7 +6,7 @@ from worldbroad16 import OUT, compare, fit
 from worldtargetchoice16 import main as run
 
 
-def main():
+def main(timing=None):
     rows = []
     calls = []
 
@@ -73,6 +73,9 @@ def main():
         stamp = stamps[u, s, v]
         ties = (stamp < 999) & (stamp == stamps.min(2)[u, s]) & ~hit
         legal = group(ties) == 0
+
+        if timing is not None:
+            return timing(u, s, v, hit, stamp, legal, designs, shot, access, projected, i, j, lookup)
 
         def score(
             split,
@@ -171,6 +174,8 @@ def main():
         return score
 
     run(priority)
+    if timing is not None:
+        return
     pd.DataFrame(rows).to_csv(OUT / "worldpriority16.csv", index=False, float_format="%.10f")
     pd.DataFrame(calls).to_csv(OUT / "worldpriority16_calls.csv", index=False, float_format="%.6f")
 
