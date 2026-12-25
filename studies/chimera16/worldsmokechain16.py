@@ -14,6 +14,7 @@ from worldrotategate16 import main as run
 def main():
     rows = []
     alerts = []
+    warnings = []
 
     def chain(d, r, old, now, u, s, v, rev, edge, wall, ready, aim, dt, first, second, i, j, opener, lookup, sets):
         n = len(r)
@@ -184,14 +185,48 @@ def main():
                         shift += effects[:, col] * beta2[fold[u[i]], col - 3]
                     odds = [np.exp(raw + shift), np.exp(raw - shift)]
                     scale = [1 / (1 + np.bincount(i, z, minlength=len(a))) for z in odds]
+                    # Reverse the factorization. First predict early hit plus kill directly.
+                    # For the complement, estimate the remaining edge or no unique kill.
+                    direct = race(x, first & early, u, w, fold)
+                    remain = race(x, first & ~early, u, w * (total(first & early) == 0), fold)
+                    other = (1 - total(direct)[u]) * remain
+                    joint = direct + other
+                    assert (total(joint) <= 1 + 1e-9).all()
                     scores = {}
-                    for label, pr in [("impact", risk), ("constant", prior), ("reverse", 1 - risk)]:
+                    for label, pr, marginal in [
+                        ("impact", risk, a),
+                        ("constant", prior, a),
+                        ("reverse", 1 - risk, a),
+                        ("joint", direct / joint, joint),
+                        ("mix", (direct + a * risk) / (a + joint), 0.5 * (a + joint)),
+                    ]:
                         left = pr * scale[0]
                         right = (1 - pr) * scale[1]
                         mix = (left[i] * odds[0] + right[i] * odds[1]) / (left + right)[i]
                         np.testing.assert_allclose(1 / (1 + np.bincount(i, mix, minlength=len(a))), left + right)
-                        evaluate(label, a, mix)
-                        err = a * pr - (first & early)
+                        evaluate(label, marginal, mix)
+                        err = marginal * pr - (first & early)
+                        event = total(first & early) > 0
+                        confidence = total(marginal * pr)
+                        for cutoff in [0.2, 0.35, 0.5, 0.65]:
+                            flag = use & (confidence >= cutoff)
+                            ok = flag & event
+                            kill_time = (total(first * dt)[ok] - 16) / 64
+                            warnings.append(
+                                dict(
+                                    split=split,
+                                    model=label,
+                                    threshold=cutoff,
+                                    reads=use.sum(),
+                                    events=(event & use).sum(),
+                                    calls=flag.sum(),
+                                    expected=confidence[flag].sum(),
+                                    hits=ok.sum(),
+                                    errors=(flag & ~event).sum(),
+                                    median_kill_s=np.median(kill_time) if ok.any() else np.nan,
+                                    half_s=(kill_time >= 0.5).sum(),
+                                )
+                            )
                         scores[label] = np.c_[total(err) ** 2, total(err) ** 2 + total(err**2)]
                     compare(
                         rows,
@@ -202,7 +237,13 @@ def main():
                         "early",
                         split,
                         scores,
-                        [("impact", "constant"), ("impact", "reverse")],
+                        [
+                            ("impact", "constant"),
+                            ("impact", "reverse"),
+                            ("joint", "impact"),
+                            ("mix", "impact"),
+                            ("mix", "joint"),
+                        ],
                         ["event", "directed"],
                     )
                 evaluate(key, a, b)
@@ -212,6 +253,9 @@ def main():
                 ("forward", "base"),
             ]
             tests.extend([("impact", k) for k in ["clear", "constant", "reverse", "base"]])
+            tests.extend(
+                [(k, ref) for k in ("joint", "mix") for ref in ("base", "impact", "clear")] + [("mix", "joint")]
+            )
             compare(
                 rows,
                 meta,
@@ -228,6 +272,7 @@ def main():
         return score
 
     run(chain=chain)
+    pd.DataFrame(warnings).to_csv(OUT / "worldsmokechain16_early.csv", index=False, float_format="%.6f")
     pd.DataFrame(rows).to_csv(OUT / "worldsmokechain16.csv", index=False, float_format="%.10f")
     pd.DataFrame(alerts).to_csv(OUT / "worldsmokechain16_alerts.csv", index=False, float_format="%.6f")
 

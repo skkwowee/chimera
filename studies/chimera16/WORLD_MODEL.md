@@ -491,3 +491,11 @@ worldsmokechain16.py augments projected movement with flash-adjusted current and
 Across all 5,332 strict development reads, Brier for the joint event of a first kill with that early hit was .05016 versus .07062 using a constant training-fold hit fraction conditional on a kill. Scoring the directed pair gave .12000 versus .15334. This compares with a frequency control. A direct joint-event fit remains to be tested.
 
 Strict winner Brier was .137435 Impact, .137455 Clear, .137515 Dry and .137560 Site. The paired series interval for Impact minus Site was -.000313 to +.000086. Smaller team and map refits favored Impact by .000159 and .000186 but neither interval excluded zero. Impact did not reliably improve second-kill identity or trade risk over Clear. Keep Site. All 27 earlier Forward versus Site comparisons reproduced exactly. Development only.
+
+## Reversing the order of damage and kill prediction
+
+Impact first predicts each unique first kill through tick 128, then estimates the chance the killer damages that same victim during ticks 17–32. Joint fits a directed race for both events together. On training windows without this combination, another race predicts the remaining kill possibilities including no unique first kill. Multiply that distribution by the forecast probability of the complement. Mix averages the two complete distributions before integrating the second kill. All approaches share the smoke-aware input features. Future damage and kill identities are labels only.
+
+Strict development results across 5,332 observations in 59 series give early directed Brier .120524 Joint versus .119997 Impact and .118956 Mix. Smaller team and map refits favored Impact over both alternatives. The previous improvement over a constant timing fraction does not establish superiority over a direct fit.
+
+Joint scored .137323 on winner Brier versus .137435 Impact and .137560 Site. The paired 95% series interval for Joint minus Site was -.000590 to +.000117. Mix scored .137350 (interval -.000450 to +.000053 against Site). Team and map differences against Site also included zero. Joint trade Brier was .080187 versus .079718 Impact. Keep Site. Previous rows reproduced exactly. Development only.
