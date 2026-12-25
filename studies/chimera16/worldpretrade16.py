@@ -132,6 +132,20 @@ def main(extension=None, prefix="worldpretrade16", motion=False, matched=None):
                 masses[name] = mass
                 if name == "move":
                     masses["move_winner"] = win
+                    masses["reply_inputs"] = (
+                        designs["update"],
+                        z,
+                        h,
+                        clocks,
+                        second,
+                        late,
+                        left,
+                        row,
+                        role,
+                        lookup,
+                        q,
+                        forecast.training_weights,
+                    )
             scores[name] = np.c_[
                 total((quick - early) ** 2 + (fixed - late) ** 2) + (total(prob) - total(second)) ** 2,
                 (risk - fast) ** 2,

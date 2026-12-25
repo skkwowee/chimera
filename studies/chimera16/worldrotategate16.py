@@ -234,6 +234,7 @@ def main(evaluate=None, observe=None, chain=None):
             pred = expit(raw[:, None] + (extra * b[:, None, context.shape[1] :]).sum(2))
             return (pred * prob).sum(1)
 
+        forecast.training_weights = w
         winner = forecast(extra)
         design = np.c_[context, extra[ix, target], planted]
         b = fit(design, y * 0.998 + 0.001, ix, w, True, pen=30)[fold]

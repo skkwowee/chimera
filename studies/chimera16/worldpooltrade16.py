@@ -8,7 +8,7 @@ from worldbroad16 import OUT, compare, fit
 from worldreltrade16 import main as run
 
 
-def main(ablate=None, prefix="worldpooltrade16", reference="contact", timed=False, audit=None):
+def main(ablate=None, prefix="worldpooltrade16", reference="contact", timed=False, audit=None, nested=None):
     rows = []
 
     def pool(
@@ -96,11 +96,30 @@ def main(ablate=None, prefix="worldpooltrade16", reference="contact", timed=Fals
             for tag, prob in [("Direct", direct), ("Path", path), ("Fixed", fixed)]:
                 assert np.isfinite(prob).all() and ((prob >= 0) & (prob <= 1)).all()
                 losses[name + tag] = ((prob - y) ** 2)[:, None]
-                if audit is not None:
+                if audit is not None or nested is not None:
                     predictions[name + tag] = prob
-        if audit is not None:
+        if audit is not None or nested is not None:
             predictions["site"] = masses["move_winner"]
+        if audit is not None:
             audit(split, meta, g, eligible, delta, y, predictions)
+        if nested is not None:
+            nested(
+                split,
+                meta,
+                g,
+                eligible,
+                delta,
+                y,
+                w,
+                fold,
+                context,
+                extra,
+                dead,
+                target,
+                designs2["plusHP"][0],
+                masses,
+                predictions,
+            )
         tests = (
             [(k + "Path", k + t) for k in designs2 for t in ["Direct", "Fixed"]]
             + [(k + "Path", "site") for k in designs2]
