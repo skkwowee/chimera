@@ -26,7 +26,7 @@ def history(row, p, q, tick, after):
     return recent[row, p, q], recent[row, q, p], recent[row, peer[row, p], q]
 
 
-def main():
+def main(extension=None, prefix="worldpretrade16"):
     rows = []
     calls = []
     groups = []
@@ -160,15 +160,20 @@ def main():
         flash = cache["flash"]
         assess("flash", flash)
         assess("full", cache["full"])
-        for name, z in [
-            ("prior", hit[:, 1:]),
-            ("swap", wrong[:, 1:]),
-            ("incoming", reverse[:, 1:]),
-            ("same", hit[:, :1]),
-            ("all", hit),
-        ]:
-            assess(name, np.c_[flash, z, z * istrade[:, None]])
-        tests = [("prior", key) for key in scores if key != "prior"] + [("all", "full"), ("all", "same")]
+        if extension is not None:
+            tests = extension(
+                split, row, p, q, tick, after, designs, istrade, early, second, unique, total, cache, assess
+            )
+        else:
+            for name, z in [
+                ("prior", hit[:, 1:]),
+                ("swap", wrong[:, 1:]),
+                ("incoming", reverse[:, 1:]),
+                ("same", hit[:, :1]),
+                ("all", hit),
+            ]:
+                assess(name, np.c_[flash, z, z * istrade[:, None]])
+            tests = [("prior", key) for key in scores if key != "prior"] + [("all", "full"), ("all", "same")]
         compare(
             rows,
             meta,
@@ -185,7 +190,7 @@ def main():
 
     run(study=study)
     for data, suffix in [(rows, ""), (calls, "_calls"), (groups, "_groups")]:
-        pd.DataFrame(data).to_csv(OUT / f"worldpretrade16{suffix}.csv", index=False, float_format="%.10f")
+        pd.DataFrame(data).to_csv(OUT / f"{prefix}{suffix}.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
