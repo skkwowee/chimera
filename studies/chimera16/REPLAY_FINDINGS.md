@@ -10250,3 +10250,5 @@ Twenty of Full's 32 hits at 81 calls involved a pair already exchanging gun dama
 **Where a spectator may learn something beyond HP.** With both teams equally staffed, Chimera picked the right winner in 52 of 83 development rounds where it disagreed with the count and health model. That leaves 31 misses. Treat a disagreement as a replay review candidate. Verify the observed setup before describing why a side might have an advantage.
 
 **Immediate replies can change the favorite.** Including the chance of a return or follow-up kill within half a second changed 12 of 263 first equal-count predictions. Ten changes were correct. The map refit showed no net gain in correct picks. Check the actual sequence before calling a trade or attributing it to a reaction.
+
+**The winner model distinguishes which teammate might die.** Once it assigns that casualty probability, changing who is predicted to shoot them leaves the round forecast unchanged. Keep shooter predictions separate from claims about who created the round advantage.

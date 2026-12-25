@@ -7,7 +7,7 @@ from worldbroad16 import OUT, core, fit
 from worldpoolclock16 import main as run
 
 
-def main():
+def main(roles=None, prefix="worldpoolreason16"):
     rows = []
     tick = core()["tick"]
 
@@ -56,6 +56,10 @@ def main():
             return null + np.bincount(row, prob * shift, minlength=len(g))
 
         np.testing.assert_allclose(replace(quick + slow), raw, atol=1e-7)
+        if roles is not None:
+            return roles(
+                split, meta, g, eligible, net, tick + delta, y, raw, cond, null, dead, masses, replace, predictions
+            )
         models = {
             "health": health,
             "direct": predictions["plusHPDirect"],
@@ -115,7 +119,9 @@ def main():
                         )
                     )
 
-    run(prefix="worldpoolreason16", nested=nested)
+    run(prefix=prefix, nested=nested)
+    if roles is not None:
+        return
     pd.DataFrame(rows).to_csv(OUT / "worldpoolreason16_audit.csv", index=False, float_format="%.10f")
 
 
