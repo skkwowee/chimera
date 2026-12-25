@@ -33,7 +33,7 @@ def labels(t, delta, row, p, q, second):
     return result, lead
 
 
-def main(extension=None, prefix="worldpoolthird16"):
+def main(extension=None, prefix="worldpoolthird16", transfer=None):
     rows = []
     calls = []
     t = core()
@@ -167,6 +167,38 @@ def main(extension=None, prefix="worldpoolthird16"):
                 predict,
                 assess,
                 total,
+            )
+        if transfer is not None:
+            tests = transfer(
+                split,
+                meta,
+                g,
+                eligible,
+                t,
+                delta,
+                row,
+                p,
+                q,
+                alive,
+                second,
+                late,
+                possible,
+                actual,
+                quick,
+                slow,
+                base,
+                detail,
+                swap,
+                assess,
+                total,
+                x,
+                z,
+                role,
+                dead,
+                w,
+                fold,
+                others,
+                idx,
             )
         compare(rows, meta, g, eligible, 16, "joint", split, scores, tests, ["return", "pair_return"])
         compare(
