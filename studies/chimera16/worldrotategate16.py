@@ -286,6 +286,8 @@ def main(evaluate=None, observe=None, chain=None):
                         winner,
                         forecast,
                         extra,
+                        context,
+                        dist,
                     )
                 if evaluate is not None:
                     evaluate(

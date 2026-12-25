@@ -32,6 +32,42 @@ def reply_features(now, u, s, v, i, j, reply, aim, ready, rays):
     return take, features(right), features(other)
 
 
+def separate(u, i, j, take, own, first, second, x, w, fold, clock, respond, swap):
+    # Model reply occurrence separately from who answers. Non-replies retain
+    # their odds relative to stopping, including at edges with no teammate.
+    left = i[take]
+    size = np.bincount(left, minlength=len(u))
+    eligible = np.flatnonzero(first & (size > 0))
+    target = np.bincount(left, second[j[take]], minlength=len(u))
+    assert (target[eligible] <= 1).all()
+    best = np.zeros((len(u), own.shape[1]))
+    np.maximum.at(best, left, own)
+    strength = np.zeros_like(best)
+    np.add.at(strength, left, own)
+    z = np.c_[np.ones(len(u)), size, best, strength]
+    other = np.bincount(i, clock, minlength=len(u)) - np.bincount(left, clock[take], minlength=len(u))
+
+    def gate(features):
+        b = fit(features[eligible], target[eligible], np.arange(len(eligible)), w[:, u[eligible]], True, pen=32)
+        return np.exp((features * b[fold[u]]).sum(1)) * (1 + other)
+
+    def total(rate):
+        return np.bincount(left, rate[take], minlength=len(u))
+
+    def replace(amount, source):
+        result = clock.copy()
+        result[take] = amount[left] * source[take] / total(source)[left]
+        np.testing.assert_allclose(total(result)[left], amount[left])
+        return result
+
+    yield "identity", replace(total(clock), respond)
+    yield "wrong_identity", replace(total(clock), swap)
+    yield "equal", replace(total(clock), np.ones_like(clock))
+    yield "carry", replace(total(respond), clock)
+    yield "simple", replace(gate(z), respond)
+    yield "gate", replace(gate(np.c_[z, x]), respond)
+
+
 def main():
     rows = []
     alerts = []
@@ -66,7 +102,26 @@ def main():
 
         traded = mass(first[i] & second[j] & reply)
 
-        def score(split, meta, g, use, w, fold, p, rate, prob, target, by_path, goal, y, winner, forecast, extra):
+        def score(
+            split,
+            meta,
+            g,
+            use,
+            w,
+            fold,
+            p,
+            rate,
+            prob,
+            target,
+            by_path,
+            goal,
+            y,
+            winner,
+            forecast,
+            extra,
+            context,
+            dist,
+        ):
             losses = {}
             values = {}
             actor = {}
@@ -260,7 +315,10 @@ def main():
                         mix = (stop0[i] * rates[0] + stop1[i] * rates[1]) / (stop0 + stop1)[i]
                         np.testing.assert_allclose(1 / (1 + np.bincount(i, mix, minlength=len(a))), stop0 + stop1)
                         evaluate(name, a, mix)
+                        if name == "clock":
+                            clock = mix
                     # Allow the clock to change which teammate can answer the first kill.
+                    rates_by_actor = {}
                     for variant, loc in [("respond", own), ("swap", swapped)]:
                         block = np.zeros((len(j), loc.shape[1]), dtype=np.float32)
                         block[take] = loc
@@ -287,7 +345,27 @@ def main():
                         ):
                             left = pr * scales[0]
                             right = (1 - pr) * scales[1]
-                            evaluate(label, a, (left[i] * odds[0] + right[i] * odds[1]) / (left + right)[i])
+                            rates_by_actor[label] = (left[i] * odds[0] + right[i] * odds[1]) / (left + right)[i]
+                            evaluate(label, a, rates_by_actor[label])
+                    for label, odds in separate(
+                        u,
+                        i,
+                        j,
+                        take,
+                        own,
+                        first,
+                        second,
+                        x,
+                        w,
+                        fold,
+                        clock,
+                        rates_by_actor["respond"],
+                        rates_by_actor["swap"],
+                    ):
+                        evaluate(label, a, odds)
+                    for label in ("identity", "wrong_identity", "equal"):
+                        # Changing only the replier cannot change the two victims.
+                        np.testing.assert_allclose(losses[label][:, 2:], losses["clock"][:, 2:], atol=1e-10)
                 evaluate(key, a, b)
             tests = [("forward", k) for k in ["base", "peer", "first", "second"]] + [
                 ("first", "base"),
@@ -299,6 +377,11 @@ def main():
             ]
             tests.extend([("clock", k) for k in ["forward", "prior", "reversed", "base"]])
             contrasts = [("respond", k) for k in ["swap", "invert", "constant", "clock", "role", "forward"]]
+            contrasts.extend(
+                [("identity", k) for k in ["clock", "wrong_identity", "equal", "respond"]]
+                + [("gate", k) for k in ["simple", "clock", "identity", "respond"]]
+                + [("carry", "clock"), ("simple", "clock")]
+            )
             tests.extend(contrasts)
             compare(
                 rows,
