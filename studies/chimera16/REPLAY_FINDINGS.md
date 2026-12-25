@@ -10248,3 +10248,5 @@ Twenty of Full's 32 hits at 81 calls involved a pair already exchanging gun dama
 **Most confident winner calls come with a large player advantage.** At 90% confidence, 295 of 337 calls came with a gap of at least two survivors. A count and health model got the same number right on those 337 reads. For commentary research, prioritize closely matched rounds where the richer model changes the odds materially. A confident winner prediction alone cannot explain a play.
 
 **Where a spectator may learn something beyond HP.** With both teams equally staffed, Chimera picked the right winner in 52 of 83 development rounds where it disagreed with the count and health model. That leaves 31 misses. Treat a disagreement as a replay review candidate. Verify the observed setup before describing why a side might have an advantage.
+
+**Immediate replies can change the favorite.** Including the chance of a return or follow-up kill within half a second changed 12 of 263 first equal-count predictions. Ten changes were correct. The map refit showed no net gain in correct picks. Check the actual sequence before calling a trade or attributing it to a reaction.
