@@ -12,7 +12,7 @@ from worldproject16 import project
 from worldrotategate16 import main as run
 
 
-def main(fire_only=False):
+def main(fire_only=False, disengage=None):
     slices = []
     parts = []
     rows = []
@@ -125,6 +125,11 @@ def main(fire_only=False):
         attack = v == opener[u]
         trade = total((dt <= 128) & attack)
         lead = total(dt * (dt <= 128) * attack)
+
+        if disengage is not None:
+            return disengage(
+                d, r, t, old, now, u, s, v, aim, active, access, opener, idx, variants, fire, recent, trade, lead
+            )
 
         def score(
             split,
@@ -285,6 +290,8 @@ def main(fire_only=False):
         return score
 
     run(chain=chain)
+    if disengage is not None:
+        return
     pd.DataFrame(parts).to_csv(OUT / "worldreadiness16_history.csv", index=False, float_format="%.10f")
     pd.DataFrame(slices).to_csv(OUT / "worldreadiness16_slices.csv", index=False, float_format="%.10f")
     if fire_only:
