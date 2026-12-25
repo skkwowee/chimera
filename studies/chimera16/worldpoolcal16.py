@@ -7,7 +7,9 @@ from worldbroad16 import OUT, compare, fit
 from worldpoolclock16 import main as run
 
 
-def main():
+def main(groups=1):
+    assert groups in (1, 3)
+    prefix = "worldpoolcal16" if groups == 1 else "worldpoolcross16"
     rows = []
     stats = []
 
@@ -16,20 +18,27 @@ def main():
         n = len(g)
         ix = np.arange(n)
         series = meta.series.to_numpy()[g]
-        hold = np.zeros_like(w, bool)
+        hold = np.zeros((groups, *w.shape), bool)
         rng = np.random.default_rng(1632)
         for k, train in enumerate(w):
             ids = np.unique(series[train > 0])
             assert not np.isin(series[eligible & (fold == k)], ids).any()
-            chosen = rng.permutation(ids)[: max(1, round(0.3 * len(ids)))]
-            hold[k] = np.isin(series, chosen)
-        cal = (w > 0) & hold & (delta <= 96)
+            ordered = rng.permutation(ids)
+            pieces = [ordered[: max(1, round(0.3 * len(ids)))]] if groups == 1 else np.array_split(ordered, groups)
+            for j, chosen in enumerate(pieces):
+                hold[j, k] = np.isin(series, chosen)
+        if groups > 1:
+            np.testing.assert_array_equal(hold.sum(0)[w > 0], 1)
+        sub = (w > 0) & hold & (delta <= 96)
+        assert sub.sum(2).min() > 0
+        hold = hold.reshape(-1, n)
+        cal = sub.any(0)
         assert not (cal & ((fold == np.arange(len(w))[:, None]) & eligible)).any()
         assert cal.sum(1).min() > 0
         # Include one original outer fit as a reproduction check.
         k0 = fold[eligible][0]
-        tr = np.vstack([w * ~hold, w[k0]])
-        sitew = np.vstack([broad * ~hold, broad[k0]])
+        tr = np.vstack([np.tile(w, (groups, 1)) * ~hold, w[k0]])
+        sitew = np.vstack([np.tile(broad, (groups, 1)) * ~hold, broad[k0]])
 
         def total(x):
             return np.bincount(row, x, minlength=n)
@@ -53,7 +62,9 @@ def main():
         direct = np.c_[context, post, fields]
 
         def co(mat, weights):
-            return fit(mat, y * 0.998 + 0.001, ix, weights, True, pen=30)
+            return np.vstack(
+                [fit(mat, y * 0.998 + 0.001, ix, weights[i : i + 48], True, pen=30) for i in range(0, len(weights), 48)]
+            )
 
         a = co(direct, tr)
         b = co(np.c_[direct, step[ix, target]], tr)
@@ -66,7 +77,7 @@ def main():
             mass[ix, 1 + dead] = 1 - total(prob)
             np.add.at(mass, (row, lookup[dead[row], q]), prob)
             np.testing.assert_allclose(mass.sum(1), 1)
-            sel = cal[k] if k < len(w) else eligible & (fold == k0)
+            sel = sub[k // len(w), k % len(w)] if k < len(hold) else eligible & (fold == k0)
 
             def marginal(mat, changes, beta, sel=sel, mass=mass):
                 width = mat.shape[1]
@@ -78,8 +89,9 @@ def main():
                 [marginal(direct, step, b[k]), expit(direct[sel] @ a[k]), marginal(context, extra, c[k])],
                 strict=True,
             ):
-                if k < len(w):
-                    inner[key][k, sel] = values
+                if k < len(hold):
+                    assert not tr[k, sel].any() and not sitew[k, sel].any()
+                    inner[key][k % len(w), sel] = values
                 else:
                     np.testing.assert_allclose(values, predictions[key][sel], atol=1e-6)
         losses = {}
@@ -87,6 +99,7 @@ def main():
         weight = 1 / np.bincount(g[idx])[g[idx]]
         for key in keys:
             raw = predictions[key].clip(1e-8, 1 - 1e-8)
+            assert (inner[key][cal] > 0).all()
             logits = logit(inner[key].clip(1e-8, 1 - 1e-8))
             for tag, pen in [("Raw", None), ("Scale", 0), ("Shrink", 50)]:
                 scale = np.ones(len(w))
@@ -118,10 +131,14 @@ def main():
         ]
         compare(rows, meta, g, eligible, 16, "nested", split, losses, tests, ["winner", "logloss"])
 
-    run(prefix="worldpoolcal16", nested=nested)
+    run(prefix=prefix, nested=nested)
     for a, suffix in [(rows, "scores"), (stats, "calibration")]:
-        pd.DataFrame(a).to_csv(OUT / f"worldpoolcal16_{suffix}.csv", index=False, float_format="%.10f")
+        pd.DataFrame(a).to_csv(OUT / f"{prefix}_{suffix}.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--groups", type=int, choices=(1, 3), default=1)
+    main(parser.parse_args().groups)
