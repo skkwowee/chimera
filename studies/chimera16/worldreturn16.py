@@ -11,7 +11,7 @@ from worldproject16 import project
 from worldrotategate16 import main as run
 
 
-def main():
+def main(study=None):
     rows = []
     alerts = []
     windows = []
@@ -107,6 +107,30 @@ def main():
             return np.bincount(u[i], z, minlength=n)
 
         traded = mass(first[i] & second[j] & reply)
+
+        if study is not None:
+            score_answer = study(
+                keys,
+                events,
+                t,
+                kill_tick,
+                kill_actor,
+                kill_victim,
+                answer_tick,
+                first,
+                u,
+                s,
+                v,
+                i,
+                j,
+                local,
+                common,
+                cover,
+                old,
+                now,
+                sets,
+                lookup,
+            )
 
         def score(
             split,
@@ -209,6 +233,8 @@ def main():
             wt = w[:, u[obs]]
             risks["prior"] = (wt @ truth[obs] / wt.sum(1)[:, None])[fold[u]]
             later["prior"] = ((wt @ post[obs]) / wt.sum(1))[fold[u]]
+            if study is not None:
+                return score_answer(split, meta, g, use, w, fold, p, rate, later["actor"], y, winner, forecast, extra)
             effects = np.c_[np.ones(len(i)), reply, s[i] == s[j]]
             features = np.c_[
                 edge[j[train]], effects[train] * helper[i[train], None], effects[train] * victim[i[train], None]
@@ -351,6 +377,8 @@ def main():
         return score
 
     run(chain=chain)
+    if study is not None:
+        return
     pd.DataFrame(windows).to_csv(OUT / "worldreturn16_damage.csv", index=False, float_format="%.6f")
     pd.DataFrame(rows).to_csv(OUT / "worldreturn16.csv", index=False, float_format="%.10f")
     pd.DataFrame(alerts).to_csv(OUT / "worldreturn16_alerts.csv", index=False, float_format="%.6f")
