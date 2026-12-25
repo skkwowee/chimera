@@ -9,7 +9,7 @@ from worldemission16 import signals
 from worldpretrade16 import main as run
 
 
-def main():
+def main(pool=None):
     rows = []
     inputs = {}
 
@@ -53,6 +53,10 @@ def main():
             "lateral": np.c_[fire, movement(a - b)[:, [3, 5]]],
         }
         inputs.update(models)
+        if pool is not None:
+            for key in ["fire", "move"]:
+                assess(key, models[key])
+            return [("move", "fire")]
         for name, z in models.items():
             assess(name, z)
         return [("relative", k) for k in models if k != "relative"] + [("move", "fire"), ("separate", "move")]
@@ -122,6 +126,8 @@ def main():
         ] + [("relative" + t, "move" + t) for t in ["Path", "Direct"]]
         compare(rows, meta, g, eligible, 16, "matched", split, losses, tests, ["winner"])
 
+    if pool is not None:
+        return run(extension, "worldpooltrade16", motion=True, matched=lambda *args: pool(inputs, *args))
     run(extension, "worldreltrade16", motion=True, matched=matched)
     pd.DataFrame(rows).to_csv(OUT / "worldreltrade16_matched.csv", index=False, float_format="%.10f")
 
