@@ -76,7 +76,7 @@ def contacts(row, p, q, tick, delta, current, after, designs):
     }
 
 
-def main(mix=None, prefix="worldreplysight16"):
+def main(mix=None, prefix="worldreplysight16", audit=None):
     cache = {}
     rows = []
     calls = []
@@ -175,7 +175,7 @@ def main(mix=None, prefix="worldreplysight16"):
         observed = np.flatnonzero(second)
         estimates = {}
         for name, z in cache.items():
-            if mix is not None and name not in ("update", "full", "peer", "flash", "hit"):
+            if (mix is not None or audit is not None) and name not in ("update", "full", "peer", "flash", "hit"):
                 continue
             x = np.c_[designs["update"], z]
             raw = rates(x, second, w)
@@ -186,7 +186,10 @@ def main(mix=None, prefix="worldreplysight16"):
             )[fold[row]]
             frac = expit((feat * beta).sum(1))
             estimates[name] = (pred * (1 - frac), pred * frac)
-            assess(name, *estimates[name])
+            if audit is None:
+                assess(name, *estimates[name])
+        if audit is not None:
+            return audit(split, meta, g, eligible, row, p, q, early, delay, tick, cache, estimates, total)
         tests = (
             [(key, "update") for key in cache if key != "update"]
             + [("sight", "dry"), ("flash", "sight")]
@@ -209,6 +212,8 @@ def main(mix=None, prefix="worldreplysight16"):
         print(split, eligible.sum(), slow[eligible].sum(), flush=True)
 
     run(study)
+    if audit is not None:
+        return
     pd.DataFrame(rows).to_csv(OUT / f"{prefix}.csv", index=False, float_format="%.10f")
     pd.DataFrame(calls).to_csv(OUT / f"{prefix}_calls.csv", index=False, float_format="%.8f")
 
