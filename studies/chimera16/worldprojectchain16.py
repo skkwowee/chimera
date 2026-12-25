@@ -9,10 +9,34 @@ from worldproject16 import project
 from worldrotategate16 import main as run
 
 
+def reply_features(now, u, s, v, i, j, reply, aim, ready, rays):
+    # Among legal replies to each hypothetical first kill, rotate remaining shooters.
+    take = np.flatnonzero(reply)
+    left = i[take]
+    right = j[take]
+    order = np.lexsort((s[right], left))
+    sorted_left = left[order]
+    _, start, size = np.unique(sorted_left, return_index=True, return_counts=True)
+    nxt = np.arange(len(order)) + 1
+    nxt[start + size - 1] = start
+    other = np.empty_like(right)
+    other[order] = right[order[nxt]]
+    assert (v[other] == s[left]).all() and (s[other] != v[left]).all()
+    assert ((s[other] != s[right]) == (np.bincount(left)[left] > 1)).all()
+
+    def features(edge):
+        gap = now[u[edge], s[edge], :3] - now[u[edge], v[left], :3]
+        close = np.exp(-np.linalg.norm(gap, axis=1) / 500)
+        return np.c_[close, aim[edge], ready[edge] * rays[edge, 0], ready[edge] * rays[edge, 1] * aim[edge]]
+
+    return take, features(right), features(other)
+
+
 def main():
     rows = []
     alerts = []
     warnings = []
+    choices = []
 
     def chain(d, r, old, now, u, s, v, rev, edge, wall, ready, aim, dt, first, second, i, j, opener, lookup, sets):
         n = len(r)
@@ -35,6 +59,7 @@ def main():
         lead = total(dt * (dt <= 128) * attack)
         two = total(second)
         reply = s[i] == v[j]
+        take, own, swapped = reply_features(now, u, s, v, i, j, reply, aim, ready, rays)
 
         def mass(z):
             return np.bincount(u[i], z, minlength=n)
@@ -44,6 +69,14 @@ def main():
         def score(split, meta, g, use, w, fold, p, rate, prob, target, by_path, goal, y, winner, forecast, extra):
             losses = {}
             values = {}
+            actor = {}
+            choice = {}
+            observed = first[i[take]]
+            eligible = take[observed]
+            unit = u[i[eligible]]
+            count = np.bincount(unit, minlength=n)
+            selected = use & (count > 1) & (traded > 0)
+            assert (total(first)[selected] == 1).all()
             # The direct fit sees only the fixed site state and the current context.
             direct = forecast(extra[:, :, 3:8])
             values["direct"] = ((direct - y) ** 2)[:, None]
@@ -51,6 +84,33 @@ def main():
             def evaluate(name, a, b):
                 stop = a / (1 + np.bincount(i, b, minlength=len(a)))
                 joint = stop[i] * b
+                e = joint[take] - (first[i[take]] & second[j[take]])
+                who = np.bincount(10 * u[i[take]] + s[j[take]], e, minlength=10 * n).reshape(n, 10)
+                actor[name] = np.c_[(who**2).sum(1) + who.sum(1) ** 2, (who**2).sum(1)]
+                # Diagnostic only. Given the observed first kill and that it was answered,
+                # score the identity of the replier among at least two legal candidates.
+                if name in ("respond", "swap", "clock", "forward", "constant", "invert", "base"):
+                    weight = joint[eligible]
+                    share = weight / np.bincount(unit, weight, minlength=n)[unit]
+                    truth = second[j[eligible]]
+                    peak = np.zeros(n)
+                    np.maximum.at(peak, unit, share)
+                    actual = np.bincount(unit, share * truth, minlength=n)
+                    choice[name] = np.bincount(unit, (share - truth) ** 2, minlength=n)[:, None]
+                    choice["uniform"] = (1 - 1 / count.clip(min=1))[:, None]
+                    choices.append(
+                        dict(
+                            split=split,
+                            model=name,
+                            answers=int((use & (traded > 0)).sum()),
+                            multiple=selected.sum(),
+                            candidates=count[selected].sum(),
+                            hits=(actual[selected] == peak[selected]).sum(),
+                            expected=peak[selected].sum(),
+                            chance=(1 / count[selected]).sum(),
+                            tied=(np.bincount(unit, share == peak[unit], minlength=n)[selected] > 1).sum(),
+                        )
+                    )
                 q = np.zeros_like(prob)
                 q[:, 0] = 1 - total(a)
                 np.add.at(q, (u, 1 + v), stop)
@@ -200,6 +260,34 @@ def main():
                         mix = (stop0[i] * rates[0] + stop1[i] * rates[1]) / (stop0 + stop1)[i]
                         np.testing.assert_allclose(1 / (1 + np.bincount(i, mix, minlength=len(a))), stop0 + stop1)
                         evaluate(name, a, mix)
+                    # Allow the clock to change which teammate can answer the first kill.
+                    for variant, loc in [("respond", own), ("swap", swapped)]:
+                        block = np.zeros((len(j), loc.shape[1]), dtype=np.float32)
+                        block[take] = loc
+                        design = np.c_[roles, block]
+                        effects = np.c_[np.ones(len(j)), reply, block]
+                        z = np.c_[x[j[train]], design[train], effects[train] * (2.0 * early[i[train], None] - 1.0)]
+                        co3 = np.vstack(
+                            [
+                                fit(z, second[j[train]], grp, w[l : l + 6, u[h]], True, pen=32)
+                                for l in range(0, len(w), 6)
+                            ]
+                        )
+                        cut = x.shape[1]
+                        raw3 = (x * co3[fold[u], :cut]).sum(1)[j]
+                        for k in range(design.shape[1]):
+                            raw3 += design[:, k] * co3[fold[u[i]], cut + k]
+                        shift = np.zeros_like(raw3)
+                        for k in range(effects.shape[1]):
+                            shift += effects[:, k] * co3[fold[u[i]], cut + design.shape[1] + k]
+                        odds = [np.exp(raw3 + shift), np.exp(raw3 - shift)]
+                        scales = [1 / (1 + np.bincount(i, rr, minlength=len(a))) for rr in odds]
+                        for label, pr in [(variant, short)] + (
+                            [("invert", 1 - short), ("constant", prior[fold[u]])] if variant == "respond" else []
+                        ):
+                            left = pr * scales[0]
+                            right = (1 - pr) * scales[1]
+                            evaluate(label, a, (left[i] * odds[0] + right[i] * odds[1]) / (left + right)[i])
                 evaluate(key, a, b)
             tests = [("forward", k) for k in ["base", "peer", "first", "second"]] + [
                 ("first", "base"),
@@ -210,6 +298,22 @@ def main():
                 ("role", "base"),
             ]
             tests.extend([("clock", k) for k in ["forward", "prior", "reversed", "base"]])
+            contrasts = [("respond", k) for k in ["swap", "invert", "constant", "clock", "role", "forward"]]
+            tests.extend(contrasts)
+            compare(
+                rows,
+                meta,
+                g,
+                selected,
+                16,
+                "given_reply",
+                split,
+                choice,
+                [("respond", k) for k in ["swap", "clock", "forward", "constant", "invert", "uniform"]]
+                + [("base", "uniform")],
+                ["who"],
+            )
+            compare(rows, meta, g, use, 16, "responder", split, actor, contrasts, ["actor_or_none", "actor_components"])
             compare(
                 rows,
                 meta,
@@ -238,6 +342,7 @@ def main():
         return score
 
     run(chain=chain)
+    pd.DataFrame(choices).to_csv(OUT / "worldprojectchain16_choices.csv", index=False, float_format="%.6f")
     pd.DataFrame(warnings).to_csv(OUT / "worldprojectchain16_timing.csv", index=False, float_format="%.6f")
     pd.DataFrame(rows).to_csv(OUT / "worldprojectchain16.csv", index=False, float_format="%.10f")
     pd.DataFrame(alerts).to_csv(OUT / "worldprojectchain16_alerts.csv", index=False, float_format="%.6f")
