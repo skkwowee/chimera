@@ -707,3 +707,11 @@ Of 4,918 strict development reads, 157 had a clear line at tick 32, 823 had one 
 Predict the first sampled opening in ticks 24–32, 40–64, 72–128 or no opening. Projecting both players improved timing Brier to .279727 versus .290887 static and .288403 with teammate motion. Any-opening Brier fell from .127964 to .123707 (paired series difference interval -.006388 to -.002185), with consistent gains on team and map refits. Projecting the helper alone scored .124927.
 
 The helper dealt gun damage in ticks 33–128 on 458 reads. A sampled line strictly before that hit was present on 371, versus just 93 at tick 32. This is retrospective. At inference, averaging over predicted opening times worsened damage Brier to .077277 versus .076899 direct (paired interval .000149 to .000604). The same regression appeared on both smaller refits. Retain direct prediction. No winner change.
+
+## Does sustained aim improve damage forecasts?
+
+worldduration16.py keeps the 4,918 initially blocked helper reads. At tick 16, predict sight and aim at eight-tick intervals through tick 32 or 48. Held means the designated teammate has an estimated clear line, low flash impairment and aim within 25 degrees at consecutive samples 125 ms apart. This does not establish uninterrupted aim. Only score damage strictly after the observation window through tick 128. Death or missing pose cannot generate a sightline. Earlier damage and deaths remain in the cohort.
+
+Through tick 48, 341 reads had estimated access, 260 met the aim criterion and 157 had consecutive qualifying samples. Projecting both players reduced held-aim Brier from .032291 static to .028040 (paired series difference interval -.006293 to -.002461). Both smaller refits repeated the gain. Swapping teammate motion scored .031624.
+
+At inference, integrate damage probabilities over predicted states. For damage after tick 48, using consecutive aim scored .070756 versus .071053 with first opening time. The advantage repeated on team and map refits. Single aim (.070755) and repeated clear lines (.070743) were indistinguishable from consecutive aim. Direct prediction with the same inputs scored .070549 and beat consecutive aim on strict development (paired difference .000101 to .000319). The shorter window also favored direct prediction. Retain the direct model. No winner update.

@@ -9,7 +9,7 @@ from worldreadiness16 import main as run
 from worldturngate16 import read
 
 
-def main():
+def main(duration=None):
     rows = []
     calls = []
 
@@ -53,6 +53,7 @@ def main():
         with np.load(OUT / "popfire-local.npz") as f:
             log = f["events"]
         damage = np.full(n, 999)
+        later = np.full(n, 999)
         for k, key in enumerate(keys):
             lo, hi = np.searchsorted(log[:, 0], [key, key + 1])
             _, stamp, src, dst, gun, kind, dmg = log[lo:hi].T
@@ -67,6 +68,7 @@ def main():
                 & (dmg > 0)
             )
             damage[k] = delta[ok].min(initial=999)
+            later[k] = delta[ok & (delta > 48)].min(initial=999)
         y = damage <= 128
         stages = np.digitize(opened, [33, 65, 129])
         target = np.eye(4)[stages]
@@ -99,6 +101,9 @@ def main():
             "helper": motion(5),
             "killer": motion(6),
         }
+
+        if duration is not None:
+            return duration(line, aimed, blocked, damage, later, designs)
 
         def score(split, meta, g, use, w, fold, *args):
             test = use & blocked
@@ -192,6 +197,8 @@ def main():
         return score
 
     run(disengage=study)
+    if duration is not None:
+        return
     pd.DataFrame(rows).to_csv(OUT / "worldreopen16.csv", index=False, float_format="%.10f")
     pd.DataFrame(calls).to_csv(OUT / "worldreopen16_calls.csv", index=False, float_format="%.6f")
 
