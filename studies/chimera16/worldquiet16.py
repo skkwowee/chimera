@@ -12,7 +12,7 @@ from worldrotategate16 import main as run
 from worldturngate16 import read
 
 
-def main():
+def main(study=None):
     rows = []
     alerts = []
     ranks = []
@@ -172,6 +172,27 @@ def main():
         def players(z):
             return np.bincount(h, z, minlength=n)
 
+        if study is not None:
+            return study(
+                keys,
+                events,
+                t,
+                h,
+                k,
+                quiet,
+                later,
+                variants,
+                players,
+                peak,
+                aim,
+                access,
+                projected,
+                rev,
+                shot,
+                step,
+                alt,
+            )
+
         def score(
             split,
             meta,
@@ -289,6 +310,8 @@ def main():
         return score
 
     run(chain=chain)
+    if study is not None:
+        return
     pd.DataFrame(ranks).to_csv(OUT / "worldquiet16_rank.csv", index=False, float_format="%.6f")
     pd.DataFrame(rows).to_csv(OUT / "worldquiet16.csv", index=False, float_format="%.10f")
     pd.DataFrame(alerts).to_csv(OUT / "worldquiet16_alerts.csv", index=False, float_format="%.6f")
