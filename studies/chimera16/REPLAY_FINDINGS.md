@@ -10178,3 +10178,5 @@ For the recent killer dying to enemy gunfire by tick 128, a 50% threshold on fir
 **Consecutive aim samples.** Of 157 reads with the helper aligned twice in succession by tick 48, 83 preceded later damage. That covers only 83 of 402 damage events. At 20% the direct model caught 74 of 402 with 186 errors, 74.3 expected hits and .70 seconds median lead. Forecasting consecutive aim caught 71 with 164 errors. These spectator estimates cannot establish whether the player deliberately held an angle.
 
 **Joint training and advance calls.** At 20% the shared network made 616 calls and caught 162 of 402 later damage events (193 expected). Adding the weight penalty reduced false alarms from 454 to 240 and hits to 88 (95 expected), with .73 seconds median lead. The simpler damage regression caught 74 with 186 false alarms. Keep these as offline spectator diagnostics.
+
+**Action forecasts and win probability.** Adding eight predicted actions to the casualty model did not improve winner forecasts. Keep the existing round forecast in replay analysis. Do not describe a difference between the models as the win probability earned by an individual player.

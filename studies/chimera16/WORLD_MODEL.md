@@ -725,3 +725,13 @@ Direct trains the two main heads. Detach trains auxiliary heads without passing 
 Site scored .135940 on these same reads and outperformed Shared across all three splits. The Site reference trains on the larger preplant cohort and uses the full casualty distribution. The matched comparison for supervision is Shared against Detach.
 
 An exploratory refit with an explicit .015 squared-weight penalty reduced Shared winner Brier to .136998. The improvement from regularization repeated on team and map refits. With the same penalty, Detach scored .136901 and the difference from Shared no longer resolved. Auxiliary gradients may have helped regularize the initial model. There is no demonstrated winner advantage beyond that control. Retain Site.
+
+## Do action forecasts correct the Site winner model?
+
+worldresid16.py fits a regularized log-odds adjustment for initially blocked helper reads. Within each development training fold, partition series into three groups. Produce each training read's action predictions and conditional Site coefficients without the group containing that read. Fit the correction using Site logits conditional on the training casualty set. For held-out reads, refit both components on the full outer training fold, apply the correction to each hypothetical casualty set and average over Site's predicted probabilities. The unadjusted forecast reproduces the Site reference. No held-out outcomes or casualty labels enter the forecast.
+
+Shared signs the eight predicted action probabilities by helper side. It excludes the neural winner output. Main uses only damage and trade, Unsigned drops the sign, Raw uses current inputs and Peer swaps projected teammate motion. Detach inhibits gradient flow from the seven auxiliary labels. Penalties of 100 and 1000 apply to standardized correction features.
+
+Across 4,918 strict reads, Shared scored .136172 and .136047 respectively versus .135940 Site. The stronger penalty reduced the average absolute probability change to .0030. Shared beat Peer but did not separate from Detach. The two-feature Main correction scored .135965 at penalty 1000. Both smaller refits also failed to establish an improvement over Site.
+
+Exploratory intercept checks compared Bias (constant log-odds shift per fold) with Adjust (intercept and action predictions). On strict development at penalty 1000, Bias scored .135953 and Adjust .136061. No improvement over Site. The changes table gives unweighted read averages. They differ from the round-weighted scoring population. Retain Site.

@@ -9,7 +9,7 @@ from worldbroad16 import OUT, compare, fit
 from worldreopen16 import main as run
 
 
-def ensemble(x, context, labels, weights, fold, mode):
+def ensemble(x, context, labels, weights, fold, mode, all_folds=False):
     def gpu(z):
         return torch.as_tensor(z, device="cuda", dtype=torch.float32)
 
@@ -60,6 +60,9 @@ def ensemble(x, context, labels, weights, fold, mode):
             objective.backward()
             opt.step()
         with torch.no_grad():
+            if all_folds:
+                out.append(forward().sigmoid().cpu().numpy())
+                continue
             out.append(forward().sigmoid()[gpu(fold).long(), torch.arange(len(x), device="cuda")].cpu().numpy())
     return np.mean(out, axis=0).astype(float)
 
