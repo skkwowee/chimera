@@ -6,7 +6,7 @@ from worldbroad16 import OUT, compare, fit
 from worldreturn16 import main as run
 
 
-def main():
+def main(conversion=None):
     rows = []
     alerts = []
 
@@ -31,6 +31,8 @@ def main():
         now,
         sets,
         lookup,
+        second,
+        dt,
     ):
         n = len(keys)
         who = np.full(n, -1)
@@ -95,6 +97,28 @@ def main():
             "distance": np.c_[state, near, local[right, 4]],
             "alone": np.c_[np.ones(len(left)), individual],
         }
+
+        if conversion is not None:
+            return conversion(
+                u,
+                v,
+                i,
+                j,
+                first,
+                second,
+                dt,
+                reply,
+                truth,
+                train,
+                ids,
+                grp,
+                designs,
+                kill_tick,
+                answer_tick,
+                ties,
+                sets,
+                lookup,
+            )
 
         def score(split, meta, g, use, w, fold, p, rate, after, y, winner, forecast, extra):
             test = use & ~ties
@@ -162,6 +186,8 @@ def main():
         return score
 
     run(study)
+    if conversion is not None:
+        return
     pd.DataFrame(rows).to_csv(OUT / "worldanswer16.csv", index=False, float_format="%.10f")
     pd.DataFrame(alerts).to_csv(OUT / "worldanswer16_calls.csv", index=False, float_format="%.6f")
 

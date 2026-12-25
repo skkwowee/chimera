@@ -130,6 +130,8 @@ def main(study=None):
                 now,
                 sets,
                 lookup,
+                second,
+                dt,
             )
 
         def score(
