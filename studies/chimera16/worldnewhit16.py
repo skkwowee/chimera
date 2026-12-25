@@ -10,7 +10,7 @@ from worldemission16 import signals
 from worldrotategate16 import main as run
 
 
-def targets(d, r, t, u, s, v, rev):
+def targets(d, r, t, u, s, v, rev, allowed=None):
     key = d.assign(idx=np.arange(len(d))).groupby(["series", "demo", "round"]).idx.transform("min").to_numpy()[r]
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
@@ -27,6 +27,8 @@ def targets(d, r, t, u, s, v, rev):
         np.minimum.at(times[k], (a[post], b[post]), dt[post])
     seen = past[u, s, v]
     use = ~(seen | seen[rev])
+    if allowed is not None:
+        use &= allowed
     dt = times[u, s, v]
     earliest = np.full(len(r), 999)
     np.minimum.at(earliest, u[use], dt[use])
@@ -35,7 +37,7 @@ def targets(d, r, t, u, s, v, rev):
     return use, first, earliest
 
 
-def main():
+def main(project=None, prefix="worldnewhit16"):
     rows = []
     calls = []
     t = core()
@@ -43,13 +45,10 @@ def main():
     def chain(d, r, old, now, u, s, v, rev, edge, wall, ready, aim, dt, first, second, i, j, opener, lookup, sets):
         n = len(r)
         ix = np.arange(n)
-        quiet, label, lead = targets(d, r, t, u, s, v, rev)
-        clocks, h = np.unique(u[quiet], return_inverse=True)
 
         def total(z):
             return np.bincount(u, z, minlength=n)
 
-        anyhit = total(label) > 0
         cue, _ = signals(d, t, r)
 
         def line(k, state):
@@ -64,6 +63,10 @@ def main():
 
         before = line(0, old)
         current = line(2, now)
+        allowed = None if project is None else ~(current | current[rev])
+        quiet, label, lead = targets(d, r, t, u, s, v, rev, allowed)
+        clocks, h = np.unique(u[quiet], return_inverse=True)
+        anyhit = total(label) > 0
         live = now[:, :, 5] > 0
         peer = rotate(live)
         index = np.full((n, 10, 10), -1)
@@ -100,6 +103,18 @@ def main():
             "other": np.c_[base, joint[other]],
             "nosight": np.c_[base, move, gun, step],
         }
+
+        if project is not None:
+            designs, tests = project(
+                d.iloc[r].reset_index(drop=True), t, old, now, u, s, v, rev, quiet, peer, aim, designs["full"]
+            )
+        else:
+            tests = [("full", key) for key in designs if key != "full"] + [
+                ("gun", "change"),
+                ("change", "motion"),
+                ("motion", "view"),
+                ("view", "base"),
+            ]
 
         def score(
             split,
@@ -185,12 +200,6 @@ def main():
                             one_s=(seconds >= 1).sum(),
                         )
                     )
-            tests = [("full", key) for key in designs if key != "full"] + [
-                ("gun", "change"),
-                ("change", "motion"),
-                ("motion", "view"),
-                ("view", "base"),
-            ]
             compare(rows, meta, g, mask, 16, "quiet", split, scores, tests, ["pair", "occurrence", "side", "winner"])
             compare(
                 rows,
@@ -209,8 +218,8 @@ def main():
         return score
 
     run(chain=chain)
-    pd.DataFrame(rows).to_csv(OUT / "worldnewhit16.csv", index=False, float_format="%.10f")
-    pd.DataFrame(calls).to_csv(OUT / "worldnewhit16_calls.csv", index=False, float_format="%.8f")
+    pd.DataFrame(rows).to_csv(OUT / f"{prefix}.csv", index=False, float_format="%.10f")
+    pd.DataFrame(calls).to_csv(OUT / f"{prefix}_calls.csv", index=False, float_format="%.8f")
 
 
 if __name__ == "__main__":
