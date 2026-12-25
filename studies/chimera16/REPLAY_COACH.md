@@ -5995,3 +5995,5 @@ Rewind before exposure and ask the player which angle they were prepared to clea
 **Reviewing smoke.** Check the player camera at the turn and again at contact. A replay ray can cross an estimated smoke volume before the angle opens. Describe the crosshair movement and timing. Avoid claiming the player saw an opponent through smoke.
 
 **Reviewing the bomb carrier.** Pause at the reference fight and identify who held C4. Check inventory again at contact. If the player died after passing or dropping C4, describe the transfer separately. A short spectator warning is useful for locating a replay moment and cannot establish that the team should have moved the bomb.
+
+**Checking recovery time.** First check the plant and round-end ticks. If play continued after a death drop, show the nearest surviving teammate and the time until the next recorded pickup. A round ending before a teammate reaches C4 gives little evidence about the decision to recover it.
