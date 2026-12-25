@@ -11,7 +11,7 @@ from worldmargin16 import main as run
 from worldpicker16 import inputs
 
 
-def main():
+def main(routes=None, prefix="worldpickview16"):
     rows = []
     calls = []
     t = core()
@@ -52,53 +52,62 @@ def main():
         e, picked, wait, known, mask, ix, a, b, gap, reach, peer, hp, base, before, full, swap, z = inputs(
             t, d, r, tick, live, now, context, use, g
         )
-        eye = now[:, :, :3].copy()
-        eye[:, :, 2] += 64 - 18 * now[:, :, 11]
-        body = now[:, :, :3].copy()
-        body[:, :, 2] += 45 - 14 * now[:, :, 11]
-        fog = obscured(
-            clouds(d.iloc[r].reset_index(drop=True).assign(seconds=t["clock"] + 0.25)), u, eye[u, s], body[u, v]
-        )
-        cue, _ = signals(d, t, r)
-        dmg = hits(d, r, t, u, s, v)
-        near = np.exp(-np.linalg.norm(eye[u, s] - eye[u, v], axis=1) / 850)
+        if routes is not None:
+            designs, joint, tests = routes(t, d.iloc[r], live, now, e, peer, full, a, b, mask)
+        else:
+            eye = now[:, :, :3].copy()
+            eye[:, :, 2] += 64 - 18 * now[:, :, 11]
+            body = now[:, :, :3].copy()
+            body[:, :, 2] += 45 - 14 * now[:, :, 11]
+            fog = obscured(
+                clouds(d.iloc[r].reset_index(drop=True).assign(seconds=t["clock"] + 0.25)), u, eye[u, s], body[u, v]
+            )
+            cue, _ = signals(d, t, r)
+            dmg = hits(d, r, t, u, s, v)
+            near = np.exp(-np.linalg.norm(eye[u, s] - eye[u, v], axis=1) / 850)
 
-        def strongest(slot, *values):
-            out = np.zeros((*live.shape, len(values)))
-            np.maximum.at(out, (u, slot), np.stack(values, 1))
-            return out
+            def strongest(slot, *values):
+                out = np.zeros((*live.shape, len(values)))
+                np.maximum.at(out, (u, slot), np.stack(values, 1))
+                return out
 
-        def contact(ok):
-            return np.concatenate([strongest(s, ok, aim * ok), strongest(v, ok, aim * ok)], 2)
+            def contact(ok):
+                return np.concatenate([strongest(s, ok, aim * ok), strongest(v, ok, aim * ok)], 2)
 
-        clear = wall[:, 2] & ~fog & ready
-        sight = np.concatenate([contact(clear), strongest(s, ~ready)], 2)
-        dry = contact(wall[:, 2])
-        sound = np.concatenate(
-            [cue, strongest(v, near * cue[u, s, 0], near * cue[u, s, 1], dmg / 100), strongest(s, dmg / 100)], 2
-        )
+            clear = wall[:, 2] & ~fog & ready
+            sight = np.concatenate([contact(clear), strongest(s, ~ready)], 2)
+            dry = contact(wall[:, 2])
+            sound = np.concatenate(
+                [cue, strongest(v, near * cue[u, s, 0], near * cue[u, s, 1], dmg / 100), strongest(s, dmg / 100)], 2
+            )
 
-        def facing(yaw):
-            angle = np.deg2rad(yaw)
-            look = np.stack([np.cos(angle), np.sin(angle)], 2)
-            cos = (look * gap[:, :, :2]).sum(2) / np.linalg.norm(gap[:, :, :2], axis=2).clip(1)
-            return np.stack([cos, cos * reach], 2)
+            def facing(yaw):
+                angle = np.deg2rad(yaw)
+                look = np.stack([np.cos(angle), np.sin(angle)], 2)
+                cos = (look * gap[:, :, :2]).sum(2) / np.linalg.norm(gap[:, :, :2], axis=2).clip(1)
+                return np.stack([cos, cos * reach], 2)
 
-        view = facing(now[:, :, 3])
-        old = facing(t["x"][:, -1, :, 3])
-        cues = np.concatenate([sight, sound], 2)
-        joint = np.concatenate([cues, view], 2)
-        designs = {
-            "survival": full,
-            "dry": np.c_[full, dry[a, b]],
-            "sight": np.c_[full, sight[a, b]],
-            "sound": np.c_[full, sound[a, b]],
-            "contact": np.c_[full, cues[a, b]],
-            "old": np.c_[full, old[a, b]],
-            "view": np.c_[full, view[a, b]],
-            "joint": np.c_[full, joint[a, b]],
-            "peer": np.c_[full, joint[a, peer[a, b]]],
-        }
+            view = facing(now[:, :, 3])
+            old = facing(t["x"][:, -1, :, 3])
+            cues = np.concatenate([sight, sound], 2)
+            joint = np.concatenate([cues, view], 2)
+            designs = {
+                "survival": full,
+                "dry": np.c_[full, dry[a, b]],
+                "sight": np.c_[full, sight[a, b]],
+                "sound": np.c_[full, sound[a, b]],
+                "contact": np.c_[full, cues[a, b]],
+                "old": np.c_[full, old[a, b]],
+                "view": np.c_[full, view[a, b]],
+                "joint": np.c_[full, joint[a, b]],
+                "peer": np.c_[full, joint[a, peer[a, b]]],
+            }
+            tests = [(key, "survival") for key in designs if key != "survival"] + [
+                ("sight", "dry"),
+                ("view", "old"),
+                ("joint", "peer"),
+                ("joint", "view"),
+            ]
         prices = {"site": ((winner - y) ** 2)[:, None]}
         # Both winner heads see the same aggregate exposures and casualty forecasts.
         pooled = (joint[:, :5] * reach[:, :5, None]).sum(1)
@@ -160,12 +169,6 @@ def main():
                             gain = expit(raw[:, :, None] + shift[:, None]) - value[:, :, None]
                             value += known[:, None] * (gain * path).sum(2)
                         prices[key] = (((value * prob).sum(1) - y) ** 2)[:, None]
-            tests = [(key, "survival") for key in designs if key != "survival"] + [
-                ("sight", "dry"),
-                ("view", "old"),
-                ("joint", "peer"),
-                ("joint", "view"),
-            ]
             compare(rows, meta, g, mask, 16, f"within{horizon}", split, losses, tests, ["retriever", "pickup"])
         for scope, eligible in [("ground", mask), ("all", use)]:
             compare(
@@ -183,8 +186,8 @@ def main():
         print(split, flush=True)
 
     run(plant)
-    pd.DataFrame(rows).to_csv(OUT / "worldpickview16.csv", index=False, float_format="%.10f")
-    pd.DataFrame(calls).to_csv(OUT / "worldpickview16_calls.csv", index=False, float_format="%.10f")
+    pd.DataFrame(rows).to_csv(OUT / f"{prefix}.csv", index=False, float_format="%.10f")
+    pd.DataFrame(calls).to_csv(OUT / f"{prefix}_calls.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
