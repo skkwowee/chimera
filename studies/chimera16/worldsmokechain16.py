@@ -1,5 +1,7 @@
 """Estimated smoke and gunfire interactions at either stage of a two-kill race. Development only."""
 
+from math import comb
+
 import numpy as np
 import pandas as pd
 from scipy.special import expit
@@ -99,6 +101,7 @@ def main():
             dist,
         ):
             losses = {}
+            paths = {}
 
             def evaluate(name, a, b):
                 stop = a / (1 + np.bincount(i, b, minlength=len(a)))
@@ -111,6 +114,8 @@ def main():
                 if name == "base":
                     np.testing.assert_allclose(q, prob)
                 win = forecast(extra, prob=q)
+                if name in ("base", "joint", "impact"):
+                    paths[name] = (a, b, q, win)
                 if name == "base":
                     np.testing.assert_allclose(win, winner)
                 est = (by_path * q[:, :, None]).sum(1)
@@ -256,6 +261,81 @@ def main():
             tests.extend(
                 [(k, ref) for k in ("joint", "mix") for ref in ("base", "impact", "clear")] + [("mix", "joint")]
             )
+            # Attribute changes in squared loss across all orders of replacing factors.
+            for ref in ("base", "impact"):
+
+                def parts(name, paths=paths):
+                    a, b, _, _ = paths[name]
+                    return total(a)[u], (a + a[rev]) / total(a)[u], a / (a + a[rev]), b
+
+                left, right = parts(ref), parts("joint")
+
+                def integrate(code, left=left, right=right):
+                    mass0, pair0, dir0, b0 = [right[k] if code & (1 << k) else left[k] for k in range(4)]
+                    a0 = mass0 * pair0 * dir0
+                    np.testing.assert_allclose(total(a0)[u], mass0)
+                    stop = a0 / (1 + np.bincount(i, b0, minlength=len(a0)))
+                    q = np.zeros_like(prob)
+                    q[:, 0] = 1 - total(a0)
+                    np.add.at(q, (u, 1 + v), stop)
+                    np.add.at(q, (u[i], lookup[v[i], v[j]]), stop[i] * b0)
+                    np.testing.assert_allclose(q.sum(1), 1)
+                    return (forecast(extra, prob=q) - y) ** 2
+
+                loss = np.stack([integrate(k) for k in range(16)])
+                np.testing.assert_allclose(loss[0], (paths[ref][3] - y) ** 2, atol=1e-10)
+                np.testing.assert_allclose(loss[-1], (paths["joint"][3] - y) ** 2, atol=1e-10)
+                phi = np.stack(
+                    [
+                        sum((loss[m | bit] - loss[m]) / (4 * comb(3, m.bit_count())) for m in range(16) if not m & bit)
+                        for bit in [1, 2, 4, 8]
+                    ],
+                    1,
+                )
+                np.testing.assert_allclose(phi.sum(1), loss[-1] - loss[0], atol=1e-12)
+                compare(
+                    rows,
+                    meta,
+                    g,
+                    use,
+                    16,
+                    "attribution",
+                    split,
+                    {"joint": phi, ref: np.zeros_like(phi)},
+                    [("joint", ref)],
+                    ["occurrence", "duel", "direction", "continuation"],
+                )
+            # Current edge inputs pooled by shooter side. Keep the same vector for both heads.
+            x = designs["clear"]
+            ids = u * 2 + (s >= 5)
+            high = np.full((n * 2, x.shape[1]), -np.inf)
+            np.maximum.at(high, ids, x)
+            avg = np.zeros_like(high)
+            np.add.at(avg, ids, x)
+            avg /= np.bincount(ids)[:, None]
+            pool = np.c_[high[::2] - high[1::2], avg[::2] - avg[1::2]]
+            assert np.isfinite(pool).all()
+            vals = {k: ((obj[3] - y) ** 2)[:, None] for k, obj in paths.items()}
+            for scale in (1, 3):
+                state = np.c_[context, extra[:, 0, 3:8], pool]
+                pen = 30 * scale
+                direct_co = fit(state, y * 0.998 + 0.001, np.arange(n), w, True, pen=pen)[fold]
+                vals["direct" + str(scale)] = ((expit((state * direct_co).sum(1)) - y) ** 2)[:, None]
+                transition = np.concatenate([extra[:, :, :3], extra[:, :, 8:]], axis=2)
+                design = np.c_[state, transition[np.arange(n), target]]
+                coef = fit(design, y * 0.998 + 0.001, np.arange(n), w, True, pen=pen)[fold]
+                raw = (state * coef[:, : state.shape[1]]).sum(1)[:, None] + np.einsum(
+                    "nmk,nk->nm", transition, coef[:, state.shape[1] :]
+                )
+                for key in ["base", "joint"]:
+                    value = (paths[key][2] * expit(raw)).sum(1)
+                    vals[key + str(scale)] = ((value - y) ** 2)[:, None]
+            tests_head = (
+                [(k + t, "direct" + t) for k in ["base", "joint"] for t in ["1", "3"]]
+                + [("joint" + t, "joint") for t in ["1", "3"]]
+                + [("joint", "direct" + t) for t in ["1", "3"]]
+            )
+            compare(rows, meta, g, use, 16, "heads", split, vals, tests_head, ["win"])
             compare(
                 rows,
                 meta,
