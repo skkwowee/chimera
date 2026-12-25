@@ -26,7 +26,7 @@ def history(row, p, q, tick, after):
     return recent[row, p, q], recent[row, q, p], recent[row, peer[row, p], q]
 
 
-def main(extension=None, prefix="worldpretrade16"):
+def main(extension=None, prefix="worldpretrade16", motion=False):
     rows = []
     calls = []
     groups = []
@@ -188,7 +188,7 @@ def main(extension=None, prefix="worldpretrade16"):
         )
         print(split, eligible.sum(), flush=True)
 
-    run(study=study)
+    run(study=study, motion=motion)
     for data, suffix in [(rows, ""), (calls, "_calls"), (groups, "_groups")]:
         pd.DataFrame(data).to_csv(OUT / f"{prefix}{suffix}.csv", index=False, float_format="%.10f")
 

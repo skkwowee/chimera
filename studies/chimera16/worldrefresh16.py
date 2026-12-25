@@ -8,7 +8,7 @@ from worldbroad16 import OUT, compare, core, fit
 from worldrotategate16 import main as run
 
 
-def main(study=None):
+def main(study=None, motion=False):
     rows = []
     calls = []
     t = core()
@@ -90,6 +90,9 @@ def main(study=None):
             "update": np.c_[base, features(current, end)],
             "peer": np.c_[base, features(current, wrong)],
         }
+
+        if motion:
+            designs["motion"] = (prior, one)
 
         def total(x):
             return np.bincount(row, x, minlength=n)
