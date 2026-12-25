@@ -5,7 +5,7 @@ from gapfresh16 import rotate
 from worldpooltrade16 import main as run
 
 
-def ablate(models, aggregate, desc, health, row, p, q, after):
+def ablate(models, aggregate, desc, health, row, p, q, after, hp):
     n = len(after)
     peer = rotate(after)
     index = np.full((n, 10, 10), -1)

@@ -8,7 +8,7 @@ from worldbroad16 import OUT, compare, fit
 from worldreltrade16 import main as run
 
 
-def main(ablate=None, prefix="worldpooltrade16"):
+def main(ablate=None, prefix="worldpooltrade16", reference="contact"):
     rows = []
 
     def pool(
@@ -75,7 +75,7 @@ def main(ablate=None, prefix="worldpooltrade16"):
             "lean": (np.c_[health, contact[:, :2]], 120),
         }
         if ablate is not None:
-            designs2 = ablate(designs2, aggregate, desc, health, row, p, inputs["opponent"], after)
+            designs2 = ablate(designs2, aggregate, desc, health, row, p, inputs["opponent"], after, hp)
         losses = {"site": scores["move"][:, 3:4]}
         for name, (fields, penalty) in designs2.items():
             observed = np.c_[context, post, fields]
@@ -97,7 +97,7 @@ def main(ablate=None, prefix="worldpooltrade16"):
         tests = (
             [(k + "Path", k + t) for k in designs2 for t in ["Direct", "Fixed"]]
             + [(k + "Path", "site") for k in designs2]
-            + [("contact" + t, k + t) for t in ["Direct", "Path"] for k in designs2 if k != "contact"]
+            + [(reference + t, k + t) for t in ["Direct", "Path"] for k in designs2 if k != reference]
         )
         compare(rows, meta, g, eligible, 16, "pool", split, losses, tests, ["winner"])
 
