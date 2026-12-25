@@ -37,7 +37,7 @@ def targets(d, r, t, u, s, v, rev, allowed=None):
     return use, first, earliest
 
 
-def main(project=None, prefix="worldnewhit16", direction=False, factor=None):
+def main(project=None, prefix="worldnewhit16", direction=False, factor=None, audit=None):
     rows = []
     calls = []
     t = core()
@@ -164,6 +164,10 @@ def main(project=None, prefix="worldnewhit16", direction=False, factor=None):
                 pred = z / (1 + total(z)[u])
                 return pred
 
+            if audit is not None:
+                return audit(
+                    split, meta, g, mask, w, fold, designs["full"], predict, u, quiet, label, lead, t["tick"], clocks, h
+                )
             if factor is None:
                 predictions = ((name, predict(x)) for name, x in designs.items())
                 comparisons = tests
@@ -241,6 +245,8 @@ def main(project=None, prefix="worldnewhit16", direction=False, factor=None):
         return score
 
     run(chain=chain)
+    if audit is not None:
+        return
     pd.DataFrame(rows).to_csv(OUT / f"{prefix}.csv", index=False, float_format="%.10f")
     pd.DataFrame(calls).to_csv(OUT / f"{prefix}_calls.csv", index=False, float_format="%.8f")
 
