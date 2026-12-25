@@ -7,7 +7,7 @@ from worldbroad16 import OUT, compare, core, fit
 from worldrotategate16 import main as run
 
 
-def main():
+def main(plant=None):
     rows = []
     calls = []
     rounds = []
@@ -148,6 +148,39 @@ def main():
                 eta = (static * co[:, None, :cut]).sum(2)
                 odds = np.exp(eta[:, None, :] + np.einsum("npsk,nk->nps", delta, co[:, cut:]))
                 paths = odds / (1 + odds.sum(2, keepdims=True))
+                if plant is not None:
+                    return plant(
+                        split,
+                        meta,
+                        g,
+                        use,
+                        w,
+                        fold,
+                        prob,
+                        target,
+                        goal,
+                        y,
+                        winner,
+                        context,
+                        extra,
+                        paths,
+                        parts,
+                        focus,
+                        delay,
+                        tick,
+                        sets,
+                        live,
+                        carrier,
+                        now,
+                        u,
+                        s,
+                        v,
+                        wall,
+                        ready,
+                        aim,
+                        d,
+                        r,
+                    )
                 if name == "site":
                     np.testing.assert_allclose(paths, by_path, atol=1e-7)
                 est = (paths * prob[:, :, None]).sum(1)
@@ -193,6 +226,8 @@ def main():
                         )
                     )
 
+            if plant is not None:
+                return evaluate("assign", np.concatenate([m, cache["assign"]], 3))
             evaluate("site")
             evaluate("margin", m)
             evaluate("fixed", m, True)
@@ -216,6 +251,8 @@ def main():
         return score
 
     run(chain=chain)
+    if plant is not None:
+        return
     pd.DataFrame(rows).to_csv(OUT / "worldmargin16.csv", index=False, float_format="%.10f")
     pd.DataFrame(rounds).to_csv(OUT / "worldmargin16_rounds.csv", index=False, float_format="%.6f")
     pd.DataFrame(calls).to_csv(OUT / "worldmargin16_calls.csv", index=False, float_format="%.6f")
