@@ -25,7 +25,7 @@ def windows(row, p, q, delta):
     return stats[row, p, q]
 
 
-def main():
+def main(audit=None, prefix="worldpoolclock16"):
     cache = {}
 
     def ablate(models, aggregate, desc, health, row, p, q, after, hp, delta):
@@ -83,7 +83,7 @@ def main():
         np.testing.assert_allclose(net(loss[other]), net(loss), atol=1e-8)
         return {name: (x, 30) for name, x in fields.items()}
 
-    run(ablate, "worldpoolclock16", reference="damage", timed=True)
+    run(ablate, prefix, reference="damage", timed=True, audit=audit)
 
 
 if __name__ == "__main__":

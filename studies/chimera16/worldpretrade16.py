@@ -130,6 +130,8 @@ def main(extension=None, prefix="worldpretrade16", motion=False, matched=None):
             win = forecast(extra, prob=mass)
             if matched is not None:
                 masses[name] = mass
+                if name == "move":
+                    masses["move_winner"] = win
             scores[name] = np.c_[
                 total((quick - early) ** 2 + (fixed - late) ** 2) + (total(prob) - total(second)) ** 2,
                 (risk - fast) ** 2,
