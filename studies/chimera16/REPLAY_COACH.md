@@ -5997,3 +5997,5 @@ Rewind before exposure and ask the player which angle they were prepared to clea
 **Reviewing the bomb carrier.** Pause at the reference fight and identify who held C4. Check inventory again at contact. If the player died after passing or dropping C4, describe the transfer separately. A short spectator warning is useful for locating a replay moment and cannot establish that the team should have moved the bomb.
 
 **Checking recovery time.** First check the plant and round-end ticks. If play continued after a death drop, show the nearest surviving teammate and the time until the next recorded pickup. A round ending before a teammate reaches C4 gives little evidence about the decision to recover it.
+
+**A single spectator call.** At the first qualifying site forecast, describe the likely destination and leave room for the round to end before a plant. For example, “The attack is leaning toward B. The next fight may decide whether they get the bomb down.” In player review, use only evidence available from that player's view or recorded team communication. Do not reveal a forecast derived from hidden positions.

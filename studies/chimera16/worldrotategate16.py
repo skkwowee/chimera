@@ -14,7 +14,7 @@ from worldsupportgate16 import support
 from worldturngate16 import read
 
 
-def main():
+def main(evaluate=None):
     d, meta, r, g, u, s, v, rev, keep, _, _, x, _, ctx, _, _, _, opener = panel()
     t = core()
     n = len(g)
@@ -243,6 +243,30 @@ def main():
                 value = without + (prob * by_path.sum(2) * step).sum(1)
             winners[name] = ((value - y) ** 2)[:, None]
             if name == "joint":
+                if evaluate is not None:
+                    evaluate(
+                        split,
+                        meta,
+                        g,
+                        r,
+                        t["tick"] + 16,
+                        use,
+                        fold,
+                        w,
+                        context,
+                        extra,
+                        target,
+                        prob,
+                        by_path,
+                        access,
+                        diff,
+                        goal,
+                        delay - 16,
+                        y,
+                        winner,
+                        value,
+                        thin,
+                    )
                 shifted = by_path[ix[:, None], remap]
                 alt_est = (shifted * prob[:, :, None]).sum(1) - goal
                 scores["rotated"] = np.c_[(alt_est**2).sum(1) + alt_est.sum(1) ** 2, alt_est.sum(1) ** 2]

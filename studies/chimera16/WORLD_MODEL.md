@@ -399,3 +399,13 @@ Counts models plant probabilities conditional on forecast casualties by side. Jo
 Strict three-class Brier .39213 Joint versus .40106 Static, .39838 Counts and .39690 Rotated. The 95% series interval for Joint minus Rotated was -.00682 to -.00267. Both smaller team and map comparisons also favored Joint over Static and Rotated with intervals below zero. Binary plant Brier fell from .18078 Static to .17705 Joint. This supports modeling which players may die when predicting the objective. It cannot establish that their deaths caused the choice of site.
 
 For the winner, fit an additional planted indicator and integrate the modeled probability of any plant. Joint scored .13763 versus .13756 for the prior Site model. The winner head does not distinguish actual sites or postplant geometry. Keep Site for winner forecasts.
+
+## One site call per round and branch-specific winner estimates
+
+Run worldsitevalue16.py. It evaluates the same out-of-fold plant and casualty distributions via an optional callback in worldrotategate16.py. Both original CSV outputs reproduced byte for byte. Keep the earliest threshold crossing by tick and break ties by development row. Count each series/demo/round once per threshold. The denominator includes rounds with no call but excludes rounds without a qualifying preplant observation.
+
+The winner head retains a no-plant branch. Local adds casualty-adjusted T and CT access, holder proximity and nearest-player advantage at each candidate site. Relative uses the local numerical advantage minus the opposite site's advantage. Pooled uses symmetric site summaries. At inference integrate over the forecast victim sets and the three plant outcomes. Swapped and uniform controls keep total plant probability fixed. Actual plant and casualty labels enter only training and scoring.
+
+At the first eligible observation in 1,729 rounds, Relative reduced strict winner Brier from .18503 Site to .18307 (paired series difference interval -.00304 to -.00080). On the 3,603 later observations it scored .11448 versus .11393. The first observation is not necessarily the opening kill. Uniform site assignment gave .18311 for the first-observation Relative head. The precise site attribution did not reliably help. Across all observations Local scored .13775 and performed worse than its uniform-site control at .13699.
+
+A follow-up rule uses Relative only on the first qualifying observation, then Site. Strict Brier .13711 versus .13756 Site (interval -.00093 to +.00003). Smaller team and map refits favored the rule, but the rule was chosen after seeing the split by observation order. Keep the existing winner benchmark. These comparisons do not isolate a causal effect of committing to one site.
