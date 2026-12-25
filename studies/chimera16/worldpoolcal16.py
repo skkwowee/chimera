@@ -7,13 +7,13 @@ from worldbroad16 import OUT, compare, fit
 from worldpoolclock16 import main as run
 
 
-def main(groups=1, calls=None, margins=None):
+def main(groups=1, calls=None, margins=None, margin_prefix="worldpoolmargin16"):
     assert groups in (1, 3)
     prefix = "worldpoolcal16" if groups == 1 else "worldpoolcross16"
     if calls is not None:
         prefix = "worldpoolcalls16"
     if margins is not None:
-        prefix = "worldpoolmargin16"
+        prefix = margin_prefix
     rows = []
     stats = []
 
