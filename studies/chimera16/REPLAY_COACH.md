@@ -5991,3 +5991,5 @@ Rewind before exposure and ask the player which angle they were prepared to clea
 **Checking recoveries.** In the 20 highest-ranked unheld cases with a previous holder location, nine had a new holder at the next check versus 11 expected. Review whether C4 moved after the recorded drop before discussing who could recover it. A pickup by another player does not establish that a pass was intended.
 
 **Reviewing a potential trade.** At the original kill, pause the spectator replay and check which teammate could cover the angle. Replay the next two seconds to see whether another death interrupted that opportunity. With roughly one false alarm in three and less than half a second of median warning on successful flags, use this for retrospective review. Never turn a spectator estimate into a call about an unseen opponent or an accusation that a teammate missed a trade.
+
+**Reviewing smoke.** Check the player camera at the turn and again at contact. A replay ray can cross an estimated smoke volume before the angle opens. Describe the crosshair movement and timing. Avoid claiming the player saw an opponent through smoke.
