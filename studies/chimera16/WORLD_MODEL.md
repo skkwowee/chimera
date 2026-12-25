@@ -635,3 +635,13 @@ Independent fits each nearest-bearing label separately and scales probabilities 
 In 5,291 strict development reads the sector score improved from .860122 Independent to .856248 Race and .853549 Full. Full minus Race had paired series interval -.004497 to -.000544. Both smaller refits repeated the ordering. Grouping did not clearly improve nearest-opponent scoring over Race. Full was indistinguishable from omitting source cues or rotating them among opponents on strict development. Rotated cues even scored better in both smaller refits.
 
 For subsequent named damage, train a logistic head with the observed group choice indicator, then integrate over its predicted probability. This scored .177804 versus .177317 for the same direct features without the indicator. The paired interval spans -.000020 to .001144. Retain direct damage prediction. No winner change.
+
+## Which opponent takes the first hit from each shooter?
+
+worldpriority16.py fits a choice among all live opponents and no hit for each living shooter. Labels use the first opposing gun damage in ticks 17–128. Tied first victims affect 20 strict reads. Exclude that shooter's tied outcome from fitting and damage losses. Alert selection uses predictions only, with ties scored as misses. Pair scores sum multiclass Brier over shooters per read. Given_hit sums target identity errors for shooters with a unique damaging hit, averaged across all reads.
+
+Static uses pose, estimated access through smoke and flash, aim, health and emissions. Project adds quarter-second displacement projections through the map in both directions. Other includes the best aim at another accessible target. Rank adds best aim at strictly closer accessible targets and interactions, separately for current and projected access. Wrong rotates those competition features within a shooter's live opponents.
+
+On 5,332 strict development reads, summed Brier was 1.091951 Static, 1.079621 Project and 1.077041 Rank. Both smaller refits repeated the projection improvement. Rank improved on Project (paired series difference interval -.004872 to -.000354) and Wrong (1.080062), but the comparison against Other (1.078261) spanned zero. Team and map intervals against Project also reached zero. Only 200 strict reads had a shooter with at least two opponents accessible now or by projection. The evidence for a distinct preference based on distance is limited.
+
+Reallocate each predicted first killer's victim probabilities using the conditional damage shares. Holding first-killer probabilities and second-kill rates fixed gave .137544 winner Brier versus .137560 Site (paired interval -.000080 to .000050). Retain Site. A first damaging hit need not identify the intended target.

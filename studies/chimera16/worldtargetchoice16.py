@@ -10,7 +10,7 @@ from worldproject16 import project
 from worldrotategate16 import main as run
 
 
-def main():
+def main(priority=None):
     rows = []
     alerts = []
     choices = []
@@ -121,6 +121,29 @@ def main():
             return np.bincount(u[i], z, minlength=n)
 
         traded = mass(first[i] & second[j] & reply)
+
+        if priority is not None:
+            return priority(
+                u,
+                s,
+                v,
+                rev,
+                now,
+                ready,
+                access,
+                projected,
+                aim,
+                near,
+                shot,
+                step,
+                wrong,
+                hit,
+                stamps,
+                first,
+                i,
+                j,
+                lookup,
+            )
 
         def score(
             split,
@@ -360,6 +383,8 @@ def main():
         return score
 
     run(chain=chain)
+    if priority is not None:
+        return
     pd.DataFrame(ranking).to_csv(OUT / "worldtargetchoice16_rank.csv", index=False, float_format="%.6f")
     pd.DataFrame(choices).to_csv(OUT / "worldtargetchoice16_choices.csv", index=False, float_format="%.6f")
     pd.DataFrame(rows).to_csv(OUT / "worldtargetchoice16.csv", index=False, float_format="%.10f")
