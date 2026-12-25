@@ -10252,3 +10252,5 @@ Twenty of Full's 32 hits at 81 calls involved a pair already exchanging gun dama
 **Immediate replies can change the favorite.** Including the chance of a return or follow-up kill within half a second changed 12 of 263 first equal-count predictions. Ten changes were correct. The map refit showed no net gain in correct picks. Check the actual sequence before calling a trade or attributing it to a reaction.
 
 **The winner model distinguishes which teammate might die.** Once it assigns that casualty probability, changing who is predicted to shoot them leaves the round forecast unchanged. Keep shooter predictions separate from claims about who created the round advantage.
+
+**Avoid forecasting a second trade.** In development, 76 of 81 calls missed when predicting that the next shooter would make a kill and then die to the next opposing gun kill within two seconds. The winning team can be easier to predict than the sequence of individual fights.
