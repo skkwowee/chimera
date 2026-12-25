@@ -13,7 +13,7 @@ from worldrotategate16 import main as run
 from worldturngate16 import read
 
 
-def main():
+def main(moment=None):
     rows = []
     calls = []
 
@@ -67,6 +67,8 @@ def main():
             & (future[u, v, 5] > 0)
             & (angle(future, future[:, :, 3:5]) <= 15)
         )[a]
+        first_hit = np.full((n, 10, 10), 999)
+        onset = np.full((n, 10), 999)
         late = np.zeros((n, 10, 10), bool)
         keys = d.assign(idx=np.arange(len(d))).groupby(["series", "demo", "round"]).idx.transform("min").to_numpy()[r]
         with np.load(OUT / "popfire-local.npz") as f:
@@ -76,6 +78,18 @@ def main():
             _, stamp, src, dst, gun, kind, dmg = log[lo:hi].T
             delta = stamp - t["tick"][k]
             ok = (delta > 32) & (delta <= 128) & (kind == 0) & (dmg > 0) & (gun == 1) & (src >= 0) & (dst >= 0)
+            np.minimum.at(first_hit[k], (src[ok], dst[ok]), delta[ok])
+            prior = (
+                (delta > -64)
+                & (delta <= 16)
+                & (kind == 0)
+                & (dmg > 0)
+                & (gun == 1)
+                & (src >= 0)
+                & (dst >= 0)
+                & (src // 5 != dst // 5)
+            )
+            np.minimum.at(onset[k], src[prior], delta[prior])
             late[k, src[ok], dst[ok]] = True
         hit = late[h, s[a], v[a]]
         near = np.exp(-np.linalg.norm(now[u, s, :3] - now[u, v, :3], axis=1) / 600)
@@ -120,6 +134,26 @@ def main():
             design[name] = np.c_[static, inertia, motion(k)]
             design[name + "_muted"] = np.c_[base, inertia, motion(k)]
         design["muted_static"] = np.c_[base, inertia]
+
+        if moment is not None:
+            return moment(
+                d,
+                r,
+                t,
+                old,
+                mid,
+                now,
+                h,
+                s[a],
+                v[a],
+                aim[a],
+                turn[a],
+                target,
+                first_hit[h, s[a], v[a]],
+                onset[h, v[a]],
+                design["muted_static"][a],
+                design["observer_muted"][a],
+            )
 
         def score(split, meta, g, use, w, fold, *args):
             mask = use & (count(np.ones(len(a))) > 0)
@@ -184,6 +218,8 @@ def main():
         return score
 
     run(chain=chain)
+    if moment is not None:
+        return
     pd.DataFrame(rows).to_csv(OUT / "worldfill16.csv", index=False, float_format="%.10f")
     pd.DataFrame(calls).to_csv(OUT / "worldfill16_calls.csv", index=False, float_format="%.6f")
 
