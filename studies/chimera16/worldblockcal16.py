@@ -33,7 +33,7 @@ def calibrate(x, y, mask, offset):
     return b.cpu().numpy()
 
 
-def main():
+def main(study=None):
     rows = []
     calls = []
 
@@ -49,9 +49,9 @@ def main():
             np.maximum.at(best, row, prob)
             idx = np.full(n, len(row), int)
             np.minimum.at(idx, row, np.where(prob == best[row], np.arange(len(row)), len(row)))
-            return best, np.r_[hits, False][idx]
+            return best, np.r_[hits, False][idx], idx
 
-        conf, hit = top(u[quiet], pred[quiet], label[quiet])
+        conf, hit, top_index = top(u[quiet], pred[quiet], label[quiet])
         train = w > 0
         available = np.zeros(n, bool)
         available[clocks] = True
@@ -67,6 +67,7 @@ def main():
         )
         score = np.zeros_like(w)
         correct = np.zeros_like(w)
+        top_train = np.zeros_like(w, dtype=int)
         row = u[quiet]
         for k, beta in enumerate(coef):
             j = k // 2
@@ -78,10 +79,30 @@ def main():
             a = row[sel]
             z = np.exp((mat[sel] * beta).sum(1))
             p = z / (1 + np.bincount(a, z, minlength=n)[a])
-            best, good = top(a, p, truth[sel])
+            best, good, selected_index = top(a, p, truth[sel])
             score[j, take] = best[take]
             correct[j, take] = good[take]
+            top_train[j, take] = np.flatnonzero(sel)[selected_index[take]]
         assert (score[tr] > 0).all()
+
+        if study is not None:
+            return study(
+                split,
+                meta,
+                g,
+                mask,
+                fold,
+                lead,
+                tick,
+                mat,
+                tr,
+                score,
+                correct,
+                top_train,
+                conf,
+                hit,
+                top_index.clip(max=len(mat) - 1),
+            )
 
         def first(valid):
             seq = np.flatnonzero(valid)
@@ -138,6 +159,8 @@ def main():
         print(split, flush=True)
 
     run(project, audit=audit)
+    if study is not None:
+        return
     pd.DataFrame(rows).to_csv(OUT / "worldblockcal16.csv", index=False, float_format="%.10f")
     pd.DataFrame(calls).to_csv(OUT / "worldblockcal16_calls.csv", index=False, float_format="%.8f")
 
