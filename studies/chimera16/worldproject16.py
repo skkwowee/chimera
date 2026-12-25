@@ -16,13 +16,15 @@ from worldsupportgate16 import support
 from worldturngate16 import read
 
 
-def project(d, r, old, now, future, u, s, v):
+def project(d, r, old, now, future, u, s, v, separate=False):
     # Compare movement with frozen positions, reverse motion and teammate motion.
     pos = now[:, :, :3]
     step = pos - old[:, :, :3]
     step = step / np.maximum(1, np.linalg.norm(step, axis=2, keepdims=True) / 70)
     peer = rotate(old[:, :, 5] > 0)
     poses = [pos, pos + step, pos - step, pos + step[np.arange(len(pos))[:, None], peer], future[:, :, :3]]
+    if separate:
+        poses.extend([pos, pos])
     wall = np.zeros((len(u), len(poses)), bool)
     for name, ids in d.iloc[r].reset_index(drop=True).groupby("map").indices.items():
         tri = np.fromfile(Path.home() / f".awpy/tris/de_{name}.tri", dtype="<f4").reshape(-1, 3, 3)
@@ -37,6 +39,11 @@ def project(d, r, old, now, future, u, s, v):
             body = p.copy()
             body[:, :, 2] += 45 - 14 * frame[:, :, 11]
             src = eye[h, s[a]]
+            if k == 5:
+                src = src + step[h, s[a]]
+            elif k == 6:
+                eye += step
+                body += step
             wall[a, k] = clear(scene, src, eye[h, v[a]]) | clear(scene, src, body[h, v[a]])
         del mesh, scene, tri
     return wall
