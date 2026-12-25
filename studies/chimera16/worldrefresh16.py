@@ -8,7 +8,7 @@ from worldbroad16 import OUT, compare, core, fit
 from worldrotategate16 import main as run
 
 
-def main():
+def main(study=None):
     rows = []
     calls = []
     t = core()
@@ -120,6 +120,37 @@ def main():
         ):
             mask = use & eligible
             weights = np.stack([z / np.bincount(g, weights=z, minlength=len(meta))[g].clip(1e-9) for z in w * eligible])
+            if study is not None:
+                return study(
+                    split,
+                    meta,
+                    g,
+                    mask,
+                    weights,
+                    fold,
+                    clocks,
+                    h,
+                    row,
+                    p,
+                    q,
+                    actor,
+                    dead,
+                    after,
+                    current,
+                    role,
+                    designs,
+                    second[b],
+                    lookup,
+                    tick,
+                    delta,
+                    delay,
+                    trade,
+                    y,
+                    context,
+                    extra,
+                    target,
+                    forecast,
+                )
             losses = {}
             for name, x in designs.items():
                 co = fit(x, second[b], h, weights[:, clocks], True, pen=32)[fold[row]]
@@ -168,6 +199,8 @@ def main():
         return score
 
     run(chain=chain)
+    if study is not None:
+        return
     pd.DataFrame(rows).to_csv(OUT / "worldrefresh16.csv", index=False, float_format="%.10f")
     pd.DataFrame(calls).to_csv(OUT / "worldrefresh16_calls.csv", index=False, float_format="%.8f")
 
