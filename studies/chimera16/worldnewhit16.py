@@ -37,7 +37,7 @@ def targets(d, r, t, u, s, v, rev, allowed=None):
     return use, first, earliest
 
 
-def main(project=None, prefix="worldnewhit16"):
+def main(project=None, prefix="worldnewhit16", direction=False):
     rows = []
     calls = []
     t = core()
@@ -138,6 +138,7 @@ def main(project=None, prefix="worldnewhit16"):
         ):
             mask = use & (total(quiet) > 0)
             scores = {}
+            conditional = {}
             sign = np.where(s < 5, 1.0, -1.0)
             actual = total(label * sign)
             # Winner refit conditions on first damage side in addition to casualty set.
@@ -168,6 +169,9 @@ def main(project=None, prefix="worldnewhit16"):
                     ((team - observed) ** 2).sum(1) + (mass - anyhit) ** 2,
                     (win - y) ** 2,
                 ]
+                if direction:
+                    fraction = pred / (pred + pred[rev]).clip(1e-15)
+                    conditional[name] = total(label * (1 - fraction) ** 2)[:, None]
                 cand = np.flatnonzero(mask[u] & quiet)
                 order = cand[np.argsort(-pred[cand], kind="stable")]
                 _, sel = np.unique(u[order], return_index=True)
@@ -213,6 +217,8 @@ def main(project=None, prefix="worldnewhit16"):
                 [("full", "site")],
                 ["winner"],
             )
+            if direction:
+                compare(rows, meta, g, mask & anyhit, 16, "given_pair", split, conditional, tests, ["direction"])
             print(split, mask.sum(), anyhit[mask].sum(), flush=True)
 
         return score
