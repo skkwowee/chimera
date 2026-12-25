@@ -7,9 +7,11 @@ from worldbroad16 import OUT, compare, fit
 from worldpoolclock16 import main as run
 
 
-def main(groups=1):
+def main(groups=1, calls=None):
     assert groups in (1, 3)
     prefix = "worldpoolcal16" if groups == 1 else "worldpoolcross16"
+    if calls is not None:
+        prefix = "worldpoolcalls16"
     rows = []
     stats = []
 
@@ -95,6 +97,7 @@ def main(groups=1):
                 else:
                     np.testing.assert_allclose(values, predictions[key][sel], atol=1e-6)
         losses = {}
+        probabilities = {}
         idx = np.flatnonzero(eligible)
         weight = 1 / np.bincount(g[idx])[g[idx]]
         for key in keys:
@@ -111,6 +114,7 @@ def main(groups=1):
                         hess = (ww * p * (1 - p) * logits**2).sum(1) + pen
                         scale = np.clip(scale - grad / hess.clip(0.001), 0.5, 2.0)
                 pred = expit(scale[fold] * logit(raw))
+                probabilities[key + tag] = pred
                 losses[key + tag] = np.c_[(pred - y) ** 2, -y * np.log(pred) - (1 - y) * np.log1p(-pred)]
                 err = pred[idx] - y[idx]
                 ece = np.abs(np.bincount((pred[idx] * 10).astype(int), weight * err)).sum() / weight.sum()
@@ -126,6 +130,8 @@ def main(groups=1):
                         ece=ece,
                     )
                 )
+        if calls is not None:
+            calls(split, meta, g, eligible, delta, y, probabilities)
         tests = [(k + t, k + "Raw") for k in keys for t in ["Scale", "Shrink"]] + [
             ("plusHPPath" + t, k + t) for t in ["Raw", "Scale", "Shrink"] for k in keys[1:]
         ]

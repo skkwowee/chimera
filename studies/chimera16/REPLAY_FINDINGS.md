@@ -10242,3 +10242,5 @@ Twenty of Full's 32 hits at 81 calls involved a pair already exchanging gun dama
 **Movement explains much of the apparent footstep signal.** After accounting for how a potential responder moved relative to the killer, their own recorded steps changed immediate trade Brier by only .000007. When reviewing a replay, describe visible movement. A recorded step alone cannot establish what the opponent heard.
 
 **Closing speed is weak evidence for an imminent trade.** Relative motion caught 34 of 81 calls, while replacing the opponent's movement with a teammate's where possible caught 35. Avoid attributing a trade to how the opponent moved based on this forecast.
+
+**Winner calls depend on when the model speaks.** At 90% confidence the calibrated model called 337 of 808 eligible development rounds, correctly predicting 327 winners. Median lead was 17.6 seconds to round end. The direct model got 326 right at the same call count. These are spectator probabilities after a kill. They cannot establish which decision won the round or what a player knew.
