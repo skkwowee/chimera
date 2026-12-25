@@ -33,7 +33,7 @@ def labels(t, delta, row, p, q, second):
     return result, lead
 
 
-def main():
+def main(extension=None, prefix="worldpoolthird16"):
     rows = []
     calls = []
     t = core()
@@ -71,11 +71,9 @@ def main():
         detail = np.c_[state, reach, fire]
         observed = np.flatnonzero(second & possible)
 
-        def predict(feat, include_time=True):
+        def predict(feat, include_time=True, label=actual, train=observed):
             mat = np.c_[feat, late] if include_time else feat
-            co = fit(mat[observed], actual[observed], np.arange(len(observed)), w[:, row[observed]], True, pen=30)[
-                fold[row]
-            ]
+            co = fit(mat[train], label[train], np.arange(len(train)), w[:, row[train]], True, pen=30)[fold[row]]
             a = (feat * co[:, : feat.shape[1]]).sum(1)
             b = a + co[:, -1] if include_time else a
             return expit(a) * possible, expit(b) * possible
@@ -145,6 +143,31 @@ def main():
         assess("swap", full[0][swap], full[1][swap])
         assess("untimed", *predict(np.c_[base, detail], False))
         tests = [("full", key) for key in scores if key != "full"]
+        if extension is not None:
+            tests = extension(
+                split,
+                meta,
+                g,
+                eligible,
+                t,
+                delta,
+                row,
+                p,
+                q,
+                alive,
+                second,
+                late,
+                possible,
+                actual,
+                quick,
+                slow,
+                base,
+                detail,
+                swap,
+                predict,
+                assess,
+                total,
+            )
         compare(rows, meta, g, eligible, 16, "joint", split, scores, tests, ["return", "pair_return"])
         compare(
             rows,
@@ -172,9 +195,9 @@ def main():
         )
         print(split, eligible.sum(), second[eligible[row]].sum(), truth[eligible].sum(), flush=True)
 
-    run(prefix="worldpoolthird16", nested=nested)
+    run(prefix=prefix, nested=nested)
     for data, key in [(rows, "scores"), (calls, "calls")]:
-        pd.DataFrame(data).to_csv(OUT / f"worldpoolthird16_{key}.csv", index=False, float_format="%.10f")
+        pd.DataFrame(data).to_csv(OUT / f"{prefix}_{key}.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":

@@ -10254,3 +10254,5 @@ Twenty of Full's 32 hits at 81 calls involved a pair already exchanging gun dama
 **The winner model distinguishes which teammate might die.** Once it assigns that casualty probability, changing who is predicted to shoot them leaves the round forecast unchanged. Keep shooter predictions separate from claims about who created the round advantage.
 
 **Avoid forecasting a second trade.** In development, 76 of 81 calls missed when predicting that the next shooter would make a kill and then die to the next opposing gun kill within two seconds. The winning team can be easier to predict than the sequence of individual fights.
+
+**Damage is easier to anticipate than a lethal sequence, but still unreliable.** At 10% offline coverage there were 69 false alarms in 81 forecasts of the next shooter's exposure to damage. Withhold this call. A lethal hit itself can satisfy the damage label, so it may give no earlier warning.
