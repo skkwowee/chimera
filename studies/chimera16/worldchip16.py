@@ -10,7 +10,7 @@ from worldemission16 import signals
 from worldrotategate16 import main as run
 
 
-def main():
+def main(budget=None):
     rows = []
     audits = []
 
@@ -120,6 +120,29 @@ def main():
             context,
             dist,
         ):
+            if budget is not None:
+                return budget(
+                    split,
+                    meta,
+                    g,
+                    use,
+                    w,
+                    fold,
+                    prob,
+                    target,
+                    y,
+                    winner,
+                    extra,
+                    context,
+                    dist,
+                    sets,
+                    live,
+                    hp,
+                    truth,
+                    full,
+                    side,
+                    old[:, :, 15],
+                )
             at = live & ~sets[target]
             assert not ((amount > 0) & ~at & use[:, None]).any()
             h, k = np.where(at)
@@ -212,6 +235,8 @@ def main():
         return score
 
     run(chain=chain)
+    if budget is not None:
+        return
     pd.DataFrame(rows).to_csv(OUT / "worldchip16.csv", index=False, float_format="%.10f")
     pd.DataFrame(audits).to_csv(OUT / "worldchip16_calls.csv", index=False, float_format="%.6f")
 
