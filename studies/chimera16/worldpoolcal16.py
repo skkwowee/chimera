@@ -7,11 +7,13 @@ from worldbroad16 import OUT, compare, fit
 from worldpoolclock16 import main as run
 
 
-def main(groups=1, calls=None):
+def main(groups=1, calls=None, margins=None):
     assert groups in (1, 3)
     prefix = "worldpoolcal16" if groups == 1 else "worldpoolcross16"
     if calls is not None:
         prefix = "worldpoolcalls16"
+    if margins is not None:
+        prefix = "worldpoolmargin16"
     rows = []
     stats = []
 
@@ -96,6 +98,22 @@ def main(groups=1, calls=None):
                     inner[key][k % len(w), sel] = values
                 else:
                     np.testing.assert_allclose(values, predictions[key][sel], atol=1e-6)
+        if margins is not None:
+            hp = masses["live_hp"].reshape(n, 2, 5)
+            counts = (hp > 0).sum(2)
+            assert (counts[eligible] > 0).all()
+            left_count, right_count = counts.T
+            net = left_count - right_count
+            live = np.c_[np.ones(n), counts, net / np.sqrt(counts.sum(1).clip(1)), counts == 1]
+            total_hp = hp.sum(2) / 100
+            for key, features in [("count", live), ("health", np.c_[live, total_hp, total_hp / counts.clip(1)])]:
+                keys.append(key)
+                predictions[key] = expit((features * co(features, w)[fold]).sum(1))
+                inner[key] = np.zeros_like(w)
+                coef = co(features, tr)
+                for j, sel in enumerate(sub.reshape(-1, n)):
+                    inner[key][j % len(w), sel] = expit(features[sel] @ coef[j])
+                np.testing.assert_allclose(coef[-1], co(features, w[k0 : k0 + 1])[0], atol=1e-6)
         losses = {}
         probabilities = {}
         idx = np.flatnonzero(eligible)
@@ -130,6 +148,8 @@ def main(groups=1, calls=None):
                         ece=ece,
                     )
                 )
+        if margins is not None:
+            margins(split, meta, g, eligible, delta, y, probabilities, net)
         if calls is not None:
             calls(split, meta, g, eligible, delta, y, probabilities)
         tests = [(k + t, k + "Raw") for k in keys for t in ["Scale", "Shrink"]] + [

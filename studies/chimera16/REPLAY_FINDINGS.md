@@ -10244,3 +10244,5 @@ Twenty of Full's 32 hits at 81 calls involved a pair already exchanging gun dama
 **Closing speed is weak evidence for an imminent trade.** Relative motion caught 34 of 81 calls, while replacing the opponent's movement with a teammate's where possible caught 35. Avoid attributing a trade to how the opponent moved based on this forecast.
 
 **Winner calls depend on when the model speaks.** At 90% confidence the calibrated model called 337 of 808 eligible development rounds, correctly predicting 327 winners. Median lead was 17.6 seconds to round end. The direct model got 326 right at the same call count. These are spectator probabilities after a kill. They cannot establish which decision won the round or what a player knew.
+
+**Most confident winner calls come with a large player advantage.** At 90% confidence, 295 of 337 calls came with a gap of at least two survivors. A count and health model got the same number right on those 337 reads. For commentary research, prioritize closely matched rounds where the richer model changes the odds materially. A confident winner prediction alone cannot explain a play.

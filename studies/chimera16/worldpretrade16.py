@@ -132,6 +132,7 @@ def main(extension=None, prefix="worldpretrade16", motion=False, matched=None):
                 masses[name] = mass
                 if name == "move":
                     masses["move_winner"] = win
+                    masses["live_hp"] = after * current[:, :, 5]
                     masses["reply_inputs"] = (
                         designs["update"],
                         z,
