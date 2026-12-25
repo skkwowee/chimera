@@ -5993,3 +5993,5 @@ Rewind before exposure and ask the player which angle they were prepared to clea
 **Reviewing a potential trade.** At the original kill, pause the spectator replay and check which teammate could cover the angle. Replay the next two seconds to see whether another death interrupted that opportunity. With roughly one false alarm in three and less than half a second of median warning on successful flags, use this for retrospective review. Never turn a spectator estimate into a call about an unseen opponent or an accusation that a teammate missed a trade.
 
 **Reviewing smoke.** Check the player camera at the turn and again at contact. A replay ray can cross an estimated smoke volume before the angle opens. Describe the crosshair movement and timing. Avoid claiming the player saw an opponent through smoke.
+
+**Reviewing the bomb carrier.** Pause at the reference fight and identify who held C4. Check inventory again at contact. If the player died after passing or dropping C4, describe the transfer separately. A short spectator warning is useful for locating a replay moment and cannot establish that the team should have moved the bomb.
