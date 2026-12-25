@@ -10,7 +10,7 @@ from worldproject16 import project
 from worldrotategate16 import main as run
 
 
-def main(priority=None):
+def main(priority=None, clock=None):
     rows = []
     alerts = []
     choices = []
@@ -122,6 +122,31 @@ def main(priority=None):
 
         traded = mass(first[i] & second[j] & reply)
 
+        if clock is not None:
+            return clock(
+                u,
+                s,
+                v,
+                first,
+                second,
+                dt,
+                stamps[u, s, v],
+                hit,
+                edge,
+                i,
+                j,
+                lookup,
+                access,
+                projected,
+                aim,
+                near,
+                shot,
+                step,
+                rev,
+                ready,
+                now,
+                wrong,
+            )
         if priority is not None:
             return priority(
                 u,
@@ -383,7 +408,7 @@ def main(priority=None):
         return score
 
     run(chain=chain)
-    if priority is not None:
+    if priority is not None or clock is not None:
         return
     pd.DataFrame(ranking).to_csv(OUT / "worldtargetchoice16_rank.csv", index=False, float_format="%.6f")
     pd.DataFrame(choices).to_csv(OUT / "worldtargetchoice16_choices.csv", index=False, float_format="%.6f")
