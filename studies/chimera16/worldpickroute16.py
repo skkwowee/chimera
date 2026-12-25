@@ -9,7 +9,7 @@ from scipy.special import expit
 from worldpickview16 import main as run
 
 
-def routes(t, meta, live, now, e, peer, full, a, b, mask):
+def routes(t, meta, live, now, e, peer, full, a, b, mask, study=None):
     pos = now[:, :, :3]
     point = e[:, None, 2:5]
     gap = point - pos
@@ -72,6 +72,8 @@ def routes(t, meta, live, now, e, peer, full, a, b, mask):
     old = project(heading, prior)
     wrong = project(heading, velocity[np.arange(len(live))[:, None], peer])
     joint = np.concatenate([nav, motion], 2)
+    if study is not None:
+        return study(full, a, b, live, distance, joint, old, peer)
     designs = {
         "survival": full,
         "line": np.c_[full, direct[a, b]],

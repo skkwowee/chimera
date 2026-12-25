@@ -11,7 +11,7 @@ from worldmargin16 import main as run
 from worldpicker16 import inputs
 
 
-def main(routes=None, prefix="worldpickview16"):
+def main(routes=None, prefix="worldpickview16", matched=False):
     rows = []
     calls = []
     t = core()
@@ -135,11 +135,17 @@ def main(routes=None, prefix="worldpickview16"):
                 assert np.isfinite(q).all() and (q.sum(1) <= 1 + 1e-8).all()
                 err = q - truth
                 losses[name] = np.c_[(err**2).sum(1) + err.sum(1) ** 2, err.sum(1) ** 2]
-                for cutoff in [0.35, 0.5]:
+                limits = [(None, 0.35), (None, 0.5)]
+                if matched:
+                    peaks = pd.Series(q[mask].max(1)).groupby(g[mask]).max().sort_values(ascending=False).to_numpy()
+                    limits = [(rate, peaks[round(rate * len(peaks)) - 1]) for rate in [0.1, 0.2]]
+                for rate, cutoff in limits:
                     cand = np.flatnonzero(mask & (q.max(1) >= cutoff))
                     seq = cand[np.argsort(tick[cand], kind="stable")]
                     _, pick = np.unique(g[seq], return_index=True)
                     sel = seq[pick]
+                    if matched:
+                        assert len(sel) == round(rate * len(peaks))
                     good = sel[truth[sel, q[sel].argmax(1)]]
                     calls.append(
                         dict(
@@ -147,6 +153,7 @@ def main(routes=None, prefix="worldpickview16"):
                             horizon=horizon,
                             model=name,
                             threshold=cutoff,
+                            **({"coverage": rate} if matched else {}),
                             rounds=len(np.unique(g[mask])),
                             calls=len(sel),
                             expected=q[sel].max(1).sum(),
