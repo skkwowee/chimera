@@ -37,7 +37,7 @@ def targets(d, r, t, u, s, v, rev, allowed=None):
     return use, first, earliest
 
 
-def main(project=None, prefix="worldnewhit16", direction=False):
+def main(project=None, prefix="worldnewhit16", direction=False, factor=None):
     rows = []
     calls = []
     t = core()
@@ -139,6 +139,7 @@ def main(project=None, prefix="worldnewhit16", direction=False):
             mask = use & (total(quiet) > 0)
             scores = {}
             conditional = {}
+            unordered = {}
             sign = np.where(s < 5, 1.0, -1.0)
             actual = total(label * sign)
             # Winner refit conditions on first damage side in addition to casualty set.
@@ -151,7 +152,8 @@ def main(project=None, prefix="worldnewhit16", direction=False):
             prior = expit(raw)
             basewin = (prior * prob).sum(1)
             gain = np.stack([((expit(raw + beta[:, [col]]) - prior) * prob).sum(1) for col in [-2, -1]], 1)
-            for name, x in designs.items():
+
+            def predict(x):
                 co = np.vstack(
                     [
                         fit(x[quiet], label[quiet], h, w[start : start + 5, clocks], True, pen=32)
@@ -160,6 +162,14 @@ def main(project=None, prefix="worldnewhit16", direction=False):
                 )
                 z = np.exp((x * co[fold[u]]).sum(1)) * quiet
                 pred = z / (1 + total(z)[u])
+                return pred
+
+            if factor is None:
+                predictions = ((name, predict(x)) for name, x in designs.items())
+                comparisons = tests
+            else:
+                predictions, comparisons = factor(designs["full"], predict, u, s, rev, quiet, label, total, w, fold)
+            for name, pred in predictions:
                 mass = total(pred)
                 team = np.c_[total(pred * (sign > 0)), total(pred * (sign < 0))]
                 win = basewin + (gain * team).sum(1)
@@ -169,6 +179,9 @@ def main(project=None, prefix="worldnewhit16", direction=False):
                     ((team - observed) ** 2).sum(1) + (mass - anyhit) ** 2,
                     (win - y) ** 2,
                 ]
+                if factor is not None:
+                    err = pred + pred[rev] - (label | label[rev])
+                    unordered[name] = (total(err**2) / 2 + (mass - anyhit) ** 2)[:, None]
                 if direction:
                     fraction = pred / (pred + pred[rev]).clip(1e-15)
                     conditional[name] = total(label * (1 - fraction) ** 2)[:, None]
@@ -204,7 +217,9 @@ def main(project=None, prefix="worldnewhit16", direction=False):
                             one_s=(seconds >= 1).sum(),
                         )
                     )
-            compare(rows, meta, g, mask, 16, "quiet", split, scores, tests, ["pair", "occurrence", "side", "winner"])
+            compare(
+                rows, meta, g, mask, 16, "quiet", split, scores, comparisons, ["pair", "occurrence", "side", "winner"]
+            )
             compare(
                 rows,
                 meta,
@@ -217,8 +232,10 @@ def main(project=None, prefix="worldnewhit16", direction=False):
                 [("full", "site")],
                 ["winner"],
             )
+            if factor is not None:
+                compare(rows, meta, g, mask, 16, "unordered", split, unordered, comparisons, ["duel"])
             if direction:
-                compare(rows, meta, g, mask & anyhit, 16, "given_pair", split, conditional, tests, ["direction"])
+                compare(rows, meta, g, mask & anyhit, 16, "given_pair", split, conditional, comparisons, ["direction"])
             print(split, mask.sum(), anyhit[mask].sum(), flush=True)
 
         return score
