@@ -6,7 +6,7 @@ from worldbroad16 import OUT, compare, fit
 from worldpriority16 import main as run
 
 
-def main():
+def main(partition=None):
     rows = []
     calls = []
 
@@ -61,6 +61,29 @@ def main():
                 )
                 rate0 = np.exp((x * coef[fold[u]]).sum(1))
                 return rate0 / (1 + group(rate0))
+
+            if partition is not None:
+                return partition(
+                    split,
+                    meta,
+                    g,
+                    use,
+                    w,
+                    fold,
+                    train,
+                    u,
+                    s,
+                    v,
+                    hit,
+                    stamp,
+                    legal,
+                    designs,
+                    shot,
+                    access,
+                    projected,
+                    group,
+                    noearly,
+                )
 
             def evaluate(name, before, after):
                 allhits = before + after
@@ -140,6 +163,8 @@ def main():
         return score
 
     run(timing)
+    if partition is not None:
+        return
     pd.DataFrame(rows).to_csv(OUT / "worldhazard16.csv", index=False, float_format="%.10f")
     pd.DataFrame(calls).to_csv(OUT / "worldhazard16_calls.csv", index=False, float_format="%.6f")
 
