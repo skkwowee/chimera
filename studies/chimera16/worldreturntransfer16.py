@@ -53,6 +53,7 @@ def transfer(
     fold,
     others,
     idx,
+    audit=None,
 ):
     repeat = np.flatnonzero(role[:, 0])
     src, ii = np.unique(row[repeat], return_index=True)
@@ -67,6 +68,8 @@ def transfer(
     source = np.c_[base[j, :3], detail[j, :4], detail[j, 4:] + missing]
     source[:, 1] += 1
     target = np.c_[base[:, :3], detail]
+    if audit is not None:
+        return audit(source, target, lethal, src, row, possible, w, fold, swap, assess)
     observed = np.flatnonzero(second & possible)
 
     def predict(name, strength, local=True):
