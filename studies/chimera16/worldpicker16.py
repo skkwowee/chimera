@@ -27,6 +27,41 @@ def labels(d, r, tick, e):
     return picked
 
 
+def inputs(t, d, r, tick, live, now, context, use, g):
+    e = events(d, r, tick)
+    picked = labels(d, r, tick, e)
+    wait = e[:, 9]
+    np.testing.assert_array_equal(picked.any(1), wait > 0)
+    assert not (picked & ~live[:, :5]).any()
+    known = e[:, 5] > 0
+    mask = use & known
+    ix = np.arange(len(g))
+    a, b = np.where(live[:, :5])
+    pos = now[:, :, :3]
+    point = e[:, None, 2:5]
+    gap = point - pos
+    dist = np.linalg.norm(gap, axis=2)
+    reach = np.exp(-dist / 600) * live
+    old = t["x"][:, -1, :, :3]
+    pre = old - t["x"][:, -4, :, :3]
+    post = pos - old
+    peer = rotate(live)
+
+    def move(velocity):
+        speed = np.linalg.norm(velocity, axis=2)
+        closing = (velocity * gap).sum(2) / dist.clip(1)
+        return np.stack([speed / 65, closing / 65, closing / speed.clip(1), reach * closing / 65], 2).clip(-1, 1)
+
+    state = np.c_[context, np.log1p(e[:, 1]), reach[:, :5].sum(1), reach[:, 5:].max(1), reach[:, 5:].sum(1)]
+    hp = now[:, :5, 5] / 100
+    base = np.c_[state[a], reach[a, b], np.exp(-dist[a, b] / 140), hp[a, b]]
+    before = np.c_[base, move(pre)[a, b]]
+    full = np.c_[before, move(post)[a, b]]
+    swap = np.c_[before, move(post[ix[:, None], peer])[a, b]]
+    z = np.c_[state, (reach[:, :5] * move(post)[:, :5, 1]).sum(1)]
+    return e, picked, wait, known, mask, ix, a, b, gap, reach, peer, hp, base, before, full, swap, z
+
+
 def main():
     rows = []
     calls = []
@@ -65,37 +100,9 @@ def main():
         d,
         r,
     ):
-        e = events(d, r, tick)
-        picked = labels(d, r, tick, e)
-        wait = e[:, 9]
-        np.testing.assert_array_equal(picked.any(1), wait > 0)
-        assert not (picked & ~live[:, :5]).any()
-        known = e[:, 5] > 0
-        mask = use & known
-        ix = np.arange(len(g))
-        a, b = np.where(live[:, :5])
-        pos = now[:, :, :3]
-        point = e[:, None, 2:5]
-        gap = point - pos
-        dist = np.linalg.norm(gap, axis=2)
-        reach = np.exp(-dist / 600) * live
-        old = t["x"][:, -1, :, :3]
-        pre = old - t["x"][:, -4, :, :3]
-        post = pos - old
-        peer = rotate(live)
-
-        def move(velocity):
-            speed = np.linalg.norm(velocity, axis=2)
-            closing = (velocity * gap).sum(2) / dist.clip(1)
-            return np.stack([speed / 65, closing / 65, closing / speed.clip(1), reach * closing / 65], 2).clip(-1, 1)
-
-        state = np.c_[context, np.log1p(e[:, 1]), reach[:, :5].sum(1), reach[:, 5:].max(1), reach[:, 5:].sum(1)]
-        hp = now[:, :5, 5] / 100
-        base = np.c_[state[a], reach[a, b], np.exp(-dist[a, b] / 140), hp[a, b]]
-        before = np.c_[base, move(pre)[a, b]]
-        full = np.c_[before, move(post)[a, b]]
-        swap = np.c_[before, move(post[ix[:, None], peer])[a, b]]
-        z = np.c_[state, (reach[:, :5] * move(post)[:, :5, 1]).sum(1)]
+        e, picked, wait, known, mask, ix, a, b, gap, reach, peer, hp, base, before, full, swap, z = inputs(
+            t, d, r, tick, live, now, context, use, g
+        )
         odds = {}
         losses = {}
         prices = {"site": ((winner - y) ** 2)[:, None]}
