@@ -9,7 +9,7 @@ from worldemission16 import signals
 from worldpretrade16 import main as run
 
 
-def main(pool=None):
+def main(pool=None, prefix="worldpooltrade16"):
     rows = []
     inputs = {}
 
@@ -54,6 +54,7 @@ def main(pool=None):
         }
         inputs.update(models)
         if pool is not None:
+            inputs["opponent"] = q
             for key in ["fire", "move"]:
                 assess(key, models[key])
             return [("move", "fire")]
@@ -127,7 +128,7 @@ def main(pool=None):
         compare(rows, meta, g, eligible, 16, "matched", split, losses, tests, ["winner"])
 
     if pool is not None:
-        return run(extension, "worldpooltrade16", motion=True, matched=lambda *args: pool(inputs, *args))
+        return run(extension, prefix, motion=True, matched=lambda *args: pool(inputs, *args))
     run(extension, "worldreltrade16", motion=True, matched=matched)
     pd.DataFrame(rows).to_csv(OUT / "worldreltrade16_matched.csv", index=False, float_format="%.10f")
 

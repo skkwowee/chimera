@@ -8,7 +8,7 @@ from worldbroad16 import OUT, compare, fit
 from worldreltrade16 import main as run
 
 
-def main():
+def main(ablate=None, prefix="worldpooltrade16"):
     rows = []
 
     def pool(
@@ -49,18 +49,18 @@ def main():
         strength = (0.1 + 0.9 * x[:, 0]) * (0.1 + 0.9 * z[:, 2]) * (0.5 + 0.5 * z[:, 0])
         desc = np.c_[strength, x[:, 1], x[:, 4:6].any(1), x[:, 10], x[:, [-6, -4, -3]]]
 
-        def aggregate(mode):
+        def aggregate(mode, values=desc):
             result = np.zeros((n, desc.shape[1]))
             for side, sel in [(1, p < 5), (-1, p >= 5)]:
                 idx = np.flatnonzero(sel)
                 if mode == "best":
                     order = idx[np.argsort(-strength[idx], kind="stable")]
                     ids, ind = np.unique(row[order], return_index=True)
-                    result[ids] += side * desc[order[ind]]
+                    result[ids] += side * values[order[ind]]
                 else:
                     wt = strength[idx] if mode == "contact" else np.ones(len(idx))
                     wt = wt / np.bincount(row[idx], wt, minlength=n)[row[idx]].clip(1e-9)
-                    np.add.at(result, row[idx], side * wt[:, None] * desc[idx])
+                    np.add.at(result, row[idx], side * wt[:, None] * values[idx])
             return result
 
         contact = aggregate("contact")
@@ -74,6 +74,8 @@ def main():
             "strong": (np.c_[health, contact], 480),
             "lean": (np.c_[health, contact[:, :2]], 120),
         }
+        if ablate is not None:
+            designs2 = ablate(designs2, aggregate, desc, health, row, p, inputs["opponent"], after)
         losses = {"site": scores["move"][:, 3:4]}
         for name, (fields, penalty) in designs2.items():
             observed = np.c_[context, post, fields]
@@ -99,8 +101,8 @@ def main():
         )
         compare(rows, meta, g, eligible, 16, "pool", split, losses, tests, ["winner"])
 
-    run(pool=pool)
-    pd.DataFrame(rows).to_csv(OUT / "worldpooltrade16_matched.csv", index=False, float_format="%.10f")
+    run(pool=pool, prefix=prefix)
+    pd.DataFrame(rows).to_csv(OUT / f"{prefix}_matched.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
