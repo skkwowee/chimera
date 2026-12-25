@@ -851,3 +851,11 @@ Run worldreplysight16.py on development. Keep the Update reply and conditional t
 Of 968 eligible strict reads, timed reply Brier fell from .361681 Update to .351946 Full (paired series difference -.019492 to +.001403). Both smaller overlapping refits improved with intervals below zero. Strict early reply Brier fell from .176918 to .167080. Delayed reply Brier rose from .232612 to .234198. Flash alone scored .352368 on timed replies, leaving little clear improvement from damage. The strict comparison to Peer also spanned zero.
 
 Strict winner Brier fell from .133994 to .133375 with interval -.001734 to +.000340. Both smaller refits worsened. Delayed trade Brier worsened across all three splits. Test using the added cues only for the immediate reply and retaining a separate delayed estimate. Keep validation and independent confirmation closed.
+
+## Use kill-tick contact only for immediate replies
+
+Run worldreplymix16.py on development. Keep Full preserves every delayed shooter-target probability from Update. It divides the remaining mass between immediate replies and no reply according to Full conditional on no delayed reply. First preserves Full's immediate probabilities instead. Reverse adds new evidence to the delayed channel only. Identity preserves both timing totals and redistributes only immediate shooter-target identities. Fit Full learns an early model on training reads without a delayed event. All forecasts normalize before computing winner probabilities.
+
+On 968 strict development reads in 808 rounds, Keep Full reduced timed reply Brier from .361681 to .350456 (paired series difference -.019759 to -.001811). Both overlapping team and map refits favored Keep Full with intervals below zero. Early directed reply Brier fell from .176918 to .165869. Delayed predictions stayed identical by construction. Identity alone reached .358925 and substituting contact with another live opponent scored .360338. These controls support a contribution from the specific pair. Adding damage to the sight and flash version did not reliably help.
+
+Winner Brier moved from .133994 to .133436, with an interval spanning zero and small regressions on both smaller refits. Treat the improvement as evidence for forecasting timed replies only. Validation and independent confirmation remain closed.

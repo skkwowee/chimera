@@ -76,7 +76,7 @@ def contacts(row, p, q, tick, delta, current, after, designs):
     }
 
 
-def main():
+def main(mix=None, prefix="worldreplysight16"):
     cache = {}
     rows = []
     calls = []
@@ -173,7 +173,10 @@ def main():
         if not cache:
             cache.update(contacts(row, p, q, tick, delta, current, after, designs))
         observed = np.flatnonzero(second)
+        estimates = {}
         for name, z in cache.items():
+            if mix is not None and name not in ("update", "full", "peer", "flash", "hit"):
+                continue
             x = np.c_[designs["update"], z]
             raw = rates(x, second, w)
             pred = raw / (1 + total(raw)[row])
@@ -182,12 +185,15 @@ def main():
                 feat[observed], late[observed], np.arange(len(observed)), weights[:, row[observed]], True, pen=32
             )[fold[row]]
             frac = expit((feat * beta).sum(1))
-            assess(name, pred * (1 - frac), pred * frac)
+            estimates[name] = (pred * (1 - frac), pred * frac)
+            assess(name, *estimates[name])
         tests = (
             [(key, "update") for key in cache if key != "update"]
             + [("sight", "dry"), ("flash", "sight")]
             + [("full", key) for key in ["flash", "hit", "peer", "older", "recent"]]
         )
+        if mix is not None:
+            tests = mix(estimates, assess, total, row, cache, designs, rates, weights, early, late, left)
         compare(
             rows,
             meta,
@@ -203,8 +209,8 @@ def main():
         print(split, eligible.sum(), slow[eligible].sum(), flush=True)
 
     run(study)
-    pd.DataFrame(rows).to_csv(OUT / "worldreplysight16.csv", index=False, float_format="%.10f")
-    pd.DataFrame(calls).to_csv(OUT / "worldreplysight16_calls.csv", index=False, float_format="%.8f")
+    pd.DataFrame(rows).to_csv(OUT / f"{prefix}.csv", index=False, float_format="%.10f")
+    pd.DataFrame(calls).to_csv(OUT / f"{prefix}_calls.csv", index=False, float_format="%.8f")
 
 
 if __name__ == "__main__":
