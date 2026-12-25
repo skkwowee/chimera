@@ -37,7 +37,7 @@ def targets(d, r, t, u, s, v, rev, allowed=None):
     return use, first, earliest
 
 
-def main(project=None, prefix="worldnewhit16", direction=False, factor=None, audit=None):
+def main(project=None, prefix="worldnewhit16", direction=False, factor=None, audit=None, coupling=None):
     rows = []
     calls = []
     t = core()
@@ -164,6 +164,35 @@ def main(project=None, prefix="worldnewhit16", direction=False, factor=None, aud
                 pred = z / (1 + total(z)[u])
                 return pred
 
+            if coupling is not None:
+                return coupling(
+                    split,
+                    meta,
+                    g,
+                    mask,
+                    w,
+                    fold,
+                    designs["full"],
+                    predict,
+                    u,
+                    s,
+                    v,
+                    quiet,
+                    label,
+                    clocks,
+                    h,
+                    sets,
+                    peer,
+                    prob,
+                    context,
+                    extra,
+                    target,
+                    y,
+                    winner,
+                    observed,
+                    basewin,
+                    gain,
+                )
             if audit is not None:
                 return audit(
                     split, meta, g, mask, w, fold, designs["full"], predict, u, quiet, label, lead, t["tick"], clocks, h
@@ -245,7 +274,7 @@ def main(project=None, prefix="worldnewhit16", direction=False, factor=None, aud
         return score
 
     run(chain=chain)
-    if audit is not None:
+    if audit is not None or coupling is not None:
         return
     pd.DataFrame(rows).to_csv(OUT / f"{prefix}.csv", index=False, float_format="%.10f")
     pd.DataFrame(calls).to_csv(OUT / f"{prefix}_calls.csv", index=False, float_format="%.8f")
