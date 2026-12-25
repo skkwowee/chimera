@@ -2,6 +2,7 @@
 
 import numpy as np
 import pandas as pd
+from scipy.special import expit
 from worldbroad16 import OUT, compare, fit
 from worldmany16 import race
 from worldproject16 import project
@@ -11,6 +12,7 @@ from worldrotategate16 import main as run
 def main():
     rows = []
     alerts = []
+    warnings = []
 
     def chain(d, r, old, now, u, s, v, rev, edge, wall, ready, aim, dt, first, second, i, j, opener, lookup, sets):
         n = len(r)
@@ -41,6 +43,10 @@ def main():
 
         def score(split, meta, g, use, w, fold, p, rate, prob, target, by_path, goal, y, winner, forecast, extra):
             losses = {}
+            values = {}
+            # The direct fit sees only the fixed site state and the current context.
+            direct = forecast(extra[:, :, 3:8])
+            values["direct"] = ((direct - y) ** 2)[:, None]
 
             def evaluate(name, a, b):
                 stop = a / (1 + np.bincount(i, b, minlength=len(a)))
@@ -55,6 +61,7 @@ def main():
                 win = forecast(extra, prob=q)
                 if name == "base":
                     np.testing.assert_allclose(win, winner)
+                values[name] = ((win - y) ** 2)[:, None]
                 est = (by_path * q[:, :, None]).sum(1)
                 deaths = q @ sets
                 risk = deaths[np.arange(n), opener]
@@ -117,6 +124,82 @@ def main():
                         raw += roles[:, k] * co[fold[u[i]], k - 3]
                     evaluate("role", a, np.exp(raw))
                     evaluate("second", p, b)
+                    # Learn duration conditional on the first edge, then integrate over its two bins.
+                    early = dt <= 48
+                    obs = np.flatnonzero(first)
+                    wf = w[:, u[obs]]
+                    co1 = fit(x[obs], early[obs], np.arange(len(obs)), wf, True, pen=32)
+                    short = expit((x * co1[fold[u]]).sum(1))
+                    prior = (wf @ early[obs]) / wf.sum(1)
+                    clocks = {"clock": short, "prior": prior[fold[u]], "reversed": 1 - short}
+                    clock_scores = {k: total(first * (v0 - early) ** 2)[:, None] for k, v0 in clocks.items()}
+                    compare(
+                        rows,
+                        meta,
+                        g,
+                        use & (total(first) > 0),
+                        16,
+                        "observed_first",
+                        split,
+                        clock_scores,
+                        [("clock", "prior"), ("clock", "reversed")],
+                        ["early"],
+                    )
+                    # Unconditional early event, with and without identifying the pair.
+                    timed = {}
+                    for name, pr in {**clocks, "direct": None}.items():
+                        q = race(x, first & early, u, w, fold) if pr is None else a * pr
+                        target_early = first & early
+                        actual = total(target_early)
+                        risk = total(q)
+                        timed[name] = np.c_[(risk - actual) ** 2, total((q - target_early) ** 2) + (risk - actual) ** 2]
+                        for cutoff in [0.35, 0.5, 0.65]:
+                            flag = use & (risk >= cutoff)
+                            ok = flag & (actual > 0)
+                            lead_time = total(dt * target_early) - 16
+                            warnings.append(
+                                dict(
+                                    split=split,
+                                    model=name,
+                                    threshold=cutoff,
+                                    reads=use.sum(),
+                                    events=actual[use].sum(),
+                                    calls=flag.sum(),
+                                    expected=risk[flag].sum(),
+                                    hits=ok.sum(),
+                                    errors=(flag & ~ok).sum(),
+                                    median_s=np.median(lead_time[ok]) / 64 if ok.any() else np.nan,
+                                    quarter_s=(ok & (lead_time >= 16)).sum(),
+                                )
+                            )
+                    compare(
+                        rows,
+                        meta,
+                        g,
+                        use,
+                        16,
+                        "forecast",
+                        split,
+                        timed,
+                        [("clock", "prior"), ("clock", "reversed"), ("clock", "direct")],
+                        ["early", "early_pair"],
+                    )
+                    # Center the early indicator so regularization is symmetric.
+                    z = np.c_[x[j[train]], early[i[train]] * 2.0 - 1.0]
+                    co2 = np.vstack(
+                        [fit(z, second[j[train]], grp, w[l : l + 6, u[h]], True, pen=32) for l in range(0, len(w), 6)]
+                    )
+                    raw2 = (x * co2[fold[u], :-1]).sum(1)[j]
+                    delta = co2[fold[u[i]], -1]
+                    rates = [np.exp(raw2 + delta), np.exp(raw2 - delta)]
+                    scale = [1 / (1 + np.bincount(i, rr, minlength=len(a))) for rr in rates]
+                    for name, pr in clocks.items():
+                        stop0 = pr * scale[0]
+                        stop1 = (1 - pr) * scale[1]
+                        # Convert the mixture back to continuation odds relative to stopping.
+                        mix = (stop0[i] * rates[0] + stop1[i] * rates[1]) / (stop0 + stop1)[i]
+                        np.testing.assert_allclose(1 / (1 + np.bincount(i, mix, minlength=len(a))), stop0 + stop1)
+                        evaluate(name, a, mix)
                 evaluate(key, a, b)
             tests = [("forward", k) for k in ["base", "peer", "first", "second"]] + [
                 ("first", "base"),
@@ -126,6 +209,19 @@ def main():
                 ("role", "forward"),
                 ("role", "base"),
             ]
+            tests.extend([("clock", k) for k in ["forward", "prior", "reversed", "base"]])
+            compare(
+                rows,
+                meta,
+                g,
+                use,
+                16,
+                "heads",
+                split,
+                values,
+                [(k, "direct") for k in ["clock", "base", "forward"]],
+                ["win"],
+            )
             compare(
                 rows,
                 meta,
@@ -142,6 +238,7 @@ def main():
         return score
 
     run(chain=chain)
+    pd.DataFrame(warnings).to_csv(OUT / "worldprojectchain16_timing.csv", index=False, float_format="%.6f")
     pd.DataFrame(rows).to_csv(OUT / "worldprojectchain16.csv", index=False, float_format="%.10f")
     pd.DataFrame(alerts).to_csv(OUT / "worldprojectchain16_alerts.csv", index=False, float_format="%.6f")
 
