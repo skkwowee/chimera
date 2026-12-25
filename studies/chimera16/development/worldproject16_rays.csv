@@ -1,0 +1,4 @@
+model,blocked,actual,calls,hits,first_open,first_blocked
+forward,127716,1326,1118,705,161,964
+back,127716,1326,601,63,41,964
+peer,127716,1326,1068,312,123,964
