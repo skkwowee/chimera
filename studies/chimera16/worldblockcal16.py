@@ -33,7 +33,7 @@ def calibrate(x, y, mask, offset):
     return b.cpu().numpy()
 
 
-def main(study=None):
+def main(study=None, candidates=None):
     rows = []
     calls = []
 
@@ -85,6 +85,30 @@ def main(study=None):
             top_train[j, take] = np.flatnonzero(sel)[selected_index[take]]
         assert (score[tr] > 0).all()
 
+        if candidates is not None:
+            return candidates(
+                split,
+                meta,
+                g,
+                mask,
+                fold,
+                lead,
+                tick,
+                mat,
+                tr,
+                score,
+                correct,
+                top_train,
+                conf,
+                hit,
+                top_index.clip(max=len(mat) - 1),
+                pred[quiet],
+                row,
+                truth,
+                w,
+                clocks,
+                h,
+            )
         if study is not None:
             return study(
                 split,
@@ -159,7 +183,7 @@ def main(study=None):
         print(split, flush=True)
 
     run(project, audit=audit)
-    if study is not None:
+    if study is not None or candidates is not None:
         return
     pd.DataFrame(rows).to_csv(OUT / "worldblockcal16.csv", index=False, float_format="%.10f")
     pd.DataFrame(calls).to_csv(OUT / "worldblockcal16_calls.csv", index=False, float_format="%.8f")
