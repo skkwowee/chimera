@@ -7,7 +7,7 @@ from worldbroad16 import OUT, compare, core, fit
 from worldrotategate16 import main as run
 
 
-def main(plant=None):
+def main(plant=None, study=None, prefix="worldmargin16"):
     rows = []
     calls = []
     rounds = []
@@ -229,6 +229,13 @@ def main(plant=None):
             if plant is not None:
                 return evaluate("assign", np.concatenate([m, cache["assign"]], 3))
             evaluate("site")
+            if study is not None:
+                assign = np.concatenate([m, cache["assign"]], 3)
+                evaluate("assign", assign)
+                tests, contested = study(evaluate, assign, dist, live, carrier, sets)
+                for scope, mask in [("routes", use), ("contested", use & contested)]:
+                    compare(rows, meta, g, mask, 16, scope, split, results, tests, ["destination", "plant", "winner"])
+                return
             evaluate("margin", m)
             evaluate("fixed", m, True)
             evaluate("assign", np.concatenate([m, cache["assign"]], 3))
@@ -253,9 +260,9 @@ def main(plant=None):
     run(chain=chain)
     if plant is not None:
         return
-    pd.DataFrame(rows).to_csv(OUT / "worldmargin16.csv", index=False, float_format="%.10f")
-    pd.DataFrame(rounds).to_csv(OUT / "worldmargin16_rounds.csv", index=False, float_format="%.6f")
-    pd.DataFrame(calls).to_csv(OUT / "worldmargin16_calls.csv", index=False, float_format="%.6f")
+    pd.DataFrame(rows).to_csv(OUT / f"{prefix}.csv", index=False, float_format="%.10f")
+    pd.DataFrame(rounds).to_csv(OUT / f"{prefix}_rounds.csv", index=False, float_format="%.6f")
+    pd.DataFrame(calls).to_csv(OUT / f"{prefix}_calls.csv", index=False, float_format="%.6f")
 
 
 if __name__ == "__main__":
