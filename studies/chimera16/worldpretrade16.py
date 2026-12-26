@@ -135,6 +135,7 @@ def main(extension=None, prefix="worldpretrade16", motion=False, matched=None):
                     masses["timing"] = (quick, fixed, a + b)
                     masses["shooter"] = p
                     masses["live_hp"] = after * current[:, :, 5]
+                    masses["prior_pose"] = (designs["motion"][0], designs["prior"]) if "motion" in designs else None
                     masses["reply_inputs"] = (
                         designs["update"],
                         z,

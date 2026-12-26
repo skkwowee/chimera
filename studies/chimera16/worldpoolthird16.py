@@ -33,7 +33,7 @@ def labels(t, delta, row, p, q, second):
     return result, lead
 
 
-def main(extension=None, prefix="worldpoolthird16", transfer=None):
+def main(extension=None, prefix="worldpoolthird16", transfer=None, use_prior=False):
     rows = []
     calls = []
     t = core()
@@ -199,6 +199,7 @@ def main(extension=None, prefix="worldpoolthird16", transfer=None):
                 fold,
                 others,
                 idx,
+                **({"prior_pose": masses["prior_pose"]} if use_prior else {}),
             )
         compare(rows, meta, g, eligible, 16, "joint", split, scores, tests, ["return", "pair_return"])
         compare(
