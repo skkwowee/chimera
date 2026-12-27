@@ -63,6 +63,7 @@ def study(
     future,
     tick,
     checks,
+    extension=None,
 ):
     margin, separation = bearings_at_turn(row, p, q, role, current, future, r, a, b, end)
     evaluate(checks[0], checks[1], split, meta, g, mask, w, fold, r, a, base, own, threat, wrong, y, margin, separation)
@@ -117,6 +118,35 @@ def study(
     delta = (future[r, peer, 3:5] - current[r, peer, 3:5] + 180) % 360 - 180
     stale = np.c_[base, own, threat, early, reverse, dist / 1000, aim(initial)]
     fresh = aim(future[r, a, 3:5])
+    if extension is not None:
+        return extension(
+            rows,
+            split,
+            meta,
+            g,
+            mask,
+            w,
+            fold,
+            row,
+            p,
+            q,
+            tick,
+            future,
+            alive,
+            r,
+            a,
+            b,
+            train,
+            valid,
+            weights,
+            n,
+            total,
+            hit,
+            dt,
+            stale,
+            fresh,
+            aim(initial + delta),
+        )
     losses = {}
 
     def model(name, x):
