@@ -40,7 +40,7 @@ def targets(tick, u, s, v, offset=16):
     return first[u, s, v], death[u, s, v]
 
 
-def main(extension=None, prefix="worlddamagepath16", sequence=False, at_kill=False, offset=16):
+def main(extension=None, prefix="worlddamagepath16", sequence=False, at_kill=False, offset=16, burst=None):
     assert offset == 16 or (offset == 0 and at_kill)
     rows = []
     audit = []
@@ -200,6 +200,31 @@ def main(extension=None, prefix="worlddamagepath16", sequence=False, at_kill=Fal
         compare(
             rows, meta, g, use, offset, "control", split, wins, [("flash", "direct"), ("flash", "zero")], ["winner"]
         )
+        if burst is not None:
+            assert at_kill and offset == 0
+            burst(
+                rows,
+                split,
+                meta,
+                g,
+                use,
+                u,
+                s,
+                v,
+                tick,
+                first,
+                z,
+                rev,
+                swap,
+                aim(designs["motion"][1]),
+                prob,
+                conv,
+                total,
+                race,
+                score,
+                losses,
+                wins,
+            )
         if extension is not None:
             extension(
                 rows,
