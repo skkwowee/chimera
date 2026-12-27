@@ -224,6 +224,8 @@ def main(extension=None, prefix="worlddamagepath16", sequence=False, at_kill=Fal
                 score,
                 losses,
                 wins,
+                designs["motion"],
+                current,
             )
         if extension is not None:
             extension(

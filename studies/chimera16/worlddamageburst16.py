@@ -51,7 +51,10 @@ def study(
     score,
     losses,
     wins,
+    poses,
+    current,
     audit,
+    extension=None,
 ):
     raw, available = emissions(tick, u)
     print(split, "missing footstep coverage", (use & ~available).sum(), flush=True)
@@ -123,6 +126,29 @@ def study(
         ("fire", "flash"),
         ("motion", "flash"),
     ]
+    if extension is not None:
+        return extension(
+            rows,
+            split,
+            meta,
+            g,
+            use,
+            u,
+            s,
+            v,
+            z,
+            swap,
+            poses,
+            current,
+            cue,
+            np.c_[moving, recent, available[u]],
+            both,
+            assess,
+            race,
+            extra,
+            losses,
+            wins,
+        )
     compare(rows, meta, g, use, 0, "burst", split, extra, tests, ["pair", "fresh", "quiet"])
     compare(rows, meta, g, use, 0, "directed", split, losses, tests, ["edge", "fatal", "winner"])
     compare(
