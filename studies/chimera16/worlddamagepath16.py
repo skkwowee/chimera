@@ -40,7 +40,7 @@ def targets(tick, u, s, v):
     return first[u, s, v], death[u, s, v]
 
 
-def main(extension=None, prefix="worlddamagepath16"):
+def main(extension=None, prefix="worlddamagepath16", sequence=False):
     rows = []
     audit = []
     cache = {}
@@ -214,6 +214,7 @@ def main(extension=None, prefix="worlddamagepath16"):
                 conv,
                 y,
                 wins,
+                **(dict(tick=tick, w=w, fold=fold, z=z) if sequence else {}),
             )
         print(split, audit[-1], flush=True)
 
