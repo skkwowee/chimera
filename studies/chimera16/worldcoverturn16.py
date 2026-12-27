@@ -129,6 +129,7 @@ def main(extension=None, prefix="worldcoverturn16"):
                 role,
                 current,
                 future,
+                tick,
             )
         losses = {}
         new = threat[:, 2] > 0
