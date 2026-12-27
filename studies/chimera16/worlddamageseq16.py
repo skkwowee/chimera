@@ -10,7 +10,7 @@ from worldbroad16 import OUT, compare, core, development, fit
 from worlddamagepath16 import main as run
 
 
-def labels(tick, u, s, v, first, immediate=None):
+def labels(tick, u, s, v, first, immediate=None, lead=None):
     d = development()[0]
     ids = (
         d.assign(idx=np.arange(len(d)))
@@ -40,6 +40,8 @@ def labels(tick, u, s, v, first, immediate=None):
         if len(pair) != 1:
             continue
         i, j = pair[0]
+        if lead is not None:
+            lead[edge] = dt[later].min() / 64
         if j == v[edge]:
             result[edge, int(i != s[edge])] = True
         elif j == s[edge]:
@@ -77,9 +79,11 @@ def sequence(
     z,
     audit,
     extension=None,
+    monitor=None,
 ):
     immediate = np.zeros_like(first)
-    label = labels(tick, u, s, v, first, immediate)
+    lead = np.zeros(len(u))
+    label = labels(tick, u, s, v, first, immediate, lead)
     obs = np.flatnonzero(first)
     direction = np.array([1, 1, -1, -1])
 
@@ -135,6 +139,8 @@ def sequence(
         def score(key, a, b):
             joint = a * (1 - conv[:, None]) + b * conv[:, None]
             pred = aggregate(prob[:, None] * joint)
+            if monitor is not None:
+                monitor(split, key, meta, g, use, tick, pred, truth, total(lead))
             assert (pred.sum(1) <= total(prob) + 1e-8).all()
 
             def loss(p):

@@ -10256,3 +10256,5 @@ Twenty of Full's 32 hits at 81 calls involved a pair already exchanging gun dama
 **Avoid forecasting a second trade.** In development, 76 of 81 calls missed when predicting that the next shooter would make a kill and then die to the next opposing gun kill within two seconds. The winning team can be easier to predict than the sequence of individual fights.
 
 **Damage is easier to anticipate than a lethal sequence, but still unreliable.** At 10% offline coverage there were 69 false alarms in 81 forecasts of the next shooter's exposure to damage. Withhold this call. A lethal hit itself can satisfy the damage label, so it may give no earlier warning.
+
+**Teammate intervention calls usually arrive too late.** At the pooled 10% threshold only three of 43 calls were correct at least half a second early. The model identified the correct attacking or defending role on four calls. Avoid predicting a teammate's intervention in live commentary. In a replay, verify the actual follow-up damage and the player's available information before describing the play.
