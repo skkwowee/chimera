@@ -8,7 +8,7 @@ from worldbroad16 import OUT, compare, core, development, fit
 from worlddamagepath16 import main as run
 
 
-def targets(tick, u, s, v, first):
+def targets(tick, u, s, v, first, after_hit=False):
     d = development()[0]
     ids = (
         d.assign(idx=np.arange(len(d)))
@@ -25,8 +25,20 @@ def targets(tick, u, s, v, first):
         lo, hi = np.searchsorted(log[:, 0], [ids[k], ids[k] + 1])
         _, stamp, a, b, gun, kind, hp = log[lo:hi].T
         dt = stamp - tick[k]
-        hit = (a >= 0) & (b >= 0) & (a // 5 != b // 5) & (dt > 0) & (dt <= 64) & (gun == 1) & (kind == 0) & (hp > 0)
+        hit = (
+            (a >= 0)
+            & (b >= 0)
+            & (a // 5 != b // 5)
+            & (dt > 0)
+            & (dt <= (128 if after_hit else 64))
+            & (gun == 1)
+            & (kind == 0)
+            & (hp > 0)
+        )
         t = dt[hit].min()
+        assert t <= 64
+        if after_hit:
+            hit &= dt <= t + 64
         assert (hit & (dt == t) & (a == s[e]) & (b == v[e])).any()
         later = hit & (dt > t) & (b == s[e]) & (a != v[e])
         if later.any():
@@ -80,8 +92,9 @@ def study(
     fold,
     z,
     audit,
+    extended=None,
 ):
-    who, lead = targets(tick, u, s, v, first)
+    who, lead = targets(tick, u, s, v, first, after_hit=extended is not None)
     slots = np.arange(10)
     e, h = np.nonzero(live[u] & (slots // 5 == v[:, None] // 5) & (slots != v[:, None]))
     k = u[e]
@@ -122,6 +135,7 @@ def study(
     actual = player(truth)
     scores = {}
     conditional = {}
+    risks = {}
     for name, risk in [
         ("duel", predict(duel)),
         ("helper", predict(helper)),
@@ -130,6 +144,7 @@ def study(
         ("swap", cover[sw]),
     ]:
         assert (pool(risk) <= 1).all()
+        risks[name] = risk
         pred = player(risk * prob[e])
 
         def loss(p):
@@ -161,6 +176,31 @@ def study(
     tests = [("helper", "duel"), ("cover", "helper"), ("cover", "wrong"), ("cover", "swap")]
     for scope, sel, losses in [("forecast", use, scores), ("given", use & (total(first) > 0), conditional)]:
         compare(rows, meta, g, sel, 0, scope, split, losses, tests, ["response", "player"])
+    if extended is not None:
+        extended(
+            rows,
+            split,
+            meta,
+            g,
+            use,
+            tick,
+            u,
+            s,
+            v,
+            first,
+            who,
+            lead,
+            fields,
+            winner,
+            sign,
+            total,
+            prob,
+            y,
+            wins,
+            pool,
+            truth,
+            risks,
+        )
     print(audit[-1], flush=True)
 
 
