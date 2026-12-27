@@ -1299,3 +1299,13 @@ Only four of 14 lethal replies fit the strict trade definition. In 451 strict de
 worlddamagejoint16.py forecasts six combinations of victim survival and teammate response (none, nonlethal, lethal) for each possible first pair. It integrates these over predicted first hits and the no-hit branch. Response identity is pooled before estimating lethality. The model expected 13.3 lethal replies and 8.2 cases with both deaths. Breaking dependence while keeping the same marginals scored .389292 versus .389416 joint on the seven-state forecast. Winner Brier was .130711 joint versus .130670 first hit alone and .130955 direct. The paired series interval versus first hit ran from −.000295 to +.000408. Team and map refits disagreed on the direction. No reliable gain.
 
 Next use the much larger set of actual kill clocks to separate immediate danger to the attacker from teammate retaliation, testing whether the specific responder's aim and access predict a kill beyond pooled exposure. Keep these spectator diagnostics out of advice. Development only. Validation and independent confirmation remain closed.
+
+## Who trades the observed killer?
+
+At 1,282 strict development kill clocks, the next unique opposing gun kill within two seconds took down the original killer 181 times. A competing model ranked the actual responder first in 147 of those 181 cases. This conditional rank excludes the 1,101 other clocks and cannot be interpreted as call precision.
+
+Individual aim and estimated optical access reduced player Brier from .221184 to .207349 (6.3%, series interval for the change −.020781 to −.006875). Both models had pooled aim and access plus individual health, distance and recent damage. Removing individual aim and its interactions cost .006913. Removing individual access terms cost .002332 with uncertainty spanning zero. Team and map refits on the same smaller set supported the aim result. Rotating probabilities among living responders preserved total risk but worsened player Brier to .253377. Assigning equal shares gave .223383.
+
+At a 40% cutoff the model expected 38 correct names and got 37 in 67 calls. Only ten were correct half a second early, one a second early. This supports offline replay review. Do not give player advice based on these spectator features. Aim and estimated visibility do not establish awareness or intent.
+
+The winner fit uses only total retaliation probability, losing responder identity. Its .130787 Brier did not reliably improve on .130955 direct or .130661 pooled. Next test whether modeling which responder stays alive after the trade adds value beyond total trade probability. Run worldavenge16.py on development only. Validation and independent confirmation remain closed.
