@@ -27,7 +27,7 @@ def follow(clocks, tick, actor, dead, current):
     return future
 
 
-def main():
+def main(extension=None, prefix="worldcoverturn16"):
     rows = []
     audit = []
     cache = {}
@@ -102,6 +102,34 @@ def main():
         own = cues(edge)
         threat = cues(index[r, b, actor[r]])
         wrong = cues(index[r, rotate(after)[r, b], actor[r]])
+        if extension is not None:
+            return extension(
+                rows,
+                audit,
+                split,
+                meta,
+                g,
+                mask,
+                w,
+                fold,
+                r,
+                a,
+                b,
+                base,
+                own,
+                threat,
+                wrong,
+                start,
+                end,
+                live,
+                y,
+                row,
+                p,
+                q,
+                role,
+                current,
+                future,
+            )
         losses = {}
         new = threat[:, 2] > 0
 
@@ -135,7 +163,7 @@ def main():
 
     run(study, motion=True)
     for key, data in [("scores", rows), ("audit", audit)]:
-        pd.DataFrame(data).to_csv(OUT / f"worldcoverturn16_{key}.csv", index=False, float_format="%.10f")
+        pd.DataFrame(data).to_csv(OUT / f"{prefix}_{key}.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
