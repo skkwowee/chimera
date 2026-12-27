@@ -40,7 +40,7 @@ def targets(tick, u, s, v):
     return first[u, s, v], death[u, s, v]
 
 
-def main():
+def main(extension=None, prefix="worlddamagepath16"):
     rows = []
     audit = []
     cache = {}
@@ -189,11 +189,37 @@ def main():
         wins["direct"] = ((direct - y) ** 2)[:, None]
         wins["zero"] = ((quiet - y) ** 2)[:, None]
         compare(rows, meta, g, use, 16, "control", split, wins, [("flash", "direct"), ("flash", "zero")], ["winner"])
+        if extension is not None:
+            extension(
+                rows,
+                split,
+                meta,
+                g,
+                use,
+                x,
+                live,
+                u,
+                s,
+                v,
+                actor,
+                data,
+                index,
+                first,
+                death,
+                sign,
+                total,
+                fields,
+                winner,
+                prob,
+                conv,
+                y,
+                wins,
+            )
         print(split, audit[-1], flush=True)
 
     run(study)
     for k, values in [("scores", rows), ("audit", audit)]:
-        pd.DataFrame(values).to_csv(OUT / f"worlddamagepath16_{k}.csv", index=False, float_format="%.10f")
+        pd.DataFrame(values).to_csv(OUT / f"{prefix}_{k}.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
