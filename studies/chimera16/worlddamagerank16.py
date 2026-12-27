@@ -31,6 +31,8 @@ def rank(
     weights,
     fold,
     tick,
+    w,
+    first_hit,
     audit,
 ):
     r = u[edge]

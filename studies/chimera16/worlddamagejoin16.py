@@ -189,6 +189,8 @@ def sequence(
             w[:, u[ids]],
             fold,
             tick,
+            w,
+            first,
         )
     tests = [("helper", k) for k in ["duel", "aim", "rotated"]]
     for name, sel, loss in [("forecast", use, losses), ("given", use & (total(first) > 0), conditional)]:
