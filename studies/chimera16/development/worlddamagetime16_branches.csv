@@ -1,0 +1,10 @@
+split,branch,reads,repeat,assist,returned,rescue,instant_expected
+teams,immediate,59,0,0,0,3,26.0538163245
+teams,later,51,39,2,6,1,20.6712128872
+teams,alive,88,22,2,28,4,0.0000000000
+maps,immediate,59,0,0,0,3,25.6800565559
+maps,later,51,39,2,6,1,20.4090991663
+maps,alive,88,22,2,28,4,0.0000000000
+strict,immediate,116,0,0,0,6,54.4989010585
+strict,later,140,103,11,15,4,60.2213690020
+strict,alive,200,55,5,44,9,0.0000000000

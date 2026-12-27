@@ -10,7 +10,7 @@ from worldbroad16 import OUT, compare, core, development, fit
 from worlddamagepath16 import main as run
 
 
-def labels(tick, u, s, v, first):
+def labels(tick, u, s, v, first, immediate=None):
     d = development()[0]
     ids = (
         d.assign(idx=np.arange(len(d)))
@@ -28,6 +28,10 @@ def labels(tick, u, s, v, first):
         dt = stamp - tick[k] - 16
         legal = (a >= 0) & (b >= 0) & (a // 5 != b // 5) & (dt > 0) & (dt <= 64) & (gun == 1) & (kind == 0) & (hp > 0)
         t = dt[legal].min()
+        if immediate is not None:
+            immediate[edge] = (
+                (dt == t) & (kind == 1) & (gun == 1) & (a >= 0) & (a // 5 != b // 5) & (b == v[edge])
+            ).any()
         assert (legal & (dt == t) & (a == s[edge]) & (b == v[edge])).any()
         later = legal & (dt > t)
         if not later.any():
@@ -72,8 +76,10 @@ def sequence(
     fold,
     z,
     audit,
+    extension=None,
 ):
-    label = labels(tick, u, s, v, first)
+    immediate = np.zeros_like(first)
+    label = labels(tick, u, s, v, first, immediate)
     obs = np.flatnonzero(first)
     direction = np.array([1, 1, -1, -1])
 
@@ -156,11 +162,33 @@ def sequence(
         score(name, a, b)
         if name == "team":
             score("swapBoth", a[swap], b[swap])
+        return score
 
     model("prior", np.zeros((len(u), 0)))
     model("duel", z[:, [2, 3, 4, 5, 6, -4, -3, -2, -1]])
-    model("team", np.c_[z[:, [2, 3, 4, 5, 6, -4, -3, -2, -1]], other, other[rev]])
+    score_fn = model("team", np.c_[z[:, [2, 3, 4, 5, 6, -4, -3, -2, -1]], other, other[rev]])
     tests = [("team", k) for k in ["prior", "duel", "swapBoth"]]
+    if extension is not None:
+        tests = extension(
+            split,
+            u,
+            obs,
+            w,
+            fold,
+            z,
+            other,
+            rev,
+            death,
+            immediate,
+            label,
+            swap,
+            scores,
+            cond,
+            wins,
+            use,
+            audit,
+            score_fn,
+        )
     for key, scope, sel in [(scores, "sequence", use), (cond, "given", use & (total(first) > 0))]:
         compare(rows, meta, g, sel, 16, scope, split, key, tests, ["next", "return", "teammate"])
     compare(
