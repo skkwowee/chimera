@@ -1309,3 +1309,11 @@ Individual aim and estimated optical access reduced player Brier from .221184 to
 At a 40% cutoff the model expected 38 correct names and got 37 in 67 calls. Only ten were correct half a second early, one a second early. This supports offline replay review. Do not give player advice based on these spectator features. Aim and estimated visibility do not establish awareness or intent.
 
 The winner fit uses only total retaliation probability, losing responder identity. Its .130787 Brier did not reliably improve on .130955 direct or .130661 pooled. Next test whether modeling which responder stays alive after the trade adds value beyond total trade probability. Run worldavenge16.py on development only. Validation and independent confirmation remain closed.
+
+## Does the player who trades survive?
+
+Of 181 strict development trade observations, 30 responders died within two seconds of the trade. Count any recorded death from the trade tick through 128 ticks later or round end. The forecast starts at the original kill and integrates each candidate's trade probability with their estimated death risk from that earlier snapshot. The exposure features exclude the opponent who would die on that branch. Each scored round was excluded from its training fold.
+
+Knowing who actually traded gave death Brier .132798 using individual exposure versus .133437 using shared exposure. The series interval for the difference spanned zero and both smaller refits reversed direction. From the initial kill, the full sequence scored .022123 for trade followed by death versus .021868 shared. Even rotating risks among teammates scored .021988. The model expected 28.5 sequences overall but only two of 33 calls above or equal to 10% were correct (5.2 expected). Avoid commentary and player advice.
+
+Strict winner Brier .130800 versus .130787 trade only (paired change interval −.000104 to +.000144) gives no reliable reason to add this branch. The team and map refits favored it but share just 11 responder deaths. Next measure how much the exposure estimate changes by the trade tick using a separate updated forecast, keeping future frames out of the original prediction. Run worldavengesurvival16.py on development only. These are spectator estimates. Validation and independent confirmation remain closed.

@@ -62,6 +62,7 @@ def study(
     fold,
     z,
     audit,
+    extension=None,
 ):
     edge = np.flatnonzero(v == actor[u])
     k = u[edge]
@@ -139,6 +140,35 @@ def study(
     compare(
         rows, meta, g, use, 0, "value", split, winners, tests[:3] + [("full", "direct"), ("full", "off")], ["winner"]
     )
+    if extension is not None:
+        extension(
+            rows,
+            split,
+            meta,
+            g,
+            use,
+            tick,
+            actor,
+            who,
+            lead,
+            u,
+            s,
+            v,
+            z,
+            k,
+            h,
+            sw,
+            truth,
+            w,
+            fold,
+            pool,
+            full,
+            fields,
+            winner,
+            y,
+            side,
+            winners,
+        )
     print(audit[-1], flush=True)
 
 
