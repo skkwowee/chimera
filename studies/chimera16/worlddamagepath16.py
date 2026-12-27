@@ -40,7 +40,7 @@ def targets(tick, u, s, v):
     return first[u, s, v], death[u, s, v]
 
 
-def main(extension=None, prefix="worlddamagepath16", sequence=False):
+def main(extension=None, prefix="worlddamagepath16", sequence=False, at_kill=False):
     rows = []
     audit = []
     cache = {}
@@ -74,12 +74,20 @@ def main(extension=None, prefix="worlddamagepath16", sequence=False):
         *args,
     ):
         if not cache:
-            x = follow(clocks, tick, actor, dead, current)
+            x = current if at_kill else follow(clocks, tick, actor, dead, current)
             live = x[:, :, 5] > 0
             assert not (live & ~after).any()
             keep = live[row, p] & live[row, q]
             u, s, v = row[keep], p[keep], q[keep]
-            cache["data"] = x, live, u, s, v, refresh(u, s, v, tick, x, live), targets(tick, u, s, v)
+            cache["data"] = (
+                x,
+                live,
+                u,
+                s,
+                v,
+                refresh(u, s, v, tick, x, live, offset=0 if at_kill else 16),
+                targets(tick, u, s, v),
+            )
         x, live, u, s, v, (data, index), (first, death) = cache["data"]
         ix, group = np.unique(u, return_inverse=True)
         assert (np.diff(group) >= 0).all()
@@ -105,7 +113,7 @@ def main(extension=None, prefix="worlddamagepath16", sequence=False):
             angle = np.rad2deg(np.arccos(((view * gap).sum(1) / dist).clip(-1, 1)))
             return np.exp(-angle / 15)
 
-        old = aim(current)
+        old = aim(designs["motion"][0] if at_kill else current)
         fresh = aim(x)
         hp = x[u, s, 5] / 100
         base = np.c_[
@@ -218,7 +226,7 @@ def main(extension=None, prefix="worlddamagepath16", sequence=False):
             )
         print(split, audit[-1], flush=True)
 
-    run(study)
+    run(study, motion=at_kill)
     for k, values in [("scores", rows), ("audit", audit)]:
         pd.DataFrame(values).to_csv(OUT / f"{prefix}_{k}.csv", index=False, float_format="%.10f")
 

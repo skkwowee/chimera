@@ -10,7 +10,7 @@ from worldcoverdamage16 import run, study
 from worldreplysight16 import contacts
 
 
-def refresh(row, p, q, tick, future, alive):
+def refresh(row, p, q, tick, future, alive, offset=16):
     gap = future[row, q, :3] - future[row, p, :3]
     gap[:, 2] -= 19
     yaw, pitch = np.deg2rad(future[row, p, 3:5]).T
@@ -18,7 +18,7 @@ def refresh(row, p, q, tick, future, alive):
     deg = np.rad2deg(np.arccos(((gap * view).sum(1) / np.linalg.norm(gap, axis=1).clip(1)).clip(-1, 1)))
     update = np.zeros((len(row), 14))
     update[:, 0] = np.exp(-deg / 15)
-    now = tick + 16
+    now = tick + offset
     data = contacts(row, p, q, now, now - core()["tick"], future, alive, {"update": update})
     index = np.full((len(tick), 10, 10), -1)
     index[row, p, q] = np.arange(len(row))

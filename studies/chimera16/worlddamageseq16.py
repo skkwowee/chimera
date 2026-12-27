@@ -80,10 +80,12 @@ def sequence(
     audit,
     extension=None,
     monitor=None,
+    min_lead=0,
 ):
     immediate = np.zeros_like(first)
     lead = np.zeros(len(u))
     label = labels(tick, u, s, v, first, immediate, lead)
+    label[lead < min_lead] = False
     obs = np.flatnonzero(first)
     direction = np.array([1, 1, -1, -1])
 
