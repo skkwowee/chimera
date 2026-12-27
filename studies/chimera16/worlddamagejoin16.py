@@ -71,6 +71,7 @@ def sequence(
     z,
     audit,
     calls,
+    rank=None,
 ):
     label, lead = labels(tick, u, s, v, first)
     slots = np.arange(10)[None, :]
@@ -163,6 +164,32 @@ def sequence(
         risk = odds / (1 + pool(odds)[edge])
         assess(name, risk)
     assess("rotated", risk[sw])
+    if rank is not None:
+        rank(
+            rows,
+            split,
+            meta,
+            g,
+            use,
+            u,
+            edge,
+            group,
+            helper,
+            truth,
+            lead,
+            prob,
+            risk,
+            sw,
+            other,
+            z,
+            byplayer,
+            player,
+            train,
+            h,
+            w[:, u[ids]],
+            fold,
+            tick,
+        )
     tests = [("helper", k) for k in ["duel", "aim", "rotated"]]
     for name, sel, loss in [("forecast", use, losses), ("given", use & (total(first) > 0), conditional)]:
         compare(rows, meta, g, sel, 16, name, split, loss, tests, ["intervene", "player"])
