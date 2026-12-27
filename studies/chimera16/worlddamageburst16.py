@@ -55,6 +55,8 @@ def study(
     current,
     audit,
     extension=None,
+    value_inputs=None,
+    value_extension=None,
 ):
     raw, available = emissions(tick, u)
     print(split, "missing footstep coverage", (use & ~available).sum(), flush=True)
@@ -126,6 +128,29 @@ def study(
         ("fire", "flash"),
         ("motion", "flash"),
     ]
+    if value_extension is not None:
+        return value_extension(
+            rows,
+            split,
+            meta,
+            g,
+            use,
+            u,
+            s,
+            v,
+            z,
+            rev,
+            swap,
+            poses,
+            current,
+            np.c_[moving, recent, available[u]],
+            both,
+            race,
+            total,
+            conv,
+            wins,
+            value_inputs,
+        )
     if extension is not None:
         return extension(
             rows,
