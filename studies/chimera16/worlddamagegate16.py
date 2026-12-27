@@ -8,7 +8,7 @@ from scipy.special import expit
 from worlddamagejoin16 import OUT, compare, core, development, fit, run, sequence
 
 
-def causes(tick, u, s, v, first):
+def causes(tick, u, s, v, first, offset=16):
     d = development()[0]
     ids = (
         d.assign(idx=np.arange(len(d)))
@@ -24,7 +24,7 @@ def causes(tick, u, s, v, first):
     for k in np.unique(u):
         lo, hi = np.searchsorted(log[:, 0], [ids[k], ids[k] + 1])
         _, stamp, a, b, gun, kind, hp = log[lo:hi].T
-        dt = stamp - tick[k] - 16
+        dt = stamp - tick[k] - offset
         legal = (a >= 0) & (b >= 0) & (a // 5 != b // 5) & (dt > 0) & (dt <= 64) & (gun == 1)
         hit = legal & (kind == 0) & (hp > 0)
         if not hit.any():

@@ -10,7 +10,7 @@ from worldcoverturn16 import follow
 from worldrefresh16 import main as run
 
 
-def targets(tick, u, s, v):
+def targets(tick, u, s, v, offset=16):
     d = development()[0]
     ids = (
         d.assign(idx=np.arange(len(d)))
@@ -25,7 +25,7 @@ def targets(tick, u, s, v):
     for k in np.unique(u):
         lo, hi = np.searchsorted(log[:, 0], [ids[k], ids[k] + 1])
         _, stamp, a, b, gun, kind, hp = log[lo:hi].T
-        dt = stamp - tick[k] - 16
+        dt = stamp - tick[k] - offset
         valid = (a >= 0) & (b >= 0) & (a // 5 != b // 5) & (dt > 0) & (dt <= 64) & (gun == 1)
         hit = valid & (kind == 0) & (hp > 0)
         if not hit.any():
@@ -40,7 +40,8 @@ def targets(tick, u, s, v):
     return first[u, s, v], death[u, s, v]
 
 
-def main(extension=None, prefix="worlddamagepath16", sequence=False, at_kill=False):
+def main(extension=None, prefix="worlddamagepath16", sequence=False, at_kill=False, offset=16):
+    assert offset == 16 or (offset == 0 and at_kill)
     rows = []
     audit = []
     cache = {}
@@ -86,7 +87,7 @@ def main(extension=None, prefix="worlddamagepath16", sequence=False, at_kill=Fal
                 s,
                 v,
                 refresh(u, s, v, tick, x, live, offset=0 if at_kill else 16),
-                targets(tick, u, s, v),
+                targets(tick, u, s, v, offset),
             )
         x, live, u, s, v, (data, index), (first, death) = cache["data"]
         ix, group = np.unique(u, return_inverse=True)
@@ -192,11 +193,13 @@ def main(extension=None, prefix="worlddamagepath16", sequence=False, at_kill=Fal
             score(name, prob, conv)
         score("swap", prob[swap], conv[swap])
         tests = [("flash", k) for k in ["stale", "fresh", "smoke", "swap"]]
-        compare(rows, meta, g, use, 16, "path", split, losses, tests, ["pair", "fatal_pair", "winner"])
+        compare(rows, meta, g, use, offset, "path", split, losses, tests, ["pair", "fatal_pair", "winner"])
         wins = {k: val[:, 2:] for k, val in losses.items()}
         wins["direct"] = ((direct - y) ** 2)[:, None]
         wins["zero"] = ((quiet - y) ** 2)[:, None]
-        compare(rows, meta, g, use, 16, "control", split, wins, [("flash", "direct"), ("flash", "zero")], ["winner"])
+        compare(
+            rows, meta, g, use, offset, "control", split, wins, [("flash", "direct"), ("flash", "zero")], ["winner"]
+        )
         if extension is not None:
             extension(
                 rows,

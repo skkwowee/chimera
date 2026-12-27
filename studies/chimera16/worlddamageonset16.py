@@ -40,8 +40,10 @@ def onset(
     losses,
     wins,
     audit,
+    offset=16,
+    separate=False,
 ):
-    cause, _, delay = causes(tick, u, s, v, first)
+    cause, _, delay = causes(tick, u, s, v, first, offset)
 
     def total(x):
         return np.bincount(u, x, minlength=len(g))
@@ -111,7 +113,10 @@ def onset(
     report("damage", total(prob), hit, when)
     report("fresh", total(prob * fresh), total(first * fresh) > 0, when)
     report("helper", team, actual, joined)
-    for name, select in [("pair", np.ones(len(u), bool)), ("freshPair", fresh)]:
+    choices = [("pair", np.ones(len(u), bool)), ("freshPair", fresh)]
+    if separate:
+        choices.append(("continuation", ~fresh))
+    for name, select in choices:
         pair = top((prob + prob[rev]) * select)
         report(
             name, (prob[pair] + prob[rev[pair]]) * select[pair], (first[pair] | first[rev[pair]]) & select[pair], when
@@ -133,7 +138,7 @@ def onset(
         meta,
         g,
         use,
-        16,
+        offset,
         "onset",
         split,
         {"model": score(prob), "near": score(near), "uniform": score(uniform)},

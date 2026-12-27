@@ -10,7 +10,7 @@ from worlddamagecall16 import monitor
 from worlddamagepath16 import main as run
 
 
-def labels(tick, u, s, v, first):
+def labels(tick, u, s, v, first, offset=16):
     d = development()[0]
     ids = (
         d.assign(idx=np.arange(len(d)))
@@ -26,7 +26,7 @@ def labels(tick, u, s, v, first):
         k = u[edge]
         lo, hi = np.searchsorted(log[:, 0], [ids[k], ids[k] + 1])
         _, stamp, a, b, gun, kind, hp = log[lo:hi].T
-        dt = stamp - tick[k] - 16
+        dt = stamp - tick[k] - offset
         legal = (a >= 0) & (b >= 0) & (a // 5 != b // 5) & (dt > 0) & (dt <= 64) & (gun == 1) & (kind == 0) & (hp > 0)
         t = dt[legal].min()
         assert (legal & (dt == t) & (a == s[edge]) & (b == v[edge])).any()
@@ -73,8 +73,9 @@ def sequence(
     calls,
     rank=None,
     gate=None,
+    offset=16,
 ):
-    label, lead = labels(tick, u, s, v, first)
+    label, lead = labels(tick, u, s, v, first, offset)
     slots = np.arange(10)[None, :]
     edge, helper = np.nonzero(live[u] & (slots != s[:, None]) & (slots != v[:, None]))
     assert label.sum() == label[edge, helper].sum()
@@ -229,13 +230,13 @@ def sequence(
         )
     tests = [("helper", k) for k in ["duel", "aim", "rotated"]]
     for name, sel, loss in [("forecast", use, losses), ("given", use & (total(first) > 0), conditional)]:
-        compare(rows, meta, g, sel, 16, name, split, loss, tests, ["intervene", "player"])
+        compare(rows, meta, g, sel, offset, name, split, loss, tests, ["intervene", "player"])
     compare(
         rows,
         meta,
         g,
         use,
-        16,
+        offset,
         "round",
         split,
         wins,
