@@ -42,9 +42,12 @@ def load():
     )
 
 
-def design(d, past, now, k, age):
+def design(d, past, now, k, age, *, candidates=None):
     wall, smoke = rays(d, now, age / 64)
     u, i = np.where((now[:, :, 5] > 0) & (np.arange(10) // 5 != k[:, None] // 5) & ~wall[np.arange(len(k)), :, k])
+    if candidates is not None:
+        u, i = candidates
+        assert (now[u, i, 5] > 0).all() and (i // 5 != k[u] // 5).all()
     j = k[u]
     angle = np.exp(-degrees(now) / 16)
     dist = np.linalg.norm(now[u, i, :3] - now[u, j, :3], axis=1)
@@ -62,6 +65,8 @@ def design(d, past, now, k, age):
         now[u, j, 5] / 100,
         now[u, i, 9:12],
     ]
+    if candidates is not None:
+        base = np.c_[base, wall[u, i, j]]
     e, a, b, data = paths(d, now, past)
     index = np.full(wall.shape, -1)
     index[e, a, b] = np.arange(len(e))
@@ -93,7 +98,7 @@ def labels(d, x, age, stop, u, i, j):
     return first
 
 
-def cohort():
+def cohort(*, poses=False):
     d, x, k, age, stop = load()
     # Exclude broken snapshots across all horizons for a common evaluation cohort.
     missing = np.zeros(len(k), bool)
@@ -105,7 +110,7 @@ def cohort():
     x, k, age, stop = (a[~missing] for a in (x, k, age, stop))
     u, i, j, bank = design(d, x[:, 0], x[:, 1], k, age)
     first = labels(d, x, age, stop, u, i, j)
-    return d, x[:, 1], k, age, stop, u, i, j, bank, first
+    return d, (x if poses else x[:, 1]), k, age, stop, u, i, j, bank, first
 
 
 def main():
