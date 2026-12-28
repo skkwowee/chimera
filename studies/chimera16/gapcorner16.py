@@ -18,7 +18,7 @@ from history16 import OUT, development, load_forecasts
 from sight16 import TriangleMesh, clear, rtcore_scene
 
 
-def paths(d, now, past, *, detailed=False):
+def paths(d, now, past, *, detailed=False, offsets=None):
     side = np.arange(10) // 5
     live = now[..., 5] > 0
     assert (past[..., 5][live] > 0).all()
@@ -67,6 +67,8 @@ def paths(d, now, past, *, detailed=False):
                 if tick not in times:
                     continue
                 k = times.index(tick)
+                if offsets is not None:
+                    offsets[ix, :, j, k] = shift
                 for s, (i1, i2) in enumerate(((True, False), (False, True), (True, True))):
                     src = eye[row, u] + shift[row, u] * i1
                     dst = shift[row, v] * i2

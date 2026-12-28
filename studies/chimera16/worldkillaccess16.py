@@ -7,7 +7,7 @@ from worldkillrays16 import elapsed, paths, rays
 from worldkillrhythm16 import main, pose, rhythm, trigger
 
 
-def prepare(d, r, q, tick, current, prior, past, *args, extension=None, detailed=False):
+def prepare(d, r, q, tick, current, prior, past, *args, extension=None, detailed=False, capture=False):
     frame, age = elapsed(d, r, tick)
     return rhythm(
         d,
@@ -18,7 +18,7 @@ def prepare(d, r, q, tick, current, prior, past, *args, extension=None, detailed
         prior,
         past,
         *args,
-        extension=partial(access, frame, age, prior, past, extension=extension, detailed=detailed),
+        extension=partial(access, frame, age, prior, past, extension=extension, detailed=detailed, capture=capture),
     )
 
 
@@ -43,6 +43,7 @@ def access(
     *,
     extension=None,
     detailed=False,
+    capture=False,
 ):
     base = features["family"]
     wall, smoke = rays(frame, current, age / 64)
@@ -55,7 +56,12 @@ def access(
     )
     origin = current.copy()
     origin[:, :, :2] -= delta * (16 / 15) * valid[:, :, None]
-    row, a, b, options = paths(frame, current, origin, detailed=detailed)
+    offsets = None
+    if capture:
+        assert not detailed and extension is not None
+        offsets = np.full((len(q), 10, 5, 3, 3), np.nan, dtype=current.dtype)
+        extension = partial(extension, current, prior, past, offsets)
+    row, a, b, options = paths(frame, current, origin, detailed=detailed, offsets=offsets)
     idx = np.full(wall.shape, -1)
     idx[row, a, b] = np.arange(len(row))
     edge = idx[u, i, j]
