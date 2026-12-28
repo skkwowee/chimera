@@ -56,7 +56,7 @@ def build(features, context, new, killer, shots, u, i, j):
     return bank, np.c_[context, balance], tests, values, partial(integrate, traits, owner, context)
 
 
-def integrate(traits, owner, context, model, base, y, u, k, i, j, masks, label, predictions):
+def integrate(traits, owner, context, model, base, y, u, k, i, j, masks, label, predictions, *, partition=None):
     np.testing.assert_array_equal(k // 5, owner)
     n = len(base)
     sign = np.where(i // 5 == owner[u], 1.0, -1.0)

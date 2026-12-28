@@ -31,7 +31,9 @@ def setup(features, context, new, killer, shots, u, i, j):
     return bank, base, tests, values, partial(integrate, context, live, fired, prior, killer, shots)
 
 
-def integrate(context, live, fired, prior, killer, shots, model, base, y, u, k, i, j, masks, label, predictions):
+def integrate(
+    context, live, fired, prior, killer, shots, model, base, y, u, k, i, j, masks, label, predictions, *, partition=None
+):
     n = len(k)
     side = np.arange(10) // 5
     own = side == k[:, None] // 5

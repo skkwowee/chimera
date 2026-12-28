@@ -226,7 +226,9 @@ def trigger(
                         )
                     )
         if integrate is not None:
-            for key, estimate in integrate(model, base, y, u, k, i, j, masks, label, predictions).items():
+            for key, estimate in integrate(
+                model, base, y, u, k, i, j, masks, label, predictions, partition=(train, fold, use, split)
+            ).items():
                 assert key not in winners and estimate.shape == win.shape
                 winners[key] = loss(estimate)
         tests = [("updated", name) for name in features if name != "updated"] + [
