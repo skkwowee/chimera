@@ -7,7 +7,8 @@ from worlddamagerescue16 import rotate
 from worldinjuryangles16 import OUT, compare, fit, folds, load_forecasts, panel, responses
 
 
-def events(z, wait):
+def events(z, wait, end=-1):
+    assert end in (-1, 0)
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
     y = np.zeros((len(wait), 10))
@@ -19,7 +20,7 @@ def events(z, wait):
         hit = (kind == 0) & (gun == 1) & (hp > 0) & (a >= 0) & (b == i)
         if wait[h]:
             y[h, a[hit & (dt == wait[h] * 64) & (a // 5 == j // 5) & (a != j)]] = 1
-        recent = (dt < 0) & (dt >= -32)
+        recent = (dt <= end) & (dt > end - 32)
         past[h, a[recent & (kind == 2) & (gun == 1) & (a >= 0)], 0] = 1
         past[h, a[recent & hit], 1] = 1
         past[h, a[recent & (kind == 3) & (a >= 0)], 2] = 1
