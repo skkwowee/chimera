@@ -12,7 +12,9 @@ from worldpreaim16 import fit
 from worldrepeat16 import OUT, joint, main, targets
 
 
-def evaluate(frame, k, stop, g, a, truth, models, now, age, *, controls=False, audit=None, round_audit=None):
+def evaluate(
+    frame, k, stop, g, a, truth, models, now, age, *, controls=False, audit=None, round_audit=None, training_weight=None
+):
     target = targets(frame, k, stop, g, a, truth)
     n = len(frame)
     row = np.arange(n)
@@ -52,7 +54,7 @@ def evaluate(frame, k, stop, g, a, truth, models, now, age, *, controls=False, a
     ids = np.unique(series, return_inverse=True)[1]
     counts = np.bincount(ids)
     sample = np.random.default_rng(16).integers(len(counts), size=(3000, len(counts)))
-    weight = None
+    weight = training_weight
     if round_audit is not None:
         rid = frame.groupby(["series", "demo", "round"]).ngroup().to_numpy()
         weight = 1 / np.bincount(rid)[rid]

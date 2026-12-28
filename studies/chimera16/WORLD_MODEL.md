@@ -2546,3 +2546,17 @@ worldroundweight16.py weights each eligible trigger by the reciprocal of the num
 | Maps | .129911 | .129506 | .129851 |
 
 Log counts plus competing transitions beat the matched direct fit by .000442 series and .000345 maps. Both paired intervals exclude zero. With equal weight per trigger at scoring, the same refitted model scored .134925 and .137571, worse than the earlier trigger-trained .133966 and .136240. The lower round-average scores reflect a different target population. Next compare training weights on both score definitions and a first-trigger-only sample to control future-dependent weighting. Development only. Validation and independent confirmation remain closed.
+
+## First eligible trade forecast per round
+
+worldfirstfit16.py picks the minimum qualifying kill tick within each series, demo and round. The first eligible +32 forecast followed the actual first recorded death from 5v5 in 1,549 rounds. In 229 rounds the first eligible forecast followed a later kill. Verify against all recorded deaths before firearm filtering. Refit transition and winner heads with uniform trigger weights, inverse eligible count per round, or zero weight after the first qualifying trigger. Training weights normalize to mean one over the original training rows. Prior trigger and round controls reproduced to nine decimals.
+
+| Training | First eligible, series | First eligible, maps | True opener, series | Series mean responder forecast on first eligible |
+|---|---:|---:|---:|---:|
+| All triggers | .183446 | .186639 | .187817 | .284282 |
+| Equal rounds | .185567 | .189276 | .189924 | .272997 |
+| First only | .184347 | .186445 | .187888 | .291743 |
+
+Observed responder win fraction was .293026 across 1,778 first forecasts. Equal-round training worsened first-forecast Brier vs uniform triggers by .002121 [.000427,.003776] on series and .002637 [.000527,.004698] on maps. Its retrospective weighting uses eventual fight counts. First-only training improved mean calibration but did not reliably beat all-trigger training. Under all-trigger training, adding competing forecasts to the matched direct head gave −.000560 [−.001339,+.000289] on first forecasts. No clear incremental gain in that subset. The lower round-average Brier from the preceding study includes easier later states.
+
+Next test whether partial pooling of a first-forecast indicator and side-specific resource adjustments reduces the early calibration gap without relying on final trigger counts. Development spectator analysis only. Validation and independent confirmation remain closed.
