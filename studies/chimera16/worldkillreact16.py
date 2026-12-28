@@ -52,7 +52,7 @@ def select(
         for x in sorted({0, 8, delay} | ({16, 24} if with_middle and delay == 32 else set()))
     ]
     if with_past:
-        assert with_middle and delay == 16
+        assert with_middle and delay in (8, 16)
         offsets.append(np.flatnonzero(OFF == -16).item())
     for (series, demo), ids in d.iloc[r].groupby(["series", "demo"]).indices.items():
         if not keep[ids].any():
@@ -79,7 +79,7 @@ def select(
         extension = partial(extension, past=poses[-1])
         poses = poses[:-1]
     if with_middle:
-        assert delay in (16, 32) and extension is not None
+        assert delay in (8, 16, 32) and extension is not None
         extension = partial(extension, d, poses[1], **({"extra": poses[2:4]} if delay == 32 else {}))
     return (
         keep,

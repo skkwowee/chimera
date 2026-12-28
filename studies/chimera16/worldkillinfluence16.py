@@ -9,18 +9,29 @@ from scipy.special import expit
 from worldkillvalue16 import build, main, prepare, select, trigger
 
 
-def wrap(d, mid, log, old, new, delay, r, q, tick, *args, past, records):
+def wrap(d, mid, log, old, new, delay, r, q, tick, *args, past, records, audit=None):
     series = d.iloc[r].series.to_numpy()
     return prepare(
-        d, mid, log, old, new, delay, r, q, tick, *args, past=past, extension=partial(setup, series, records)
+        d,
+        mid,
+        log,
+        old,
+        new,
+        delay,
+        r,
+        q,
+        tick,
+        *args,
+        past=past,
+        extension=partial(setup, series, records, audit=audit),
     )
 
 
-def setup(series, records, features, context, new, killer, shots, u, i, j):
+def setup(series, records, features, context, new, killer, shots, u, i, j, *, audit=None):
     bank, base, tests, _, _ = build(features, context, new, killer, shots, u, i, j)
     live = new[:, :, 5] > 0
     fired = live & (shots[:, :, 2:].sum(2) > 0)
-    # Observer-independent features available at +16, before the next casualty.
+    # Observer-independent features available at the forecast tick, before the next casualty.
     strength = np.stack(
         [
             killer * fired,
@@ -40,11 +51,29 @@ def setup(series, records, features, context, new, killer, shots, u, i, j):
     values.extend(
         [("state", "direct"), ("richside", "side"), ("roles", "pooled"), ("others", "side"), ("killeronly", "side")]
     )
-    return bank, base, tests, values, partial(integrate, series, records, fired, strength, killer, live)
+    return bank, base, tests, values, partial(integrate, series, records, fired, strength, killer, live, audit=audit)
 
 
 def integrate(
-    series, records, fired, strength, killer, live, model, base, y, u, k, i, j, masks, label, predictions, *, partition
+    series,
+    records,
+    fired,
+    strength,
+    killer,
+    live,
+    model,
+    base,
+    y,
+    u,
+    k,
+    i,
+    j,
+    masks,
+    label,
+    predictions,
+    *,
+    partition,
+    audit=None,
 ):
     train, fold, use, split = partition
     n = len(k)
@@ -87,6 +116,8 @@ def integrate(
 
     result = dict(state=direct(rich))
 
+    branches = {}
+
     def fit(x, name, trait=None, controls=None):
         z = common if trait is None else np.c_[common, trait * sign]
         obs = np.zeros((n, z.shape[1]))
@@ -94,6 +125,8 @@ def integrate(
         co = model(np.c_[x, obs], y)
         raw = (x * co[:, : x.shape[1]]).sum(1)
         branch = expit(raw[u] + (z * co[u, x.shape[1] :]).sum(1))
+        if name in ("victim", "rich"):
+            branches[name] = (none * expit(raw), branch)
         for key, w in {name: p, **(controls or {})}.items():
             result[key] = none * expit(raw) + np.bincount(u, weights=w * branch)
 
@@ -133,6 +166,8 @@ def integrate(
                     reversals=(omit * diff.mean() < 0).sum(),
                 )
             )
+    if audit is not None:
+        audit(split, use, truth, role, i, j, p, active, result, branches)
     return result
 
 

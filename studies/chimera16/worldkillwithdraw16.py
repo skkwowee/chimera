@@ -8,7 +8,7 @@ from worldkillrays16 import elapsed, rays
 
 
 def wrap(d, mid, log, old, new, delay, r, q, tick, *args, extension=None):
-    assert delay == 16
+    assert delay in (8, 16)
     np.testing.assert_array_equal(mid[:, :, 5] > 0, old[:, :, 5] > 0)
     frame, age = elapsed(d, r, tick)
     team = np.arange(10) < 5
@@ -18,10 +18,10 @@ def wrap(d, mid, log, old, new, delay, r, q, tick, *args, extension=None):
         return rays(frame, x, (age + dt) / 64)[0]
 
     start = wall(old, 0)
-    middle = wall(mid, 8)
-    end = wall(new, 16)
-    left = wall(np.where(team[None, :, None], new, old), 16)
-    right = wall(np.where(team[None, :, None], old, new), 16)
+    end = wall(new, delay)
+    middle = end if delay == 8 else wall(mid, 8)
+    left = wall(np.where(team[None, :, None], new, old), delay)
+    right = wall(np.where(team[None, :, None], old, new), delay)
     actor = np.where(team[None, :, None], left, right)
     target = np.where(team[None, :, None], right, left)
     return cues(

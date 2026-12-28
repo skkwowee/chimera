@@ -14,9 +14,11 @@ def prepare(d, mid, log, old, new, delay, r, q, tick, *args, past, extension=Non
         lo, hi = np.searchsorted(log[:, 0], [r[n], r[n] + 1])
         _, stamp, src, _, gun, kind, _ = log[lo:hi].T
         dt = stamp - tick[n]
-        take = (kind == 2) & (gun == 1) & (src >= 0) & (src < 10) & (dt > -16) & (dt <= 16)
+        take = (kind == 2) & (gun == 1) & (src >= 0) & (src < 10) & (dt > -16) & (dt <= delay)
         s, t = np.unique(np.c_[src[take], dt[take]], axis=0).T
-        np.add.at(shots[n], (s, (t + 15) // 8), 1)
+        bins = np.where(t <= 0, (t + 15) // 8, 2 + (t - 1) // (delay // 2))
+        assert (t <= delay).all() and (bins < 4).all()
+        np.add.at(shots[n], (s, bins), 1)
     return wrap(
         d,
         mid,
@@ -28,11 +30,11 @@ def prepare(d, mid, log, old, new, delay, r, q, tick, *args, past, extension=Non
         q,
         tick,
         *args,
-        extension=partial(compare, past, old, mid, new, shots, extension=extension),
+        extension=partial(compare, past, old, mid, new, shots, extension=extension, delay=delay),
     )
 
 
-def compare(past, old, mid, new, shots, features, context, u, i, j, trade, changes, a, b, *, extension=None):
+def compare(past, old, mid, new, shots, features, context, u, i, j, trade, changes, a, b, *, extension=None, delay=16):
     bank = {k: features[k] for k in ("refresh", "updated", "frozen", "reaction", "full", "change")}
     base = bank["change"]
     live = old[:, :, 5] > 0
@@ -61,20 +63,22 @@ def compare(past, old, mid, new, shots, features, context, u, i, j, trade, chang
     ceased = shots[:, :, 2:].sum(2) == 0
     fire = np.dstack([np.log1p(shots[:, :, :3]), sustained, ceased])
     prior, middle, current = [z[:, :, 11] for z in (old, mid, new)]
-    for name, m in [("killer", killer), ("other", live & ~killer)]:
-        upright = m & (prior < 0.1)
-        for group, flag in [("both", sustained), ("one", ~sustained & ~ceased), ("neither", ceased)]:
-            use = upright & flag
-            print(
-                name,
-                group,
-                "upright at trigger, duck >=.5 at +16, final displacement <5, both",
-                use.sum(),
-                (use & (current >= 0.5)).sum(),
-                (use & (l < 5)).sum(),
-                (use & (l < 5) & (current >= 0.5)).sum(),
-                flush=True,
-            )
+    # The +8 run has no midpoint pose, so omit two-window movement diagnostics.
+    if delay == 16:
+        for name, m in [("killer", killer), ("other", live & ~killer)]:
+            upright = m & (prior < 0.1)
+            for group, flag in [("both", sustained), ("one", ~sustained & ~ceased), ("neither", ceased)]:
+                use = upright & flag
+                print(
+                    name,
+                    group,
+                    "upright at trigger, duck >=.5 at +16, final displacement <5, both",
+                    use.sum(),
+                    (use & (current >= 0.5)).sum(),
+                    (use & (l < 5)).sum(),
+                    (use & (l < 5) & (current >= 0.5)).sum(),
+                    flush=True,
+                )
 
     def pair(x):
         return np.c_[x[u, i], x[u, j]]
