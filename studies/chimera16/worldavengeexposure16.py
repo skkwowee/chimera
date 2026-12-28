@@ -11,7 +11,27 @@ from worldavengerace16 import OUT, compare, experiment, run
 
 
 def exposure(
-    rows, split, meta, g, use, u, s, v, sign, now, target, fresh, mat, total, state, pen, value, loss, winners
+    rows,
+    split,
+    meta,
+    g,
+    use,
+    u,
+    s,
+    v,
+    sign,
+    now,
+    target,
+    fresh,
+    mat,
+    total,
+    state,
+    pen,
+    value,
+    loss,
+    winners,
+    *,
+    extension=None,
 ):
     live = now[:, :, 5] > 0
     swap = rotate(live)[u, v]
@@ -48,6 +68,8 @@ def exposure(
         return lambda b: loss(expit((np.c_[base, b] * coef).sum(1)))
 
     stock_only = model(x[:, :0], 30)(x[:, :0])
+    if extension is not None:
+        return extension(rows, split, meta, g, use, mat, real, wrong, features, model, stock_only)
     for strength in [10, 30, 90]:
         full = model(x, strength)
         scores = dict(original=winners["direct"], stock=stock_only, full=full(x), swap=full(rot))
