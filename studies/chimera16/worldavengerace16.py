@@ -68,6 +68,7 @@ def race(
     tick,
     cache,
     audit,
+    extension=None,
 ):
     now, u, s, v, who, _, _, old, new = cache["inputs"]
     target, lead, rev = labels(tick, u, s, v)
@@ -213,6 +214,10 @@ def race(
         ],
         ["winner"],
     )
+    if extension is not None:
+        extension(
+            rows, split, meta, g, use, u, s, v, sign, now, target, fresh, mat, total, state, pen, value, loss, winners
+        )
     print(audit[-1], flush=True)
 
 
@@ -241,8 +246,11 @@ def experiment(
     cache,
     rows,
     audit,
+    extension=None,
 ):
-    callback = partial(race, w=w, fold=fold, actor=actor, current=current, tick=tick, cache=cache, audit=audit)
+    callback = partial(
+        race, extension=extension, w=w, fold=fold, actor=actor, current=current, tick=tick, cache=cache, audit=audit
+    )
     study(
         split,
         meta,
