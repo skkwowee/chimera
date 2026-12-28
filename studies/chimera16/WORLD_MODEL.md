@@ -1835,3 +1835,13 @@ Use the same features, shared coefficients within each model, cause indicators, 
 At 50% joint made 3,370 spectator calls, 2,286 correct against 2,299 forecast, 1,084 false and only 46 correct at least half a second early. Demo sight and sound proxies do not establish perception. No live advice.
 
 Integrating predicted cause into round value scored .158289 against .158354 matched direct and .158272 separate. Both difference intervals include zero. Direct inputs changed from the prior study. Next distinguish rapid repeat hits from later exchanges using conditional time bins and test whether predicted timing adds winner value. Validation and independent confirmation remain closed.
+
+## How soon will the first damage land?
+
+worldinjurytiming16.py freezes the joint first-damage probabilities and partitions each edge over ticks 17–32, 33–48 and 49–64 after injury. Fit early and conditional middle probabilities on training event edges with fractional tie weights. Compare with training-fold timing frequencies per cause, a state model including recent fire flags, and timing rotated among live teammates within cause. Add shot recency, count and last intershot gap from the 32 ticks ending at +16 for both players. Demo shots cannot establish recoil recovery or intent.
+
+Across 6,634 strict development reads, directed pair and time Brier .518890 beat fixed .523801, state .519460 and rotated .524911. The extra firing features improved the joint score in team and map refits too. Strict change vs state was −.000570 (series interval −.000794 to −.000347), concentrated in the early window. The three windows contained 3,990, 460 and 228 events against forecasts of 3,947, 456 and 244. Total event mass matched the previous study on every split.
+
+At 20% the early window had 2,689 correct pair calls against 2,694 expected and 2,395 false alarms. Even at 5% the late window caught just 2 of 228 events with 124 false alarms. Keep this offline. Winner Brier .158363 vs .158337 for cause alone and .158379 direct gave no clear timing benefit.
+
+Next test whether the damage removes a player or leaves them vulnerable to a follow-up. Compare conditional lethal and remaining HP forecasts against cause alone with matched direct features. Validation and independent confirmation remain closed.

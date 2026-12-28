@@ -7,7 +7,7 @@ from scipy.special import expit
 from worldinjuryturn16 import OUT, compare, deaths, fit, folds, load_forecasts, panel, responses, rotate
 
 
-def main():
+def main(extension=None, prefix="worldinjurycontest16"):
     z, d, bank, _, after, line, aim, *_ = panel()
     r, i, j = z["r"], z["i"], z["j"]
     q = np.arange(len(r))
@@ -127,6 +127,37 @@ def main():
             return rate / (1 + np.bincount(groups, rate)[groups])
 
         joint = forecast(h, w[:, ix])
+        if extension is not None:
+            extension(
+                rows,
+                calls,
+                d,
+                r,
+                z,
+                u,
+                a,
+                b,
+                ix,
+                q,
+                use,
+                split,
+                w,
+                fold,
+                model,
+                design,
+                direct,
+                win,
+                cause,
+                side,
+                lag,
+                count,
+                joint,
+                y,
+                mass,
+                total,
+                swap,
+            )
+            continue
         separate = forecast(4 * h + cause, np.repeat(w[:, ix], 4, axis=1))
         independent = separate / total(separate)[u].clip(1)
         target = 0.998 * win + 0.001
@@ -185,7 +216,7 @@ def main():
         compare(rows, d, r, use, 16, "value", split, winners, [("joint", "direct"), ("joint", "separate")], ["winner"])
         print(split, calls[-6], flush=True)
     for suffix, data in [("scores", rows), ("calls", calls)]:
-        pd.DataFrame(data).to_csv(OUT / f"worldinjurycontest16_{suffix}.csv", index=False, float_format="%.10f")
+        pd.DataFrame(data).to_csv(OUT / f"{prefix}_{suffix}.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
