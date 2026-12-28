@@ -1913,3 +1913,13 @@ Across 1,373 strict development 5v4s, projection improved joint opponent and rol
 102 reads had both projected lines to the same threat at the same sampled horizon. Matching times showed no clear advantage over cyclically shifting ally coverage (.000599 gain, interval −.000083 to .001242). The original pooled projection reproduced .585617 and 61 correct named traders in 140 calls at 25%, including 25 at least half a second early. Winner Brier remained inconclusive against direct with projected summaries (difference +.000076). Offline only.
 
 Next distinguish predicting opponent identity from direction and role. Hold opponent probabilities fixed while testing whether return angles and support change who wins the exchange. Development only. Validation and independent confirmation remain closed.
+
+## Locating the next fight versus predicting its winner
+
+worlddirectionstage16.py decomposes next-event log loss into occurrence, opponent given event, opener versus ally involvement given opponent, and kill direction given those choices. Verified per-read additivity including no event, and reproduced the earlier projection baseline. On 1,373 strict development reads, movement projection reduced log loss by .157842. Occurrence contributed .043787, opponent identity .071725, opener involvement .037849 and direction only .004481 (direction interval crossed zero). The direction component is averaged over all reads, with zero contribution when there was no qualifying event.
+
+Freeze the predicted mass for every opponent and opener/ally combination. Train a separate binary direction model on qualifying training events. Represent allies by the nearest live teammate to each opponent, selected at prediction time. Opposing health, armor, equipment, ammo, flash and range differences plus role nearly matched the model adding reciprocal aim and projected lines (.298865 vs .298850 direction contribution). Rotating angle and projection features across opponents did not reliably hurt.
+
+The new direction model improved equalizer Brier from .161538 to .154904 and joint Brier from .585617 to .579766. Both gains held in team and map refits. At 25% it named 64 of 187 traders correctly with 74 false calls, 57.66 correct expected and 26 correct half a second early. Offline only. Winner Brier .197788 beat the previous integrated .199590 on strict but did not beat simple movement .197429. Team and map winner intervals crossed zero. No causal claims.
+
+Next replace nearest teammate with a probability distribution over all four eligible teammates. Test actual pair resources and return angles against swapped assignments and a direct winner baseline using the same summaries. Validation and independent confirmation remain closed.

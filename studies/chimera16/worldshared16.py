@@ -22,6 +22,7 @@ def study(
     *,
     extension=None,
     attribution=None,
+    analysis=None,
     prefix="worldshared16",
 ):
     n = len(r)
@@ -155,6 +156,36 @@ def study(
         co = model(np.c_[direct, obs], target, q)[fold]
         raw = (direct * co[:, :-4]).sum(1)
         delta = expit(raw[:, None] + co[:, -4:]) - expit(raw)[:, None]
+        if analysis is not None:
+            analysis(
+                rows,
+                calls,
+                t,
+                ix,
+                k,
+                ally,
+                foe,
+                now,
+                path,
+                bank,
+                d,
+                r,
+                q,
+                u,
+                use,
+                split,
+                train,
+                fold,
+                model,
+                y,
+                truth,
+                lag,
+                win,
+                raw,
+                delta,
+                winners,
+            )
+            continue
         scores = {}
         for name, z in bank.items():
             rate = cube(np.exp((z * model(z, y, u)[fold[u]]).sum(1)))
