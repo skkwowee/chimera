@@ -151,6 +151,7 @@ def study(
         np.testing.assert_array_equal(role, role[keep])
         direct[tag] = loss(expit((x * value(x, pen=reg)).sum(1)))
         if tag == "current" and extension is not None:
+            cache["current_price"] = (x, reg, price, role, value, loss)
             extension(
                 rows,
                 split,
@@ -175,6 +176,7 @@ def study(
                 roles,
                 direct[tag],
             )
+            del cache["current_price"]
         models = {
             "direct": direct[tag],
             "trade": price((sign * trade)[:, None])(p),
