@@ -2139,3 +2139,13 @@ Updating poses and sight together improved strict attacker–victim-or-none Brie
 Keeping earlier motion projections and updating sight gave .379284. Replacing the projection with collision-limited movement estimated from the final 16 ticks scored .382612 vs .397644 reversed and .391416 borrowing live teammate velocities. The new projection failed to improve over the earlier one in any split by point estimate. Next test preserving both histories and measuring movement slowdown and reversals at the kill.
 
 With current sight and earlier motion, the 50% trade threshold found 17 of 56 in 29 calls (19.56 expected), 12 false and four correct at least half a second early. Spectator replay only. Winner Brier .180780 versus .180715 direct with matched summaries and .206480 auxiliary. Development only. Validation and independent confirmation remain closed.
+
+## Do slowdowns and reversals forecast the next duel?
+
+worldkillbrake16.py retains the 549 triggers and reproduces the five shared controls. Of 4,384 matched surviving player histories, 424 had horizontal displacement drop by at least 20 units between adjacent 16-tick windows ending at the kill. Another measure identified 166 reversals with both displacements at least 10 units and cosine at most −.5. Flags may overlap. The missing trigger has a missingness indicator. These are movement summaries and cannot establish individual keypresses.
+
+Strict next-pair-or-none Brier .376854 with earlier and latest projected rays vs .379284 earlier alone and .382612 latest alone. Adding both displacement lengths scored .376828, positive slowdown .378306 and reversal .377250. Rotating earlier movement among living teammates while retaining the final displacement scored .381069. The series interval for actual minus rotated was −.008726 to +.000953. No reliable incremental gain.
+
+Current ammo, positive clip, reload and scope flags scored .374684 vs .376854 without them (−.005129 to +.000647). Including health and armor scored .375172 vs .382657 substituting teammates’ equipment and health. That contrast held across refits, but improvement over omitting the fields was uncertain and using 16-tick-old values scored .374235. A positive clip does not establish firing readiness.
+
+At 50% the weapon variant called 28 trades with 18 correct vs 19.09 expected, ten false and four correct at least half a second early. Keep for spectator replay only. Winner integration with turns .182091 or equipment .182104 vs .182068 direct with motion maxima and equipment differences by trigger side. Auxiliary .202229 vs neural .203988. Next test whether prior weapon class and recent firing intervals explain readiness beyond clip counts. Development only. Validation and independent confirmation remain closed.
