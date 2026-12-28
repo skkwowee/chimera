@@ -2049,3 +2049,15 @@ The joint forecast ranked 135 of 155 shooters first vs 130 static. Conditional i
 The +32 feature comparison conditions on the same 1,351 preplant +64 survivors, so it cannot measure deployable early accuracy. Earlier inputs scored .175991 vs .179004 static, uncertain. Holding the projected instant at absolute +96, updating all inputs from +32 to +64 improved .176893 to .136186. This includes updated resources and cues. At +32 the 50% cutoff gave 16 correct in 31 calls, four at least a second early.
 
 Winner Brier .190553 integrating any-hit probability vs .190493 direct with matched maxima. Auxiliary .199551 vs .201962 neural and .201244 shuffled. No winner gain. Next start with everyone eligible at +32 and include intervening deaths and early hits as competing outcomes. Development only. Validation and independent confirmation remain closed.
+
+## Can the model warn before the fight?
+
+worldreplyrisk16.py selects all 1,549 development preplant 5v4s at +32, including 198 outside the previous +64 cohort. The shared design refactor reproduced the prior study. Inputs end at +32. The previous second of cues includes the opening kill. Forecast the first enemy gun hit on the opener through +128. Stop at the first death, completed plant or round end, counting a hit on that tick so lethal shots qualify. Split simultaneous shooters equally (none here). This stricter target differs from the previous study.
+
+134 reads had hits by +64, 122 exited without one and 1,293 continued. Of the latter, 104 had a qualifying hit by +128. Fit early shooter probabilities, exit conditional on no early hit and later shooter conditional on continuation. Multiply by predicted continuation probability at scoring. All endpoints use all eligible reads. Never supply actual continuation to a forecast.
+
+Strict early shooter-or-none Brier .104618 with both projections vs .113278 static (7.6% reduction, series change interval −.015695 to −.002311). Reversal .113536 and teammate .111873 were worse. Both single-mover comparisons were uncertain. Early improvement over static was uncertain on team and map refits. Late .125399 vs .125475 static offered no clear advantage. Across the entire window a direct fit beat the staged forecast .196142 vs .199520.
+
+At 50% the early model named 52 of 134 correctly in 82 calls (57.93 expected), 30 false and none half a second early. At 25% the late model named two of 104 in 21 calls (6.49 expected), 19 false. Across both windows at 50%, 70 of 109 were correct but only three at least half a second early. Spectator replay only. Movement proxies do not establish perception or intent.
+
+Winner integration .191647 vs direct .191510. Auxiliary supervision .196030 vs neural direct .196256 and shuffled .196396. Retain direct. Next test a direct forecast of sustained exposure or withdrawal after opening contact instead of issuing delayed shooter calls. Development only. Validation and independent confirmation remain closed.

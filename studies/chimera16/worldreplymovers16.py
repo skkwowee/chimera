@@ -10,70 +10,7 @@ from worldreplystate16 import aux, compare, response, run, turns
 def isolate(rows, calls, d, r, q, use, split, train, fold, model, win, t, ix, k, f, y, first, masks):
     event = y.sum(1)
     u = np.repeat(q, 4)
-    edge = np.full(t["wall"].shape, -1)
-    edge[t["e"], t["i"], t["j"]] = np.arange(len(t["e"]))
-    bank = {}
-
-    def make(age):
-        ids = np.flatnonzero(t["age"] == age)
-        h = ids[np.searchsorted(t["g"][ids], t["g"][ix])]
-        for key in ("g", "r", "tick", "k", "v"):
-            np.testing.assert_array_equal(t[key][h], t[key][ix])
-        x = t["now"][h]
-        a = (q[:, None], f)
-        b = (q[:, None], k[:, None])
-        assert (x[a][:, :, 5] > 0).all()
-        own = np.where(np.arange(10) // 5 == k[:, None] // 5, 1, -1)
-        resources = (x[:, :, [5, 6, 7]] * own[:, :, None] * (x[:, :, 5:6] > 0)).sum(1) / [100, 100, 4500]
-        base = np.c_[np.ones(len(q)), k < 5, t["clock"][h] / 100, x[q, k, 5] / 100, x[q, k, 7] / 4500, resources]
-        distance = np.linalg.norm(x[a][:, :, :3] - x[b][:, :, :3], axis=2)
-        cue = np.log1p(t["cues"][h].sum(1))
-        clear = t["wall"][h] & ~t["smoke"][h] & (x[:, :, 14, None] < 0.1)
-        angle = np.exp(-t["angle"][h] / 16)
-        src = (q[:, None], f, k[:, None])
-        dst = (q[:, None], k[:, None], f)
-        z = np.stack(
-            [
-                np.exp(-distance / 600),
-                clear[src],
-                clear[dst],
-                angle[src],
-                angle[src] * clear[src],
-                angle[dst] * clear[dst],
-            ],
-            2,
-        )
-        z = np.concatenate([z, cue[a], np.broadcast_to(cue[b], cue[a].shape)], 2)
-        e = edge[h][src]
-        assert (e >= 0).all()
-        options = t["options"][e]
-
-        def ray(mover, mode=0, horizon=None):
-            values = options[:, :, mode, :, mover]
-            v = values.mean(2) if horizon is None else values[:, :, horizon]
-            return np.stack([v, v * angle[src]], 2)
-
-        def add(name, *extras):
-            v = np.concatenate([z, *extras], 2)
-            bank[name] = (age, np.c_[base[u], v.reshape(len(u), -1)], np.c_[base, v.max(1)])
-
-        if age == 64:
-            add("static")
-            add("shooter", ray(0))
-            add("opener", ray(1))
-            add("both", ray(2))
-            add("separate", ray(0), ray(1))
-            add("combined", ray(0), ray(1), ray(2))
-            add("reverse", ray(2, 1))
-            add("peer", ray(2, 2))
-            add("now96", ray(2, horizon=1))
-        else:
-            add("early96", ray(2, horizon=2))
-            add("early_static")
-            add("early", ray(2))
-
-    make(32)
-    make(64)
+    bank = designs(t, ix, k, f, q, (32, 64))
     scores = {}
     forecasts = {}
     for name, (age, design, _) in bank.items():
@@ -145,6 +82,76 @@ def isolate(rows, calls, d, r, q, use, split, train, fold, model, win, t, ix, k,
         ["winner"],
     )
     print(split, event[use].sum(), flush=True)
+
+
+def designs(t, ix, k, f, q, ages):
+    u = np.repeat(q, 4)
+    edge = np.full(t["wall"].shape, -1)
+    edge[t["e"], t["i"], t["j"]] = np.arange(len(t["e"]))
+    bank = {}
+
+    def make(age):
+        ids = np.flatnonzero(t["age"] == age)
+        h = ids[np.searchsorted(t["g"][ids], t["g"][ix])]
+        for key in ("g", "r", "tick", "k", "v"):
+            np.testing.assert_array_equal(t[key][h], t[key][ix])
+        x = t["now"][h]
+        a = (q[:, None], f)
+        b = (q[:, None], k[:, None])
+        assert (x[a][:, :, 5] > 0).all()
+        own = np.where(np.arange(10) // 5 == k[:, None] // 5, 1, -1)
+        resources = (x[:, :, [5, 6, 7]] * own[:, :, None] * (x[:, :, 5:6] > 0)).sum(1) / [100, 100, 4500]
+        base = np.c_[np.ones(len(q)), k < 5, t["clock"][h] / 100, x[q, k, 5] / 100, x[q, k, 7] / 4500, resources]
+        distance = np.linalg.norm(x[a][:, :, :3] - x[b][:, :, :3], axis=2)
+        cue = np.log1p(t["cues"][h].sum(1))
+        clear = t["wall"][h] & ~t["smoke"][h] & (x[:, :, 14, None] < 0.1)
+        angle = np.exp(-t["angle"][h] / 16)
+        src = (q[:, None], f, k[:, None])
+        dst = (q[:, None], k[:, None], f)
+        z = np.stack(
+            [
+                np.exp(-distance / 600),
+                clear[src],
+                clear[dst],
+                angle[src],
+                angle[src] * clear[src],
+                angle[dst] * clear[dst],
+            ],
+            2,
+        )
+        z = np.concatenate([z, cue[a], np.broadcast_to(cue[b], cue[a].shape)], 2)
+        e = edge[h][src]
+        assert (e >= 0).all()
+        options = t["options"][e]
+
+        def ray(mover, mode=0, horizon=None):
+            values = options[:, :, mode, :, mover]
+            v = values.mean(2) if horizon is None else values[:, :, horizon]
+            return np.stack([v, v * angle[src]], 2)
+
+        def add(name, *extras):
+            v = np.concatenate([z, *extras], 2)
+            bank[name] = (age, np.c_[base[u], v.reshape(len(u), -1)], np.c_[base, v.max(1)])
+
+        if age == 64 or len(ages) == 1:
+            add("static")
+            add("shooter", ray(0))
+            add("opener", ray(1))
+            add("both", ray(2))
+            add("separate", ray(0), ray(1))
+            add("combined", ray(0), ray(1), ray(2))
+            add("reverse", ray(2, 1))
+            add("peer", ray(2, 2))
+            if age == 64:
+                add("now96", ray(2, horizon=1))
+        else:
+            add("early96", ray(2, horizon=2))
+            add("early_static")
+            add("early", ray(2))
+
+    for age in ages:
+        make(age)
+    return bank
 
 
 if __name__ == "__main__":
