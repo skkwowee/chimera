@@ -8,18 +8,30 @@ from scipy.special import expit
 from worldavengefollow16 import OUT, compare, fit, run, study
 
 
-def transfer(split, meta, g, mask, w, fold, *args, cache, rows, calls):
+def transfer(split, meta, g, mask, w, fold, *args, cache, rows, calls, enrich=None, extension=None):
     if not cache:
         for offset in [8, 16, 24, 32]:
             cache[offset] = study(
-                split, meta, g, mask, w, fold, *args, cache={}, rows=[], calls=[], offset=offset, collect=lambda *a: a
+                split,
+                meta,
+                g,
+                mask,
+                w,
+                fold,
+                *args,
+                cache={},
+                rows=[],
+                calls=[],
+                offset=offset,
+                enrich=enrich,
+                collect=lambda *a: a,
             )
             print(offset, len(cache[offset][0]), flush=True)
     u = cache[8][0]
     n = np.bincount(u, minlength=len(g))
     use = mask & (n > 0)
     all_u, base, timing, full, swap, follow, lethal, lead = [
-        np.concatenate(a) for a in zip(*cache.values(), strict=True)
+        np.concatenate(a) for a in zip(*(a[:8] for a in cache.values()), strict=True)
     ]
     m = len(u)
     np.testing.assert_array_equal(u, all_u[:m])
@@ -86,6 +98,26 @@ def transfer(split, meta, g, mask, w, fold, *args, cache, rows, calls):
         ("pooledPrior", "prior"),
     ]
     compare(rows, meta, g, use, 8, "transfer", split, scores, tests, ["damage", "lethal"])
+    if extension is not None:
+        extension(
+            split,
+            meta,
+            g,
+            use,
+            u,
+            base,
+            timing,
+            full,
+            swap,
+            follow,
+            lethal,
+            lead,
+            weights,
+            pool,
+            predict,
+            rows,
+            np.vstack([a[8] for a in cache.values()]),
+        )
     print(split, calls[-1], flush=True)
 
 

@@ -87,6 +87,7 @@ def study(
     calls,
     offset=8,
     collect=None,
+    enrich=None,
 ):
     if not cache:
         cache["data"] = read(clocks, tick, actor, dead, current, after, row, p, q, offset)
@@ -121,6 +122,10 @@ def study(
         return np.c_[timing, near, a, reverse, flash[:, 0], a * flash[:, 0], flash[:, 2:]]
 
     if collect is not None:
+        if enrich is not None:
+            return collect(
+                u, base, timing, facing(aim), facing(swap), follow, lethal, lead, enrich(tick + offset, mid, u, s, v)
+            )
         return collect(u, base, timing, facing(aim), facing(swap), follow, lethal, lead)
 
     def predict(x, label):
