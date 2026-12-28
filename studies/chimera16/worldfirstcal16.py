@@ -45,6 +45,10 @@ def compare(rows, first, low, split, fold, series, z, g, a, target, solo, p, fla
         low=np.c_[log, low],
         low_side=np.c_[log, initial, low, low * sign[:, None]],
     )
+    report(rows, first, side, split, fold, series, p, flags, target, mix, win, bank, {})
+
+
+def report(rows, first, side, split, fold, series, p, flags, target, mix, win, bank, refs):
     mixed = {name: mix(flags, p, target, base=x) for name, x in bank.items()}
     direct = {name: fit(x, win, fold, series) for name, x in bank.items()}
     for group, m in dict(
@@ -61,7 +65,10 @@ def compare(rows, first, low, split, fold, series, z, g, a, target, solo, p, fla
         for name, v in mixed.items():
             intercept, slope = calibration(y, v[m])
             err = (v[m] - y) ** 2
-            for ref, other in dict(base=mixed["base"], direct=direct[name]).items():
+            comparisons = dict(base=mixed["base"], direct=direct[name])
+            if name in refs:
+                comparisons[refs[name]] = mixed[refs[name]]
+            for ref, other in comparisons.items():
                 diff = err - (other[m] - y) ** 2
                 sums = np.bincount(ids, weights=diff)
                 lo, hi = np.quantile(sums[sample].sum(1) / counts[sample].sum(1), [0.025, 0.975])
