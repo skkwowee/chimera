@@ -2385,3 +2385,16 @@ worldopenrisk16.py fits CUDA ridge logistic models at 125, 250 and 500 ms. For e
 Only the kill frame and preceding quarter second enter the geometry model. Project capped horizontal velocity with obstacle checks at eye and chest. Use hypothetical left/right strafes to control for corner proximity. At 500 ms five series folds gave .020573 Brier for state, .018404 adding strafe probes and .017386 adding observed movement projections. Difference vs strafe probes −.001018 (95% interval −.001434 to −.000547 over 3,000 series resamples of fixed predictions). Map refits excluding shared series gave −.001093. Reversing motion gave −.000017 and rotating live teammate velocities gave −.000191 (singletons retain their own). Projecting the responder alone gave −.000930 vs +.000010 for killer alone. These are predictive contrasts.
 
 At 50% the series model caught 194/597 openings on 313 calls with 119 false alarms and 225.4 expected successes. Of these, 107 correct calls preceded the sampled opening by at least 250 ms and 18 by 500 ms. Sample times can overstate actual lead and miss short exposures. Spectator analysis only. No evidence of actual perception or a round-win benefit yet. Next integrate predicted exposure into trade and winner heads against matched direct geometry controls. Development only. Validation and independent confirmation remain closed.
+
+## Does the forecast opening add value beyond movement geometry?
+
+worldopenvalue16.py uses 23,287 blocked teammate candidates across 8,526 kills. The positive trade label requires the candidate to kill the killer by firearm as the unique next death within one second before plant. Score responder-side round victory once per trigger. Multiple triggers in one round stay together by series. The direct models see both teams' resources, surviving counts, time, and motion geometry (candidate features for trade, column maxima for win). Add predicted 500 ms exposure per candidate for trade, or maximum and sum for win. Four inner series folds supply training predictions. Each outer series or map refit excludes all test series, also from inner training. The original exposure scores reproduced byte for byte.
+
+| Development Brier | Direct | With exposure | Paired change, 95% series resampling |
+|---|---:|---:|---:|
+| Trade, series | .009074 | .009081 | −.000005 to +.000019 |
+| Trade, maps | .009251 | .009240 | −.000027 to +.000004 |
+| Win, series | .140096 | .140125 | −.000008 to +.000068 |
+| Win, maps | .142651 | .142669 | −.000004 to +.000041 |
+
+At 10% both series models caught 150/262 trades with 96 correct at least half a second early. Direct gave 415 false alarms vs 417 with exposure. At 25% exposure caught 84 with 145 false alarms and 97.1 expected successes. No convincing incremental benefit. Corner and teammate velocity controls also failed to improve winner forecasts. These comparisons test a scalar exposure summary. Next separate exposure followed by damage from exposure followed by responder death and test competing outcomes against direct heads. Development spectator analysis only. No causal or player-perception claim. Validation and independent confirmation remain closed.

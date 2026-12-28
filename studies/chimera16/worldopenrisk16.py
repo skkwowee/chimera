@@ -33,7 +33,13 @@ def load():
     n = np.arange(len(r))
     q = np.flatnonzero((stop > 0) & (x[n, 1, k, 5] > 0) & (x[n, 1, w, 5] == 0))
     assert len(np.unique(np.c_[r[q], t[q]], axis=0)) == len(q)
-    return d.iloc[r[q]].reset_index(drop=True), x[q], k[q], t[q] - start[q], stop[q]
+    return (
+        d.iloc[r[q]].reset_index(drop=True).assign(trigger_row=r[q], trigger_tick=t[q], trigger_plant=plant[q]),
+        x[q],
+        k[q],
+        t[q] - start[q],
+        stop[q],
+    )
 
 
 def design(d, past, now, k, age):
@@ -87,7 +93,7 @@ def labels(d, x, age, stop, u, i, j):
     return first
 
 
-def main():
+def cohort():
     d, x, k, age, stop = load()
     # Exclude broken snapshots across all horizons for a common evaluation cohort.
     missing = np.zeros(len(k), bool)
@@ -99,6 +105,11 @@ def main():
     x, k, age, stop = (a[~missing] for a in (x, k, age, stop))
     u, i, j, bank = design(d, x[:, 0], x[:, 1], k, age)
     first = labels(d, x, age, stop, u, i, j)
+    return d, x[:, 1], k, age, stop, u, i, j, bank, first
+
+
+def main():
+    d, _, _, _, stop, u, _, _, bank, first = cohort()
     series = d.series.to_numpy()[u]
     g = np.unique(series, return_inverse=True)[1]
     counts = np.bincount(g)

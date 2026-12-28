@@ -58,14 +58,16 @@ def load(delay=8):
     return d.iloc[r[q]].reset_index(drop=True), x[q, 0], x[q, -1], k[q], t[q] - start[q], shots[eligible[m]], x[q, 1:-1]
 
 
-def fit(x, y, fold, series):
+def fit(x, y, fold, series, *, masks=None):
     # Series-disjoint ridge logistic fits on CUDA.
     a = torch.as_tensor(x, device="cuda", dtype=torch.float64)
     b = torch.as_tensor(y, device="cuda", dtype=a.dtype)
-    pred = np.zeros(len(y))
-    for f in np.unique(fold):
-        test = fold == f
-        train = ~np.isin(series, series[test])
+    pred = np.full(len(y), np.nan)
+    if masks is None:
+        masks = [(~np.isin(series, series[fold == f]), fold == f) for f in np.unique(fold)]
+    for train, test in masks:
+        assert not np.isin(series[train], series[test]).any()
+        assert np.isnan(pred[test]).all()
         assert train.any() and not (train & test).any()
         z = a[train]
         v = b[train]
