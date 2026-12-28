@@ -162,10 +162,13 @@ def trigger(
     geometry_max = np.zeros((len(r), 8))
     np.maximum.at(geometry_max, u, np.c_[refreshed[:, 16:22], refreshed[:, -2:]])
     base = np.c_[context, prefix[:, 1:], summary, geometry_max]
+    integrate = None
     if pose is not None:
-        features, base, pose_tests, pose_values = pose(
+        features, base, pose_tests, pose_values, *hooks = pose(
             d, r, q, t["tick"][ix[keep]] + start, shooter, lost, state, peer, u, i, j, clear, features, base
         )
+        if hooks:
+            (integrate,) = hooks
     rows, calls = [], []
     for split in ["teams", "maps", "strict"]:
         use, blocks = folds(d, r, len(load_forecasts()[0]), split)
@@ -187,12 +190,15 @@ def trigger(
         raw = (base * co[:, :-4]).sum(1)
         shift = expit(raw[:, None] + co[:, -4:]) - expit(raw)[:, None]
         winners = dict(direct=loss(expit((base * model(base, y)).sum(1))))
+        predictions = {}
         scores = {}
         names = ["repeat", "trade", "same_side", "other_side"]
         for name, design in features.items():
             beta = model(design, label, u)
             rates = np.exp((design * beta[u]).sum(1))
             prob = rates / (1 + np.bincount(u, weights=rates)[u])
+            if integrate is not None:
+                predictions[name] = prob
             g = group(prob)
             diff = g - obs
             no = diff.sum(1) ** 2
@@ -219,6 +225,10 @@ def trigger(
                             one=(ok & (wait >= 64)).sum(),
                         )
                     )
+        if integrate is not None:
+            for key, estimate in integrate(model, base, y, u, k, i, j, masks, label, predictions).items():
+                assert key not in winners and estimate.shape == win.shape
+                winners[key] = loss(estimate)
         tests = [("updated", name) for name in features if name != "updated"] + [
             ("frozen", "clock"),
             ("fire", "frozen"),

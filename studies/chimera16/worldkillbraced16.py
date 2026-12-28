@@ -6,7 +6,7 @@ import numpy as np
 from worldkillwithdraw16 import main, select, trigger, wrap
 
 
-def prepare(d, mid, log, old, new, delay, r, q, tick, *args, past):
+def prepare(d, mid, log, old, new, delay, r, q, tick, *args, past, extension=None):
     live = old[:, :, 5] > 0
     assert (past[:, :, 5][live] > 0).all()
     shots = np.zeros((*live.shape, 4))
@@ -17,10 +17,22 @@ def prepare(d, mid, log, old, new, delay, r, q, tick, *args, past):
         take = (kind == 2) & (gun == 1) & (src >= 0) & (src < 10) & (dt > -16) & (dt <= 16)
         s, t = np.unique(np.c_[src[take], dt[take]], axis=0).T
         np.add.at(shots[n], (s, (t + 15) // 8), 1)
-    return wrap(d, mid, log, old, new, delay, r, q, tick, *args, extension=partial(compare, past, old, mid, new, shots))
+    return wrap(
+        d,
+        mid,
+        log,
+        old,
+        new,
+        delay,
+        r,
+        q,
+        tick,
+        *args,
+        extension=partial(compare, past, old, mid, new, shots, extension=extension),
+    )
 
 
-def compare(past, old, mid, new, shots, features, context, u, i, j, trade, changes, a, b):
+def compare(past, old, mid, new, shots, features, context, u, i, j, trade, changes, a, b, *, extension=None):
     bank = {k: features[k] for k in ("refresh", "updated", "frozen", "reaction", "full", "change")}
     base = bank["change"]
     live = old[:, :, 5] > 0
@@ -122,6 +134,8 @@ def compare(past, old, mid, new, shots, features, context, u, i, j, trade, chang
     )
     tests.extend([("firing", k) for k in ("change", "history", "pre", "post", "window", "first", "half")])
     values.extend([("firing", "direct"), ("firing", "history")])
+    if extension is not None:
+        return extension(bank, context, new, killer, shots, u, i, j)
     return bank, context, tests, values
 
 
