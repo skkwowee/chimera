@@ -7,7 +7,7 @@ from history16 import OUT
 from worldkillbrake16 import main, movement, pose, trigger
 
 
-def rhythm(d, r, q, tick, current, prior, past, matched, peer, u, i, j, bank, base, earlier):
+def rhythm(d, r, q, tick, current, prior, past, matched, peer, u, i, j, bank, base, earlier, *, extension=None):
     original, context, _, _ = movement(d, r, q, tick, current, prior, past, matched, peer, u, i, j, bank, base, earlier)
     with np.load(OUT / "popfire-local.npz") as z:
         log = z["events"]
@@ -80,6 +80,8 @@ def rhythm(d, r, q, tick, current, prior, past, matched, peer, u, i, j, bank, ba
     values = [("rhythm", "direct"), ("rhythm", "weapon"), ("family", "direct")]
     summary = np.zeros((len(q), 11))
     np.maximum.at(summary, u, np.concatenate([recent, types, available, timing], 2)[u, i])
+    if extension is not None:
+        return extension(q, current, matched, peer, u, i, j, players, lag, bolt, rifle, features, context)
     return features, np.c_[context, summary], tests, values
 
 
