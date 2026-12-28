@@ -2589,3 +2589,13 @@ worldprogress16.py preserves each side's closest two players per site. Ordering 
 For each current rank and fixed destination, measure change in exponential route access since the kill, with separate tests for the first and last 250 ms. Over all 7,797 triggers adding 500 ms progress to pressure changed Brier by −0.000053 [−0.000209, 0.000108] on series and −0.000151 [−0.000286, −0.000015] on maps. The recent window alone gained 0.000098 on maps. First eligible forecasts showed no clear movement benefit. Rotating progress among live teammates preserved team totals and cost only 0.000015 and 0.000086, both uncertain. Keep static pressure as reference. These exploratory paired series intervals condition on fitted predictions. Spectator positions cannot establish who perceived a threat or why they moved.
 
 Next measure whether two attackers approach via distinct routes and whether the second defender can cover both entrances, controlling for site access.
+
+## Can separate defenders reach both approaches?
+
+worldgate16.py projects each site's two nearest Ts along directed shortest paths to the first node within 300 graph units of the radar footprint. Players already inside this band retain their current node. On the site closest to a T, 3,897 of 7,797 triggers had two valid attackers with spatially distinct projected points. These can be different points on one approach. Route ties, approximate footprints and snap errors limit interpretation.
+
+Test separation weighted by second T access, best CT reach per point, best single CT's weaker reach, then the best weaker reach when assigning two distinct CTs and its interaction with separation. Reach decays exponentially with directed graph distance over 600 units. The local control uses current attacker nodes. Dead and poorly snapped players supply no reach. All 40 base and pressure rows against base and direct replicated exactly.
+
+Adding distinct defender assignment to the simpler approach model changed first-forecast Brier by −0.000036 [−0.000089, 0.000018] on series and −0.000037 [−0.000098, 0.000025] on maps. Adding all approach features to local features changed all-trigger Brier by +0.000056 and +0.000032. Both paired series intervals include zero. Retain static pressure. Development spectator estimates cannot identify chosen paths or who actually watched an entrance.
+
+Next test defender orientation and estimated sight to attackers at the forecast tick, accounting for flash and smoke where available. Compare with live teammate facing swaps at fixed positions.
