@@ -8,20 +8,22 @@ from crocoitefeedraw16 import OFF, ROOT
 from worldkilltrigger16 import main, trigger
 
 
-def pose(d, r, q, tick, shooter, lost, state, peer, u, i, j, clear, features, base):
+def pose(d, r, q, tick, shooter, lost, state, peer, u, i, j, clear, features, base, *, extension=None):
     np.testing.assert_array_equal(OFF[3:5], [-1, 0])
     current = state.copy()
+    past = state.copy()
+    assert OFF[1] == -16
     prior = state.copy()
     matched = np.zeros(len(q), bool)
     for (series, demo), ids in d.iloc[r].groupby(["series", "demo"]).indices.items():
         with np.load(ROOT / f"{series}_{demo}.npz") as z:
             lookup = {key: m for m, key in enumerate(zip(z["r"], z["t"], z["p"], z["w"], strict=True))}
-            poses = z["x"][:, 3:5]
+            poses = z["x"][:, [1, 3, 4]]
             for row in ids:
                 idx = lookup.get((r[row], tick[row], shooter[row], lost[row]))
                 if idx is None:
                     continue
-                old, new = poses[idx]
+                past[row], old, new = poses[idx]
                 before = state[row, :, 5] > 0
                 after = before.copy()
                 after[lost[row]] = False
@@ -83,6 +85,8 @@ def pose(d, r, q, tick, shooter, lost, state, peer, u, i, j, clear, features, ba
     values = [("exact", "direct"), ("exact", "refresh"), ("exact", "position")]
     summary = np.zeros((len(q), 5))
     np.maximum.at(summary, u, full[:, [16, 19, 20, 21, 31]])
+    if extension is not None:
+        return extension(d, r, q, tick, current, prior, past, matched, peer, u, i, j, bank, np.c_[base, summary])
     return bank, np.c_[base, summary], tests, values
 
 
