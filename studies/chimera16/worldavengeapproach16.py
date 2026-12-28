@@ -69,6 +69,7 @@ def score(
     args,
     cache,
     calls,
+    extension=None,
 ):
     w, fold = args[4:6]
     actor, dead, _, current, _, designs = args[11:17]
@@ -214,11 +215,43 @@ def score(
         tests + [("support", "direct"), ("support", "zero"), ("direct", "state")],
         ["winner"],
     )
+    if extension is not None:
+        extension(
+            rows,
+            split,
+            meta,
+            g,
+            use,
+            k,
+            sw,
+            a,
+            one,
+            origin,
+            before,
+            after,
+            designs["both"],
+            moves[:, -2:],
+            w,
+            fold,
+            idx,
+            h,
+            pool,
+            truth,
+            lead,
+            hit,
+            delay,
+            risk,
+            quiet,
+            traded,
+            lost,
+            loss,
+            prices,
+        )
     print(calls[-1], flush=True)
 
 
-def experiment(*args, cache, rows, calls):
-    cb = partial(score, args=args, cache=cache, calls=calls)
+def experiment(*args, cache, rows, calls, extension=None):
+    cb = partial(score, args=args, cache=cache, calls=calls, extension=extension)
     study(*args, cache=cache, rows=rows, calls=[], extension=cb)
 
 
