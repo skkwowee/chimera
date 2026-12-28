@@ -30,7 +30,7 @@ def responses(z):
     return wait
 
 
-def main():
+def panel():
     z = sample()
     d = development()[0]
     r, i, j = z["r"], z["i"], z["j"]
@@ -112,6 +112,13 @@ def main():
         stale=augment(stale),
         joint=augment(np.c_[expected, actual - expected]),
     )
+    return z, d, bank, x, after, line, aim, old, earlier, actual
+
+
+def main():
+    z, d, bank, _, _, line, _, _, _, actual = panel()
+    r = z["r"]
+    q = np.arange(len(r))
     wait = responses(z)
     outputs = {"reply": (wait > 0).astype(float), "winner": d.win.to_numpy()[r]}
     rows = []
