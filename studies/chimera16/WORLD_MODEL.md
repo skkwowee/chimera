@@ -1943,3 +1943,13 @@ Following the [set pooling](https://arxiv.org/abs/1703.06114) distinction, verif
 Team resource differences plus core scored .189223 direct, .187841 integrated. Adding ammo and flash to the pooled resource features scored .188898 direct and .187837 integrated. Integrating roles improved strict scores but the corresponding team and map intervals crossed zero. Role predictions include additional geometry and event features, so this does not isolate architecture. In the compact integrated 80–100% bucket 270 of 320 leading sides won against 280.7 expected. No new live alerts.
 
 Next compare the resource baseline against direct heads with matched projected threat and cue summaries, then integrate predicted roles with those same inputs. Separate improvement due to context from nonlinear role prediction. Validation and independent confirmation remain closed.
+
+## Matched role supervision in 5v4s
+
+worldmatchedrole16.py uses a five-component mixture with identical inputs, fold-specific linear offset, initialization, width and optimizer across arms. The five outcomes are opener kill, opener traded, ally kill, ally death and no qualifying event. Compare marginal win training alone, marginal plus role classification, conditional winner training plus role classification, and the latter shuffled within training side. Average three seeds. At inference all arms average win probabilities using their own predicted mixture weights. The earlier edge model has additional input detail and is a separate reference.
+
+On 1,373 strict development reads, adding recent gunfire, sound and damage summaries worsened direct winner Brier from .189223 to .191574. Adding projected and current threats gave .191620. At 32 steps joint .192546 beat win-only .209351 but tied shuffled .192148. An exploratory eight-step check reduced win-only to .192188, erasing the apparent joint gain (.192100). Neither step count showed a reliable winner advantage for role supervision across team and map refits. Retain the resource baseline.
+
+Role Brier at 32 steps .563279 beat shuffled .693125 across splits. At 25% the opener trade forecast caught 74 of 187 trades, with 116 false calls and 34 hits at least half a second early. It expected 83.91 correct calls. The eight-step model expected only 455 no-event outcomes against 715 actual. The unlabelled mixture components have no assigned tactical meaning. Offline only.
+
+Next investigate whether role value varies by side, equipment disadvantage and time remaining. Test small interaction terms against matched resource-only models and prior edge forecasts. Validation and independent confirmation remain closed.
