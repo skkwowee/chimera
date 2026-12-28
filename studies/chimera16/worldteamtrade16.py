@@ -73,7 +73,7 @@ def joint(z, g, a, truth, series, fold, *, weight=1.0, seed=None, competing=Fals
     return pred
 
 
-def main(*, weights=False, extension=None):
+def main(*, weights=False, extension=None, with_state=False):
     d, x, k, age, stop = load()
     live = x[:, 5, :, 5] > 0
     valid = (live == (x[:, 1, :, 5] > 0)).all(1) & (live == (x[:, 3, :, 5] > 0)).all(1)
@@ -113,7 +113,8 @@ def main(*, weights=False, extension=None):
         swap=np.c_[state, actions(peer), sums[g] - actions(peer)],
     )
     if extension is not None:
-        return extension(frame, k[take], stop[take], g, a, truth, models)
+        extra = (now, age[take] + 32) if with_state else ()
+        return extension(frame, k[take], stop[take], g, a, truth, models, *extra)
     series = frame.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
     counts = np.bincount(ids)

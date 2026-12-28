@@ -5,7 +5,7 @@ import pandas as pd
 from worldteamtrade16 import OUT, joint, main
 
 
-def evaluate(frame, k, stop, g, a, truth, models):
+def targets(frame, k, stop, g, a, truth):
     with np.load(OUT / "popfire-local.npz") as z:
         log = z["events"]
     n = len(frame)
@@ -31,6 +31,12 @@ def evaluate(frame, k, stop, g, a, truth, models):
     valid = np.zeros((n, 10), bool)
     valid[g, a] = True
     assert valid[target < 20, target[target < 20] % 10].all()
+    return target
+
+
+def evaluate(frame, k, stop, g, a, truth, models):
+    target = targets(frame, k, stop, g, a, truth)
+    n = len(frame)
     second = np.where((target >= 10) & (target < 20), target - 10, 10)
     series = frame.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]

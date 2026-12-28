@@ -58,11 +58,13 @@ def load(delay=8):
     return d.iloc[r[q]].reset_index(drop=True), x[q, 0], x[q, -1], k[q], t[q] - start[q], shots[eligible[m]], x[q, 1:-1]
 
 
-def fit(x, y, fold, series, *, masks=None):
+def fit(x, y, fold, series, *, masks=None, coefficients=False):
     # Series-disjoint ridge logistic fits on CUDA.
     a = torch.as_tensor(x, device="cuda", dtype=torch.float64)
     b = torch.as_tensor(y, device="cuda", dtype=a.dtype)
     pred = np.full(len(y), np.nan)
+    if coefficients:
+        co = np.full(x.shape, np.nan)
     if masks is None:
         masks = [(~np.isin(series, series[fold == f]), fold == f) for f in np.unique(fold)]
     for train, test in masks:
@@ -82,7 +84,9 @@ def fit(x, y, fold, series, *, masks=None):
                 break
         assert step.abs().max().item() < 1e-6
         pred[test] = torch.sigmoid(a[test] @ beta).cpu().numpy()
-    return pred
+        if coefficients:
+            co[test] = beta.cpu().numpy()
+    return (pred, co) if coefficients else pred
 
 
 def evaluate(delay):

@@ -2487,3 +2487,16 @@ worldrepeat16.py keeps the +32 survivors and +33–64 horizon. Of 7,797 triggers
 At 25% in series folds, trade detections rose from 171 to 176 with 210 false alarms vs 212. Of 386 calls, 181.8 trades expected, 159 responders correctly named, 58 at least a quarter second early. Repeat detections rose from 98 to 102 with 130 false alarms vs 135. Of 232 calls, 101.4 repeats expected and 98 victims correctly named. Opposite outcomes accounted for 56 false trade and 43 false repeat calls. Thresholds are evaluated separately and can both fire. Rotating player histories moved trade Brier in opposite directions across refits. Identity effects remain uncertain.
 
 Next test whether integrating both competing transitions improves round-win Brier against matched direct and trade-only heads. Repeated development comparisons only. No causal, perception or live commentary claim. Validation and independent confirmation remain closed.
+
+## Do predicted trades and repeat kills help forecast round wins?
+
+worldrepeatwin16.py scores the responder side once per +32 trigger (2,483 wins across 7,797 observations). Fit conditional win probabilities using actual transition labels only on training series. At inference evaluate each possible branch using current state and integrate with held-out transition probabilities including the residual. Trade alone uses the earlier single-direction head. Both uses the competing 21-slot head. Conditional win shifts are shared by direction unless adding side, numbers or responder HP. The simple state includes side, elapsed time, survivors, HP, armor, equipment and flash totals. The detailed version adds maxima of the responder features. Both transition models use the detailed player observations.
+
+| Winner Brier | State | State + trade | State + both | Detailed | Detailed + trade | Detailed + both |
+|---|---:|---:|---:|---:|---:|---:|
+| Series | .136135 | .135968 | .135562 | .136928 | .136839 | .136507 |
+| Maps | .138289 | .138248 | .137801 | .139353 | .139354 | .139033 |
+
+Adding both to simple state gave −.000573 [−.000923,−.000235] in series and −.000488 [−.000827,−.000171] in map refits. Against trade alone the differences were −.000407 and −.000448. Both also beat the matched detailed direct model on both splits. Context interactions and responder HP failed to improve the detailed mixture. The simple mixture was added after seeing the detailed results. All original scores reproduced exactly. Intervals resample series conditional on the fits and do not adjust for repeated exploration.
+
+This is a modest development signal on eligible preplant triggers. No causal or perception claim. Next separate repeat-only value from competition and test whether a matched auxiliary-only winner model learns the same gain. Validation and independent confirmation remain closed.
