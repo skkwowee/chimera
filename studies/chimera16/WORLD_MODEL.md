@@ -1973,3 +1973,13 @@ At opening +64 use the latest scheduled inventory observation at or before cutof
 Integrated winner Brier .185506 vs .187841 relative baseline was inconclusive (series difference interval −.005274 to +.000640). Team refits worsened to .198743 vs .194246 and map refits to .200519 vs .195233, both intervals above zero. On carrier reads .180445 vs .180581 substituting another live T was also inconclusive. Predicted 975.57 leading-side wins vs 980 observed overall. Retain the relative baseline. No player advice or alerts.
 
 Next test whether fewer site features transfer better. Compare just the nearest and second-player route margins with a fixed distance scale and use eventual plant within 15 seconds as an auxiliary target only. Development only. Validation and independent confirmation remain closed.
+
+## Will the bomb go down in the next 15 seconds?
+
+worldplantwindow16.py scores 1,351 preplant 5v4s at opening +64. Verified clock offsets against plant flags across all 1,373 reads. Label a completed plant 1–960 ticks later, retaining short rounds without a plant as negatives. Plant times are targets only. Reuse the last known carrier and drop proxies and directed routes to approximate sites. Fit on preplant training rows only.
+
+Strict plant Brier fell from .102846 with resources, side and time to .070555 including routes and C4 (31.4% reduction, series change interval −.040902 to −.024655). Second-player access improved .081227 to .075860. Holding possession indicators fixed, adding bomb position improved .074373 to .070555. Substituting a live teammate for the carrier scored .075059, reversing defender site assignments .074063. All these contrasts held under team and map refits. They support predicting objective progress, not causal claims about rotations.
+
+The model expected 171.35 plants against 173. At 50% it called 99, with 72 correct against 70.48 expected, 27 false alarms and 60 correct at least five seconds early. At 25% it found 112 with 88 false alarms. Spectator replay only.
+
+Integrated winner Brier .186679 vs .187529 without site features was inconclusive. A three-seed neural winner head with auxiliary plant supervision scored .193880 vs .195131 direct and .196041 shuffled, still worse than linear resources .188972. Next test whether projected casualties change the first two arrivals and whether a competing plant versus equalizer model improves early commentary. Validation and independent confirmation remain closed.
