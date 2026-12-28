@@ -22,8 +22,10 @@ def deaths(z):
     return np.array(result).T
 
 
-def injury_data(with_counts=False):
-    z, d, bank, x, after, line, aim, _, _, _ = panel()
+def injury_data(with_counts=False, roster=None):
+    z, d, bank, x, after, line, aim, old, earlier, _ = panel()
+    if roster is not None:
+        roster.update(z=z, x=x, after=after, line=line, aim=aim, old=old, earlier=earlier)
     r, i, j = z["r"], z["i"], z["j"]
     q = np.arange(len(r))
     team = np.arange(10) // 5 == j[:, None] // 5

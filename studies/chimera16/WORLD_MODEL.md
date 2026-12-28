@@ -1765,3 +1765,13 @@ On 10,289 strict development injuries the ordered model expected 538 double deat
 The flip control also corrected double deaths (534 expected) and scored .587150. This suggests fitting separate branches matters. Explicit timing alone cannot explain the improvement. Ordered trade Brier .025797 beat flip .026029, but net casualty squared error was worse (.544979 versus .543638). With the same net-death winner model, flip scored .160603 versus .160738 ordered and .160926 direct. The strict interval versus direct includes zero. Better sequence estimates have yet to translate into a reliable winner gain.
 
 Next account for deaths elsewhere on the map, separating teammates who trade from parallel duels. Compare the full team's casualty balance with the two-player balance under shared direct controls. Validation and independent confirmation remain closed.
+
+## Casualties beyond the original fight
+
+worldinjuryparallel16.py forecasts each other live player's death within 64 ticks of a nonlethal injury. Use health at impact for eligibility and recorded death events as outcomes. The two original death times matched independently and no later death contradicted the live mask. Across 10,289 strict development reads, 878 contained a gun kill between two players outside the original pair. They may be fighting nearby. This does not identify a separate site.
+
+Inspired by [Marshall et al.](https://research.tilburguniversity.edu/en/publications/enabling-real-time-prediction-of-in-game-deaths-through-telemetry/), control for nearby enemy count, resources and distance to both participants. Adding directed screened lines and aim improved player Brier from .020993 to .018753 (series interval for change −.002598 to −.001834). The gain held in team and map refits. Older angles scored .019606 and rotating the exposure block among other live teammates scored .020751. One-way sight indicators added little beyond incoming and outgoing lines and aim (.018784). Strict net casualty squared error fell from .127421 to .121840.
+
+Across 61,054 candidate observations, 1,466 died. The full model expected 1,489. At 25% it made 1,007 calls, 402 correct versus 410 expected, 605 false and 121 correct half a second early. These are overlapping spectator observations. No player advice.
+
+Integrating independent deaths outside the pair gave winner .160783 versus .160621 using only focal transitions with identical signed roster summaries, and .161067 direct. Neither strict difference excludes zero. Both refits favored focal transitions over adding independent deaths. Next test competing directed kills across the remaining roster to avoid predicting both sides of one duel independently. Validation and independent confirmation remain closed.
