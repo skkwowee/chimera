@@ -32,6 +32,8 @@ def assign(
     winners,
     rich,
     distance,
+    *,
+    extension=None,
 ):
     tags = t["tags"][ix]
     actual = truth[:, 2:].sum((1, 2)) > 0
@@ -79,6 +81,10 @@ def assign(
 
     sight = join(resource, near[..., None], view, aim)
     full = join(sight, project(0))
+    if extension is not None:
+        return extension(
+            rows, calls, t, ix, k, q, team, enemy, full, d, r, use, split, train, fold, model, truth, win, rich
+        )
     h, j = np.where(obs.sum((1, 3)) > 0)
     labels = obs.sum(1)[h, j]
 

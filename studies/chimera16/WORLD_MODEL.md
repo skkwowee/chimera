@@ -1933,3 +1933,13 @@ In 350 strict events involving a teammate, given the opposing participant, the m
 A compact direct winner model with mean and maximum pair features scored .190447. Integrating roles reached .189091 (series change interval −.002516 to −.000306), but team and map intervals included zero. Retaining earlier direction with the same summaries scored .188906. The improved absolute level relative to the previous .197788 deserves a feature audit. The gain cannot be credited to assigning teammates.
 
 Next isolate which pooled pair features improve round prediction, including a matched compact baseline with team economy, armor, alive HP, side and clock, and compare against permuted pairings. Development only. Validation and independent confirmation remain closed.
+
+## Why did the compact winner model improve?
+
+worldpoolaudit16.py reproduces .190447 direct and .188906 integrated Brier on 1,373 strict development 5v4s. Compare twelve feature sets using the same folds, penalty and optional predicted next roles. Core uses side, clock, opener HP and equipment. Adding means and maxima of teammate versus opponent HP, armor and equipment differences improved direct Brier from .203573 to .189546 (series change interval −.018708 to −.009848). The gain held in team and map refits. Adding geometry alone to core scored .204778. Team totals alone with core reached .190040. Pair-specific coordination is unnecessary to explain most of the gain.
+
+Following the [set pooling](https://arxiv.org/abs/1703.06114) distinction, verified that compact means and maxima survive both joint teammate reordering and reassignment of resource channels alone. A separate exposure-weighted resource difference changed on 1,367 reads when reassigned. The true alignment did not beat the rotated control (.190742 vs .189877 direct). A permutation-invariant summary cannot diagnose which teammate carried the advantage.
+
+Team resource differences plus core scored .189223 direct, .187841 integrated. Adding ammo and flash to the pooled resource features scored .188898 direct and .187837 integrated. Integrating roles improved strict scores but the corresponding team and map intervals crossed zero. Role predictions include additional geometry and event features, so this does not isolate architecture. In the compact integrated 80–100% bucket 270 of 320 leading sides won against 280.7 expected. No new live alerts.
+
+Next compare the resource baseline against direct heads with matched projected threat and cue summaries, then integrate predicted roles with those same inputs. Separate improvement due to context from nonlinear role prediction. Validation and independent confirmation remain closed.
