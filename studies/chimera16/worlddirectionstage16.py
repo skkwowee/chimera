@@ -34,6 +34,8 @@ def evaluate(
     raw,
     delta,
     winners,
+    *,
+    extension=None,
 ):
     n = len(q)
 
@@ -118,6 +120,32 @@ def evaluate(
         wrong=add(base, np.roll(view, 1, axis=2), np.roll(future, 1, axis=2)),
     ).items():
         pbank[name] = assemble(m, f, role, direction(features))
+    if extension is not None:
+        return extension(
+            rows,
+            calls,
+            t,
+            ix,
+            k,
+            ally,
+            foe,
+            d,
+            r,
+            q,
+            use,
+            split,
+            train,
+            fold,
+            model,
+            truth,
+            lag,
+            win,
+            raw,
+            delta,
+            winners,
+            pbank["rich"],
+            distance,
+        )
     scores = {}
     for name, p in pbank.items():
         amount, opponent, group, chance = parts(p)

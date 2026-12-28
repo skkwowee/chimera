@@ -1923,3 +1923,13 @@ Freeze the predicted mass for every opponent and opener/ally combination. Train 
 The new direction model improved equalizer Brier from .161538 to .154904 and joint Brier from .585617 to .579766. Both gains held in team and map refits. At 25% it named 64 of 187 traders correctly with 74 false calls, 57.66 correct expected and 26 correct half a second early. Offline only. Winner Brier .197788 beat the previous integrated .199590 on strict but did not beat simple movement .197429. Team and map winner intervals crossed zero. No causal claims.
 
 Next replace nearest teammate with a probability distribution over all four eligible teammates. Test actual pair resources and return angles against swapped assignments and a direct winner baseline using the same summaries. Validation and independent confirmation remain closed.
+
+## Which teammate participates in the next kill?
+
+worldallychoice16.py keeps opponent and opener involvement probabilities fixed. For the four teammates, fit conditional choice on training events using both directions. At inference score every pairing. Fixed retains the earlier direction forecast. Full estimates direction per pair and integrates over assignment. No future identities enter prediction.
+
+In 350 strict events involving a teammate, given the opposing participant, the model ranked the right teammate first 251 times vs 230 for nearest distance. Assignment Brier .377719 beat probabilistic distance .465545 and current sight .416997, including team and map refits. Substituting peer velocities gave .382899 and 253 correct. The strict interval crossed zero, so the projection benefit cannot be attributed confidently to individual velocity. Across all 1,373 reads, allocating fixed role mass improved directed Brier from .600353 nearest to .586588. At 25%, full named both participants and direction correctly 31 times against 35.79 expected, with 65 false calls and 13 correct half a second early. Offline only.
+
+A compact direct winner model with mean and maximum pair features scored .190447. Integrating roles reached .189091 (series change interval −.002516 to −.000306), but team and map intervals included zero. Retaining earlier direction with the same summaries scored .188906. The improved absolute level relative to the previous .197788 deserves a feature audit. The gain cannot be credited to assigning teammates.
+
+Next isolate which pooled pair features improve round prediction, including a matched compact baseline with team economy, armor, alive HP, side and clock, and compare against permuted pairings. Development only. Validation and independent confirmation remain closed.
