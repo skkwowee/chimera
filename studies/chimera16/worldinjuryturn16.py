@@ -8,7 +8,7 @@ from worldinjuryorder16 import deaths
 from worldinjuryresponder16 import OUT, compare, events, fit, folds, load_forecasts, panel, responses, rotate
 
 
-def main():
+def main(extension=None, prefix="worldinjuryturn16"):
     z, d, bank, _, after, line, aim, *_ = panel()
     r, i, j = z["r"], z["i"], z["j"]
     q = np.arange(len(r))
@@ -116,6 +116,10 @@ def main():
         path=np.c_[current, turns, settle],
     )
     tests = [("turn", "base"), ("turn", "peer"), ("current", "base"), ("path", "current")]
+    tasks = [("hit", truth, wait * 64, hit.sum(1) <= 1), ("rescue", rescue[u, s], at, rescue.sum(1) <= 1)]
+    if extension is not None:
+        variants, tests, extra = extension(d, z, u, s, after, mid, now, rays, current, end, clear, arc, focus)
+        tasks.extend(extra)
     win = d.win.to_numpy()[r]
     direct = np.c_[
         state, sign, np.column_stack([total(sign[u] * col) for col in variants["path"][:, state.shape[1] :].T])
@@ -136,7 +140,7 @@ def main():
             return np.vstack([fit(x, y, g, weights[k : k + 4], True, pen=30) for k in range(0, len(weights), 4)])
 
         baseline = expit((direct * model(direct, 0.998 * win + 0.001, q, w)[fold]).sum(1))
-        for label, y, lag in [("hit", truth, wait * 64), ("rescue", rescue[u, s], at)]:
+        for label, y, lag, unique in tasks:
             obs = total(y)
             co = model(np.c_[direct, sign * obs], 0.998 * win + 0.001, q, w)[fold]
             raw = (direct * co[:, :-1]).sum(1)
@@ -150,7 +154,7 @@ def main():
                 pred = expit(raw) * (1 - event) + expit(raw + sign * co[:, -1]) * event
                 winners[name] = ((pred - win) ** 2)[:, None]
                 for cutoff in [0.05, 0.2]:
-                    take = use[u] & (p >= cutoff) & ((hit.sum(1)[u] <= 1) if label == "hit" else (obs[u] <= 1))
+                    take = use[u] & (p >= cutoff) & unique[u]
                     ok = take & (y == 1)
                     audit.append(
                         dict(
@@ -172,7 +176,7 @@ def main():
             compare(rows, d, r, use, 16, label, split, winners, tests + [("path", "direct")], ["winner"])
             print(audit[-1], flush=True)
     for suffix, data in [("scores", rows), ("calls", audit)]:
-        pd.DataFrame(data).to_csv(OUT / f"worldinjuryturn16_{suffix}.csv", index=False, float_format="%.10f")
+        pd.DataFrame(data).to_csv(OUT / f"{prefix}_{suffix}.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
