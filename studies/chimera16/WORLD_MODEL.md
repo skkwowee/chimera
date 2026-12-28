@@ -1893,3 +1893,13 @@ Measure opener displacement away from the nearest surviving enemy's opening posi
 Adding approach to current geometry, cues, opening exposure and movement worsened strict equalizer Brier from .161238 to .162202 (series difference interval +.000234 to +.001716). No clear improvement vs rotating displacement among the four live teammates or vs current state in team or map refits. Winner Brier .198344 vs .196052 current state. At 40% the state baseline identified 105/336 equalizers, 80 false alarms, 100.81 hits forecast and 53 correct at least half a second early. Spectator evaluation only.
 
 Next distinguish backup that covers the same opponent from movement toward a location. Test changes in shared threat sightlines and aim with a matched wrong-opponent control. Development only. Validation and independent confirmation remain closed.
+
+## Shared threats and projected sightlines in the 5v4
+
+worldshared16.py forecasts 16 combinations of the four opposing players and four roles (opener kills, opener traded, ally kills, ally dies), plus no qualifying next death. Score at +64 through +320 as in worldregroup16. Current coverage pairs an enemy sightline to the opener with an ally's line to that enemy. Only 11/1,373 reads meet this condition after estimated smoke and flash. Opening plus current opponent links beat rotating allied links on strict joint Brier (.623307 vs .631076) but tied averaging support over opponents (.623549). No reliable evidence for a specific backup tactic.
+
+Follow-up using exactfield's cached projections from movement through +64. Move both endpoints horizontally with collision checks and test static lines at .25, .5 and 1 second. In 111 reads both links could open, possibly at different horizons. Projections omit future smoke and flash and do not establish perception or traversability. Inputs contain no observed future motion.
+
+Strict joint Brier .585617 improved 6.0% over current .623067 (series difference interval −.046706 to −.028149), also beating teammate velocity substitution .604422 and reverse .617036. All three comparisons held on team and map refits. Named trader Brier .207542 vs .216746 current. At 25% the projection correctly named 61 of 187 traders with 79 false alarms, 58.11 hits expected and 25 correct at least half a second early. Offline only.
+
+Integrated winner Brier .199590 vs .199747 current remained inconclusive. Next isolate opener, teammate and enemy displacement, and separate individual opening lines from simultaneous coverage. Development only. Validation and independent confirmation remain closed.

@@ -7,7 +7,7 @@ from scipy.special import expit
 from worldinjuryturn16 import OUT, compare, fit, folds, load_forecasts
 
 
-def main():
+def main(extension=None):
     with np.load(OUT / "exactfield-local.npz") as f:
         t = dict(f)
     d = development()[0]
@@ -104,6 +104,8 @@ def main():
     extend = event & ~equal
     assert not ((lag >= 0) & ~event).any()
     win = (d.win.to_numpy()[r] == (k < 5)).astype(float)
+    if extension is not None:
+        return extension(t, d, ix, first, r, k, q, ally, foe, movement, tags, win)
     labels = dict(equal=equal, trade=trade, extend=extend, winner=win)
     rows = []
     calls = []
