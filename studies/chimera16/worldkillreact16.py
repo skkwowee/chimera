@@ -8,7 +8,9 @@ from crocoitefeedraw16 import OFF, ROOT
 from worldkillrays16 import elapsed, main, rays, trigger
 
 
-def select(d, r, log, tick, start, shooter, lost, keep, wait, target, b, *, delay=16, extension=None):
+def select(
+    d, r, log, tick, start, shooter, lost, keep, wait, target, b, *, delay=16, extension=None, with_middle=False
+):
     trade = (target.astype(bool) & (b == shooter[:, None])).any(1)
     event = target.any(1)
 
@@ -52,6 +54,9 @@ def select(d, r, log, tick, start, shooter, lost, keep, wait, target, b, *, dela
     drop("round ended or planted", inactive)
     drop("invalid survivors", ~valid)
     poses = np.stack([pairs[n] for n in np.flatnonzero(keep)], axis=1)
+    if with_middle:
+        assert delay == 16 and extension is not None
+        extension = partial(extension, d, poses[1])
     return (
         keep,
         delay,
