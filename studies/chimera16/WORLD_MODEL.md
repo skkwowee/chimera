@@ -2560,3 +2560,16 @@ worldfirstfit16.py picks the minimum qualifying kill tick within each series, de
 Observed responder win fraction was .293026 across 1,778 first forecasts. Equal-round training worsened first-forecast Brier vs uniform triggers by .002121 [.000427,.003776] on series and .002637 [.000527,.004698] on maps. Its retrospective weighting uses eventual fight counts. First-only training improved mean calibration but did not reliably beat all-trigger training. Under all-trigger training, adding competing forecasts to the matched direct head gave −.000560 [−.001339,+.000289] on first forecasts. No clear incremental gain in that subset. The lower round-average Brier from the preceding study includes easier later states.
 
 Next test whether partial pooling of a first-forecast indicator and side-specific resource adjustments reduces the early calibration gap without relying on final trigger counts. Development spectator analysis only. Validation and independent confirmation remain closed.
+
+## Calibration at the first eligible forecast
+
+worldfirstcal16.py uses all-trigger training, raw and log counts, and the competing trade and repeat mixture. A first-eligible indicator depends on whether a prior qualifying trigger occurred in the round. No final trigger count enters the fit. The side model adds that flag and its signed interaction with the responding side. Calibration intercepts hold slope at one. Slopes fit a free intercept on held-out predictions for diagnosis only.
+
+| Responders at first forecast | Observations | Win rate | Series baseline → side | Maps baseline → side |
+|---|---:|---:|---:|---:|
+| T | 1,072 | .2761 | .2773 → .2778 | .2831 → .2854 |
+| CT | 706 | .3187 | .2949 → .3187 | .2885 → .3130 |
+
+The adjustment reduced CT mean error on both splits while T mean error increased slightly. First-forecast Brier moved from .183446 to .183289 across series (change −.000157, interval −.000880 to +.000610) and .186639 to .186348 across maps (−.000291, interval −.001078 to +.000543). Map calibration slope stayed near .89, suggesting predictions remain too extreme. All-trigger changes were tiny.
+
+Compare per-survivor HP, armor and equipment contrasts, side interactions and the fraction below 2,000 current equipment value. Scaling first-forecast resource interactions by .25 increases shrinkage. Unshrunk interactions lowered map first-forecast slope to .823. No reliable Brier gain across variants. Keep the baseline for predictive comparisons. Next test whether CT underprediction concentrates in specific sites or map areas using only current positions, time and bomb information available at the forecast. Development spectator only. Validation and independent confirmation remain closed.
