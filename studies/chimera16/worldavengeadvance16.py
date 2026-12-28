@@ -133,8 +133,8 @@ def study(
         now[np.arange(len(g)), actor, 5] / 100,
     ]
 
-    def value(mat):
-        return fit(mat[idx], y[idx] * 0.998 + 0.001, np.arange(len(idx)), w[:, idx], True, pen=30)[fold]
+    def value(mat, pen=30):
+        return fit(mat[idx], y[idx] * 0.998 + 0.001, np.arange(len(idx)), w[:, idx], True, pen=pen)[fold]
 
     co = value(np.c_[ctx, side * event, side * down])
     raw = (ctx * co[:, :-2]).sum(1)
