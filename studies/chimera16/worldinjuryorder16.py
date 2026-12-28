@@ -22,7 +22,7 @@ def deaths(z):
     return np.array(result).T
 
 
-def main():
+def injury_data():
     z, d, bank, x, after, line, aim, _, _, _ = panel()
     r, i, j = z["r"], z["i"], z["j"]
     q = np.arange(len(r))
@@ -33,8 +33,6 @@ def main():
     vt, at, helper, killer = deaths(z)
     reply = wait > 0
     assert not (keep & reply & (wait > at)).any()
-    victim = vt <= 64
-    attacker = at <= 64
     sign = np.where(j < 5, 1, -1)
     dist = np.linalg.norm(x[:, :, :3] - x[q, j, None, :3], axis=2)
     near = np.exp(-dist / 450) * mates
@@ -43,6 +41,13 @@ def main():
     full = np.c_[base, support, sign[:, None] * support]
     signed = np.c_[full, sign[:, None] * bank["basic"][:, [2, 3, 4, 10, 11, 12, 13, 16, 17, 18, 19]]]
     win = d.win.to_numpy()[r]
+    return d, r, keep, wait, vt, at, helper, killer, sign, base, full, signed, win
+
+
+def main():
+    d, r, keep, wait, vt, at, helper, killer, sign, base, full, signed, win = injury_data()
+    q = np.arange(len(r))
+    reply, victim, attacker = wait > 0, vt <= 64, at <= 64
     # Order of factorization is statistical. Actual timing is tabulated separately.
     state = np.indices((2, 2, 2)).reshape(3, -1).T
     rr, vv, aa = state.T
