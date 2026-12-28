@@ -2472,3 +2472,18 @@ Run worldteamtrade16.py --weights. Keep support features, regularization, folds 
 Direct reuses joint conditional identity. Joint minus team-only Brier was −.000074 [−.000228,+.000081] by series and +.000115 [−.000055,+.000299] in map refits. Most of the previous series improvement survives without actor labels. Wrong labels rotate the training responder to a living teammate on all 288 multi-responder trades, preserving team outcomes. This hurts both tasks. It does not establish that true labels help over omitting identity loss.
 
 At 25% team-only caught 171/302 with 216 false alarms, named 154 correctly and named 54 a quarter second early. Joint caught 171 with 212 false alarms. No consistent reason to increase identity weight. Next test whether an explicit competing outcome for a second kill by the original attacker improves trade occurrence and calibration. Development spectator analysis only. No inference about awareness or causal impact. Validation and independent confirmation remain closed.
+
+## Competing trade and repeat-kill forecasts
+
+worldrepeat16.py keeps the +32 survivors and +33–64 horizon. Of 7,797 triggers, the unique next preplant firearm death was the original killer traded in 302 or that killer eliminating another responder in 207. Other first deaths, ties, plants and uneventful windows share the residual outcome. Two directions per living responder compete against one residual logit. Separate fits use identical features and penalties for each direction, and the trade baseline reproduced exactly. Independent marginal probabilities summed above one on 43 series predictions and 42 map predictions.
+
+| Development Brier | Separate | Competing | Paired change, 95% series resampling |
+|---|---:|---:|---:|
+| Trade, series | .025178 | .024901 | −.000525 to −.000006 |
+| Trade, maps | .025355 | .025040 | −.000570 to −.000059 |
+| Repeat, series | .019229 | .019014 | −.000501 to +.000060 |
+| Repeat, maps | .019546 | .019300 | −.000523 to +.000022 |
+
+At 25% in series folds, trade detections rose from 171 to 176 with 210 false alarms vs 212. Of 386 calls, 181.8 trades expected, 159 responders correctly named, 58 at least a quarter second early. Repeat detections rose from 98 to 102 with 130 false alarms vs 135. Of 232 calls, 101.4 repeats expected and 98 victims correctly named. Opposite outcomes accounted for 56 false trade and 43 false repeat calls. Thresholds are evaluated separately and can both fire. Rotating player histories moved trade Brier in opposite directions across refits. Identity effects remain uncertain.
+
+Next test whether integrating both competing transitions improves round-win Brier against matched direct and trade-only heads. Repeated development comparisons only. No causal, perception or live commentary claim. Validation and independent confirmation remain closed.

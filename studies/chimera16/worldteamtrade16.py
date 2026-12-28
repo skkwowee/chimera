@@ -11,28 +11,35 @@ from worldopenrisk16 import OUT, design, fit, load
 from worldopenvalue16 import aggregate, trades
 
 
-def joint(z, g, a, truth, series, fold, *, weight=1.0, seed=None):
-    # Eleven slots. Ineligible players masked, final no-trade logit fixed at zero.
+def joint(z, g, a, truth, series, fold, *, weight=1.0, seed=None, competing=False):
+    # One or two directions with ten player slots each and a zero residual logit.
+    slots = 20 if competing else 10
+    assert not competing or (weight == 1 and seed is None)
     n = len(series)
     x = torch.as_tensor(z, device="cuda", dtype=torch.float64)
     row = torch.as_tensor(g, device="cuda")
     slot = torch.as_tensor(a, device="cuda")
     target = torch.as_tensor(truth, device="cuda")
-    pred = np.zeros((n, 11))
+    pred = np.zeros((n, slots + 1))
     for f in np.unique(fold):
         test = fold == f
         train = ~np.isin(series, series[test])
         assert not (train & test).any()
-        w = torch.zeros(x.shape[1], device="cuda", dtype=x.dtype, requires_grad=True)
+        w = torch.zeros((x.shape[1], 2) if competing else x.shape[1], device="cuda", dtype=x.dtype, requires_grad=True)
         if seed is not None:
             with torch.no_grad():
                 w.copy_(torch.as_tensor(np.random.default_rng(seed).normal(0, 0.3, len(w)), device=w.device))
         opt = torch.optim.LBFGS([w], max_iter=300, line_search_fn="strong_wolfe", tolerance_change=1e-10)
 
         def logits(w=w):
-            out = x.new_full((n, 11), -torch.inf)
-            out[:, 10] = 0
-            out[row, slot] = x @ w
+            out = x.new_full((n, slots + 1), -torch.inf)
+            out[:, slots] = 0
+            scores = x @ w
+            if competing:
+                out[row, slot] = scores[:, 0]
+                out[row, slot + 10] = scores[:, 1]
+            else:
+                out[row, slot] = scores
             return out
 
         def closure(opt=opt, logits=logits, w=w, train=train):
@@ -50,7 +57,7 @@ def joint(z, g, a, truth, series, fold, *, weight=1.0, seed=None):
                     loss = loss + weight * torch.nn.functional.cross_entropy(
                         raw[pos, :10], labels[pos], reduction="sum"
                     )
-            loss = loss + w[1:].square().sum() + 0.005 * w[0].square()
+            loss = loss + w[1:].square().sum() + 0.005 * w[0].square().sum()
             loss.backward()
             return loss
 
@@ -60,13 +67,13 @@ def joint(z, g, a, truth, series, fold, *, weight=1.0, seed=None):
         with torch.no_grad():
             held = logits()[test]
             probs = held.softmax(1)
-            torch.testing.assert_close(held[:, :10].logsumexp(1).sigmoid(), probs[:, :10].sum(1))
+            torch.testing.assert_close(held[:, :slots].logsumexp(1).sigmoid(), probs[:, :slots].sum(1))
             pred[test] = probs.cpu().numpy()
     np.testing.assert_allclose(pred.sum(1), 1)
     return pred
 
 
-def main(*, weights=False):
+def main(*, weights=False, extension=None):
     d, x, k, age, stop = load()
     live = x[:, 5, :, 5] > 0
     valid = (live == (x[:, 1, :, 5] > 0)).all(1) & (live == (x[:, 3, :, 5] > 0)).all(1)
@@ -105,6 +112,8 @@ def main(*, weights=False):
         support=np.c_[state, own, sums[g] - own],
         swap=np.c_[state, actions(peer), sums[g] - actions(peer)],
     )
+    if extension is not None:
+        return extension(frame, k[take], stop[take], g, a, truth, models)
     series = frame.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
     counts = np.bincount(ids)
