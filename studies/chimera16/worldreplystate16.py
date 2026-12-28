@@ -9,7 +9,29 @@ from worldturntrade16 import aux, compare, run, turns
 
 
 def response(
-    rows, calls, d, r, q, use, split, train, fold, model, win, t, ix, k, f, current, pool, base, bomb, side, paths
+    rows,
+    calls,
+    d,
+    r,
+    q,
+    use,
+    split,
+    train,
+    fold,
+    model,
+    win,
+    t,
+    ix,
+    k,
+    f,
+    current,
+    pool,
+    base,
+    bomb,
+    side,
+    paths,
+    *,
+    extension=None,
 ):
     n = len(ix)
     with np.load(OUT / "popfire-local.npz") as z:
@@ -48,6 +70,8 @@ def response(
     repeat = prior[:, :, 2] > 0
     masks = np.stack([quiet, ~(quiet | repeat), repeat], 2)
     assert (masks.sum(2) == 1).all()
+    if extension is not None:
+        return extension(rows, calls, d, r, q, use, split, train, fold, model, win, t, ix, k, f, y, first, masks)
 
     def groups(p):
         return (masks * p[:, :, None]).sum(1)
