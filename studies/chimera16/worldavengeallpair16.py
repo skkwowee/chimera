@@ -34,6 +34,7 @@ def study(
     args,
     cache,
     calls,
+    extension=None,
 ):
     w, fold = args[4:6]
     truth, lead, rev = labels(args[19], u, s, v)
@@ -149,6 +150,31 @@ def study(
         keep = rotate(2 * key + trade.astype(int))
         np.testing.assert_array_equal(role, role[keep])
         direct[tag] = loss(expit((x * value(x, pen=reg)).sum(1)))
+        if tag == "current" and extension is not None:
+            extension(
+                rows,
+                split,
+                meta,
+                g,
+                use,
+                u,
+                s,
+                v,
+                now,
+                target,
+                lead,
+                mat,
+                total,
+                args,
+                cache,
+                idx,
+                h,
+                rev,
+                potential[:, 1],
+                p,
+                roles,
+                direct[tag],
+            )
         models = {
             "direct": direct[tag],
             "trade": price((sign * trade)[:, None])(p),
@@ -185,8 +211,14 @@ def study(
     print(calls[-1], flush=True)
 
 
-def wrapper(*args, cache, rows, calls):
-    experiment(*args, cache=cache, rows=rows, audit=[], extension=partial(study, args=args, cache=cache, calls=calls))
+def wrapper(*args, cache, rows, calls, extension=None):
+    experiment(
+        *args,
+        cache=cache,
+        rows=rows,
+        audit=[],
+        extension=partial(study, args=args, cache=cache, calls=calls, extension=extension),
+    )
 
 
 if __name__ == "__main__":
