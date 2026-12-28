@@ -11,7 +11,7 @@ from worldavengebasis16 import state_design
 from worldbroad16 import core, development
 
 
-def labels(tick, u, s, v):
+def labels(tick, u, s, v, *, first=None):
     d = development()[0]
     ids = (
         d.assign(idx=np.arange(len(d)))
@@ -33,6 +33,8 @@ def labels(tick, u, s, v):
         if not legal.any():
             continue
         j = np.flatnonzero(legal & (dt == dt[legal].min()))
+        if first is not None:
+            first[i] = dt[j[0]]
         if len(j) == 1:
             e = lookup[i, a[j[0]], b[j[0]]]
             assert e >= 0 and dt[j[0]] > 16
