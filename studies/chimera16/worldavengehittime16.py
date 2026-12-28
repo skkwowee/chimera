@@ -112,6 +112,7 @@ def test(
     *,
     current,
     tick,
+    check=audit,
 ):
     exposure(
         rows,
@@ -133,7 +134,7 @@ def test(
         value,
         loss,
         winners,
-        extension=partial(audit, tick=tick, current=current, u=u, s=s, v=v, sign=sign, total=total),
+        extension=partial(check, tick=tick, current=current, u=u, s=s, v=v, sign=sign, total=total),
     )
 
 
@@ -160,6 +161,7 @@ def wrapper(
     tick,
     *args,
     cache,
+    check=audit,
     rows,
 ):
     experiment(
@@ -187,7 +189,7 @@ def wrapper(
         cache=cache,
         rows=rows,
         audit=[],
-        extension=partial(test, current=current, tick=tick),
+        extension=partial(test, current=current, tick=tick, check=check),
     )
 
 
