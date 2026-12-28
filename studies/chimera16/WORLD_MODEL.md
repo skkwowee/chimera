@@ -1805,3 +1805,13 @@ In 10,289 strict snapshots, 1,396 had outside damage (15 ties) against 1,295 exp
 First-hit side improved winner Brier over focal deaths alone (.160413 vs .160621, series difference interval −.000386 to −.000017). Adding conversion reached .160388 vs direct .161068, but failed to beat first kill .160365 (−.000047 to +.000089). Team and map refits also crossed zero against first kill. Rotating shooters scored .160395. No evidence that identifying the shooter improves round forecasts here.
 
 Next isolate recent pressure at equal current HP using prior 32-tick damage to living players. Test whether a teammate turning toward the attacker by tick 16 predicts rescue among still unresolved fights, controlling for initial aim and exposure. Validation and independent confirmation remain closed.
+
+## Which teammate responds after 250 ms?
+
+worldinjuryturn16.py moves the forecast to tick +16. Both participants and at least one teammate are alive and no teammate has damaged the shooter since impact. Through +64 predict the first teammate to inflict gun damage on that shooter, or separately the teammate who kills the shooter with a gun while the injured player survives through +64. Either race can have no event. These 6,634 strict development reads are a different population from impact-time tests.
+
+Control for initial aim and exposure, current estimated clear line, smoke, flash, movement, magnitude of rotation, recent gunfire, sound events and damage. Measure turn toward the attacker's impact bearing with that bearing held fixed. Rotate those features among live teammates within the same snapshot. First responder Brier improved from .124130 rotated to .120166 real (series difference interval −.005671 to −.002171). Team and map refits agreed. Rescue did not improve reliably (.042041 vs .042099). Current aim at the moving target helped rescue versus base (.041430 vs .042027, interval −.001095 to −.000152).
+
+Adding the intermediate aim and change in angular speed to current aim gave no clear extra benefit on either task. Integrating predicted rescue gave winner Brier .162695 vs matched direct .162689. At 20% the path model identified 263 of 584 first responders with 339 false calls (264.52 expected hits), only 30 at least half a second ahead. Rescue identified 30 of 149 with 104 false calls (39.58 expected hits), seven that early. Demo motion cannot establish awareness, intent or causality. Keep these forecasts offline.
+
+Next separate cover changes from rotation. Compare newly exposed and already exposed teammates while matching current aim, prior pressure and the attacker's return angle. Validation and independent confirmation remain closed.
