@@ -7,7 +7,26 @@ from worldcasualtypair16 import OUT, aux, compare, fit, folds, load_forecasts, m
 
 
 def trigger(
-    t, ix, log, d, r, q, k, v, role, win, victim, pooled, context, a, b, bank, *, pose=None, output="worldkilltrigger16"
+    t,
+    ix,
+    log,
+    d,
+    r,
+    q,
+    k,
+    v,
+    role,
+    win,
+    victim,
+    pooled,
+    context,
+    a,
+    b,
+    bank,
+    *,
+    pose=None,
+    output="worldkilltrigger16",
+    landmark=None,
 ):
     n = len(q)
     a, b = a.reshape(n, 40), b.reshape(n, 40)
@@ -50,6 +69,12 @@ def trigger(
                 target[j] = (a[j] == s[z]) & (b[j] == h[z])
                 wait[j] = age[z] - age[p]
     keep = start > 0
+    delay = 0
+    if landmark is not None:
+        keep, delay, pose = landmark(d, r, log, t["tick"][ix] + start, start, shooter, lost, keep, wait, target, b)
+        assert (start[keep] + delay < 160).all()
+        assert (wait[keep][target[keep].any(1)] > delay).all()
+        wait = np.maximum(wait - delay, 0)
     r, k, win, start, shooter, lost, a, b, target, counts, hurt, audio, wait, context = [
         x[keep] for x in (r, k, win, start, shooter, lost, a, b, target, counts, hurt, audio, wait, context)
     ]
@@ -61,7 +86,7 @@ def trigger(
     label = target[u, e]
     z = bank["all"].reshape(n, 40, -1)[keep][u, e]
     side = shooter // 5 == k // 5
-    clock = (160 - start) / 128
+    clock = (160 - start - delay) / 128
     prefix = np.c_[np.ones(len(r)), side, clock, np.log(clock), shooter == k, lost == k]
     repeat = i == shooter[u]
     trade = j == shooter[u]
