@@ -1795,3 +1795,13 @@ Strict joint Brier .009840 beat rotating first shooters at fixed victim .010024 
 Round winner Brier .160364 beat direct .161068 but essentially tied first side .160365 (difference interval −.000080 to +.000091). Team and map refits also overlapped zero against first side. Rotating shooters even scored .160343. No credible incremental winner gain from resources and roles.
 
 Next test more frequent outside damage exchanges with matched first-side and victim controls. Validation and independent confirmation remain closed.
+
+## Who hits first and who finishes
+
+Development only. worldinjuryhit16.py uses the same competing edges and winner context as the outside kill study. Score the earliest positive gun HP damage between live opposing players outside the focal pair over ticks 1–64. Include lethal hits, split tied first ticks across distinct edges and omit ties from alerts. Estimate same-shooter same-target gun death by tick 64 conditional on that edge hitting first, including immediate kills. Integrate predictions over all edges and focal net deaths. Training uses observed transitions, held-out inference uses forecasts.
+
+In 10,289 strict snapshots, 1,396 had outside damage (15 ties) against 1,295 expected. Directed pair Brier .182204 beat stale geometry .199158, symmetric .185020 and rotating live shooters while preserving victim mass .214788. At 50%, 191 of 297 spectator calls were right (190.92 expected), with 106 false alarms and just 22 correct at least half a second ahead. This is a replay locator. Estimated angles do not establish perception or intent.
+
+First-hit side improved winner Brier over focal deaths alone (.160413 vs .160621, series difference interval −.000386 to −.000017). Adding conversion reached .160388 vs direct .161068, but failed to beat first kill .160365 (−.000047 to +.000089). Team and map refits also crossed zero against first kill. Rotating shooters scored .160395. No evidence that identifying the shooter improves round forecasts here.
+
+Next isolate recent pressure at equal current HP using prior 32-tick damage to living players. Test whether a teammate turning toward the attacker by tick 16 predicts rescue among still unresolved fights, controlling for initial aim and exposure. Validation and independent confirmation remain closed.
