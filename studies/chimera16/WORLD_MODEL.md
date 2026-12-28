@@ -1963,3 +1963,13 @@ Of 1,351 preplant 5v4s, T openers' teams won 38/72 after a trade and CT openers'
 Adding side, time and gear interactions for trade value moved strict winner Brier from .188379 to .187927 but worsened team and map estimates. An exploratory follow-up without extra equipment interactions let the trade coefficient vary with clock and side times clock. Strict .187043 vs .187537 fixed (series difference interval −.001183 to +.000107). Team and map point estimates also improved vs phase alone, but intervals crossed zero and both remained worse than the simpler relative resource plus role model. Keep the prior baseline.
 
 Next test objective progress using current bomb location or carrier distance to sites, distinguishing late rotations from time alone. Development only. Validation and independent confirmation remain closed.
+
+## Site access and the bomb after an opening kill
+
+worldopenerbomb16.py extends [nearest-player site distance](https://arxiv.org/pdf/2011.01324#page=3) to second arrivals and carrier location. Use directed navigation distance to two approximate radar footprints, falling back to straight-line distance when disconnected or far from the mesh. Compare the closest and second closest players on each team, possession status, and bomb proximity, defender margin and support at the nearer site. These are route estimates, not actual arrival times.
+
+At opening +64 use the latest scheduled inventory observation at or before cutoff and no earlier than the latest recorded pickup. Require one living T carrier. For an unresolved drop, use the dropping player's position, which may differ from where C4 lands. No eventual plant coordinates or future pickup labels enter. Among 1,373 strict reads, 1,039 had estimated carriers, 232 drop proxies, 80 unknowns and 22 already planted. Keep unknowns and mask bomb location after planting.
+
+Integrated winner Brier .185506 vs .187841 relative baseline was inconclusive (series difference interval −.005274 to +.000640). Team refits worsened to .198743 vs .194246 and map refits to .200519 vs .195233, both intervals above zero. On carrier reads .180445 vs .180581 substituting another live T was also inconclusive. Predicted 975.57 leading-side wins vs 980 observed overall. Retain the relative baseline. No player advice or alerts.
+
+Next test whether fewer site features transfer better. Compare just the nearest and second-player route margins with a fixed distance scale and use eventual plant within 15 seconds as an auxiliary target only. Development only. Validation and independent confirmation remain closed.
