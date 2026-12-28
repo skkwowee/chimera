@@ -16,7 +16,7 @@ def tempo(shots):
     return np.stack([shots.sum(2) / 8, recent, pair, recent * pair], 2)
 
 
-def extension(frame, now, g, a, b, hard, emit, clear, aligned):
+def events(frame, emit):
     with np.load(OUT / "popfire-local.npz") as z:
         log = z["events"]
     shots = np.zeros((len(frame), 10, 32), bool)
@@ -31,6 +31,11 @@ def extension(frame, now, g, a, b, hard, emit, clear, aligned):
         hit = valid & (kind == 0) & (dst >= 0) & (dst < 10) & (damage > 0) & (src // 5 != dst // 5)
         np.add.at(hp[n], (src[hit], dst[hit]), damage[hit] / 100)
     np.testing.assert_array_equal(shots.reshape(len(frame), 10, 2, 16).any(3), emit)
+    return shots, hp
+
+
+def extension(frame, now, g, a, b, hard, emit, clear, aligned):
+    shots, hp = events(frame, emit)
     live = now[:, :, 5] > 0
     peer = np.where(live, rotate(live), np.arange(10))
     other = peer[g, a]
