@@ -32,7 +32,10 @@ def select(
     inactive = np.zeros_like(keep)
     valid = np.zeros_like(keep)
     pairs = {}
-    offsets = [np.flatnonzero(x == OFF).item() for x in sorted({0, 8, delay})]
+    offsets = [
+        np.flatnonzero(x == OFF).item()
+        for x in sorted({0, 8, delay} | ({16, 24} if with_middle and delay == 32 else set()))
+    ]
     for (series, demo), ids in d.iloc[r].groupby(["series", "demo"]).indices.items():
         if not keep[ids].any():
             continue
@@ -55,8 +58,8 @@ def select(
     drop("invalid survivors", ~valid)
     poses = np.stack([pairs[n] for n in np.flatnonzero(keep)], axis=1)
     if with_middle:
-        assert delay == 16 and extension is not None
-        extension = partial(extension, d, poses[1])
+        assert delay in (16, 32) and extension is not None
+        extension = partial(extension, d, poses[1], **({"extra": poses[2:4]} if delay == 32 else {}))
     return (
         keep,
         delay,

@@ -7,7 +7,9 @@ from history16 import OUT
 from worldkillreact16 import main, select, trigger
 
 
-def cues(log, old, new, delay, r, q, tick, shooter, peer, u, i, j, features, context, *, extension=None):
+def cues(log, old, new, delay, r, q, tick, shooter, peer, u, i, j, features, context, *, extension=None, cutoff=None):
+    cutoff = delay // 2 if cutoff is None else cutoff
+    assert 0 < cutoff < delay
     with np.load(OUT / "demosound-local.npz") as z:
         audio = z["available"][r].astype(bool)
     live = new[:, :, 5] > 0
@@ -28,7 +30,7 @@ def cues(log, old, new, delay, r, q, tick, shooter, peer, u, i, j, features, con
         for channel, m in enumerate([(kind == 2) & (gun == 1), (kind == 3) & audio[n]]):
             x = source & m
             actor, time = np.unique(np.c_[s[x], dt[x]], axis=0).T
-            np.add.at(emit[n, :, channel], (actor, (time > delay // 2).astype(int)), 1)
+            np.add.at(emit[n, :, channel], (actor, (time > cutoff).astype(int)), 1)
         x = (
             source
             & (kind == 0)
@@ -39,7 +41,7 @@ def cues(log, old, new, delay, r, q, tick, shooter, peer, u, i, j, features, con
             & live[n, h.clip(0, 9)]
             & (h // 5 != s // 5)
         )
-        np.add.at(damage[n], (s[x], h[x], (dt[x] > delay // 2).astype(int)), hp[x] / 100)
+        np.add.at(damage[n], (s[x], h[x], (dt[x] > cutoff).astype(int)), hp[x] / 100)
     assert (swap[q, shooter] == shooter).all() and live[u, swap[u, i]].all()
     assert not emit[~audio, :, 1].any()
     print(
