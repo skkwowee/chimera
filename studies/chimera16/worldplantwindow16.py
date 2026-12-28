@@ -55,7 +55,29 @@ def aux(x, y, plant, train, fold, use):
     return result
 
 
-def audit(rows, calls, t, ix, k, q, team, enemy, full, d, r, use, split, train, fold, model, truth, win, rich):
+def audit(
+    rows,
+    calls,
+    t,
+    ix,
+    k,
+    q,
+    team,
+    enemy,
+    full,
+    d,
+    r,
+    use,
+    split,
+    train,
+    fold,
+    model,
+    truth,
+    win,
+    rich,
+    *,
+    extension=None,
+):
     elapsed = t["clock"][ix]
     x = t["now"][ix]
     live = x[:, :, 5] > 0
@@ -68,6 +90,8 @@ def audit(rows, calls, t, ix, k, q, team, enemy, full, d, r, use, split, train, 
     plant = (dt > 0) & (dt <= 960)
     use = use & pre
     train = train & pre
+    model = partial(model, train=train)
+    assert not train[:, ~pre].any()
     carrier, drop, dist = locate(d, r, t, ix)
     route = np.where(live[:, :, None], dist[:, :10], 1e6)
     ts, ct = [np.sort(z, axis=1) for z in (route[:, :5], route[:, 5:])]
@@ -111,6 +135,10 @@ def audit(rows, calls, t, ix, k, q, team, enemy, full, d, r, use, split, train, 
         wrong=wrong,
         peer=substitute,
     )
+    if extension is not None:
+        return extension(
+            rows, calls, t, ix, k, q, d, r, use, split, train, fold, model, win, rich, dt, base, bomb, side, route, live
+        )
     scores = {}
     for name, features in bank.items():
         z = np.c_[base, features]
