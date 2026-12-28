@@ -8,7 +8,7 @@ from worldplantwindow16 import aux
 from worldregroup16 import compare, fit, folds
 
 
-def main():
+def main(extension=None):
     with np.load(OUT / "exactfield-local.npz") as z:
         t = dict(z)
     with np.load(OUT / "popfire-local.npz") as z:
@@ -99,6 +99,9 @@ def main():
     own = np.where(np.arange(10) // 5 == k[:, None] // 5, 1, -1)
     resources = (x[:, :, [5, 6, 7]] * own[:, :, None] * live[:, :, None]).sum(1) / [100, 100, 4500]
     context = np.c_[context, resources, x[q, k, 7] / 4500]
+
+    if extension is not None:
+        return extension(t, ix, log, d, r, q, k, v, role, win, victim, pooled, context)
 
     def independent(p):
         mat = np.zeros_like(truth)
