@@ -26,6 +26,8 @@ def study(
     fn,
     predictions,
     y,
+    *,
+    extension=None,
 ):
     team = np.arange(10) // 5
     u, s, v = np.where(keep[:, None, None] & external[:, :, None] & external[:, None, :] & (team[:, None] != team))
@@ -65,6 +67,39 @@ def study(
     key = 10 * u + v
     uniform = np.bincount(key, full)[key] / np.bincount(key)[key]
     swap = rotate(key)
+    if extension is not None:
+        return extension(
+            rows,
+            audit,
+            d,
+            r,
+            use,
+            keep,
+            split,
+            w,
+            fold,
+            roster,
+            external,
+            first,
+            lead,
+            matched,
+            coef,
+            observed,
+            focal,
+            fn,
+            predictions,
+            y,
+            u,
+            s,
+            v,
+            rev,
+            side,
+            truth,
+            total,
+            pair(current),
+            full,
+            swap,
+        )
     sym = fit_pair(np.c_[base, current + current[rev]])
     bank = dict(
         full=full, local=fit_pair(base), old=fit_pair(pair(old)), symmetric=sym, uniform=uniform, wrong=full[swap]

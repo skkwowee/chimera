@@ -1785,3 +1785,13 @@ With current smoke and flash screened lines and aim, pair Brier .123334 beat res
 Combine the predicted side of that first kill with the original pair's predicted net deaths, assuming conditional independence. Winner Brier .160365 beat matched direct .161067 (series change interval −.001260 to −.000116). Team and map refits agreed with intervals below zero. Against the stronger focal-only .160621 the gain is uncertain (−.000507 to +.000011). Shooter rotation preserves the side of every possible kill and left winner probabilities identical by construction. The winner model cannot yet demonstrate value from specific shooter identity.
 
 Next test whether resource and role of the surviving shooter add information beyond victim identity and side. Include matched direct summaries, fixed-victim rotations and the second kill. Validation and independent confirmation remain closed.
+
+## Shooter resources and the next outside kill
+
+Development only. Inspired by [multikill valuation](https://arxiv.org/pdf/2011.01324#page=9), worldinjurysecond16.py forecasts the next distinct gun kill outside the injured pair through impact +64 ticks. Fit the conditional race on unique first kills and remove the first victim in every hypothetical branch. Integrate over predicted first edges. Outcomes are repeat shooter, first shooter killed, another kill by either side, or none. Focal events may intervene. A shooter death need not be an intentional trade.
+
+Strict joint Brier .009840 beat rotating first shooters at fixed victim .010024 (series difference interval −.000319 to −.000052). Occurrence alone was unchanged to six decimals. Just 61 second kills across 10,288 eligible reads included nine repeats and 20 first shooters killed. The model expected 60.15 overall but only 12.83 first shooters killed. At 5% the offline alert caught 30/61 with 150 false alarms and 19 hits at least 32 ticks after injury. No player advice.
+
+Round winner Brier .160364 beat direct .161068 but essentially tied first side .160365 (difference interval −.000080 to +.000091). Team and map refits also overlapped zero against first side. Rotating shooters even scored .160343. No credible incremental winner gain from resources and roles.
+
+Next test more frequent outside damage exchanges with matched first-side and victim controls. Validation and independent confirmation remain closed.
