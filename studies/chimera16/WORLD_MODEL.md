@@ -2061,3 +2061,13 @@ Strict early shooter-or-none Brier .104618 with both projections vs .113278 stat
 At 50% the early model named 52 of 134 correctly in 82 calls (57.93 expected), 30 false and none half a second early. At 25% the late model named two of 104 in 21 calls (6.49 expected), 19 false. Across both windows at 50%, 70 of 109 were correct but only three at least half a second early. Spectator replay only. Movement proxies do not establish perception or intent.
 
 Winner integration .191647 vs direct .191510. Auxiliary supervision .196030 vs neural direct .196256 and shuffled .196396. Retain direct. Next test a direct forecast of sustained exposure or withdrawal after opening contact instead of issuing delayed shooter calls. Development only. Validation and independent confirmation remain closed.
+
+## Is motion predicting sightlines or casualties?
+
+worldopenerexposure16.py predicts the state at +64 from all 1,549 preplant +32 reads. All roster records were present at +64 and all rounds reached that tick. Any intervening death took precedence in 197 cases. For the other 1,352, an opponent had a clear eye-to-head or eye-to-torso ray to the opener after smoke and flash gates in 99 cases, leaving 1,253 blocked. Keep plants after the read. This is a snapshot. It cannot prove perception, uninterrupted exposure or an intentional retreat.
+
+Strict three-class Brier .220828 vs .236988 static (−.023167 to −.009582), .278419 training-fold current-state rates and .280270 short-history rates. Motion helped across team and map refits. Isolating motion in the casualty head scored .223411 and retained the advantage across refits. Motion only in the conditional exposure head scored .231419 with uncertain refits. Projecting exactly to +64 scored .222920. Exposure alone remained uncertain (.054267 vs .054701). The combined score mainly reflects better casualty and blocked-state forecasts.
+
+Of 141 initially exposed openers, 35 had no clear line at +64 with nine alive, 37 remained exposed at the second snapshot and 69 had a casualty somewhere in the round by then. At 50%, 11 of 20 loss calls were correct. For the 1,408 initially blocked, only two of 15 new-line calls at 25% were right (62 events). At 75% the casualty forecast got 34 of 41 calls right (35.39 expected), covering 34 of 197 deaths with at most half a second of warning. Use only for spectator replay selection.
+
+Winner integration .192060 vs .192132 direct was uncertain. Auxiliary exposure supervision .198303 vs neural direct .200101 and shuffled .198432 did not beat linear direct. Next separate the opener dying, a teammate dying and an opponent dying, with controls for distant fights. Development only. Validation and independent confirmation remain closed.
