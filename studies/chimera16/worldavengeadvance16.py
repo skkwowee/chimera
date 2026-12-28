@@ -42,6 +42,7 @@ def study(
     cache,
     rows,
     calls,
+    extension=None,
 ):
     if not cache:
         now = follow(clocks, tick, actor, dead, current)
@@ -184,6 +185,27 @@ def study(
     tests = [("fresh", key) for key in scores if key != "fresh"]
     compare(rows, meta, g, use, 16, "response", split, scores, tests, ["trade", "player", "death"])
     compare(rows, meta, g, use, 16, "value", split, values, tests + [("fresh", "direct")], ["winner"])
+    if extension is not None:
+        extension(
+            rows,
+            split,
+            meta,
+            g,
+            use,
+            k,
+            sw,
+            truth,
+            down,
+            ctx,
+            side,
+            pool,
+            full,
+            risk,
+            value,
+            y,
+            values,
+            features(now, now, now, new, new),
+        )
     print(calls[-1], flush=True)
 
 
