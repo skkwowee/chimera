@@ -6,7 +6,9 @@ from scipy.special import expit
 from worldcasualtypair16 import OUT, aux, compare, fit, folds, load_forecasts, main
 
 
-def trigger(t, ix, log, d, r, q, k, v, role, win, victim, pooled, context, a, b, bank):
+def trigger(
+    t, ix, log, d, r, q, k, v, role, win, victim, pooled, context, a, b, bank, *, pose=None, output="worldkilltrigger16"
+):
     n = len(q)
     a, b = a.reshape(n, 40), b.reshape(n, 40)
     start = np.zeros(n, int)
@@ -135,6 +137,10 @@ def trigger(t, ix, log, d, r, q, k, v, role, win, victim, pooled, context, a, b,
     geometry_max = np.zeros((len(r), 8))
     np.maximum.at(geometry_max, u, np.c_[refreshed[:, 16:22], refreshed[:, -2:]])
     base = np.c_[context, prefix[:, 1:], summary, geometry_max]
+    if pose is not None:
+        features, base, pose_tests, pose_values = pose(
+            d, r, q, t["tick"][ix[keep]] + start, shooter, lost, state, peer, u, i, j, clear, features, base
+        )
     rows, calls = [], []
     for split in ["teams", "maps", "strict"]:
         use, blocks = folds(d, r, len(load_forecasts()[0]), split)
@@ -194,6 +200,8 @@ def trigger(t, ix, log, d, r, q, k, v, role, win, victim, pooled, context, a, b,
             ("damage", "frozen"),
         ]
         tests.append(("refresh", "reverse"))
+        if pose is not None:
+            tests = pose_tests
         compare(
             rows,
             d,
@@ -203,7 +211,7 @@ def trigger(t, ix, log, d, r, q, k, v, role, win, victim, pooled, context, a, b,
             "later",
             split,
             scores,
-            [("refresh", "updated"), ("refresh", "reverse")],
+            [("refresh", "updated"), ("refresh", "reverse")] if pose is None else pose_tests,
             ["joint", "pair", "event", *names],
         )
         compare(rows, d, r, use, 32, "trigger", split, scores, tests, ["joint", "pair", "event", *names])
@@ -221,6 +229,7 @@ def trigger(t, ix, log, d, r, q, k, v, role, win, victim, pooled, context, a, b,
             split,
             winners,
             [
+                *(pose_values if pose is not None else []),
                 ("refresh", "direct"),
                 ("refresh", "updated"),
                 ("updated", "direct"),
@@ -233,7 +242,7 @@ def trigger(t, ix, log, d, r, q, k, v, role, win, victim, pooled, context, a, b,
         )
         print(split, use.sum(), obs[use].sum(0), flush=True)
     for key, values in [("scores", rows), ("calls", calls)]:
-        pd.DataFrame(values).to_csv(OUT / f"worldkilltrigger16_{key}.csv", index=False, float_format="%.10f")
+        pd.DataFrame(values).to_csv(OUT / f"{output}_{key}.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
