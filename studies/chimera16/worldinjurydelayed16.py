@@ -8,7 +8,7 @@ from worldinjuryangles16 import OUT, compare, fit, folds, load_forecasts, panel,
 from worldinjuryresponder16 import events
 
 
-def main():
+def main(extension=None, prefix="worldinjurydelayed16"):
     z, d, bank, x, after, line, aim, old, earlier, _ = panel()
     r, i, j = z["r"], z["i"], z["j"]
     q = np.arange(len(r))
@@ -109,6 +109,8 @@ def main():
     win = d.win.to_numpy()[r]
     sign = np.where(j < 5, 1, -1)
     direct = np.c_[base, count, sign * count, np.column_stack([total(sign[u] * a) for a in np.c_[align, motion].T])]
+    if extension is not None:
+        variants, tests, direct = extension(variants, x, at(-16), after, past, j, u, s, count, total)
     rows = []
     calls = []
     for split in ["teams", "maps", "strict"]:
@@ -176,7 +178,7 @@ def main():
         )
         print(calls[-1], flush=True)
     for key, items in [("scores", rows), ("calls", calls)]:
-        pd.DataFrame(items).to_csv(OUT / f"worldinjurydelayed16_{key}.csv", index=False, float_format="%.10f")
+        pd.DataFrame(items).to_csv(OUT / f"{prefix}_{key}.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
