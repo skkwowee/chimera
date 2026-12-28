@@ -12,7 +12,7 @@ from worldpreaim16 import fit
 from worldrepeat16 import OUT, joint, main, targets
 
 
-def evaluate(frame, k, stop, g, a, truth, models, now, age, *, controls=False):
+def evaluate(frame, k, stop, g, a, truth, models, now, age, *, controls=False, audit=None):
     target = targets(frame, k, stop, g, a, truth)
     n = len(frame)
     row = np.arange(n)
@@ -69,6 +69,9 @@ def evaluate(frame, k, stop, g, a, truth, models, now, age, *, controls=False):
 
         pred["state_trade"] = mix(flags[:, :11, :1], solo, truth, base=state)
         pred["state_both"] = mix(flags, p, target, base=state)
+        if audit is not None:
+            audit(split, fold, series, z, g, a, target, solo, p, flags, state, mix, pred, win, now[row, k, 5], number)
+            continue
         pred["trade"] = mix(flags[:, :11, :1], solo, truth)
         pred["both"] = mix(flags, p, target)
         pred["context"] = mix(rich, p, target)
@@ -120,6 +123,8 @@ def evaluate(frame, k, stop, g, a, truth, models, now, age, *, controls=False):
                         logloss=-np.log(np.where(win, v, 1 - v)).mean(),
                     )
                 )
+    if audit is not None:
+        return
     filename = "worldrepeatwin16_controls.csv" if controls else "worldrepeatwin16_scores.csv"
     pd.DataFrame(rows).to_csv(OUT / filename, index=False, float_format="%.10f")
 

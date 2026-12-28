@@ -2513,3 +2513,13 @@ worldrepeataux16.py averages three seeds per fold with identical 16-unit player 
 | Maps | .138894 | .138711 | .138693 |
 
 Mix minus auxiliary was −.000033 [−.000063,−.000007] series and −.000018 [−.000045,+.000010] maps. The larger auxiliary vs direct point improvements had wide intervals spanning zero. Keep the simpler joint state mixture as the reference for this cohort. Next compare independent trade and repeat probabilities reconciled into one distribution against joint training, then inspect manpower and low-HP subgroups. Development spectator forecasts only. Validation and independent confirmation remain closed.
+
+## Reconciling separate forecasts and testing last-player effects
+
+worldreconcile16.py keeps the conditional winner fit fixed and substitutes separately trained trade and repeat probabilities. Scaled divides by the larger of one and their summed mass. Odds uses each player probability divided by its own head's residual, then normalizes both sets with a single unit residual. These are heuristics. Series round Brier was .135562 joint, .135609 scaled and .135594 odds. Map results were .137801, .137826 and .137833. Joint had the lowest three-category event Brier on both refits. Scaling assigned zero probability to seven realized residuals across 43 conflicts in series folds, yielding infinite event log loss. Round probabilities remained finite. Event columns apply only to the three transition comparisons.
+
+The winner gain over simple state was larger when the killer had at most 25 HP (−.002612 on 811 observations vs −.000336 above 25 HP). Adding killer HP, a low-HP indicator, equal counts and separate indicators for each side having one player left gave .134639 series and .136769 maps with competing transitions. Against this expanded state alone, transitions still improved Brier by .000523 and .000396 respectively.
+
+Follow-up ablation reproduced the first run exactly. Adding only the two last-player indicators to the previous joint model reached .134565 series (change −.000997, interval −.001597 to −.000387) and .136787 maps (−.001014, interval −.001612 to −.000420). Adding just killer health features gave .135590 and .137698. Equal counts alone gave .135422 and .137759. The original state already includes raw survivor counts. Explicit last-player indicators capture a nonlinear effect in the winner model.
+
+Exploratory development only. These correlated refits reuse 7,797 triggers. No claim of causal effect or actual perception. Next test exact manpower configurations with shrinkage and distinguish lone responder from lone killer-side survivor. Validation and independent confirmation remain closed.
