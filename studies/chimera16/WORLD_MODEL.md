@@ -1755,3 +1755,13 @@ Instead predict whether the original attacker kills the victim by gun before dyi
 Expected trades fell from 388.71 to 301.53 versus 291 observed. Strict timed Brier .025739 beat direct .026177 (series difference interval −.000668 to −.000251) and the earlier chain (−.000772 to −.000286). Team and map refits agreed. The simpler ordered model already scored .025739 and expected 301.89. Reversing timing bins hurt, but timing added no clear value over ordering alone. At 10% the timed model called 328 trades, 52 correct versus 49 expected, 276 false. Thirty correct calls preceded the return kill by half a second from injury, only 15 had that much time between kills. Keep offline.
 
 Next repair the full death model with distinct competing first-death paths, then compare round value against side-aware direct and prior net-death controls. Validation and independent confirmation remain closed.
+
+## Which participant dies first?
+
+worldinjuryrace16.py forecasts whether either original participant dies within 64 ticks, which goes down first and whether the other follows. Four simultaneous deaths use a separate branch with training-fold prevalence. Other players can die between these events. The ordered variant explicitly splits off opportunities for the original attacker to be traded. The flip control first predicts attacker death regardless of order and fits separate victim models for each branch.
+
+On 10,289 strict development injuries the ordered model expected 538 double deaths against 506 observed, down from 716. Joint Brier fell from .593386 to .587510 (series interval for change −.007712 to −.004017). Both refits improved. At 10% the ordered model made 318 trade calls with 49 correct versus 47 expected, 269 false and 29 correct at least half a second before the return kill. No live commentary trigger.
+
+The flip control also corrected double deaths (534 expected) and scored .587150. This suggests fitting separate branches matters. Explicit timing alone cannot explain the improvement. Ordered trade Brier .025797 beat flip .026029, but net casualty squared error was worse (.544979 versus .543638). With the same net-death winner model, flip scored .160603 versus .160738 ordered and .160926 direct. The strict interval versus direct includes zero. Better sequence estimates have yet to translate into a reliable winner gain.
+
+Next account for deaths elsewhere on the map, separating teammates who trade from parallel duels. Compare the full team's casualty balance with the two-player balance under shared direct controls. Validation and independent confirmation remain closed.
