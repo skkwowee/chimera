@@ -1883,3 +1883,13 @@ Strict development winner Brier improved from .161237 direct neural to .158422 w
 The event task itself learned meaningful distinctions. Six-state Brier .507647 beat shuffled .650376 across 6,634 strict reads, with similar team and map results. Gating allowed roughly 28% of shared auxiliary updates and worsened sequence Brier to .541918 without a clear winner benefit (.158507). No player advice or causal claims.
 
 Next shift to coordinated recovery after an opening kill. Test whether a retreating defender with a teammate moving closer faces fewer equalizers than one retreating alone, controlling for current geometry and team advantage. Validation and independent confirmation remain closed.
+
+## Does moving toward the opening killer predict fewer equalizers?
+
+worldregroup16.py uses exactfield's 1,373 intact 5v4s one second after an opening gun kill. Score the next death through opening +320 ticks. A unique opposing gun kill against the leading side equalizes, including trades on the opener. Ties, other causes and short rounds without a qualifying next death are negative. Separate binary heads forecast equalizer, trade, extension and the leading side winning. These winner scores are for a different cohort from injury studies.
+
+Measure opener displacement away from the nearest surviving enemy's opening position, and teammate distance closed toward the opener's fixed initial position. Each descriptive cutoff is 45 game units. Of 250 retreats, 40/158 with an approaching teammate faced an equalizer vs 13/92 without. These are Euclidean movement proxies. Pressure may drive both approach and risk, so this association cannot support advice to stay away.
+
+Adding approach to current geometry, cues, opening exposure and movement worsened strict equalizer Brier from .161238 to .162202 (series difference interval +.000234 to +.001716). No clear improvement vs rotating displacement among the four live teammates or vs current state in team or map refits. Winner Brier .198344 vs .196052 current state. At 40% the state baseline identified 105/336 equalizers, 80 false alarms, 100.81 hits forecast and 53 correct at least half a second early. Spectator evaluation only.
+
+Next distinguish backup that covers the same opponent from movement toward a location. Test changes in shared threat sightlines and aim with a matched wrong-opponent control. Development only. Validation and independent confirmation remain closed.
