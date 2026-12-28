@@ -2005,3 +2005,15 @@ For the earlier trades, adding bidirectional aim filtered by sight geometry, smo
 At 50% the early model found 18 of 86 trades in 34 calls against 23.35 expected. Only five correct calls had half a second of lead. All seven later calls at 25% were false. Use for spectator replay searches only. These proxies cannot establish what players saw or what caused a kill.
 
 Collapsing timing predictions back to the original race scored .465737 vs .460591 pooled. Winner Brier .189108 was worse than matched direct .188285 (difference interval +.000005 to +.001682). Keep direct for this comparison. Next test updated versus frozen aim on identical surviving fights with fixed future windows, including whether a different teammate takes over. Development only. Validation and independent confirmation remain closed.
+
+## Who trades the opener?
+
+worldturntrade16.py uses the same 1,351 preplant reads at +64 ticks. Predict which of four surviving opponents kills the opener on the equalizing tick before a plant by +128, or none. Of 86 early equalizers credited against the opener, one was a non-gun kill credited to the dead opening victim. Retain that read as none. Fit grouped probabilities over the other four candidates and a null outcome. Hold +64 geometry, flash and smoke gates, routes and projected paths fixed while replacing yaw and pitch. These are feature controls on surviving fights, not historical predictions.
+
+Strict five-class Brier was .092732 with current aim, .096105 frozen at +32 (change interval −.006076 to −.000795) and .097705 frozen at opening. Freezing only potential traders gave .095020 and freezing only the opener .093885. The +32 result was uncertain in both team and map refits. Rotating current pair aim between live candidates scored .096890. Adding earlier aim and positive alignment changes scored .094625 vs .092796 with rotated histories. No clear incremental benefit from tracking changes.
+
+Among the 85 actual trades, current aim ranked the trader first 64 times, versus 65 frozen at +32 and 61 frozen at opening. The conditional_mass column is four-class Brier weighted by trade occurrence over all reads. Multiply strict means by 1351/85 for event-only scores (about .372 current vs .382 at +32, uncertain). The joint improvement alone cannot establish better trader identification.
+
+At 50% the model called 24 specific traders, 14 correct against 14.99 expected, ten false and just two correct at least half a second early. At 25% it found 31 in 69 calls with five wrong identities among 38 misses. Spectator replay only. Demo aim cannot establish perception or intent.
+
+Winner integration used total trade probability and scored .188535 vs .188285 for direct summary features. Three-seed auxiliary trade supervision scored .195341 vs .197429 neural direct and .196030 shuffled, inconclusive against shuffled and worse than linear direct. Next test whether earlier damage or gunfire cues identify traders beyond range and geometry alone. Development only. Validation and independent confirmation remain closed.

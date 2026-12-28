@@ -32,11 +32,13 @@ def race(
     live,
     *,
     extension=None,
+    identity=False,
 ):
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
     parity = np.full(len(r), 961)
     traded = np.zeros(len(r), bool)
+    trader = np.full(len(r), -1)
     later = np.zeros(len(r), bool)
     for j, key in enumerate(r):
         lo, hi = np.searchsorted(log[:, 0], [key, key + 1])
@@ -49,14 +51,17 @@ def race(
             alive[victim[sel & (delay == time)]] = False
             if alive[:5].sum() == alive[5:].sum() > 0:
                 parity[j] = time
-                traded[j] = (
+                matches = (
                     (delay == time)
                     & sel
                     & (victim == k[j])
                     & (attacker >= 0)
                     & (attacker < 10)
                     & (attacker // 5 != k[j] // 5)
-                ).any()
+                )
+                traded[j] = matches.any()
+                if traded[j]:
+                    trader[j] = attacker[matches].item()
                 later[j] = h > 0
                 break
     plant = np.where((dt > 0) & (dt <= 960), dt, 961)
@@ -103,6 +108,7 @@ def race(
             parity,
             traded,
             tied,
+            *((t, ix, k, foe, trader) if identity else ()),
         )
     u = np.repeat(q, 2)
     arm = np.tile([0, 1], len(q))
