@@ -38,6 +38,7 @@ def joint(
     calls,
     *,
     audit,
+    extension=None,
 ):
     study(
         rows,
@@ -225,6 +226,33 @@ def joint(
         + [("matchFull", "stateDirect"), ("matchDirect", "stateDirect")],
         ["winner"],
     )
+    if extension is not None:
+        extension(
+            rows,
+            split,
+            meta,
+            g,
+            use,
+            k,
+            a,
+            idx,
+            now,
+            actor,
+            args,
+            ctx,
+            side,
+            state,
+            y,
+            w,
+            fold,
+            pool,
+            truth,
+            down,
+            chosen,
+            risks,
+            sw,
+            winners,
+        )
     print(audit[-1], flush=True)
 
 
