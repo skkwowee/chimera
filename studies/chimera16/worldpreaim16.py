@@ -1,5 +1,7 @@
 """After a teammate dies, predict discharge and damage to the killer. Development only."""
 
+import argparse
+
 import numpy as np
 import pandas as pd
 import torch
@@ -9,44 +11,51 @@ from history16 import OUT, development
 from recoverfield16 import rays
 
 
-def load():
+def load(delay=8):
+    assert delay in (8, 16, 24, 32)
     d = development()[0]
     parts = []
     for (series, demo), ids in d.groupby(["series", "demo"]).indices.items():
         with np.load(ROOT / f"{series}_{demo}.npz") as z:
             assert np.isin(z["r"], ids).all()
             parts.append(
-                [z[k] for k in ("r", "t", "p", "w", "start", "remaining", "plant")] + [z["x"][:, np.isin(OFF, [0, 8])]]
+                [z[k] for k in ("r", "t", "p", "w", "start", "remaining", "plant")]
+                + [z["x"][:, (OFF >= 0) & (delay >= OFF)]]
             )
     r, t, k, w, start, left, plant, x = [np.concatenate(v) for v in zip(*parts, strict=True)]
     with np.load(OUT / "popfire-local.npz") as z:
         log = z["events"]
     assert (np.diff(log[:, 0]) >= 0).all()
-    eligible = (left > 8) & (plant > t + 8) & (x[np.arange(len(r)), 1, k, 5] > 0) & (x[np.arange(len(r)), 0, w, 5] == 0)
+    eligible = (
+        (left > delay)
+        & (plant > t + delay)
+        & (x[np.arange(len(r)), -1, k, 5] > 0)
+        & (x[np.arange(len(r)), 0, w, 5] == 0)
+    )
     m = np.flatnonzero(eligible)
     shots = np.zeros((len(m), 10, 5), bool)
     for b, a in enumerate(m):
         lo, hi = np.searchsorted(log[:, 0], [r[a], r[a] + 1])
         _, stamp, src, dst, gun, kind, hp = log[lo:hi].T
         dt = stamp - t[a]
-        if ((kind == 1) & (dt >= 0) & (dt <= 8)).sum() != 1:
+        if ((kind == 1) & (dt >= 0) & (dt <= delay)).sum() != 1:
             eligible[a] = False
             continue
         fire = (kind == 2) & (gun == 1)
         hit = (kind == 0) & (gun == 1) & (dst == k[a]) & (hp > 0)
         for col, take in enumerate(
             [
-                fire & (dt >= -15) & (dt <= 8),
-                fire & (dt > 8) & (dt <= 16),
-                fire & (dt > 8) & (dt <= 24),
-                hit & (dt > 8) & (dt <= 24),
-                (kind == 1) & (dst == k[a]) & (dt > 8) & (dt <= 24),
+                fire & (dt >= delay - 23) & (dt <= delay),
+                fire & (dt > delay) & (dt <= delay + 8),
+                fire & (dt > delay) & (dt <= delay + 16),
+                hit & (dt > delay) & (dt <= delay + 16),
+                (kind == 1) & (dst == k[a]) & (dt > delay) & (dt <= delay + 16),
             ]
         ):
             shots[b, src[take & (src >= 0) & (src < 10)], col] = True
     q = np.flatnonzero(eligible)
     assert len(np.unique(np.c_[r[q], t[q]], axis=0)) == len(q)
-    return d.iloc[r[q]].reset_index(drop=True), x[q, 0], x[q, 1], k[q], t[q] - start[q], shots[eligible[m]]
+    return d.iloc[r[q]].reset_index(drop=True), x[q, 0], x[q, -1], k[q], t[q] - start[q], shots[eligible[m]], x[q, 1:-1]
 
 
 def fit(x, y, fold, series):
@@ -74,11 +83,11 @@ def fit(x, y, fold, series):
     return pred
 
 
-def main():
-    d, old, new, k, age, shots = load()
+def evaluate(delay):
+    d, old, new, k, age, shots, middle = load(delay)
     print("triggers", len(k), flush=True)
     wall, fog = rays(d, old, age / 64)
-    end, smoke = rays(d, new, (age + 8) / 64)
+    end, smoke = rays(d, new, (age + delay) / 64)
     u, i = np.where((new[:, :, 5] > 0) & (old[:, :, 5] > 0) & (np.arange(10) // 5 != k[:, None] // 5))
     j = k[u]
     a = degrees(old)[u, i, j]
@@ -87,6 +96,11 @@ def main():
     opening = (
         ~wall[u, i, j] & end[u, i, j] & ~fog[u, i, j] & ~smoke[u, i, j] & (old[u, i, 14] < 0.1) & (new[u, i, 14] < 0.1)
     )
+    # Require blocked geometry at every earlier sampled tick.
+    for h in range(middle.shape[1]):
+        pose = middle[:, h]
+        visible, _ = rays(d, pose, (age + 8 * (h + 1)) / 64)
+        opening &= ~visible[u, i, j] & (pose[u, i, 5] > 0) & (pose[u, j, 5] > 0)
     silent = opening & ~prior
     ready = end[u, i, j] & ~smoke[u, i, j] & (new[u, i, 14] < 0.1)
     start = wall[u, i, j] & ~fog[u, i, j] & (old[u, i, 14] < 0.1)
@@ -173,7 +187,20 @@ def main():
                             high=high,
                         )
                     )
-    pd.DataFrame(rows).to_csv(OUT / "worldpreaim16_response.csv", index=False, float_format="%.9f")
+    return pd.DataFrame(rows)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--extended", action="store_true")
+    if parser.parse_args().extended:
+        frames = [evaluate(t).assign(delay=t) for t in (8, 16, 24, 32)]
+        result = pd.concat(frames, ignore_index=True)
+        path = OUT / "worldpreaim16_extended.csv"
+    else:
+        result = evaluate(8)
+        path = OUT / "worldpreaim16_response.csv"
+    result.to_csv(path, index=False, float_format="%.9f")
 
 
 if __name__ == "__main__":

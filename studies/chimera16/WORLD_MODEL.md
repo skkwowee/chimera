@@ -2362,3 +2362,18 @@ Gunfire can target anyone. Damage and kills identify the target. The final colum
 CUDA ridge logistic models train across all eligible observations. Five series folds and separate held-map refits exclude all test series from training. Controls include prior fire, sight transitions, alternative enemies in clear geometry, displacement, distance, health, ammo and weapon state. Adding at-kill aim to current aim reduced quiet-subgroup trade Brier from .091539 to .089684 vs .092809 substituting a live teammate's at-kill alignment (103/115 swappable). Map refits gave −.002039 vs current. Both 95% intervals from 3,000 series resamples of fixed predictions span zero. Over all observations the series change was only −.000018.
 
 Series predictions with both angles expected 12.1 trades vs 13 observed in the quiet subgroup. At 50% they called zero trades, missed all three damage calls and correctly predicted 41/64 discharge calls covering 41/60 events. Maximum lead 250 ms. Spectator replay analysis only. The angle uses hidden opponent coordinates and must stay out of player advice. No round-win or causal claim. Next test whether timing of the first clear angle adds value over current aim in a wider set of windows, with overlapping windows grouped by round. Development only. Validation and independent confirmation remain closed.
+
+## First sampled opening through half a second
+
+Run worldpreaim16.py --extended. The +8 table reproduces all 280 previous rows exactly. Refit at each delay. Require the static ray blocked at the kill and each earlier 8-tick sample, then clear at forecast. Check smoke and flash at kill and forecast only. Quiet means no gun discharge in the last 24 ticks including forecast. Forecast the next 16 ticks. Each responder can qualify once per trigger. Splitting and resampling by series keeps repeated rounds together.
+
+| Delay | Eligible kills | Quiet openings | Trades within 10° at kill | Trades outside 10° | Series Brier change adding prior aim |
+|---|---:|---:|---:|---:|---:|
+|125 ms|8517|115|13/82|0/33|−.001856|
+|250 ms|8295|114|16/76|2/38|−.005575|
+|375 ms|8049|123|11/62|5/61|+.001032|
+|500 ms|7797|130|10/54|1/76|−.004447|
+
+At 500 ms the series interval was [−.007578,−.001632], with a similar map refit change of −.004533. Substituting another live teammate's alignment gave +.001097 in series folds (122/130 swappable). Only 11 trades support this result. The other three series intervals cross zero. At 50% the combined series models made four trade calls across these groups, three correct out of 58 trades, one false alarm. No useful commentary coverage at this threshold.
+
+Later cohorts exclude intervening deaths, plants and round endings. A sampled opening can miss brief exposures. Neither timing nor alignment establishes perception or causation. Spectator development only. Validation and independent confirmation remain closed. Next model the chance of first exposure from the kill frame with competing events, then test its incremental value for round wins.
