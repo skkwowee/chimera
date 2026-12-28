@@ -26,7 +26,7 @@ def aggregate(v, g, n):
     return z
 
 
-def main():
+def main(*, extension=None, output="worldopenvalue16"):
     d, x, k, age, stop, u, i, j, bank, first = cohort()
     assert len(u) == 23287 and (first <= 32).sum() == 597
     take, g = np.unique(u, return_inverse=True)
@@ -49,6 +49,9 @@ def main():
     actor = np.c_[state[g], bank["motion"][:, 1:]]
     direct = np.c_[state, aggregate(bank["motion"][:, 1:], g, n)]
     results = []
+    if extension is not None:
+        outcomes, variants = extension
+        labels = outcomes(d, k, stop, u, i, first, trade)
     for split, fold in [
         ("series", cluster % 5),
         ("maps", np.unique(d["map"].to_numpy()[take], return_inverse=True)[1]),
@@ -72,14 +75,20 @@ def main():
                 masks.append(((train & (inner != h))[g], (train & (inner == h))[g]))
             score("trade", "direct", actor, trade, train, test)
             score("win", "direct", direct, win, train, test)
-            for name in ("motion", "corner", "peer"):
-                p = fit(bank[name], first <= 32, None, series[g], masks=masks)
+
+            def forecast(features, y, masks=masks, train=train, test=test):
+                p = fit(features, y, None, series[g], masks=masks)
                 assert np.isfinite(p[(train | test)[g]]).all()
-                p = np.nan_to_num(p)
+                return np.nan_to_num(p)
+
+            if extension is None:
+                forecasts = {name: forecast(bank[name], first <= 32)[:, None] for name in ("motion", "corner", "peer")}
+            else:
+                forecasts = dict(variants({name: forecast(bank["motion"], y) for name, y in labels.items()}))
+            for name, p in forecasts.items():
                 score("trade", name, np.c_[actor, p], trade, train, test)
-                score(
-                    "win", name, np.c_[direct, aggregate(p[:, None], g, n), np.bincount(g, weights=p)], win, train, test
-                )
+                sums = np.column_stack([np.bincount(g, weights=v) for v in p.T])
+                score("win", name, np.c_[direct, aggregate(p, g, n), sums], win, train, test)
         for (target, name), p in pred.items():
             assert np.isfinite(p).all()
             y, group = (trade, cluster[g]) if target == "trade" else (win, cluster)
@@ -110,7 +119,7 @@ def main():
                         half=(call & y & (stop[u] >= 32)).sum() if target == "trade" else -1,
                     )
                 )
-    pd.DataFrame(results).to_csv(OUT / "worldopenvalue16_scores.csv", index=False, float_format="%.9f")
+    pd.DataFrame(results).to_csv(OUT / f"{output}_scores.csv", index=False, float_format="%.9f")
 
 
 if __name__ == "__main__":
