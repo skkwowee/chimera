@@ -33,6 +33,8 @@ def study(
     mass,
     total,
     swap,
+    *,
+    extension=None,
 ):
     hit = np.full(len(q), 999)
     death = hit.copy()
@@ -93,6 +95,9 @@ def study(
     ]
     full = np.c_[state, direct[:, 1:]]
     direct = full
+
+    if extension is not None:
+        return extension(rows, calls, d, r, ix, q, use, split, w, fold, model, direct, win, side, np.c_[truth, ~event])
 
     def prob(x, target, subset):
         co = model(x, 0.998 * target + 0.001, q, w * subset)[fold]
