@@ -8,7 +8,7 @@ from crocoitefeedraw16 import OFF, ROOT
 from worldkillrays16 import elapsed, main, rays, trigger
 
 
-def select(d, r, log, tick, start, shooter, lost, keep, wait, target, b, *, delay=16):
+def select(d, r, log, tick, start, shooter, lost, keep, wait, target, b, *, delay=16, extension=None):
     trade = (target.astype(bool) & (b == shooter[:, None])).any(1)
     event = target.any(1)
 
@@ -52,10 +52,42 @@ def select(d, r, log, tick, start, shooter, lost, keep, wait, target, b, *, dela
     drop("round ended or planted", inactive)
     drop("invalid survivors", ~valid)
     poses = np.stack([pairs[n] for n in np.flatnonzero(keep)], axis=1)
-    return keep, delay, partial(update, poses[0], poses[-1], delay, middle=poses[1] if delay > 8 else None)
+    return (
+        keep,
+        delay,
+        partial(
+            update,
+            poses[0],
+            poses[-1],
+            delay,
+            middle=poses[1] if delay > 8 else None,
+            extension=partial(extension, log) if extension else None,
+        ),
+    )
 
 
-def update(old, new, delay, d, r, q, tick, shooter, lost, state, peer, u, i, j, clear, features, base, *, middle=None):
+def update(
+    old,
+    new,
+    delay,
+    d,
+    r,
+    q,
+    tick,
+    shooter,
+    lost,
+    state,
+    peer,
+    u,
+    i,
+    j,
+    clear,
+    features,
+    base,
+    *,
+    middle=None,
+    extension=None,
+):
     live = old[:, :, 5] > 0
     check = np.zeros_like(live)
     check[u, i] = True
@@ -109,6 +141,8 @@ def update(old, new, delay, d, r, q, tick, shooter, lost, state, peer, u, i, j, 
         + [("position", "origin"), ("aim", "origin")]
     )
     values = [("reaction", "direct"), ("reaction", "origin"), ("origin", "direct")]
+    if extension is not None:
+        return extension(old, new, delay, r, q, tick, shooter, peer, u, i, j, bank, np.c_[base, summary])
     if middle is not None:
         np.testing.assert_array_equal(middle[:, :, 5] > 0, live)
         bank["early"] = design(middle, middle[:, :, 3:5], visibility(middle, age - delay + 8))
