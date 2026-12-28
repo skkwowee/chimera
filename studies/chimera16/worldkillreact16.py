@@ -9,7 +9,22 @@ from worldkillrays16 import elapsed, main, rays, trigger
 
 
 def select(
-    d, r, log, tick, start, shooter, lost, keep, wait, target, b, *, delay=16, extension=None, with_middle=False
+    d,
+    r,
+    log,
+    tick,
+    start,
+    shooter,
+    lost,
+    keep,
+    wait,
+    target,
+    b,
+    *,
+    delay=16,
+    extension=None,
+    with_middle=False,
+    with_past=False,
 ):
     trade = (target.astype(bool) & (b == shooter[:, None])).any(1)
     event = target.any(1)
@@ -36,6 +51,9 @@ def select(
         np.flatnonzero(x == OFF).item()
         for x in sorted({0, 8, delay} | ({16, 24} if with_middle and delay == 32 else set()))
     ]
+    if with_past:
+        assert with_middle and delay == 16
+        offsets.append(np.flatnonzero(OFF == -16).item())
     for (series, demo), ids in d.iloc[r].groupby(["series", "demo"]).indices.items():
         if not keep[ids].any():
             continue
@@ -49,7 +67,7 @@ def select(
                     continue
                 matched[n] = True
                 inactive[n] = end[loc] <= delay or plant[loc] <= tick[n] + delay
-                old, new = x[loc][[0, -1]]
+                old, new = x[loc][[0, -2 if with_past else -1]]
                 live = old[:, 5] > 0
                 valid[n] = live.sum() == 8 and np.array_equal(live, new[:, 5] > 0)
                 pairs[n] = x[loc].copy()
@@ -57,6 +75,9 @@ def select(
     drop("round ended or planted", inactive)
     drop("invalid survivors", ~valid)
     poses = np.stack([pairs[n] for n in np.flatnonzero(keep)], axis=1)
+    if with_past:
+        extension = partial(extension, past=poses[-1])
+        poses = poses[:-1]
     if with_middle:
         assert delay in (16, 32) and extension is not None
         extension = partial(extension, d, poses[1], **({"extra": poses[2:4]} if delay == 32 else {}))

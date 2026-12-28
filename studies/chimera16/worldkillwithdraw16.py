@@ -7,7 +7,7 @@ from worldkillcue16 import cues, main, select, trigger
 from worldkillrays16 import elapsed, rays
 
 
-def wrap(d, mid, log, old, new, delay, r, q, tick, *args):
+def wrap(d, mid, log, old, new, delay, r, q, tick, *args, extension=None):
     assert delay == 16
     np.testing.assert_array_equal(mid[:, :, 5] > 0, old[:, :, 5] > 0)
     frame, age = elapsed(d, r, tick)
@@ -24,10 +24,22 @@ def wrap(d, mid, log, old, new, delay, r, q, tick, *args):
     right = wall(np.where(team[None, :, None], old, new), 16)
     actor = np.where(team[None, :, None], left, right)
     target = np.where(team[None, :, None], right, left)
-    return cues(log, old, new, delay, r, q, tick, *args, extension=partial(exposure, start, middle, end, actor, target))
+    return cues(
+        log,
+        old,
+        new,
+        delay,
+        r,
+        q,
+        tick,
+        *args,
+        extension=partial(exposure, start, middle, end, actor, target, extension=extension),
+    )
 
 
-def exposure(start, middle, end, actor, target, features, context, shooter, u, i, j, swap, encode, early, late):
+def exposure(
+    start, middle, end, actor, target, features, context, shooter, u, i, j, swap, encode, early, late, *, extension=None
+):
     n = len(start)
     a, m, b, p, t = [v[u, i, j] for v in (start, middle, end, actor, target)]
     clear0 = features["origin"][:, 17] > 0
@@ -122,6 +134,8 @@ def exposure(start, middle, end, actor, target, features, context, shooter, u, i
         [("change", k) for k in ("full", "transition", "escape", "pursue", "opposite", "swapped", "outside", "killer")]
     )
     values.extend([("change", "direct"), ("change", "full")])
+    if extension is not None:
+        return extension(bank, context, u, i, j, trade, changes, a, b)
     return bank, context, tests, values
 
 
