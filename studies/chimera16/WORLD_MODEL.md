@@ -1825,3 +1825,13 @@ Strict development Brier fell from .089787 to .083491 for which teammate takes d
 First responder improved on strict (.119370 to .117266) but team and map intervals crossed zero. Rotating history within the same current sightline and flash eligibility class improved rescue Brier (.040278 to .039691). Only 28 of 256 newly clear geometric edges received a sustained edge in this rotation. No support for attributing gains to a specific player's change of cover. Winner Brier integrating predicted retargeting .162659 vs matched direct .162650.
 
 Next model a single race between helper damage, attacker damage to a helper and continuation against the injured player, including same-tick ties. Test whether competing risks improve value beyond separate forecasts. Validation and independent confirmation remain closed.
+
+## First gun damage involving the original shooter
+
+worldinjurycontest16.py retains 6,634 unresolved development reads at +16. Forecast the first positive gun damage through +64 between the original shooter and any live opponent. Four causes are injured player replying, continued attack on that player, teammate hitting the attacker, and attacker damaging a teammate. Split the 93 tied reads over distinct directed pairs and exclude ties from alerts. Keep no event as a scored outcome.
+
+Use the same features, shared coefficients within each model, cause indicators, aim interactions and first-event labels. Compare joint competition with separate normalization by cause. The separate model exceeded unit mass in 1,247 reads before scaling those rows to one. Joint directed-pair Brier .463433 beat separate .475729 (series difference interval −.016217 to −.008257). Team and map refits also improved. Rotating live helpers while preserving each cause probability worsened Brier to .481901. No-event Brier improved from .128674 to .122966. Expected event counts were 4,647 joint and 4,433 separate against 4,678 observed.
+
+At 50% joint made 3,370 spectator calls, 2,286 correct against 2,299 forecast, 1,084 false and only 46 correct at least half a second early. Demo sight and sound proxies do not establish perception. No live advice.
+
+Integrating predicted cause into round value scored .158289 against .158354 matched direct and .158272 separate. Both difference intervals include zero. Direct inputs changed from the prior study. Next distinguish rapid repeat hits from later exchanges using conditional time bins and test whether predicted timing adds winner value. Validation and independent confirmation remain closed.
