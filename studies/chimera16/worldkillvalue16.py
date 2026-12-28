@@ -86,10 +86,12 @@ def integrate(traits, owner, context, model, base, y, u, k, i, j, masks, label, 
     # Circular victim permutation within each read and role. A trade
     # necessarily fixes the victim, so that group remains unchanged.
     ids = np.unique(group * 10 + j)
-    nextid = np.roll(ids, 1)
+    nextid = np.roll(ids, -1)
     first = np.minimum.reduceat(ids, np.flatnonzero(np.r_[True, np.diff(ids // 10) != 0]))
     key = ids // 10
     nxt = np.where(nextid // 10 == key, nextid, first[np.searchsorted(first // 10, key)])
+    np.testing.assert_array_equal(np.sort(nxt), ids)
+    assert ((nxt != ids) | (np.bincount(key)[key] == 1)).all()
     alt = nxt[np.searchsorted(ids, group * 10 + j)] % 10
     assert (j // 5 == alt // 5).all() and (alt[masks[:, 1]] == j[masks[:, 1]]).all()
     wrong = traits[u, alt] * sign[:, None]
