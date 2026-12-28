@@ -2599,3 +2599,13 @@ Test separation weighted by second T access, best CT reach per point, best singl
 Adding distinct defender assignment to the simpler approach model changed first-forecast Brier by −0.000036 [−0.000089, 0.000018] on series and −0.000037 [−0.000098, 0.000025] on maps. Adding all approach features to local features changed all-trigger Brier by +0.000056 and +0.000032. Both paired series intervals include zero. Retain static pressure. Development spectator estimates cannot identify chosen paths or who actually watched an entrance.
 
 Next test defender orientation and estimated sight to attackers at the forecast tick, accounting for flash and smoke where available. Compare with live teammate facing swaps at fixed positions.
+
+## Facing and estimated exposure across all live opponents
+
+worldwatch16.py uses +32 eye-to-head or torso geometry. Of 6,207 directed clear static rays, 3,572 survive the torso smoke proxy and 2,924 also have observer flash channel below 0.1. Of these, 2,293 are within 16 degrees of torso aim. These counts are ordered pairs across triggers. Smoke geometry and recorded flash can misclassify sight. The transition model stays fixed throughout. All 40 reference rows for base and pressure replicated exactly.
+
+Pool differences between teams in strongest alignment, sums of best alignment by target and observer, and strongest second observer on one target. Weight aim by exp(−angle/16). Context includes weak return aim and target missing health. The blocked control uses spectator bearings to opponents behind static geometry. Rotate yaw and pitch together within each live team, leaving singleton orientations fixed. In combined_peer only blocked bearings use swapped facing.
+
+Across 7,797 development forecasts, adding clear unflashed aim to pressure changed Brier by −0.000153 on held series and −0.000252 on held maps. Combining context with blocked alignment scored 0.130390 and 0.132895 versus pressure 0.130884 and 0.133703. Adding blocked alignment to context changed Brier by −0.000252 [−0.000753, 0.000198] and −0.000424 [−0.000975, 0.000069]. Swapping facing for that term cost 0.000132 and 0.000192 with paired series intervals spanning zero. This exploratory result could reflect map layout or common pre-aim angles. It cannot establish awareness of hidden opponents and is unsuitable for player advice.
+
+Next replace hidden target bearings with visible approach points from static geometry and compare against site-facing controls.
