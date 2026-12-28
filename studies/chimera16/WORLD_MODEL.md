@@ -2500,3 +2500,16 @@ worldrepeatwin16.py scores the responder side once per +32 trigger (2,483 wins a
 Adding both to simple state gave −.000573 [−.000923,−.000235] in series and −.000488 [−.000827,−.000171] in map refits. Against trade alone the differences were −.000407 and −.000448. Both also beat the matched detailed direct model on both splits. Context interactions and responder HP failed to improve the detailed mixture. The simple mixture was added after seeing the detailed results. All original scores reproduced exactly. Intervals resample series conditional on the fits and do not adjust for repeated exploration.
 
 This is a modest development signal on eligible preplant triggers. No causal or perception claim. Next separate repeat-only value from competition and test whether a matched auxiliary-only winner model learns the same gain. Validation and independent confirmation remain closed.
+
+## Repeat-only and shared neural controls
+
+worldrepeatwin16.py --controls reproduces all 28 earlier comparisons exactly. Fit a single-direction second-kill forecast and mix its two conditional winner branches. On the same 7,797 development observations, second kill alone scored .135915 series and .138011 maps. Joint trade and repeat scored .135562 and .137801. Repeat alone minus joint was +.000353 [+ .000060, +.000654] by series and +.000211 [−.000093, +.000515] by maps. Repeat alone and trade alone were too close to distinguish.
+
+worldrepeataux16.py averages three seeds per fold with identical 16-unit player encoders, mean pooling, resource inputs and 120 full-batch AdamW updates. Direct optimizes winner loss. Auxiliary adds half-weight 21-way transition loss sharing the encoder with the winner. Mix retains that loss and weights three learned win probabilities by predicted trade, repeat and residual probabilities. Gradients through those weights are stopped. Only current features enter inference.
+
+| Winner Brier | Neural direct | Auxiliary only | Explicit mixture |
+|---|---:|---:|---:|
+| Series | .137156 | .136669 | .136637 |
+| Maps | .138894 | .138711 | .138693 |
+
+Mix minus auxiliary was −.000033 [−.000063,−.000007] series and −.000018 [−.000045,+.000010] maps. The larger auxiliary vs direct point improvements had wide intervals spanning zero. Keep the simpler joint state mixture as the reference for this cohort. Next compare independent trade and repeat probabilities reconciled into one distribution against joint training, then inspect manpower and low-HP subgroups. Development spectator forecasts only. Validation and independent confirmation remain closed.

@@ -1,5 +1,8 @@
 """Integrate mutually exclusive trade/repeat forecasts into responder win value. Development only."""
 
+import argparse
+from functools import partial
+
 import numpy as np
 import pandas as pd
 from gapfresh16 import rotate
@@ -9,7 +12,7 @@ from worldpreaim16 import fit
 from worldrepeat16 import OUT, joint, main, targets
 
 
-def evaluate(frame, k, stop, g, a, truth, models, now, age):
+def evaluate(frame, k, stop, g, a, truth, models, now, age, *, controls=False):
     target = targets(frame, k, stop, g, a, truth)
     n = len(frame)
     row = np.arange(n)
@@ -71,14 +74,26 @@ def evaluate(frame, k, stop, g, a, truth, models, now, age):
         pred["context"] = mix(rich, p, target)
         pred["actor_hp"] = mix(casualty(slots), p, target)
         pred["wrong_hp"] = mix(casualty(slots), p, target, casualty(swaps))
+        if controls:
+            from worldrepeataux16 import controls as neural
+
+            second = np.where((target >= 10) & (target < 20), target - 10, 10)
+            repeat_weights = joint(z, g, a, second, series, fold)
+            pred["state_repeat"] = mix(flags[:, :11, :1], repeat_weights, second, base=state)
+            pred.update(neural(z, state, g, a, target, win, series, fold))
         for name, v in pred.items():
             assert ((v > 0) & (v < 1)).all()
             err = (v - win) ** 2
             for ref in dict.fromkeys(
                 [
-                    "state" if name.startswith("state_") else "direct",
+                    "state" if name.startswith(("state_", "net_")) else "direct",
+                    *(["state_both"] if name in ("state_repeat", "net_mix", "net_aux") else []),
                     dict(
                         state_trade="state",
+                        state_repeat="state_trade",
+                        net_direct="direct",
+                        net_aux="net_direct",
+                        net_mix="net_aux",
                         state_both="state_trade",
                         both="trade",
                         context="both",
@@ -105,8 +120,11 @@ def evaluate(frame, k, stop, g, a, truth, models, now, age):
                         logloss=-np.log(np.where(win, v, 1 - v)).mean(),
                     )
                 )
-    pd.DataFrame(rows).to_csv(OUT / "worldrepeatwin16_scores.csv", index=False, float_format="%.10f")
+    filename = "worldrepeatwin16_controls.csv" if controls else "worldrepeatwin16_scores.csv"
+    pd.DataFrame(rows).to_csv(OUT / filename, index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
-    main(extension=evaluate, with_state=True)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--controls", action="store_true")
+    main(extension=partial(evaluate, controls=parser.parse_args().controls), with_state=True)
