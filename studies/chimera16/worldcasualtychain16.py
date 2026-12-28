@@ -6,7 +6,27 @@ from scipy.special import expit
 from worldcasualtypair16 import OUT, aux, compare, fit, folds, load_forecasts, main
 
 
-def study(t, ix, log, d, r, q, k, v, role, win, victim, pooled, context, a, b, bank):
+def study(
+    t,
+    ix,
+    log,
+    d,
+    r,
+    q,
+    k,
+    v,
+    role,
+    win,
+    victim,
+    pooled,
+    context,
+    a,
+    b,
+    bank,
+    *,
+    extension=None,
+    prefix="worldcasualtychain16",
+):
     n = len(q)
     a, b = a.reshape(n, 40), b.reshape(n, 40)
     many = (t["dying"][ix][q[:, None], v] <= 160).astype(float)
@@ -120,6 +140,26 @@ def study(t, ix, log, d, r, q, k, v, role, win, victim, pooled, context, a, b, b
             shuffled=pattern(joint(shared[q[:, None], swap], shared)),
             base=freq[fold],
         )
+        if extension is not None:
+            options, extra_tests, extra_values = extension(
+                d,
+                r,
+                q,
+                train,
+                fold,
+                valid,
+                targets,
+                truth,
+                legal,
+                cat,
+                one,
+                z,
+                swap,
+                options,
+                a,
+                b,
+                t["now"][ix, :, :3],
+            )
         scores = {}
         target = 0.998 * win + 0.001
 
@@ -164,6 +204,8 @@ def study(t, ix, log, d, r, q, k, v, role, win, victim, pooled, context, a, b, b
         tests.extend(
             [("same", "base"), ("same", "rotated"), ("shared", "base"), ("shared", "shuffled"), ("shared", "same")]
         )
+        if extension is not None:
+            tests = extra_tests
         compare(rows, d, r, use, 32, "sequence", split, scores, tests, ["joint", *names, "conditional_mass"])
         for name, p in zip(
             ["neural", "aux", "sham"], aux(context, win, truth[:, 1], train, fold, use)[:, :, 0].T, strict=True
@@ -179,6 +221,7 @@ def study(t, ix, log, d, r, q, k, v, role, win, victim, pooled, context, a, b, b
             split,
             winners,
             [
+                *(extra_values if extension is not None else []),
                 ("shared", "direct"),
                 ("same", "direct"),
                 ("order", "direct"),
@@ -191,7 +234,7 @@ def study(t, ix, log, d, r, q, k, v, role, win, victim, pooled, context, a, b, b
         )
         print(split, truth[use].sum(0), flush=True)
     for key, data in [("scores", rows), ("calls", calls)]:
-        pd.DataFrame(data).to_csv(OUT / f"worldcasualtychain16_{key}.csv", index=False, float_format="%.10f")
+        pd.DataFrame(data).to_csv(OUT / f"{prefix}_{key}.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
