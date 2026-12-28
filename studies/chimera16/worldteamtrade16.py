@@ -1,5 +1,7 @@
 """Forecast trade or no trade and name a surviving responder. Development only."""
 
+import argparse
+
 import numpy as np
 import pandas as pd
 import torch
@@ -9,7 +11,7 @@ from worldopenrisk16 import OUT, design, fit, load
 from worldopenvalue16 import aggregate, trades
 
 
-def joint(z, g, a, truth, series, fold):
+def joint(z, g, a, truth, series, fold, *, weight=1.0, seed=None):
     # Eleven slots. Ineligible players masked, final no-trade logit fixed at zero.
     n = len(series)
     x = torch.as_tensor(z, device="cuda", dtype=torch.float64)
@@ -22,7 +24,10 @@ def joint(z, g, a, truth, series, fold):
         train = ~np.isin(series, series[test])
         assert not (train & test).any()
         w = torch.zeros(x.shape[1], device="cuda", dtype=x.dtype, requires_grad=True)
-        opt = torch.optim.LBFGS([w], max_iter=180, line_search_fn="strong_wolfe", tolerance_change=1e-10)
+        if seed is not None:
+            with torch.no_grad():
+                w.copy_(torch.as_tensor(np.random.default_rng(seed).normal(0, 0.3, len(w)), device=w.device))
+        opt = torch.optim.LBFGS([w], max_iter=300, line_search_fn="strong_wolfe", tolerance_change=1e-10)
 
         def logits(w=w):
             out = x.new_full((n, 11), -torch.inf)
@@ -32,11 +37,20 @@ def joint(z, g, a, truth, series, fold):
 
         def closure(opt=opt, logits=logits, w=w, train=train):
             opt.zero_grad()
-            loss = (
-                torch.nn.functional.cross_entropy(logits()[train], target[train], reduction="sum")
-                + w[1:].square().sum()
-                + 0.005 * w[0].square()
-            )
+            raw = logits()[train]
+            labels = target[train]
+            if weight == 1:
+                loss = torch.nn.functional.cross_entropy(raw, labels, reduction="sum")
+            else:
+                pos = labels != 10
+                loss = torch.nn.functional.binary_cross_entropy_with_logits(
+                    raw[:, :10].logsumexp(1), pos.to(x.dtype), reduction="sum"
+                )
+                if weight:
+                    loss = loss + weight * torch.nn.functional.cross_entropy(
+                        raw[pos, :10], labels[pos], reduction="sum"
+                    )
+            loss = loss + w[1:].square().sum() + 0.005 * w[0].square()
             loss.backward()
             return loss
 
@@ -44,12 +58,15 @@ def joint(z, g, a, truth, series, fold):
         closure()
         assert w.grad.abs().max().item() < 0.02
         with torch.no_grad():
-            pred[test] = logits()[test].softmax(1).cpu().numpy()
+            held = logits()[test]
+            probs = held.softmax(1)
+            torch.testing.assert_close(held[:, :10].logsumexp(1).sigmoid(), probs[:, :10].sum(1))
+            pred[test] = probs.cpu().numpy()
     np.testing.assert_allclose(pred.sum(1), 1)
     return pred
 
 
-def main():
+def main(*, weights=False):
     d, x, k, age, stop = load()
     live = x[:, 5, :, 5] > 0
     valid = (live == (x[:, 1, :, 5] > 0)).all(1) & (live == (x[:, 3, :, 5] > 0)).all(1)
@@ -94,7 +111,26 @@ def main():
     sample = np.random.default_rng(16).integers(len(counts), size=(3000, len(counts)))
     rows = []
     for split, fold in [("series", ids % 5), ("maps", np.unique(frame["map"].to_numpy(), return_inverse=True)[1])]:
-        predictions = {name: joint(z, g, a, truth, series, fold) for name, z in models.items()}
+        if weights:
+            wrong = truth.copy()
+            wrong[g[y]] = peer[y]
+            np.testing.assert_array_equal(wrong != truth, event & (count > 1))
+            predictions = {}
+            for name, weight, seed in [
+                ("support", 1, None),
+                ("binary_only", 0, None),
+                ("binary_17", 0, 17),
+                ("binary_31", 0, 31),
+                ("quarter", 0.25, None),
+                ("half", 0.5, None),
+                ("double", 2, None),
+                ("wrong", 1, None),
+            ]:
+                predictions[name] = joint(
+                    models["support"], g, a, wrong if name == "wrong" else truth, series, fold, weight=weight, seed=seed
+                )
+        else:
+            predictions = {name: joint(z, g, a, truth, series, fold) for name, z in models.items()}
         # Replace only the team probability. Retain the same conditional player distribution.
         team = fit(np.c_[aggregate(models["support"], g, n), sums], event, fold, series)
         q = predictions["support"].copy()
@@ -108,6 +144,8 @@ def main():
             exact = actor == truth
             err = (prob - event) ** 2
             ref = "support" if name in ("direct", "swap") else "own" if name == "support" else "geometry"
+            if weights:
+                ref = "support" if name == "direct" else "binary_only"
             diff = err - (predictions[ref][:, :10].sum(1) - event) ** 2
             totals = np.bincount(ids, weights=diff)
             lo, hi = np.quantile(totals[sample].sum(1) / counts[sample].sum(1), [0.025, 0.975])
@@ -143,8 +181,11 @@ def main():
                         quarter=(call & exact & (stop[take] >= 48)).sum(),
                     )
                 )
-    pd.DataFrame(rows).to_csv(OUT / "worldteamtrade16_scores.csv", index=False, float_format="%.9f")
+    filename = "worldteamtrade16_weights.csv" if weights else "worldteamtrade16_scores.csv"
+    pd.DataFrame(rows).to_csv(OUT / filename, index=False, float_format="%.9f")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--weights", action="store_true")
+    main(weights=parser.parse_args().weights)

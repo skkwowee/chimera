@@ -2458,3 +2458,17 @@ Series team Brier was .025178 joint support vs .026121 direct (direct minus join
 Among 288 actual trades with multiple possible responders, geometry named 264 correctly and joint support named 261. This conditions on an event occurring. At a 25% team threshold, joint support called 383, expected 182.5 successes, caught 171/302 and raised 212 false alarms. Correct player on 153 calls, including 53 at least 250 ms early. Series joint loss .094208 comprised .087111 binary plus .007097 attributable to identity. Occurrence remains the main bottleneck.
 
 Next retain the identical player logits and log-sum-exp pooling but train on team occurrence alone to isolate the contribution of identity supervision. Development spectator only. No inference of actual perception or causal effect. Validation and independent confirmation remain closed.
+
+## Is naming the responder necessary to forecast team trades?
+
+Run worldteamtrade16.py --weights. Keep support features, regularization, folds and player scoring identical. Team-only training applies binary cross entropy to the log-sum-exp of eligible responder logits against a zero no-trade logit. Add conditional identity loss on observed trades at weights .25, .5, 1 and 2. Weight 1 uses ordinary joint cross entropy. Check that the sigmoid team probability equals summed responder probability. Three team-only starts matched within .000000002 Brier. Original joint and pooled scores reproduced exactly.
+
+| Development | Pooled direct | Team only | Joint | Wrong identity |
+|---|---:|---:|---:|---:|
+| Series Brier | .026121 | .025252 | .025178 | .030947 |
+| Map Brier | .026258 | .025241 | .025355 | .031408 |
+| Series correct actor given multi-responder trade / 288 | 261 | 264 | 261 | 88 |
+
+Direct reuses joint conditional identity. Joint minus team-only Brier was −.000074 [−.000228,+.000081] by series and +.000115 [−.000055,+.000299] in map refits. Most of the previous series improvement survives without actor labels. Wrong labels rotate the training responder to a living teammate on all 288 multi-responder trades, preserving team outcomes. This hurts both tasks. It does not establish that true labels help over omitting identity loss.
+
+At 25% team-only caught 171/302 with 216 false alarms, named 154 correctly and named 54 a quarter second early. Joint caught 171 with 212 false alarms. No consistent reason to increase identity weight. Next test whether an explicit competing outcome for a second kill by the original attacker improves trade occurrence and calibration. Development spectator analysis only. No inference about awareness or causal impact. Validation and independent confirmation remain closed.
