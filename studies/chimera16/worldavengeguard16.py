@@ -99,6 +99,7 @@ def study(
         co = fit(x, truth, h, w[:, idx], True, pen=30)
         return np.exp((x * co[fold[k]]).sum(1))
 
+    cache["guard_designs"] = base, roster
     raw = rates(base)
     den = pool(rates(roster))
     mass = den / (1 + den)
