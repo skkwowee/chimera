@@ -1845,3 +1845,13 @@ Across 6,634 strict development reads, directed pair and time Brier .518890 beat
 At 20% the early window had 2,689 correct pair calls against 2,694 expected and 2,395 false alarms. Even at 5% the late window caught just 2 of 228 events with 124 false alarms. Keep this offline. Winner Brier .158363 vs .158337 for cause alone and .158379 direct gave no clear timing benefit.
 
 Next test whether the damage removes a player or leaves them vulnerable to a follow-up. Compare conditional lethal and remaining HP forecasts against cause alone with matched direct features. Validation and independent confirmation remain closed.
+
+## Target health after the next hit
+
+worldinjuryseverity16.py holds the +16 directed race fixed. For each hypothetical hit predict target death that tick, survival with at most 30 HP, or survival above 30 HP. Death uses the death record. Estimate survivor HP by subtracting all recorded damage after +16 through the hit tick. The 30 HP split is exploratory. It does not represent a guaranteed weapon breakpoint.
+
+Among 301 strict event edges aligned to exact pose snapshots, 64 reconstructed HP values disagreed, all on survivors and none across the 30 HP boundary. The discrepancy remains unexplained. Across all event edges 19 had competing same-tick damage, seven deaths lacked matching gun attribution and ten reconstructed zero indicators disagreed with death records. The sensitivity analysis excludes reads with any such flags, snapshot disagreements or tied edges from scoring only. Retain coarse categories and avoid precise HP claims.
+
+Strict joint Brier .594275 beat training cause rates .699640. Target health and armor already reached .596705. Additional context improved by .002430 (series difference interval −.003589 to −.001190), also on team and map refits and 6,455 filtered reads (.596195 vs .598694). Death alone was inconclusive against health and armor. At 25% the filtered death calls had 968 hits vs 928 expected, 884 false alarms and only ten correct half a second early. Offline only.
+
+Winner Brier .158592 vs cause .158480 and matched direct .158570 gave no gain. Next test whether the next exchange after a nonlethal hit concentrates on the weakened target or switches to a teammate, with fixed health and exposure controls. Development only. Validation and independent confirmation remain closed.
