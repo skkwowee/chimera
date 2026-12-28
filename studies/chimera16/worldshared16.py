@@ -6,7 +6,24 @@ from scipy.special import expit
 from worldregroup16 import OUT, compare, fit, folds, load_forecasts, main
 
 
-def study(t, d, ix, first, r, k, q, ally, foe, movement, tags, win):
+def study(
+    t,
+    d,
+    ix,
+    first,
+    r,
+    k,
+    q,
+    ally,
+    foe,
+    movement,
+    tags,
+    win,
+    *,
+    extension=None,
+    attribution=None,
+    prefix="worldshared16",
+):
     n = len(r)
     u = np.repeat(q, 16)
     role = np.tile(np.repeat(np.arange(4), 4), n)
@@ -112,6 +129,11 @@ def study(t, d, ix, first, r, k, q, ally, foe, movement, tags, win):
     bank = dict(mean=design(None, True), current=design(0, False), full=design(0, True), wrong=design(1, True))
     for name, mode in [("project", 0), ("peer", 2), ("reverse", 1)]:
         bank[name] = np.c_[bank["current"], ahead(projected(mode))]
+    tests = [("full", other) for other in ["mean", "current", "wrong"]]
+    tests.extend([("project", other) for other in ["current", "peer", "reverse"]])
+    extra = [("direct", "base"), ("full", "direct"), ("full", "motion")]
+    if extension is not None:
+        bank, tests, extra, direct, opportunity = extension(t, ix, k, q, ally, foe, bank, direct, ahead)
     rows = []
     calls = []
     for split in ["teams", "maps", "strict"]:
@@ -170,8 +192,9 @@ def study(t, d, ix, first, r, k, q, ally, foe, movement, tags, win):
                         half=(ok & (lag >= 96)).sum(),
                     )
                 )
-        tests = [("full", other) for other in ["mean", "current", "wrong"]]
-        tests.extend([("project", other) for other in ["current", "peer", "reverse"]])
+        comparisons = tests
+        if attribution is not None:
+            comparisons = tests + attribution(scores)
         compare(
             rows,
             d,
@@ -181,7 +204,7 @@ def study(t, d, ix, first, r, k, q, ally, foe, movement, tags, win):
             "next",
             split,
             scores,
-            tests,
+            comparisons,
             ["joint", "role", "trade", "equal", "trader", "ally_target"],
         )
         compare(
@@ -193,12 +216,12 @@ def study(t, d, ix, first, r, k, q, ally, foe, movement, tags, win):
             "value",
             split,
             winners,
-            tests + [("direct", "base"), ("full", "direct"), ("full", "motion")],
+            tests + extra,
             ["winner"],
         )
         print(split, calls[-3], flush=True)
     for suffix, data in [("scores", rows), ("calls", calls)]:
-        pd.DataFrame(data).to_csv(OUT / f"worldshared16_{suffix}.csv", index=False, float_format="%.10f")
+        pd.DataFrame(data).to_csv(OUT / f"{prefix}_{suffix}.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":

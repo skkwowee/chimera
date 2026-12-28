@@ -1903,3 +1903,13 @@ Follow-up using exactfield's cached projections from movement through +64. Move 
 Strict joint Brier .585617 improved 6.0% over current .623067 (series difference interval −.046706 to −.028149), also beating teammate velocity substitution .604422 and reverse .617036. All three comparisons held on team and map refits. Named trader Brier .207542 vs .216746 current. At 25% the projection correctly named 61 of 187 traders with 79 false alarms, 58.11 hits expected and 25 correct at least half a second early. Offline only.
 
 Integrated winner Brier .199590 vs .199747 current remained inconclusive. Next isolate opener, teammate and enemy displacement, and separate individual opening lines from simultaneous coverage. Development only. Validation and independent confirmation remain closed.
+
+## Which projected movements carry information?
+
+worldmover16.py refits all eight combinations of motion for the opener, four allies and four surviving opponents. Freeze each selected group's projected positions only. Keep current features fixed. For two stationary endpoints use static map rays, consistent with the projected rays ignoring smoke and flash. The CSV names opener, ally and enemy denote the frozen group. Following [trajectory attribution work](https://arxiv.org/abs/2110.05304), average each group's incremental Brier reduction over all six reveal orders. Verified the three contributions sum to the full gain per read. This attributes predictive information to groups, not causal effects or individual merit.
+
+Across 1,373 strict development 5v4s, projection improved joint opponent and role Brier by .026836 over static rays (series interval .018655 to .035378). Opponent motion accounted for .016895, about 63%, vs .006780 opener and .003160 allies. The opponent contribution held in team (.015709) and map (.016100) refits. Ally intervals included zero. The endpoint explicitly identifies an opponent, so this does not establish which team played better.
+
+102 reads had both projected lines to the same threat at the same sampled horizon. Matching times showed no clear advantage over cyclically shifting ally coverage (.000599 gain, interval −.000083 to .001242). The original pooled projection reproduced .585617 and 61 correct named traders in 140 calls at 25%, including 25 at least half a second early. Winner Brier remained inconclusive against direct with projected summaries (difference +.000076). Offline only.
+
+Next distinguish predicting opponent identity from direction and role. Hold opponent probabilities fixed while testing whether return angles and support change who wins the exchange. Development only. Validation and independent confirmation remain closed.
