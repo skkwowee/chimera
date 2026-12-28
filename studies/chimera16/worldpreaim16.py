@@ -58,7 +58,7 @@ def load(delay=8):
     return d.iloc[r[q]].reset_index(drop=True), x[q, 0], x[q, -1], k[q], t[q] - start[q], shots[eligible[m]], x[q, 1:-1]
 
 
-def fit(x, y, fold, series, *, masks=None, coefficients=False):
+def fit(x, y, fold, series, *, masks=None, coefficients=False, sample_weight=None):
     # Series-disjoint ridge logistic fits on CUDA.
     a = torch.as_tensor(x, device="cuda", dtype=torch.float64)
     b = torch.as_tensor(y, device="cuda", dtype=a.dtype)
@@ -73,12 +73,18 @@ def fit(x, y, fold, series, *, masks=None, coefficients=False):
         assert train.any() and not (train & test).any()
         z = a[train]
         v = b[train]
+        scale = 1.0
+        if sample_weight is not None:
+            scale = torch.as_tensor(sample_weight[train], device=a.device, dtype=a.dtype)
+            scale = scale / scale.mean()
         reg = torch.eye(z.shape[1], device=a.device, dtype=a.dtype) * 2
         reg[0, 0] = 0.01
         beta = torch.zeros_like(reg[0])
         for _ in range(20):
             p = torch.sigmoid(z @ beta)
-            step = torch.linalg.solve(z.T @ ((p * (1 - p))[:, None] * z) + reg, z.T @ (p - v) + reg @ beta)
+            step = torch.linalg.solve(
+                z.T @ ((scale * p * (1 - p))[:, None] * z) + reg, z.T @ (scale * (p - v)) + reg @ beta
+            )
             beta -= step
             if step.abs().max().item() < 1e-7:
                 break

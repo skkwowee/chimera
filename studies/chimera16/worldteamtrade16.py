@@ -11,7 +11,7 @@ from worldopenrisk16 import OUT, design, fit, load
 from worldopenvalue16 import aggregate, trades
 
 
-def joint(z, g, a, truth, series, fold, *, weight=1.0, seed=None, competing=False):
+def joint(z, g, a, truth, series, fold, *, weight=1.0, seed=None, competing=False, sample_weight=None):
     # One or two directions with ten player slots each and a zero residual logit.
     slots = 20 if competing else 10
     assert not competing or (weight == 1 and seed is None)
@@ -29,6 +29,11 @@ def joint(z, g, a, truth, series, fold, *, weight=1.0, seed=None, competing=Fals
         if seed is not None:
             with torch.no_grad():
                 w.copy_(torch.as_tensor(np.random.default_rng(seed).normal(0, 0.3, len(w)), device=w.device))
+        scale = None
+        if sample_weight is not None:
+            assert weight == 1
+            scale = torch.as_tensor(sample_weight[train], device=x.device, dtype=x.dtype)
+            scale = scale / scale.mean()
         opt = torch.optim.LBFGS([w], max_iter=300, line_search_fn="strong_wolfe", tolerance_change=1e-10)
 
         def logits(w=w):
@@ -42,11 +47,13 @@ def joint(z, g, a, truth, series, fold, *, weight=1.0, seed=None, competing=Fals
                 out[row, slot] = scores
             return out
 
-        def closure(opt=opt, logits=logits, w=w, train=train):
+        def closure(opt=opt, logits=logits, w=w, train=train, scale=scale):
             opt.zero_grad()
             raw = logits()[train]
             labels = target[train]
-            if weight == 1:
+            if scale is not None:
+                loss = (torch.nn.functional.cross_entropy(raw, labels, reduction="none") * scale).sum()
+            elif weight == 1:
                 loss = torch.nn.functional.cross_entropy(raw, labels, reduction="sum")
             else:
                 pos = labels != 10

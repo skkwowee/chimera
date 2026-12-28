@@ -2531,3 +2531,18 @@ worldmanpower16.py reproduces both previous last-player scores. Across 7,797 uni
 Retain raw counts throughout. Exact count-pair indicators plus last-player flags gave .134220 series and .136232 maps. Scaling the pair indicators by .25 to increase shrinkage gave .134183 and .136265. Adding log counts instead of flags gave .133966 and .136240, improving over flags by −.000599 [−.000986,−.000216] and −.000547 [−.000896,−.000178]. On the 6,413 observations with multiple survivors per team the corresponding gains persisted at −.000663 and −.000628. Average resources and side-specific clock interactions did not consistently improve the flag model.
 
 The log-count model with predicted competing events also beat its matched direct fit (.134536 series, .136716 maps). Exploratory comparisons on repeated triggers. Next check selection against round clocks, side labels and endpoint inclusion, then refit with equal weight per round. Development only. No causal or player-perception inference. Validation and independent confirmation remain closed.
+
+## Winner audit and equal round influence
+
+worldroundaudit16.py found all 1,811 development rounds represented. The winner in each round agreed across its observation rows. Scoreboard increments in the following round verified 1,728 labels after side switches. The 83 demo finales lack a successor, including 15 of the 284 lone-killer observations. Independent reconstruction from the player death stream and plant clocks reproduced the exact 304 qualifying preplant lone-killer trigger keys before the +32 filter. No duplicated eligible trigger ticks.
+
+When one killer remained against at least two opponents, the opponents won 299/304 preplant observations before filtering and 280/284 after. Postplant the corresponding unfiltered count was 137/146. The 284 represent 254 rounds. The killer won four observations across three rounds, all as T with a later plant. Future plant status is audit-only. Median trigger time was 76.5 seconds. The checks support label alignment and show the high rate predates the survival filter. They do not explain it fully or establish a general clutch rate.
+
+worldroundweight16.py weights each eligible trigger by the reciprocal of the number in its round for both transition and winner training, normalizing to mean one in each training fold. This uses complete round counts for retrospective weighting only. Score with the same weights and resample series. The 7,797 observations cover 1,778 rounds.
+
+| Round-average winner Brier | Last indicators | Log counts | Log counts direct |
+|---|---:|---:|---:|
+| Series | .127459 | .127005 | .127447 |
+| Maps | .129911 | .129506 | .129851 |
+
+Log counts plus competing transitions beat the matched direct fit by .000442 series and .000345 maps. Both paired intervals exclude zero. With equal weight per trigger at scoring, the same refitted model scored .134925 and .137571, worse than the earlier trigger-trained .133966 and .136240. The lower round-average scores reflect a different target population. Next compare training weights on both score definitions and a first-trigger-only sample to control future-dependent weighting. Development only. Validation and independent confirmation remain closed.

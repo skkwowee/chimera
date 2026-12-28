@@ -12,7 +12,7 @@ from worldpreaim16 import fit
 from worldrepeat16 import OUT, joint, main, targets
 
 
-def evaluate(frame, k, stop, g, a, truth, models, now, age, *, controls=False, audit=None):
+def evaluate(frame, k, stop, g, a, truth, models, now, age, *, controls=False, audit=None, round_audit=None):
     target = targets(frame, k, stop, g, a, truth)
     n = len(frame)
     row = np.arange(n)
@@ -52,16 +52,24 @@ def evaluate(frame, k, stop, g, a, truth, models, now, age, *, controls=False, a
     ids = np.unique(series, return_inverse=True)[1]
     counts = np.bincount(ids)
     sample = np.random.default_rng(16).integers(len(counts), size=(3000, len(counts)))
+    weight = None
+    if round_audit is not None:
+        rid = frame.groupby(["series", "demo", "round"]).ngroup().to_numpy()
+        weight = 1 / np.bincount(rid)[rid]
+        assert np.isclose(weight.sum(), 1778)
     rows = []
     for split, fold in [("series", ids % 5), ("maps", np.unique(frame["map"].to_numpy(), return_inverse=True)[1])]:
-        p = joint(z, g, a, target, series, fold, competing=True)
-        solo = joint(z, g, a, truth, series, fold)
+        p = joint(z, g, a, target, series, fold, competing=True, sample_weight=weight)
+        solo = joint(z, g, a, truth, series, fold, sample_weight=weight)
         assert np.allclose(p.sum(1), 1)
-        pred = dict(direct=fit(direct, win, fold, series), state=fit(state, win, fold, series))
+        pred = dict(
+            direct=fit(direct, win, fold, series, sample_weight=weight),
+            state=fit(state, win, fold, series, sample_weight=weight),
+        )
 
         def mix(features, weights, obs, alternate=None, fold=fold, base=direct):
             x = np.c_[base, features[row, obs]]
-            _, beta = fit(x, win, fold, series, coefficients=True)
+            _, beta = fit(x, win, fold, series, coefficients=True, sample_weight=weight)
             raw = (base * beta[:, : base.shape[1]]).sum(1)
             f = features if alternate is None else alternate
             branch = expit(raw[:, None] + (f * beta[:, None, base.shape[1] :]).sum(2))
@@ -69,6 +77,27 @@ def evaluate(frame, k, stop, g, a, truth, models, now, age, *, controls=False, a
 
         pred["state_trade"] = mix(flags[:, :11, :1], solo, truth, base=state)
         pred["state_both"] = mix(flags, p, target, base=state)
+        if round_audit is not None:
+            round_audit(
+                split,
+                fold,
+                series,
+                z,
+                g,
+                a,
+                target,
+                solo,
+                p,
+                flags,
+                state,
+                mix,
+                pred,
+                win,
+                now[row, k, 5],
+                number,
+                weight,
+            )
+            continue
         if audit is not None:
             audit(split, fold, series, z, g, a, target, solo, p, flags, state, mix, pred, win, now[row, k, 5], number)
             continue
@@ -123,7 +152,7 @@ def evaluate(frame, k, stop, g, a, truth, models, now, age, *, controls=False, a
                         logloss=-np.log(np.where(win, v, 1 - v)).mean(),
                     )
                 )
-    if audit is not None:
+    if audit is not None or round_audit is not None:
         return
     filename = "worldrepeatwin16_controls.csv" if controls else "worldrepeatwin16_scores.csv"
     pd.DataFrame(rows).to_csv(OUT / filename, index=False, float_format="%.10f")
