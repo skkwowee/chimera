@@ -7,7 +7,7 @@ from worldkillrays16 import elapsed, paths, rays
 from worldkillrhythm16 import main, pose, rhythm, trigger
 
 
-def prepare(d, r, q, tick, current, prior, past, *args, extension=None):
+def prepare(d, r, q, tick, current, prior, past, *args, extension=None, detailed=False):
     frame, age = elapsed(d, r, tick)
     return rhythm(
         d,
@@ -18,7 +18,7 @@ def prepare(d, r, q, tick, current, prior, past, *args, extension=None):
         prior,
         past,
         *args,
-        extension=partial(access, frame, age, prior, past, extension=extension),
+        extension=partial(access, frame, age, prior, past, extension=extension, detailed=detailed),
     )
 
 
@@ -42,6 +42,7 @@ def access(
     context,
     *,
     extension=None,
+    detailed=False,
 ):
     base = features["family"]
     wall, smoke = rays(frame, current, age / 64)
@@ -54,7 +55,7 @@ def access(
     )
     origin = current.copy()
     origin[:, :, :2] -= delta * (16 / 15) * valid[:, :, None]
-    row, a, b, options = paths(frame, current, origin)
+    row, a, b, options = paths(frame, current, origin, detailed=detailed)
     idx = np.full(wall.shape, -1)
     idx[row, a, b] = np.arange(len(row))
     edge = idx[u, i, j]
@@ -62,6 +63,9 @@ def access(
     possible = available & valid[u, i]
     # Only move the prospective shooter. Ignore future changes in utility.
     grid = options[edge, :, :, 0] & possible[:, None, None]
+    if detailed:
+        assert extension is not None
+        grid = grid[:, :5][:, :, [1, 3, 7]]
     trade = base[:, 7] > 0
     for mode in range(5):
         hit = grid[:, mode].any(1) & trade

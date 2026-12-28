@@ -18,7 +18,7 @@ from history16 import OUT, development, load_forecasts
 from sight16 import TriangleMesh, clear, rtcore_scene
 
 
-def paths(d, now, past):
+def paths(d, now, past, *, detailed=False):
     side = np.arange(10) // 5
     live = now[..., 5] > 0
     assert (past[..., 5][live] > 0).all()
@@ -31,9 +31,14 @@ def paths(d, now, past):
     other = step[np.arange(len(step))[:, None], rotate(live)]
     yaw = np.deg2rad(now[..., 3])
     left = 25 * np.stack([-np.sin(yaw), np.cos(yaw), np.zeros_like(yaw)], -1)
-    options = np.stack([step, -step, other, left, -left], axis=2)
+    directions = [step, -step, other, left, -left]
+    if detailed:
+        forward = 25 * np.stack([np.cos(yaw), np.sin(yaw), np.zeros_like(yaw)], -1)
+        directions.extend([forward, -forward])
+    options = np.stack(directions, axis=2)
+    times = tuple(range(1, 9)) if detailed else (2, 4, 8)
     # Shot from i toward j when only i, only j, or both move.
-    data = np.zeros((len(e), 5, 3, 3), bool)
+    data = np.zeros((len(e), len(directions), len(times), 3), bool)
     for name, ix in d.groupby("map").indices.items():
         tri = np.fromfile(Path.home() / ".awpy" / "tris" / f"de_{name}.tri", dtype="<f4").reshape(-1, 3, 3)
         scene = rtcore_scene.EmbreeScene()
@@ -49,7 +54,7 @@ def paths(d, now, past):
         eye[..., 2] += 64 - 18 * now[ix, :, 11]
         body = pos.copy()
         body[..., 2] += 45 - 14 * now[ix, :, 11]
-        for j in range(5):
+        for j in range(len(directions)):
             stride = options[ix, :, j]
             move = live[ix] & (np.linalg.norm(stride, axis=-1) > 0)
             shift = np.zeros_like(stride)
@@ -59,9 +64,9 @@ def paths(d, now, past):
                         p = (start + shift)[move]
                         move[move] = clear(scene, p, p + stride[move])
                 shift[move] += stride[move]
-                if tick not in (2, 4, 8):
+                if tick not in times:
                     continue
-                k = (2, 4, 8).index(tick)
+                k = times.index(tick)
                 for s, (i1, i2) in enumerate(((True, False), (False, True), (True, True))):
                     src = eye[row, u] + shift[row, u] * i1
                     dst = shift[row, v] * i2
