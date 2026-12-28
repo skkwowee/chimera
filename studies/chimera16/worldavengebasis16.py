@@ -9,7 +9,7 @@ from scipy.special import expit
 from worldavengeadvance16 import OUT, compare, run, study
 
 
-def basis(rows, split, meta, g, use, k, sw, truth, down, ctx, side, pool, full, risk, value, y, values, f):
+def state_design(ctx, side, use):
     n0, n1, h0, h1, hp = ctx[:, -5:].T
     assert ctx.shape[1] == 24
     np.testing.assert_allclose(ctx[use, 3] + ctx[use, 4], (n0 + n1)[use] + 1)
@@ -26,6 +26,11 @@ def basis(rows, split, meta, g, use, k, sw, truth, down, ctx, side, pool, full, 
     state = np.c_[keep, hp, extra[:, [0, 2, 3, 4]], basic]
     raw = np.c_[keep, hp, extra[:, [0, 2, 3, 4]], n0, n1, h0, h1]
     assert np.linalg.matrix_rank(state[use]) == np.linalg.matrix_rank(previous[use])
+    return state, raw, previous
+
+
+def basis(rows, split, meta, g, use, k, sw, truth, down, ctx, side, pool, full, risk, value, y, values, f):
+    state, raw, previous = state_design(ctx, side, use)
     danger = side[:, None] * np.column_stack([pool(f[:, i]) for i in [4, 5, 6, 9, 10]])
     event = pool(truth)
     mass = pool(full)
