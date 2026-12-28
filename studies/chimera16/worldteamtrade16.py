@@ -80,7 +80,7 @@ def joint(z, g, a, truth, series, fold, *, weight=1.0, seed=None, competing=Fals
     return pred
 
 
-def main(*, weights=False, extension=None, with_state=False):
+def main(*, weights=False, extension=None, with_state=False, with_history=False):
     d, x, k, age, stop = load()
     live = x[:, 5, :, 5] > 0
     valid = (live == (x[:, 1, :, 5] > 0)).all(1) & (live == (x[:, 3, :, 5] > 0)).all(1)
@@ -121,6 +121,9 @@ def main(*, weights=False, extension=None, with_state=False):
     )
     if extension is not None:
         extra = (now, age[take] + 32) if with_state else ()
+        if with_history:
+            assert with_state
+            extra += (x[take, 1], x[take, 3])
         return extension(frame, k[take], stop[take], g, a, truth, models, *extra)
     series = frame.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
