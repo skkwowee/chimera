@@ -12,8 +12,9 @@ from worldrefresh16 import OFF, ROOT
 from worldrefresh16 import main as run
 
 
-def read(clocks, tick, actor, dead, current, after, row, p, q):
-    assert OFF[5] == 8
+def read(clocks, tick, actor, dead, current, after, row, p, q, offset=8):
+    frame = int(np.flatnonzero(offset == OFF).item())
+    assert offset in (8, 16, 24, 32)
     d = development()[0]
     r = core()["r"]
     ids = d.assign(idx=np.arange(len(d))).groupby(["series", "demo", "round"]).idx.transform("min").to_numpy()[r]
@@ -25,12 +26,12 @@ def read(clocks, tick, actor, dead, current, after, row, p, q):
         with np.load(ROOT / f"{series}_{demo}.npz") as f:
             lookup = {(t, a, b): i for i, (t, a, b) in enumerate(zip(f["t"], f["p"], f["w"], strict=True))}
             take = [lookup[tick[i], actor[i], dead[i]] for i in sel]
-            x = f["x"][take, :6]
+            x = f["x"][take, : frame + 1]
             np.testing.assert_array_equal(x[:, 4], current[sel])
-            mid[sel] = x[:, 5]
+            mid[sel] = x[:, frame]
     valid = ((mid[:, :, 5] > 0) == after).all(1) & ~mid[:, :, 13].any(1)
     u, s, v = row[valid[row]], p[valid[row]], q[valid[row]]
-    data, _ = refresh(u, s, v, tick, mid, after, offset=8)
+    data, _ = refresh(u, s, v, tick, mid, after, offset=offset)
     keep = data["hit"][:, 0] > 0
     u, s, v = u[keep], s[keep], v[keep]
     with np.load(OUT / "popfire-local.npz") as f:
@@ -39,7 +40,7 @@ def read(clocks, tick, actor, dead, current, after, row, p, q):
     for k, i, j in zip(u, s, v, strict=True):
         lo, hi = np.searchsorted(log[:, 0], [ids[k], ids[k] + 1])
         _, stamp, a, b, gun, kind, hp = log[lo:hi].T
-        dt = stamp - tick[k]
+        dt = stamp - tick[k] - offset + 8
         pair = (a == i) & (b == j) & (gun == 1)
         hit = pair & (kind == 0) & (hp > 0)
         early = hit & (dt > 0) & (dt <= 8)
@@ -84,9 +85,11 @@ def study(
     cache,
     rows,
     calls,
+    offset=8,
+    collect=None,
 ):
     if not cache:
-        cache["data"] = read(clocks, tick, actor, dead, current, after, row, p, q)
+        cache["data"] = read(clocks, tick, actor, dead, current, after, row, p, q, offset)
     mid, u, s, v, damage, flash, (count, age, follow, lethal, lead) = cache["data"]
     assert (lethal <= follow).all()
     n = np.bincount(u, minlength=len(g))
@@ -116,6 +119,9 @@ def study(
 
     def facing(a):
         return np.c_[timing, near, a, reverse, flash[:, 0], a * flash[:, 0], flash[:, 2:]]
+
+    if collect is not None:
+        return collect(u, base, timing, facing(aim), facing(swap), follow, lethal, lead)
 
     def predict(x, label):
         co = fit(x, label * 0.998 + 0.001, np.arange(len(u)), w[:, u] / n[u], True, pen=30)[fold[u]]
