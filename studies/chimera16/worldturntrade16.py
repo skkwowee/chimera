@@ -37,6 +37,7 @@ def turns(
     trader,
     *,
     builder=None,
+    response=None,
 ):
     # An already-dead opening victim can still receive kill credit.
     posthumous = (trader == t["v"][ix]) & traded & (parity <= 64)
@@ -79,6 +80,31 @@ def turns(
         flatten(pair(clear)),
         flatten(np.exp(-np.linalg.norm(x[q[:, None], f, :3] - x[q, k, None, :3], axis=2) / 600)),
     ]
+
+    if response is not None:
+        return response(
+            rows,
+            calls,
+            d,
+            r,
+            q,
+            use,
+            split,
+            train,
+            fold,
+            model,
+            win,
+            t,
+            ix,
+            k,
+            f,
+            current,
+            pool,
+            base,
+            bomb,
+            side,
+            paths,
+        )
 
     def forecast(z):
         design = np.c_[pool, flatten(z)]
