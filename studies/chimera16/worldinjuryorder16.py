@@ -22,7 +22,7 @@ def deaths(z):
     return np.array(result).T
 
 
-def injury_data():
+def injury_data(with_counts=False):
     z, d, bank, x, after, line, aim, _, _, _ = panel()
     r, i, j = z["r"], z["i"], z["j"]
     q = np.arange(len(r))
@@ -41,7 +41,10 @@ def injury_data():
     full = np.c_[base, support, sign[:, None] * support]
     signed = np.c_[full, sign[:, None] * bank["basic"][:, [2, 3, 4, 10, 11, 12, 13, 16, 17, 18, 19]]]
     win = d.win.to_numpy()[r]
-    return d, r, keep, wait, vt, at, helper, killer, sign, base, full, signed, win
+    data = d, r, keep, wait, vt, at, helper, killer, sign, base, full, signed, win
+    if with_counts:
+        return (*data, (after[:, :, 5] > 0).reshape(len(r), 2, 5).sum(2))
+    return data
 
 
 def main():
