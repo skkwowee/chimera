@@ -8,8 +8,9 @@ from worldinjuryangles16 import OUT, compare, fit, folds, load_forecasts, panel,
 from worldinjuryresponder16 import events
 
 
-def main(extension=None, prefix="worldinjurydelayed16"):
-    z, d, bank, x, after, line, aim, old, earlier, _ = panel()
+def main(extension=None, prefix="worldinjurydelayed16", paired=False):
+    rays = {} if paired else None
+    z, d, bank, x, after, line, aim, old, earlier, _ = panel(rays)
     r, i, j = z["r"], z["i"], z["j"]
     q = np.arange(len(r))
     wait = responses(z)
@@ -110,7 +111,8 @@ def main(extension=None, prefix="worldinjurydelayed16"):
     sign = np.where(j < 5, 1, -1)
     direct = np.c_[base, count, sign * count, np.column_stack([total(sign[u] * a) for a in np.c_[align, motion].T])]
     if extension is not None:
-        variants, tests, direct = extension(variants, x, at(-16), after, past, j, u, s, count, total)
+        extra = (direct, rays, base) if paired else ()
+        variants, tests, direct = extension(variants, x, at(-16), after, past, j, u, s, count, total, *extra)
     rows = []
     calls = []
     for split in ["teams", "maps", "strict"]:

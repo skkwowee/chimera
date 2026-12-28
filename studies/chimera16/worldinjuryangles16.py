@@ -30,7 +30,7 @@ def responses(z):
     return wait
 
 
-def panel():
+def panel(ray_cache=None):
     z = sample()
     d = development()[0]
     r, i, j = z["r"], z["i"], z["j"]
@@ -43,7 +43,10 @@ def panel():
 
     def geometry(h):
         x = at(h)
-        clear = cast(d, z, h)[:, :, :, 0] & enemy & (x[:, :, 14, None] < 0.1)
+        rays = cast(d, z, h)
+        if ray_cache is not None:
+            ray_cache[h] = rays
+        clear = rays[:, :, :, 0] & enemy & (x[:, :, 14, None] < 0.1)
         gap = x[:, None, :, :3] - x[:, :, None, :3]
         gap[:, :, :, 2] -= 19
         yaw, pitch = np.deg2rad(x[:, :, 3:5]).transpose(2, 0, 1)
