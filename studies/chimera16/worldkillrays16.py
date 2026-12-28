@@ -9,7 +9,7 @@ from recoverfield16 import OUT, rays
 from worldkillpose16 import main, pose, trigger
 
 
-def visibility(d, r, q, tick, current, prior, past, matched, peer, u, i, j, bank, base):
+def elapsed(d, r, tick):
     frame = d.iloc[r].reset_index(drop=True)
     start = np.zeros(len(r), int)
     for (series, demo), ids in frame.groupby(["series", "demo"]).indices.items():
@@ -19,8 +19,13 @@ def visibility(d, r, q, tick, current, prior, past, matched, peer, u, i, j, bank
         assert (tick[ids] <= bounds[:, 1]).all()
     assert (tick > start).all()
     # Single frame per call. The smoke helper expects regular 32-tick gaps otherwise.
-    wall, smoke = rays(frame, current, (tick - start) / 64)
-    old, fog = rays(frame, prior, (tick - start - 1) / 64)
+    return frame, tick - start
+
+
+def visibility(d, r, q, tick, current, prior, past, matched, peer, u, i, j, bank, base):
+    frame, age = elapsed(d, r, tick)
+    wall, smoke = rays(frame, current, age / 64)
+    old, fog = rays(frame, prior, (age - 1) / 64)
     clear = wall & ~smoke
     ready = clear & (current[:, :, 14, None] < 0.1)
     previous = old & ~fog & (prior[:, :, 14, None] < 0.1)
