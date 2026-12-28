@@ -49,6 +49,7 @@ def study(
     args,
     cache,
     calls,
+    extension=None,
 ):
     now, u, s, v, *_ = cache["inputs"]
     actor = args[11]
@@ -110,6 +111,33 @@ def study(
         ("navMove", "both"),
         ("navMove", "move"),
     ]
+    if extension is not None:
+        extension(
+            rows,
+            split,
+            meta,
+            g,
+            use,
+            k,
+            a,
+            idx,
+            h,
+            now,
+            actor,
+            enemy,
+            cache,
+            args,
+            features,
+            tests,
+            truth,
+            lead,
+            w,
+            fold,
+            pool,
+            nav,
+            valid,
+            calls,
+        )
     obs = np.flatnonzero(truth)
     cond = {}
     joint = {}
@@ -194,8 +222,14 @@ def study(
     print(calls[-1], flush=True)
 
 
-def callback(*args, cache, rows, calls):
-    wrapper(*args, cache=cache, rows=rows, calls=[], extension=partial(study, args=args, cache=cache, calls=calls))
+def callback(*args, cache, rows, calls, extension=None):
+    wrapper(
+        *args,
+        cache=cache,
+        rows=rows,
+        calls=[],
+        extension=partial(study, args=args, cache=cache, calls=calls, extension=extension),
+    )
 
 
 if __name__ == "__main__":
