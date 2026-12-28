@@ -8,14 +8,39 @@ from scipy.special import expit
 from worldplantwindow16 import assign, audit, compare, evaluate, main, study
 
 
-def race(rows, calls, t, ix, k, q, d, r, use, split, train, fold, model, win, rich, dt, base, bomb, side, route, live):
+def race(
+    rows,
+    calls,
+    t,
+    ix,
+    k,
+    q,
+    d,
+    r,
+    use,
+    split,
+    train,
+    fold,
+    model,
+    win,
+    rich,
+    dt,
+    base,
+    bomb,
+    side,
+    route,
+    live,
+    *,
+    extension=None,
+):
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
     parity = np.full(len(r), 961)
+    traded = np.zeros(len(r), bool)
     later = np.zeros(len(r), bool)
     for j, key in enumerate(r):
         lo, hi = np.searchsorted(log[:, 0], [key, key + 1])
-        _, stamp, _, victim, _, kind, _ = log[lo:hi].T
+        _, stamp, attacker, victim, _, kind, _ = log[lo:hi].T
         delay = stamp - t["tick"][ix[j]] - 64
         sel = (kind == 1) & (delay > 0) & (delay <= 960) & (victim >= 0) & (victim < 10)
         alive = live[j].copy()
@@ -24,6 +49,14 @@ def race(rows, calls, t, ix, k, q, d, r, use, split, train, fold, model, win, ri
             alive[victim[sel & (delay == time)]] = False
             if alive[:5].sum() == alive[5:].sum() > 0:
                 parity[j] = time
+                traded[j] = (
+                    (delay == time)
+                    & sel
+                    & (victim == k[j])
+                    & (attacker >= 0)
+                    & (attacker < 10)
+                    & (attacker // 5 != k[j] // 5)
+                ).any()
                 later[j] = h > 0
                 break
     plant = np.where((dt > 0) & (dt <= 960), dt, 961)
@@ -48,6 +81,29 @@ def race(rows, calls, t, ix, k, q, d, r, use, split, train, fold, model, win, ri
             (paths[q, k] & foe).sum(1),
         ]
 
+    if extension is not None:
+        return extension(
+            rows,
+            calls,
+            d,
+            r,
+            q,
+            use,
+            split,
+            train,
+            fold,
+            model,
+            win,
+            base,
+            bomb,
+            side,
+            features,
+            labels,
+            plant,
+            parity,
+            traded,
+            tied,
+        )
     u = np.repeat(q, 2)
     arm = np.tile([0, 1], len(q))
 

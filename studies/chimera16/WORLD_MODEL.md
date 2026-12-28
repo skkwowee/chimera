@@ -1993,3 +1993,15 @@ Three-class Brier was .460543 versus .544430 for training-fold frequencies and .
 At 50% the model called 20 plants first with 12 correct (12.92 expected), eight false and nine correct at least five seconds early. Equalizers had 212 correct in 360 calls (217.86 expected), 148 false and only 37 correct at least five seconds early. Across all reads it expected 81.45 plants first and 537.77 equalizers first. Spectator analysis only.
 
 Integrating the race into winner predictions scored .188993 versus .188285 for matched direct features and .188465 with separate forecasts. No winner gain. Next split immediate trades from later equalizers and test whether predicted casualties alter second-player site access. Development only. Validation and independent confirmation remain closed.
+
+## How early can we identify a trade on the opener?
+
+worldtradetime16.py revisits the previous race. Its original implementation penalized the parity intercept only and smoothed only the separate event targets. With both intercepts free and no event smoothing, reversing the label order reproduced the probabilities within 1e-6. Use .460591 versus .502396 base and .461536 separate for the symmetric comparison.
+
+At +1 second the 1,351 surviving preplant 5v4s exclude first-second trades by design. Among parity-first events, opponents killed the opener on the equalizing tick 86 times in (1,2] seconds after the opening kill and 108 times in (2,5]. The other 339 equalizers include later trades and deaths of other players. Same-tick events cannot resolve ordering. This is a restricted trade proxy.
+
+For the earlier trades, adding bidirectional aim filtered by sight geometry, smoke and flash proxies to site and projected path features cut strict Brier from .053897 to .047712 (series change interval −.009319 to −.003129). The direction held with intervals below zero on both team and map refits. Adding paths over aim was uncertain (.048625 to .047712), as was substituting teammate motion (.047804). Later trades showed little signal (.073850 vs .074249 with site context alone).
+
+At 50% the early model found 18 of 86 trades in 34 calls against 23.35 expected. Only five correct calls had half a second of lead. All seven later calls at 25% were false. Use for spectator replay searches only. These proxies cannot establish what players saw or what caused a kill.
+
+Collapsing timing predictions back to the original race scored .465737 vs .460591 pooled. Winner Brier .189108 was worse than matched direct .188285 (difference interval +.000005 to +.001682). Keep direct for this comparison. Next test updated versus frozen aim on identical surviving fights with fixed future windows, including whether a different teammate takes over. Development only. Validation and independent confirmation remain closed.
