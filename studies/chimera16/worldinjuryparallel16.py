@@ -7,7 +7,7 @@ from worlddamagerescue16 import rotate
 from worldinjuryorder16 import OUT, compare, fit, folds, injury_data, load_forecasts
 
 
-def main():
+def main(extension=None, prefix="worldinjuryparallel16"):
     roster = {}
     d, r, keep, _, vt, at, helper, killer, side, base, full, signed, y, counts = injury_data(
         with_counts=True, roster=roster
@@ -31,6 +31,8 @@ def main():
     alive = roster["after"][:, :, 5] > 0
     lag = np.full_like(alive, 999, dtype=int)
     parallel = np.zeros(len(r), bool)
+    first = np.zeros((len(r), 10, 10), bool)
+    lead = np.zeros(len(r))
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
     for k in q:
@@ -43,6 +45,10 @@ def main():
         for focal in (i[k], j[k]):
             other &= (src != focal) & (dst != focal)
         parallel[k] = (died & other).any()
+        if parallel[k]:
+            lead[k] = dt[died & other].min()
+            selected = died & other & (dt == lead[k])
+            first[k, src[selected], dst[selected]] = True
     np.testing.assert_array_equal(lag[q, i], at)
     np.testing.assert_array_equal(lag[q, j], vt)
     missing = ((lag <= 64) & ~alive).any(1)
@@ -143,6 +149,30 @@ def main():
 
         values = price(matched, True)
         predictions = dict(direct=prob(matched, y), pair=price(matched, False), prior=price(rich, False))
+        if extension is not None:
+            extension(
+                rows,
+                audit,
+                d,
+                r,
+                use,
+                keep,
+                split,
+                w,
+                fold,
+                roster,
+                external,
+                first,
+                lead,
+                matched,
+                coef,
+                observed,
+                focal,
+                fn,
+                predictions,
+                y,
+            )
+            continue
         scores = {}
         for name, f in variants.items():
             weights = w[:, u] / n[u]
@@ -198,7 +228,7 @@ def main():
         )
         print(split, audit[-1], flush=True)
     for suffix, items in [("scores", rows), ("calls", audit)]:
-        pd.DataFrame(items).to_csv(OUT / f"worldinjuryparallel16_{suffix}.csv", index=False, float_format="%.10f")
+        pd.DataFrame(items).to_csv(OUT / f"{prefix}_{suffix}.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":

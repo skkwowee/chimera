@@ -1775,3 +1775,13 @@ Inspired by [Marshall et al.](https://research.tilburguniversity.edu/en/publicat
 Across 61,054 candidate observations, 1,466 died. The full model expected 1,489. At 25% it made 1,007 calls, 402 correct versus 410 expected, 605 false and 121 correct half a second early. These are overlapping spectator observations. No player advice.
 
 Integrating independent deaths outside the pair gave winner .160783 versus .160621 using only focal transitions with identical signed roster summaries, and .161067 direct. Neither strict difference excludes zero. Both refits favored focal transitions over adding independent deaths. Next test competing directed kills across the remaining roster to avoid predicting both sides of one duel independently. Validation and independent confirmation remain closed.
+
+## Competing first kills outside the injured pair
+
+worldinjuryoutside16.py forecasts one directed opposing gun kill within 64 ticks among live players excluding both original participants, or none. A separate duel can be nearby. Of 10,289 strict development reads, 9,884 offered candidates and 878 had an event. Split the single tied first tick across distinct pairs for Brier and omit it from alert counts. Keep no-candidate reads as deterministic null.
+
+With current smoke and flash screened lines and aim, pair Brier .123334 beat resources and distance alone .148844, stale geometry .134711 and symmetric geometry .124910. Preserving every victim probability but distributing it uniformly among shooters gave .130846. Rotating shooters instead gave .145867. At 25% the full model made 459 calls with 216 correct versus 222 expected, 243 false and 54 correct half a second early. The rotation kept call volume and confidence but only 25 correct. Keep offline.
+
+Combine the predicted side of that first kill with the original pair's predicted net deaths, assuming conditional independence. Winner Brier .160365 beat matched direct .161067 (series change interval −.001260 to −.000116). Team and map refits agreed with intervals below zero. Against the stronger focal-only .160621 the gain is uncertain (−.000507 to +.000011). Shooter rotation preserves the side of every possible kill and left winner probabilities identical by construction. The winner model cannot yet demonstrate value from specific shooter identity.
+
+Next test whether resource and role of the surviving shooter add information beyond victim identity and side. Include matched direct summaries, fixed-victim rotations and the second kill. Validation and independent confirmation remain closed.
