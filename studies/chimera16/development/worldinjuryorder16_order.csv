@@ -1,0 +1,16 @@
+split,order,reads,victim,attacker,helper,trade,won
+teams,none,3982,1898,1032,0,0,1798
+teams,before,239,239,125,125,118,106
+teams,same,8,8,4,4,4,5
+teams,after,51,51,29,26,16,20
+teams,alive,226,0,171,142,0,138
+maps,none,3982,1898,1032,0,0,1798
+maps,before,239,239,125,125,118,106
+maps,same,8,8,4,4,4,5
+maps,after,51,51,29,26,16,20
+maps,alive,226,0,171,142,0,138
+strict,none,9084,4262,2266,0,0,4033
+strict,before,512,512,252,252,236,218
+strict,same,14,14,9,9,7,8
+strict,after,129,129,75,66,48,49
+strict,alive,550,0,404,330,0,343
