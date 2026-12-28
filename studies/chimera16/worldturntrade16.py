@@ -35,6 +35,8 @@ def turns(
     k,
     foe,
     trader,
+    *,
+    builder=None,
 ):
     # An already-dead opening victim can still receive kill credit.
     posthumous = (trader == t["v"][ix]) & traded & (parity <= 64)
@@ -99,6 +101,11 @@ def turns(
     )
     scores = {}
     context = np.c_[base, bomb * side[:, None], paths, current.max(1)]
+    tests = [("now", key) for key in bank if key != "now"] + [("history", "swap")]
+    value_tests = [("now", "direct"), ("now", "half"), ("aux", "neural"), ("aux", "sham"), ("aux", "direct")]
+    if builder is not None:
+        bank, tests, value_tests, extra = builder(t, ix, q, k, f, current)
+        context = np.c_[context, extra]
     target = 0.998 * win + 0.001
     co = model(np.c_[context, event], target, q)[fold]
     raw = (context * co[:, :-1]).sum(1)
@@ -135,7 +142,6 @@ def turns(
                     half=(ok & (parity >= 32)).sum(),
                 )
             )
-    tests = [("now", key) for key in bank if key != "now"] + [("history", "swap")]
     compare(rows, d, r, use, 64, "trade", split, scores, tests, ["event", "identity", "conditional_mass"])
     for name, p in zip(["neural", "aux", "sham"], aux(context, win, event, train, fold, use)[:, :, 0].T, strict=True):
         winners[name] = loss(p)
@@ -148,22 +154,26 @@ def turns(
         "value",
         split,
         winners,
-        [("now", "direct"), ("now", "half"), ("aux", "neural"), ("aux", "sham"), ("aux", "direct")],
+        value_tests,
         ["winner"],
     )
     print(split, event[use].sum(), flush=True)
 
 
-if __name__ == "__main__":
+def run(handler, prefix):
     main(
         partial(
             study,
             analysis=partial(
                 evaluate,
                 extension=partial(
-                    assign, extension=partial(audit, extension=partial(race, extension=turns, identity=True))
+                    assign, extension=partial(audit, extension=partial(race, extension=handler, identity=True))
                 ),
             ),
-            prefix="worldturntrade16",
+            prefix=prefix,
         )
     )
+
+
+if __name__ == "__main__":
+    run(turns, "worldturntrade16")
