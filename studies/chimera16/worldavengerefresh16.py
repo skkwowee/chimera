@@ -13,15 +13,15 @@ from worldavengesurvival16 import targets
 
 def snapshots(tick, actor, who, lead):
     d = development()[0].iloc[core()["r"]].reset_index(drop=True)
-    frames = np.zeros((len(d), 2, 10, 15), "f")
-    assert list(OFF[[3, 4]]) == [-1, 0]
+    frames = np.zeros((len(d), 5, 10, 15), "f")
+    assert list(OFF[:5]) == [-32, -16, -8, -1, 0]
     for (series, demo), ids in d.groupby(["series", "demo"]).indices.items():
         selected = ids[who[ids] >= 0]
         if not len(selected):
             continue
         with np.load(ROOT / f"{series}_{demo}.npz") as f:
             keys = {(t, p, v): i for i, (t, p, v) in enumerate(zip(f["t"], f["p"], f["w"], strict=True))}
-            poses = f["x"][:, [3, 4]]
+            poses = f["x"][:, :5]
             for j in selected:
                 i = keys.get((tick[j] + lead[j] * 64, who[j], actor[j]))
                 if i is not None:
@@ -61,7 +61,7 @@ def update(
 ):
     who, lead = labels(tick, np.unique(u), actor)
     down, delay = targets(tick, who, lead)
-    before, now = snapshots(tick, actor, who, lead)
+    lag32, lag16, lag8, before, now = snapshots(tick, actor, who, lead)
     after = live.copy()
     after[np.arange(len(x)), actor] = False
     ok = (who >= 0) & ((before[:, :, 5] > 0) == live).all(1) & ((now[:, :, 5] > 0) == after).all(1)
@@ -116,6 +116,13 @@ def update(
     shift = expit((ctx * co[:, :-1]).sum(1) + side * co[:, -1]) - quiet
     values = {"direct": loss(expit(predict(ctx, target)), y[j])}
     scores = {}
+    # Retrospective feature lags only. Trade identity, health and elapsed time stay current.
+    history = {}
+    for lag, state in [(8, lag8), (16, lag16), (32, lag32)]:
+        assert ((state[j, :, 5] > 0) | ~alive).all()
+        history[f"lag{lag}"] = design(state, state, now)
+        history[f"aim{lag}"] = design(now, state, now)
+        history[f"pos{lag}"] = design(state, now, now)
     for name, mat in [
         ("fresh", design(now, now, now)),
         ("base", base),
@@ -125,6 +132,7 @@ def update(
         ("oldPos", design(x, now, now)),
         ("prior", design(before, before, now)),
         ("wrong", design(now, now, now, True)),
+        *history.items(),
     ]:
         p = expit(predict(mat, down[j]))
         scores[name] = loss(p, down[j])
@@ -152,6 +160,14 @@ def update(
     tests = [("fresh", key) for key in scores if key != "fresh"]
     compare(rows, meta, g, sel, 0, "after_trade", split, scores, tests, ["death"])
     compare(rows, meta, g, sel, 0, "updated", split, values, tests + [("fresh", "direct")], ["winner"])
+    # Hold the scoring subset fixed so all three lagged frames follow the original kill.
+    slow = sel & (lead > 0.5)
+    pairs = [(f"lag{lag}", "stale") for lag in (8, 16, 32)]
+    for subset, scope in [(sel, "time"), (slow, "slow")]:
+        comparisons = pairs + [(a, b) for a, b in [("lag8", "lag16"), ("lag16", "lag32"), ("prior", "lag8")]]
+        if scope == "slow":
+            comparisons += [("fresh", key) for key in history]
+        compare(rows, meta, g, subset, 0, scope, split, scores, comparisons, ["death"])
     print(audit[-1], flush=True)
 
 

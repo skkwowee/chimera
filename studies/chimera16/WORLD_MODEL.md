@@ -1325,3 +1325,11 @@ All 181 strict development trades matched a second snapshot. At that point we kn
 The updated model expected 26.1 deaths and observed 30. At 20% it flagged 28 trades, 14 correctly, with 12 correct at least half a second early. It expected only 8.6 correct in that group. At 40% four of five were correct, too few to recommend commentary. These are spectator estimates of geometry and facing, without evidence of actual perception. Keep them out of player advice.
 
 Round winner Brier on those trades was .233272 versus .233421 direct, a difference compatible with zero. The subset and winner inputs differ from the 1,282 original kill clocks. Next estimate how early the signal appears with 8, 16 and 32 tick offsets, separating forecasts made after the trade from diagnostics that require knowing the future responder. Run worldavengerefresh16.py on development only. Validation and independent confirmation remain closed.
+
+## How recent must the trade snapshot be?
+
+Keep the forecast at the observed trade. Replace only geometry and facing with earlier frames. Across 181 strict development trades, two-second death Brier fell from .122738 at 32 ticks old to .116626 at 16, .112610 at eight and .110681 at the trade. Fresh versus eight ticks had a paired series interval of −.005545 to +.001753. Both overlapping 78-trade refits supported refreshing half-second-old inputs, with no clear gain over eight ticks.
+
+On the 118 trades more than half a second after the original kill, all lagged frames follow that kill. Using the same fitted models on this subset gave .142271 at 32 ticks, .135278 at 16, .129354 at eight and .127259 fresh. At 32 ticks, holding only aim stale scored .141822 and holding only positions stale scored .133643. These mixed frames isolate sensitivity without representing actual gameplay.
+
+The eight-tick model flagged 31 of 181 at 20%, with 17 correct against 9.1 expected and 15 correct at least half a second before death. It still uses trade-time identity, health, survivors and elapsed time. This cannot support advance calls or player advice. Next test a fixed forecast 16 ticks after the original kill with unknown responder, restricting to unresolved fights and comparing fresh versus initial features on identical clocks. Development only. Validation and confirmation remain closed.
