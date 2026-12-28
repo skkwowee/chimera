@@ -76,6 +76,7 @@ def study(
     cache,
     args,
     calls,
+    extension=None,
 ):
     now, u, s, v, who, _, down, _, data = cache["inputs"]
     actor = args[11]
@@ -207,11 +208,19 @@ def study(
         tests + [("cover", j) for j in ["direct", "state", "zero"]],
         ["winner"],
     )
+    if extension is not None:
+        extension(rows, split, meta, g, use, k, truth, who, lead, down, lag, args[19], designs, w, fold, pool, p, event)
     print(calls[-1], flush=True)
 
 
-def wrapper(*args, cache, rows, calls):
-    experiment(*args, cache=cache, rows=rows, calls=[], extension=partial(study, cache=cache, args=args, calls=calls))
+def wrapper(*args, cache, rows, calls, extension=None):
+    experiment(
+        *args,
+        cache=cache,
+        rows=rows,
+        calls=[],
+        extension=partial(study, cache=cache, args=args, calls=calls, extension=extension),
+    )
 
 
 if __name__ == "__main__":
