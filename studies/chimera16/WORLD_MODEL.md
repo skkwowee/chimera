@@ -2347,3 +2347,18 @@ worldkillmatchswap16.py reproduces both previous score and call tables byte for 
 Sight uses wall, smoke and flash estimates. Aim bands split at 10 and 30 degrees. Movable counts reads with a legal swap across the victim firing flag. With aim matching, 126 and 142 forecasts moved by over .000001. Series intervals were [−.000040,+.000001] and [−.000053,−.000012]. Later team and map refit deltas were −.000023 and −.000022. The incremental effect is tiny. Matching can also remove high-weight alternatives even when movable counts stay similar. Different eligible cohorts prevent attributing differences to delay.
 
 Development only, repeated comparisons. No evidence of actual perception or causal advantage. Spectator analysis only. Validation and independent confirmation remain closed. Next separate pre-aim behind cover from newly clear sightlines and test whether the exposed teammate returns fire sooner, using only prior geometry for prediction.
+
+## Does a teammate already have the angle when cover clears?
+
+worldpreaim16.py broadens the development sample to 8,517 preplant opposing gun kills with the killer alive, no other death through +8 and the round still preplant and live. Forecast at +8 across 24,499 surviving teammate observations. Keep later deaths and round endings in the denominator. Of 133 teammate observations with a blocked static ray at the kill and a clear ray 125 ms later, 115 across 48 series had no recorded gun discharge from −15 through +8 ticks. Exclude estimated smoke and flash at both endpoints for this subgroup. Exact exposure time, perception and intent are unknown.
+
+| At-kill torso angle in quiet subgroup | Observations | Fired +9–16 | Fired +9–24 | Gun damage to killer +9–24 | Killed killer +9–24 |
+|---|---:|---:|---:|---:|---:|
+| ≤10° |82|18|50|25|13|
+| >10° |33|5|10|2|0|
+
+Gunfire can target anyone. Damage and kills identify the target. The final column allows any kill by that responder on the original killer within 250 ms of forecast. It does not require the very next kill. Early shots can be planned or part of a burst. Ten of 18 recently firing teammates discharged in the first 125 ms vs 23/115 quiet.
+
+CUDA ridge logistic models train across all eligible observations. Five series folds and separate held-map refits exclude all test series from training. Controls include prior fire, sight transitions, alternative enemies in clear geometry, displacement, distance, health, ammo and weapon state. Adding at-kill aim to current aim reduced quiet-subgroup trade Brier from .091539 to .089684 vs .092809 substituting a live teammate's at-kill alignment (103/115 swappable). Map refits gave −.002039 vs current. Both 95% intervals from 3,000 series resamples of fixed predictions span zero. Over all observations the series change was only −.000018.
+
+Series predictions with both angles expected 12.1 trades vs 13 observed in the quiet subgroup. At 50% they called zero trades, missed all three damage calls and correctly predicted 41/64 discharge calls covering 41/60 events. Maximum lead 250 ms. Spectator replay analysis only. The angle uses hidden opponent coordinates and must stay out of player advice. No round-win or causal claim. Next test whether timing of the first clear angle adds value over current aim in a wider set of windows, with overlapping windows grouped by round. Development only. Validation and independent confirmation remain closed.
