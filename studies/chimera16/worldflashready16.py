@@ -30,7 +30,7 @@ def fire(d):
     return emitted
 
 
-def main():
+def main(*, extension=None, output="worldflashready16"):
     d, x, k, age, stop, u, i, j, _, first = cohort(poses=True)
     trade = trades(d, k, stop, u, i)
     keep = stop[u] > 32
@@ -88,6 +88,9 @@ def main():
         timed_cues=np.c_[timed, cues],
         interaction=np.c_[timed, cues, flagged * oldaim, flagged * firing],
     )
+    refs = dict(timed="duration", timed_cues="hard_cues", interaction="timed_cues")
+    if extension is not None:
+        bank, groups, refs = extension(frame, now, g, a, b, hard, emit, clear, aligned)
     rows = []
     series = frame.series.to_numpy()[g]
     cluster = np.unique(series, return_inverse=True)[1]
@@ -103,7 +106,7 @@ def main():
             counts = np.bincount(ids)
             draws = np.random.default_rng(16).integers(len(counts), size=(3000, len(counts)))
             for name, p in pred.items():
-                ref = dict(timed="duration", timed_cues="hard_cues", interaction="timed_cues").get(name, "hard")
+                ref = refs.get(name, "hard")
                 err = (p - y) ** 2
                 diff = (err - (pred[ref] - y) ** 2)[mask]
                 sums = np.bincount(ids, weights=diff)
@@ -128,7 +131,7 @@ def main():
                         quarter=(call & y & (stop[u[keep]] >= 48)).sum(),
                     )
                 )
-    pd.DataFrame(rows).to_csv(OUT / "worldflashready16_scores.csv", index=False, float_format="%.9f")
+    pd.DataFrame(rows).to_csv(OUT / f"{output}_scores.csv", index=False, float_format="%.9f")
 
 
 if __name__ == "__main__":

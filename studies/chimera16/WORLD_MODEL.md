@@ -2426,3 +2426,13 @@ The hard model gates clear-ray and ray-by-aim features using the flash threshold
 Estimate onset at the midpoint of the last transition to a changed positive duration. For uninterrupted reports dating to the earliest sample at −16, use that sample as an onset bound and mark unknown. This affected 46/70 including 11 trades. Only five estimates fell below 0.1. Identical repeat flashes may be missed. Adding elapsed duration and unknown onset to raw duration worsened map Brier by .000039. With kill-frame aim and two discharge bins, the extended model also trailed the hard gate with the same cues. No clear reason to promote it.
 
 Next test whether recent damage direction and burst continuity explain which aligned players follow through, with wrong-player controls. Development spectator analysis only. No player-perception or causal inference. Validation and independent confirmation remain closed.
+
+## Damage direction and discharge timing at +32
+
+worldburstpair16.py reproduces the hard flash baseline on 21,185 candidates with 188 trades. Use ticks +1–32 for directed positive gun damage and distinct discharge ticks. Count, last-shot recency, last intershot gap and their interaction summarize firing. A discharge alone has no identified target. Score +33–64 with the same series and held-map refits.
+
+Among 166 candidates exchanging damage with the killer, 48 traded. Of 111 who dealt damage, 40 traded. Of 71 who took damage, nine traded. The groups overlap by 20 observations. Keeping both directions alongside discharge timing scored .006499 vs .006566 pooling damage (pooled minus directed interval +.000012 to +.000123). Map refits scored .006508 vs .006557. Directed damage alone scored .006484 vs .006517 baseline, interval −.000086 to +.000022. Reversing discharge time gave .006480. No reliable timing gain.
+
+Rotate responder histories among living teammates holding the killer and current state fixed. All 1,024 live masks passed the rotation check with dead slots fixed. Of 20,162 swappable observations, only 2,426 changed features. Refitting swapped inputs scored .006448 overall vs .006499 full. On changed cases the swap cost .000120 (−.000690 to +.000911). Refits can change predictions even on unchanged inputs. A teammate's engagement may be informative in its own right.
+
+At 25% the full model caught 90/188 with 135 false alarms and 35 correct a quarter second early. Baseline caught 93 with 139 false alarms. Keep baseline. Next separate the candidate's damage from other teammates engaging the killer and test whether simultaneous pressure improves trade forecasts. Development spectator only. No causal or perception inference. Validation and independent confirmation remain closed.
