@@ -1953,3 +1953,13 @@ On 1,373 strict development reads, adding recent gunfire, sound and damage summa
 Role Brier at 32 steps .563279 beat shuffled .693125 across splits. At 25% the opener trade forecast caught 74 of 187 trades, with 116 false calls and 34 hits at least half a second early. It expected 83.91 correct calls. The eight-step model expected only 455 no-event outcomes against 715 actual. The unlabelled mixture components have no assigned tactical meaning. Offline only.
 
 Next investigate whether role value varies by side, equipment disadvantage and time remaining. Test small interaction terms against matched resource-only models and prior edge forecasts. Validation and independent confirmation remain closed.
+
+## Does trade value depend on the clock?
+
+Motivated by [HLTV’s analysis of opening trades](https://www.hltv.org/news/42485/introducing-rating-30), worldrolecontext16.py keeps the predicted four roles fixed. Fit conditional winner logits using training outcomes and integrate forecast role probabilities at inference. Trade means that the next qualifying kill removes the opener within the four seconds after the +64 landmark. Elapsed time comes from freeze end through the landmark. Estimate time left as 115 seconds minus elapsed before plant, masking that feature after planting. Never use the realized round end.
+
+Of 1,351 preplant 5v4s, T openers' teams won 38/72 after a trade and CT openers' teams 59/113. Just 11 reads had under 20 seconds remaining, including one trade. Only 22 were already planted. No late-clock or postplant conclusion is justified. At 25% the preplant alerts caught 87 of 185 trades with 88 false alarms, 74.27 correct expected and 40 hits at least half a second early. Offline only.
+
+Adding side, time and gear interactions for trade value moved strict winner Brier from .188379 to .187927 but worsened team and map estimates. An exploratory follow-up without extra equipment interactions let the trade coefficient vary with clock and side times clock. Strict .187043 vs .187537 fixed (series difference interval −.001183 to +.000107). Team and map point estimates also improved vs phase alone, but intervals crossed zero and both remained worse than the simpler relative resource plus role model. Keep the prior baseline.
+
+Next test objective progress using current bomb location or carrier distance to sites, distinguishing late rotations from time alone. Development only. Validation and independent confirmation remain closed.
