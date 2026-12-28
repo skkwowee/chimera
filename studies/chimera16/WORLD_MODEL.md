@@ -2331,3 +2331,19 @@ At +8 the expanded victim model scored .182873 strict winner Brier vs .184937 ex
 Shuffle forecast weights among legal victims for the same read, role and attacker 512 times with fixed models. The victim firing flag could change on 165/508 early and 189/480 later reads. The expanded model scored .182873 vs .183211 mean shuffled at +8, and .189544 vs .189923 at +16. Four and two shuffles respectively scored as well or better. This is a small sensitivity to identity with many fixed assignments. These draws are neither independent retraining trials nor a significance test. Within-role candidates may differ in visibility, health and other correlated factors.
 
 At 25% the +8 model caught 23 of 51 remaining trades vs 30.36 expected, with 36 false alarms, eight correct half a second early and four a second early. Spectator replay only. Next test swaps restricted by visibility and current health and report how many assignments still vary. Development only. Validation and independent confirmation remain closed.
+
+## How much victim activity survives matching on engagement geometry?
+
+worldkillmatchswap16.py reproduces both previous score and call tables byte for byte and all unrestricted draw statistics. Keep each read, role and attacker fixed. Pool next-kill probabilities uniformly among candidate victims matching on the specified criteria. This gives the exact mean prediction over permutations. Delta is original minus pooled winner Brier, distinct from averaging the losses of 512 randomized predictions. Intervals resample 61 strict development series 3,000 times with predictions fixed. Singletons including the trade victim stay fixed.
+
+| Expanded head, criteria | +8 movable / 508 | +8 delta | +16 movable / 480 | +16 delta |
+|---|---:|---:|---:|---:|
+| Unrestricted |165|−.000332|189|−.000370|
+| Both sight directions |164|−.000043|189|−.000136|
+| Sight and 25 HP bins |139|−.000024|158|−.000116|
+| Sight and exact HP |106|−.000031|125|−.000088|
+| Sight, 25 HP bins and attacker aim |132|−.000018|152|−.000030|
+
+Sight uses wall, smoke and flash estimates. Aim bands split at 10 and 30 degrees. Movable counts reads with a legal swap across the victim firing flag. With aim matching, 126 and 142 forecasts moved by over .000001. Series intervals were [−.000040,+.000001] and [−.000053,−.000012]. Later team and map refit deltas were −.000023 and −.000022. The incremental effect is tiny. Matching can also remove high-weight alternatives even when movable counts stay similar. Different eligible cohorts prevent attributing differences to delay.
+
+Development only, repeated comparisons. No evidence of actual perception or causal advantage. Spectator analysis only. Validation and independent confirmation remain closed. Next separate pre-aim behind cover from newly clear sightlines and test whether the exposed teammate returns fire sooner, using only prior geometry for prediction.
