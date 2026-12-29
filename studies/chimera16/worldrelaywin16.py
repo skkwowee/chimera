@@ -27,7 +27,7 @@ def deaths(d, stop, delay):
     return victim, source
 
 
-def score(d, b, stop, delay, age, who, actor, lead, x, r, i, bank):
+def score(d, b, stop, delay, age, who, actor, lead, x, r, i, bank, *, audit=None):
     n = len(d)
     row = np.arange(n)
     series = d.series.to_numpy()
@@ -72,6 +72,8 @@ def score(d, b, stop, delay, age, who, actor, lead, x, r, i, bank):
     slots = np.arange(10)
     kind = np.where(slots == b[:, None], 0, np.where(slots == who[:, None], 1, np.where(own, 2, 3)))
     obs = np.where(victim == 10, 4, kind[row, victim % 10])
+    if audit is not None:
+        return audit(d, delay, age, x, r, bank, u, v, z, context, kind, obs, victim, win, stop)
     rows = []
     events = []
     for split, fold in [("series", ids % 5), ("maps", np.unique(d["map"], return_inverse=True)[1])]:

@@ -2699,3 +2699,13 @@ Fit one-second next-victim probabilities over living players plus residual. For 
 With aim context the death-only transition reduced held-map winner Brier from 0.164082 to 0.162184, change −0.001898 [−0.003467, −0.000429]. Across series the change was −0.000292 [−0.001778, 0.001209]. Adding strict teammate hits to the death model changed Brier by +0.000057 on series and +0.000070 on maps, both uncertain. This is a selected first-hit population and scores are not comparable to all-trigger results. Development spectator analysis only.
 
 Next add incoming and outgoing aim and recent fire to each potential victim, then swap those cues between live teammates to test whether identifying the exposed player matters.
+
+## Does exposure belong to the right player?
+
+worldvictimcue16.py keeps the 1,033 first-hit cases. Predict the next unique victim within one second or residual. Add snapshot lag, two-way smoke and flash filtered aim, incoming second angle and unreturned aim, then shot tempo and opposing gun damage given and received in the 32 ticks ending at the hit. Rotate the entire new sight/fire/damage block among living teammates while preserving roles, HP and positions. Both earlier death versus direct Briers and differences replicated exactly.
+
+Series joint log loss fell from 1.19867 to 1.09261 and map loss from 1.19976 to 1.08984. Sight and damage supplied most of the gain. The incremental shot tempo intervals crossed zero. Swaps cost 0.10949 [0.07764, 0.13838] and 0.11302 [0.08178, 0.14265]. The penalty persisted in the 472 exact-pose cases. Top victim counts improved more modestly from 522 to 532 of 824 deaths across series. At 70% the model expected 153.5 correct in 196 calls but achieved 132, including 57 correct at least 250 ms early. This is overconfident for commentary.
+
+With original winner inputs, integrating the full victim forecast reduced map Brier from 0.164082 to 0.161185, but the series interval crossed zero. Adding cue maxima for each of four roles worsened absolute winner scores. Against that detailed direct control the full transition changed Brier by −0.000137 on series and −0.001681 on maps, both uncertain. The original direct model lacks the additional cues. These results support player-specific victim prediction, with round-win value still unresolved. Spectator analysis only.
+
+Next distinguish current damage from stale HP by updating only post-snapshot damage through the forecast tick. Test reduced role features and stronger shrinkage for the direct winner control.
