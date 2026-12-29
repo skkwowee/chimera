@@ -43,7 +43,7 @@ def label(frame, stop):
     return truth, lead
 
 
-def run(frame, k, stop, g, a, truth, models, now, age, start, mid):
+def run(frame, k, stop, g, a, truth, models, now, age, start, mid, *, audit=None):
     y, lead = label(frame, stop)
     n = len(frame)
     live = now[:, :, 5] > 0
@@ -82,6 +82,8 @@ def run(frame, k, stop, g, a, truth, models, now, age, start, mid):
         return np.c_[current, mark[r, slot, 1:]]
 
     bank = dict(base=base, current=current, history=extra(i), peer=extra(peer))
+    if audit is not None:
+        return audit(frame, r, i, y, lead, bank)
     refs = dict(base="base", current="base", history="current", peer="history")
     series = frame.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
