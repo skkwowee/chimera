@@ -2679,3 +2679,13 @@ With multiple responders alive, extending from half a second to three seconds in
 One second gave the lowest winner Brier among the four spans at 0.130649 across series and 0.133537 across maps. Versus half a second the paired series changes were −0.000048 [−0.000224, 0.000127] and −0.000169 [−0.000353, 0.000016]. No decisive gain. At a 25% cutoff the three-second trade forecast caught 579 of 1,052 on series, 443 at least 250 ms ahead, with 758 false calls. Offline spectator analysis only.
 
 Next freeze the first-hit cohort, align to the hit tick and test whether a second responder's current sight and firing angle predict follow-up before a competing death.
+
+## A second teammate hitting the same opponent
+
+worldhitrelay16.py moves the forecast to the first unique nonlethal gun hit on the original killer during +33 through +224 before another death or plant. Of 1,116 hits, 1,033 had a living teammate available. Keep these same cases for every horizon. Predict the first distinct teammate to damage that opponent on a later tick through the next death and before plant. Other outcomes including ambiguous next sources use the residual. There were 76, 97 and 116 unique follow-ups within 0.5, 1 and 2 seconds.
+
+Start with +32 poses. Update from the gunfire cache only when both the anchoring shot and snapshot precede or match the hit tick, using nonnegative offsets and matching live masks. 472 snapshots matched exactly. Median lag was one tick, 90th percentile six and maximum 38. Smoke and flash proxies use snapshot time. The base includes distances to killer and shooter, health and lag. Add static head/torso access filtered by estimated smoke and flash, then two-way aim. Swap only eligible teammates' orientations. The stale control keeps current base features and substitutes +32 sight and aim.
+
+At one second, series joint log loss fell from 0.33070 to 0.27496 and maps from 0.33262 to 0.27782. Access alone reached 0.28108 and 0.28304. Stale sight cost 0.04583 and 0.04531. Swapping aim cost 0.00619 [0.00155, 0.01119] and 0.00493 [0.00036, 0.00972]. For 836 cases with multiple eligible teammates the map swap interval crossed zero. Among 97 observed follow-ups the top actor was right 83 times on series. At 25% event probability only 42 of 79 calls were correct and 11 preceded the hit by at least 250 ms. Paired series intervals condition on fitted predictions.
+
+This is an offline forecast after damage, with no evidence that a player perceived the cue or that follow-up caused a win. Next compare the one-second transition against a matched direct winner model at this same hit tick and test competing shooter or teammate deaths.
