@@ -2651,3 +2651,13 @@ worldhitwindow16.py predicts all living actors in two windows, 1–15 and 16–3
 Splitting the actor model worsened pooled actor log loss from 0.560980 to 0.566444 across series and 0.561743 to 0.567406 across maps. With detailed state, timing changed winner Brier versus pooled by +0.000023 [−0.000007, 0.000052] and −0.000027 [−0.000062, 0.000006]. Reversing window values even improved held-map Brier by 0.000172. The detailed trade/repeat model scored 0.130697 and 0.133706 versus timed damage 0.131028 and 0.133972. These paired series intervals condition on fitted predictions. No reliable timing gain here. Side alone discards victim identity and whether the hit was lethal.
 
 Keep trade/repeat as the reference. Next separate nonlethal damage to the original killer from trades and repeat kills using mutually exclusive outcomes. Development spectator forecasts only.
+
+## Nonlethal responses to the original killer
+
+worldchipvalue16.py counts positive opposing gun damage to the killer during +33 through +64 strictly before the next death, plant or round end. Trade and repeat labels take priority over 173 overlapping triggers. Among the remaining triggers, 291 had qualifying damage with a unique first shooter and none tied. Fit a conditional actor softmax with zero training weight on trade/repeat triggers. At inference split the forecast residual probability only, retaining the previous trade and repeat probabilities. The four prior direct versus trade comparisons replicated exactly.
+
+On held series the new branch forecast 286.1 events and ranked the right shooter first in 280 of the 291 actual events. This conditional ranking includes cases with just one living responder. At a 25% event cutoff only 90 of 278 calls were right and 38 were right at least 250 ms early. Maps had 86 of 258 right and 40 early. Actor ranking alone overstates usefulness.
+
+With detailed current state the new branch changed round-win Brier by +0.000020 [−0.000027, 0.000067] on series and +0.000014 [−0.000026, 0.000058] on maps. Adding current killer HP and interacting it with the hit indicator gave no clear gain. These are exploratory paired series intervals. A binary hit flag ignores damage magnitude and the later fate of the shooter.
+
+Next examine the 173 overlapping sequences. Test whether the player who first wounds the killer finishes the trade, enables a teammate to finish, or becomes the next victim. Check multiple-responder cases separately. Spectator prediction only.
