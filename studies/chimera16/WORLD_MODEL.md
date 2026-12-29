@@ -2709,3 +2709,13 @@ Series joint log loss fell from 1.19867 to 1.09261 and map loss from 1.19976 to 
 With original winner inputs, integrating the full victim forecast reduced map Brier from 0.164082 to 0.161185, but the series interval crossed zero. Adding cue maxima for each of four roles worsened absolute winner scores. Against that detailed direct control the full transition changed Brier by −0.000137 on series and −0.001681 on maps, both uncertain. The original direct model lacks the additional cues. These results support player-specific victim prediction, with round-win value still unresolved. Spectator analysis only.
 
 Next distinguish current damage from stale HP by updating only post-snapshot damage through the forecast tick. Test reduced role features and stronger shrinkage for the direct winner control.
+
+## Does recent damage just repair stale HP?
+
+worldfreshhp16.py subtracts all positive hurt amounts by valid victim strictly after the pose and through the hit tick. This updates 610 player observations across all 561 older snapshots. The 472 exact poses and every live mask stayed unchanged. Rebuild team totals, individual HP and candidate pools before fitting. Prior full victim rows and original winner comparisons replicated exactly.
+
+Holding sight and firing history fixed, current HP reduced one-second next-victim log loss by 0.03236 across series and 0.03206 across maps. Recent opposing gun damage given and received still reduced it by 0.01477 [0.00683, 0.02265] and 0.01642 [0.00885, 0.02406] respectively. Combined log losses were 1.07604 and 1.07339. At 70% on series the model made 228 calls with 158 correct versus 178 expected, including 59 correct at least a quarter second early. Aim, armor and flash still use snapshot values.
+
+For both winner heads scale the four roles' pooled cue features by 0.25 to strengthen ridge regularization. Integrating predicted victim roles improved map Brier from 0.163779 to 0.161686, change −0.002093 [−0.004121, −0.000271]. The series change was −0.000212 [−0.002106, 0.001514]. Full-scale pooled cues performed worse in absolute terms. These exploratory paired series intervals condition on fitted predictions in a selected 1,033-case population. No consistent winner advantage established across splits.
+
+Next test whether distinct opponents damaging or covering each player explain the residual signal after controlling for current health and total damage. Use opponent identity swaps and compare exact snapshots separately. Spectator forecasts only.

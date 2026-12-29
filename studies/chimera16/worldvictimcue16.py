@@ -44,7 +44,7 @@ def cues(d, delay, age, x, lag):
     return sight, tempo(shots), damage
 
 
-def audit(d, delay, age, x, r, bank, u, v, z, context, kind, obs, victim, win, stop):
+def audit(d, delay, age, x, r, bank, u, v, z, context, kind, obs, victim, win, stop, *, configure=None):
     n = len(d)
     row = np.arange(n)
     lag = aggregate(bank["base"][:, 5:6], r, n).ravel() * 32
@@ -68,6 +68,20 @@ def audit(d, delay, age, x, r, bank, u, v, z, context, kind, obs, victim, win, s
         swap=np.c_[common, allcue[u, peer]],
     )
     refs = dict(old="old", lag="old", sight="lag", fire="sight", full="fire", swap="full")
+    designs = dict(original=base, detailed=detailed)
+    comparisons = [
+        ("old", "direct"),
+        ("sight", "old"),
+        ("fire", "sight"),
+        ("full", "old"),
+        ("full", "direct"),
+        ("swap", "full"),
+    ]
+    prefix = "worldvictimcue16"
+    if configure is not None:
+        designs, inputs, refs, comparisons, prefix = configure(
+            d, delay, lag, x, r, bank, u, v, z, context, kind, role, inputs
+        )
     series = d.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
     sample = np.random.default_rng(16).integers(ids.max() + 1, size=(3000, ids.max() + 1))
@@ -112,7 +126,7 @@ def audit(d, delay, age, x, r, bank, u, v, z, context, kind, obs, victim, win, s
                         quarter=(call & correct & (stop - delay >= 16)).sum(),
                     )
                 )
-        for state, design in dict(original=base, detailed=detailed).items():
+        for state, design in designs.items():
             direct = fit(design, win, fold, series)
             _, coef = fit(np.c_[design, np.eye(5)[obs, :4]], win, fold, series, coefficients=True)
             raw = (design * coef[:, :-4]).sum(1)
@@ -120,14 +134,7 @@ def audit(d, delay, age, x, r, bank, u, v, z, context, kind, obs, victim, win, s
             errors = dict(
                 direct=(direct - win) ** 2, **{key: ((p * branches).sum(1) - win) ** 2 for key, p in probs.items()}
             )
-            for name, ref in [
-                ("old", "direct"),
-                ("sight", "old"),
-                ("fire", "sight"),
-                ("full", "old"),
-                ("full", "direct"),
-                ("swap", "full"),
-            ]:
+            for name, ref in comparisons:
                 diff = errors[name] - errors[ref]
                 low, high = bounds(diff, np.ones(n, bool))
                 rows.append(
@@ -144,7 +151,7 @@ def audit(d, delay, age, x, r, bank, u, v, z, context, kind, obs, victim, win, s
                     )
                 )
     for suffix, data in [("events", events), ("scores", rows)]:
-        pd.DataFrame(data).to_csv(OUT / f"worldvictimcue16_{suffix}.csv", index=False, float_format="%.10f")
+        pd.DataFrame(data).to_csv(OUT / f"{prefix}_{suffix}.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
