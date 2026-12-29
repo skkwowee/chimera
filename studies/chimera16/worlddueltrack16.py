@@ -7,7 +7,7 @@ from worldfocusfire16 import OUT, audit, build, degrees, main, rays, run, score
 from worldhitrelay16 import poses
 
 
-def extend(d, delay, age, old, mid, controls, models, x, u, v, live, kind, peer, ready, aim):
+def extend(d, delay, age, old, mid, controls, models, x, u, v, live, kind, peer, ready, aim, *, experiment=None):
     n = len(x)
     row = np.arange(n)
     b = (kind == 0).argmax(1)
@@ -81,6 +81,8 @@ def extend(d, delay, age, old, mid, controls, models, x, u, v, live, kind, peer,
     designs = dict(
         matched=controls["matched"], expanded=np.c_[controls["matched"], 0.25 * clock, 0.25 * now, 0.25 * track(before)]
     )
+    if experiment is not None:
+        return experiment(x, prev, stamp - when, lag, live, peer, ready, s, b, assign, designs, mats)
     comparisons = [
         ("shooter", "direct"),
         ("current", "timing"),
@@ -91,16 +93,27 @@ def extend(d, delay, age, old, mid, controls, models, x, u, v, live, kind, peer,
     return designs, mats, refs, comparisons, "worlddueltrack16"
 
 
-def evaluate(lookup, now, mid, d, delay, age, *args):
+def evaluate(lookup, now, mid, d, delay, age, *args, experiment=None):
     take = np.array([lookup[key] for key in zip(d.trigger_row, d.trigger_tick, strict=True)])
-    extension = partial(extend, d, delay, age, now[take], mid[take])
+    extension = partial(extend, d, delay, age, now[take], mid[take], experiment=experiment)
     audit(d, delay, age, *args, configure=partial(build, age, extension=extension))
 
 
-def start(frame, k, stop, g, a, truth, models, now, age, initial, mid):
+def start(frame, k, stop, g, a, truth, models, now, age, initial, mid, *, experiment=None):
     lookup = {key: j for j, key in enumerate(zip(frame.trigger_row, frame.trigger_tick, strict=True))}
     assert len(lookup) == len(frame)
-    run(frame, k, stop, g, a, truth, models, now, age, audit=partial(score, audit=partial(evaluate, lookup, now, mid)))
+    run(
+        frame,
+        k,
+        stop,
+        g,
+        a,
+        truth,
+        models,
+        now,
+        age,
+        audit=partial(score, audit=partial(evaluate, lookup, now, mid, experiment=experiment)),
+    )
 
 
 if __name__ == "__main__":
