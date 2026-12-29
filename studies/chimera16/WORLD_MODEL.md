@@ -2755,3 +2755,11 @@ Adding individual speeds and lateral target and relative speed changed next-vict
 With matched motion summaries, forward projection over speed changed winner Brier by −0.000014 on series and −0.000008 on maps. No reliable round improvement. At 70% on series the forward model named 155 of 218 correctly and 51 at least 250 ms early. Development spectator predictions only.
 
 Next shift from instantaneous alignment to how players break contact. Test whether estimated time to static cover along current motion predicts survival beyond speed and aim, with reversed movement and frozen geometry controls.
+
+## Can the exposed player reach cover?
+
+worldbreakcover16.py rescales bounded horizontal motion for gapcorner16.paths. Starting at the latest pose, project at most eight 125 ms steps and stop on blocked eye or chest movement. For each direction in the duel require initial static access after smoke and flash filtering. Score the earliest sampled loss of both head and torso sight at 250, 500 or 1,000 ms with weights 1, 0.5 or 0.25. Test target movement alone, reversed or rotated live teammate velocities, and both players moving. The proximity control allows either lateral strafe regardless of motion. These static probes omit player width, ground changes and future utility. They cannot establish actual escape.
+
+Of 1,033 cases, 737 had at least one accessible direction and 690 had a lateral cover option. Target motion projected a break in 225 cases. Velocity was available for 721 cases and unavailable cases stayed stationary. All six speed reference rows replicated exactly. Adding target projection to lateral options changed next-victim log loss by −0.00159 [−0.00570, 0.00242] across series and −0.00296 [−0.00732, 0.00126] across maps. Reversal cost 0.00691 on maps, but the series comparison and exact-pose gains were inconclusive. At 70% on series 157 of 222 calls were correct, 52 at least 250 ms early.
+
+With matched winner features, projection over lateral options changed Brier by −0.000176 on series and −0.000127 on maps. Both paired series intervals crossed zero. Keep the simpler reference. Next test actual disengagement from the first-hit pair using a later fixed forecast and prior-only snapshots. Audit pose coverage, survivor selection and stale observations before interpreting. Development spectator research only.

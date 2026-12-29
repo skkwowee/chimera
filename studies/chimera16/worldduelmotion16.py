@@ -6,7 +6,7 @@ import numpy as np
 from worlddueltrack16 import degrees, main, start
 
 
-def motion(x, prev, gap, lag, live, peer, ready, s, b, assign, designs, mats):
+def motion(x, prev, gap, lag, live, peer, ready, s, b, assign, designs, mats, *, frame=None):
     row = np.arange(len(x))
     use = (gap <= 8) & (lag <= 8)
     velocity = (x[:, :, :2] - prev[:, :, :2]) / gap[:, None, None]

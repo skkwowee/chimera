@@ -82,7 +82,7 @@ def extend(d, delay, age, old, mid, controls, models, x, u, v, live, kind, peer,
         matched=controls["matched"], expanded=np.c_[controls["matched"], 0.25 * clock, 0.25 * now, 0.25 * track(before)]
     )
     if experiment is not None:
-        return experiment(x, prev, stamp - when, lag, live, peer, ready, s, b, assign, designs, mats)
+        return experiment(x, prev, stamp - when, lag, live, peer, ready, s, b, assign, designs, mats, frame=d)
     comparisons = [
         ("shooter", "direct"),
         ("current", "timing"),
