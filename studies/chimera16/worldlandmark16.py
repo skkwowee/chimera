@@ -40,7 +40,9 @@ def forward(x):
     return np.c_[np.cos(yaw) * np.cos(pitch), np.sin(yaw) * np.cos(pitch), -np.sin(pitch)]
 
 
-def measure(frame, now):
+def measure(frame, now, *, history=None):
+    if history is not None:
+        tracks = np.zeros((len(now), 10, 2, 4))
     folder = Path.home() / ".awpy"
     info = json.loads((folder / "maps/map-data.json").read_text())
     live = now[:, :, 5] > 0
@@ -70,6 +72,18 @@ def measure(frame, now):
                 return np.exp(-np.rad2deg(np.arccos(dot.clip(-1, 1))) / 16) * allowed
 
             aim = score(i)
+            if history is not None:
+                # Hold current eye and static sight fixed to isolate rotation.
+                earlier = []
+                for x in history:
+                    dot = (forward(x[r, i])[:, None] * unit).sum(2)
+                    earlier.append(np.exp(-np.rad2deg(np.arccos(dot.clip(-1, 1))) / 16) * sight * allowed)
+                old, mid = earlier
+                focus = aim * sight
+                tracks[r, i, j] = np.stack(
+                    [focus, np.minimum(np.minimum(old, mid), focus), focus * (1 - old), focus * (1 - mid)], axis=2
+                )[:, 1:].max(1)
+                continue
             swap = score(peer[r, i])
             result[r, i, j] = np.c_[
                 aim[:, 0],
@@ -79,6 +93,8 @@ def measure(frame, now):
                 (swap * sight)[:, 1:].max(1),
             ]
         del mesh, scene, tri
+    if history is not None:
+        return tracks.max(2)
     best = result.max(2)
     print(
         "live / approach exposed / within 16",
