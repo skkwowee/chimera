@@ -2643,3 +2643,11 @@ Rank within held folds at 2%, 5% and 10% coverage. At 5% on series, role and fir
 Optimizing for early hits raised the 5% counts to 63 and 56, at a cost of 171 and 177 false calls. Early precision gains over direct name calibration were 9.5 points [5.5, 13.7] and 7.7 [4.1, 11.7]. Intervals resample fixed per-trigger hit differences by series divided by original coverage, without reranking. This is retrospective spectator selection. A quarter second is short for spoken commentary and the held-fold ranking requires the whole batch.
 
 Next test separate time windows for the next damage source and whether integrating exposure-conditioned actor probabilities improves the round winner head. Keep player advice separate.
+
+## Does the timing of first damage change round forecasts?
+
+worldhitwindow16.py predicts all living actors in two windows, 1–15 and 16–32 ticks after forecast, plus residual. Of 7,797 triggers, 962 had a unique first damage source in the first window and 603 in the second. Fit branch values using actual damage side and window on training series only. At inference integrate over predictions. The pooled control preserves actor probabilities exactly and shares side values across windows. Also fit a single-window actor model. The detailed direct head adds side maxima of actor features to site pressure. Raw actor loss and event Brier and the pressure trade/repeat comparison reproduced exactly.
+
+Splitting the actor model worsened pooled actor log loss from 0.560980 to 0.566444 across series and 0.561743 to 0.567406 across maps. With detailed state, timing changed winner Brier versus pooled by +0.000023 [−0.000007, 0.000052] and −0.000027 [−0.000062, 0.000006]. Reversing window values even improved held-map Brier by 0.000172. The detailed trade/repeat model scored 0.130697 and 0.133706 versus timed damage 0.131028 and 0.133972. These paired series intervals condition on fitted predictions. No reliable timing gain here. Side alone discards victim identity and whether the hit was lethal.
+
+Keep trade/repeat as the reference. Next separate nonlethal damage to the original killer from trades and repeat kills using mutually exclusive outcomes. Development spectator forecasts only.
