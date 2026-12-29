@@ -61,7 +61,7 @@ def poses(frame, now, delay):
     return x, offset
 
 
-def run(frame, k, stop, g, a, truth, models, now, age):
+def run(frame, k, stop, g, a, truth, models, now, age, *, audit=None):
     j, delay, who, actor, lead = cohort(frame, k, stop)
     assert len(j) == 1116
     use = np.bincount(g)[j] > 1
@@ -98,6 +98,8 @@ def run(frame, k, stop, g, a, truth, models, now, age):
         swap=np.c_[base, geometry(wrong, stamp)],
         stale=np.c_[base, geometry(old, 32)],
     )
+    if audit is not None:
+        return audit(d, b, stop[j], delay, age[j] - 32 + delay, who, actor, lead, x, r, i, bank)
     series = d.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
     rows = []

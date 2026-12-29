@@ -2689,3 +2689,13 @@ Start with +32 poses. Update from the gunfire cache only when both the anchoring
 At one second, series joint log loss fell from 0.33070 to 0.27496 and maps from 0.33262 to 0.27782. Access alone reached 0.28108 and 0.28304. Stale sight cost 0.04583 and 0.04531. Swapping aim cost 0.00619 [0.00155, 0.01119] and 0.00493 [0.00036, 0.00972]. For 836 cases with multiple eligible teammates the map swap interval crossed zero. Among 97 observed follow-ups the top actor was right 83 times on series. At 25% event probability only 42 of 79 calls were correct and 11 preceded the hit by at least 250 ms. Paired series intervals condition on fitted predictions.
 
 This is an offline forecast after damage, with no evidence that a player perceived the cue or that follow-up caused a win. Next compare the one-second transition against a matched direct winner model at this same hit tick and test competing shooter or teammate deaths.
+
+## What does the follow-up forecast add to round value?
+
+worldrelaywin16.py retains the same 1,033 first-hit forecasts. The four one-second actor baselines reproduced expected counts, log loss and Brier exactly. Of 97 follow-ups, 52 occurred strictly before the stop tick. In 54 of 97 the follow-up player ultimately killed the original killer at the next death inside one second. These sets can overlap. Under the strict rule the other outcomes were 490 original killer deaths, 243 first shooter deaths, 31 responding teammate deaths, 19 other deaths and 198 residuals. Sight and aim still lowered strict actor log loss from 0.22082 to 0.19615 across series and 0.22145 to 0.19772 across maps.
+
+Fit one-second next-victim probabilities over living players plus residual. For competing branches, train the victim model on the subset without a qualifying follow-up and weight by forecast no-follow-up probability at inference. Integrate conditional winner estimates by victim role and follow-up branch. The direct control uses the same team resources, site access, timing, killer and shooter HP, and pooled actor and victim features. Labels enter fits on training series only.
+
+With aim context the death-only transition reduced held-map winner Brier from 0.164082 to 0.162184, change −0.001898 [−0.003467, −0.000429]. Across series the change was −0.000292 [−0.001778, 0.001209]. Adding strict teammate hits to the death model changed Brier by +0.000057 on series and +0.000070 on maps, both uncertain. This is a selected first-hit population and scores are not comparable to all-trigger results. Development spectator analysis only.
+
+Next add incoming and outgoing aim and recent fire to each potential victim, then swap those cues between live teammates to test whether identifying the exposed player matters.
