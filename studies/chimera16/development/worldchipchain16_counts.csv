@@ -1,0 +1,5 @@
+direction,subset,total,same,other,ties,none
+trade,all,302,108,10,0,184
+trade,multiple,288,103,10,0,175
+repeat,all,207,51,4,0,152
+repeat,multiple,182,44,4,0,134
