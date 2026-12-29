@@ -31,7 +31,7 @@ def damage(d, delay):
     return total
 
 
-def build(age, d, delay, lag, x, r, bank, u, v, z, context, kind, role, inputs):
+def build(age, d, delay, lag, x, r, bank, u, v, z, context, kind, role, inputs, *, extension=None):
     designs, mats, *_ = configure(d, delay, lag, x, r, bank, u, v, z, context, kind, role, inputs)
     base = mats["recent"]
     total = damage(d, delay)
@@ -88,6 +88,8 @@ def build(age, d, delay, lag, x, r, bank, u, v, z, context, kind, role, inputs):
     pooled = np.zeros((len(d), 4, 8))
     np.maximum.at(pooled, (u, kind[u, v]), np.c_[counts, paired])
     controls = dict(shrink=designs["shrink"], matched=np.c_[designs["shrink"], 0.25 * pooled.reshape(len(d), -1)])
+    if extension is not None:
+        return extension(controls, models, x, u, v, live, kind, peer, ready, aim)
     return (
         controls,
         models,
