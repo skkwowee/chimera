@@ -2633,3 +2633,13 @@ worldactorcal16.py repeats the history model on 7,797 development triggers. Purg
 Combined calibration reduced joint log loss from 0.560980 to 0.558207 across series and 0.561743 to 0.558868 across maps. Paired series bootstrap intervals for the changes were [−0.004659, −0.000873] and [−0.004649, −0.001052]. Event-only calibration improved event Brier while worsening top-name Brier on both splits. Direct name calibration gave the best name Brier here at 0.066950 vs 0.067931 on series and 0.065373 vs 0.066059 on maps.
 
 At 70% the direct name score reduced series false calls from 100 to 53 by shrinking coverage from 268 to 161 calls. Only 108 were right against 128.5 expected and just 13 were correct at least 250 ms early, down from 21. Maps had 107 correct of 160 and 15 early. Ranking within a trigger is unchanged. Keep as offline replay research. Next test role and recent-fire conditioning against the direct calibration at matched coverage, including early precision.
+
+## Which replay calls are worth making?
+
+worldrolecal16.py freezes the predicted actor and uses four inner series folds for ridge logistic confidence fits within each outer training set. Test killer/responder role and side, recent discharge tempo and damage, then add estimated ready sight, outgoing and incoming alignment plus interactions with shot recency. The early variant instead targets a correct name at least 16 ticks before damage. Its expected count and Brier refer to this stricter event. Both prior direct name Briers reproduced exactly.
+
+Rank within held folds at 2%, 5% and 10% coverage. At 5% on series, role and fire together reduced false calls from 161 to 156 of 391. Adding exposure cut them to 144 and increased correct calls at least 250 ms early from 26 to 42. On maps false calls fell from 169 to 148 of 390 and early hits rose from 26 to 43. At 10% exposure improved overall precision by 4.6 percentage points on series and 3.7 on maps. The paired series intervals excluded zero on both.
+
+Optimizing for early hits raised the 5% counts to 63 and 56, at a cost of 171 and 177 false calls. Early precision gains over direct name calibration were 9.5 points [5.5, 13.7] and 7.7 [4.1, 11.7]. Intervals resample fixed per-trigger hit differences by series divided by original coverage, without reranking. This is retrospective spectator selection. A quarter second is short for spoken commentary and the held-fold ranking requires the whole batch.
+
+Next test separate time windows for the next damage source and whether integrating exposure-conditioned actor probabilities improves the round winner head. Keep player advice separate.

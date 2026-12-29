@@ -27,7 +27,7 @@ def conditional(p, beta):
     return v / v.sum(1, keepdims=True)
 
 
-def nested(x, r, i, y, series, fold):
+def nested(x, r, i, y, series, fold, *, audit=None):
     raw = joint(x, r, i, y, series, fold)
     out = {key: np.full_like(raw, np.nan) for key in ("event", "identity", "both")}
     named = np.full(len(y), np.nan)
@@ -42,6 +42,8 @@ def nested(x, r, i, y, series, fold):
         inner = np.unique(series[train], return_inverse=True)[1] % 4
         p = joint(x[keep], local, i[keep], labels, series[train], inner)
         held = raw[test]
+        if audit is not None:
+            audit(train, test, p, held, labels)
         pos = labels < 10
         event = platt(1 - p[:, 10], pos, 1 - held[:, 10])
         named[test] = platt(p[:, :10].max(1), p[:, :10].argmax(1) == labels, held[:, :10].max(1))
