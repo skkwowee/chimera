@@ -6,7 +6,7 @@ from worldopenrisk16 import OUT, degrees, load, rays
 from worldteamtrade16 import joint
 
 
-def main():
+def main(*, extension=None):
     d, x, k, age, stop = load()
     with np.load(OUT / "popfire-local.npz") as z:
         log = z["events"]
@@ -58,6 +58,8 @@ def main():
     ]
     swap = np.arange(len(u)).reshape(n, 4)[:, [1, 2, 3, 0]].ravel()
     assert (u[swap] == u).all() and (i[swap] != i).all()
+    if extension is not None:
+        return extension(d, past, now, k, age, stop, trade, lead, u, i, base, cues, swap)
     series = d.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
     count = np.bincount(ids)
