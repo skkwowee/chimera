@@ -8,7 +8,7 @@ from worldlinehit16 import OUT, compare, main
 from worldteamtrade16 import joint
 
 
-def evaluate(d, k, r, src, dst, first, open_line, x, *, now):
+def evaluate(d, k, r, src, dst, first, open_line, x, *, now, extension=None):
     parts = []
     for j in range(4):
         with np.load(OUT / f"camelliacue-{j}-local.npz") as z:
@@ -44,6 +44,8 @@ def evaluate(d, k, r, src, dst, first, open_line, x, *, now):
         ((ammo <= 0) & (weapon != "")).sum(),
         (weapon == "").sum(),
     )
+    if extension is not None:
+        return extension(d, rid, s, pose, old, weapon, prior, ammo, stable, x, g, dst, y)
     onehot = np.eye(len(np.unique(weapon)))[np.unique(weapon, return_inverse=True)[1]]
 
     def amount(v):
