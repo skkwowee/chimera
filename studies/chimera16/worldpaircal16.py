@@ -9,7 +9,7 @@ from worldammotiming16 import OUT, compare, evaluate, joint, main, test
 from worldpreaim16 import fit
 
 
-def assess(d, rid, s, stable, x, g, dst, y, t, block):
+def assess(d, rid, s, stable, x, g, dst, y, t, block, *, extra=None, study=None):
     series = d.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
     sample = np.random.default_rng(16).integers(ids.max() + 1, size=(3000, ids.max() + 1))
@@ -38,8 +38,12 @@ def assess(d, rid, s, stable, x, g, dst, y, t, block):
         correct = np.zeros(len(d), bool)
         q[use] = confidence[pick]
         correct[use] = (mass.argmax(1)[pick] + 10) == target[shooters][pick]
+        if extra is not None:
+            return q, correct, extra(p, pick, rid[shooters])
         return q, correct
 
+    if study is not None:
+        return study(d, ids, sample, predict)
     rows = []
     for split, rf in [("series", ids % 5), ("maps", np.unique(d["map"], return_inverse=True)[1])]:
         q, right = predict(np.ones(len(d), bool), rf)

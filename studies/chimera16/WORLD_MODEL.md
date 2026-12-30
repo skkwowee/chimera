@@ -2997,3 +2997,11 @@ worldpaircal16.py holds the competing model's top pair per round fixed. For ever
 At 349 calls logistic recalibration reduced expected timely hits from 70.2 to 47.3 against 35 on series and from 73.4 to 47.9 against 39 on maps. Selected Brier fell from 0.1060 to 0.0924 and 0.1179 to 0.1020. Both paired series intervals exclude zero versus raw. The series confidence gap remains positive. A constant training rate scored slightly better at this volume (0.0920 and 0.1016), although it underpredicted both hit counts. Across all 1,749 top pairs the fitted curve beat the constant in point estimates on both splits.
 
 Confidence correction leaves alert quality unchanged. Next test whether close runner-up scores and near-term competing hit probability explain selection errors beyond the top probability, comparing against the fitted curve and constant. Development spectator forecasts only.
+
+## Competing forecasts and replay selection
+
+worldpairrival16.py retains one predicted shooter and target per round. The nested calibration model adds two ratios to the top timely score, one for the same shooter's next-best target and one for the highest-scoring different shooter. Separately add the selected shooter's predicted early probability on the chosen victim and on other victims. Other shooters can also hit. Their scores are ranking alternatives, not mutually exclusive probabilities. Every training feature comes from inner series predictions excluding all outer held series.
+
+On fixed 20% picks the combined model changed Brier by −0.000103 on series and +0.000112 on maps. Neither cleared uncertainty. Reranking the same 1,749 development rounds at 349 calls per split changed 48 series and 36 map selections. Correct half-second calls rose from 35 to 42 and 39 to 41. Only the series interval excluded zero. At 10% coverage the changes were zero and −1, at 30% just +2 and +1. This is weak evidence for changing the ranking, with 307 and 308 misses at 20%. No live commentary recommendation.
+
+Next test a less restrictive spectator target at the same opening clock, forecasting a damaging encounter between two players regardless of direction. Score both policies against that common target and separate camera usefulness from naming the shooter. Development only.
