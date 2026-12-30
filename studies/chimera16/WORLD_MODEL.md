@@ -2965,3 +2965,11 @@ Of 789 unique first hits, 787 came from the 12,087 survivor observations with ma
 The earlier-ammo advantage over current ammo largely disappears on the stable subset. With both weapon states, switch indicators and shot counts, substituting earlier for current ammo changed log loss by +0.000001 on held series and +0.000004 on maps. Including both readings still gained about 0.00004. The combined history and firing controls improved on current gear by 0.00079 and 0.00082, both paired intervals below zero. The incremental discharge count effect alone remains uncertain.
 
 Next test a soft readiness gate using both endpoints and compare against an additive model at fixed alert counts, including missed hits outside the stable group. Development only. No inference about actual perception or causality.
+
+## Should readiness scale predicted hit probabilities?
+
+worldammogate16.py reproduces the full two-snapshot history baseline. Add one stable-weapon indicator to every target logit or jointly learn two sigmoid multipliers, one per readiness state, on total hit probability. The latter passes remaining mass to null. Conditional shares are preserved within a fit, but jointly refitting the edge coefficients can change them between models. All 15,741 shooter observations remain eligible. Gate logits have weak intercept regularization, whereas the additive coefficient has ordinary feature regularization.
+
+Against the additive model the gate lowered joint log loss by 0.00179 on held series and 0.00148 on maps. Both paired series intervals exclude zero. Conditional target loss improved, while shooter activation Brier worsened slightly on both. Outside the stable group the gate expected 2.23 and 2.97 hits against two observed, versus 4.05 and 5.00 additive. No variant selected either exception correctly at any tested budget.
+
+At 349 offline alerts the gate hit 214 versus 222 additive on series and 206 versus 216 on maps. It expected only about 195 correct calls in each split. Half-second hits were 34 versus 35 and 31 versus 31. Keep the additive ranking for comparison. Next test a single global multiplier and matched regularization to distinguish general probability scaling from player readiness, then isolate conditional target gains. Development spectator forecasts only.

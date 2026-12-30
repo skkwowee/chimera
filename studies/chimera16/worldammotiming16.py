@@ -7,7 +7,7 @@ import pandas as pd
 from worldammoidentity16 import OUT, compare, evaluate, joint, main
 
 
-def test(d, rid, s, pose, old, weapon, prior, ammo, stable, x, g, dst, y):
+def test(d, rid, s, pose, old, weapon, prior, ammo, stable, x, g, dst, y, *, extension=None, first=None):
     n = len(y)
     with np.load(OUT / "popfire-local.npz") as z:
         log = z["events"]
@@ -47,6 +47,10 @@ def test(d, rid, s, pose, old, weapon, prior, ammo, stable, x, g, dst, y):
         prior=np.c_[ready, count(prior)],
         both=np.c_[ready, count(ammo), count(prior)],
     )
+    if extension is not None:
+        t = np.full(n, 99)
+        np.minimum.at(t, g, first)
+        return extension(d, rid, s, stable, x, g, dst, y, t, blocks["both"])
     same_mag = stable & (ammo == prior) & (burst[:, :2].sum(1) == 0)
     dec = stable & (prior > ammo)
     print(
