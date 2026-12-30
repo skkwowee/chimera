@@ -5,7 +5,7 @@ import pandas as pd
 from worldopenhandoff16 import OUT, fit, main
 
 
-def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes, *, extension=None):
+def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes, *, extension=None, all_pairs=False):
     n = len(d)
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
@@ -31,6 +31,9 @@ def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes, *, exten
         for col, flag in enumerate(((kind == 2) & (gun == 1), kind == 3, (kind == 0) & (gun == 1) & (hp > 0))):
             sel = valid & flag & (dt > -32) & (dt <= 0)
             np.maximum.at(history[h, :, col], s[sel], np.exp(dt[sel] / 16))
+    if all_pairs:
+        assert extension is not None
+        eligible = np.ones(len(e), bool)
     g = e[eligible]
     src = a[eligible]
     dst = b[eligible]

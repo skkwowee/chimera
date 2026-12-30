@@ -2921,3 +2921,13 @@ Shuffle opening labels only within rounds, moving 764 of 841 positives. A narrow
 Real assignments beat the full shuffle in Brier by 0.000088 on both splits. Against the narrower refit, the 0.000046 series and 0.000060 map gains had intervals spanning zero. Rotating predicted scores cost 0.000360 and 0.000426. Sensitivity to an inference mismatch alone does not demonstrate learning the correct target.
 
 At 349 alerts per split the staged model hit 114 versus 112 direct on held series and 102 versus 108 on maps. Half-second hits were 39 versus 40 and 37 versus 38. No consistent replay selection gain. Next separate predicting whether a shooter lands any hit from choosing the victim conditional on that shooter, with a no-hit outcome and identical budgets. Development spectator use only.
+
+## Is the error in the shooter or the target?
+
+worldshootertarget16.py includes all live opposing pairs, including lines already clear at the opening kill. This changes the population from the blocked-only test. For each of 15,741 survivor observations predict the first unique opposing gun damage target through one second, next death inclusive and strictly before plant. There were 789 unique first targets and six tied first ticks assigned null. Multiple shooters can land hits in a round. This is a per-player forecast, not a race to the first hit overall.
+
+A joint softmax over eligible targets plus null gives both shooter probability and target probabilities conditional on landing a hit. Replace one or both pieces with a logistic shooter model over feature maxima and a separately fitted conditional softmax trained only on unique-hit shooters. Keep identical held series exclusions, map refits and offline alert volumes. Check joint log loss equals shooter loss plus the active fraction times conditional target loss.
+
+At 349 alerts the joint model named the correct pair 218 times on held series (212 expected) and 206 on maps (208 expected). Of 131 and 143 errors, 124 and 138 selected shooters without a unique qualifying hit. Only 32 and 27 correct picks had 500 ms lead. Across all 789 active shooters, separate target fitting got 698 right on each split versus 685 and 691 joint. It did not consistently improve overall log loss or replay picks. Replacing the shooter component with feature maxima worsened log loss on both splits with paired series intervals excluding zero.
+
+Next preserve pair structure and test shooter readiness via recent discharge timing, incoming damage and movement deceleration against shuffled teammate histories. Keep focus on early hits and no-hit calibration. Development spectator analysis only.
