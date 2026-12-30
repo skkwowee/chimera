@@ -2947,3 +2947,11 @@ worldshootergear16.py reproduces baseline and gear joint first-target log loss a
 The responding-side winner model controls for time, side and live team totals of HP, armor, equipment value, flash duration and per-player maximum proximity, aim, visibility and clear aim. Each survivor contributes once. Ammo totals moved Brier from 0.189823 to 0.188761 on series and 0.192972 to 0.192676 on maps. Both paired intervals include zero. Adding all equipment cues weighted by each shooter's best clear alignment worsened Brier against the same unweighted totals by 0.000412 and 0.000316. No reliable winner improvement.
 
 Next compare earlier ammo readings with tick zero and isolate stable positive readings from changes in held item using available development weapon records. Keep opening inputs causal and avoid equating ammo with perception or intent.
+
+## Is magazine count mostly identifying the held item?
+
+worldammoidentity16.py aligns 1,749 unique opening kills to the four development camelliacue shards using round row, tick and killer. Exclude duplicate keys in the source and require every opener to match uniquely. Opening HP and ammo matched across all slots. Only 17 of 3,243 nonpositive readings had a recognized firearm. Blank weapon codes combine other items and missing or unrecognized names. They cannot identify an empty gun.
+
+On 15,741 player observations the firearm identity, reload and scope model reduced first-target log loss by 0.00419 on series and 0.00414 on maps. Adding current ammo improved it by just 0.00009 and 0.00013, both intervals spanning zero. Among 12,087 players with matching recognized guns, positive ammo and no reload at both endpoints, no clear additional benefit appeared. Of these, 9,755 had unchanged ammo. These are evaluation subsets of full-cohort fits. Endpoint agreement cannot rule out a switch between samples.
+
+With current weapon controls, ammo sampled 250 ms earlier outperformed current ammo by 0.00041 and 0.00042. Both paired series intervals exclude zero. This is a lagged feature at the same opening forecast, not an earlier forecast. The timing effect may capture readiness or a recent switch. Next separate prior weapon identity, observed switches and discharge history from lagged count, testing the gain against current weapon controls. Development spectator forecasts only.
