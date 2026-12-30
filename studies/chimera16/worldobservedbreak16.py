@@ -9,11 +9,11 @@ from worldrelaywin16 import deaths, distances, features, fit
 from worldvictimcue16 import cues
 
 
-def run(frame, k, stop, g, a, truth, models, now, age):
+def run(frame, k, stop, g, a, truth, models, now, age, *, offset=16, audit=None):
     j, hit, shooter, _, _ = cohort(frame, k, stop)
     valid = np.bincount(g)[j] > 1
     assert valid.sum() == 1033
-    early = valid & (stop[j] <= hit + 16)
+    early = valid & (stop[j] <= hit + offset)
     early_victim, _ = deaths(frame.iloc[j[early]], stop[j[early]], hit[early])
     print("early stops / unique deaths", early.sum(), (early_victim < 10).sum(), flush=True)
     keep = valid & ~early
@@ -22,7 +22,7 @@ def run(frame, k, stop, g, a, truth, models, now, age):
     n = len(j)
     row = np.arange(n)
     b = k[j]
-    cut = hit + 16
+    cut = hit + offset
     clock = age[j] - 32
     old, t0 = poses(d, now[j], hit)
     x, t1 = poses(d, now[j], cut)
@@ -104,6 +104,8 @@ def run(frame, k, stop, g, a, truth, models, now, age):
         0.25 * np.c_[timing, last, current, change],
     ]
     win = d.win.to_numpy() == (b >= 5)
+    if audit is not None:
+        return audit(d, u, v, mats["rich"], direct, victim, roles, obs, win, stop[j] - hit)
     series = d.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
     samples = np.random.default_rng(16).integers(ids.max() + 1, size=(3000, ids.max() + 1))
