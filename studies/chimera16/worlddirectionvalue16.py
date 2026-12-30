@@ -7,7 +7,7 @@ from worldopentradeonset16 import OUT, degrees, joint, main
 from worldpreaim16 import fit
 
 
-def compare(d, past, now, k, age, stop, trade, lead, u, i, base, cues, swap):
+def compare(d, past, now, k, age, stop, trade, lead, u, i, base, cues, swap, *, extension=None):
     n = len(d)
     assert n == 1749 and (lead >= 16).sum() == 210
     j = k[u]
@@ -48,6 +48,8 @@ def compare(d, past, now, k, age, stop, trade, lead, u, i, base, cues, swap):
             )
         )
 
+    if extension is not None:
+        return extension(d, k, stop, trade, u, i, full, direct, win, swap, record, rows)
     for split, fold in [("series", ids % 5), ("maps", np.unique(d["map"], return_inverse=True)[1])]:
         baseline = (fit(direct, win, fold, series) - win) ** 2
         for limit in (64, 320):
