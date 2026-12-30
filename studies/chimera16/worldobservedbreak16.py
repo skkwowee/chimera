@@ -105,7 +105,18 @@ def run(frame, k, stop, g, a, truth, models, now, age, *, offset=16, audit=None)
     ]
     win = d.win.to_numpy() == (b >= 5)
     if audit is not None:
-        return audit(d, u, v, mats["rich"], direct, victim, roles, obs, win, stop[j] - hit)
+        return audit(
+            d.assign(forecast_tick=d.trigger_tick + cut),
+            u,
+            v,
+            mats["rich"],
+            direct,
+            victim,
+            roles,
+            obs,
+            win,
+            stop[j] - hit,
+        )
     series = d.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
     samples = np.random.default_rng(16).integers(ids.max() + 1, size=(3000, ids.max() + 1))
