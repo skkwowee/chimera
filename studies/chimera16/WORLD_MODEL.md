@@ -2989,3 +2989,11 @@ worldammowindow16.py predicts first opposing gun damage per survivor before plan
 The 500 ms competing model expected 344 and 360 timely shooters versus 341 observed across 15,741 development survivor observations. Null Brier improved slightly from 0.03320 to 0.03305 on held series and 0.03343 to 0.03336 on maps. Overall counts hid overconfidence after selection. At 349 offline calls it expected 70 and 73 timely pairs but got 35 and 39, against baseline 35 and 31. Both paired series intervals for changes in timely hits per round include zero. Wrong pairs rose from 127 to 236 and 133 to 234. At 250 ms the same policy lost four and eleven timely hits.
 
 Keep baseline selection. Next test cross-fitted calibration at the selected pair level. Development spectator use only.
+
+## Calibrating selected half-second replay alerts
+
+worldpaircal16.py holds the competing model's top pair per round fixed. For every outer fold exclude all test series, then make inner three-fold series predictions and select the top pair on each training round. Fit an intercept shift, a ridge logistic recalibration of log odds and a constant rate on those inner picks. Apply each to the identical highest-ranked outer picks. No alert cutoff or recalibrator is fitted on held outcomes.
+
+At 349 calls logistic recalibration reduced expected timely hits from 70.2 to 47.3 against 35 on series and from 73.4 to 47.9 against 39 on maps. Selected Brier fell from 0.1060 to 0.0924 and 0.1179 to 0.1020. Both paired series intervals exclude zero versus raw. The series confidence gap remains positive. A constant training rate scored slightly better at this volume (0.0920 and 0.1016), although it underpredicted both hit counts. Across all 1,749 top pairs the fitted curve beat the constant in point estimates on both splits.
+
+Confidence correction leaves alert quality unchanged. Next test whether close runner-up scores and near-term competing hit probability explain selection errors beyond the top probability, comparing against the fitted curve and constant. Development spectator forecasts only.
