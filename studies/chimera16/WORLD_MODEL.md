@@ -2803,3 +2803,13 @@ Development only. worldreplaypick16.py reproduces the raw victim policy's first 
 At the nominal 6% budget the original victim pick covered 123 of 125 available pairs on 146 series calls and 129 of 131 on 153 map calls. Only 35 and 38 picks were correct at least 250 ms early, falling to 9 and 12 at 500 ms. Summing both roles changed 37 picks in each split and lost one correct pick in each. The timely ranker captured the killer more often (57 versus 16 series, 65 versus 16 maps), with 35 and 37 timely hits. No evidence of improved overall coverage. These victim-selected moments leave only two recoverable player errors per split. Participation alone does not establish what appeared on screen or what players perceived.
 
 Next test choosing the moment itself from predicted timely involvement across all opportunities with a nested call budget and one cut per round. Measure time to first damage between the pair separately from time to death. Spectator review only.
+
+## First pair damage is rarely still ahead at the return-hit checkpoint
+
+worldpaironset16.py, development only. At 125 ms after the return hit, 611 of 820 forecasts had an eligible next kill. Only 57 had strictly future first recorded positive HP damage in either direction between those players that round, counting any weapon through the kill tick. Only 23 of 672 rounds offered even an oracle 250 ms of warning. Missing damage earns no credit. This strict definition includes earlier encounters between the same players and says nothing about first sight or hearing.
+
+Fit raw victim, timely death involvement and timely first-damage involvement heads. Both involvement rankings sum killer and victim scores trained with a 16-tick minimum lead. Each outer fold uses inner series predictions on training series to set a round maximum quantile, then takes the first crossing on held-out rounds. Nominal volumes give different realized call counts. False counts wrong participants or missing pairs. A correct late cut still misses the anticipation target.
+
+At 20% nominal volume, timely death training raised correct participant calls at least 250 ms before death from 35/151 to 50/137 on series and 38/154 to 44/129 on maps. Wrong calls rose from 23 to 38 and 25 to 35. Only 3 and 2 timely death picks preceded first damage by that margin, versus 2 and 1 raw. Paired series bootstrap intervals for this difference span zero. Direct onset training delivered just one timely onset pick on each split.
+
+Next start at the opening death before waiting for any return hit. Include rounds without a response, rebuild features through that clock only and compare opportunity ceilings before training. Offline spectator use only.
