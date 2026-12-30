@@ -6,7 +6,7 @@ from gapcorner16 import paths
 from worldopenrisk16 import OUT, degrees, fit, load, rays
 
 
-def main():
+def main(*, extension=None):
     d, x, k, age, stop = load()
     with np.load(OUT / "popfire-local.npz") as z:
         log = z["events"]
@@ -67,6 +67,8 @@ def main():
         count[group],
         probes[:, 3:, :2].reshape(len(e), -1),
     ]
+    if extension is not None:
+        return extension(d, now, age, k, stop, e, a, b, eligible, new, base, probes)
     series = d.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
     sample = np.random.default_rng(16).integers(ids.max() + 1, size=(3000, ids.max() + 1))
