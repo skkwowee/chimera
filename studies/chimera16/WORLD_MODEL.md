@@ -2981,3 +2981,11 @@ worldammoscale16.py compares two state logits with a common logit constrained to
 Shared scaling improved log loss over ordinary additive readiness by 0.00188 on held series and 0.00151 on maps. State-specific scaling was slightly worse than shared by 0.000089 and 0.000035, with paired series intervals spanning zero. Weakening the additive penalty did not recover the gain. Evidence favors a general scaling effect over an additional readiness distinction in the gate.
 
 At 349 offline calls the shared model hit 211 and 207 versus 222 and 216 additive. Combining additive hit probabilities with state-gated conditional targets improved joint log loss by 0.000708 and 0.000574 and hit 223 and 218. Holding the original shooter calls fixed changed zero target picks. The tiny hit gains came from reranking. Next evaluate shooter-level timing windows and no-hit calibration before choosing replay moments, with one call per round and series uncertainty. Development spectator analysis only.
+
+## Does timing supervision improve warning?
+
+worldammowindow16.py predicts first opposing gun damage per survivor before plant, through the next death or one second. Split the first target into 1–15 versus 16–64 ticks or 1–31 versus 32–64. Null includes absent and tied first targets. Compare the additive baseline, merged probabilities across both windows, a timely-only target and competing windows ranked on timely mass. Expected counts refer to any correct pair for base and merged, timely correct pairs otherwise. Calibration bin −1 covers all rows. Ascending cut points are .01, .05, .10, .25, .50, .75, .90, .95, .99.
+
+The 500 ms competing model expected 344 and 360 timely shooters versus 341 observed across 15,741 development survivor observations. Null Brier improved slightly from 0.03320 to 0.03305 on held series and 0.03343 to 0.03336 on maps. Overall counts hid overconfidence after selection. At 349 offline calls it expected 70 and 73 timely pairs but got 35 and 39, against baseline 35 and 31. Both paired series intervals for changes in timely hits per round include zero. Wrong pairs rose from 127 to 236 and 133 to 234. At 250 ms the same policy lost four and eleven timely hits.
+
+Keep baseline selection. Next test cross-fitted calibration at the selected pair level. Development spectator use only.
