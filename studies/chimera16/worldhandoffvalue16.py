@@ -8,7 +8,7 @@ from torch.nn.functional import binary_cross_entropy_with_logits as bce
 from worldopenhandoff16 import OUT, main
 
 
-def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes):
+def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes, *, weights=False):
     n = len(d)
     hp = now[:, :, 5] / 100
     live = hp > 0
@@ -59,24 +59,50 @@ def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes):
     y = tensor(victim)
     w = tensor(win)
 
-    def train(train_idx, mode, seed):
+    peer = np.tile(np.arange(10), (n, 1))
+    for team in (live & same, live & ~same):
+        size = team.sum(1)[0]
+        slots = np.where(team)[1].reshape(n, size)
+        peer[np.arange(n)[:, None], slots] = np.roll(slots, 1, axis=1)
+    assert (peer[live] != np.where(live)[1]).all()
+    peer = torch.as_tensor(peer, device="cuda")
+    changed = []
+
+    def train(train_idx, mode, seed, test):
         torch.manual_seed(seed)
         enc = nn.Sequential(nn.Linear(z.shape[1], 12), nn.SiLU()).cuda()
         line = nn.Linear(12, 1).cuda()
         casualty = nn.Linear(17, 1).cuda()
         winner = nn.Linear(44, 1).cuda()
         net = nn.ModuleList([enc, line, casualty, winner])
+        interaction = nn.Linear(2, 1, bias=False).cuda()
+        nn.init.zeros_(interaction.weight)
+        net.append(interaction)
+        scale = dict(light=0.2, light_aux=0.2, hp=0.2, swap=0.2, isolated=0.0).get(mode, 1.0)
         opt = torch.optim.AdamW(net.parameters(), lr=0.025, weight_decay=0.05)
         tr = tensor(train_idx)
         for step in range(61):
             hidden = enc(inputs)
-            logits = line(hidden).squeeze(-1) - 4
+            routed = hidden if scale == 1 else hidden.detach() + scale * (hidden - hidden.detach())
+            logits = line(routed).squeeze(-1) - 4
             forecast = logits.sigmoid().detach() * blocked
             peak = (hidden * mask[..., None]).amax(2)
-            feature = forecast.sum(2, keepdim=True) * float(mode == "explicit")
+            feature = forecast.sum(2, keepdim=True) * float(mode not in ("direct", "auxiliary", "light_aux"))
             players = torch.cat([actor, peak, feature], 2)
             risk = casualty(players).squeeze(-1) - 2.5
             outcome = winner(torch.cat([context, (teams @ players).flatten(1)], 1)).squeeze(-1)
+            if mode in ("hp", "swap"):
+                value = feature.squeeze(-1)
+                rotated = value.gather(1, peer)
+                if step == 60:
+                    torch.testing.assert_close(teams @ value[..., None], teams @ rotated[..., None])
+                    diff = teams @ ((value - rotated) * (1 - actor[:, :, 0]))[..., None]
+                    change = (diff.abs().squeeze(-1) > 1e-5).any(1).cpu().numpy()
+                    if mode == "hp":
+                        changed.extend(change[test])
+                aligned = rotated if mode == "swap" else value
+                weighted = teams @ (aligned * (1 - actor[:, :, 0]))[..., None]
+                outcome = outcome + interaction(weighted.squeeze(-1)).squeeze(-1)
             if step == 60:
                 return [p.detach().sigmoid().cpu().numpy() for p in (logits, risk, outcome)]
             l = bce(logits, truth, weight=blocked * tr[:, None, None], reduction="sum") / tr.sum()
@@ -94,13 +120,19 @@ def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes):
     rows = []
     for split, fold in [("series", ids % 5), ("maps", np.unique(d["map"], return_inverse=True)[1])]:
         results = {}
-        for mode in ("direct", "auxiliary", "explicit"):
+        changed.clear()
+        modes = (
+            ("direct", "explicit", "light_aux", "light", "isolated", "hp", "swap")
+            if weights
+            else ("direct", "auxiliary", "explicit")
+        )
+        for mode in modes:
             predictions = [np.zeros(tuple(q.shape)) for q in (truth, y, w)]
             for f in np.unique(fold):
                 test = fold == f
                 train_idx = ~np.isin(series, series[test])
                 for seed in (16, 17, 18):
-                    for dest, p in zip(predictions, train(train_idx, mode, seed), strict=True):
+                    for dest, p in zip(predictions, train(train_idx, mode, seed, test), strict=True):
                         dest[test] += p[test] / 3
             line, risk, outcome = predictions
             results[mode] = dict(casualty=(((risk - victim) ** 2) * live).sum(1) / 9, winner=(outcome - win) ** 2)
@@ -109,7 +141,18 @@ def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes):
                     (((line - truth.cpu().numpy()) ** 2) * blocked.cpu().numpy()).sum((1, 2)) / eligible.sum() * n
                 )
             print(split, mode, {key: v.mean() for key, v in results[mode].items()})
-        for mode, ref in [("auxiliary", "direct"), ("explicit", "direct"), ("explicit", "auxiliary")]:
+        if weights:
+            assert len(changed) == n * 3
+            pairs = [(m, "direct") for m in modes[1:]] + [
+                ("light", "explicit"),
+                ("light", "light_aux"),
+                ("isolated", "light"),
+                ("hp", "light"),
+                ("hp", "swap"),
+            ]
+        else:
+            pairs = [("auxiliary", "direct"), ("explicit", "direct"), ("explicit", "auxiliary")]
+        for mode, ref in pairs:
             for task, baseline in results[ref].items():
                 loss = results[mode][task]
                 diff = loss - baseline
@@ -129,8 +172,18 @@ def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes):
                         high=hi,
                     )
                 )
-    pd.DataFrame(rows).to_csv(OUT / "worldhandoffvalue16_scores.csv", index=False, float_format="%.10f")
+        if weights:
+            for row in rows:
+                if row["split"] == split:
+                    row["hp_swap_change_fraction"] = np.mean(changed)
+    name = "worldhandoffweight16" if weights else "worldhandoffvalue16"
+    pd.DataFrame(rows).to_csv(OUT / f"{name}_scores.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
-    main(extension=compare)
+    import argparse
+    from functools import partial
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--weights", action="store_true")
+    main(extension=partial(compare, weights=parser.parse_args().weights))
