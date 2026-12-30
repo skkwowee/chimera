@@ -36,7 +36,7 @@ def outcomes(d, k, stop, trade, u, i, hp):
     return casualty, np.minimum(loss, hp)
 
 
-def experiment(d, k, stop, trade, u, i, full, direct, win, swap, record, rows, *, now, past, age):
+def experiment(d, k, stop, trade, u, i, full, direct, win, swap, record, rows, *, now, past, age, extension=None):
     n = len(d)
     hp = now[:, :, 5].clip(0, 100).astype(float)
     casualty, loss = outcomes(d, k, stop, trade, u, i, hp)
@@ -69,6 +69,8 @@ def experiment(d, k, stop, trade, u, i, full, direct, win, swap, record, rows, *
     def total(value):
         return np.bincount(idx, weights=value, minlength=2 * n).reshape(n, 2)
 
+    if extension is not None:
+        return extension(d, now, vis, fog, aim, g, s, x, casualty, total, direct, win, record, rows)
     compact = direct
     direct = np.c_[direct, np.column_stack([total(col) for col in x[:, 5:].T]) / 5]
     series = d.series.to_numpy()
@@ -113,8 +115,10 @@ def experiment(d, k, stop, trade, u, i, full, direct, win, swap, record, rows, *
     pd.DataFrame(rows).to_csv(OUT / "worldopeninghp16_scores.csv", index=False, float_format="%.10f")
 
 
-def run(d, past, now, k, age, *args):
-    return compare(d, past, now, k, age, *args, extension=partial(experiment, now=now, past=past, age=age))
+def run(d, past, now, k, age, *args, extension=None):
+    return compare(
+        d, past, now, k, age, *args, extension=partial(experiment, now=now, past=past, age=age, extension=extension)
+    )
 
 
 if __name__ == "__main__":
