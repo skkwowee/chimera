@@ -5,7 +5,7 @@ import pandas as pd
 from worldopenhandoff16 import OUT, fit, main
 
 
-def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes):
+def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes, *, extension=None):
     n = len(d)
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
@@ -46,6 +46,8 @@ def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes):
     print("hits,after,same,before,without", hit.sum(), after.sum(), same.sum(), before.sum(), missed.sum())
     z = np.c_[base[eligible], probes[eligible, 0, :2].reshape(len(g), -1), now[g, src, 5] / 100, now[g, dst, 5] / 100]
     cues = np.c_[history[g, src], history[g, dst]]
+    if extension is not None:
+        return extension(d, k, g, src, dst, first, open_line, np.c_[z, cues])
     series = d.series.to_numpy()[g]
     ids = np.unique(series, return_inverse=True)[1]
     counts = np.bincount(ids)
