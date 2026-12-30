@@ -6,7 +6,7 @@ from gapcorner16 import paths
 from worldopenrisk16 import OUT, degrees, fit, load, rays
 
 
-def main(*, extension=None):
+def main(*, extension=None, project=False):
     d, x, k, age, stop = load()
     with np.load(OUT / "popfire-local.npz") as z:
         log = z["events"]
@@ -18,7 +18,8 @@ def main(*, extension=None):
     n = len(d)
     assert n == 1749 and d.trigger_row.is_unique
     past, now = x[:, 0], x[:, 1]
-    e, a, b, probes = paths(d, now, past)
+    offsets = np.zeros((n, 10, 5, 3, 3), dtype=np.float32) if project else None
+    e, a, b, probes = paths(d, now, past, offsets=offsets)
     vis, fog = rays(d, now, age / 64)
     clear = vis & ~fog
     group = e * 10 + b
@@ -68,7 +69,9 @@ def main(*, extension=None):
         probes[:, 3:, :2].reshape(len(e), -1),
     ]
     if extension is not None:
-        return extension(d, now, age, k, stop, e, a, b, eligible, new, base, probes)
+        return extension(
+            d, now, age, k, stop, e, a, b, eligible, new, base, probes, **({"offsets": offsets} if project else {})
+        )
     series = d.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
     sample = np.random.default_rng(16).integers(ids.max() + 1, size=(3000, ids.max() + 1))

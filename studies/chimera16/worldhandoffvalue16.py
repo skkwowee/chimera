@@ -7,14 +7,31 @@ import pandas as pd
 import torch
 from torch import nn
 from torch.nn.functional import binary_cross_entropy_with_logits as bce
-from worldopenhandoff16 import OUT, main
+from worldopenhandoff16 import OUT, degrees, main
 
 
 def compare(
-    d, now, age, k, stop, e, a, b, eligible, new, base, probes, *, weights=False, private=False, replicate=False
+    d,
+    now,
+    age,
+    k,
+    stop,
+    e,
+    a,
+    b,
+    eligible,
+    new,
+    base,
+    probes,
+    *,
+    weights=False,
+    private=False,
+    replicate=False,
+    offsets=None,
 ):
-    private = private or replicate
-    seeds = tuple(range(19, 25)) if replicate else (16, 17, 18)
+    project = offsets is not None
+    private = private or replicate or project
+    seeds = tuple(range(19, 25)) if replicate or project else (16, 17, 18)
     n = len(d)
     hp = now[:, :, 5] / 100
     live = hp > 0
@@ -47,6 +64,14 @@ def compare(
 
     z = np.c_[base[:, 1:], probes[:, 0, :2].reshape(len(e), -1), hp[e, a], hp[e, b]]
     inputs = tensor(z[index])
+    alignment = {}
+    if project:
+        alignment["aim"] = tensor(base[:, 4][index])
+        for j, key in enumerate(("forward", "reverse", "peer")):
+            pose = now.copy()
+            pose[:, :, :3] += offsets[:, :, j, 0]
+            alignment[key] = tensor(np.exp(-degrees(pose)[e, a, b] / 16)[index])
+        np.testing.assert_allclose(np.exp(-degrees(now)[e, a, b] / 16), base[:, 4])
     mask = tensor(valid)
     blocked = tensor(valid & eligible[index])
     current = (mask - blocked).sum(2, keepdim=True)
@@ -115,9 +140,15 @@ def compare(
             if task == "current":
                 feature = current
             players = torch.cat([actor, peak, feature], 2)
-            risk_input = torch.cat([actor, pool(branch(inputs)), feature], 2) if architecture == "private" else players
+            risk_feature = torch.zeros_like(feature) if project and task != "explicit" else feature
+            risk_input = (
+                torch.cat([actor, pool(branch(inputs)), risk_feature], 2) if architecture == "private" else players
+            )
             risk = casualty(risk_input).squeeze(-1) - 2.5
             outcome = winner(torch.cat([context, (teams @ players).flatten(1)], 1)).squeeze(-1)
+            if task in alignment:
+                aligned = (forecast * alignment[task]).sum(2, keepdim=True)
+                outcome = outcome + interaction((teams @ aligned).squeeze(-1)).squeeze(-1)
             if mode in ("hp", "swap"):
                 value = feature.squeeze(-1)
                 rotated = value.gather(1, peer)
@@ -175,6 +206,8 @@ def compare(
             )
         if replicate:
             modes = ("private_direct", "private_auxiliary", "private_current", "private_explicit")
+        if project:
+            modes = tuple("private_" + t for t in ("direct", "explicit", "winner", "aim", "forward", "reverse", "peer"))
         seed_results = {}
         for mode in modes:
             per_seed = np.full((len(seeds), n), np.nan)
@@ -189,13 +222,26 @@ def compare(
             assert np.isfinite(per_seed).all()
             seed_results[mode] = ((per_seed - win) ** 2).mean(1)
             line, risk, outcome = predictions
+            if project:
+                if mode == "private_direct":
+                    ref_risk = risk
+                elif mode == "private_explicit":
+                    ref_win = outcome
+                else:
+                    np.testing.assert_array_equal(risk, ref_risk)
+                    if mode == "private_winner":
+                        np.testing.assert_array_equal(outcome, ref_win)
             results[mode] = dict(casualty=(((risk - victim) ** 2) * live).sum(1) / 9, winner=(outcome - win) ** 2)
             if not mode.endswith("direct"):
                 results[mode]["line"] = (
                     (((line - truth.cpu().numpy()) ** 2) * blocked.cpu().numpy()).sum((1, 2)) / eligible.sum() * n
                 )
             print(split, mode, {key: v.mean() for key, v in results[mode].items()})
-        if replicate:
+        if project:
+            pairs = [("private_winner", "private_direct"), ("private_winner", "private_explicit")] + [
+                ("private_forward", "private_" + t) for t in ("winner", "aim", "reverse", "peer")
+            ]
+        elif replicate:
             np.testing.assert_array_equal(
                 results["private_direct"]["casualty"], results["private_auxiliary"]["casualty"]
             )
@@ -238,7 +284,7 @@ def compare(
                         high=hi,
                     )
                 )
-        if replicate:
+        if replicate or project:
             for row in rows:
                 if row["split"] == split:
                     for idx, seed in enumerate(seeds):
@@ -254,6 +300,8 @@ def compare(
         name = "worldhandoffprivate16"
     if replicate:
         name = "worldhandoffreplicate16"
+    if project:
+        name = "worldhandoffproject16"
     pd.DataFrame(rows).to_csv(OUT / f"{name}_scores.csv", index=False, float_format="%.10f")
 
 
@@ -266,4 +314,7 @@ if __name__ == "__main__":
     group.add_argument("--weights", action="store_true")
     group.add_argument("--private", action="store_true")
     group.add_argument("--replicate", action="store_true")
-    main(extension=partial(compare, **vars(parser.parse_args())))
+    group.add_argument("--project", action="store_true")
+    args = vars(parser.parse_args())
+    project = args.pop("project")
+    main(extension=partial(compare, **args), project=project)
