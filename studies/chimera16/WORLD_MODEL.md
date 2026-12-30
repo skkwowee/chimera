@@ -2931,3 +2931,11 @@ A joint softmax over eligible targets plus null gives both shooter probability a
 At 349 alerts the joint model named the correct pair 218 times on held series (212 expected) and 206 on maps (208 expected). Of 131 and 143 errors, 124 and 138 selected shooters without a unique qualifying hit. Only 32 and 27 correct picks had 500 ms lead. Across all 789 active shooters, separate target fitting got 698 right on each split versus 685 and 691 joint. It did not consistently improve overall log loss or replay picks. Replacing the shooter component with feature maxima worsened log loss on both splits with paired series intervals excluding zero.
 
 Next preserve pair structure and test shooter readiness via recent discharge timing, incoming damage and movement deceleration against shuffled teammate histories. Keep focus on early hits and no-hit calibration. Development spectator analysis only.
+
+## Shooter readiness at the opening death
+
+worldshooterready16.py retains 15,741 shooter observations and the joint target-plus-null model. Match earlier snapshots by round row, tick and killer, checking both players' opening HP. For nine survivors with incomplete history, zero the new motion block and flag missingness. Compare movement over consecutive 125 ms windows and crouch change, active ammo clipped at 30 with a nonpositive flag, reload and scope, plus discharge counts and incoming gun damage in lag bins 0–4, 5–12 and 13–31 ticks. Movement is a braking proxy. Ammo can reflect the weapon held.
+
+Joint log loss fell from 0.13636 to 0.13243 on held series and 0.13747 to 0.13326 on maps. Equipment alone gained 0.00352 on each, and discharge timing alone gained 0.00097 and 0.00113. Paired series intervals exclude zero. Neither incoming damage nor motion alone improved loss. Rotating the complete added block to another living teammate erased the gains.
+
+At 349 offline calls, full versus baseline hits were 212 versus 218 on series and 207 versus 206 on maps, including 30 versus 32 and 29 versus 27 half a second early. Better probability scores did not reliably improve selection. Next separate ammo from reload and scope, test active weapon proxies and measure whether shooter readiness adds winner value beyond team equipment. Development spectator forecasts only.

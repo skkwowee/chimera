@@ -40,7 +40,7 @@ def conditional(x, g, dst, y, series, fold):
     return out
 
 
-def evaluate(d, k, r, src, dst, first, open_line, x):
+def evaluate(d, k, r, src, dst, first, open_line, x, *, features=None):
     rows = []
     groups, g = np.unique(10 * r + src, return_inverse=True)
     rid = groups // 10
@@ -58,20 +58,24 @@ def evaluate(d, k, r, src, dst, first, open_line, x):
     ids = np.unique(series, return_inverse=True)[1]
     counts = np.bincount(ids)
     sample = np.random.default_rng(16).integers(len(counts), size=(3000, len(counts)))
+    extra = features(d, k, r, src, dst, x) if features else {}
     peak = np.zeros((n, x.shape[1]))
     np.maximum.at(peak, g, x)
     for split, fold in [("series", ids % 5), ("maps", np.unique(d["map"].to_numpy()[rid], return_inverse=True)[1])]:
         p = joint(x, g, dst, y, series, fold)
         q = 1 - p[:, 10]
         cond = p[:, :10] / q[:, None]
-        who = conditional(x, g, dst, y, series, fold)
-        gated = fit(peak, active, fold, series)
-        for name, prob, choice in [
-            ("joint", q, cond),
-            ("replace_target", q, who),
-            ("replace_shooter", gated, cond),
-            ("separate", gated, who),
-        ]:
+        models = [("joint", q, cond)]
+        if features:
+            for name, values in extra.items():
+                pred = joint(np.c_[x, values], g, dst, y, series, fold)
+                prob = 1 - pred[:, 10]
+                models.append((name, prob, pred[:, :10] / prob[:, None]))
+        else:
+            who = conditional(x, g, dst, y, series, fold)
+            gated = fit(peak, active, fold, series)
+            models.extend([("replace_target", q, who), ("replace_shooter", gated, cond), ("separate", gated, who)])
+        for name, prob, choice in models:
             mass = prob[:, None] * choice
             best = mass.argmax(1)
             confidence = mass.max(1)
@@ -118,7 +122,8 @@ def evaluate(d, k, r, src, dst, first, open_line, x):
                         half=(time[good] >= 32).sum(),
                     )
                 )
-    pd.DataFrame(rows).to_csv(OUT / "worldshootertarget16_scores.csv", index=False, float_format="%.10f")
+    out = "worldshooterready16" if features else "worldshootertarget16"
+    pd.DataFrame(rows).to_csv(OUT / f"{out}_scores.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
