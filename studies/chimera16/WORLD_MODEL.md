@@ -2939,3 +2939,11 @@ worldshooterready16.py retains 15,741 shooter observations and the joint target-
 Joint log loss fell from 0.13636 to 0.13243 on held series and 0.13747 to 0.13326 on maps. Equipment alone gained 0.00352 on each, and discharge timing alone gained 0.00097 and 0.00113. Paired series intervals exclude zero. Neither incoming damage nor motion alone improved loss. Rotating the complete added block to another living teammate erased the gains.
 
 At 349 offline calls, full versus baseline hits were 212 versus 218 on series and 207 versus 206 on maps, including 30 versus 32 and 29 versus 27 half a second early. Better probability scores did not reliably improve selection. Next separate ammo from reload and scope, test active weapon proxies and measure whether shooter readiness adds winner value beyond team equipment. Development spectator forecasts only.
+
+## Which active equipment cues matter?
+
+worldshootergear16.py reproduces baseline and gear joint first-target log loss across 15,741 shooter observations in 1,749 development rounds. Ammo clipped at 30 plus a nonpositive flag recovered 96% of the full equipment gain on held series and 93% on maps. Ammo alone reduced loss by 0.00336 and 0.00328. Reload alone helped by only 0.000024 and 0.000019. Scope alone was inconclusive. Rotating the full block among living teammates eliminated the clear benefit. There were 3,243 nonpositive readings, 113 reloads and 652 scoped observations. The active ammo field can reflect the item held, missing values or the opening shot. It cannot establish that a firearm is empty.
+
+The responding-side winner model controls for time, side and live team totals of HP, armor, equipment value, flash duration and per-player maximum proximity, aim, visibility and clear aim. Each survivor contributes once. Ammo totals moved Brier from 0.189823 to 0.188761 on series and 0.192972 to 0.192676 on maps. Both paired intervals include zero. Adding all equipment cues weighted by each shooter's best clear alignment worsened Brier against the same unweighted totals by 0.000412 and 0.000316. No reliable winner improvement.
+
+Next compare earlier ammo readings with tick zero and isolate stable positive readings from changes in held item using available development weapon records. Keep opening inputs causal and avoid equating ammo with perception or intent.
