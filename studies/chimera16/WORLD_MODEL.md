@@ -2973,3 +2973,11 @@ worldammogate16.py reproduces the full two-snapshot history baseline. Add one st
 Against the additive model the gate lowered joint log loss by 0.00179 on held series and 0.00148 on maps. Both paired series intervals exclude zero. Conditional target loss improved, while shooter activation Brier worsened slightly on both. Outside the stable group the gate expected 2.23 and 2.97 hits against two observed, versus 4.05 and 5.00 additive. No variant selected either exception correctly at any tested budget.
 
 At 349 offline alerts the gate hit 214 versus 222 additive on series and 206 versus 216 on maps. It expected only about 195 correct calls in each split. Half-second hits were 34 versus 35 and 31 versus 31. Keep the additive ranking for comparison. Next test a single global multiplier and matched regularization to distinguish general probability scaling from player readiness, then isolate conditional target gains. Development spectator forecasts only.
+
+## Does the gate need readiness information?
+
+worldammoscale16.py compares two state logits with a common logit constrained to their mean. Both use the same history and retain the original penalty, equivalent to 0.01 times squared mean plus squared half-difference. A signed additive control scaled by ten matches this contrast penalty. A second gate initialization reproduced log loss within 0.000000003. These are joint refits, so a shared multiplier can change the learned edge scores.
+
+Shared scaling improved log loss over ordinary additive readiness by 0.00188 on held series and 0.00151 on maps. State-specific scaling was slightly worse than shared by 0.000089 and 0.000035, with paired series intervals spanning zero. Weakening the additive penalty did not recover the gain. Evidence favors a general scaling effect over an additional readiness distinction in the gate.
+
+At 349 offline calls the shared model hit 211 and 207 versus 222 and 216 additive. Combining additive hit probabilities with state-gated conditional targets improved joint log loss by 0.000708 and 0.000574 and hit 223 and 218. Holding the original shooter calls fixed changed zero target picks. The tiny hit gains came from reranking. Next evaluate shooter-level timing windows and no-hit calibration before choosing replay moments, with one call per round and series uncertainty. Development spectator analysis only.

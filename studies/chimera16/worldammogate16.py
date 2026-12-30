@@ -8,7 +8,7 @@ import torch
 from worldammotiming16 import OUT, compare, evaluate, joint, main, test
 
 
-def gated(z, g, dst, y, series, fold, stable):
+def gated(z, g, dst, y, series, fold, stable, *, shared=False, start=0.0):
     n = len(y)
     x = torch.as_tensor(z, device="cuda", dtype=torch.float64)
     row, slot, target, state = [torch.as_tensor(a, device="cuda") for a in (g, dst, y, stable.astype(int))]
@@ -17,6 +17,8 @@ def gated(z, g, dst, y, series, fold, stable):
         held = fold == f
         train = ~np.isin(series, series[held])
         w = x.new_zeros(x.shape[1] + 2, requires_grad=True)
+        with torch.no_grad():
+            w[-2:] = start
         opt = torch.optim.LBFGS([w], max_iter=300, line_search_fn="strong_wolfe", tolerance_change=1e-10)
 
         def predict(w=w):
@@ -24,7 +26,7 @@ def gated(z, g, dst, y, series, fold, stable):
             raw[:, 10] = 0
             raw[row, slot] = x @ w[:-2]
             p = raw.softmax(1)
-            gate = w[-2:][state].sigmoid()
+            gate = (w[-2:].mean().expand(n) if shared else w[-2:][state]).sigmoid()
             return torch.cat([p[:, :10] * gate[:, None], (1 - gate + gate * p[:, 10])[:, None]], 1)
 
         def closure(w=w, opt=opt, train=train, predict=predict):
