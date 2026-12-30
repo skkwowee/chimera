@@ -2877,3 +2877,13 @@ worldhandoffvalue16.py --weights reproduces the direct and explicit baselines on
 At 20% strength, feeding predictions into the winner model improved Brier over auxiliary-only by 0.000991 on series and 0.000446 on maps. Only the series interval excluded zero. Add a learned coefficient per side for incoming predicted openings multiplied by missing HP fraction. Winner Brier reached 0.189751 on series and 0.189424 on maps against direct 0.190757 and 0.191105. Only the map interval excluded zero against direct.
 
 Rotating predicted openings among living teammates within the HP interaction preserved team totals and changed the weighted input in about 77% of held round-seed cases. Correct assignment beat rotation by 0.000233 and 0.000330, both inconclusive. No reliable HP-specific gain. Next isolate casualty features in a private encoder while keeping full sightline supervision for round prediction. Development spectator forecasts only.
+
+## Separate casualty learning from sightline training
+
+worldhandoffvalue16.py --private reruns every comparator with invalid opponent slots excluded from maxima and dead rows cleared. Earlier default and --weights runs retain their historical zero padding for reproducibility. That padding could override negative features. Compare within this new suite only.
+
+Clone the initialized interaction encoder for casualty prediction. Verify gradient isolation in both directions at the first update. The private head may still consume detached sight forecasts. A parameter-count control averages two separately initialized encoders shared by all tasks. Same 1,749 development openings, three seeds and 60 updates. Private direct and auxiliary casualty scores matched exactly.
+
+With explicit forecasts, private versus shared casualty Brier fell from 0.053936 to 0.053379 on held series and 0.054120 to 0.053467 on maps. Both paired series intervals exclude zero. This restores casualty performance near the direct baseline. Winner Brier moved from shared direct 0.190540 to 0.189298 on series and 0.190697 to 0.188833 on maps. Only the map interval excludes zero. Against private auxiliary-only, winner gains were 0.000790 on series and 0.000552 on maps, with uncertainty spanning zero on maps. No consistent winner advantage over shared explicit across splits.
+
+Next repeat with disjoint initialization seeds and compare the explicit sightline input with a matched current-geometry count. Keep validation and independent confirmation closed. Spectator prediction only.

@@ -1,5 +1,7 @@
 """Shared sightline supervision versus explicit sightline predictions. Development only."""
 
+from copy import deepcopy
+
 import numpy as np
 import pandas as pd
 import torch
@@ -8,7 +10,7 @@ from torch.nn.functional import binary_cross_entropy_with_logits as bce
 from worldopenhandoff16 import OUT, main
 
 
-def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes, *, weights=False):
+def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes, *, weights=False, private=False):
     n = len(d)
     hp = now[:, :, 5] / 100
     live = hp > 0
@@ -69,6 +71,7 @@ def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes, *, weigh
     changed = []
 
     def train(train_idx, mode, seed, test):
+        architecture, _, task = mode.partition("_") if private else ("shared", "", mode)
         torch.manual_seed(seed)
         enc = nn.Sequential(nn.Linear(z.shape[1], 12), nn.SiLU()).cuda()
         line = nn.Linear(12, 1).cuda()
@@ -78,18 +81,34 @@ def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes, *, weigh
         interaction = nn.Linear(2, 1, bias=False).cuda()
         nn.init.zeros_(interaction.weight)
         net.append(interaction)
+        if architecture == "private":
+            branch = deepcopy(enc)
+            net.append(branch)
+        elif architecture == "twin":
+            branch = nn.Sequential(nn.Linear(z.shape[1], 12), nn.SiLU()).cuda()
+            net.append(branch)
+
+        def pool(raw):
+            if not private:
+                return (raw * mask[..., None]).amax(2)
+            peak = raw.masked_fill(~mask[..., None].bool(), -torch.inf).amax(2)
+            return peak.masked_fill(~teams.sum(1).bool()[..., None], 0)
+
         scale = dict(light=0.2, light_aux=0.2, hp=0.2, swap=0.2, isolated=0.0).get(mode, 1.0)
         opt = torch.optim.AdamW(net.parameters(), lr=0.025, weight_decay=0.05)
         tr = tensor(train_idx)
         for step in range(61):
             hidden = enc(inputs)
+            if architecture == "twin":
+                hidden = (hidden + branch(inputs)) / 2
             routed = hidden if scale == 1 else hidden.detach() + scale * (hidden - hidden.detach())
             logits = line(routed).squeeze(-1) - 4
             forecast = logits.sigmoid().detach() * blocked
-            peak = (hidden * mask[..., None]).amax(2)
-            feature = forecast.sum(2, keepdim=True) * float(mode not in ("direct", "auxiliary", "light_aux"))
+            peak = pool(hidden)
+            feature = forecast.sum(2, keepdim=True) * float(task not in ("direct", "auxiliary", "light_aux"))
             players = torch.cat([actor, peak, feature], 2)
-            risk = casualty(players).squeeze(-1) - 2.5
+            risk_input = torch.cat([actor, pool(branch(inputs)), feature], 2) if architecture == "private" else players
+            risk = casualty(risk_input).squeeze(-1) - 2.5
             outcome = winner(torch.cat([context, (teams @ players).flatten(1)], 1)).squeeze(-1)
             if mode in ("hp", "swap"):
                 value = feature.squeeze(-1)
@@ -108,7 +127,18 @@ def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes, *, weigh
             l = bce(logits, truth, weight=blocked * tr[:, None, None], reduction="sum") / tr.sum()
             c = bce(risk, y, weight=teams.sum(1) * tr[:, None], reduction="sum") / tr.sum()
             v = bce(outcome, w, weight=tr, reduction="sum") / tr.sum()
-            loss = v + c + float(mode != "direct") * l
+            if step == 0 and architecture == "private":
+                assert all(
+                    g is None
+                    for g in torch.autograd.grad(c, tuple(enc.parameters()), allow_unused=True, retain_graph=True)
+                )
+                assert all(
+                    g is None
+                    for g in torch.autograd.grad(
+                        v + l, tuple(branch.parameters()), allow_unused=True, retain_graph=True
+                    )
+                )
+            loss = v + c + float(task != "direct") * l
             opt.zero_grad()
             loss.backward()
             opt.step()
@@ -126,6 +156,15 @@ def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes, *, weigh
             if weights
             else ("direct", "auxiliary", "explicit")
         )
+        if private:
+            modes = (
+                "shared_direct",
+                "shared_explicit",
+                "private_direct",
+                "private_auxiliary",
+                "private_explicit",
+                "twin_explicit",
+            )
         for mode in modes:
             predictions = [np.zeros(tuple(q.shape)) for q in (truth, y, w)]
             for f in np.unique(fold):
@@ -136,12 +175,19 @@ def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes, *, weigh
                         dest[test] += p[test] / 3
             line, risk, outcome = predictions
             results[mode] = dict(casualty=(((risk - victim) ** 2) * live).sum(1) / 9, winner=(outcome - win) ** 2)
-            if mode != "direct":
+            if not mode.endswith("direct"):
                 results[mode]["line"] = (
                     (((line - truth.cpu().numpy()) ** 2) * blocked.cpu().numpy()).sum((1, 2)) / eligible.sum() * n
                 )
             print(split, mode, {key: v.mean() for key, v in results[mode].items()})
-        if weights:
+        if private:
+            pairs = [(m, "shared_direct") for m in modes[1:]] + [
+                ("private_explicit", "shared_explicit"),
+                ("private_explicit", "private_direct"),
+                ("private_explicit", "private_auxiliary"),
+                ("private_explicit", "twin_explicit"),
+            ]
+        elif weights:
             assert len(changed) == n * 3
             pairs = [(m, "direct") for m in modes[1:]] + [
                 ("light", "explicit"),
@@ -177,6 +223,8 @@ def compare(d, now, age, k, stop, e, a, b, eligible, new, base, probes, *, weigh
                 if row["split"] == split:
                     row["hp_swap_change_fraction"] = np.mean(changed)
     name = "worldhandoffweight16" if weights else "worldhandoffvalue16"
+    if private:
+        name = "worldhandoffprivate16"
     pd.DataFrame(rows).to_csv(OUT / f"{name}_scores.csv", index=False, float_format="%.10f")
 
 
@@ -185,5 +233,7 @@ if __name__ == "__main__":
     from functools import partial
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--weights", action="store_true")
-    main(extension=partial(compare, weights=parser.parse_args().weights))
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--weights", action="store_true")
+    group.add_argument("--private", action="store_true")
+    main(extension=partial(compare, **vars(parser.parse_args())))
