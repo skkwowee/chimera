@@ -4,7 +4,7 @@ import numpy as np
 from worldassistmove16 import evaluate, main, project, rays, strides
 
 
-def study(d, u, i, allowed, designs, y, wait, prior, discharge, past, now, b, age):
+def study(d, u, i, allowed, designs, y, wait, prior, discharge, past, now, b, age, *, value=None):
     valid, step, own, left, peer = strides(u, i, allowed, past, now)
     other = step[u, b[u]]
     zero = np.zeros_like(own)
@@ -34,6 +34,8 @@ def study(d, u, i, allowed, designs, y, wait, prior, discharge, past, now, b, ag
         grid[~present, :, 1].sum(0),
         flush=True,
     )
+    if value is not None:
+        return value(d, u, i, designs["combined"], y, wait, now, b, age)
     evaluate(
         d,
         u,
