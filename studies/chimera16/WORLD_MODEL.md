@@ -3384,3 +3384,15 @@ Add expected incoming first hits by side, their target HP weights, and incoming 
 - Reversing motion, rotating teammate motion and using only static corner probes all scored slightly better than real motion on all three winner tests. Every comparison interval included zero. No evidence here that the opening prediction gain carries into winner prediction. See development/worldearlywin16_scores.csv.
 
 Next retain player identity through the second event. Test whether the predicted first shooter gets traded by a different opponent versus an unopposed follow-up, with a matched direct winner model and a shuffled responder. Spectator development only. Validation and independent confirmation remain closed.
+
+## Who gets the next kill within two seconds?
+
+At 8,693 preplant kill ticks in 1,779 development rounds, forecast the first subsequent death. The killer was traded 1,106 times, killed another opponent 649 times, and 1,446 other outcomes included five tied ticks. There were 5,492 windows with no death. A repeat can still involve incoming damage. Predict the opposing player for both linked outcomes.
+
+With current state, aim, smoke and flash estimates fixed, count each candidate's involvement in the latest three gun damage ticks strictly before the kill within two seconds. Compare pooled counts against adding newest minus third-newest involvement (missing ranks zero) or rotating that contrast among living teammates. This tests a simple recency contrast inspired by [Seq2Event](https://eprints.soton.ac.uk/458099/1/KDD22_paper_CReady_v20220606.pdf). It cannot identify deliberate reactions.
+
+- Named outcome Brier improved versus rotation by .000372 on series and .000401 on maps, with paired series intervals excluding zero. On teams the change was +.000004. All intervals against pooled counts crossed zero.
+- Adding nested trade, repeat and other death probabilities to a direct winner fit moved series Brier from .131300 to .131199 (change interval -.000363 to +.000185). Map and team changes also remain uncertain. Weighting player resources by identity did not beat aggregate probabilities on any split. Each round has equal total weight. See development/worldlinkorder16_scores.csv.
+- On the first named forecast at 60% per round, 155 of 219 series calls were correct (160 expected), with 64 false alarms. Median correct lead was .297 seconds. Only 38 correct calls gave half a second of warning across 1,072 rounds containing a linked event. Held teams yielded 153 of 224 correct with 36 early. See development/worldlinkorder16_calls.csv.
+
+Next separate ongoing exchanges from newly acquired targets and score correct calls with at least half a second of lead directly. Offline spectator research only. Validation and independent confirmation closed.
