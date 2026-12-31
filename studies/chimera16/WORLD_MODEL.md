@@ -3592,3 +3592,13 @@ Adding other opponents' estimated lines, aim and recent firing to movement and p
 At 20% the different-opponent model caught 9 of 33 positive rounds with 10 false alarms and 7.30 expected hits. Median lead was .109 s, with only three hits at least .25 s early. The injured death model caught 32 of 76 rounds with 64 false alarms and .203 s median lead. See development/worldinjuryrisk16_{scores,calls}.csv.
 
 Offline spectator development only. Static lines with smoke and flash estimates cannot establish perception. No round winner or causal claim. Next test forecasting secondary attackers from the initial hit across all injuries without selecting on future cover, with later hits separated from immediate danger. Validation and independent confirmation closed.
+
+## Secondary attackers at the injury tick
+
+worldinjurysecond16.py starts at 10,981 fresh nonlethal preplant injuries across 1,784 development rounds, including blocked pairs and no helpers. No subsequent cover requirement. Apply the same one-second first damage and death rules as worldinjuryrisk16. There were 132 cross-category ties, 773 phase stops within horizon and 367 first hits by a different opponent on the injured player. The late target counts 116 such hits 16–64 ticks out and keeps earlier hits as competing negatives.
+
+Against the direct injury model with additional opponent proximity and recent gunfire and footstep cues, estimated other enemy lines, aim, readiness and firing reduced round-weighted series Brier for secondary hits from .03099 to .02759 (paired series bootstrap gain .00203 to .00475). Map and team refits improved .00356 and .00342. Line features alone reached .02878 and swapping aim among other live attackers .02859. Freezing angles 125 ms earlier reached .02793, with uncertain difference. Alternative targets plus aim change added little. Injured death Brier improved .19952 to .19687.
+
+At 20% the first alert caught 125 of 315 positive rounds with 248 false alarms, 143.6 expected hits and .094 s median lead. Only 18 correct alerts led by at least .25 s. A separate late model barely changed .00889 to .00887 and got 8/85 right at 10%.
+
+Direct injured-team winner Brier worsened .151111 to .151366 (paired interval for increase .000054 to .000496), also worse on maps and teams. Keep these features out of that winner head. Next compare predicted transition bottlenecks against matched direct and auxiliary heads. Demo cues and estimated lines do not establish perception or causality. Offline spectator development only. Validation and independent confirmation closed. See development/worldinjurysecond16_{scores,calls}.csv.

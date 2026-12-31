@@ -6,11 +6,10 @@ import numpy as np
 from worldinjurypressure16 import data, degrees, evaluate, pressure, rotate, score_models, test
 
 
-def risk(d, z, ix, t, cover, a, b, x, now, prev, log, quiet, models, clear, shots):
-    n = len(d)
-    r = np.arange(n)
+def outcomes(z, ix, t, cover, a, b, log):
+    n = len(ix)
     stop = np.minimum(z["remaining"][ix] - cover, z["plant"][ix] - t)
-    assert (stop > 0).all()
+    assert (stop >= 0).all() and (stop[cover > 0] > 0).all()
     # First opposing gun damage to either original participant while both are alive.
     first = np.full((n, 4), 999)
     death = np.full((n, 2), 999)
@@ -36,6 +35,13 @@ def risk(d, z, ix, t, cover, a, b, x, now, prev, log, quiet, models, clear, shot
         name: np.where(win[:, j], first[:, j], 999) for j, name in enumerate(["repeat", "flank", "return", "rescue"])
     }
     stamps.update(injured_death=death[:, 0], shooter_death=death[:, 1])
+    return stamps
+
+
+def risk(d, z, ix, t, cover, a, b, x, now, prev, log, quiet, models, clear, shots):
+    n = len(d)
+    r = np.arange(n)
+    stamps = outcomes(z, ix, t, cover, a, b, log)
     tasks = {name: v <= 64 for name, v in stamps.items()}
     for g in (quiet, ~quiet):
         print(g.sum(), {name: int(v[g].sum()) for name, v in tasks.items()})

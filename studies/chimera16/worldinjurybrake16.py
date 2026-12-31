@@ -138,6 +138,8 @@ def score_models(d, t, cover, event, bank, tasks, pairs, prefix):
                         high=high,
                     )
                 )
+            if task == "winner":
+                continue  # No event lead for round outcome.
             for name, score in preds.items():
                 for cut in [0.05, 0.1, 0.2, 0.4]:
                     ix0 = np.flatnonzero(score >= cut)
