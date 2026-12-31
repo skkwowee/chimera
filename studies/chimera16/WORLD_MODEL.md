@@ -3407,3 +3407,13 @@ Keep all 8,693 kill ticks. Of 1,755 linked next deaths, 1,326 in 905 rounds have
 - For retrospective top 200 rounds the staged model got 56/61/57 right on series/maps/teams against 59/60/54 with joint clocks. The probability gain does not reliably improve replay selection. See development/worldlinklead16_{scores,calls}.csv.
 
 Next calibrate first calls inside training folds and compare coverage at a fixed false alarm budget. This experiment measures spectator event anticipation only. No winner improvement claimed. Validation and independent confirmation closed.
+
+## First-call calibration with a false alarm budget
+
+For each outer development refit, predict inner training reads out of fold by series. Sweep every distinct confidence threshold, allowing earlier calls to replace later calls, and maximize correct named 32–128 tick forecasts under a training limit of 3.5, 5 or 10 misses per 100 eligible rounds. Break ties by fewer misses then higher threshold. Freeze the cutoff before scoring the outer test. Each model gets its own threshold. Training limits are targets without guarantees on new rounds.
+
+At five misses per 100 rounds across 1,779 rounds, staged versus direct timely hits were 43 vs 33 for series, 42 vs 29 for maps and 38 vs 33 for teams. False calls were 86 vs 86, 73 vs 73 and 79 vs 82. Paired series bootstrap 95% intervals for extra hits per 100 rounds were [0, 1.21], [.20, 1.30] and [-.40, .98]. Only the map interval excludes zero. Series staged misses averaged 4.83 per 100 with an interval of 3.83–5.98. Only 43 of 905 positive rounds were covered and median correct lead was .72 seconds.
+
+Following the selection question in [Calibrated Selective Classification](https://arxiv.org/abs/2208.12084), compare probabilities on identical frozen calls. Raw staged probabilities predicted 55.9 correct on series. Logistic calibration on all training reads predicted 51.0 and fitting only first crossings predicted 43.6. A smoothed constant based on selected training calls predicted 44.4 and scored slightly better on Brier than either logistic fit on all three splits at this budget. No evidence to rely on fine confidence distinctions among alerts. See development/worldlinkbudget16_{scores,paired}.csv.
+
+Next split trade and repeat risk before selection and compare with a less specific call about the side of the next casualty. Keep commentary retrospective and avoid inferring player intent. No winner claim. Validation and independent confirmation remain closed.
