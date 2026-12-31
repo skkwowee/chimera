@@ -3185,3 +3185,14 @@ worldchainplant16.py uses the same 8,693 preplant kill clocks. Train a three-cla
 Reuse the previous matched heads and training-only shuffles within side and survivor counts. Either merges the two positive classes. Type shuffle preserves whether either event occurred. All 24 direct scores across seeds, ensembles, horizons and splits reproduced. At 5, 10 and 20 seconds objective minus direct round-weighted Brier was +0.000047, +0.000096 and +0.000084 on held series and +0.000004, +0.000005 and +0.000181 on held maps. All six paired series intervals include zero. No horizon reliably improved over full shuffle.
 
 Keep the direct baseline. Next test actual bomb carrier location and team spacing relative to sites as current inputs with a live carrier reassignment control. Development spectator analysis only.
+
+## Bomb carrier and team site access at preplant kills
+
+worldchaincarrier16.py joins inventory on kill row, tick, shooter and victim, checking health for all ten slots. Of 8,693 eligible development kills, 6,097 have a living carrier and 5,687 also have a living T alternative. Missing C4 location stays unknown. Site features compare the two nearest players on each side at both approximate sites. Navigation succeeds for 117,094 of 117,232 live player-site pairs with direct distance fallback. A cyclic live teammate swap recomputes carrier access, defensive margin and nearby support. The wrong-site control reverses CT site assignments and retains both sites' information.
+
+Use fixed-width refits, a logistic plant forecast (strictly after kill through 960 ticks or round end, whichever comes first) and the three-seed direct winner head. Report round-weighted Brier in series and map splits with paired series bootstrap intervals. See development/worldchaincarrier16_scores.csv.
+
+- Plant Brier falls from .163242/.164848 to .107937/.108675 with site access and .103797/.104977 with possession and carrier context. Carrier beats the live swap by .002085/.001934 with both 95% intervals clear of zero. Route distance beats straight-line distance by .001783/.003339, with only the map interval clear of zero. Reversing CT assignments does about as well for planting.
+- Winner Brier improves from .133123/.136783 to .131988/.135921 with routes. The map interval includes zero. Correct CT site pairing beats reversed by .000382/.000474 with intervals narrowly excluding zero, exploratory given multiple comparisons. Carrier context adds no reliable winner gain over a swap and hurts against possession alone on maps.
+
+These are spectator forecasts. They establish neither player knowledge nor the effect of a decision. Next test whether carrier and supporting teammates converging before the kill predict a plant before the next death, controlling for current access and swapped movement. Validation and independent confirmation remain closed.
