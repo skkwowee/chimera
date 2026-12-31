@@ -3632,3 +3632,13 @@ Among 247 observed immediate trades with multiple eligible helpers, the direct m
 Trade occurrence remains hard. Series Brier was .02244 direct vs .02260 factorized, difference uncertain. At 20% the first direct alerts per round caught 23 of 254 positive rounds with 93 false alarms, 30.23 expected hits and 21 correct responders. Median lead to first death was .188 s and to trade .453 s. Factorization caught 27 in 119 calls with 22 correct responders. See development/worldinjuryhelperfactor16_{scores,calls}.csv.
 
 Next predict the initial shooter kill and the conditional response separately, with competing deaths and time remaining. Offline spectator development only. Demo cues do not establish perception or causal effects. Validation and independent confirmation closed.
+
+## Forecast the kill before the trade
+
+worldinjurykillclock16.py forecasts the chance of the shooter killing the injured player on a unique death tick before the shooter dies, plant or round end. From 10,981 injuries, bins 1–15, 16–31 and 32–63 ticks contained 1,866, 1,602 and 796 finishes with 142, 96 and 28 immediate trades by tick 64. A finish on tick 64 leaves no time. Earlier unrelated deaths are allowed. Train helper and no-return probabilities within each bin, then average over predicted times and multiply by predicted finish probability. Every held injury uses injury-time inputs only.
+
+Trade Brier fell to .02189 from .02232 for a direct helper model with the same input information (paired series bootstrap improvement .00006 to .00077). Map and team gains were .00041 and .00054. Using training time frequencies instead gave .02197 and fitting one helper model across all finishes gave .02198. The extra gain from timing was uncertain.
+
+Separate helper fits ranked 220/247 actual multi-helper trades correctly. Sharing coefficients with time-specific intercepts ranked 219 correctly and improved identity Brier from .19840 to .18049. At 20% the shared model caught 35 of 254 positive rounds with 100 false alarms, 37.62 expected hits and 31 correct responders. Median lead to the first kill was .156 s with only seven calls at least .25 s early. Median delay between kills was .328 s. See development/worldinjurykillclock16_{scores,calls}.csv.
+
+The previous helper study reproduced byte-for-byte. Next test an update at the observed first kill, accounting for changing helper sightlines and the remaining time against the original forecast. Offline spectator development only. No inference of actual perception or causal effect. Validation and independent confirmation closed.

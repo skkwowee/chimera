@@ -9,7 +9,7 @@ from worldutilityid16 import degrees, rotate
 from worldutilityid16 import fit as joint
 
 
-def run(d, bank, hits, z, ix, a, b, t, log, x, prev, clear, helper, cues):
+def run(d, bank, hits, z, ix, a, b, t, log, x, prev, clear, helper, cues, *, clock=None):
     deaths, _, trade, actor = linked(d, hits, z, ix, a, b, t, log)
     both = deaths == 3
     n = len(d)
@@ -34,6 +34,8 @@ def run(d, bank, hits, z, ix, a, b, t, log, x, prev, clear, helper, cues):
     full = np.c_[sight, cues[u, i]]
     multi = trade & (helper.sum(1) > 1)
     print("multi", multi.sum())
+    if clock is not None:
+        clock = clock(d, z, ix, a, b, t, log, hits, trade)
     rounds = d.groupby(["series", "demo", "round"]).ngroup().to_numpy()
     wt = 1 / np.bincount(rounds)[rounds]
     ids = np.unique(d.series.to_numpy(), return_inverse=True)[1]
@@ -61,25 +63,28 @@ def run(d, bank, hits, z, ix, a, b, t, log, x, prev, clear, helper, cues):
         def weights(group, masks=masks):
             return [(tr * group * wt / wt[tr & group].mean(), te) for tr, te in masks]
 
-        selected = weights(both)
-        allrows = weights(np.ones(n, bool))
-        pb = fit(bank["choice"], both, None, ids, masks=masks, sample_weight=wt)
-        conditional = joint(full, u, i, actor, selected)[:, :10]
-        p = dict(direct=joint(full, u, i, actor, allrows)[:, :10], factor=conditional * pb[:, None])
-        for name, features in [("spacing", common), ("sight", sight), ("wrong", np.c_[sight, cues[u, perm[u, i]]])]:
-            p["direct_" + name] = joint(features, u, i, actor, allrows)[:, :10]
-            p[name] = joint(features, u, i, actor, selected)[:, :10] * pb[:, None]
-        for tag, angles in [("prior", prev[:, :, 3:5]), ("swap", x[r[:, None], perm, 3:5])]:
-            rotated = x.copy()
-            rotated[:, :, 3:5] = angles
-            f = np.exp(-degrees(rotated)[u, i, j] / 16)
-            controls = full.copy()
-            controls[:, common.shape[1] + 2 : common.shape[1] + 5] = np.c_[f, f * line, f * line * ready]
-            p["direct_" + tag] = joint(controls, u, i, actor, allrows)[:, :10]
-        p["peer"] = p["factor"][r[:, None], perm]
-        # rotate() fills inactive slots too. Only keep living eligible teammates.
-        p["peer"] *= helper
-        np.testing.assert_allclose(p["factor"].sum(1), p["peer"].sum(1))
+        if clock is not None:
+            p = clock(bank, full, u, i, actor, weights, masks, ids, wt)
+        else:
+            selected = weights(both)
+            allrows = weights(np.ones(n, bool))
+            pb = fit(bank["choice"], both, None, ids, masks=masks, sample_weight=wt)
+            conditional = joint(full, u, i, actor, selected)[:, :10]
+            p = dict(direct=joint(full, u, i, actor, allrows)[:, :10], factor=conditional * pb[:, None])
+            for name, features in [("spacing", common), ("sight", sight), ("wrong", np.c_[sight, cues[u, perm[u, i]]])]:
+                p["direct_" + name] = joint(features, u, i, actor, allrows)[:, :10]
+                p[name] = joint(features, u, i, actor, selected)[:, :10] * pb[:, None]
+            for tag, angles in [("prior", prev[:, :, 3:5]), ("swap", x[r[:, None], perm, 3:5])]:
+                rotated = x.copy()
+                rotated[:, :, 3:5] = angles
+                f = np.exp(-degrees(rotated)[u, i, j] / 16)
+                controls = full.copy()
+                controls[:, common.shape[1] + 2 : common.shape[1] + 5] = np.c_[f, f * line, f * line * ready]
+                p["direct_" + tag] = joint(controls, u, i, actor, allrows)[:, :10]
+            p["peer"] = p["factor"][r[:, None], perm]
+            # rotate() fills inactive slots too. Only keep living eligible teammates.
+            p["peer"] *= helper
+            np.testing.assert_allclose(p["factor"].sum(1), p["peer"].sum(1))
         for v in p.values():
             assert (v >= 0).all() and (v.sum(1) <= 1.000001).all() and not v[~helper].any()
         y = np.eye(11)[actor, :10]
@@ -97,7 +102,7 @@ def run(d, bank, hits, z, ix, a, b, t, log, x, prev, clear, helper, cues):
                     top[name] = int((v.argmax(1)[multi] == actor[multi]).sum())
                 else:
                     losses[name] = (mass - trade) ** 2
-                    if name not in ("factor", "direct"):
+                    if clock is None and name not in ("factor", "direct"):
                         continue
                     for cut in (0.05, 0.1, 0.2, 0.4):
                         eligible = np.flatnonzero(mass >= cut)
@@ -116,13 +121,21 @@ def run(d, bank, hits, z, ix, a, b, t, log, x, prev, clear, helper, cues):
                                 actor_correct=(v[good].argmax(1) == actor[good]).sum(),
                                 positive_rounds=len(np.unique(rounds[trade])),
                                 first_s=np.median(hits["injured_death"][good]) / 64 if len(good) else None,
+                                first_quarter=(hits["injured_death"][good] >= 16).sum(),
+                                delay_s=np.median(hits["shooter_death"][good] - hits["injured_death"][good]) / 64
+                                if len(good)
+                                else None,
                                 trade_s=np.median(hits["shooter_death"][good]) / 64 if len(good) else None,
                             )
                         )
             for ref in losses:
-                if ref == "factor" or (ref == "peer" and task == "trade"):
+                if clock is not None and ref == "timed":
+                    continue
+                if (clock is None and ref == "factor") or (ref == "peer" and task == "trade"):
                     continue
                 model = "direct" if ref.startswith("direct_") else "factor"
+                if clock is not None:
+                    model = "timed"
                 diff = losses[model] - losses[ref]
                 sums = np.bincount(ids, weights=w * diff)
                 low, high = np.quantile(sums[sample].sum(1) / totals[sample].sum(1), [0.025, 0.975])
@@ -142,8 +155,11 @@ def run(d, bank, hits, z, ix, a, b, t, log, x, prev, clear, helper, cues):
                         other_correct=top.get(ref),
                     )
                 )
+    prefix = "worldinjuryhelperfactor16" if clock is None else "worldinjurykillclock16"
     for tag, values in dict(scores=rows, calls=calls).items():
-        pd.DataFrame(values).to_csv(OUT / f"worldinjuryhelperfactor16_{tag}.csv", index=False, float_format="%.10f")
+        if clock is None and tag == "calls":
+            values = [{k: v for k, v in row.items() if k not in ("first_quarter", "delay_s")} for row in values]
+        pd.DataFrame(values).to_csv(OUT / f"{prefix}_{tag}.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":
