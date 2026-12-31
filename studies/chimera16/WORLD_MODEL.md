@@ -3169,3 +3169,11 @@ worldchainwin16.py scores the victim side's chance to win at 8,693 initial death
 Adding the second probability to the first moved Brier from 0.133234 to 0.133200 on series and 0.136867 to 0.136857 on maps. Both paired intervals cover zero. Even on the 3,158 triggers one player down the changes were only −0.000035 and −0.000050. With auxiliary training adding the second probability slightly worsened scores on both splits.
 
 The more promising change was training the direct model to also predict trade count without feeding forecasts back in. Brier fell from 0.133283 to 0.132980 on series and from 0.136846 to 0.136335 on maps. Paired intervals for the change were [−0.000634,+0.000011] and [−0.000917,−0.000116]. Next compare real chain supervision with a first-return-only task and a training-only shuffle within manpower and side groups. Development spectator analysis only.
+
+## Does the actual trade sequence matter for auxiliary training?
+
+worldchainaux16.py reproduces the direct and three-class winner scores within 1e-7. Keep two unused forecast columns, identical initial weights, 32 updates, three seeds and auxiliary weight 0.25. First-only pools the one- and two-return logits before cross entropy. Shuffle permutes training labels within side and exact surviving counts on both teams. Second shuffle permutes only among cases with a first trade, preserving each first-trade label. Each seed uses its own permutation fixed across updates. About 38% and 8.4% of all training labels changed respectively. Test labels never enter a shuffle.
+
+Three-class supervision improved round-weighted Brier over direct for every seed. Against first-only the ensemble improved by 0.000255 on held series and 0.000154 on maps, with only the series interval excluding zero. But the second shuffle scored 0.132966 versus 0.132980 for real chains on series and 0.136285 versus 0.136335 on maps. Full shuffle scored 0.132912 and 0.136471. All four real-versus-shuffled paired series intervals include zero.
+
+The earlier gain over direct survives replication but cannot be attributed to learning the correct second response. The controls preserve manpower information and may regularize training. Next test competing bomb plant, elimination and unresolved states after the kill with the same controls. Development spectator analysis only.

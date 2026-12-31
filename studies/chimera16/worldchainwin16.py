@@ -8,7 +8,7 @@ from worldassistvalue16 import train
 from worldreturnchain16 import OUT, joint, main, study
 
 
-def winner(d, k, now, u, i, g, b, z, path, y, second, ids, sample):
+def winner(d, k, now, u, i, g, b, z, path, y, second, ids, sample, *, extension=None):
     n = len(d)
     series = d.series.to_numpy()
     win = (d.win.to_numpy() == (k >= 5)).astype(float)
@@ -34,6 +34,8 @@ def winner(d, k, now, u, i, g, b, z, path, y, second, ids, sample):
     x = np.c_[np.column_stack(state), pool(u, path), pool(u[g], z[:, path.shape[1] :])]
     event = (y < 10).astype(int) + (second < 10)
     assert (event == 2).sum() == 551
+    if extension is not None:
+        return extension(d, x, event, win, series, ids, sample, w)
 
     def predict(mask, fold):
         keep = mask[u]
