@@ -7,7 +7,7 @@ from scipy.special import expit
 from worldinjuryorder16 import OUT, compare, fit, folds, injury_data, load_forecasts
 
 
-def predict(x, y, state, side, weights, test):
+def predict(x, y, state, side, weights, test, *, details=False):
     def gpu(a):
         return torch.as_tensor(a, dtype=torch.float32, device="cuda")
 
@@ -15,7 +15,7 @@ def predict(x, y, state, side, weights, test):
     # Same initialization, independent parameters for direct, auxiliary and integrated.
     models = 3
     width = 32
-    scores = np.zeros((n, 4))
+    scores = np.zeros((n, 15 if details else 4))
     for start in range(0, len(weights), 6):
         wt = gpu(weights[start : start + 6])
         m = len(wt)
@@ -67,7 +67,15 @@ def predict(x, y, state, side, weights, test):
                 marginal = (p @ bits)[:, None, :]
                 independent = torch.where(bits.bool(), marginal, 1 - marginal).prod(-1)
                 torch.testing.assert_close(independent @ bits, p @ bits, atol=1e-6, rtol=1e-5)
-                scores[ix] += (
+                if details:
+                    hard = value.gather(1, p.argmax(1, keepdim=True))
+                    marginal_value = (
+                        out[:, 2, :1] + beta.view(m, models)[fi, 2, None] * gpu(side[ix])[:, None] * (p @ net)[:, None]
+                    ).sigmoid()
+                    scores[ix, 4:] += (
+                        torch.cat([hard, marginal_value, p[:, 4:].sum(1, keepdim=True), p], 1).cpu().numpy() / 3
+                    )
+                scores[ix, :4] += (
                     torch.cat(
                         [
                             out[:, :2, 0].sigmoid(),
