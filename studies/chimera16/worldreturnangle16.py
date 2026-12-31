@@ -50,7 +50,7 @@ def load():
                 delay[j] = 999
     print("all, eligible, rapid, five", len(r), keep.sum(), (delay <= 64).sum(), (delay <= 320).sum(), flush=True)
     return (
-        d.iloc[r[keep]].reset_index(drop=True),
+        d.iloc[r[keep]].reset_index(drop=True).assign(kill_tick=t[keep]),
         x[keep, 0],
         x[keep, 1],
         k[keep],

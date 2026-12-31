@@ -3119,3 +3119,11 @@ worldreturncal16.py repeats all 12 original path selections by split, horizon an
 Fit logistic calibration on log odds or on separate log probability and log complement (beta) using three inner series folds within each outer training set. Target whether the highest-scoring living responder is correct, including no trade as a miss. Keep original rankings and selections. Brier is for this binary outcome over all kill clocks. Joint log loss columns always describe the underlying uncalibrated distribution.
 
 At five seconds beta calibration lowered Brier from 0.11929 to 0.11795 on series and 0.11992 to 0.11850 on maps. At 870 calls, expected successes fell from 532 to 466 and 529 to 460 versus 433 and 436 observed. At one second the same correction reduced 378 to 362 and 370 to 349 against 342 and 337 observed. Overconfidence remains. Next evaluate fixed probability thresholds with a minimum lead and track false calls per round. Development spectator review only.
+
+## First trade alert per eligible round
+
+worldreturnalert16.py sorts 8,693 kill clocks in 1,779 eligible rounds and accepts only the earliest crossing per round at each fixed cutoff from 20% to 70%. Fit the projected path model for a named five-second trade or for a named trade 32–320 ticks later. Use raw confidence or beta calibration from three inner series folds. The latter estimates correctness per kill clock. Recheck reliability after selecting the first alert. False calls mean a different player or no return. Correct calls under 32 ticks are late. Rates use all eligible rounds with series bootstrap intervals.
+
+At 60% calibrated five-second confidence the model predicted 126 correct on series and 95 on maps, observing 132 of 195 and 94 of 147. Only 53 and 38 led by half a second. Per 100 eligible rounds that gives 2.98 and 2.14 timely calls, 3.54 and 2.98 false calls and 4.44 and 3.15 late calls. At 70% only 21 and 14 calls remained. Of those 20 and 13 were correct but only six and four were timely. These small overlapping samples cannot establish reliability.
+
+Training directly on half-second lead produced no calibrated calls at 50% or above. At 30% it yielded 226 and 230 timely calls but 392 and 397 false calls. Next test replay retrieval by grouping consecutive trades and measuring how often a single clip captures the exchange. Development spectator use only.
