@@ -3015,3 +3015,11 @@ Compare the maximum and sum of competing timely shooter scores against logistic 
 At 349 offline alerts the half-second pair model improved timely hits from 44 to 56 on series and 45 to 58 on maps. Uniquely first timely pairs rose from 30 to 42 and 30 to 44. The paired series interval for overall timely gain touches zero on series and excludes zero on maps. At 10% coverage gains were zero and three. At 30% they were twelve and seven with both intervals spanning zero. The pair model expected 95 and 99 timely hits at 20%, well above observed. Selecting any-time encounters found 264 and 258 pairs but only 35 half a second early on each split.
 
 Next distinguish a genuinely new encounter from a continuing exchange by filtering prior pair damage using only the opening clock, then retest equal coverage. Development spectator use only.
+
+## First damage between surviving opponents
+
+worldfreshduel16.py marks prior firearm damage in either direction during the round through the opening tick. Of 1,749 openings, 463 contained at least one such live pair. Of 702 subsequent pair hits, 139 repeated pair damage, including 118 with prior damage in the preceding second. First damage can follow missed shots or earlier sight. The next-event clock still includes all pairs.
+
+At 349 offline alerts per split, excluding previously damaged pairs before ranking raised first-damage hits with at least half a second of warning from 51 to 59 on held series and 55 to 60 on maps. The original totals of 56 and 58 included five and three repeats. Both paired series bootstrap intervals for the first-damage gain exclude zero at this volume. Refitting only on fresh pairs scored 57 and 54. At a quarter second the filter raised 117 to 134 and 127 to 140. Filtering reallocates the alert budget to eligible pairs by construction. This measures selection for a narrower target.
+
+The half-second filter predicted 90 and 95 hits, missed any pair damage on 179 and 186 calls and warned too late on another 111 and 103. Only 47 and 46 identified the uniquely next pair in time. Next separate continuous sight from reacquisition after a gap using pre-opening visibility estimates. Development spectator analysis only.

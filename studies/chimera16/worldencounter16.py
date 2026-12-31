@@ -8,7 +8,7 @@ from worldammotiming16 import OUT, compare, evaluate, joint, main, test
 from worldpreaim16 import fit
 
 
-def assess(d, rid, s, stable, x, g, dst, y, t, block, *, first):
+def assess(d, rid, s, stable, x, g, dst, y, t, block, *, first, extension=None):
     n = len(d)
     series = d.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
@@ -31,6 +31,8 @@ def assess(d, rid, s, stable, x, g, dst, y, t, block, *, first):
     unique = next_pair & (np.bincount(group, weights=next_pair)[group] == 1)
     features = np.c_[np.maximum(z[a], z[b]), np.minimum(z[a, 1:], z[b, 1:])]
     print("events,reciprocal ties,next", event.sum(), (event & (first[a] == first[b])).sum(), unique.sum())
+    if extension is not None:
+        return extension(d, group, src[a], dst[a], features, tick, unique, ids, count, sample)
     rows = []
     for split, rf in [("series", ids % 5), ("maps", np.unique(d["map"], return_inverse=True)[1])]:
         for lead in (16, 32):
