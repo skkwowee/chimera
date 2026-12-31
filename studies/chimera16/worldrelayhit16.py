@@ -141,6 +141,7 @@ def observations(*, race=False, reverse=False, project=None):
         assert (helpers.sum(1) >= 2).all() and ((other // 5) == (t // 5)).all()
         mask = broken | open_now
         sub = d.loc[mask].copy()
+        sub["source_row"] = np.flatnonzero(keep)[mask]
         sub["key"] = keys[mask]
         sub["stamp"] = stamp[mask]
         sub["broken"] = broken[mask]
