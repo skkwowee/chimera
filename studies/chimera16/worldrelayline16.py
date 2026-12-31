@@ -37,7 +37,7 @@ def edges(d, now, past, helpers, threat, line, cover):
     return frame, opts
 
 
-def main():
+def main(evaluate=None):
     parts = [observations(race=True, reverse=v, project=edges)[1] for v in (False, True)]
     d = pd.concat([f for f, _ in parts], ignore_index=True)
     opts = {k: np.vstack([x[k] for _, x in parts]) for k in parts[0][1]}
@@ -68,6 +68,7 @@ def main():
     den = np.bincount(series, weights=wt)[sample].sum(1)
     names = d.pair.str.split("|", regex=False)
     scores, calls, replay = [], [], []
+    selections = []
     for split, fold in [
         ("series", series % 5),
         ("maps", np.unique(d["map"], return_inverse=True)[1]),
@@ -98,6 +99,8 @@ def main():
                 low, high = np.quantile(delta[sample].sum(1) / den, [0.025, 0.975])
                 meta = dict(split=split, task=task, model=name, n=len(y), positive=y.sum())
                 best = rank(prob)
+                if evaluate is not None:
+                    selections.append((meta, best, prob[best].sum()))
                 replay.append(
                     dict(
                         **meta,
@@ -132,6 +135,8 @@ def main():
                             positive_rounds=len(np.unique(groups[y])),
                         )
                     )
+    if evaluate is not None:
+        return evaluate(d, clear, aligned, selections)
     for k, rows in [("scores", scores), ("calls", calls), ("replay", replay)]:
         pd.DataFrame(rows).to_csv(OUT / f"worldrelayline16_{k}.csv", index=False)
 
