@@ -3924,3 +3924,13 @@ For prediction keep the trigger team's label fixed. Average the three original i
 Six independent seeds 16–21 scored .191381 integrated. The difference from opposite-weight pairing was uncertain on all splits. Zero initial winner weights scored .191949 using three seeds. The earlier logistic .190889 remains lower on series. These repeated development comparisons do not establish a new best model.
 
 Next move earlier in the round and test whether defenders withdrawing into teammate coverage before damage forecasts the next casualty and winner beyond projected contact. See development/worldrevsym16_{scores,calls}.csv. Offline spectator evidence only. Validation and independent confirmation closed.
+
+## Before first gun damage, who covers the withdrawing defender?
+
+worldwithdraw16.py evaluates 9,758 preplant 5v5 observations across 1,704 development rounds before the first opposing firearm damage. Weight each round equally. Choose the closest CT and T in 3D half a second earlier. Measure the CT's movement away from the T's old position and toward teammates' old positions. Control for both players' speed, sight estimates, aim, team state, demo emissions and projected contact. Compare reversed motion, movement copied from another CT and coverage of another T. Score the first unique death within three seconds before plant and through round end. One tied tick counts as no unique death. CT victory is one minus the recorded T win.
+
+In 1,413 observations the CT moved over 25 units farther from the T's old position. Only six also had teammate aim support above .1 on that T through a current or projected line. Testing whether a teammate covered the CT's former location instead yielded 251 such observations. This second probe uses a dummy target at the old position with current wall, smoke, flash and aim estimates. Neither threshold selects training rows.
+
+The withdrawal interaction with coverage of the old position barely changed series Brier for the CT being first to die (.024006 to .024007) or CT victory (.223696 to .223736). Neither had a clear gain across refits. The low casualty score reflects only 154 positives. At the first 10% crossing per round the fallback model caught 43 of 154 with 167 false alerts, 45 expected hits and median correct lead .969 s. These proxies do not establish intentional retreat or perceived danger.
+
+Next sample actual sightline breaks instead of fixed clocks to test support during observed contact. See development/worldwithdraw16_{scores,calls}.csv. Offline spectator development only. Validation and independent confirmation closed.
