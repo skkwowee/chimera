@@ -74,7 +74,7 @@ def alerts(split, p, y, lag, rounds, ticks):
         )
 
 
-def run():
+def run(*, extension=None):
     d, x, k, age, _ = load()
     live = x[:, 1, :, 5] > 0
     enemy = live & (np.arange(10) // 5 != k[:, None] // 5)
@@ -147,6 +147,8 @@ def run():
         ]
 
     bank = dict(pooled=features(pooled), order=features(np.c_[pooled, ordered]), peer=features(np.c_[pooled, wrong]))
+    if extension is not None:
+        return extension(d, k, x[mask, 0], now, enemy, rows, slots, bank["order"], y, lag, clear)
     ids = np.unique(d.series.to_numpy(), return_inverse=True)[1]
     sample = np.random.default_rng(16).integers(ids.max() + 1, size=(3000, ids.max() + 1))
     rounds = d.groupby(["series", "demo", "round"]).ngroup().to_numpy()

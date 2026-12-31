@@ -3396,3 +3396,14 @@ With current state, aim, smoke and flash estimates fixed, count each candidate's
 - On the first named forecast at 60% per round, 155 of 219 series calls were correct (160 expected), with 64 false alarms. Median correct lead was .297 seconds. Only 38 correct calls gave half a second of warning across 1,072 rounds containing a linked event. Held teams yielded 153 of 224 correct with 36 early. See development/worldlinkorder16_calls.csv.
 
 Next separate ongoing exchanges from newly acquired targets and score correct calls with at least half a second of lead directly. Offline spectator research only. Validation and independent confirmation closed.
+
+## Can we name an exchange with half a second to spare?
+
+Keep all 8,693 kill ticks. Of 1,755 linked next deaths, 1,326 in 905 rounds have 32–128 ticks of lead. Earlier deaths consume the opportunity. Score 20 named outcomes plus a residual class with equal weight per round. Match outer series, map and team exclusions. Each first threshold crossing consumes the round's call even when the name is right but too late.
+
+- The direct model groups too-early events with other deaths. The joint clock model gives each named outcome a separate fast alternative. The staged model predicts the name over the full window and multiplies by the probability of sufficient lead given that name, fitted on linked training events only. All three use the same input features. The scaled control uses the training fraction with sufficient lead.
+- Series Brier fell from .234276 direct to .232144 joint clock to .230970 staged. Staging improved over the joint clock by .001174 (paired series bootstrap 95% interval .000425 to .001878), .000838 on maps and .001071 on teams. All three intervals exclude zero. Adding recent shots and engagement flags gave no clear gain. Adding movement and aim changes over the last quarter second worsened Brier on every split.
+- At 30% the staged series model got 76 of 292 calls right (109 expected), covering 76/905 eligible rounds with .828 seconds median correct lead. Of 86 calls with recent pair damage or a clear aim estimate within about 11 degrees, 23 were correct. Of 206 without either cue, 53 were correct. This second group can include ongoing fights. Demo geometry cannot establish acquisition or awareness.
+- For retrospective top 200 rounds the staged model got 56/61/57 right on series/maps/teams against 59/60/54 with joint clocks. The probability gain does not reliably improve replay selection. See development/worldlinklead16_{scores,calls}.csv.
+
+Next calibrate first calls inside training folds and compare coverage at a fixed false alarm budget. This experiment measures spectator event anticipation only. No winner improvement claimed. Validation and independent confirmation closed.
