@@ -6,7 +6,7 @@ from worldpreaim16 import OUT, degrees, development, rays
 from worldteamtrade16 import joint, rotate
 
 
-def main():
+def main(*, extension=None):
     with np.load(OUT / "refugegrid-local.npz") as f:
         r, t, a, b, start, left, plant = [f[k] for k in ("r", "tick", "i", "j", "start", "remaining", "plant")]
         ix = np.searchsorted(f["off"], [-1, 0])
@@ -28,6 +28,7 @@ def main():
     assert (np.diff(log[:, 0]) >= 0).all()
     y = np.full(n, 10)
     wait = np.full(n, 99)
+    discharge = np.full(n, 99)
     ties = 0
     recent = np.zeros((n, 10, 2))
     for h in row:
@@ -48,6 +49,9 @@ def main():
             if len(actors) == 1:
                 y[h] = actors[0]
                 wait[h] = first
+                shots = dt[valid & (kind == 2) & (s == actors[0]) & (dt > 0) & (dt <= first)]
+                if shots.size:
+                    discharge[h] = shots.min()
             else:
                 ties += 1
     print("injuries, unique, ties", n, (y < 10).sum(), ties, flush=True)
@@ -77,6 +81,8 @@ def main():
     designs = dict(
         distance=base, line=np.c_[base, view(i)[:, 0]], aim=np.c_[base, view(i)], swap=np.c_[base, view(peer)]
     )
+    if extension is not None:
+        return extension(d, u, i, allowed, designs, y, wait, recent[:, :, 0] > 0, discharge)
     series = d.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
     count = np.bincount(ids)

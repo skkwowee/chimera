@@ -3049,3 +3049,13 @@ Predict the helper slot or residual from distances, health, candidate count and 
 Joint log loss fell from 0.3176 to 0.2727 on series and 0.3178 to 0.2724 on maps. Both paired series bootstrap intervals exclude zero. Swapped geometry scored 0.3172 and 0.3175. At 1,057 offline calls per split the baseline named 273 and 269 correctly, clear line 399 and 402, full geometry 427 and 436, swapped 267 and 267. Full expected 443 and 439. Wrong helper accounted for 44 and 40 calls and residual for 586 and 581. Only 74 and 78 correct calls led by half a second against 71 and 76 for baseline.
 
 This supports identifying rapid follow-ups in spectator review. It cannot distinguish reacting to injury from already firing or establish a round advantage. Next separate helpers already firing from new discharges and target late follow-ups directly. Development only.
+
+## Late helper damage versus late discharge
+
+worldassistlate16.py retains all 10,570 injury forecasts. Of 984 unique follow-ups, 314 helpers fired during ticks −31 through impact. The remaining 670 had a recorded shot after impact by their hit tick. Of those, 298 hit at least 32 ticks later and 201 also waited at least 32 ticks before their first recorded discharge. Discharges can be directed elsewhere. Future firing times are used only for evaluation.
+
+Compare the original ranking with a direct forecast of a late first helper hit, and a joint forecast with separate early and late slots per helper. An earlier helper hit precludes late success. Distance and rotated geometry controls use direct late labels. Rank expected counts refer to each training target, including all times for the original ranking. Direct expected counts predict late hits on each selection. Paired series intervals compare timely successes per injury with the original ranking.
+
+At 1,057 calls, half-second successes rose from 74 to 81 on series and 78 to 79 on maps with joint timing. Both intervals include zero. Joint expected 88 and 87. Of its successes, 47 and 46 were previously quiet helpers whose first subsequent discharge was also at least half a second away, up from 26 and 29. Distance alone found 49 and 46, so this shift does not demonstrate learned reactions. At a quarter second the original ranking found 182 and 192 versus 147 and 144 for distance trained on late hits.
+
+Next test whether pre-impact movement toward an angle predicts delayed firing beyond proximity, with reversed motion and live teammate controls. Development spectator use only.
