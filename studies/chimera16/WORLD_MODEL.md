@@ -3258,3 +3258,14 @@ worldlineoverlap16.py uses the same 7,797 half-second survivor landmarks. The sh
 - At 50% first call per round the series fit hits 162/261, with 99 false calls and only 42 correct calls at least half a second early. Replay use only. Estimated occlusion can be wrong. These associations establish neither awareness nor deliberate fire through smoke.
 
 Next split smoke and flash alignment, control for recent firing and damage to the shooter, and test continuity from before the utility flag. Development only. Validation and independent confirmation closed.
+
+## Utility alignment after accounting for shots and damage
+
+worldutilitytrade16.py uses 7,797 development landmarks at kill +32 ticks. Add gunfire counts and directed gun damage between living opponents and the killer from ticks +1 through +32, including separate totals for opponents flagged at +32 by smoke only, flash only or both. All models retain screened aim and endpoint exposure counts. Forecast returns starting at +33. See development/worldutilitytrade16_scores.csv for paired series intervals.
+
+- At least one endpoint has a flagged geometric line in 739 cases. The 449 smoke-only, 213 flash-only and 141 dual counts overlap across opponents and times. Of 571 currently flagged cases, only 18 had an affected opponent with a previously clear line. This gives little evidence about targeting from memory.
+- Series/map/team next-second Brier changes by −.000728/−.000636/−.000710 adding peak flagged alignment after the contact controls. Smoke-only alignment improves all three splits. Flash-only gains are uncertain on maps. The gain over rotated aim remains, but on 332 cases with no intervening gunfire by currently flagged opponents or gun damage exchanged with the killer, all three intervals include zero.
+- Adding flagged alignment after maximum alignment along all geometrically open lines changes Brier by only −.000052/−.000031/−.000058 with intervals spanning zero. Thus the result supports retaining geometric aim alongside screened aim. It does not identify a specific response to utility. [Valve describes changing smoke volumes](https://www.counter-strike.net/cs2), and gunfire counts do not establish smoke intersections or actual perception.
+- Among flagged cases the first ≥50% series call per round hits 53 of 79 (56.2 expected), with only 13 hits at least half a second early. Offline spectator analysis only.
+
+Next test whether a model using both aim channels identifies the actual returning opponent relative to current screened aim and a living teammate swap. Validation and independent confirmation closed.
