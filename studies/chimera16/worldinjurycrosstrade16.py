@@ -10,11 +10,11 @@ from worldinjuryheads16 import OUT, predict
 from worldpreaim16 import fit
 
 
-def value(d, bank, win, hits, z, ix, a, b, t, log):
-    x = bank["choice"]
+def linked(d, hits, z, ix, a, b, t, log):
     deaths = 2 * (hits["injured_death"] <= 64) + (hits["shooter_death"] <= 64)
     secondary = hits["flank"] <= 64
     trade = np.zeros(len(d), bool)
+    actor = np.full(len(d), 10)
     for q in np.flatnonzero((deaths == 3) & (hits["injured_death"] < hits["shooter_death"])):
         key = z["r"][ix[q]]
         lo, hi = np.searchsorted(log[:, 0], [key, key + 1])
@@ -27,8 +27,16 @@ def value(d, bank, win, hits, z, ix, a, b, t, log):
         u, v = chain[np.argsort(dt[chain])]
         assert (dt[u], dt[v]) == (i, j) and (dst[u], dst[v]) == (b[q], a[q])
         trade[q] = src[u] == a[q] and 0 <= src[v] < 10 and src[v] != b[q] and src[v] // 5 == b[q] // 5
+        if trade[q]:
+            actor[q] = src[v]
     print("deaths, secondary, trades", np.bincount(deaths), secondary.sum(), trade.sum())
     assert trade.any() and (deaths[trade] == 3).all()
+    return deaths, secondary, trade, actor
+
+
+def value(d, bank, win, hits, z, ix, a, b, t, log):
+    x = bank["choice"]
+    deaths, secondary, trade, _ = linked(d, hits, z, ix, a, b, t, log)
     rounds = d.groupby(["series", "demo", "round"]).ngroup().to_numpy()
     wt = 1 / np.bincount(rounds)[rounds]
     ids = np.unique(d.series.to_numpy(), return_inverse=True)[1]

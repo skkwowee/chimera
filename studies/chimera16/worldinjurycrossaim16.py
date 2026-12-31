@@ -54,6 +54,8 @@ def evaluate(d, z, use, x, a, b, clear, helper, direct, win, cues, log, *, exten
     print("counts", n, line.any(1).sum(), (other.sum(1) > 1).sum(), {k: int(v.sum()) for k, v in tasks.items()})
     assert all(np.isfinite(v).all() for v in bank.values())
     if extension is not None:
+        if with_log == "helpers":
+            return extension(d, bank, hits, z, ix, a, b, t, log, x, prev, clear, helper, cues)
         if with_log:
             return extension(d, bank, win, hits, z, ix, a, b, t, log)
         return extension(d, bank, win, hits)

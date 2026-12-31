@@ -3622,3 +3622,13 @@ Using identical logistic conditional values, series winner Brier was .151101 for
 Score only the both-dead trade cell for alerts. Summing every trade cell includes impossible states. Restricting it reduced series trade Brier from .022219 to .022183 against .023600 for training prevalence. Gains against prevalence held across team and map refits. At 20%, first alerts found 25 of 254 positive rounds with 111 false alarms, 35.39 expected hits and median leads .141 s to first death and .500 s to trade completion. Only five correct calls led the first death by .25 s. No live advice.
 
 See development/worldinjurycrosstrade16_{scores,calls}.csv. Next factor trade probability into the probability of both deaths and the conditional probability of an immediate return, with directed teammate readiness. Development spectator analysis only. No causal claims. Validation and independent confirmation closed.
+
+## Which teammate returns the kill?
+
+worldinjuryhelperfactor16.py fits a conditional logit over living helpers and no trade from the injury tick. The direct model trains on all 10,981 injuries. The factorized model trains helper selection on the 491 both-death cases within training folds, including nontrades. It multiplies conditional probabilities by forecast both-death risk for every held injury.
+
+Among 247 observed immediate trades with multiple eligible helpers, the direct model ranked the actual responder first 217 times on series, 214 on maps and 217 on teams. Identity Brier on series fell from .35629 with spacing and health to .18306 with sight, aim, readiness, closing movement and recent cues. Swapping aim angles among living helpers worsened Brier to .29261 (paired series loss .07565 to .14349), with similar damage on map and team refits. Freezing angles 125 ms earlier gave .19499 but 220 correct rankings. Removing or reassigning gunfire, step and damage history showed no reliable loss. Identity scores condition on an actual trade and normalize over eligible helpers.
+
+Trade occurrence remains hard. Series Brier was .02244 direct vs .02260 factorized, difference uncertain. At 20% the first direct alerts per round caught 23 of 254 positive rounds with 93 false alarms, 30.23 expected hits and 21 correct responders. Median lead to first death was .188 s and to trade .453 s. Factorization caught 27 in 119 calls with 22 correct responders. See development/worldinjuryhelperfactor16_{scores,calls}.csv.
+
+Next predict the initial shooter kill and the conditional response separately, with competing deaths and time remaining. Offline spectator development only. Demo cues do not establish perception or causal effects. Validation and independent confirmation closed.
