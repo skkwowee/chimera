@@ -4004,3 +4004,15 @@ Of 84 clear lines at tick 16, 49 were flagged. The named helper hit first in nin
 As an exploratory ranking rule halve the predicted opening score when flagged. Compare the same rule with a live teammate's orientation copied onto the opponent. For 50 offline picks projecting both players, series joint successes rose from two to four while reverse cases fell from seven to four. Clear openings fell from 18 to 13. Map successes rose from three to five and team successes from two to four. Swapped orientation gave two, two and one respectively. These ranks are uncalibrated and refits reuse the same outcomes.
 
 Next separate target orientation from shared geometry by comparing the angle toward the original duelist with the angle toward the helper. Test whether separation predicts the direction of first damage after accounting for distance and projected access. Development spectator analysis only. Validation and independent confirmation closed. See development/worldrelayheld16_{groups,replay}.csv.
+
+## Was the helper on the original duel angle?
+
+worldrelayangle16.py measures 3D angular separation from the opponent's eye to the original duelist and helper torsos at forecast time. Among 1,051 screened helper observations with an unflashed opponent facing the helper within 10 degrees, 934 also had the original duelist within 10 degrees of aim. In 872 of those 934 the bearings were themselves within 10 degrees. This overlap makes it difficult to infer a deliberate switch. Only 13 of the 934 had estimated clear reverse access.
+
+Across 8,910 candidates, score the first named exchange at ticks 17–64 without requiring future clearance. Earlier hits and competing exits remain negatives. Of 28 opponent-first outcomes, 15 came from the shared aim group and seven from the 117 helper-only observations. Two came from the 6,301 duelist-only observations and four from neither. Report flashed opponents separately. Counts are descriptive and include repeated observations.
+
+Control for current duelist alignment, reverse clearance, flash, range, speed, projected access and the earlier coverage features. Add bearing separation, then actual opponent alignment toward the helper. Rotate the opponent aim vector 180 degrees about the duelist bearing for a control that preserves angular error to the duelist. Verified that invariant and agreement with the original aim calculation. Use equal round weights and 3,000 series bootstrap draws.
+
+Actual aim improved series opponent-first Brier from .002773 to .002719 versus geometry alone, with a difference interval of −.000148 to +.000027. Map and team differences were −.000065 and −.000066. All intervals versus rotated aim also included zero. Separation alone hurt helper-first prediction on held teams (.007926 to .007981). No reliable gain for predicting the helper's success.
+
+Next test sustained aim and a recent turn toward the helper across the preforecast poses, controlling for shared bearings and reverse access. Offline spectator development only. No claim about perception or causation. Validation and confirmation closed. See development/worldrelayangle16_{groups,scores}.csv.
