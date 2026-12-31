@@ -43,7 +43,7 @@ def train(x, p, win, event, tr, te):
     return np.mean(out, axis=0).T
 
 
-def value(d, u, i, z, y, wait, now, b, age):
+def value(d, u, i, z, y, wait, now, b, age, *, extension=None):
     n = len(d)
     side = b >= 5
     win = (d.win.to_numpy() == side).astype(float)
@@ -79,6 +79,8 @@ def value(d, u, i, z, y, wait, now, b, age):
     rows = []
     count = np.bincount(ids, weights=w)
     sample = np.random.default_rng(16).integers(len(count), size=(3000, len(count)))
+    if extension is not None:
+        return extension(d, u, i, z, y, x, win, series, ids, w, count, sample, transition, summary)
     names = ["direct", "aux", "stack", "combined"]
     for split, fold in [("series", ids % 5), ("maps", np.unique(d["map"], return_inverse=True)[1])]:
         allrows = np.ones(n, bool)
