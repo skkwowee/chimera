@@ -4026,3 +4026,15 @@ Of 1,051 current unflashed alignments within 10 degrees, 848 met the threshold a
 All six current-state scores matched the preceding experiment within 1e-10. On held development series, full history worsened helper-first Brier from .007923 to .008017 (95% paired series interval for difference +.000031 to +.000160). Map and team refits also worsened. Opponent-first Brier barely changed (.002719 to .002714) and history failed to beat the reflected control on any split. Keep the current-state model.
 
 Next broaden beyond screened helpers by scoring both teammates already covering the fight and potential arrivals. Test which teammate fires first and whether that forecast adds to a matched round-winner baseline. Offline spectator development only. Validation and confirmation closed. See development/worldrelayturn16_{groups,scores}.csv.
+
+## Does knowing who will fire help predict the winner?
+
+worldrelaygun16.py includes every live helper on the focal side of the 2,827 directed observations. From injury +32, score the first helper firearm discharge in the next second before plant and through the first death or round end. There were 746 unique shooters, seven tied first ticks and 2,074 observations without a shot in that window. Shots may continue existing bursts or target another player.
+
+Fit shared player encoders on GPU over three seeds and 45 AdamW steps. Include helper speed, range, resources, flash, target alignment, estimated clearance and recent shot and step emissions alongside pooled duel controls. A masked softmax allocates mass to helpers, silence and ties. Check reversing slot order preserves winner probabilities and permutes actor probabilities within 2e-6. The focal side wins when the recorded T win matches focal T membership. Use equal total weight per round and exclude test series from each refit.
+
+Direct and auxiliary winner heads receive state and two copies of mean helper features. Integrated replaces the second copy with a sum weighted by predicted shooter probabilities. This also changes feature scale. Auxiliary and integrated add .4 times shooter cross entropy. No realized future shot enters the winner head. Held series winner Brier was .166018 direct, .167456 auxiliary and .168361 integrated. Integrated lost to direct on maps by .004667 and teams by .002923, both with paired 95% series intervals above zero. Differences against auxiliary were uncertain.
+
+At the first 30% call per round the integrated head identified 199 shooters in 337 calls against 199.6 expected, with 138 errors and 426 positive rounds. Rotating probabilities among living helpers preserved total mass and gave 17 correct. Only 30 correct calls had at least 250 ms warning. Median correct lead was 94 ms. Map and team refits yielded 200 and 201 hits. Actor Brier sums squared errors over player slots only.
+
+Next separate ongoing bursts from newly firing teammates and compare against a last-shooter heuristic. Restrict target-specific claims to verified damage. Offline spectator development only. Validation and independent confirmation closed. See development/worldrelaygun16_{scores,calls}.csv.
