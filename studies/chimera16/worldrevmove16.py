@@ -105,6 +105,7 @@ def study(
         for task in scores[a]:
             report(task, a, b, scores[a][task], scores[b][task])
     print(split, flush=True)
+    return scores
 
 
 if __name__ == "__main__":
