@@ -3452,3 +3452,17 @@ Following [conditional permutation importance](https://pmc.ncbi.nlm.nih.gov/arti
 - Refit with earlier gunfire, opposing damage and prior kills. Adding ammo to this history model improved overall repeat Brier by .000106/.000103/.000087, with all intervals spanning zero. Trade Brier worsened on held maps and teams. Series winner change was −.000004 [−.000158, +.000140]. See development/worldlinkclip16_scores.csv.
 
 Clip sensitivity does not establish incremental value for winning. Next test whether a reload or weapon switch precedes a teammate taking over the fight. Forecast from the kill tick and keep deaths before a switch as competing outcomes. Offline spectator development only. Validation and independent confirmation closed.
+
+## Who takes the next fight after an item change?
+
+Run worldlinkitems16 before worldlinkcover16. Parse the killer's active item and reload flag every eight ticks through one second in 83 development demos. Check the first five snapshots against cached health, clip and reload fields. Only the kill-tick item enters predictors. The small local outcome cache stays outside git.
+
+Across 8,693 kills, the first observed event was a same-item reload onset 364 times, a different active item 1,805 times, an intervening death 1,641 times or a plant/end 55 times. Two observations had missing data and 4,826 had no event. A death on the sampling tick took priority in three observable ties. Short changes between samples can be missed. A switch includes knives, utility and other equipment.
+
+After 40 reloads and 137 switches a teammate dealt the first subsequent gun damage by the killer's team to an opponent within one second of the sample, through the next death or round end and before plant. Ties with the killer do not qualify. This may happen elsewhere on the map. Retain all triggers in the forecast, including early deaths.
+
+- Adding clip count and low/empty flags to current item, readiness, geometry and pair history reduced reload Brier by .007411/.007068/.007203 on series/maps/teams. The series score went from .037788 to .030377. Teammate follow-up Brier improved by .000204/.000146/.000178. All six paired series bootstrap intervals exclude zero.
+- Teammate readiness and aim reduced Brier for any death preceding a transition by .007912/.007654/.007639. Matching teammate aim to the same threatening opponent instead of a rotated opponent gave little further gain. This death label includes both sides.
+- Adding nested forecasts of reload, switch, death and teammate follow-up to the matched direct round-winner head changed Brier by +.000026/−.000006/+.000036. All intervals include zero. See development/worldlinkcover16_scores.csv.
+
+Next separate local follow-up from unrelated fights by requiring damage to a player who threatened the original killer at the kill tick. Compare against a rotated live opponent and separate the side of the first death. Offline spectator development only. The sequence cannot establish intentional cover or player awareness. Validation and independent confirmation closed.
