@@ -20,7 +20,9 @@ def prior_age(d, group, left, right):
     return np.minimum(ages[group, left, right], ages[group, right, left])
 
 
-def score(d, group, left, right, x, tick, unique, ids, count, sample):
+def score(
+    d, group, left, right, x, tick, unique, ids, count, sample, *, experiment=None, output="worldfreshduel16_scores.csv"
+):
     n = len(d)
     age = prior_age(d, group, left, right)
     fresh = np.isinf(age)
@@ -35,16 +37,23 @@ def score(d, group, left, right, x, tick, unique, ids, count, sample):
         (event & ~fresh).sum(),
         (event & (age <= 64)).sum(),
     )
+    designs = experiment(d, group, left, right, x, fresh, tick) if experiment else None
     rows = []
     for split, rf in [("series", ids % 5), ("maps", np.unique(d["map"], return_inverse=True)[1])]:
         for lead in (16, 32):
             late = event & (tick >= lead)
             goal = late & fresh
             base = fit(x, late, rf[group], series)
-            refit = np.zeros_like(base)
-            refit[fresh] = fit(x[fresh], late[fresh], rf[group][fresh], series[fresh])
+            if designs is None:
+                refit = np.zeros_like(base)
+                refit[fresh] = fit(x[fresh], late[fresh], rf[group][fresh], series[fresh])
+                models = dict(original=base, filter=base, refit=refit)
+            else:
+                models = dict(filter=base)
+                for key, features in designs.items():
+                    models[key] = fit(np.c_[x, features], late, rf[group], series)
             refs = {}
-            for name, p in dict(original=base, filter=base, refit=refit).items():
+            for name, p in models.items():
                 rank = p if name == "original" else np.where(fresh, p, -np.inf)
                 pick = rank.reshape(n, 20).argmax(1) + 20 * np.arange(n)
                 assert np.isfinite(rank[pick]).all()
@@ -56,7 +65,7 @@ def score(d, group, left, right, x, tick, unique, ids, count, sample):
                     c = np.asarray(calls)
                     good = np.zeros(n)
                     good[group[c]] = goal[c]
-                    if name == "original":
+                    if name == next(iter(models)):
                         refs[volume] = good
                     sums = np.bincount(ids, weights=good - refs[volume])
                     lo, hi = np.quantile(sums[sample].sum(1) / count[sample].sum(1), [0.025, 0.975])
@@ -81,7 +90,7 @@ def score(d, group, left, right, x, tick, unique, ids, count, sample):
                     )
     df = pd.DataFrame(rows)
     print(df.query("lead==32 and volume==.2").to_string(index=False))
-    df.to_csv(OUT / "worldfreshduel16_scores.csv", index=False, float_format="%.10f")
+    df.to_csv(OUT / output, index=False, float_format="%.10f")
 
 
 def bridge(*args, first):
