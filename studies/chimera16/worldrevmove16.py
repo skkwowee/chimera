@@ -42,7 +42,9 @@ def prepare(d, now, past, age, live, k, u, i, j, full):
     return partial(study, opts)
 
 
-def study(opts, split, masks, ids, full, u, slot, first, labels, truth, lag, y, design, p, report, calls):
+def study(
+    opts, split, masks, ids, full, u, slot, first, labels, truth, lag, y, design, p, report, calls, *, comparisons=None
+):
     rev = labels[u, slot] == 1
     late = (truth == 1) & (lag >= 32)
     target = np.where(late, first + 100, np.where(first == 100, 200, first))
@@ -89,7 +91,7 @@ def study(opts, split, masks, ids, full, u, slot, first, labels, truth, lag, y, 
                     median_seconds=np.median(lag[sel][hit]) / 64,
                 )
             )
-    for a, b in [
+    for a, b in comparisons or [
         ("corner", "timed"),
         ("history", "corner"),
         ("support", "history"),

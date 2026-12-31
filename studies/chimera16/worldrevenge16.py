@@ -10,8 +10,8 @@ from worldutilityid16 import fit as joint
 from worldutilityid16 import rotate
 
 
-def main(*, extension=None, prepare=None, prefix="worldrevstack16"):
-    d, x, k, age, _ = load()
+def main(*, extension=None, prepare=None, quarter=False, prefix="worldrevstack16"):
+    d, x, k, age, stop = load()
     live = x[:, 1, :, 5] > 0
     q = (
         d.assign(idx=np.arange(len(k)))
@@ -20,6 +20,10 @@ def main(*, extension=None, prepare=None, prefix="worldrevstack16"):
         .idx.to_numpy()
     )
     q = q[live[q].reshape(-1, 2, 5).sum(2).min(1) >= 2]
+    if quarter:
+        q = q[stop[q] > 16]
+        np.testing.assert_array_equal(x[q, 2, :, 5] > 0, live[q])
+        np.testing.assert_array_equal(x[q, 3, :, 5] > 0, live[q])
     d = d.iloc[q].reset_index(drop=True)
     live, now, k, age = live[q], x[q, 1], k[q], age[q]
     n = len(k)
@@ -87,7 +91,7 @@ def main(*, extension=None, prepare=None, prefix="worldrevstack16"):
     peer = rotate(live)[u, i]
     assert (peer != i).all()
     if prepare is not None:
-        extension = prepare(d, now, x[q, 0], age, live, k, u, i, j, full)
+        extension = prepare(d, now, x[q, 0], age, live, k, u, i, j, full, **({"updated": x[q, 3]} if quarter else {}))
     rows = []
     calls = []
     lag = np.zeros(n, int)
@@ -101,6 +105,9 @@ def main(*, extension=None, prepare=None, prefix="worldrevstack16"):
         assert ((stamp == tick) & (kind == 1) & (src == a[ix]) & (v == k[ix])).any()
         lag[ix] = tick - t
     assert lag.max() <= 128
+    if quarter:
+        assert (lag[truth == 1] > 16).all()
+        lag[truth == 1] -= 16
     for split, fold in [
         ("series", ids % 5),
         ("maps", np.unique(d["map"], return_inverse=True)[1]),

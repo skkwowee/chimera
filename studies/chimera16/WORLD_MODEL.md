@@ -3780,3 +3780,13 @@ Five-way series Brier fell from .437138 to .427662 (paired series bootstrap delt
 Named delayed trades remained hard. With 100 series alerts, 21 were correct against 31 expected, 16 too early, two wrong responders and 61 without a trade. Median correct lead .844 s. Conditional winner integration scored .191113 versus .190931 without motion. No clear improvement. See development/worldrevmove16_{scores,calls}.csv.
 
 Next update at .25 s among surviving fights and compare observed aim changes with pre-kill extrapolation at a matched deadline. Offline spectator development only. Validation and independent confirmation closed.
+
+## Updating aim a quarter second after the kill
+
+worldrevupdate16.py retains 1,700 of 1,779 development triggers without death, plant or round end through tick +16. Live masks agree at +8 and +16. All forecasts are conditional on reaching +16. The next kill must occur at +17 through +128 inclusive, subject to round end. Trades from +48 onward leave at least half a second after the update. There were 115 such trades. This changes the population and the labels from the prior study.
+
+Project horizontal position with wall checks and continue the prior quarter-second turn clipped to 35 degrees per axis. Use the +16 smoke estimate in all geometry updates. Series five-way event Brier went from .422644 projected to .416825 with observed position and .397187 with observed position and aim (total delta −.025457, paired 95% series interval −.032578 to −.018132). With observed positions, freezing aim scored .416157, rotating turns among living teammates .417037 and reversing turns .416329. Actual turns beat all three controls across series, map and team refits. Updating posture, flash, HP and weapon readiness together reached .387567. The turn comparison covers both sides. It cannot identify which role supplied the improvement or whether anyone reacted to a specific cue.
+
+Series named delayed responder Brier improved from .121899 projected to .118166 with observed position and aim. The full update got 23 of 100 offline calls right versus 18 projected, with 28 expected, 19 early, four wrong players and 54 without a trade. Median correct lead .797 s. Winner Brier with observed position and aim was .190731 versus .191265 projected (delta interval −.001214 to +.000179). The conditional winner model keeps kill-time features fixed and only changes forecast event probabilities.
+
+See development/worldrevupdate16_{scores,calls}.csv. Next isolate turns by the killer, the killer's teammates and potential traders while controlling for intervening shots and damage. Spectator evidence only. Validation and independent confirmation closed.
