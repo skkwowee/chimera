@@ -3552,3 +3552,13 @@ Among 6,931 fresh nonlethal injuries across 1,692 rounds, require an initially c
 - Nested forecasts for the five outcomes changed winner Brier by −.000188/−.000019/−.000201 versus matched direct inputs. Only the team interval excluded zero. See development/worldinjuryescape16_scores.csv.
 
 Next distinguish sustained cover from a quick reappearance with the original shooter held fixed and measure advance warning from the injury tick. Offline spectator development only. Validation and independent confirmation closed.
+
+## Does cover last through one second?
+
+After the second blocked sample, check every eight ticks through injury +64. Stop at the first geometric opening from the original shooter position, the actual shooter position, or both. Death, plant, round end and missing poses have priority. Of 312 cover events, 227 remained blocked at every subsequent sample, 24 opened only from the original angle first, 16 only from the moving shooter first and 17 from both simultaneously. Another 27 ended with a death and one with plant or round end. These samples cannot establish continuous concealment or an intentional re-peek.
+
+Keep all 6,931 injury observations for forecasting. Compare direct logistic estimates against predicted initial cover probability multiplied by either a training-fold rate or a conditional model trained only on training escapes. Neither learned approach reliably beat the rate control for either opening definition. On held teams, the rate control scored better for sustained cover than both learned variants. Forward motion improved sustained-cover Brier versus perpendicular probes by .002176/.002554/.002011 across series/maps/teams. This appears largely attributable to predicting initial cover.
+
+For the first 40% motion forecast per round on held series, initial cover was correct 76/127 times (75 expected), with 26 correct calls at least .25 seconds before the first blocked sample. Sustained cover was correct 42/72 times. Median entry lead was .125 seconds for both. At 5% only 7/97 original-angle reopening calls were correct. See development/worldinjuryreopen16_{scores,calls}.csv.
+
+Next update at confirmed cover and test whether braking and a turn back toward the exposed position help predict an opening, using only history through confirmation. Offline spectator development only. Validation and independent confirmation closed.

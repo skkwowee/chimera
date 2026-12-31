@@ -28,7 +28,7 @@ def blocked(d, shooter, body):
     return out
 
 
-def evaluate(d, z, use, x, a, b, visible, helper, direct, win, cues, log):
+def evaluate(d, z, use, x, a, b, visible, helper, direct, win, cues, log, *, extension=None):
     valid = visible[np.arange(len(a)), a, b]
     d = d.loc[valid].reset_index(drop=True)
     x, a, b, helper, direct, win, cues = (v[valid] for v in (x, a, b, helper, direct, win, cues))
@@ -136,6 +136,8 @@ def evaluate(d, z, use, x, a, b, visible, helper, direct, win, cues, log):
         reverse=np.c_[corner, probe[:, 1]],
         peer=np.c_[corner, probe[:, 2]],
     )
+    if extension is not None:
+        return extension(d, z, ix, x, a, b, t, stop, pose, bank, escape, cover, log)
     rounds = d.groupby(["series", "demo", "round"]).ngroup().to_numpy()
     wt = 1 / np.bincount(rounds)[rounds]
     series = np.unique(d.series.to_numpy(), return_inverse=True)[1]
