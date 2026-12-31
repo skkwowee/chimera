@@ -20,7 +20,7 @@ def casualty(d, k, lag, code):
     return result
 
 
-def study(d, k, past, now, enemy, r, s, z, y, lag, clear):
+def study(d, k, past, now, enemy, r, s, z, y, lag, clear, *, extension=None):
     n = len(d)
     rows = np.arange(n)
     code, helper, gun, victim, hitter, delay = labels(d, k, now, lag, detail=True)
@@ -64,7 +64,8 @@ def study(d, k, past, now, enemy, r, s, z, y, lag, clear):
                 )
             )
     print(pd.DataFrame(audit).query("mode=='any'").to_string(index=False), flush=True)
-    pd.DataFrame(audit).to_csv(OUT / "worldlinkthreat16_audit.csv", index=False)
+    if extension is None:
+        pd.DataFrame(audit).to_csv(OUT / "worldlinkthreat16_audit.csv", index=False)
     helpers = lock * ally[:, :, None] * enemy[:, None, :]
     reach = clear & ally[:, :, None] & ready[:, :, None] & enemy[:, None, :]
     # Angular separation at each opponent between the killer and each ally.
@@ -92,6 +93,9 @@ def study(d, k, past, now, enemy, r, s, z, y, lag, clear):
     general = np.c_[
         base, (ready & ally).sum(1), reach.any(1).sum(1), support.max(1), support.sum(1), wide.max(1), wide.sum(1)
     ]
+
+    if extension is not None:
+        return extension(d, k, now, past, enemy, ally, eligible, lock, clear, base, general, dead, helper)
 
     def match(choice):
         return np.c_[

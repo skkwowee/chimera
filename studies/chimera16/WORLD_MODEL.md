@@ -3477,3 +3477,13 @@ Freeze the highest positive opponent alignment to the killer at the kill tick, r
 - Adding nested forecasts for the three death roles to the direct winner model changed Brier by −.000167/−.000185/−.000049. Only the map interval excluded zero. The additional teammate follow-up forecast gave no consistent benefit. See development/worldlinkthreat16_scores.csv.
 
 Next test whether the teammate gains persist after controlling for all opponents' reciprocal aim, recent fire and proximity. Use a matched direct winner head. Offline spectator development only. Validation and independent confirmation closed.
+
+## Do teammate features survive controls for the other side?
+
+On the same 7,495 kills, add range, clear lines in each direction, recent gunfire and opponents' aim at the killer's teammates. Compare with and without teammate readiness, reach, aim and angular separation. Keep the earlier one-second competing death definition. A casualty must precede the first observed item change, reload, plant or round end, with death winning sample ties.
+
+- The teammate block still reduces opposing casualty Brier by .001039/.000918/.001065 on series/maps/teams. Conversely, adding the range, sight, shot and opposing aim controls to the teammate model reduces other friendly casualty Brier by .002329/.002294/.002296. All six paired series intervals exclude zero. No comparable signal for the killer's own death.
+- For pairs excluding the killer, compute smoke and flash screened alignment at −16, −8 and −1 ticks using each historical pose. There were 539 triggers with some bidirectionally clear and ready pair in these snapshots and 426 at zero. Missing poses contribute zero alignment. Conditional on the current duel and both directional means, simultaneous products failed to reliably beat circularly shifting the opponent's three samples. A clear ray does not establish perception.
+- Adding three inner-series casualty forecasts to the simpler current-state winner fit reduced Brier by .000187/.000264/.000060. Only the map interval excludes zero. This gave .140389/.143727/.141695 versus .140426/.143735/.141724 with extra aim and timing features. All differences between stacked models remain uncertain. See development/worldlinksync16_scores.csv.
+
+Next separate prediction of casualty identity from the reload and item-change stopping rule by testing a fixed one-second horizon. Retain the simpler current-state controls. Offline spectator development only. Validation and independent confirmation closed.
