@@ -14,7 +14,7 @@ def angle(a, b):
     return np.rad2deg(np.arccos(dot(a, b).clip(-1, 1)))
 
 
-def main():
+def main(history=None, prefix="worldrelayangle16"):
     parts = [observations(race=True, reverse=v, project=edges)[1] for v in (False, True)]
     d = pd.concat([f for f, _ in parts], ignore_index=True)
     x = np.vstack([o["both"] for _, o in parts])
@@ -60,6 +60,9 @@ def main():
     group = np.select(
         [~ready, (a <= 10) & (b <= 10), a <= 10, b <= 10], ["flash", "both", "helper", "focal"], default="neither"
     )
+    comparisons = [("geometry", "base"), ("actual", "geometry"), ("actual", "mirror")]
+    if history is not None:
+        opts, group, comparisons = history(d, z, src, rows, idx, i, j, k, helper, focal, a, b, ready, opts["actual"])
     summary = (
         pd.DataFrame(dict(group=group, n=1, close=sep <= 10, hit=hit, back=back, reverse=reverse))
         .groupby("group")
@@ -87,7 +90,7 @@ def main():
             masks.append((tr, te))
         for task, y in [("helper", hit), ("opponent", back)]:
             pred = {k: fit(x, y.astype(float), None, series, masks=masks, sample_weight=wt) for k, x in opts.items()}
-            for test, ref in [("geometry", "base"), ("actual", "geometry"), ("actual", "mirror")]:
+            for test, ref in comparisons:
                 loss = (pred[test] - y) ** 2
                 baseline = (pred[ref] - y) ** 2
                 delta = np.bincount(series, weights=wt * (loss - baseline))
@@ -105,8 +108,8 @@ def main():
                         high=high,
                     )
                 )
-    pd.DataFrame(scores).to_csv(OUT / "worldrelayangle16_scores.csv", index=False)
-    summary.to_csv(OUT / "worldrelayangle16_groups.csv")
+    pd.DataFrame(scores).to_csv(OUT / f"{prefix}_scores.csv", index=False)
+    summary.to_csv(OUT / f"{prefix}_groups.csv")
 
 
 if __name__ == "__main__":
