@@ -3720,3 +3720,13 @@ On development series, solo improved one-second ending Brier .025913 to .022712 
 Eventual winner improvements were smaller. Plain branch .150726 vs previous explicit .150756 was unresolved. Solo branch .150743 vs solo direct .151052 gave a paired series gain interval of −.000211 to .000837. Map and team gains were .000657 and .000594. Using solo only for terminal forecasts with plain continuation gave .150767. No clear evidence that better ending forecasts improve overall winner Brier over the earlier hybrid.
 
 See development/worldinjurybranch16_{scores,calls}.csv. Next test longer lead by moving the forecast back before the first injury, with a trigger defined without future damage. Offline spectator development only. No causal interpretation. Validation and independent confirmation closed.
+
+## Last survivor forecasts before new damage
+
+worldsoloclock16.py takes 2,096 regular development pauses from 790 preplant rounds with one or both sides down to a single survivor and no opposing gun damage in the prior 32 ticks including the clock. Independently checked event logs. No future hit required. Score three outcomes at one and two seconds, T or CT victory before plant, or neither. This is a different task from binary eventual winner prediction.
+
+Two-second series multiclass Brier fell from .27266 with team strength, time and proximity to .22742 with demo emissions, estimated sight, aim and projected lines (paired series gain .02504 to .06487). Map and team gains were .04643 and .04524. Current aim beat teammate angles by .00927. Motion vs reverse remained uncertain. One-second Brier fell from .14656 to .11959.
+
+At 40% the first two-second call caught 90 of 227 end rounds with the correct side, 80 false calls and 104.28 expected successes. Median end lead was .781 s. All 90 had subsequent opposing gun damage and 40 gave at least .5 s before the first such damage. Fitting equal weight per clock instead of per round caught 71 with 50 false calls and 72.47 expected, with worse round-weighted Brier .23232. Threshold counts are exploratory and budgets differ.
+
+See development/worldsoloclock16_{scores,calls}.csv. Next distinguish a dangerous engagement from a likely round-ending one by jointly forecasting first contact and survival. Offline spectator development only. Quiet damage history does not establish lack of awareness. Validation and independent confirmation closed.
