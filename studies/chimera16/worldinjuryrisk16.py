@@ -6,9 +6,9 @@ import numpy as np
 from worldinjurypressure16 import data, degrees, evaluate, pressure, rotate, score_models, test
 
 
-def outcomes(z, ix, t, cover, a, b, log):
+def outcomes(z, ix, t, cover, a, b, log, *, include_end=False):
     n = len(ix)
-    stop = np.minimum(z["remaining"][ix] - cover, z["plant"][ix] - t)
+    stop = np.minimum(z["remaining"][ix] - cover + int(include_end), z["plant"][ix] - t)
     assert (stop >= 0).all() and (stop[cover > 0] > 0).all()
     # First opposing gun damage to either original participant while both are alive.
     first = np.full((n, 4), 999)
