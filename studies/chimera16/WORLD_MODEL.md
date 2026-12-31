@@ -3542,3 +3542,13 @@ Forecast which living teammate kills the attacker as the first subsequent death 
 - Adding nested response probabilities to an injured-team winner model with pooled candidate features and team resources changed Brier by −.000010/+.000009/−.000008. All intervals include zero. See development/worldinjurylink16_{scores,calls}.csv.
 
 Next test the injured player's own counterfire and disengagement as competing alternatives to teammate intervention. Offline spectator development only. Validation and independent confirmation closed.
+
+## Does the injured player reach cover before firing?
+
+Among 6,931 fresh nonlethal injuries across 1,692 rounds, require an initially clear shooter-to-victim ray after smoke and flash screening. At +8, +16, +24 and +32 ticks require both head and torso rays blocked by geometry from both the actual shooter position and the original one. Credit cover at the second consecutive blocked sample while both players are alive and before plant or round end.
+
+- Cover came first 312 times, a victim gunshot 4,558 times, either participant's death 1,779 times, and a plant or round end six times. Another 276 resolved none of these by half a second. Fire takes precedence over cover on four tied clocks. Separately, 2,844 injured players and 340 teammates damaged the attacker with a gun within 32 ticks through either participant's death and strictly before plant or end. These outcomes can overlap. Both labels were independently checked against log entries after correcting a missing-event sentinel error.
+- Project the victim's preceding eight ticks of planar movement, capped at 35 units per step, from the injury pose. Compared with perpendicular probes, adding forward probes reduced series cover Brier from .037537 to .032704 (12.9%). Map and team reductions were .005189 and .005120. Real motion also beat reversed motion and a live teammate's displacement across splits. All nine paired series intervals exclude zero. This tests short-term trajectory continuation and cannot establish a conscious decision to retreat.
+- Nested forecasts for the five outcomes changed winner Brier by −.000188/−.000019/−.000201 versus matched direct inputs. Only the team interval excluded zero. See development/worldinjuryescape16_scores.csv.
+
+Next distinguish sustained cover from a quick reappearance with the original shooter held fixed and measure advance warning from the injury tick. Offline spectator development only. Validation and independent confirmation closed.

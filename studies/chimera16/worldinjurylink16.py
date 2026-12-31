@@ -7,7 +7,7 @@ from worldlinkorder16 import degrees, joint, rays, rotate
 from worldpreaim16 import fit
 
 
-def data():
+def data(*, extension=None):
     z = read()
     a, b = z["i"], z["j"]
     x = z["x"][:, z["off"] == 0][:, 0]
@@ -113,6 +113,8 @@ def data():
         totals.extend([live.sum(1), (resources * live[:, :, None]).sum(1)])
     direct = np.column_stack([base, pooled, *totals])
     win = (d.win.to_numpy() == (b < 5)).astype(float)
+    if extension is not None:
+        return extension(d, z, use, x, a, b, clear, helper, direct, win, cues, log)
     return (
         d,
         t,
