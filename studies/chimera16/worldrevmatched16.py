@@ -9,14 +9,18 @@ from worldrevaccess16 import build, main
 from worldrevenge16 import fit
 
 
-def prepare(d, now, past, age, live, k, u, i, j, full, *, updated):
+def prepare(d, now, past, age, live, k, u, i, j, full, *, updated, audit=None):
     same = live & (np.arange(10) // 5 == k[:, None] // 5)
     res = updated[:, :, [5, 7]] / np.array([100, 5000])
     total = np.column_stack([(res * s[:, :, None]).sum(1) for s in (same, live & ~same)])
-    return build(d, now, past, age, live, k, u, i, j, full, updated=updated, extension=partial(compare, total))
+    return build(
+        d, now, past, age, live, k, u, i, j, full, updated=updated, extension=partial(compare, total, audit=audit)
+    )
 
 
-def compare(total, z, split, masks, ids, full, u, slot, first, labels, truth, lag, y, design, p, report, calls):
+def compare(
+    total, z, split, masks, ids, full, u, slot, first, labels, truth, lag, y, design, p, report, calls, *, audit=None
+):
     x = design.copy()
     x[:, [4, 5, 7, 8]] = total
     n = len(y)
@@ -52,6 +56,7 @@ def compare(total, z, split, masks, ids, full, u, slot, first, labels, truth, la
     target_id = gpu(target)
     truth_code = gpu(np.eye(5, dtype="f")[branch])
     out = np.zeros((n, 3, 6))
+    buffer = np.zeros((3, n, 2, 5))
     hidden = 12
     for start in range(0, len(masks), 4):
         batch = masks[start : start + 4]
@@ -103,12 +108,18 @@ def compare(total, z, split, masks, ids, full, u, slot, first, labels, truth, la
                 torch.testing.assert_close(pred[mode != 2], base[mode != 2].sigmoid())
                 result = torch.cat([pred[:, :, None], mass], 2).reshape(len(batch), 3, n, 6).cpu().numpy()
                 for j, (_, te) in enumerate(batch):
+                    if audit is not None:
+                        row = 3 * j + 2
+                        buffer[seed - 16, te, 0] = mass[row, te].cpu().numpy()
+                        buffer[seed - 16, te, 1] = (base[row, te, None] + eff[row]).sigmoid().cpu().numpy()
                     out[te] += result[j].transpose(1, 0, 2)[te] / 3
         print(split, start, flush=True)
     np.testing.assert_allclose(out[:, :, 1:].sum(2), 1, atol=1e-6)
     result = dict(
         direct=out[:, 0, 0], aux=out[:, 1, 0], integrated=out[:, 2, 0], ridge=fit(x, y, None, ids, masks=masks)
     )
+    if audit is not None:
+        return audit(buffer, x, y, branch, ids, masks, split, result, report, calls)
     for a, b in [
         ("integrated", "direct"),
         ("integrated", "aux"),
