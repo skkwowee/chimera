@@ -11,9 +11,10 @@ from worldopenrisk16 import OUT, design, fit, load
 from worldopenvalue16 import aggregate, trades
 
 
-def joint(z, g, a, truth, series, fold, *, weight=1.0, seed=None, competing=False, sample_weight=None):
+def joint(z, g, a, truth, series, fold, *, weight=1.0, seed=None, competing=False, sample_weight=None, slots=10):
     # One or two directions with ten player slots each and a zero residual logit.
-    slots = 20 if competing else 10
+    assert slots == 10 or (not competing and weight == 1 and seed is None)
+    slots = 20 if competing else slots
     assert not competing or (weight == 1 and seed is None)
     n = len(series)
     x = torch.as_tensor(z, device="cuda", dtype=torch.float64)

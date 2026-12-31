@@ -3143,3 +3143,13 @@ worldreturnbudget16.py pools one or two seconds per eligible round inside each h
 At 1,779 seconds, forecast found 342 and 344 returns in the series and map partitions versus 153 and 154 for random. Aligned logged trades found 590 and 588. Surprise yielded 485 and 482 with 102 and 94 complete chains versus 104 and 104 for aligned. Clip lengths differ, so this measures retrieval efficiency only. Short yielded the most returns (782 and 781) but just 85 and 87 chains. Chain first retained 745 and 742 returns and captured 408 and 403 of 475 chains. At 3,558 seconds it captured 475 and 473. These are retrospective timeline results using known deaths. No camera or human interest labels were evaluated.
 
 Next test forecasting whether a trade will itself be traded, before either return is known, with matched direct and staged sequence probabilities. Development spectator review only.
+
+## Name both trade responders before the first return
+
+worldreturnchain16.py retains all 8,693 initial kill clocks. Use the event log for both returns, with at most five seconds per link. Each responder must be living at the initial clock. Allow intervening kills, nongun returns and plants. The second responder must be a teammate of the original killer and kill the first responder strictly later. Of 8,309 clocks with possible pairs, 551 had chains, representing 486 distinct first return deaths. Multiple initial kills can share a sequence. Score per trigger, bootstrap by series.
+
+Direct scores up to 16 ordered pairs plus no chain. Staged multiplies the projected first responder distribution by a conditional second identity distribution trained on the observed first responder in training series only. At inference evaluate every candidate using only initial poses and cues. Swap rotates the second responder's distance, sight and aim among eligible teammates while retaining health and equipment.
+
+Staging reduced joint log loss from 0.303753 to 0.300208 on series and 0.301992 to 0.299563 on maps. Paired 95% intervals for the change were [−0.005739, −0.001411] and [−0.004528, −0.000460]. Binary chain Brier moved from 0.055612 to 0.055472 and 0.055250 to 0.055541. The improvement concerns identity more than occurrence.
+
+At 870 offline calls direct named both correctly 89 and 91 times. Staged scored 98 and 95, including 68 and 64 with half a second before the first return. Swap scored 26 and 33. Staged expected 144 and 146 successes and saw no chain on 691 and 688 calls. At 5% coverage staging lost two and tied. Next separate occurrence calibration from conditional pair selection, then test incremental round value. Development spectator analysis only.

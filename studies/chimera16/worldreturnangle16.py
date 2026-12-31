@@ -52,7 +52,9 @@ def load():
     return (
         d.iloc[r[keep]]
         .reset_index(drop=True)
-        .assign(kill_tick=t[keep], fallen=v[keep], round_start=start[keep], round_end=t[keep] + left[keep]),
+        .assign(
+            kill_row=r[keep], kill_tick=t[keep], fallen=v[keep], round_start=start[keep], round_end=t[keep] + left[keep]
+        ),
         x[keep, 0],
         x[keep, 1],
         k[keep],
