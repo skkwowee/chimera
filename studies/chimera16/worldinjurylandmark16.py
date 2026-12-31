@@ -9,7 +9,7 @@ from worldinjuryhelperfactor16 import OUT, data, degrees, evaluate, joint, linke
 from worldinjurykillclock16 import finishes
 
 
-def run(d, bank, hits, z, ix, a, b, t, log, x, prev, clear, helper, cues):
+def run(d, bank, hits, z, ix, a, b, t, log, x, prev, clear, helper, cues, *, extension=None):
     _, _, trade, actor = linked(d, hits, z, ix, a, b, t, log)
     keep = finishes(d, z, ix, a, b, t, log, hits, trade)
     last = np.searchsorted(z["off"], hits["injured_death"][keep], side="right") - 1
@@ -103,6 +103,29 @@ def run(d, bank, hits, z, ix, a, b, t, log, x, prev, clear, helper, cues):
         swap=np.c_[wrong, recent[u, i]],
         history=np.c_[current, recent[u, i], clear[u, i, j], oldaim[u, i, j], clear[u, i, j] * oldaim[u, i, j]],
     )
+    if extension is not None:
+        return extension(
+            d,
+            z,
+            ix,
+            t,
+            at,
+            age,
+            log,
+            a,
+            live,
+            u,
+            i,
+            j,
+            trade,
+            actor,
+            delay,
+            models["update"],
+            features,
+            updated,
+            aim,
+            recent,
+        )
     rounds = d.groupby(["series", "demo", "round"]).ngroup().to_numpy()
     wt = 1 / np.bincount(rounds)[rounds]
     ids = np.unique(d.series.to_numpy(), return_inverse=True)[1]

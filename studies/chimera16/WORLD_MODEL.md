@@ -3652,3 +3652,13 @@ Updating pose, readiness, health, estimated lines and recent events improved tra
 At 60% the full update caught 26 of 254 positive rounds with 11 false alarms and 25.85 expected hits. It identified 25 correct responders. Median lead was .195 s and only 11 correct calls led by at least .25 s. At 40% it caught 69 with 49 false alarms, median .266 s. See development/worldinjurylandmark16_{scores,calls}.csv.
 
 Next test a second update 125 ms later among unresolved cases and count trades lost to waiting. Offline spectator development only. Estimated lines and demo events cannot establish perception or causal impact. Validation and independent confirmation closed.
+
+## Should a replay alert wait 125 ms?
+
+worldinjurywait16.py starts with the same 4,263 kills across 1,614 development rounds. At eight ticks remove any intervening death, plant, round end or exhausted injury +64 deadline. Waiting leaves 4,088 opportunities and misses 32 of 266 trades. Every later prediction uses the latest pose available by the alert tick. No time is added to the original deadline.
+
+Among unresolved cases, refitting on refreshed inputs reduced series Brier from .04261 with kill-time inputs to .04044 (paired series bootstrap gain .00108 to .00324). Gains were .00205 on maps and .00231 on teams. Refreshed pose with older event cues reached .04065. Adding explicit line openings and closures reached .04059. Neither extra comparison resolved on series.
+
+For the original cohort take only the earliest threshold crossing per round, counting lead from that call. The immediate policy reproduced earlier counts. At 60%, immediate caught 26 positive rounds with 11 false calls and waiting caught 21 with nine false calls. Checking both times caught 34 of 254 positive rounds, with 14 false calls and 33.23 expected hits. It identified 32 correct helpers, median lead .195 s. Only 14 hits led by a quarter second and two by half a second. Checking both also added correct and false calls on map and team refits. These are fixed thresholds with unequal alert budgets.
+
+Keep the early opportunity for offline replay review. Next compare policies at training-selected false alert budgets and test predicting trades that still have at least .25 s of lead. Spectator development only. No perception or causal claims. Validation and independent confirmation closed. See development/worldinjurywait16_{scores,calls}.csv.
