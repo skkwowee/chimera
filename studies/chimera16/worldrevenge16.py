@@ -10,6 +10,11 @@ from worldutilityid16 import fit as joint
 from worldutilityid16 import rotate
 
 
+def killer_win(t_win, k):
+    # chimera12 build.py records T wins. crocoitefeedraw16 puts T in slots 0 through 4.
+    return (t_win == (k < 5)).astype(float)
+
+
 def main(*, extension=None, prepare=None, quarter=False, prefix="worldrevstack16"):
     d, x, k, age, stop = load()
     live = x[:, 1, :, 5] > 0
@@ -80,7 +85,7 @@ def main(*, extension=None, prepare=None, quarter=False, prefix="worldrevstack16
         np.ones(n), k >= 5, age / 6400, summary(own), summary(enemy), pool(revenge), pool(other), pool(~attacking)
     ]
     # chimera12 build.py records T wins. crocoitefeedraw16 puts T in slots 0 through 4.
-    y = (d.win.to_numpy() == (k < 5)).astype(float)
+    y = killer_win(d.win.to_numpy(), k)
     np.testing.assert_array_equal(y, np.where(k < 5, d.win, 1 - d.win))
     labels = np.zeros((n, 101), int)
     labels[u, slot] = np.where(revenge, 1, np.where(other, 2, 3))
