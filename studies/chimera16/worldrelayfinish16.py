@@ -7,9 +7,7 @@ import pandas as pd
 from worldrelayline16 import OUT, main
 
 
-def evaluate(d, clear, aligned, selections):
-    prior = pd.read_csv(Path(__file__).parent / "development/worldrelayline16_replay.csv")
-    assert len(selections) == len(prior)
+def damage(d, *, unique=False):
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
     named = np.zeros(len(d), bool)
@@ -31,7 +29,15 @@ def evaluate(d, clear, aligned, selections):
             named[n] = len(shooters) == 1 and shooters[0] == row.helper
             untouched[n] = named[n] and not (hurt & (dt > 0) & (dt <= t) & (v == row.helper)).any()
         if row.counter_tick < row.help_tick:
-            incoming[n] = (at & (a == row.target) & (v == row.helper)).any()
+            victims = np.unique(v[at & (a == row.target)])
+            incoming[n] = row.helper in victims and (not unique or len(victims) == 1)
+    return named, incoming, untouched
+
+
+def evaluate(d, clear, aligned, selections):
+    prior = pd.read_csv(Path(__file__).parent / "development/worldrelayline16_replay.csv")
+    assert len(selections) == len(prior)
+    named, incoming, untouched = damage(d)
     t = np.minimum(d.help_tick.to_numpy(), d.counter_tick.to_numpy())
     late = named & (t > 16)
     joint = clear & late
@@ -47,10 +53,10 @@ def evaluate(d, clear, aligned, selections):
     )
     print({k: (int(y.sum()), d.loc[y, "key"].nunique()) for k, y in labels.items()}, flush=True)
     rows = []
-    for (meta, best, expected), old in zip(selections, prior.itertuples(index=False), strict=True):
+    for (meta, best, prob), old in zip(selections, prior.itertuples(index=False), strict=True):
         assert (meta["split"], meta["task"], meta["model"]) == (old.split, old.task, old.model)
         assert len(best) == old.budget and labels[old.task][best].sum() == old.hits
-        np.testing.assert_allclose(expected, old.expected, atol=1e-8)
+        np.testing.assert_allclose(prob[best].sum(), old.expected, atol=1e-8)
         hits = best[joint[best]]
         rows.append(
             dict(

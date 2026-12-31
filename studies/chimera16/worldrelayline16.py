@@ -100,7 +100,7 @@ def main(evaluate=None):
                 meta = dict(split=split, task=task, model=name, n=len(y), positive=y.sum())
                 best = rank(prob)
                 if evaluate is not None:
-                    selections.append((meta, best, prob[best].sum()))
+                    selections.append((meta, best, prob))
                 replay.append(
                     dict(
                         **meta,
