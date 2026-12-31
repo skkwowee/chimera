@@ -3770,3 +3770,13 @@ Series multiclass Brier including no late trade was .146636 versus .151308 direc
 For winner prediction, give a logistic model the same three pair forecast probabilities used for integration. Generate its training features by three inner series folds entirely within each outer training set. Integrated Brier .191160 versus stacked .191751 gave an uncertain series difference (−.001290 to +.000103), though map and team intervals favored integration. Distinguishing revenge from other replies in the stack again gave no clear benefit.
 
 See development/worldrevstack16_{scores,calls}.csv. Next test whether recent aim motion and simultaneous sight of the same opponent separate fast from delayed trades, with live teammate swaps and reversed motion. Offline spectator only. No claims about player knowledge or causation. Validation and independent confirmation closed.
+
+## Motion helps distinguish immediate fights from pauses
+
+worldrevmove16.py uses the same 1,779 triggers and two-second horizon. Estimate horizontal velocity and aim change over the preceding quarter second. Project aim one eighth second and use wall-constrained line tests at .25 and .5 seconds for either or both players moving. Static left and right strafes control for corner proximity. Reverse or rotate velocity and turn among living teammates in separate refits. These are geometrical probes. They do not reconstruct player awareness or feasible routes.
+
+Five-way series Brier fell from .437138 to .427662 (paired series bootstrap delta −.009476, 95% interval −.016444 to −.002651). Map and team refits improved by .009179 and .011261. Motion beat both reversed and teammate-swapped controls across splits. The five series contributions to the reduction were .005012 for no supported next kill, .001627 for trades before .5 s, .000754 for other replies, .002582 for a follow-up by the killer's side and −.000498 for later trades. Only the first two had intervals excluding zero across all splits. Adding another surviving teammate's strongest estimated clear aim at the same target a quarter second before the kill gave no clear gain over individual history.
+
+Named delayed trades remained hard. With 100 series alerts, 21 were correct against 31 expected, 16 too early, two wrong responders and 61 without a trade. Median correct lead .844 s. Conditional winner integration scored .191113 versus .190931 without motion. No clear improvement. See development/worldrevmove16_{scores,calls}.csv.
+
+Next update at .25 s among surviving fights and compare observed aim changes with pre-kill extrapolation at a matched deadline. Offline spectator development only. Validation and independent confirmation closed.
