@@ -3934,3 +3934,13 @@ In 1,413 observations the CT moved over 25 units farther from the T's old positi
 The withdrawal interaction with coverage of the old position barely changed series Brier for the CT being first to die (.024006 to .024007) or CT victory (.223696 to .223736). Neither had a clear gain across refits. The low casualty score reflects only 154 positives. At the first 10% crossing per round the fallback model caught 43 of 154 with 167 false alerts, 45 expected hits and median correct lead .969 s. These proxies do not establish intentional retreat or perceived danger.
 
 Next sample actual sightline breaks instead of fixed clocks to test support during observed contact. See development/worldwithdraw16_{scores,calls}.csv. Offline spectator development only. Validation and independent confirmation closed.
+
+## Can a teammate hit the same attacker after contact breaks?
+
+worldrelayhit16.py samples fresh preplant opposing gun injuries in either direction. Require clear estimated T to CT access at injury, unchanged living players half a second later, both duelists alive and at least three CTs and two Ts. Separate blocked static geometry at that point from continued clear access. Sight, smoke, flash and demo emissions are spectator estimates. Either player could have moved.
+
+Predict another CT damaging the same T by firearm in the next second through the first death, before plant and through round end. Add current teammate lines, aim, gunfire alignment and changes in coverage to state, range, prior support and recent emission and damage controls. Weight rounds equally within each subset. Refit excluding series, maps or both teams and their test series. Intervals resample series 3,000 times.
+
+Among 822 breaks in 556 rounds there were 43 interventions. Series Brier fell from .058792 to .053028 (difference −.005764, 95% interval −.011766 to −.000474). Map and team differences were −.008983 and −.005735. Using another live T scored .058858 on series. Rotating aim scores among live CT helpers scored .053949 with the difference spanning zero. Target identity looks useful. Individual helper alignment remains uncertain. The 700 continued clear cases also showed a possible gain (.046135 to .041741), so specificity to breaks is unresolved.
+
+CT death and round win showed no clear improvement after breaks. Winner Brier rose from .165016 to .165909. First 20% alerts per round caught 9 of 40 positive rounds with 15 false alarms and 10.82 expected hits. Median correct lead was only 78 ms. Too late for commentary. Next test interventions at least 250 ms ahead and separate ongoing fire from newly arriving support. Development only. Validation and independent confirmation closed. See development/worldrelayhit16_{scores,calls}.csv.
