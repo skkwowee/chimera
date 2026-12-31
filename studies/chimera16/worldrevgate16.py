@@ -7,7 +7,9 @@ from worldrevaccess16 import build, main, study
 from worldrevenge16 import fit, joint
 
 
-def compare(z, split, masks, ids, full, u, slot, first, labels, truth, lag, y, design, p, report, calls):
+def compare(
+    z, split, masks, ids, full, u, slot, first, labels, truth, lag, y, design, p, report, calls, *, experiment=None
+):
     n = len(y)
     rev = labels[u, slot] == 1
     late = (truth == 1) & (lag >= 32)
@@ -43,6 +45,8 @@ def compare(z, split, masks, ids, full, u, slot, first, labels, truth, lag, y, d
         both=combine(gate, choice[:, :200]),
     )
     pairs = [("gate", "direct"), ("choice", "direct"), ("both", "direct"), ("both", "gate"), ("both", "choice")]
+    if experiment is not None:
+        forecasts, pairs = experiment(z, u, active, masks, forecasts, normalized, combine)
     study(
         dict.fromkeys(forecasts),
         split,
