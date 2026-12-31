@@ -49,7 +49,7 @@ def fit(x, u, i, y, masks):
     return p
 
 
-def run():
+def run(*, extension=None):
     d, old, now, k, age = cohort()
     n = len(k)
     r = np.arange(n)
@@ -139,6 +139,9 @@ def run():
                 assert blocked.isdisjoint(names[tr].explode())
             assert not np.intersect1d(series[tr], series[te]).size
             masks.append((tr, te))
+        if extension is not None:
+            extension(d, full, u, i, delay, actor, enemy, ids, sample, order, split, masks)
+            continue
         for sec in (1, 5):
             event = delay <= 64 * sec
             y = np.where(event, actor, 10)
@@ -214,6 +217,8 @@ def run():
                             )
                         )
             print(split, sec, flush=True)
+    if extension is not None:
+        return
     pd.DataFrame(rows).to_csv(OUT / "worldutilityid16_scores.csv", index=False, float_format="%.10f")
 
 
