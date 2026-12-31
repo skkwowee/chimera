@@ -8,7 +8,7 @@ from worldrevaccess16 import build, main
 from worldrevenge16 import fit, joint, rotate
 
 
-def prepare(d, now, past, age, live, k, u, i, j, full, *, updated):
+def prepare(d, now, past, age, live, k, u, i, j, full, *, updated, extension=None):
     resources = updated[:, :, [5, 7]] / np.array([100, 5000])
     resources[~live] = 0
     assert (resources >= 0).all() and (resources[:, :, 0] <= 1).all()
@@ -23,7 +23,20 @@ def prepare(d, now, past, age, live, k, u, i, j, full, *, updated):
     assert (enemy[u, j] == same[u, i]).all()
     bank = dict(actual=resources[u, j], swap=resources[u, peer[u, j]], mean=mean[u, enemy[u, j].astype(int)])
     extra = {key: val * sign for key, val in bank.items()}
-    return build(d, now, past, age, live, k, u, i, j, full, updated=updated, extension=partial(compare, total, extra))
+    return build(
+        d,
+        now,
+        past,
+        age,
+        live,
+        k,
+        u,
+        i,
+        j,
+        full,
+        updated=updated,
+        extension=partial(extension or compare, total, extra),
+    )
 
 
 def compare(total, extra, z, split, masks, ids, full, u, slot, first, labels, truth, lag, y, design, p, report, calls):

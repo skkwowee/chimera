@@ -79,7 +79,9 @@ def main(*, extension=None, prepare=None, quarter=False, prefix="worldrevstack16
     design = np.c_[
         np.ones(n), k >= 5, age / 6400, summary(own), summary(enemy), pool(revenge), pool(other), pool(~attacking)
     ]
-    y = (d.win.to_numpy() == (k >= 5)).astype(float)
+    # chimera12 build.py records T wins. crocoitefeedraw16 puts T in slots 0 through 4.
+    y = (d.win.to_numpy() == (k < 5)).astype(float)
+    np.testing.assert_array_equal(y, np.where(k < 5, d.win, 1 - d.win))
     labels = np.zeros((n, 101), int)
     labels[u, slot] = np.where(revenge, 1, np.where(other, 2, 3))
     truth = labels[np.arange(n), first]
