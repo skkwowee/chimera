@@ -6,7 +6,7 @@ import numpy as np
 from worldinjuryhelperfactor16 import data, evaluate, fit, joint, run
 
 
-def clock(d, z, ix, a, b, t, log, hits, trade):
+def finishes(d, z, ix, a, b, t, log, hits, trade):
     n = len(d)
     at = hits["injured_death"]
     finish = np.zeros(n, bool)
@@ -17,6 +17,13 @@ def clock(d, z, ix, a, b, t, log, hits, trade):
         pos = np.flatnonzero((tick == t[q] + at[q]) & (kind == 1))
         finish[q] = len(pos) == 1 and src[pos[0]] == a[q] and dst[pos[0]] == b[q]
     assert finish[trade].all()
+    return finish
+
+
+def clock(d, z, ix, a, b, t, log, hits, trade):
+    n = len(d)
+    at = hits["injured_death"]
+    finish = finishes(d, z, ix, a, b, t, log, hits, trade)
     slot = np.where(finish, np.searchsorted([16, 32], at, side="right"), 3)
     print("finish bins", np.bincount(slot), "trade bins", np.bincount(slot[trade]))
 

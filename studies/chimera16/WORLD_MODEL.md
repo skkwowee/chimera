@@ -3642,3 +3642,13 @@ Trade Brier fell to .02189 from .02232 for a direct helper model with the same i
 Separate helper fits ranked 220/247 actual multi-helper trades correctly. Sharing coefficients with time-specific intercepts ranked 219 correctly and improved identity Brier from .19840 to .18049. At 20% the shared model caught 35 of 254 positive rounds with 100 false alarms, 37.62 expected hits and 31 correct responders. Median lead to the first kill was .156 s with only seven calls at least .25 s early. Median delay between kills was .328 s. See development/worldinjurykillclock16_{scores,calls}.csv.
 
 The previous helper study reproduced byte-for-byte. Next test an update at the observed first kill, accounting for changing helper sightlines and the remaining time against the original forecast. Offline spectator development only. No inference of actual perception or causal effect. Validation and independent confirmation closed.
+
+## Update when the shooter finishes the injured player
+
+worldinjurylandmark16.py conditions on 4,263 observed kills. One of 4,264 qualifying kills lacked a living shooter in the last available pose. Excluding it retained all 266 trades. All models use the same surviving helpers, elapsed time and sample age. Use the latest pose at or before the kill (median age four ticks), remove deaths through that tick and keep the original deadline of injury +64 (median 45 ticks remaining). Earlier unrelated deaths are allowed. The target remains an immediate teammate return before any intervening death or phase stop. These scores concern a different population from injury-time alerts.
+
+Updating pose, readiness, health, estimated lines and recent events improved trade Brier from .04781 with injury features to .04412 (series bootstrap gain .00237 to .00499). Map and team refits gained .00386 and .00284. Swapping living helpers' view angles worsened series Brier to .04762. Updating geometry and player state while retaining injury-time event cues achieved .04422. Refreshing recent events hurt on team refits and worsened responder identity Brier on series from .17353 to .18130 across 245 trades with multiple helpers.
+
+At 60% the full update caught 26 of 254 positive rounds with 11 false alarms and 25.85 expected hits. It identified 25 correct responders. Median lead was .195 s and only 11 correct calls led by at least .25 s. At 40% it caught 69 with 49 false alarms, median .266 s. See development/worldinjurylandmark16_{scores,calls}.csv.
+
+Next test a second update 125 ms later among unresolved cases and count trades lost to waiting. Offline spectator development only. Estimated lines and demo events cannot establish perception or causal impact. Validation and independent confirmation closed.
