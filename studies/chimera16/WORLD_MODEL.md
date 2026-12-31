@@ -3177,3 +3177,11 @@ worldchainaux16.py reproduces the direct and three-class winner scores within 1e
 Three-class supervision improved round-weighted Brier over direct for every seed. Against first-only the ensemble improved by 0.000255 on held series and 0.000154 on maps, with only the series interval excluding zero. But the second shuffle scored 0.132966 versus 0.132980 for real chains on series and 0.136285 versus 0.136335 on maps. Full shuffle scored 0.132912 and 0.136471. All four real-versus-shuffled paired series intervals include zero.
 
 The earlier gain over direct survives replication but cannot be attributed to learning the correct second response. The controls preserve manpower information and may regularize training. Next test competing bomb plant, elimination and unresolved states after the kill with the same controls. Development spectator analysis only.
+
+## Plant versus elimination supervision
+
+worldchainplant16.py uses the same 8,693 preplant kill clocks. Train a three-class auxiliary task to predict which comes first within 5, 10 or 20 seconds, a plant, an elimination or neither. Elimination requires recorded deaths by round end for every player alive on one team at the trigger. Other round endings stay in neither and are counted separately. No simultaneous plant and elimination occurred. Future timestamps only define labels. At ten seconds 1,027 triggers led to a plant first, 1,655 to elimination, 59 to another ending and 5,952 remained unresolved.
+
+Reuse the previous matched heads and training-only shuffles within side and survivor counts. Either merges the two positive classes. Type shuffle preserves whether either event occurred. All 24 direct scores across seeds, ensembles, horizons and splits reproduced. At 5, 10 and 20 seconds objective minus direct round-weighted Brier was +0.000047, +0.000096 and +0.000084 on held series and +0.000004, +0.000005 and +0.000181 on held maps. All six paired series intervals include zero. No horizon reliably improved over full shuffle.
+
+Keep the direct baseline. Next test actual bomb carrier location and team spacing relative to sites as current inputs with a live carrier reassignment control. Development spectator analysis only.

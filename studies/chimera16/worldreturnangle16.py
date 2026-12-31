@@ -14,9 +14,10 @@ def load():
         with np.load(ROOT / f"{series}_{demo}.npz") as z:
             assert np.isin(z["r"], ids).all()
             parts.append(
-                [z[key] for key in ("r", "t", "p", "w", "start", "remaining")] + [z["x"][:, np.isin(OFF, [-16, 0])]]
+                [z[key] for key in ("r", "t", "p", "w", "start", "remaining", "plant")]
+                + [z["x"][:, np.isin(OFF, [-16, 0])]]
             )
-    r, t, k, v, start, left, x = [np.concatenate(a) for a in zip(*parts, strict=True)]
+    r, t, k, v, start, left, plant, x = [np.concatenate(a) for a in zip(*parts, strict=True)]
     live = x[:, 1, :, 5] > 0
     allowed = live & (np.arange(10) // 5 != k[:, None] // 5)
     q = np.arange(len(r))
@@ -53,7 +54,12 @@ def load():
         d.iloc[r[keep]]
         .reset_index(drop=True)
         .assign(
-            kill_row=r[keep], kill_tick=t[keep], fallen=v[keep], round_start=start[keep], round_end=t[keep] + left[keep]
+            plant_tick=plant[keep],
+            kill_row=r[keep],
+            kill_tick=t[keep],
+            fallen=v[keep],
+            round_start=start[keep],
+            round_end=t[keep] + left[keep],
         ),
         x[keep, 0],
         x[keep, 1],

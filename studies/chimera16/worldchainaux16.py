@@ -19,7 +19,7 @@ def shuffle(event, stratum, rng, only_second):
     return out
 
 
-def evaluate(d, x, event, win, series, ids, sample, w):
+def evaluate(d, x, event, win, series, ids, sample, w, *, return_scores=False):
     n = len(d)
     state = (x[:, 0] * 100 + x[:, 2] * 10 + x[:, 7]).astype(int)
     raw = np.c_[x, np.zeros((n, 2))]
@@ -86,6 +86,8 @@ def evaluate(d, x, event, win, series, ids, sample, w):
                 )
         print(split, rows[-1], flush=True)
     df = pd.DataFrame(rows)
+    if return_scores:
+        return df
     df.to_csv(OUT / "worldchainaux16_scores.csv", index=False, float_format="%.10f")
 
 
