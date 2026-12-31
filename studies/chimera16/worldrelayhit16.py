@@ -7,11 +7,16 @@ from refugegrid16 import OUT, development, read
 from worldpreaim16 import degrees, fit, rays
 
 
-def observations():
+def observations(*, race=False, reverse=False):
     z = read()
     ct = np.maximum(z["i"], z["j"])
     t = np.minimum(z["i"], z["j"])
     assert (ct >= 5).all() and (t < 5).all()
+    # In the mirrored race ct denotes the focal T and t the opposing CT.
+    assert race or not reverse
+    if reverse:
+        ct, t = t, ct
+    home, away = (slice(0, 5), slice(5, 10)) if reverse else (slice(5, 10), slice(0, 5))
     old, now = [z["x"][:, z["off"] == h][:, 0] for h in (0, 32)]
     alive = now[:, :, 5] > 0
     ids = np.arange(len(ct))
@@ -20,8 +25,8 @@ def observations():
         & (z["tick"] + 32 < z["plant"])
         & alive[ids, ct]
         & alive[ids, t]
-        & (alive[:, 5:].sum(1) >= 3)
-        & (alive[:, :5].sum(1) >= 2)
+        & (alive[:, home].sum(1) >= 3)
+        & (alive[:, away].sum(1) >= 2)
         & ((old[:, :, 5] > 0) == alive).all(1)
     )
     keys = z["r"][keep]
@@ -35,7 +40,7 @@ def observations():
     exposed = (before[0] & ~before[1])[r, t, ct] & (old[r, t, 14] < 0.1)
     broken = exposed & ~after[0][r, t, ct]
     open_now = exposed & after[0][r, t, ct] & ~after[1][r, t, ct] & (now[r, t, 14] < 0.1)
-    helpers = alive & (np.arange(10) >= 5) & (np.arange(10) != ct[:, None])
+    helpers = alive & ((np.arange(10) >= 5) != reverse) & (np.arange(10) != ct[:, None])
     peer = rotate(helpers)
     assert (peer[helpers] != np.broadcast_to(np.arange(10), helpers.shape)[helpers]).all()
     other = rotate(alive)[r, t]
@@ -46,6 +51,8 @@ def observations():
     step = fire.copy()
     dealt = fire.copy()
     lead = np.full(n, 999)
+    counter = lead.copy()
+    exit_tick = np.minimum(plant - stamp - 32, end - 32 + 1)
     quiet = np.zeros(n, bool)
     lost = np.zeros(n, bool)
     for h, key in enumerate(keys):
@@ -61,8 +68,22 @@ def observations():
         death = (kind == 1) & valid
         stop = dt[death].min(initial=999)
         lost[h] = (death & (dt == stop) & (v == ct[h])).any()
-        hit = valid & hurt & (dt <= stop) & (a >= 5) & (a < 10) & helpers[h, a.clip(0, 9)]
+        hit = valid & hurt & (dt <= stop) & (a >= 0) & (a < 10) & helpers[h, a.clip(0, 9)]
         lead[h] = dt[hit].min(initial=999)
+        if race:
+            back = (
+                valid
+                & (dt <= stop)
+                & (kind == 0)
+                & (gun == 1)
+                & (hp > 0)
+                & (a == t[h])
+                & (v >= 0)
+                & (v < 10)
+                & helpers[h, v.clip(0, 9)]
+            )
+            counter[h] = dt[back].min(initial=999)
+            exit_tick[h] = min(exit_tick[h], stop + 1)
         first = a[hit & (dt == lead[h])]
         quiet[h] = bool(first.size and (fire[h, first] == 0).all())
 
@@ -94,8 +115,8 @@ def observations():
 
     base = np.c_[
         np.ones(n),
-        team(slice(0, 5)),
-        team(slice(5, 10)),
+        team(away),
+        team(home),
         (stamp - start) / 6400,
         ct == shooter,
         now[r, ct, 5] / 100,
@@ -116,6 +137,18 @@ def observations():
         wrong=np.c_[base, features(wrong, wrongaim)],
         swap=np.c_[base, features(line, aim[r[:, None], peer])],
     )
+    if race:
+        assert (helpers.sum(1) >= 2).all() and ((other // 5) == (t // 5)).all()
+        mask = broken | open_now
+        sub = d.loc[mask].copy()
+        sub["key"] = keys[mask]
+        sub["stamp"] = stamp[mask]
+        sub["broken"] = broken[mask]
+        sub["focal_t"] = reverse
+        sub["help_tick"] = lead[mask]
+        sub["counter_tick"] = counter[mask]
+        sub["exit_tick"] = exit_tick[mask]
+        return sub, {k: np.c_[x[mask], broken[mask], np.full(mask.sum(), reverse)] for k, x in opts.items()}
     return d, keys, stamp, broken, open_now, lead, lost, quiet, opts
 
 
