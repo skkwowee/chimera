@@ -10,7 +10,7 @@ from worldinjuryescape16 import OUT, blocked, data, evaluate, fit
 def follow(d, z, ix, x, a, b, t, stop, pose, escape, cover, log):
     n = len(t)
     e = np.flatnonzero(escape)
-    assert len(e) == 312
+    assert (cover[e] <= 32).all()
     times = np.arange(8, 65, 8)
     victim = np.stack([pose(at)[e, b[e]] for at in times], 1)
     shooter = np.stack([pose(at)[e, a[e]] for at in times], 1)
@@ -55,6 +55,7 @@ def follow(d, z, ix, x, a, b, t, stop, pose, escape, cover, log):
 
 
 def test(d, z, ix, x, a, b, t, stop, pose, bank, escape, cover, log):
+    assert escape.sum() == 312
     code, event = follow(d, z, ix, x, a, b, t, stop, pose, escape, cover, log)
     tasks = dict(sustain=code == 1, reopen=np.isin(code, [2, 4]), actual=np.isin(code, [3, 4]))
     rounds = d.groupby(["series", "demo", "round"]).ngroup().to_numpy()

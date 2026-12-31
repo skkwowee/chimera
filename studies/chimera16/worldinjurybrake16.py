@@ -8,7 +8,11 @@ from worldinjuryreopen16 import OUT, blocked, data, evaluate, fit, follow
 from worldlinkorder16 import rotate
 
 
-def test(d, z, ix, x, a, b, t, stop, pose, bank, escape, cover, log):
+def test(d, z, ix, x, a, b, t, stop, pose, bank, escape, cover, log, *, extension=None):
+    assert escape.sum() == 312
+    quiet = escape
+    if extension is not None:
+        escape = cover <= 32
     code, event = follow(d, z, ix, x, a, b, t, stop, pose, escape, cover, log)
     e = np.flatnonzero(escape)
     d = d.loc[escape].reset_index(drop=True)
@@ -74,6 +78,18 @@ def test(d, z, ix, x, a, b, t, stop, pose, bank, escape, cover, log):
     tasks = dict(either=np.isin(code, [2, 3, 4]), original=np.isin(code, [2, 4]), moving=np.isin(code, [3, 4]))
     # Earlier openings remain competing negatives at the forecast origin.
     tasks["delayed"] = tasks["either"] & (event - cover >= 16)
+    if extension is not None:
+        return extension(d, z, ix[e], t, cover, event, a, b, x, now, prev, log, quiet[e], bank, tasks)
+    pairs = (
+        [(k, "rate") for k in bank]
+        + [(k, "base") for k in bank if k != "base"]
+        + [("turn", "brake"), ("motion", "reverse"), ("motion", "peer")]
+    )
+    score_models(d, t, cover, event, bank, tasks, pairs, "worldinjurybrake16")
+
+
+def score_models(d, t, cover, event, bank, tasks, pairs, prefix):
+    n = len(d)
     rounds = d.groupby(["series", "demo", "round"]).ngroup().to_numpy()
     wt = 1 / np.bincount(rounds)[rounds]
     ids = np.unique(d.series.to_numpy(), return_inverse=True)[1]
@@ -100,11 +116,6 @@ def test(d, z, ix, x, a, b, t, stop, pose, bank, escape, cover, log):
             for tr, te in masks:
                 rate[te] = np.average(label[tr], weights=wt[tr])
             preds["rate"] = rate
-            pairs = (
-                [(k, "rate") for k in bank]
-                + [(k, "base") for k in bank if k != "base"]
-                + [("turn", "brake"), ("motion", "reverse"), ("motion", "peer")]
-            )
             for model, ref in pairs:
                 loss = (preds[model] - label) ** 2
                 other = (preds[ref] - label) ** 2
@@ -151,7 +162,7 @@ def test(d, z, ix, x, a, b, t, stop, pose, bank, escape, cover, log):
                     )
         print(split, flush=True)
     for tag, values in dict(scores=output, calls=calls).items():
-        pd.DataFrame(values).to_csv(OUT / f"worldinjurybrake16_{tag}.csv", index=False, float_format="%.10f")
+        pd.DataFrame(values).to_csv(OUT / f"{prefix}_{tag}.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":

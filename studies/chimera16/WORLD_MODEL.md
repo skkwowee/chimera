@@ -3572,3 +3572,13 @@ Series-disjoint round-weighted Brier for either line opening fell from .11422 wi
 At 20%, first projection alerts found 12 of 43 positive rounds with 13 false alarms and 7.14 expected hits. Eleven hits led by just .125 s. A follow-up refit targeting first openings 16–32 ticks ahead retained earlier events as competing negatives. Only 25 positives remained. Series Brier .06959 vs .06989 for training prevalence was inconclusive and 29 of 30 alerts at 10% were false. See development/worldinjurybrake16_{scores,calls}.csv.
 
 Use for offline replay localization only. No inference of deliberate re-peeking, actual perception or round impact. Next test whether teammate pressure and shooter aim changes precede delayed openings in a broader cover cohort. Development only. Validation and independent confirmation closed.
+
+## Shooter aim and pressure at confirmed cover
+
+worldinjurypressure16.py includes the 297 additional cases where the injured player fired between injury (exclusive) and confirmed cover (inclusive). The event log independently reproduces the original 312 quiet cases. Of 609 cases across 476 rounds, first geometric opening of either line came 250–500 ms later in 57/297 firing cases and 25/312 quiet cases. Earlier openings remain competing negatives. Firing need not target the shooter.
+
+Removing that firing indicator from the movement and state model worsened delayed Brier from .108924 to .110655 on held-out development series. The paired series bootstrap interval for the difference was −.000809 to .004201. Map and team refits also favored the indicator by .001666 and .001084 with intervals crossing zero. The raw association overstates the evidence for incremental prediction.
+
+Only 47 cases gave the shooter an unobstructed static ray to a live teammate of the injured player after estimated smoke and flash filtering. In 21 a teammate on that line had fired during the window. Adding teammate pressure and shooter aim change gave .10886 against .10892 for base. Freezing aim 125 ms earlier at current positions gave .10865. A live teammate angle substitution was possible in 587 cases. No reliable aim advantage. At 20% base caught 20 of 79 positive rounds with 71 false alarms, 23.16 expected hits and median .375 s lead. Adding pressure and aim change caught 17 with 73 false alarms.
+
+See development/worldinjurypressure16_{scores,calls}.csv. Offline spectator development only. No inference of attention, hearing, intent or causal round advantage. Next test whether recent firing predicts who deals subsequent damage or survives, including cases without a reopened ray. Validation and independent confirmation closed.
