@@ -7,7 +7,7 @@ from refugegrid16 import OUT, development, read
 from worldpreaim16 import degrees, fit, rays
 
 
-def main():
+def observations():
     z = read()
     ct = np.maximum(z["i"], z["j"])
     t = np.minimum(z["i"], z["j"])
@@ -46,6 +46,7 @@ def main():
     step = fire.copy()
     dealt = fire.copy()
     lead = np.full(n, 999)
+    quiet = np.zeros(n, bool)
     lost = np.zeros(n, bool)
     for h, key in enumerate(keys):
         lo, hi = np.searchsorted(log[:, 0], [key, key + 1])
@@ -62,6 +63,8 @@ def main():
         lost[h] = (death & (dt == stop) & (v == ct[h])).any()
         hit = valid & hurt & (dt <= stop) & (a >= 5) & (a < 10) & helpers[h, a.clip(0, 9)]
         lead[h] = dt[hit].min(initial=999)
+        first = a[hit & (dt == lead[h])]
+        quiet[h] = bool(first.size and (fire[h, first] == 0).all())
 
     def view(x, ray, dst):
         clear = ray[0] & ~ray[1] & (x[:, :, 14, None] < 0.1)
@@ -113,6 +116,11 @@ def main():
         wrong=np.c_[base, features(wrong, wrongaim)],
         swap=np.c_[base, features(line, aim[r[:, None], peer])],
     )
+    return d, keys, stamp, broken, open_now, lead, lost, quiet, opts
+
+
+def main():
+    d, keys, stamp, broken, open_now, lead, lost, quiet, opts = observations()
     out = []
     calls = []
     for scope, mask in [("break", broken), ("open", open_now)]:
@@ -129,8 +137,8 @@ def main():
             groups.max() + 1,
             (lead[mask] <= 64).sum(),
             lost[mask].sum(),
-            peak(line)[mask].sum(),
-            peak(line & ~prev)[mask].sum(),
+            opts["cover"][mask, -6].sum(),
+            quiet[mask].sum(),
             flush=True,
         )
         for split, fold in [
