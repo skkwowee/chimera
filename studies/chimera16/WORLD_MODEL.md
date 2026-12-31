@@ -3487,3 +3487,14 @@ On the same 7,495 kills, add range, clear lines in each direction, recent gunfir
 - Adding three inner-series casualty forecasts to the simpler current-state winner fit reduced Brier by .000187/.000264/.000060. Only the map interval excludes zero. This gave .140389/.143727/.141695 versus .140426/.143735/.141724 with extra aim and timing features. All differences between stacked models remain uncertain. See development/worldlinksync16_scores.csv.
 
 Next separate prediction of casualty identity from the reload and item-change stopping rule by testing a fixed one-second horizon. Retain the simpler current-state controls. Offline spectator development only. Validation and independent confirmation closed.
+
+## Fixed casualty windows and pooling by side
+
+On the same 7,495 preplant triggers in 1,779 development rounds, follow the event log to +64 or +128 ticks through round end regardless of subsequent reload, switch or plant. Count the first unique victim as killer, other ally or opponent. At two seconds, five first-tick ties have no role assigned and stop the chain. One further tie at the second death has no second role. Keep all observations, including rounds ending without another death.
+
+- The original stopped forecasts reproduce the previous scores. At one second deaths increase from 589/283/616 to 621/316/663 by role. At two seconds 1,028/566/1,260 die first and 149/165/369 die second.
+- Adding teammate readiness and alignment to range, gunfire and opposing aim improves one-second opposing casualty Brier by .001157/.001099/.001114 on series/maps/teams. Adding range, gunfire and opposing aim to teammate features improves other friendly casualty Brier by .002600/.002661/.002804. All paired series intervals exclude zero.
+- Combine inner-fold killer and ally forecasts into one score and retain the opposing score separately. These sums of independent logistic forecasts are features, not calibrated competing probabilities. Versus the same direct inputs alone, winner Brier fell by .000217/.000279/.000137 to .140359/.143712/.141617. The team interval for the change [−.000295, +.000019] includes zero. Only the map split clearly beats using one combined score for all deaths. Extra second-victim forecasts did not improve reliably over both first-death horizons.
+- These are exploratory comparisons without correction for model selection. See development/worldlinkfixed16_scores.csv. No inference about decision quality.
+
+Next separate the order of opposing deaths from same-side cascades with a joint outcome head, checking whether role pooling gains survive a matched nonlinear direct control. Offline development only. Validation and independent confirmation closed.

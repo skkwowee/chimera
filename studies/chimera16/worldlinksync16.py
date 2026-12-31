@@ -28,7 +28,7 @@ def prior(d, k, now, past, pair):
     return np.stack(history, axis=-1)
 
 
-def evaluate(d, k, now, past, enemy, ally, eligible, lock, clear, base, general, dead, helper):
+def evaluate(d, k, now, past, enemy, ally, eligible, lock, clear, base, general, dead, helper, *, extension=None):
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
     shots = np.zeros_like(enemy, float)
@@ -52,6 +52,8 @@ def evaluate(d, k, now, past, enemy, ally, eligible, lock, clear, base, general,
     opposing = pool(back, back * shots[:, None, :])
     controls = np.c_[base, fired, opposing]
     both = np.c_[general, fired, opposing]
+    if extension is not None:
+        return extension(d, k, eligible, dead, controls, general, both)
     marg = np.c_[both, pool(fwd, fwd * shots[:, :, None])]
     current = np.c_[marg, pool(fwd * back)]
     left, right = prior(d, k, now, past, pair)
