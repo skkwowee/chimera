@@ -62,7 +62,7 @@ def load():
     )
 
 
-def main():
+def main(*, extension=None):
     d, past, now, k, age, allowed, fire, y, delay = load()
     n = len(d)
     row = np.arange(n)
@@ -113,6 +113,8 @@ def main():
         corner=np.c_[sight, proj[:, :2].reshape(len(u), -1)],
         paths=np.c_[sight, proj.reshape(len(u), -1)],
     )
+    if extension is not None:
+        return extension(d, u, i, k, now, own, other, step[u, peer], designs, y, delay)
     series = d.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
     count = np.bincount(ids)
