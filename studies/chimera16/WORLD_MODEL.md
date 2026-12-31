@@ -3562,3 +3562,13 @@ Keep all 6,931 injury observations for forecasting. Compare direct logistic esti
 For the first 40% motion forecast per round on held series, initial cover was correct 76/127 times (75 expected), with 26 correct calls at least .25 seconds before the first blocked sample. Sustained cover was correct 42/72 times. Median entry lead was .125 seconds for both. At 5% only 7/97 original-angle reopening calls were correct. See development/worldinjuryreopen16_{scores,calls}.csv.
 
 Next update at confirmed cover and test whether braking and a turn back toward the exposed position help predict an opening, using only history through confirmation. Offline spectator development only. Validation and independent confirmation closed.
+
+## Reopening from confirmed cover
+
+worldinjurybrake16.py resets the forecast clock to the second blocked sample. Within the next 32 ticks across 312 cases in 269 rounds, 241 stayed blocked, 24 ended with a participant death, one with plant/end and 46 first opened (21 original shooter position only, nine moving shooter only, 16 both). These are sampled static-map rays. Smoke, attention and intervening changes between samples are unresolved. Deceleration may reflect damage.
+
+Series-disjoint round-weighted Brier for either line opening fell from .11422 with speed, distance, shooter speed and state to .11305 with braking, .11120 with braking and direction, or .10601 projecting the injured player's last 125 ms displacement through four steps against both frozen viewpoints. The projection gain vs base was .00821 (paired series bootstrap 95% interval .00322 to .01422), .00769 on map refits and .00615 on team refits. It beat a live teammate substitution across all three. Reverse-motion differences were uncertain on map and team refits. For the moving shooter line alone at first opening, series Brier fell from .06816 to .06357.
+
+At 20%, first projection alerts found 12 of 43 positive rounds with 13 false alarms and 7.14 expected hits. Eleven hits led by just .125 s. A follow-up refit targeting first openings 16–32 ticks ahead retained earlier events as competing negatives. Only 25 positives remained. Series Brier .06959 vs .06989 for training prevalence was inconclusive and 29 of 30 alerts at 10% were false. See development/worldinjurybrake16_{scores,calls}.csv.
+
+Use for offline replay localization only. No inference of deliberate re-peeking, actual perception or round impact. Next test whether teammate pressure and shooter aim changes precede delayed openings in a broader cover cohort. Development only. Validation and independent confirmation closed.
