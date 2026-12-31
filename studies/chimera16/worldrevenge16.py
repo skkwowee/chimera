@@ -10,7 +10,7 @@ from worldutilityid16 import fit as joint
 from worldutilityid16 import rotate
 
 
-def main():
+def main(*, extension=None):
     d, x, k, age, _ = load()
     live = x[:, 1, :, 5] > 0
     q = (
@@ -131,6 +131,9 @@ def main():
             )
 
         p = joint(full, u, slot, first, masks, slots=100)
+        if extension is not None:
+            extension(split, masks, ids, full, u, slot, first, labels, truth, lag, y, design, p, report, calls)
+            continue
         prior = joint(base, u, slot, first, masks, slots=100)
         swapped = p.copy()
         swapped[u, slot] = p[u, peer * 10 + j]
@@ -184,6 +187,10 @@ def main():
         print(split, flush=True)
     out = pd.DataFrame(rows)
     print(out.round(6).to_string(index=False))
+    if extension is not None:
+        pd.DataFrame(calls).to_csv(OUT / "worldrevstack16_calls.csv", index=False)
+        out.to_csv(OUT / "worldrevstack16_scores.csv", index=False)
+        return
     pd.DataFrame(calls).to_csv(OUT / "worldrevenge16_calls.csv", index=False)
     out.to_csv(OUT / "worldrevenge16_scores.csv", index=False)
 
