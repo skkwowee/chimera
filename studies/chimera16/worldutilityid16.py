@@ -7,15 +7,15 @@ from worldfallback16 import OUT, cohort, degrees, events, rays, rotate
 from worldutilitytrade16 import actions
 
 
-def fit(x, u, i, y, masks):
+def fit(x, u, i, y, masks, *, slots=10):
     # Conditional logit with a fixed zero logit for no trade, batched Newton refits.
     n = len(y)
     z = torch.as_tensor(x, dtype=torch.float64, device="cuda")
     v = torch.as_tensor((y[u] == i).astype(float), device="cuda")
     g = torch.as_tensor(u, device="cuda")
-    p = np.zeros((n, 11))
-    pad = torch.zeros((n, 11), dtype=z.dtype, device=z.device)
-    pad[:, 10] = 1
+    p = np.zeros((n, slots + 1))
+    pad = torch.zeros((n, slots + 1), dtype=z.dtype, device=z.device)
+    pad[:, slots] = 1
     penalty = torch.eye(z.shape[1], device=z.device, dtype=z.dtype) * 2
     penalty[0, 0] = 0.01
     for start in range(0, len(masks), 6):
@@ -43,7 +43,7 @@ def fit(x, u, i, y, masks):
             raise RuntimeError("Newton did not converge")
         for j, (_, te) in enumerate(batch):
             pad[g, torch.as_tensor(i, device=z.device)] = pr[j]
-            pad[:, 10] = 1 / den[j]
+            pad[:, slots] = 1 / den[j]
             p[te] = pad.cpu().numpy()[te]
     np.testing.assert_allclose(p.sum(1), 1)
     return p
