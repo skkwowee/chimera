@@ -3005,3 +3005,13 @@ worldpairrival16.py retains one predicted shooter and target per round. The nest
 On fixed 20% picks the combined model changed Brier by −0.000103 on series and +0.000112 on maps. Neither cleared uncertainty. Reranking the same 1,749 development rounds at 349 calls per split changed 48 series and 36 map selections. Correct half-second calls rose from 35 to 42 and 39 to 41. Only the series interval excluded zero. At 10% coverage the changes were zero and −1, at 30% just +2 and +1. This is weak evidence for changing the ranking, with 307 and 308 misses at 20%. No live commentary recommendation.
 
 Next test a less restrictive spectator target at the same opening clock, forecasting a damaging encounter between two players regardless of direction. Score both policies against that common target and separate camera usefulness from naming the shooter. Development only.
+
+## Choose the encounter before naming a shooter
+
+worldencounter16.py collapses 40 opposing directions to 20 unordered live pairs per opening. Use the earlier post-opening firearm hit in either direction through one second or next death, strictly before plant. Three reciprocal same-tick hits count once. There were 702 pairs with damage, 568 uniquely first in their rounds. This clock need not mark a fresh fight. Pair selection does not establish visibility on camera.
+
+Compare the maximum and sum of competing timely shooter scores against logistic models of pair damage using symmetric feature minima and maxima. Sums are ranking scores only. Every policy scores against the same pair outcome. The pair_expected column uses the timely pair model on each policy's chosen rounds and pairs.
+
+At 349 offline alerts the half-second pair model improved timely hits from 44 to 56 on series and 45 to 58 on maps. Uniquely first timely pairs rose from 30 to 42 and 30 to 44. The paired series interval for overall timely gain touches zero on series and excludes zero on maps. At 10% coverage gains were zero and three. At 30% they were twelve and seven with both intervals spanning zero. The pair model expected 95 and 99 timely hits at 20%, well above observed. Selecting any-time encounters found 264 and 258 pairs but only 35 half a second early on each split.
+
+Next distinguish a genuinely new encounter from a continuing exchange by filtering prior pair damage using only the opening clock, then retest equal coverage. Development spectator use only.
