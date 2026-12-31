@@ -3269,3 +3269,13 @@ worldutilitytrade16.py uses 7,797 development landmarks at kill +32 ticks. Add g
 - Among flagged cases the first ≥50% series call per round hits 53 of 79 (56.2 expected), with only 13 hits at least half a second early. Offline spectator analysis only.
 
 Next test whether a model using both aim channels identifies the actual returning opponent relative to current screened aim and a living teammate swap. Validation and independent confirmation closed.
+
+## Who trades the kill half a second after the initial death?
+
+worldutilityid16.py fits a joint conditional logit over eligible responders and no return on 7,797 development landmarks. Batched CUDA Newton fits match the existing joint solver within .0001 probability for the one-second series dual-aim fit. Following the distinction between [event timing and actor selection](https://doi.org/10.1007/s41237-023-00203-4), report joint and binary event log loss on all landmarks, conditional identity log loss only on actual returns with multiple eligible responders, and binary Brier. Returns may involve intervening deaths, a plant or non-gun kills. See development/worldutilityid16_scores.csv for paired series intervals.
+
+- Of 624 next-second trades, 585 had multiple candidates. Series/map/team refits with screened and geometric aim rank the right responder first 474/476/472 times respectively, compared with 404 for the distance model. Distance to the killer is its only player-specific feature. Removing candidate firing and damage still gets 469/467/469. At five seconds the series fit gets 1,060/1,634 versus 992 for distance.
+- Adding geometric aim to screened aim improves series joint log loss by .003449. Binary event loss accounts for .003141 of this. Conditional identity loss changes by −.004102 [−.013843,+.005612] and the accuracy count rises from 473 to 474. Identity intervals also include zero on maps and teams. Rotating candidate gun damage among live teammates hurts one-second identity on series and teams, inconclusive on maps. Rotating only firing features is inconclusive throughout.
+- Conditional ranking is much easier than announcing a name in advance. First series call at ≥50% joint player probability per round yielded 110 hits of 203 calls (131.6 expected), only 20 with half a second of lead. Median correct lead was .234s. Use for spectator review only. No inferred player perception or causal advice.
+
+Next target the overconfident player calls with separately calibrated event and identity probabilities using nested training-series folds. Validation and independent confirmation remain closed.

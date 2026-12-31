@@ -18,7 +18,7 @@ def cohort():
     return d, old, now, k[use], age[use]
 
 
-def events(d, k, enemy):
+def events(d, k, enemy, *, identity=False):
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
     # Round bounds for labels only.
@@ -31,6 +31,7 @@ def events(d, k, enemy):
             end[ix] = [lookup[a] for a in zip(d.kill_row.iloc[ix], d.kill_tick.iloc[ix], k[ix], strict=True)]
     assert (end > 32).all()
     delay = np.full(len(k), 999)
+    responder = np.full(len(k), 10)
     fire = np.zeros((2, len(k), 10))
     for j, (key, t) in enumerate(zip(d.kill_row, d.kill_tick, strict=True)):
         lo, hi = np.searchsorted(log[:, 0], [key, key + 1])
@@ -45,6 +46,9 @@ def events(d, k, enemy):
         assert death.sum() <= 1
         if death.any() and enemy[j, s[death].item()]:
             delay[j] = dt[death].item() - 32
+            responder[j] = s[death].item()
+    if identity:
+        return delay, fire, responder
     return delay, fire
 
 
