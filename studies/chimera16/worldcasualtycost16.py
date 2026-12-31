@@ -71,7 +71,9 @@ def design(d, now, k, age, live, enemy):
     return z, u, i, y
 
 
-def study(d, x, u, i, delay, actor, enemy, ids, sample, order, split, masks, *, now, k, age, cache, rows):
+def study(
+    d, x, u, i, delay, actor, enemy, ids, sample, order, split, masks, *, now, k, age, cache, rows, extension=None
+):
     n = len(d)
     live = now[:, :, 5] > 0
     ally = live & ~enemy
@@ -103,6 +105,10 @@ def study(d, x, u, i, delay, actor, enemy, ids, sample, order, split, masks, *, 
     event = np.where(y == 10, 0, 1 + enemy[np.arange(n), y.clip(max=9)].astype(int))
     rounds = d.groupby(["series", "demo", "round"]).ngroup().to_numpy()
     weight = 1 / np.bincount(rounds)[rounds]
+    if extension is not None:
+        return extension(
+            z, u, i, y, live, enemy, ally, raw, values, ids, sample, masks, win, weight, rounds, balance, split, rows
+        )
     names = [
         "state",
         "balance",
@@ -198,6 +204,10 @@ def study(d, x, u, i, delay, actor, enemy, ids, sample, order, split, masks, *, 
         ("stack_aux", "aux"),
         ("stack_aux", "stack"),
     ]
+    report(balance, n, weight, ids, sample, rounds, win, pred, pairs, split, rows, y, held)
+
+
+def report(balance, n, weight, ids, sample, rounds, win, pred, pairs, split, rows, y, held):
     for group, mask in dict(
         all=np.ones(n, bool), down_one=balance == -1, even=balance == 0, ahead=balance > 0, behind=balance < -1
     ).items():
