@@ -67,6 +67,24 @@ def run():
         wide=np.c_[cover, link(wide)],
         wrong=np.c_[exposed, link(top[r[:, None], perm]), link(wide[r[:, None], perm])],
     )
+    pairs = [
+        ("base", "base"),
+        ("peer", "base"),
+        ("exposed", "base"),
+        ("sight", "base"),
+        ("exposed", "sight"),
+        ("exposed", "peer"),
+        ("cover", "exposed"),
+        ("wide", "cover"),
+        ("wide", "wrong"),
+        ("wide", "exposed"),
+        ("wrong", "exposed"),
+    ]
+    groups = [("all", np.ones(n, bool)), ("choice", (peer != k) & (enemy.sum(1) >= 2))]
+    score(d, bank, delay, pairs, groups, [(1, 1), (1, 5), (32, 5)], "worldreturnrisk16_scores.csv")
+
+
+def score(d, bank, delay, pairs, groups, windows, output):
     series = d.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
     sample = np.random.default_rng(16).integers(ids.max() + 1, size=(3000, ids.max() + 1))
@@ -88,27 +106,15 @@ def run():
                 tr &= names.map(blocked.isdisjoint).to_numpy()
                 assert blocked.isdisjoint(names[tr].explode())
             masks.append((tr, te))
-        for lower, sec in [(1, 1), (1, 5), (32, 5)]:
+        for lower, sec in windows:
             target = (delay >= lower) & (delay <= 64 * sec)
             pred = {name: fit(a, target, fold, series, masks=masks) for name, a in bank.items()}
             assert all(np.isfinite(p).all() for p in pred.values())
-            for name, ref in [
-                ("base", "base"),
-                ("peer", "base"),
-                ("exposed", "base"),
-                ("sight", "base"),
-                ("exposed", "sight"),
-                ("exposed", "peer"),
-                ("cover", "exposed"),
-                ("wide", "cover"),
-                ("wide", "wrong"),
-                ("wide", "exposed"),
-                ("wrong", "exposed"),
-            ]:
+            for name, ref in pairs:
                 p = pred[name]
                 loss = (p - target) ** 2
                 diff = loss - (pred[ref] - target) ** 2
-                for group, mask in [("all", np.ones(n, bool)), ("choice", (peer != k) & (enemy.sum(1) >= 2))]:
+                for group, mask in groups:
                     count = np.bincount(ids, weights=mask)
                     sums = np.bincount(ids, weights=diff * mask)
                     lo, hi = np.quantile(sums[sample].sum(1) / count[sample].sum(1), [0.025, 0.975])
@@ -141,7 +147,7 @@ def run():
                         )
                     )
             print(split, sec, flush=True)
-    pd.DataFrame(rows).to_csv(OUT / "worldreturnrisk16_scores.csv", index=False, float_format="%.10f")
+    pd.DataFrame(rows).to_csv(OUT / output, index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":

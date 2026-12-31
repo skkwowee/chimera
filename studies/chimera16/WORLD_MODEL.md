@@ -3236,3 +3236,14 @@ worldreturnrisk16.py scores 8,693 eligible preplant gun kills in 1,779 developme
 - First series-split forecast ≥50% per round at one second gives 130 hits in 214 calls (143 expected), covering 130/572 positive rounds. Only 30 hits leave half a second. Five seconds gives 459 hits in 722 calls with 316 at least half a second early. The 32–320 model gets 174 hits in 355 calls, covering 174/1,017 positive rounds. Median correct lead rises to 1.625s at the cost of 181 false calls.
 
 Use for offline replay analysis only. Alignment proxies do not establish awareness, intent or causation. Next forecast at a fixed post-kill landmark among surviving shooters, testing movement toward cover and teammate responses against the original exposure. Validation and independent confirmation remain closed.
+
+## Trade risk half a second after a kill
+
+Following [landmark prediction](https://doi.org/10.1111/j.1467-9469.2006.00529.x), worldfallback16.py retains 7,797 of 8,693 triggers with no subsequent death, plant or round end through tick +32. Check alive slots at 0, +16 and +32. Refit both original and refreshed snapshots on identical survivors. The clock restarts at +32. There are 624 returns during the next second and 1,743 during the next five seconds, allowing intervening deaths or plants but stopping at round end. Shared worldreturnrisk16 scoring reproduced its earlier CSV byte for byte.
+
+- Series/map/team next-second Brier falls from .067437/.067621/.067075 at the original snapshot to .056015/.055829/.055577 using refreshed resources, proximity, fire and exposure. Even for trades 0.5–5 seconds after the new forecast, refresh improves Brier by .001716/.002034/.001860 with all paired series intervals excluding zero.
+- Added counts of gained and lost geometric lines improve next-second Brier by .000714/.000581/.000635 over both snapshots together. But rotating earlier sight and aim across live opponents does at least as well, even better on maps and teams. Persistent aim adds little. This fails the identity test.
+- Holding the shooter's position at the kill while retaining current opponent positions and current stances gives 330 cases of lost and 148 of gained lines relative to that geometric reference. Adding those features to history and displacement does not reliably help. The comparison cannot establish deliberate retreats or their effect.
+- Series refreshed model at 50%, first call per round, gets 143/243 next-second calls right (158 expected). Only 38 hits leave half a second. The 0.5–5 second forecast gets 111/237 right (139 expected) at 1.66s median correct lead. Too many false calls for advice.
+
+Development spectator diagnostics only. See development/worldfallback16_scores.csv. Next separate total geometric access and screened sight at each snapshot from identity continuity, with count-preserving controls. Validation and independent confirmation closed.
