@@ -3802,3 +3802,15 @@ The victim's teammates accounted for .011723 of .015660 improvement (75%), the k
 Named delayed responder Brier improved from .121581 to .117348, almost entirely from the victim's teammates. The top 100 series calls still found only 22 of 115 qualifying trades, with 28 expected, 18 too early, four wrong responders and 56 without a trade. Median correct lead .820 s. Winner Brier moved from .191626 to .190998 with a delta interval spanning zero. No reliable round-win gain.
 
 See development/worldrevrole16_{scores,calls}.csv. Next compare updating a single potential trader chosen from pre-kill geometry against a random living teammate and the whole group. Separate shooters from those who have yet to fire. Offline spectator analysis only. Demo events do not establish perception. Validation and independent confirmation closed.
+
+## Which teammate to watch after a kill
+
+worldrevsingle16.py keeps both sides' state, shot and damage controls at +16 and always updates the killer's side. Vary only which victim-side survivors receive updated angles. Rank these survivors using poses 16 ticks before the kill, with the killer identified at the trigger. Of 1,700 development rounds, 1,681 had four candidates, 18 had three and one had two.
+
+Among 199 qualifying trades, the teammate nearest the killer in 3D made 142, versus 105 for the best aim with priority for clear sight and 49.75 expected under uniform selection. For the 115 trades leaving half a second of warning the counts were 79, 53 and 28.75 expected. These are conditional identity counts. They do not predict whether a trade happens.
+
+Updating the nearest player's aim recovered 84% of the series five-way event improvement (.397162 frozen, .386609 nearest, .384549 all). It beat the mean loss of four separately refitted random selections by .007279 (paired series 95% bootstrap interval .004009 to .010420), with similar map and team gains. The added benefit of all over nearest was uncertain on maps and teams. Named delayed responder Brier improved from .121619 to .118068 with nearest. Its top 100 series alerts got 23 right against 28 expected, with 18 early, three wrong players and 56 without a trade. Median correct lead .891 s. Winner gain .000203 remained uncertain.
+
+Only 323 of 6,780 candidate observations had recorded firearm shots during +1 through +16. Updating everyone without those shots scored .386006 versus .396336 for shooters only. Group sizes differ substantially. Only 13 of 115 delayed responders had fired during that window. The silent label refers solely to this gunfire test.
+
+See development/worldrevsingle16_{scores,calls}.csv. Next compare proximity to the victim versus killer and projected access to the firing lane, especially when selectors disagree. Offline spectator evidence only. No inference of actual perception or causality. Validation and independent confirmation closed.

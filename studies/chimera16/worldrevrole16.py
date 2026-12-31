@@ -25,7 +25,7 @@ def cues(d):
     return shots, damage
 
 
-def prepare(d, now, past, age, live, k, u, i, j, full, *, updated):
+def prepare(d, now, past, age, live, k, u, i, j, full, *, updated, selector=None):
     shots, damage = cues(d)
     wall, smoke = rays(d, updated, (age + 16) / 64)
     clear = wall & ~smoke & (updated[:, :, 14, None] < 0.1)
@@ -46,6 +46,8 @@ def prepare(d, now, past, age, live, k, u, i, j, full, *, updated):
     base = now[:, :, 3:5]
     angles = updated[:, :, 3:5]
     roles = np.where(np.arange(10) == k[:, None], 1, np.where(np.arange(10) // 5 == k[:, None] // 5, 2, 4))
+    if selector is not None:
+        return selector(d, past, age, live, k, roles, shots, base, angles, features, flags)
     opts = {"state": features(angles)}
     for mask in range(8):
         pose = np.where(((roles & mask) > 0)[:, :, None], angles, base)
