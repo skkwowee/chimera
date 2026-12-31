@@ -6,7 +6,7 @@ from gapfresh16 import rotate
 from worldreturnangle16 import OUT, degrees, joint, main, rays
 
 
-def study(d, u, i, k, now, own, other, peer, designs, y, delay, *, extension=None):
+def study(d, u, i, k, now, own, other, peer, designs, y, delay, *, extension=None, winner=None):
     n = len(y)
     row = np.arange(n)
     t = d.kill_tick.to_numpy()
@@ -72,6 +72,8 @@ def study(d, u, i, k, now, own, other, peer, designs, y, delay, *, extension=Non
     sample = np.random.default_rng(16).integers(len(mass), size=(3000, len(mass)))
     obs = y[u] == i
     assert obs.sum() == (y < 10).sum()
+    if winner is not None:
+        return winner(d, k, now, u, i, g, b, z, designs["paths"], y, second, ids, sample)
     rows = []
     for split, fold in [("series", ids % 5), ("maps", np.unique(d["map"], return_inverse=True)[1])]:
         first = joint(designs["paths"], u, i, y, series, fold)
