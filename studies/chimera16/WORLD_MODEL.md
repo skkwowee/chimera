@@ -3216,3 +3216,12 @@ worldfirstplantwin16.py selects the earliest eligible preplant gun kill per roun
 - At 50% threshold the 15-second plant forecast catches 77/209 and 74/209 with 39 and 41 false alarms. Median true lead is 8.91/8.88 seconds. Mean predictions 11.78/12.23% versus 11.75% observed. Only 7/33 and 6/33 plants before another death are caught. Spectator diagnostics only.
 
 Next keep the compact state baseline and test a separately regularized tactical correction with training-only penalty selection. Development only. Validation and independent confirmation closed.
+
+## Separate tactical penalties at the first eligible kill
+
+worldshrink16.py repeats the 1,779-round winner test with compact state held at the prior ridge penalty. Three inner series folds choose by mean Brier whether to omit each candidate block or apply 256×, 16× or 1× penalty by rescaling inputs. Each block is tested separately. The outer tests use five series folds, eight map folds excluding overlapping series, and 45 held matchups excluding both team names from training. Team identity comes from demo names and does not track roster transfers. Group-specific penalties draw on [van de Wiel et al.](https://doi.org/10.1002/sim.6732). See development/worldshrink16_scores.csv for fold counts and paired series bootstrap intervals.
+
+- In series/map/team order, full tactics with shared penalty yield .196157/.195908/.195333. Tuning improves this to .187973/.189517/.187905. Compact state alone scores .187849/.189501/.187834. Training dropped full tactics in 4/5, 7/8 and 33/45 folds and used the strongest remaining penalty everywhere else. No incremental winner gain.
+- Motivated by [post-shot exposure](https://refrag.gg/blog/cs2-awp-tips/), measure incoming and outgoing aim, aligned opponent count and unanswered aim at the shooter. Gate on estimated clear geometry, smoke, flash duration, ammo and reload. These proxies cannot measure weapon cooldown or actual perception. Replacing the shooter with a cyclic live ally where available changes the comparison. Real minus swap Brier is +.000202/−.000231/−.000248, all intervals span zero.
+
+Next test whether exposure predicts a return death within one second versus five, including the live ally control and attacker cover. Keep the state model for winner comparisons. Spectator development only, no causal claims. Validation and independent confirmation remain closed.
