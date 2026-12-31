@@ -1,0 +1,16 @@
+scope,mode,n,helper,ambiguous,unassigned,same,different,rotated,fast,already_aimed
+all,any,8693,177,0,164,8,5,5,5,1
+all,reload,364,40,0,39,0,1,1,0,0
+all,switch,1805,137,0,125,8,4,4,5,1
+multiple,any,7495,151,0,140,6,5,5,4,1
+multiple,reload,290,36,0,35,0,1,1,0,0
+multiple,switch,1514,115,0,105,6,4,4,4,1
+ray,any,727,11,0,0,6,5,5,4,1
+ray,reload,14,1,0,0,0,1,1,0,0
+ray,switch,71,10,0,0,6,4,4,4,1
+aim,any,580,9,0,0,5,4,4,3,1
+aim,reload,14,1,0,0,0,1,1,0,0
+aim,switch,60,8,0,0,5,3,3,3,1
+single,any,1198,26,0,24,2,0,0,1,0
+single,reload,74,4,0,4,0,0,0,0,0
+single,switch,291,22,0,20,2,0,0,1,0

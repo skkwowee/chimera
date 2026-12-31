@@ -6,7 +6,7 @@ from worldlinkitems16 import CLOCK, ITEMS
 from worldlinkorder16 import OUT, degrees, fit, rotate, run
 
 
-def labels(d, k, now, lag):
+def labels(d, k, now, lag, *, detail=False):
     n = len(d)
     item = np.empty((n, len(CLOCK)), dtype="U64")
     state = np.empty((n, len(CLOCK), 3))
@@ -43,6 +43,9 @@ def labels(d, k, now, lag):
         code[change] = decision[change]
         onset[change] = t
     helper = np.zeros(n, bool)
+    victim = np.full(n, -1)
+    hitter = np.full(n, -1)
+    delay = np.zeros(n, int)
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
     for q in np.flatnonzero(code < 2):
@@ -63,9 +66,15 @@ def labels(d, k, now, lag):
         if hit.any():
             first = hit & (dt == dt[hit].min())
             helper[q] = not np.any(a[first] == k[q])
+            if helper[q] and len(np.unique(b[first])) == 1 and len(np.unique(a[first])) == 1:
+                victim[q] = b[first][0]
+                hitter[q] = a[first][0]
+                delay[q] = dt[first][0] - onset[q]
     print(
         "codes, ties, helpers", np.bincount(code, minlength=6), ties, np.bincount(code[helper], minlength=2), flush=True
     )
+    if detail:
+        return code, helper, item[:, 0], victim, hitter, delay
     return code, helper, item[:, 0]
 
 

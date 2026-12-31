@@ -3466,3 +3466,14 @@ After 40 reloads and 137 switches a teammate dealt the first subsequent gun dama
 - Adding nested forecasts of reload, switch, death and teammate follow-up to the matched direct round-winner head changed Brier by +.000026/−.000006/+.000036. All intervals include zero. See development/worldlinkcover16_scores.csv.
 
 Next separate local follow-up from unrelated fights by requiring damage to a player who threatened the original killer at the kill tick. Compare against a rotated live opponent and separate the side of the first death. Offline spectator development only. The sequence cannot establish intentional cover or player awareness. Validation and independent confirmation closed.
+
+## Did a teammate engage the same threat?
+
+Freeze the highest positive opponent alignment to the killer at the kill tick, requiring a unique maximum, estimated clear line through smoke, low flash duration and a positive clip outside reload. This geometric proxy can include wide angles. Keep only the first team gun damage after the sampled transition when identifying the target. Never search forward for a better match.
+
+- Of 177 teammate follow-ups, 164 had no assigned threat, eight hit the selected opponent and five hit someone else. With multiple living opponents the overlap was six versus five after rotating the target. Requiring aim within 20 degrees left five versus four. These counts are too small to infer coordinated cover. See development/worldlinkthreat16_audit.csv.
+- Across 7,495 triggers with multiple opponents in 1,779 development rounds, separately predict the first death before a sampled transition, plant, end or one second. There were 589 killer, 283 other friendly and 616 opposing deaths with unique victims. Keep other observations as negatives. Adding teammate readiness, reach, aim and angular separation reduced opposing death Brier by .003500/.003319/.003182 and friendly teammate death Brier by .001973/.002059/.001773 for series/maps/teams. All six paired series intervals exclude zero. No clear gain for the original killer's death.
+- Focusing on the highest threat scored worse than rotating to another live opponent for opposing deaths on all splits. A follow-up pooling all alternative opponents failed to clearly beat general teammate features. The rotation result does not justify recommending a different target.
+- Adding nested forecasts for the three death roles to the direct winner model changed Brier by −.000167/−.000185/−.000049. Only the map interval excluded zero. The additional teammate follow-up forecast gave no consistent benefit. See development/worldlinkthreat16_scores.csv.
+
+Next test whether the teammate gains persist after controlling for all opponents' reciprocal aim, recent fire and proximity. Use a matched direct winner head. Offline spectator development only. Validation and independent confirmation closed.
