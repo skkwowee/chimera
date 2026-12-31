@@ -49,7 +49,7 @@ def fit(x, u, i, y, masks):
     return p
 
 
-def run(*, extension=None):
+def run(*, extension=None, include_state=False):
     d, old, now, k, age = cohort()
     n = len(k)
     r = np.arange(n)
@@ -140,7 +140,21 @@ def run(*, extension=None):
             assert not np.intersect1d(series[tr], series[te]).size
             masks.append((tr, te))
         if extension is not None:
-            extension(d, full, u, i, delay, actor, enemy, ids, sample, order, split, masks)
+            extension(
+                d,
+                full,
+                u,
+                i,
+                delay,
+                actor,
+                enemy,
+                ids,
+                sample,
+                order,
+                split,
+                masks,
+                **(dict(now=now, k=k, age=age) if include_state else {}),
+            )
             continue
         for sec in (1, 5):
             event = delay <= 64 * sec

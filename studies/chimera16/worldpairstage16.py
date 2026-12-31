@@ -60,7 +60,7 @@ def labels(d, actor, delay, enemy):
     return last, target, first(stamp), first(np.where(eligible, stamp, 999))
 
 
-def stages(x, u, i, y, first, available, masks, enemy):
+def stages(x, u, i, y, first, available, masks, enemy, *, forecast_only=False):
     # Every live opponent is a possible first participant. Only observed branches train the second stage.
     p = fit(x, u, i, first, masks)
     correct = first[u] == i
@@ -85,6 +85,19 @@ def stages(x, u, i, y, first, available, masks, enemy):
     swapped[:, 10] = p[:, 10]
     np.add.at(swapped, u, conditional * p[u, peer, None])
     np.testing.assert_allclose(swapped.sum(1), 1)
+    if forecast_only:
+
+        def transitions(a):
+            mass = p[u, a]
+            trade = np.bincount(u, weights=mass * (1 - conditional[:, 10]), minlength=len(p))
+            same_mass = np.bincount(u, weights=mass * conditional[np.arange(len(u)), i], minlength=len(p))
+            assert (same_mass <= trade + 1e-9).all() and (trade <= 1 - p[:, 10] + 1e-9).all()
+            return np.c_[1 - p[:, 10], trade, trade - same_mass]
+
+        actual, wrong = transitions(i), transitions(peer)
+        np.testing.assert_allclose(actual[:, 1], 1 - out[:, 10], atol=1e-9)
+        np.testing.assert_allclose(wrong[:, 1], 1 - swapped[:, 10], atol=1e-9)
+        return actual, wrong
     return out, p, conditional[np.flatnonzero(correct)], swapped
 
 
