@@ -6,12 +6,16 @@ from worldpreaim16 import OUT, degrees, development, rays
 from worldteamtrade16 import joint, rotate
 
 
-def main(*, extension=None):
+def main(*, extension=None, motion=False):
     with np.load(OUT / "refugegrid-local.npz") as f:
         r, t, a, b, start, left, plant = [f[k] for k in ("r", "tick", "i", "j", "start", "remaining", "plant")]
         ix = np.searchsorted(f["off"], [-1, 0])
         np.testing.assert_array_equal(f["off"][ix], [-1, 0])
-        x, now = f["x"][:, ix].transpose(1, 0, 2, 3)
+        data = f["x"]
+        x, now = data[:, ix].transpose(1, 0, 2, 3)
+        if motion:
+            past = data[:, np.flatnonzero(f["off"] == -16).item()].copy()
+        del data
     q = np.arange(len(r))
     slot = np.arange(10)
     allowed = (now[:, :, 5] > 0) & (slot // 5 == a[:, None] // 5) & (slot != a[:, None])
@@ -82,7 +86,8 @@ def main(*, extension=None):
         distance=base, line=np.c_[base, view(i)[:, 0]], aim=np.c_[base, view(i)], swap=np.c_[base, view(peer)]
     )
     if extension is not None:
-        return extension(d, u, i, allowed, designs, y, wait, recent[:, :, 0] > 0, discharge)
+        extra = (past[keep], now, b, t - start) if motion else ()
+        return extension(d, u, i, allowed, designs, y, wait, recent[:, :, 0] > 0, discharge, *extra)
     series = d.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
     count = np.bincount(ids)

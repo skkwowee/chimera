@@ -5,7 +5,7 @@ import pandas as pd
 from worldassistclock16 import OUT, joint, main
 
 
-def evaluate(d, u, i, allowed, designs, y, wait, prior, discharge):
+def evaluate(d, u, i, allowed, designs, y, wait, prior, discharge, *, variants=None, prefix="worldassistlate16"):
     n = len(d)
     row = np.arange(n)
     hit = y < 10
@@ -40,19 +40,24 @@ def evaluate(d, u, i, allowed, designs, y, wait, prior, discharge):
             np.testing.assert_allclose(p.sum(1), 1)
             return p
 
-        any_p = predict("aim", y)[:, :10]
+        if variants is None:
+            any_p = predict("aim", y)[:, :10]
         for lead in (16, 32):
             late = hit & (wait >= lead)
             truth = np.where(late, y, 10)
             earlylate = np.where(hit, y + 10 * late, 20)
             direct = predict("aim", truth)[:, :10]
-            models = dict(
-                anytime=any_p,
-                direct=direct,
-                joint=predict("aim", earlylate, competing=True)[:, 10:20],
-                swap=predict("swap", truth)[:, :10],
-                distance=predict("distance", truth)[:, :10],
-            )
+            if variants is not None:
+                models = dict(direct=direct)
+                models.update({key: predict(key, truth)[:, :10] for key in variants})
+            else:
+                models = dict(
+                    anytime=any_p,
+                    direct=direct,
+                    joint=predict("aim", earlylate, competing=True)[:, 10:20],
+                    swap=predict("swap", truth)[:, :10],
+                    distance=predict("distance", truth)[:, :10],
+                )
             refs = {}
             for name, p in models.items():
                 pick = p.argmax(1)
@@ -67,7 +72,7 @@ def evaluate(d, u, i, allowed, designs, y, wait, prior, discharge):
                     correct = pick[c] == y[c]
                     good = np.zeros(n, bool)
                     good[c] = correct & late[c]
-                    if name == "anytime":
+                    if name == next(iter(models)):
                         refs[volume] = good
                     sums = np.bincount(ids, weights=good.astype(int) - refs[volume])
                     lo, hi = np.quantile(sums[sample].sum(1) / count[sample].sum(1), [0.025, 0.975])
@@ -96,7 +101,7 @@ def evaluate(d, u, i, allowed, designs, y, wait, prior, discharge):
     df = pd.DataFrame(rows)
     print(df.query("volume==.1").to_string(index=False))
     for key, table in dict(scores=df, states=pd.DataFrame(states)).items():
-        table.to_csv(OUT / f"worldassistlate16_{key}.csv", index=False, float_format="%.10f")
+        table.to_csv(OUT / f"{prefix}_{key}.csv", index=False, float_format="%.10f")
 
 
 if __name__ == "__main__":

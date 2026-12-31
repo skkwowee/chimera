@@ -3059,3 +3059,13 @@ Compare the original ranking with a direct forecast of a late first helper hit, 
 At 1,057 calls, half-second successes rose from 74 to 81 on series and 78 to 79 on maps with joint timing. Both intervals include zero. Joint expected 88 and 87. Of its successes, 47 and 46 were previously quiet helpers whose first subsequent discharge was also at least half a second away, up from 26 and 29. Distance alone found 49 and 46, so this shift does not demonstrate learned reactions. At a quarter second the original ranking found 182 and 192 versus 147 and 144 for distance trained on late hits.
 
 Next test whether pre-impact movement toward an angle predicts delayed firing beyond proximity, with reversed motion and live teammate controls. Development spectator use only.
+
+## Projecting a helper's path at injury
+
+worldassistmove16.py projects horizontal displacement from −16 through impact, capped at 250 units per second. A blocked eye or chest path stops the projection. Check static head or torso lines to the stationary injured opponent after 16, 32 and 64 ticks. Seven of 32,128 candidate histories lacked a live prior pose and received zero velocity. Probes ignore future smoke, moving obstacles and legal movement constraints. No future pose enters the forecast.
+
+Speed adds impact geometry, smoke, history availability and scalar speed to the previous direct late-hit model. Corner adds left and right probes at 200 units per second. Motion, reverse and peer each add a path to corner, using actual, reversed or cyclically reassigned live helper velocity (singleton unchanged). An exploratory second run replaces sideways probes with mean access in eight fixed compass directions. Intervals compare each model to direct using paired series resampling.
+
+At 1,057 calls the half-second direct baseline reproduced 78 successes on both series and maps. Speed scored 83 and 82, corner 109 and 105, motion 113 and 107. Both motion intervals exclude zero against direct. But reverse scored 118 and 111 and peer 119 and 111. Eight fixed directions alone on top of speed reached 109 and 103. Adding motion to those gave 104 and 99. Nearby access appears useful, with no convincing evidence for the specific movement direction.
+
+Motion predicted 137 and 136 successes. It named the right helper too late 201 and 192 times, named another helper 72 and 66 times and had no unique follow-up 671 and 692 times. Only 63 and 61 successes also involved a previously quiet helper whose first recorded shot came at least half a second later. Next test helper versus target movement by probing both ends separately and jointly. Development spectator review only.
