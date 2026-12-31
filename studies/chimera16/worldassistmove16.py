@@ -8,7 +8,7 @@ from worldassistclock16 import main, rays, rotate
 from worldassistlate16 import evaluate
 
 
-def project(d, u, i, b, now, options):
+def project(d, u, i, b, now, options, *, target=None):
     eye = now[:, :, :3].copy()
     eye[:, :, 2] += 64 - 18 * now[:, :, 11]
     chest = now[:, :, :3].copy()
@@ -22,26 +22,31 @@ def project(d, u, i, b, now, options):
         r = u[sel]
         head = eye[r, i[sel]]
         body = chest[r, i[sel]]
-        for j in range(options.shape[1]):
-            stride = options[sel, j]
+
+        def trace(scene, top, torso, stride):
             moving = np.linalg.norm(stride, axis=1) > 0
-            shift = np.zeros_like(head)
+            shift = np.zeros_like(top)
             for step in range(1, 9):
-                for pos in (head, body):
+                for pos in (top, torso):
                     if moving.any():
                         start = (pos + shift)[moving]
                         moving[moving] = clear(scene, start, start + stride[moving])
                 shift[moving] += stride[moving]
                 if step in (2, 4, 8):
-                    src = head + shift
-                    out[sel, j, (2, 4, 8).index(step)] = clear(scene, src, eye[r, b[r]]) | clear(
-                        scene, src, chest[r, b[r]]
-                    )
+                    yield shift.copy()
+
+        for j in range(options.shape[1]):
+            src = trace(scene, head, body, options[sel, j])
+            top = eye[r, b[r]]
+            torso = chest[r, b[r]]
+            dst = trace(scene, top, torso, target[sel, j]) if target is not None else (0, 0, 0)
+            for k, (one, two) in enumerate(zip(src, dst, strict=True)):
+                out[sel, j, k] = clear(scene, head + one, top + two) | clear(scene, head + one, torso + two)
         del mesh, scene, tri
     return out
 
 
-def study(d, u, i, allowed, designs, y, wait, prior, discharge, past, now, b, age):
+def strides(u, i, allowed, past, now):
     peer = rotate(allowed)[u, i]
     assert allowed[u, peer].all()
     assert ((peer == i) == (allowed.sum(1)[u] == 1)).all()
@@ -53,6 +58,11 @@ def study(d, u, i, allowed, designs, y, wait, prior, discharge, past, now, b, ag
     own = step[u, i]
     yaw = np.deg2rad(now[u, i, 3])
     left = 25 * np.stack([-np.sin(yaw), np.cos(yaw), np.zeros_like(yaw)], 1)
+    return valid, step, own, left, peer
+
+
+def study(d, u, i, allowed, designs, y, wait, prior, discharge, past, now, b, age):
+    valid, step, own, left, peer = strides(u, i, allowed, past, now)
     options = np.stack([own, -own, step[u, peer], left, -left], 1)
     angles = np.arange(8) * np.pi / 4
     compass = 25 * np.stack([np.cos(angles), np.sin(angles), np.zeros(8)], 1).astype(own.dtype)
