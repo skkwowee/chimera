@@ -3710,3 +3710,13 @@ Evaluate both boundaries against inclusive casualties and trades. Series four-st
 Replace trade supervision with whether the round ends before plant within one second. Give that branch its own intercept and net casualty effect in the conditional logistic fit. Only predicted branch probabilities enter held-out winner scores. Series Brier .150756 vs matched direct logistic .151296 (gain .000540, interval .000020 to .001073), maps .154343 vs .155205 and teams .152269 vs .153024. Versus the inclusive trade hybrid the extra .000120 on series was uncertain. Exploratory development comparisons share data and do not adjust for model selection.
 
 See development/worldinjuryendvalue16_scores.csv. Next separate terminal wins and losses from continuing states and compare with a last-survivor-aware direct control. Offline spectator development only. No causal inference. Validation and independent confirmation closed.
+
+## Imminent outcome versus continuing play
+
+worldinjurybranch16.py separates terminal wins and losses from four continuing casualty states. An ending is round end within 64 ticks before plant. Earlier plants join continuation with participant deaths counted only before plant. Classify the injured side's result within endings and fit continuing value on training continuations only. At test sum predicted immediate win mass and four continuation probabilities times conditional values. The simple control pools continuation. The explicit control reproduces the previous learned terminal offsets. Solo adds last-survivor and duel flags plus HP interactions to both direct and transition models.
+
+On development series, solo improved one-second ending Brier .025913 to .022712 with similar improvements on map and team refits. At 80% the first solo forecast of both the ending and winning side caught 132 of 520 positive rounds with 25 false calls and 134.97 expected successes. Plain caught 110 with 25 false calls. Median solo lead was .203 s and 60 correct calls led by .25 s or more.
+
+Eventual winner improvements were smaller. Plain branch .150726 vs previous explicit .150756 was unresolved. Solo branch .150743 vs solo direct .151052 gave a paired series gain interval of −.000211 to .000837. Map and team gains were .000657 and .000594. Using solo only for terminal forecasts with plain continuation gave .150767. No clear evidence that better ending forecasts improve overall winner Brier over the earlier hybrid.
+
+See development/worldinjurybranch16_{scores,calls}.csv. Next test longer lead by moving the forecast back before the first injury, with a trigger defined without future damage. Offline spectator development only. No causal interpretation. Validation and independent confirmation closed.
