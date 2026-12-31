@@ -3530,3 +3530,15 @@ Apply fixed probability cutoffs from 2.5% through 20% to held-out development fo
 - At that cutoff no correct exact call on any split preceded first recorded damage on either link by half a second with no such prior damage. The clean warning measure requires an observed damage event by the opening death. A demo damage clock cannot establish when players perceived one another.
 
 Use for retrospective study only. Next distinguish anticipating a fight from predicting its resolution by scoring a new return forecast at the first observed damage tick. Include damage exchanges without a kill. No winner claim. Validation and independent confirmation closed.
+
+## Start at fresh nonlethal damage
+
+Use 10,981 preplant injury episodes in 1,784 development rounds with both participants alive at the damage tick. The victim has had no opposing firearm injury for 64 ticks. Multiple episodes can occur per round. Preserve 692 episodes with no live helper and 1,812 with no death through two seconds or round end.
+
+Forecast which living teammate kills the attacker as the first subsequent death (439 cases), or as the second immediately after that attacker kills the injured player (595). All other paths, including ambiguous death ticks, are residual outcomes. Fit competing player and path probabilities from the reported hit, updated health and current demo state.
+
+- Adding helper sight and aim in both directions to distance, readiness and fight context reduced joint Brier by .010126/.010420/.010179 on held series/maps/teams. All paired series intervals exclude zero. Recent helper fire, step emissions and damage added no clear gain. Emission does not establish audibility.
+- At the first 20% crossing in each round per task, held series intervention calls scored 108/348 with .250s median lead. Trade calls scored 85/361 (104 expected), covering 85 of 510 positive rounds. Of those 85 correct calls, 59 were half a second ahead of the return but only six ahead of the first death by that margin. Simultaneous crossings use the highest confidence.
+- Adding nested response probabilities to an injured-team winner model with pooled candidate features and team resources changed Brier by −.000010/+.000009/−.000008. All intervals include zero. See development/worldinjurylink16_{scores,calls}.csv.
+
+Next test the injured player's own counterfire and disengagement as competing alternatives to teammate intervention. Offline spectator development only. Validation and independent confirmation closed.
