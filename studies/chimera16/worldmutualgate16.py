@@ -8,7 +8,7 @@ from worldutilityid16 import fit as joint
 from worldutilityid16 import rotate
 
 
-def openings():
+def openings(*, extension=None):
     d, x, k, age, stop = load()
     end = np.zeros(len(k), int)
     for (s, demo), ix in d.groupby(["series", "demo"]).indices.items():
@@ -27,6 +27,8 @@ def openings():
         wall, fog = rays(d.iloc[ix].reset_index(drop=True), pose, (age[ix] + t) / 64)
         clear = wall & ~fog & (pose[:, :, 14, None] < 0.1)
         mutual = clear[:, :5, 5:] & clear[:, 5:, :5].transpose(0, 2, 1)
+        if not t:
+            initial = (wall, fog, mutual)
         if t:
             j, a, b = np.where(mutual & ~seen[ix])
             groups.append((ix[j], a, b + 5, np.full(len(j), h), clear[j]))
@@ -67,6 +69,8 @@ def openings():
                 wait[j] = at
     print("open prior same ties", n, early, same, ties, flush=True)
     ix, a, b, h, clear, label, wait, shots = [v[keep] for v in [ix, a, b, h, clear, label, wait, shots]]
+    if extension is not None:
+        return extension(d, x[:, :2], k, age, initial, ix, a, b, h, label, wait, log)
     frame = d.iloc[ix].reset_index(drop=True)
     frame["clock"] = frame.trigger_tick + 8 * h
     assert (
