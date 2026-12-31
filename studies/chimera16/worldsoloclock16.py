@@ -7,14 +7,14 @@ from worldutilityid16 import degrees, rotate
 from worldutilityid16 import fit as joint
 
 
-def main(*, extension=None):
+def main(*, extension=None, all_sizes=False):
     z = read()
     meta = grid()
     np.testing.assert_array_equal(z["row"], meta["r"])
     np.testing.assert_array_equal(z["remaining"], meta["remaining"])
     live = z["live"]
     counts = live.reshape(-1, 2, 5).sum(2)
-    keep = (counts.min(1) == 1) & ~z["damage"][:, 1].any((1, 2))
+    keep = ((counts.min(1) >= 1) if all_sizes else (counts.min(1) == 1)) & ~z["damage"][:, 1].any((1, 2))
     d = development()[0].iloc[z["row"][keep]].reset_index(drop=True)
     live = live[keep]
     tick = z["tick"][keep]
