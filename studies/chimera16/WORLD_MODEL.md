@@ -3690,3 +3690,13 @@ Series multiclass Brier including no unique hit fell from .095643 with state, ge
 **Terminal death audit.** The strict pre-end label had 249 helper deaths, zero in 557 last-player cases. Including the exact round-end tick while retaining the plant boundary raised this to 280 deaths, 29 among last players. The apparent advantage of swapped angles fell from .000452 to .000031 on series and became uncertain across all splits. Controlling for surviving teammate count and solo interactions also reduced the anomaly. No reliable survival benefit from adding helper aim. Treat pre-end labels as event-before-stop forecasts. Use the inclusive endpoint for elimination risk and recheck terminal damage next.
 
 See development/worldinjurytarget16_{scores,calls}.csv. Spectator development only. Estimated lines and shot events do not establish perception, intent or causality. Validation and independent confirmation closed.
+
+## Include terminal eliminations when scoring the teammate return
+
+worldinjuryterminal16.py freezes the same 4,263 shooter finishes and living helpers. Include the exact round-end tick through injury +64, still strictly before plant. Require a unique next death for a trade and unique first opposing gun damage source through that death for damage. Three next kills credited to the already dead victim remain outside living teammate trades. The strict reproduction matched previous trade actors and first alert aggregates.
+
+Unique return damage rose from 523 to 528 and immediate trades from 266 to 278. All additions occurred among 152 cases with the shooter alone on their side. Strict timing excluded all 12 trades in that subgroup. Earlier results retain their before-end meaning.
+
+Score every model against inclusive labels. Refitting with the final tick lowered series trade Brier from .045302 to .044986 (paired series bootstrap gain .000050 to .000565). Map and team gains were .000261 and .000254. Expected trade counts moved from 260.8 to 272.5 against 278 observed. At 60% series alerts caught 33 of 266 positive rounds with 13 false calls and 32 correct names. Median lead .266 s. None of those 33 were terminal trades. Adding shooter-side survivor count and solo interactions caught two terminal trades but overall gains were uncertain. Accounting for alternate opponents' alignment improved first damage from .065144 to .064506 with little trade change.
+
+See development/worldinjuryterminal16_{scores,calls}.csv. Next apply the inclusive endpoint to injury-time casualty forecasts and test winner integration, keeping phase stops explicit. Spectator development only. No inference of player perception or causal impact. Validation and independent confirmation closed.
