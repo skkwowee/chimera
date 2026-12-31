@@ -1,0 +1,142 @@
+"""Matched neural pair encoders for winner and next kill. Development only."""
+
+from functools import partial
+
+import numpy as np
+import torch
+from torch.nn import functional as F
+from worldrevaccess16 import build, main
+from worldrevenge16 import fit
+
+
+def prepare(d, now, past, age, live, k, u, i, j, full, *, updated):
+    same = live & (np.arange(10) // 5 == k[:, None] // 5)
+    res = updated[:, :, [5, 7]] / np.array([100, 5000])
+    total = np.column_stack([(res * s[:, :, None]).sum(1) for s in (same, live & ~same)])
+    return build(d, now, past, age, live, k, u, i, j, full, updated=updated, extension=partial(compare, total))
+
+
+def compare(total, z, split, masks, ids, full, u, slot, first, labels, truth, lag, y, design, p, report, calls):
+    x = design.copy()
+    x[:, [4, 5, 7, 8]] = total
+    n = len(y)
+    ix = np.arange(n)
+    late = (truth == 1) & (lag >= 32)
+    branch = np.where(late, 4, truth)
+    count = np.bincount(u)
+    width = count.max()
+    col = np.arange(len(u)) - (count.cumsum() - count)[u]
+    valid = np.zeros((n, 2 * width + 1), bool)
+    valid[u, col] = True
+    valid[u, width + col] = labels[u, slot] == 1
+    valid[:, -1] = True
+    role = np.zeros_like(valid, int)
+    role[u, col] = labels[u, slot]
+    role[u, width + col] = 4
+    target = np.full(n, 2 * width)
+    match = slot == first[u]
+    target[u[match]] = col[match] + width * late[u[match]]
+    assert valid[ix, target].all()
+    np.testing.assert_array_equal(role[ix, target], branch)
+
+    def gpu(v):
+        return torch.as_tensor(v, device="cuda")
+
+    data = np.zeros((n, width, z.shape[1]), np.float32)
+    data[u, col] = z
+    edges = gpu(data.reshape(n * width, -1))
+    state = gpu(x.astype("f"))
+    mark = gpu(valid)
+    roles = gpu(np.eye(5, dtype="f")[role])
+    win = gpu(y.astype("f"))
+    target_id = gpu(target)
+    truth_code = gpu(np.eye(5, dtype="f")[branch])
+    out = np.zeros((n, 3, 6))
+    hidden = 12
+    for start in range(0, len(masks), 4):
+        batch = masks[start : start + 4]
+        size = len(batch) * 3
+        train = gpu(np.stack([tr for tr, te in batch]).astype("f")).repeat_interleave(3, dim=0)
+        train = train / train.sum(1, keepdim=True)
+        mode = torch.arange(size, device="cuda") % 3
+        for seed in (16, 17, 18):
+            torch.manual_seed(seed)
+
+            def param(d, h, scale, size=size):
+                return torch.nn.Parameter((torch.randn(1, d, h, device="cuda") * scale).expand(size, -1, -1).clone())
+
+            a = param(z.shape[1], hidden, 0.15)
+            b = param(hidden, 2, 0.08)
+            offset = param(1, 2, 0)
+            offset.data.fill_(-4)
+            c = param(x.shape[1] + 2 * hidden, 1, 0.04)
+            effect = param(1, 5, 0)
+            opt = torch.optim.AdamW([a, b, c, offset, effect], lr=0.025, weight_decay=0.05)
+
+            def forward(a=a, b=b, c=c, offset=offset, effect=effect, size=size):
+                h = F.silu(edges @ a)
+                pairs = (h @ b + offset).reshape(size, n, width, 2)
+                logits = torch.cat([pairs[:, :, :, 0], pairs[:, :, :, 1], pairs.new_zeros(size, n, 1)], 2).masked_fill(
+                    ~mark, -1e6
+                )
+                h = h.reshape(size, n, width, hidden)
+                mask = mark[:, :width, None]
+                avg = (h * mask).sum(2) / mask.sum(1)
+                peak = h.masked_fill(~mask, -1e6).amax(2)
+                base = (torch.cat([state.expand(size, -1, -1), avg, peak], 2) @ c).squeeze(-1)
+                return base, logits.log_softmax(-1), effect * gpu(np.array([0, 1, 1, 1, 1], dtype="f"))
+
+            for _ in range(48):
+                base, logp, eff = forward()
+                realized = (truth_code * eff).sum(2)
+                cost = F.binary_cross_entropy_with_logits(
+                    base + (mode == 2)[:, None] * realized, win.expand_as(base), reduction="none"
+                )
+                loss = cost - 0.5 * (mode != 0)[:, None] * logp[:, ix, target_id]
+                opt.zero_grad()
+                (loss * train).sum().backward()
+                opt.step()
+            with torch.no_grad():
+                base, logp, eff = forward()
+                mass = (logp.exp().unsqueeze(-1) * roles).sum(2)
+                pred = (mass * (base[:, :, None] + eff).sigmoid()).sum(2)
+                torch.testing.assert_close(pred[mode != 2], base[mode != 2].sigmoid())
+                result = torch.cat([pred[:, :, None], mass], 2).reshape(len(batch), 3, n, 6).cpu().numpy()
+                for j, (_, te) in enumerate(batch):
+                    out[te] += result[j].transpose(1, 0, 2)[te] / 3
+        print(split, start, flush=True)
+    np.testing.assert_allclose(out[:, :, 1:].sum(2), 1, atol=1e-6)
+    result = dict(
+        direct=out[:, 0, 0], aux=out[:, 1, 0], integrated=out[:, 2, 0], ridge=fit(x, y, None, ids, masks=masks)
+    )
+    for a, b in [
+        ("integrated", "direct"),
+        ("integrated", "aux"),
+        ("aux", "direct"),
+        ("direct", "ridge"),
+        ("integrated", "ridge"),
+    ]:
+        report("winner", a, b, (result[a] - y) ** 2, (result[b] - y) ** 2)
+    loss = ((out[:, 1:, 1:] - np.eye(5)[branch, None]) ** 2).sum(2)
+    report("event", "integrated", "aux", loss[:, 1], loss[:, 0])
+    for name, prob in result.items():
+        confidence = np.maximum(prob, 1 - prob)
+        for cutoff in [0.5, 0.75]:
+            sel = confidence >= cutoff
+            correct = ((prob >= 0.5) == y) & sel
+            calls.append(
+                dict(
+                    split=split,
+                    model=name,
+                    cutoff=cutoff,
+                    n=sel.sum(),
+                    correct=correct.sum(),
+                    expected=confidence[sel].sum(),
+                    errors=sel.sum() - correct.sum(),
+                    brier=((prob[sel] - y[sel]) ** 2).mean(),
+                )
+            )
+
+
+if __name__ == "__main__":
+    main(prepare=prepare, quarter=True, prefix="worldrevmatched16")
