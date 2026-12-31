@@ -7,7 +7,30 @@ import pandas as pd
 from worldinjurylandmark16 import OUT, data, degrees, evaluate, joint, rays, run
 
 
-def study(d, z, ix, t, at, age, log, a, live, u, i, j, trade, actor, delay, initial, features, updated, aim, recent):
+def study(
+    d,
+    z,
+    ix,
+    t,
+    at,
+    age,
+    log,
+    a,
+    live,
+    u,
+    i,
+    j,
+    trade,
+    actor,
+    delay,
+    initial,
+    features,
+    updated,
+    aim,
+    recent,
+    *,
+    extension=None,
+):
     n = len(d)
     valid = (at + 8 < 64) & (at + 8 < z["remaining"][ix]) & (t + 8 < z["plant"][ix])
     cues = np.zeros_like(recent)
@@ -42,6 +65,8 @@ def study(d, z, ix, t, at, age, log, a, live, u, i, j, trade, actor, delay, init
         change=np.c_[full, was & now, was & ~now, ~was & now, aim[u, i, j] * was],
     )
     print("unresolved, trades, lost", len(e), trade[e].sum(), trade[~valid].sum())
+    if extension is not None:
+        return extension(d, t, u, i, actor, trade, delay, valid, initial, full)
     rounds = d.groupby(["series", "demo", "round"]).ngroup().to_numpy()
     wt = 1 / np.bincount(rounds)[rounds]
     ids = np.unique(d.series.to_numpy(), return_inverse=True)[1]
