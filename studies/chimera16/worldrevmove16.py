@@ -62,6 +62,7 @@ def study(
     *,
     comparisons=None,
     detail=False,
+    forecasts=None,
 ):
     rev = labels[u, slot] == 1
     late = (truth == 1) & (lag >= 32)
@@ -76,8 +77,11 @@ def study(
     value = expit((design * co[:, :w]).sum(1, keepdims=True) + co[:, w:] @ code.T)
     scores = {}
     for name, z in opts.items():
-        extended = np.vstack([np.c_[z, np.zeros_like(z)], np.c_[z[rev], z[rev]]])
-        timed = joint(extended, np.r_[u, u[rev]], np.r_[slot, slot[rev] + 100], target, masks, slots=200)
+        if forecasts is not None:
+            timed = forecasts[name]
+        else:
+            extended = np.vstack([np.c_[z, np.zeros_like(z)], np.c_[z[rev], z[rev]]])
+            timed = joint(extended, np.r_[u, u[rev]], np.r_[slot, slot[rev] + 100], target, masks, slots=200)
         prob = np.zeros((n, 10))
         prob[u[rev], slot[rev] // 10] = timed[u[rev], 100 + slot[rev]]
         mass = np.column_stack([(timed[:, :100] * (labels[:, :100] == c)).sum(1) for c in range(4)] + [prob.sum(1)])

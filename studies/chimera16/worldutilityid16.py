@@ -7,9 +7,16 @@ from worldfallback16 import OUT, cohort, degrees, events, rays, rotate
 from worldutilitytrade16 import actions
 
 
-def fit(x, u, i, y, masks, *, slots=10):
+def fit(x, u, i, y, masks, *, slots=10, conditional=False):
     # Conditional logit with a fixed zero logit for no trade, batched Newton refits.
     n = len(y)
+    if conditional:
+        assert (np.bincount(u, minlength=n) > 0).all()
+        np.testing.assert_array_equal(np.bincount(u[y[u] == i], minlength=n), y != slots)
+        masks = [(tr & (y != slots), te) for tr, te in masks]
+        assert all(tr.any() for tr, _ in masks)
+        assert (x[:, 0] == 1).all()
+        x = x[:, 1:]
     z = torch.as_tensor(x, dtype=torch.float64, device="cuda")
     v = torch.as_tensor((y[u] == i).astype(float), device="cuda")
     g = torch.as_tensor(u, device="cuda")
@@ -17,15 +24,19 @@ def fit(x, u, i, y, masks, *, slots=10):
     pad = torch.zeros((n, slots + 1), dtype=z.dtype, device=z.device)
     pad[:, slots] = 1
     penalty = torch.eye(z.shape[1], device=z.device, dtype=z.dtype) * 2
-    penalty[0, 0] = 0.01
+    if not conditional:
+        penalty[0, 0] = 0.01
     for start in range(0, len(masks), 6):
         batch = masks[start : start + 6]
         weight = torch.as_tensor(np.stack([tr for tr, _ in batch]), device=z.device, dtype=z.dtype)
         beta = torch.zeros((len(batch), z.shape[1]), device=z.device, dtype=z.dtype)
-        beta[:, 0] = -3
+        if not conditional:
+            beta[:, 0] = -3
         for _ in range(30):
             rates = (beta @ z.T).exp()
-            den = torch.ones((len(batch), n), device=z.device, dtype=z.dtype).index_add_(1, g, rates)
+            den = torch.full((len(batch), n), float(not conditional), device=z.device, dtype=z.dtype).index_add_(
+                1, g, rates
+            )
             pr = rates / den[:, g]
             grad = ((pr - v) * weight[:, g]) @ z + beta @ penalty
             features = pr[:, :, None] * z
@@ -43,7 +54,7 @@ def fit(x, u, i, y, masks, *, slots=10):
             raise RuntimeError("Newton did not converge")
         for j, (_, te) in enumerate(batch):
             pad[g, torch.as_tensor(i, device=z.device)] = pr[j]
-            pad[:, slots] = 1 / den[j]
+            pad[:, slots] = 0 if conditional else 1 / den[j]
             p[te] = pad.cpu().numpy()[te]
     np.testing.assert_allclose(p.sum(1), 1)
     return p

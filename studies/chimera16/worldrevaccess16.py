@@ -7,7 +7,7 @@ from gapcorner16 import paths
 from worldrevrole16 import main, prepare, study
 
 
-def build(d, now, past, age, live, k, u, i, j, full, *, updated):
+def build(d, now, past, age, live, k, u, i, j, full, *, updated, extension=None):
     def select(d, past, age, live, k, roles, shots, base, angles, features, flags):
         z = np.c_[features(angles), flags]
         e, a, b, data = paths(d, updated, now)
@@ -20,6 +20,8 @@ def build(d, now, past, age, live, k, u, i, j, full, *, updated):
         for h, name in enumerate(["shooter", "target"]):
             opts[name] = np.c_[corner, data[:, 0, :, h]]
         opts["joint"] = np.c_[corner, data[:, 0].reshape(len(u), -1)]
+        if extension is not None:
+            return partial(extension, opts["lane"])
         pairs = [
             ("corner", "base"),
             ("lane", "base"),
