@@ -7,7 +7,7 @@ import pandas as pd
 from worldreturncal16 import OUT, calibrate, joint, main, top
 
 
-def study(d, u, i, k, now, own, other, peer, designs, y, delay):
+def study(d, u, i, k, now, own, other, peer, designs, y, delay, *, extension=None):
     z = designs["paths"]
     series = d.series.to_numpy()
     ids = np.unique(series, return_inverse=True)[1]
@@ -38,6 +38,9 @@ def study(d, u, i, k, now, own, other, peer, designs, y, delay):
     print("returns and linked pairs", total, links, flush=True)
 
     def measure(idx, pre, merge):
+        return score_windows(make_windows(idx, pre, merge))
+
+    def make_windows(idx, pre, merge):
         windows = []
         for j in idx:
             r = rnd[j]
@@ -47,6 +50,9 @@ def study(d, u, i, k, now, own, other, peer, designs, y, delay):
                 windows[-1][2] = max(windows[-1][2], b)
             else:
                 windows.append([r, a, b])
+        return windows
+
+    def score_windows(windows):
         found = set()
         double = set()
         empty = 0
@@ -68,6 +74,8 @@ def study(d, u, i, k, now, own, other, peer, designs, y, delay):
             per_minute=60 * len(found) / seconds,
         )
 
+    if extension is not None:
+        return extension(d, u, i, z, y, delay, series, ids, rnd, t, start, end, order, score_windows, lookup)
     rows = []
     for split, fold in [("series", ids % 5), ("maps", np.unique(d["map"], return_inverse=True)[1])]:
         p = joint(z, u, i, y, series, fold)
