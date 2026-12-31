@@ -8,7 +8,25 @@ from worldrevenge16 import fit, joint
 
 
 def compare(
-    z, split, masks, ids, full, u, slot, first, labels, truth, lag, y, design, p, report, calls, *, experiment=None
+    z,
+    split,
+    masks,
+    ids,
+    full,
+    u,
+    slot,
+    first,
+    labels,
+    truth,
+    lag,
+    y,
+    design,
+    p,
+    report,
+    calls,
+    *,
+    experiment=None,
+    supervision=None,
 ):
     n = len(y)
     rev = labels[u, slot] == 1
@@ -47,6 +65,8 @@ def compare(
     pairs = [("gate", "direct"), ("choice", "direct"), ("both", "direct"), ("both", "gate"), ("both", "choice")]
     if experiment is not None:
         forecasts, pairs = experiment(z, u, active, masks, forecasts, normalized, combine)
+    if supervision is not None:
+        forecasts, pairs = supervision(expanded, rows, index, target, labels, masks, direct)
     study(
         dict.fromkeys(forecasts),
         split,
