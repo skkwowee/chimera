@@ -6,7 +6,7 @@ from gapcorner16 import paths
 from worldmutualgate16 import OUT, degrees, fit, joint, openings
 
 
-def study(d, x, k, age, initial, ix, src, dst, h, label, wait, log):
+def study(d, x, k, age, initial, ix, src, dst, h, label, wait, log, *, extension=None):
     past, now = x[:, 0], x[:, 1]
     wall, fog, mutual = initial
     live = now[:, :, 5] > 0
@@ -79,6 +79,8 @@ def study(d, x, k, age, initial, ix, src, dst, h, label, wait, log):
     # Symmetric pair model for direction given an opening. Only training positives enter the fit.
     pair = np.c_[np.ones(n), near, left, right]
     z = np.stack([pair, np.c_[np.ones(n), near, right, left]], axis=1).reshape(2 * n, -1)
+    if extension is not None:
+        return extension(d, now, k, age, r, a, b, bank, z, opened, y)
     series = d.series.to_numpy()[r]
     ids = np.unique(series, return_inverse=True)[1]
     sample = np.random.default_rng(16).integers(ids.max() + 1, size=(3000, ids.max() + 1))

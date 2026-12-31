@@ -10,14 +10,14 @@ from worldutilityid16 import OUT, degrees, rays, rotate, run
 from worldutilityid16 import fit as joint
 
 
-def design(d, now, k, age, live, enemy):
+def design(d, now, k, age, live, enemy, *, offset=32):
     n = len(d)
     end = np.zeros(n, int)
     for (s, demo), ix in d.groupby(["series", "demo"]).indices.items():
         with np.load(ROOT / f"{s}_{demo}.npz") as z:
             bounds = dict(zip(zip(z["r"], z["t"], z["p"], strict=True), z["remaining"], strict=True))
             end[ix] = [bounds[key] for key in zip(d.kill_row.iloc[ix], d.kill_tick.iloc[ix], k[ix], strict=True)]
-    assert (end > 32).all()
+    assert (end > offset).all()
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
     y = np.full(n, 10)
@@ -26,8 +26,8 @@ def design(d, now, k, age, live, enemy):
     for j, (key, t) in enumerate(zip(d.kill_row, d.kill_tick, strict=True)):
         lo, hi = np.searchsorted(log[:, 0], [key, key + 1])
         _, tick, s, v, gun, kind, hp = log[lo:hi].T
-        dt = tick - t - 32
-        death = (dt > 0) & (dt <= min(320, end[j] - 32)) & (kind == 1)
+        dt = tick - t - offset
+        death = (dt > 0) & (dt <= min(320, end[j] - offset)) & (kind == 1)
         if death.any():
             victims = np.unique(v[death & (dt == dt[death].min())])
             assert (victims >= 0).all() and (victims < 10).all() and live[j, victims].all()
@@ -39,7 +39,7 @@ def design(d, now, k, age, live, enemy):
         np.add.at(hurt[j], v[hit], hp[hit])
         np.add.at(dealt[j], s[hit], hp[hit])
     print("next deaths, ties", (y < 10).sum(), ties, flush=True)
-    wall, fog = rays(d, now, (age + 32) / 64)
+    wall, fog = rays(d, now, (age + offset) / 64)
     u, i = np.where(live)
     other = live[u] & (np.arange(10) // 5 != i[:, None] // 5)
     ready = (now[:, :, 8] > 0) & (now[:, :, 9] == 0)
@@ -52,7 +52,7 @@ def design(d, now, k, age, live, enemy):
         i >= 5,
         i == k[u],
         enemy[u, i],
-        (age[u] + 32) / 6400,
+        (age[u] + offset) / 6400,
         other.sum(1),
         live.sum(1)[u],
         now[u, i, 5:8] / [100, 100, 5000],

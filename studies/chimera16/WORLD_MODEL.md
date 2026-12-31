@@ -3373,3 +3373,14 @@ Project eye and torso trajectories against map geometry at 250 and 500 ms. Compa
 - First crossing at 20% per round, taking the most confident pair at simultaneous crossings, correctly identifies 302 openings in 720 series calls (337 expected). Median correct lead is .25s. The named direction forecast gets 122 of 426 right (146 expected), covering 122/537 positive rounds. Only 51 correct calls leave half a second before damage. The retrospective top 150 rounds give 55 correct directions, 27 at least half a second early. See development/worldearlygate16_scores.csv.
 
 The projected paths are geometric estimates and do not establish perception. Next test whether nested opening probabilities improve winner Brier over casualty risk, with reversed and teammate projections. Offline development only. Validation and independent confirmation closed.
+
+## Do projected openings improve winner forecasts at the kill tick?
+
+Across 8,693 preplant kills with surviving opponents in 1,779 development rounds, predict whether the team that lost the player wins. Weight each round equally. Nest three series folds inside each outer training set for next casualty within five seconds, fresh mutual ray within half a second, and first gun damage direction given that opening. Keep outer series disjoint, additionally excluding the held map or both teams for transfer tests. Earlier +32 casualty features are recomputed at tick zero. Seven next-death ties use the lowest victim slot.
+
+Add expected incoming first hits by side, their target HP weights, and incoming mass beyond the strongest predicted shooter per target to the casualty and resource baseline. That last statistic estimates overlapping threats without requiring independent shots. It does not establish coordinated play.
+
+- Series winner Brier moved from .130344 to .130270. The paired series bootstrap 95% interval for the change was [-.000158, +.000019]. Map and team changes were -.000049 and -.000009, also uncertain.
+- Reversing motion, rotating teammate motion and using only static corner probes all scored slightly better than real motion on all three winner tests. Every comparison interval included zero. No evidence here that the opening prediction gain carries into winner prediction. See development/worldearlywin16_scores.csv.
+
+Next retain player identity through the second event. Test whether the predicted first shooter gets traded by a different opponent versus an unopposed follow-up, with a matched direct winner model and a shuffled responder. Spectator development only. Validation and independent confirmation remain closed.
