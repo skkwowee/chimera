@@ -9,7 +9,7 @@ from worldrevaccess16 import build, main
 from worldrevenge16 import fit
 
 
-def prepare(d, now, past, age, live, k, u, i, j, full, *, updated, audit=None, side_test=False):
+def prepare(d, now, past, age, live, k, u, i, j, full, *, updated, audit=None, side_test=False, symmetry=None):
     same = live & (np.arange(10) // 5 == k[:, None] // 5)
     res = updated[:, :, [5, 7]] / np.array([100, 5000])
     total = np.column_stack([(res * s[:, :, None]).sum(1) for s in (same, live & ~same)])
@@ -25,7 +25,7 @@ def prepare(d, now, past, age, live, k, u, i, j, full, *, updated, audit=None, s
         j,
         full,
         updated=updated,
-        extension=partial(compare, total, audit=audit, side_test=side_test),
+        extension=partial(compare, total, audit=audit, side_test=side_test, symmetry=symmetry),
     )
 
 
@@ -50,6 +50,7 @@ def compare(
     *,
     audit=None,
     side_test=False,
+    symmetry=None,
 ):
     x = design.copy()
     x[:, [4, 5, 7, 8]] = total
@@ -89,6 +90,10 @@ def compare(
     if side_test:
         assert audit is None
         names += ["side_aux", "side_full", "pair_tied", "side_tied"]
+    if symmetry is not None:
+        assert not side_test and audit is None
+        names = names * 5
+        symmetry_error = np.zeros(3)
     m = len(names)
     side_map = np.array([0, 1, 1, 2, 1])
     side_mask = gpu((side_map[role] == side_map[branch, None]) & valid)
@@ -102,6 +107,10 @@ def compare(
         train = gpu(np.stack([tr for tr, te in batch]).astype("f")).repeat_interleave(m, dim=0)
         train = train / train.sum(1, keepdim=True)
         mode = torch.arange(size, device="cuda") % m
+        if symmetry is not None:
+            variant = mode // 3
+            mode = mode % 3
+            orientation = torch.where(variant == 3, -1.0, 1.0)[:, None]
         integrate = (mode == 2) | (mode >= 4)
         coarse = (mode == 3) | (mode == 4) | (mode == 6)
         tied = (mode >= 5)[:, None, None]
@@ -117,6 +126,15 @@ def compare(
             offset.data.fill_(-4)
             c = param(x.shape[1] + 2 * hidden, 1, 0.04)
             effect = param(1, 5, 0)
+            if symmetry is not None:
+                with torch.no_grad():
+                    c[(variant == 1) | (variant == 3)] *= -1
+                    c[variant == 2] = 0
+                    torch.manual_seed(seed + 3)
+                    for param0, scale in [(a, 0.15), (b, 0.08), (offset, 0), (c, 0.04)]:
+                        sample = torch.randn(1, *param0.shape[1:], device="cuda") * scale
+                        if scale:
+                            param0[variant == 4] = sample
             opt = torch.optim.AdamW([a, b, c, offset, effect], lr=0.025, weight_decay=0.05)
 
             def forward(a=a, b=b, c=c, offset=offset, effect=effect, size=size, tied=tied):
@@ -139,6 +157,8 @@ def compare(
                 cost = F.binary_cross_entropy_with_logits(
                     base + integrate[:, None] * realized, win.expand_as(base), reduction="none"
                 )
+                if symmetry is not None:
+                    cost = F.softplus((base + integrate[:, None] * realized) * orientation * (1 - 2 * win))
                 event = logp[:, ix, target_id]
                 if side_test:
                     grouped = logp.masked_fill(~side_mask, -1e6).logsumexp(-1)
@@ -158,9 +178,20 @@ def compare(
                         row = 3 * j + 2
                         buffer[seed - 16, te, 0] = mass[row, te].cpu().numpy()
                         buffer[seed - 16, te, 1] = (base[row, te, None] + eff[row]).sigmoid().cpu().numpy()
+                    if symmetry is not None:
+                        r = result[j].transpose(1, 0, 2)[te]
+                        left, right = r[:, :3], r[:, 9:12]
+                        err = [
+                            abs(left[:, :, 0] + right[:, :, 0] - 1).max(),
+                            abs(left[:, :, 1:] - right[:, :, 1:]).max(),
+                            abs((left[:, :, 0] - y[te, None]) ** 2 - (right[:, :, 0] - 1 + y[te, None]) ** 2).max(),
+                        ]
+                        symmetry_error = np.maximum(symmetry_error, err)
                     out[te] += result[j].transpose(1, 0, 2)[te] / 3
         print(split, start, flush=True)
     np.testing.assert_allclose(out[:, :, 1:].sum(2), 1, atol=1e-6)
+    if symmetry is not None:
+        return symmetry(out, symmetry_error, split, y, branch, report, calls)
     result = {name: out[:, i, 0] for i, name in enumerate(names)}
     result["ridge"] = fit(x, y, None, ids, masks=masks)
     if audit is not None:
