@@ -24,7 +24,7 @@ def possession(d, k, now):
     return c4
 
 
-def evaluate(d, x, event, win, series, ids, sample, w, *, now, k):
+def evaluate(d, x, event, win, series, ids, sample, w, *, now, k, extension=None):
     n = len(d)
     row = np.arange(n)
     c4 = possession(d, k, now)
@@ -75,6 +75,8 @@ def evaluate(d, x, event, win, series, ids, sample, w, *, now, k):
     )
     plant = ((d.plant_tick <= d.kill_tick + 960) & (d.plant_tick <= d.round_end)).to_numpy(copy=True)
     assert (d.plant_tick > d.kill_tick).all()
+    if extension is not None:
+        return extension(d, x, event, win, series, ids, sample, w, now, k, bank["carrier"], plant, c4, line, route)
     rows = []
     for split, fold in [("series", ids % 5), ("maps", np.unique(d["map"], return_inverse=True)[1])]:
         for task, target in [("winner", win), ("plant", plant)]:
