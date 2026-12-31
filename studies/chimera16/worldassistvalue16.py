@@ -9,7 +9,7 @@ from worldassistboth16 import main, study
 from worldassistclock16 import OUT, joint
 
 
-def train(x, p, win, event, tr, te):
+def train(x, p, win, event, tr, te, *, direct_seeds=False):
     # Matched input dimensions and initialization. Only stacked models see p.
     raw = np.c_[x, p]
     z = (raw - raw[tr].mean(0)) / raw[tr].std(0).clip(0.025)
@@ -20,6 +20,8 @@ def train(x, p, win, event, tr, te):
     for seed in (16, 17, 18):
         scores = []
         for stack, aux in ((False, False), (False, True), (True, False), (True, True)):
+            if direct_seeds and (stack or aux):
+                continue
             torch.manual_seed(seed)
             data = a.clone()
             if not stack:
@@ -40,6 +42,8 @@ def train(x, p, win, event, tr, te):
             with torch.no_grad():
                 scores.append(model(data[te])[:, 0].sigmoid().cpu().numpy())
         out.append(scores)
+    if direct_seeds:
+        return np.asarray(out)[:, 0].T
     return np.mean(out, axis=0).T
 
 

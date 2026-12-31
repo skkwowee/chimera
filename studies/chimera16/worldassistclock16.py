@@ -35,6 +35,7 @@ def main(*, extension=None, motion=False):
     discharge = np.full(n, 99)
     fatal = np.zeros(n, bool)
     other_death = np.zeros(n, bool)
+    trade_delay = np.full(n, 999)
     ties = 0
     recent = np.zeros((n, 10, 2))
     for h in row:
@@ -58,13 +59,26 @@ def main(*, extension=None, motion=False):
                 death = (kind == 1) & (v == b[h]) & (dt == first)
                 assert death.sum() <= 1
                 fatal[h] = (death & (s == actors[0]) & (gun == 1)).any()
+                if fatal[h]:
+                    reply = (
+                        (kind == 1)
+                        & (v == actors[0])
+                        & (s >= 0)
+                        & (s < 10)
+                        & (s // 5 == b[h] // 5)
+                        & (s != b[h])
+                        & (dt >= first)
+                        & (dt <= left[h])
+                    )
+                    if reply.any():
+                        trade_delay[h] = dt[reply].min() - first
                 other_death[h] = death.any() and not fatal[h]
                 shots = dt[valid & (kind == 2) & (s == actors[0]) & (dt > 0) & (dt <= first)]
                 if shots.size:
                     discharge[h] = shots.min()
             else:
                 ties += 1
-    d = d.assign(helper_fatal=fatal, other_death=other_death)
+    d = d.assign(trade_delay=trade_delay, helper_fatal=fatal, other_death=other_death)
     print("helper kills, other deaths", fatal.sum(), other_death.sum(), flush=True)
     print("injuries, unique, ties", n, (y < 10).sum(), ties, flush=True)
     u, i = np.where(allowed)
