@@ -4038,3 +4038,13 @@ Direct and auxiliary winner heads receive state and two copies of mean helper fe
 At the first 30% call per round the integrated head identified 199 shooters in 337 calls against 199.6 expected, with 138 errors and 426 positive rounds. Rotating probabilities among living helpers preserved total mass and gave 17 correct. Only 30 correct calls had at least 250 ms warning. Median correct lead was 94 ms. Map and team refits yielded 200 and 201 hits. Actor Brier sums squared errors over player slots only.
 
 Next separate ongoing bursts from newly firing teammates and compare against a last-shooter heuristic. Restrict target-specific claims to verified damage. Offline spectator development only. Validation and independent confirmation closed. See development/worldrelaygun16_{scores,calls}.csv.
+
+## How much first-shooter accuracy is repeat fire?
+
+worldrelayburst16.py replays all 2,827 directed observations, reproducing prior 30% alerts and winner scores. Of 337 first series calls, 258 had a unique most recent helper shooter during the preceding half second, 76 had no recent shooter and three had a tie. On exactly those 258 model-selected calls, repeating the last name got 157 right versus 166 for the model. The heuristic shares the model's timing and cannot initiate alerts on its own.
+
+Of the 199 correct calls, 162 named someone who had just fired. The interval from that player's previous shot to the predicted shot was at most eight ticks for 77 and at most 16 for 132. These are recurrence measures. Weapon cadence, burst boundaries and intended target remain unknown. Only 37 correct names had no discharge during the previous half second, and only 12 of those had 250 ms warning.
+
+Refit all heads for the first helper shooter being previously quiet. Keep ties separate, count a recent shooter firing first as a competing negative and never skip to a later quiet shooter. There were 405 unique quiet first shots across 280 rounds. At 30% the integrated series head got 33 of 61 calls right against 21.1 expected and two after rotating names. Only six correct calls had at least 250 ms warning. Median correct lead was 125 ms. Map and team refits caught 26 of 55 and 22 of 49. The last-name heuristic cannot succeed on this target by definition.
+
+Series winner Brier was .166018 direct, .167827 auxiliary and .167958 integrated. The integrated penalty versus direct persisted on held maps (+.004716) and teams (+.002652). Next replace generic discharge with a target-specific exchange outcome and test whether predicted damage balance adds to the direct head. Offline spectator development only. Validation and independent confirmation closed. See development/worldrelayburst16_{calls,scores}.csv.

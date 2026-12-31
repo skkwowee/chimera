@@ -106,7 +106,19 @@ def train(c, x, m, y, g, wt, masks, seed):
     return out
 
 
-def main():
+def predict(c, x, m, y, g, wt, masks):
+    pred = np.full((3, len(y), 13), np.nan)
+    for first in range(0, len(masks), 6):
+        sub = masks[first : first + 6]
+        out = np.mean([train(c, x, m, y, g, wt, sub, seed) for seed in (16, 17, 18)], axis=0)
+        for h, (_, te) in enumerate(sub):
+            pred[:, te] = out[:, h][:, te]
+    assert np.isfinite(pred).all()
+    np.testing.assert_allclose(pred[:, :, 1:].sum(2), 1, atol=1e-6)
+    return pred
+
+
+def main(evaluate=None):
     parts = [observations(race=True, reverse=v, project=inputs) for v in (False, True)]
     d = pd.concat([p[0] for p in parts], ignore_index=True)
     c, x, m, g, lead = [np.concatenate(a) for a in zip(*(p[1] for p in parts), strict=True)]
@@ -133,14 +145,10 @@ def main():
                 tr &= names.map(set(names[te].explode()).isdisjoint).to_numpy()
             assert tr.any() and not np.isin(series[te], series[tr]).any()
             masks.append((tr, te))
-        pred = np.full((3, len(y), 13), np.nan)
-        for first in range(0, len(masks), 6):
-            sub = masks[first : first + 6]
-            out = np.mean([train(c, x, m, y, g, wt, sub, seed) for seed in (16, 17, 18)], axis=0)
-            for h, (_, te) in enumerate(sub):
-                pred[:, te] = out[:, h][:, te]
-        assert np.isfinite(pred).all()
-        np.testing.assert_allclose(pred[:, :, 1:].sum(2), 1, atol=1e-6)
+        pred = predict(c, x, m, y, g, wt, masks)
+        if evaluate is not None:
+            evaluate(split, d, c, x, m, y, g, lead, wt, masks, pred, groups, series, sample, den)
+            continue
         loss = (pred[:, :, 0] - y) ** 2
         for k, name in enumerate(["direct", "aux", "integrated"]):
             diff = loss[2] - loss[k]
@@ -187,6 +195,8 @@ def main():
                     )
                 )
         print(split, scores[-1], flush=True)
+    if evaluate is not None:
+        return
     for k, rows in [("scores", scores), ("calls", calls)]:
         pd.DataFrame(rows).to_csv(OUT / f"worldrelaygun16_{k}.csv", index=False)
 
