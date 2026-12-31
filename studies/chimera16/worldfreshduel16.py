@@ -21,7 +21,20 @@ def prior_age(d, group, left, right):
 
 
 def score(
-    d, group, left, right, x, tick, unique, ids, count, sample, *, experiment=None, output="worldfreshduel16_scores.csv"
+    d,
+    group,
+    left,
+    right,
+    x,
+    tick,
+    unique,
+    ids,
+    count,
+    sample,
+    *,
+    experiment=None,
+    reference=None,
+    output="worldfreshduel16_scores.csv",
 ):
     n = len(d)
     age = prior_age(d, group, left, right)
@@ -53,7 +66,7 @@ def score(
                 for key, features in designs.items():
                     models[key] = fit(np.c_[x, features], late, rf[group], series)
             refs = {}
-            for name, p in models.items():
+            for name, p in sorted(models.items(), key=lambda item: reference is not None and item[0] != reference):
                 rank = p if name == "original" else np.where(fresh, p, -np.inf)
                 pick = rank.reshape(n, 20).argmax(1) + 20 * np.arange(n)
                 assert np.isfinite(rank[pick]).all()
@@ -65,7 +78,7 @@ def score(
                     c = np.asarray(calls)
                     good = np.zeros(n)
                     good[group[c]] = goal[c]
-                    if name == next(iter(models)):
+                    if name == (reference or next(iter(models))):
                         refs[volume] = good
                     sums = np.bincount(ids, weights=good - refs[volume])
                     lo, hi = np.quantile(sums[sample].sum(1) / count[sample].sum(1), [0.025, 0.975])

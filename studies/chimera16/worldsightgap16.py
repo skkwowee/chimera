@@ -8,7 +8,7 @@ from worldfreshduel16 import OUT, assess, compare, evaluate, main, score, test
 from worldpreaim16 import OFF, ROOT, degrees, rays
 
 
-def history(d, group, left, right, x, fresh, tick, *, now, age):
+def load_poses(d, now, age):
     poses = np.empty((len(d), 5, *now.shape[1:]), dtype=now.dtype)
     assert list(OFF[:5]) == [-32, -16, -8, -1, 0]
     for (series, demo), ix in d.groupby(["series", "demo"]).indices.items():
@@ -22,6 +22,11 @@ def history(d, group, left, right, x, fresh, tick, *, now, age):
             poses[ix] = z["x"][sel, :5]
     np.testing.assert_array_equal(poses[:, -1], now)
     assert (age >= 32).all()
+    return poses
+
+
+def history(d, group, left, right, x, fresh, tick, *, now, age):
+    poses = load_poses(d, now, age)
     frames = []
     complete = ((poses[group, :, left, 5] > 0) & (poses[group, :, right, 5] > 0)).all(1)
     print("missing pair histories", (~complete).sum())
