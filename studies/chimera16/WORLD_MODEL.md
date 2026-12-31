@@ -3498,3 +3498,13 @@ On the same 7,495 preplant triggers in 1,779 development rounds, follow the even
 - These are exploratory comparisons without correction for model selection. See development/worldlinkfixed16_scores.csv. No inference about decision quality.
 
 Next separate the order of opposing deaths from same-side cascades with a joint outcome head, checking whether role pooling gains survive a matched nonlinear direct control. Offline development only. Validation and independent confirmation closed.
+
+## Does the two-second model learn exchange order?
+
+Use the same 7,495 development triggers and current-state features. Label the first two deaths through +128 ticks or round end. Outcome codes 0–7 are none, friendly only, opposing only, FF, FO, OF, OO and tied victims. Friendly is relative to the trigger killer. Of 364 opposing-side sequences, only 227 had the first attacker killed by a teammate of the first victim. A side-only trade label would include 137 unmatched cases. See development/worldlinksequence16_counts.csv.
+
+- Nested eight-class softmax achieved series Brier .450806 versus .554249 for training frequencies. To isolate order, preserve total mixed-sequence probability and redistribute it according to the training split's weighted FO/OF proportions. This simpler control improved Brier by .000298/.000310/.000397 on series/maps/teams. All three paired series intervals exclude zero. The overall sequence score masks a failure to estimate order.
+- Compare matched 32-unit nonlinear winner heads over three initializations with direct inputs alone, auxiliary sequence supervision, predicted probabilities, or both. Ordered probabilities failed to beat splitting FO/OF mass equally. Combining predictions with auxiliary supervision scored worse than auxiliary supervision alone on all three splits, clearly so on maps. The direct logistic model beat the joint neural head by .001951/.002934/.002457. Adding sequence forecasts to that logistic model also failed to improve it.
+- Predictions entering winner training come from inner series folds. All heads use equal total weight per round. Sequence and winner Brier measure different outcomes. See development/worldlinksequence16_scores.csv.
+
+Next factor the exchange into a first victim and a conditional response. Test whether the identity of the potential returning player adds information beyond training order frequencies while retaining no-event cases. Offline spectator development only. Validation and independent confirmation closed.

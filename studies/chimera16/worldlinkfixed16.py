@@ -7,7 +7,7 @@ import pandas as pd
 from worldlinksync16 import ITEMS, OUT, evaluate, fit, run, study
 
 
-def outcomes(d, k, dead):
+def outcomes(d, k, dead, *, detail=False):
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
     end = np.zeros(len(d), int)
@@ -19,10 +19,12 @@ def outcomes(d, k, dead):
     first = np.full(len(k), 3)
     second = first.copy()
     lag = np.full(len(k), 999)
+    actors = np.full((len(d), 2), -1)
+    targets = actors.copy()
     ties = np.zeros((len(d), 2), bool)
     for q, (key, t) in enumerate(zip(d.trigger_row, d.trigger_tick, strict=True)):
         lo, hi = np.searchsorted(log[:, 0], [key, key + 1])
-        _, stamp, _, v, _, kind, _ = log[lo:hi].T
+        _, stamp, src, v, _, kind, _ = log[lo:hi].T
         hit = (stamp > t) & (stamp <= min(t + 128, end[q])) & (kind == 1)
         for j, time in enumerate(np.unique(stamp[hit])[:2]):
             victims = np.unique(v[hit & (stamp == time)])
@@ -32,6 +34,10 @@ def outcomes(d, k, dead):
                 ties[q, j] = True
                 break
             a = victims.item()
+            shooters = np.unique(src[hit & (stamp == time)])
+            if len(shooters) == 1:
+                actors[q, j] = shooters.item()
+            targets[q, j] = a
             assert 0 <= a < 10
             role = 0 if a == k[q] else (1 if a // 5 == k[q] // 5 else 2)
             if j == 0:
@@ -46,6 +52,8 @@ def outcomes(d, k, dead):
         ties.sum(0),
         flush=True,
     )
+    if detail:
+        return first, second, ties, actors, targets
     return dict(stopped=dead, one=early, two=first, second=second)
 
 
