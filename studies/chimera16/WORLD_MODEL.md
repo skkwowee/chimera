@@ -3441,3 +3441,14 @@ Fit the competing two-second named event model with current aim, estimated smoke
 - Add nested predicted trade, repeat and other death probabilities to a direct winner head with identical max-pooled inputs. Series Brier moved from .132872 to .132800, with a change interval [−.000313, +.000187]. Map and team changes of −.000131 and −.000069 also remain uncertain. See development/worldlinkgear16_scores.csv.
 
 Next compare clip within exact weapon and recent firing strata, separating rapid repeat kills from delayed contacts. Offline spectator development only. Validation and independent confirmation closed.
+
+## Does clip count carry information within the same gun and firing pattern?
+
+Fit separate round-weighted binary forecasts over 8,693 development kills using pooled pair features, exact recorded killer weapon, a stability flag and an empty-clip indicator. Compare adding positive clip amount capped at 30 and a one-to-five flag. The 49 empty observations stay fixed. Fire and opposing damage labels cover ticks 1–32. A repeat requires the killer to score the first subsequent death by tick 128, with 106 fast cases through tick 32 and 543 later cases.
+
+Following [conditional permutation importance](https://pmc.ncbi.nlm.nih.gov/articles/PMC2491635/), perturb qualifying positive counts within demo and weapon, matching discharge counts at the kill tick, 1–8 and 9–31 ticks earlier. Average held-out losses over 64 shuffles of the fitted ammo model. Among 8,640 eligible observations, 6,817 changed at least once and 4,318 changed on average. Donors never cross split boundaries but may be from later rounds. This is a retrospective sensitivity check.
+
+- Against shuffled clips, real clips reduced later repeat Brier by .000161/.000187/.000174 on series/maps/teams. All paired series bootstrap 95% intervals exclude zero. No clear fast-repeat benefit. The perturbation can break correlations with earlier fighting.
+- Refit with earlier gunfire, opposing damage and prior kills. Adding ammo to this history model improved overall repeat Brier by .000106/.000103/.000087, with all intervals spanning zero. Trade Brier worsened on held maps and teams. Series winner change was −.000004 [−.000158, +.000140]. See development/worldlinkclip16_scores.csv.
+
+Clip sensitivity does not establish incremental value for winning. Next test whether a reload or weapon switch precedes a teammate taking over the fight. Forecast from the kill tick and keep deaths before a switch as competing outcomes. Offline spectator development only. Validation and independent confirmation closed.

@@ -32,7 +32,7 @@ def cache(d, k, now):
     return weapon[unique][take], old, prev
 
 
-def study(d, k, past, now, enemy, r, s, z, y, lag, clear):
+def study(d, k, past, now, enemy, r, s, z, y, lag, clear, *, extension=None):
     n = len(k)
     idx = np.arange(n)
     weapon, old, prev = cache(d, k, now)
@@ -94,6 +94,8 @@ def study(d, k, past, now, enemy, r, s, z, y, lag, clear):
 
     fire = design(np.c_[weapon_state(i), weapon_state(j)])
     base = np.c_[z, fire]
+    if extension is not None:
+        return extension(d, k, now, r, s, base, y, lag, gun, count, check)
     gear = np.c_[base, design(ammo(j))]
     both = np.c_[gear, design(ammo(i))]
     peer = rotate(enemy)[u, i]
