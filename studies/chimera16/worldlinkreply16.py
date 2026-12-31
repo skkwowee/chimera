@@ -6,7 +6,7 @@ from worldlinkfixed16 import OUT, outcomes, run
 from worldlinkorder16 import degrees, joint
 
 
-def study(d, k, past, now, enemy, r, s, z, y, lag, clear):
+def study(d, k, past, now, enemy, r, s, z, y, lag, clear, *, extension=None):
     use = enemy.sum(1) >= 2
     d = d.loc[use].reset_index(drop=True)
     k, now, clear, lag = (v[use] for v in (k, now, clear, lag))
@@ -127,6 +127,9 @@ def study(d, k, past, now, enemy, r, s, z, y, lag, clear):
             rotated=h[perm],
             uniform=np.bincount(edge, weights=h, minlength=len(u))[edge] / count[edge],
         )
+        if extension is not None:
+            extension(split, d, ids, rounds, log, q, c, aa, bb, good, linked, src, v, p[edge], bank)
+            continue
         losses = {}
         for name, prob in bank.items():
             mass = p[edge] * prob

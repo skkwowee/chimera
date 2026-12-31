@@ -3520,3 +3520,13 @@ Train the conditional response model on observed first pairs in training series 
 - As a conditional diagnostic only, given the actual A→B and a known return with multiple candidates, the right responder scored highest 161/208 times on series and 158/208 for the distance model. These counts cannot measure prospective call precision. See development/worldlinkreply16_scores.csv.
 
 Next test first-call calibration and warning time across all rounds before using this for offline commentary. No round-winner or causal claim. Validation and independent confirmation closed.
+
+## How early can a spectator call a linked exchange?
+
+Apply fixed probability cutoffs from 2.5% through 20% to held-out development forecasts at 7,495 triggers in 1,779 rounds. Keep the earliest qualifying call per round, including misses. The 224 qualifying returns occupy 194 rounds. Test any linked return, the named responder and the exact attacker, victim and responder. See development/worldlinkpreview16_scores.csv.
+
+- At 10% on held series, any return got 60/396 right, naming the responder got 16/106 and the exact sequence got 13/93. The latter had 80 false calls, 14.9 expected successes and 14.0% precision (series bootstrap interval 7.4–21.1%). Exact calls got 14/87 on maps and 14/94 on teams.
+- Median correct series lead was 1.0 second to the return but only .188 seconds to the opening death. Twelve exact calls gave half a second before the return, two before the opening death. Seven had prior damage involving the attacker and either other participant in the preceding second.
+- At that cutoff no correct exact call on any split preceded first recorded damage on either link by half a second with no such prior damage. The clean warning measure requires an observed damage event by the opening death. A demo damage clock cannot establish when players perceived one another.
+
+Use for retrospective study only. Next distinguish anticipating a fight from predicting its resolution by scoring a new return forecast at the first observed damage tick. Include damage exchanges without a kill. No winner claim. Validation and independent confirmation closed.
