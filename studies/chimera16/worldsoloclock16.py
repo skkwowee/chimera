@@ -7,7 +7,7 @@ from worldutilityid16 import degrees, rotate
 from worldutilityid16 import fit as joint
 
 
-def main():
+def main(*, extension=None):
     z = read()
     meta = grid()
     np.testing.assert_array_equal(z["row"], meta["r"])
@@ -93,6 +93,8 @@ def main():
         hurt = (kind == 0) & (gun == 1) & (hp > 0) & (s >= 0) & (v >= 0) & (s // 5 != v // 5)
         assert not (hurt & (dt > -32) & (dt <= 0)).any()
         first[q] = dt[hurt & (dt > 0) & (dt <= remaining[q])].min(initial=999)
+    if extension is not None:
+        return extension(z, meta, keep, d, design, live, rounds, first, log, sight, f, projected)
     wt = 1 / np.bincount(rounds)[rounds]
     ids = np.unique(d.series.to_numpy(), return_inverse=True)[1]
     sample = np.random.default_rng(16).integers(ids.max() + 1, size=(3000, ids.max() + 1))
