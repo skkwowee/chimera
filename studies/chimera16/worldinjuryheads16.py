@@ -7,7 +7,7 @@ from scipy.special import expit
 from worldinjuryorder16 import OUT, compare, fit, folds, injury_data, load_forecasts
 
 
-def predict(x, y, state, side, weights, test, *, details=False):
+def predict(x, y, state, side, weights, test, *, details=False, coarse=False):
     def gpu(a):
         return torch.as_tensor(a, dtype=torch.float32, device="cuda")
 
@@ -54,7 +54,12 @@ def predict(x, y, state, side, weights, test, *, details=False):
                 loss = torch.nn.functional.binary_cross_entropy_with_logits(
                     logit, gpu(y).expand_as(logit), reduction="none"
                 )
-                aux = -(out[:, :, 1:].log_softmax(-1) * labels).sum(-1)
+                logp = out[:, :, 1:].log_softmax(-1)
+                if coarse:
+                    grouped = logp.reshape(*logp.shape[:-1], 2, 4).logsumexp(-2)
+                    aux = -(grouped * labels.reshape(n, 2, 4).sum(1)).sum(-1)
+                else:
+                    aux = -(logp * labels).sum(-1)
                 objective = ((loss + 0.5 * (mode != 0) * aux) * weight).sum()
                 opt.zero_grad(set_to_none=True)
                 objective.backward()

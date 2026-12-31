@@ -4,7 +4,7 @@ import numpy as np
 from worldinjuryrisk16 import data, degrees, outcomes, rotate, score_models
 
 
-def evaluate(d, z, use, x, a, b, clear, helper, direct, win, cues, log, *, extension=None):
+def evaluate(d, z, use, x, a, b, clear, helper, direct, win, cues, log, *, extension=None, with_log=False):
     ix = np.flatnonzero(use)
     t = z["tick"][ix]
     n = len(d)
@@ -54,6 +54,8 @@ def evaluate(d, z, use, x, a, b, clear, helper, direct, win, cues, log, *, exten
     print("counts", n, line.any(1).sum(), (other.sum(1) > 1).sum(), {k: int(v.sum()) for k, v in tasks.items()})
     assert all(np.isfinite(v).all() for v in bank.values())
     if extension is not None:
+        if with_log:
+            return extension(d, bank, win, hits, z, ix, a, b, t, log)
         return extension(d, bank, win, hits)
     pairs = (
         [(k, "rate") for k in bank]
