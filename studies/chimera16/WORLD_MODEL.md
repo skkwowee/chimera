@@ -3247,3 +3247,14 @@ Following [landmark prediction](https://doi.org/10.1111/j.1467-9469.2006.00529.x
 - Series refreshed model at 50%, first call per round, gets 143/243 next-second calls right (158 expected). Only 38 hits leave half a second. The 0.5–5 second forecast gets 111/237 right (139 expected) at 1.66s median correct lead. Too many false calls for advice.
 
 Development spectator diagnostics only. See development/worldfallback16_scores.csv. Next separate total geometric access and screened sight at each snapshot from identity continuity, with count-preserving controls. Validation and independent confirmation closed.
+
+## Sightline counts, identity overlap and aim under utility
+
+worldlineoverlap16.py uses the same 7,797 half-second survivor landmarks. The shared snapshot change reproduces worldfallback16 scores byte for byte. All development comparisons retain resources, recent shots and screened aim. The blind baseline omits explicit line counts only. Compare geometric lines, then lines remaining after estimated smoke and flash screening. Series/map/team order below, paired series intervals in development/worldlineoverlap16_scores.csv.
+
+- Adding raw geometric counts to screened counts reduces next-second trade Brier by .001065/.000986/.001114. Adding separate smoke and flash counts on top shows no clear gain. At one or both snapshots 557 triggers have a geometric line flagged for smoke and 329 for flash, potentially overlapping.
+- Following [constrained temporal randomization](https://arxiv.org/abs/1806.04032), control for the expected shared count under uniform reassignment (product of endpoint counts divided by living opponents). Only 618 triggers permit different overlaps given those counts. Rotating earlier lines across opponents changes 574. Real overlap fails to beat rotation reliably even on the 618. Only 36 triggers allow an initial aim swap among multiple ready screened-in opponents, changing the persistence feature on 24.
+- Additional exploratory test uses strongest ammo-ready alignment toward the shooter on geometric lines excluded by smoke or flash at each snapshot. Against separate utility counts, next-second Brier changes by −.000787/−.000662/−.000753. Against rotating alignment across living opponents the changes are −.000819/−.000878/−.000746. All six intervals exclude zero. The latter control also moves aim between different visibility states. No reliable benefit for returns 0.5–5 seconds away.
+- At 50% first call per round the series fit hits 162/261, with 99 false calls and only 42 correct calls at least half a second early. Replay use only. Estimated occlusion can be wrong. These associations establish neither awareness nor deliberate fire through smoke.
+
+Next split smoke and flash alignment, control for recent firing and damage to the shooter, and test continuity from before the utility flag. Development only. Validation and independent confirmation closed.

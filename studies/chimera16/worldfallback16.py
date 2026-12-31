@@ -48,7 +48,7 @@ def events(d, k, enemy):
     return delay, fire
 
 
-def run():
+def run(*, extension=None):
     d, old, now, k, age = cohort()
     n = len(k)
     r = np.arange(n)
@@ -87,11 +87,17 @@ def run():
                 (inc * shots).max(1),
             ],
             wall[r, :, k] & enemy,
+            clear[r, :, k] & enemy,
             inc,
+            (fog[r, :, k], x[:, :, 14] >= 0.1, np.exp(-degrees(x)[r, :, k] / 16) * ready * enemy),
         )
 
-    start, prev, prior = snapshot(old, 0, fire[0])
-    current, seen, threat = snapshot(now, 32, fire[1])
+    start, prev, initial_clear, prior, early = snapshot(old, 0, fire[0])
+    current, seen, final_clear, threat, late = snapshot(now, 32, fire[1])
+    if extension is not None:
+        return extension(
+            d, delay, enemy, start, current, prev, seen, initial_clear, final_clear, prior, threat, early, late
+        )
     held = now.copy()
     held[r, k, :3] = old[r, k, :3]
     frozen = rays(d, held, (age + 32) / 64)[0][r, :, k] & enemy
