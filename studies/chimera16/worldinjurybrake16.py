@@ -144,7 +144,8 @@ def score_models(d, t, cover, event, bank, tasks, pairs, prefix):
                     order = ix0[np.lexsort((-score[ix0], t[ix0], rounds[ix0]))]
                     take = order[np.unique(rounds[order], return_index=True)[1]]
                     good = take[label[take]]
-                    entry = event[good] - cover[good]
+                    stamp = event[task] if isinstance(event, dict) else event
+                    entry = stamp[good] - cover[good]
                     calls.append(
                         dict(
                             split=split,

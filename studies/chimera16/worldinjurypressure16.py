@@ -7,7 +7,7 @@ from worldinjurybrake16 import data, evaluate, score_models, test
 from worldlinkorder16 import degrees, rays, rotate
 
 
-def pressure(d, z, ix, t, cover, event, a, b, x, now, prev, log, quiet, bank, tasks):
+def pressure(d, z, ix, t, cover, event, a, b, x, now, prev, log, quiet, bank, tasks, *, extension=None):
     n = len(d)
     r = np.arange(n)
     shots = np.zeros((n, 10), bool)
@@ -55,6 +55,8 @@ def pressure(d, z, ix, t, cover, event, a, b, x, now, prev, log, quiet, bank, ta
         peer=np.c_[support, wrong],
     )
     assert all(np.isfinite(m).all() for m in models.values())
+    if extension is not None:
+        return extension(d, z, ix, t, cover, a, b, x, now, prev, log, quiet, models, clear, shots)
     pairs = (
         [(k, "rate") for k in models]
         + [(k, "base") for k in models if k != "base"]
