@@ -7,7 +7,7 @@ from refugegrid16 import OUT, development, read
 from worldpreaim16 import degrees, fit, rays
 
 
-def observations(*, race=False, reverse=False):
+def observations(*, race=False, reverse=False, project=None):
     z = read()
     ct = np.maximum(z["i"], z["j"])
     t = np.minimum(z["i"], z["j"])
@@ -148,7 +148,11 @@ def observations(*, race=False, reverse=False):
         sub["help_tick"] = lead[mask]
         sub["counter_tick"] = counter[mask]
         sub["exit_tick"] = exit_tick[mask]
-        return sub, {k: np.c_[x[mask], broken[mask], np.full(mask.sum(), reverse)] for k, x in opts.items()}
+        designs = {k: np.c_[x[mask], broken[mask], np.full(mask.sum(), reverse)] for k, x in opts.items()}
+        if project is not None:
+            past = z["x"][:, z["off"] == 16][:, 0][keep][mask]
+            designs = project(sub, now[mask], past, helpers[mask], t[mask], line[mask], designs["cover"])
+        return sub, designs
     return d, keys, stamp, broken, open_now, lead, lost, quiet, opts
 
 

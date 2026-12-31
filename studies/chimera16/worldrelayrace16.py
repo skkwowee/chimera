@@ -5,8 +5,8 @@ import pandas as pd
 from worldrelayhit16 import OUT, fit, observations
 
 
-def main():
-    sides = [observations(race=True, reverse=b) for b in (False, True)]
+def main(project=None, prefix="worldrelayrace16", reference="cover"):
+    sides = [observations(race=True, reverse=b, project=project) for b in (False, True)]
     d = pd.concat([s for s, _ in sides], ignore_index=True)
     opts = {k: np.vstack([x[k] for _, x in sides]) for k in sides[0][1]}
     a, b, stop = d[["help_tick", "counter_tick", "exit_tick"]].to_numpy().T
@@ -53,7 +53,7 @@ def main():
                     x, y.astype(float), None, series, masks=[(tr & ~early, te) for tr, te in masks], sample_weight=wt
                 )
                 pred["staged"] = (1 - p) * q
-            loss = (pred["cover"] - y) ** 2
+            loss = (pred[reference] - y) ** 2
             for name, prob in pred.items():
                 assert np.isfinite(prob).all()
                 ref = (prob - y) ** 2
@@ -64,7 +64,7 @@ def main():
                     dict(
                         **meta,
                         brier=np.average(ref, weights=wt),
-                        cover_minus_model=np.average(loss - ref, weights=wt),
+                        **{f"{reference}_minus_model": np.average(loss - ref, weights=wt)},
                         low=low,
                         high=high,
                     )
@@ -88,7 +88,7 @@ def main():
                         )
                     )
     for k, rows in [("scores", scores), ("calls", calls)]:
-        pd.DataFrame(rows).to_csv(OUT / f"worldrelayrace16_{k}.csv", index=False)
+        pd.DataFrame(rows).to_csv(OUT / f"{prefix}_{k}.csv", index=False)
 
 
 if __name__ == "__main__":
