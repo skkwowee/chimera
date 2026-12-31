@@ -3429,3 +3429,15 @@ Use the same 2 percentage point grid through 80% plus abstention for both polici
 - With shared thresholds, series trade-versus-repeat calls got 46/128 right and side-only calls got 53/119 right. The latter covers 53 of 1,272 positive rounds with .844 seconds median correct lead. Separate side thresholds exceeded the five-miss target on all splits. Even the broader predictions missed more often than they hit. See development/worldlinkpolicy16_scores.csv.
 
 Next test whether the killer's remaining ammunition and aim recovery distinguish repeat kills from trades after matching recent gunfire and geometry. Offline spectator development only. No player intent or winner claim. Validation and independent confirmation closed.
+
+## Weapon state and aim history at the kill tick
+
+Across 8,693 development kills, verify health and ammo against a second cache from the same parser. For 8,689 killer observations with a recognized weapon matching the −16 tick snapshot, positive previous clip, no reload at −1 or zero and one gun discharge at zero, the clip fell by exactly one from −1 to zero in every case. This supports using the kill-tick count as a post-shot proxy. There were 1,474 observations with one to five rounds remaining.
+
+Fit the competing two-second named event model with current aim, estimated smoke and flash screened geometry, damage history, weapon groups, scope, reload and gunfire counts at zero, 1–8 and 9–31 ticks back. Add killer clip, then candidate clip, then alignment of earlier views at −16, −8 and −1 to positions frozen at zero. Substitute current poses for 22 missing live player snapshots at −8. Rotate both directions of historical alignment to a living teammate of the candidate as a control. Earlier view angles measure neither recoil recovery nor actual sight.
+
+- Killer clip reduced repeat-kill Brier from .058255 to .058087 on series and .058358 to .058186 on maps. Paired series bootstrap intervals for changes were [−.000315, −.000024] and [−.000331, −.000012]. On held teams the change was −.000113 [−.000253, +.000026]. Weapon groups leave possible firearm-specific confounding.
+- Aim history had no clear incremental benefit over clip counts or teammate rotation on any split. Named event Brier including both clips and history was .443464 on series.
+- Add nested predicted trade, repeat and other death probabilities to a direct winner head with identical max-pooled inputs. Series Brier moved from .132872 to .132800, with a change interval [−.000313, +.000187]. Map and team changes of −.000131 and −.000069 also remain uncertain. See development/worldlinkgear16_scores.csv.
+
+Next compare clip within exact weapon and recent firing strata, separating rapid repeat kills from delayed contacts. Offline spectator development only. Validation and independent confirmation closed.
