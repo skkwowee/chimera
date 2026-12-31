@@ -6,7 +6,7 @@ from gapfresh16 import rotate
 from worldreturnangle16 import OUT, degrees, joint, main, rays
 
 
-def study(d, u, i, k, now, own, other, peer, designs, y, delay):
+def study(d, u, i, k, now, own, other, peer, designs, y, delay, *, extension=None):
     n = len(y)
     row = np.arange(n)
     t = d.kill_tick.to_numpy()
@@ -85,6 +85,9 @@ def study(d, u, i, k, now, own, other, peer, designs, y, delay):
 
         # Hypothetical first responders other than the observed one get zero training weight.
         models = dict(direct=joint(z, r, idx, target, series, fold, slots=16), staged=stage(z), swap=stage(swap))
+        if extension is not None:
+            extension(rows, split, fold, models, ids, sample, r, idx, a, b, target, delay)
+            continue
         for name, p in models.items():
             np.testing.assert_allclose(p.sum(1), 1)
             assert (p >= 0).all()
@@ -124,6 +127,8 @@ def study(d, u, i, k, now, own, other, peer, designs, y, delay):
                         none=(~event[c]).sum(),
                     )
                 )
+    if extension is not None:
+        return rows
     df = pd.DataFrame(rows)
     print(df.query("volume==.1").to_string(index=False))
     df.to_csv(OUT / "worldreturnchain16_scores.csv", index=False, float_format="%.10f")
