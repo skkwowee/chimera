@@ -43,7 +43,25 @@ def prepare(d, now, past, age, live, k, u, i, j, full):
 
 
 def study(
-    opts, split, masks, ids, full, u, slot, first, labels, truth, lag, y, design, p, report, calls, *, comparisons=None
+    opts,
+    split,
+    masks,
+    ids,
+    full,
+    u,
+    slot,
+    first,
+    labels,
+    truth,
+    lag,
+    y,
+    design,
+    p,
+    report,
+    calls,
+    *,
+    comparisons=None,
+    detail=False,
 ):
     rev = labels[u, slot] == 1
     late = (truth == 1) & (lag >= 32)
@@ -72,6 +90,20 @@ def study(
         }
         for c, key in enumerate(["none", "fast", "other", "follow", "delayed"]):
             scores[name][key] = (mass[:, c] - (branch == c)) ** 2
+        if detail:
+            anyprob = prob.copy()
+            anyprob[u[rev], slot[rev] // 10] += timed[u[rev], slot[rev]]
+            for key, v, positive in [("any", anyprob, truth == 1), ("late", prob, late)]:
+                incidence = v.sum(1)
+                assert ((incidence > 0) & (incidence < 1)).all()
+                conditional = v / incidence[:, None]
+                np.testing.assert_allclose(conditional.sum(1), 1)
+                scores[name][key + "_id"] = ((conditional - np.eye(11)[actor, :10]) ** 2).sum(1)
+                if key == "any":
+                    scores[name]["occurrence"] = (incidence - positive) ** 2
+                    scores[name]["named"] = ((v - np.eye(11)[actor, :10] * positive[:, None]) ** 2).sum(1) + (
+                        incidence - positive
+                    ) ** 2
         choice = prob.argmax(1)
         confidence = prob[ix, choice]
         for budget in [100, 220]:
@@ -103,7 +135,10 @@ def study(
         ("motion", "timed"),
     ]:
         for task in scores[a]:
-            report(task, a, b, scores[a][task], scores[b][task])
+            if task.endswith("_id"):
+                report(task, a, b, scores[a][task], scores[b][task], subset=late if task == "late_id" else truth == 1)
+            else:
+                report(task, a, b, scores[a][task], scores[b][task])
     print(split, flush=True)
     return scores
 

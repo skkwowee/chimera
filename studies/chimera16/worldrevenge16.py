@@ -121,16 +121,24 @@ def main(*, extension=None, prepare=None, quarter=False, prefix="worldrevstack16
                 tr &= names.map(set(names[te].explode()).isdisjoint).to_numpy()
             masks.append((tr, te))
 
-        def report(task, name, ref, loss, baseline, split=split):
+        def report(task, name, ref, loss, baseline, split=split, *, subset=None):
+            groups, counts = ids, den
+            if subset is not None:
+                groups = ids[subset]
+                counts = np.bincount(groups, minlength=ids.max() + 1)[sample].sum(1)
+                assert (counts > 0).all()
+                loss, baseline = loss[subset], baseline[subset]
             delta = loss - baseline
-            lo, hi = np.quantile(np.bincount(ids, weights=delta)[sample].sum(1) / den, [0.025, 0.975])
+            lo, hi = np.quantile(
+                np.bincount(groups, weights=delta, minlength=ids.max() + 1)[sample].sum(1) / counts, [0.025, 0.975]
+            )
             rows.append(
                 dict(
                     split=split,
                     task=task,
                     model=name,
                     ref=ref,
-                    n=n,
+                    n=len(loss),
                     brier=loss.mean(),
                     reference=baseline.mean(),
                     delta=delta.mean(),
