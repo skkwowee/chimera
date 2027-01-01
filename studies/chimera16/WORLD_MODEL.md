@@ -4802,3 +4802,13 @@ At 5,197 pre-damage clocks in 1,492 development rounds, fit a T winner model wit
 Held-series winner Brier was 0.221578 direct, 0.221571 adding opening mass and side, and 0.222942 adding both full sets of weighted differences. The paired series bootstrap interval for the latter change was +0.000037 to +0.002700. Both windows also hurt on maps and had an uncertain small gain on team refits. Rotating the two endpoints within their teams for weighted differences produced no clear separation. Adding only weighted teammate proximity and supporting aim to the side model worsened all three point estimates. Scaling both feature blocks by 0.25 before ridge fitting reduced the loss on series but still trailed direct.
 
 Keep the direct winner baseline. The next test should distinguish damage that converts to a kill with a surviving attacker from damage immediately neutralized by a trade. Compare a compact predicted net manpower change with side-only first damage. Development spectator analysis only. Validation and confirmation closed. See development/worldrelayworth16_scores.csv.
+
+## Conversion, survival and net manpower
+
+Among 777 pre-contact development clocks with a unique opposing firearm opening attacker 16–192 ticks ahead, 470 saw that attacker kill the same victim by firearm within three seconds of first damage. Include kills at the damage tick. In 383 the attacker survived to the deadline. In 84 an opponent killed the attacker by firearm strictly after conversion. Across all 777, 541 had a nonzero manpower difference at the deadline counting all deaths since the forecast. No deadline exceeded round end. These counts describe clock samples, which may repeat a round.
+
+Fit separate T and CT indicators for conversion, conversion with survival, and the sign of net manpower among qualifying training clocks. Use the difference in fitted scores weighted over all 25 forecast pairs as compact winner features. Inner predictions are confined to each outer training group. The winner test retains all 5,197 clocks in 1,492 candidate rounds. Direct and first damage side scores reproduced.
+
+Held-series winner Brier moved from 0.221571 with side to 0.221516 with surviving conversion and 0.221522 with net manpower. Both paired series bootstrap intervals included zero. Adding all three signals scored 0.221533 versus 0.221578 direct and worsened map refits. Rotating net scores among living teammates did not reliably separate the forecasts. No promotion.
+
+Next measure whether forecasts discriminate conversions within the realized pair and whether the winner bottleneck comes from uncertainty about who engages or who survives. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaynet16_scores.csv.
