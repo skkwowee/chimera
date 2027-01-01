@@ -4700,3 +4700,13 @@ For 16–192 tick pair forecasts, freeze thresholds from inner series folds. At 
 At the five-false-per-100 training target the combined score yielded 69/140 versus 63/131 on series, with 4.76 versus 4.56 false calls per 100 candidate rounds. It caught 69 of 285 available rounds. Map and team gains were three and six hits with varying call counts. The series difference interval included zero. Original pair alerts and geometry and combined cue scores reproduced.
 
 Next distinguish general movement from player-specific steps by controlling speed and rotating emitter identity before weighting by competing sight. Development spectator analysis only. Validation and confirmation closed. See development/worldrelayabstain16_scores.csv and development/worldrelayabstain16_alerts.csv.
+
+## How much do recorded steps add beyond speed?
+
+For the eight players outside the selected pair, summarize mean and maximum horizontal displacement speed and the fraction above 140 units/s over five windows ending at or before the clock. Include both preceding half seconds and three shorter segments of the recent half second. Keep all geometry and the chosen pair's cues fixed.
+
+The earlier step-only result reproduced. Competing opening Brier on held series was 0.124881 with geometry, 0.122157 adding the step fraction alone and 0.122663 adding speed alone. Adding steps on top of speed scored 0.122636, a difference of −0.000027 with a paired series bootstrap interval of −0.000218 to +0.000194. Map and team differences were −0.000075 and +0.000018. The incremental signal is uncertain. Step emissions may summarize movement. No inference about hearing follows.
+
+Weight each player's proximity, sight and alignment by their speed and then test adding the same features weighted by whether they emitted steps. Competing opening Brier worsened from 0.121978 to 0.122262. Minimum-cost same-team swaps preserved step totals but changed 8,424 slots with mean absolute speed differences of 94–101 units/s. Requiring every window to match within 40 units/s reduced mean differences to 11–17 but changed only 254 slots on 125 of 5,197 clocks. Neither control provided clear evidence for emitter identity.
+
+Next test recent step onset against matched movement for predicting a particular opponent's subsequent turn, with range and occlusion controls. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaystride16_scores.csv.

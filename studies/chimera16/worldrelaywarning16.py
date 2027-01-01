@@ -7,7 +7,7 @@ from estuarygrid16 import OUT, development, flash, read
 from worldpreaim16 import fit
 
 
-def observations(current_only=False, *, range_grid=False, extension=None, field=None):
+def observations(current_only=False, *, range_grid=False, extension=None, field=None, history=False):
     z = read()
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
@@ -91,7 +91,9 @@ def observations(current_only=False, *, range_grid=False, extension=None, field=
     if extension is not None:
         bank = extension(bank, z["x"][rows, -3:, :, :3], i, j)
     if field is not None:
-        bank = field(bank, x, i, j, line[ids], projection[ids], angle[ids], fire)
+        bank = field(
+            bank, x, i, j, line[ids], projection[ids], angle[ids], fire, *((z["x"][rows, :, :, :3],) if history else ())
+        )
     return d, bank, lag, pair, directed
 
 
