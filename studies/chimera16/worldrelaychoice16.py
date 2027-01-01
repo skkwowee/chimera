@@ -45,8 +45,8 @@ def choice(x, y, w, masks):
         return torch.as_tensor(v, device="cuda", dtype=torch.float64)
 
     z = gpu(x)
-    target = gpu(np.eye(27)[y])
-    pred = np.full((len(y), 27), np.nan)
+    target = gpu(np.eye(x.shape[1])[y])
+    pred = np.full((len(y), x.shape[1]), np.nan)
     for tr, te in masks:
         a = z[tr]
         b = target[tr]
