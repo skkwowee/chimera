@@ -23,7 +23,7 @@ def direction(x, y, shooter, w, s, outer):
     return 1 / (1 + np.exp(-np.einsum("npc,nc->np", x, beta)))
 
 
-def evaluate(tracking=None):
+def evaluate(tracking=None, *, timing=None):
     d, (base, selected, bank), lag, pair, _ = observations(range_grid=True, field=context, tracking=tracking)
     r = d.key.to_numpy()
     t = d.seconds.to_numpy()
@@ -94,8 +94,13 @@ def evaluate(tracking=None):
         facing = marginal(values[:, :, None] * align).argmax(1)
         u = np.arange(len(y))
         models = ["ratio", "side", "aim", "current", "forward", "reverse", "swap"] if tracking is None else list(bank)
+        if timing is not None:
+            estimates = timing(z, design(z), y, shooter, w, s, outer, lag)
+            models = list(estimates)
         for name in models:
-            if name == "ratio":
+            if timing is not None:
+                p = estimates[name]
+            elif name == "ratio":
                 p = align[:, :, 0] / align.sum(2)
             elif name in ("aim", "side"):
                 p = direction(design(z)[:, :, : 2 if name == "aim" else 1], y, shooter, w, s, outer)
@@ -113,6 +118,10 @@ def evaluate(tracking=None):
                 baseline = loss
             diff = w * valid * (loss - baseline)
             low, high = np.quantile(boot(diff) / boot(w * valid), [0.025, 0.975])
+            diagnostic = {}
+            if timing is not None:
+                for key, mask in [("short", valid & (lag <= 64)), ("long", valid & (lag > 64))]:
+                    diagnostic[key] = np.average(loss[mask], weights=w[mask])
             for policy, c in calls.items():
                 hit = c & (pick == shooter)
                 ref = c & (facing == shooter)
@@ -137,6 +146,7 @@ def evaluate(tracking=None):
                         lead=np.median(lag[hit]),
                         gain_low=lo,
                         gain_high=hi,
+                        **diagnostic,
                     )
                 )
     return pd.DataFrame(rows)
