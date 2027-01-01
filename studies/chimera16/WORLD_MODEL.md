@@ -5002,3 +5002,13 @@ With both candidates' ammo, scope, reload, motion and cue fields fixed, add weap
 Held-series next-kill Brier moved from 0.550810 to 0.551277 with all additions. Immediate damage Brier moved from 0.241769 to 0.239825 with a paired series interval for change of −0.00418 to +0.00015. Given damage, adding item changes to weapon groups improved identity from 0.480941 to 0.479997. The map interval included zero and the complete model did not clearly beat swapped changes. No promotion.
 
 Next test whether recent shots predict immediate damage by separating sustained fire from a new shooter entering the fight. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekrange16_scores.csv.
+
+## Who fires into the next exchange?
+
+Of 373 unique first firearm damage pairs within 500 ms after the opening kill, 76 hits came from the opener. Among the other shooters, 163 had no recorded firearm discharge from tick −16 through the kill tick, 58 had one firing tick and 76 had at least two. The first group may have fired earlier or already been engaged. These records cannot establish whether somebody reacted to the kill.
+
+Add indicators for one or more and two or more distinct firing ticks, plus count capped at five, for both candidates. The baseline already contains last-shot recency, damage, steps, motion, geometry and inventory. On all 1,749 openings the 41-class Brier improved from 0.241769 to 0.237739 (paired series bootstrap change −0.00696 to −0.00094). Map and team refits improved by 0.00405 and 0.00350. Conditional pair identity given a hit moved from 0.478871 to 0.481013, with no clear gain.
+
+The probability of a first hit by a non-opener without recent fire improved from 0.064291 to 0.062846 Brier. Its team interval crossed zero. Interacting recent fire with aim and sight did not beat counts alone. The interaction model beat rotating the added features among living teammates. Its advantage over excluding the kill tick was uncertain.
+
+Next distinguish fresh access from persistent sight by comparing pre-kill and kill-tick estimates for both candidates. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekburst16_scores.csv.
