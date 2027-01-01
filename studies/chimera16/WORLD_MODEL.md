@@ -4662,3 +4662,13 @@ For each directed pair take the smaller projected sight fraction at 250 and 500 
 With the one-in-six training target, adding persistence alone yielded 73 timely hits in 259 held-series calls versus 72 in 257. Reversed persistence gave 71 in 262. Adding lateral motion and its slowing interaction with persistence improved clock Brier from 0.030709 to 0.030141, with the same direction on map and team refits. All three paired series bootstrap intervals included zero. Substituting teammate motion in the motion-only addition scored 0.030839 versus 0.030283 with real motion.
 
 The interaction yielded 68 timely hits against 66.7 expected in 263 alerts. Premature calls rose from 131 to 139. At the lower false alarm target it caught 48 in 123 versus 49 in 123. Keep the previous alert model. Next split premature calls by time to opening damage and whether the same pair eventually fights. Test a separate delayed-contact forecast. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaysustain16_scores.csv.
+
+## How often do premature alerts name the right pair?
+
+Reproduced all previous chronological opening scores. Among the 131 premature forward alerts on held series at the one-in-six training target, 20 named the opening pair at 65–192 ticks (11 in the second second and nine in the third). Ten shared one player, nine shared neither and one was ambiguous in that window. The remaining 91 had no opposing firearm damage until after three seconds. Of those, 25 eventually matched both players. These remain misses under the original clock. Location and direction are unscored.
+
+Train separately for 65–192 ticks, retaining earlier events as negatives. Only 18/249 alerts hit against 38.2 expected, covering 18 of 158 available rounds. The current geometry model caught 17/254. No convincing delayed prediction gain.
+
+A wider 16–192 tick target caught 92/258 with forward projection versus 82/272 current and 78/265 reversed. Only 22 of the 92 successes were beyond one second. Clock Brier improved from 0.07833 to 0.07590 on series and improved on map and team refits, with the paired team interval including zero. At the five-false-per-100 training target, forward projection yielded 63/131 against 68.4 expected, 41 with at least half a second of lead. The wider target changes the success criterion. Keep short and delayed results separate.
+
+Next estimate competing chances of the selected pair, another pair or no opening damage over sequential time bins. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaydelayed16_scores.csv.

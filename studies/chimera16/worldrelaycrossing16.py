@@ -43,7 +43,7 @@ def false_cut(r, t, p, y):
     return p.min()
 
 
-def evaluate(extension=None, reference="current"):
+def evaluate(extension=None, reference="current", *, window=(16, 64), audit=None):
     assert first(
         np.array([1, 1, 2, 1, 2]), np.array([4, 2, 1, 2, 3]), np.array([0.9, 0.6, 0.1, 0.7, 0.2]), 0.5
     ).tolist() == [False, False, False, True, False]
@@ -53,11 +53,13 @@ def evaluate(extension=None, reference="current"):
     assert len(np.unique(np.c_[r, t], axis=0)) == len(r)
     s = np.unique(d.series, return_inverse=True)[1]
     teams = d.pair.str.split("|", regex=False)
-    event = pair & (lag <= 64)
-    y = event & (lag >= 16)
+    start, end = window
+    event = pair & (lag <= end)
+    y = event & (lag >= start)
     keys, index, count = np.unique(r, return_inverse=True, return_counts=True)
     weights = 1 / count[index]
-    assert len(keys) == 1492 and len(np.unique(r[y])) == 127
+    possible = len(np.unique(r[y]))
+    assert len(keys) == 1492 and (window != (16, 64) or possible == 127)
     sample = np.random.default_rng(16).integers(s.max() + 1, size=(3000, s.max() + 1))
 
     def boot(v):
@@ -85,7 +87,7 @@ def evaluate(extension=None, reference="current"):
                 baseline = calls
                 base_loss = (pred - y) ** 2
             bounds = {}
-            if extension is not None:
+            if extension is not None or audit is not None:
                 lo, hi = np.quantile(boot(weights * ((pred - y) ** 2 - base_loss)) / boot(weights), [0.025, 0.975])
                 bounds = dict(brier_low=lo, brier_high=hi)
             for v, c in calls.items():
@@ -94,8 +96,8 @@ def evaluate(extension=None, reference="current"):
                 diff = hit.astype(int) - (baseline[v] & y)
                 low, high = np.quantile(boot(diff), [0.025, 0.975])
                 late = c & event & ~y
-                wrong = c & (lag <= 64) & ~pair
-                early = c & (lag > 64) & (lag < 10**12)
+                wrong = c & (lag <= end) & ~pair
+                early = c & (lag > end) & (lag < 10**12)
                 quiet = c & (lag >= 10**12)
                 assert np.array_equal(c, hit | late | wrong | early | quiet)
                 rows.append(
@@ -110,16 +112,17 @@ def evaluate(extension=None, reference="current"):
                         expected=pred[c].sum(),
                         hits=hit.sum(),
                         half=sum(hit & (lag >= 32)),
-                        lead=np.median(lag[hit]),
+                        lead=np.median(lag[hit]) if hit.any() else np.nan,
                         late=late.sum(),
                         wrong=wrong.sum(),
                         early=early.sum(),
                         quiet=quiet.sum(),
-                        missed=127 - hit.sum(),
+                        missed=possible - hit.sum(),
                         delta=diff.sum(),
                         low=low,
                         high=high,
                         **bounds,
+                        **(audit(d, lag, c) if audit is not None else {}),
                     )
                 )
     return pd.DataFrame(rows)

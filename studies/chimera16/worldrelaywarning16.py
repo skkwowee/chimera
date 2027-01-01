@@ -46,6 +46,7 @@ def observations(current_only=False, *, range_grid=False, extension=None):
         d["key"] = r
     pair = np.zeros(n, bool)
     directed = pair.copy()
+    shared = np.full(n, -1, int)
     for l, k in enumerate(r):
         lo, hi = np.searchsorted(key, [k, k + 1])
         e = np.flatnonzero(hurt[lo:hi] & (t[lo:hi] == first[k])) + lo
@@ -53,6 +54,10 @@ def observations(current_only=False, *, range_grid=False, extension=None):
             p, v = a[e[0]], b[e[0]]
             pair[l] = {p, v} == {i[l], j[l]}
             directed[l] = pair[l] and p == i[l]
+            shared[l] = len({p, v} & {i[l], j[l]})
+    if range_grid:
+        d["opening_overlap_label"] = shared
+        np.testing.assert_array_equal(shared == 2, pair)
     x = z["x"][rows, -1]
     fire = z["emit"][rows, 1] > 0
     dist = np.linalg.norm(x[u, i, :3] - x[u, j, :3], axis=1)
