@@ -43,11 +43,11 @@ def false_cut(r, t, p, y):
     return p.min()
 
 
-def run():
+def evaluate(extension=None, reference="current"):
     assert first(
         np.array([1, 1, 2, 1, 2]), np.array([4, 2, 1, 2, 3]), np.array([0.9, 0.6, 0.1, 0.7, 0.2]), 0.5
     ).tolist() == [False, False, False, True, False]
-    d, bank, lag, pair, _ = observations(range_grid=True)
+    d, bank, lag, pair, _ = observations(range_grid=True, extension=extension)
     t = d.seconds.to_numpy()
     r = d.key.to_numpy()
     assert len(np.unique(np.c_[r, t], axis=0)) == len(r)
@@ -81,8 +81,13 @@ def run():
                 for v, c in calls.items():
                     cut = threshold(r[tr], inner, v) if v else false_cut(r[tr], t[tr], inner, y[tr])
                     c[te] = first(r[te], t[te], pred[te], cut)
-            if name == "current":
+            if name == reference:
                 baseline = calls
+                base_loss = (pred - y) ** 2
+            bounds = {}
+            if extension is not None:
+                lo, hi = np.quantile(boot(weights * ((pred - y) ** 2 - base_loss)) / boot(weights), [0.025, 0.975])
+                bounds = dict(brier_low=lo, brier_high=hi)
             for v, c in calls.items():
                 assert c.sum() == np.unique(r[c]).size
                 hit = c & y
@@ -114,9 +119,14 @@ def run():
                         delta=diff.sum(),
                         low=low,
                         high=high,
+                        **bounds,
                     )
                 )
-    df = pd.DataFrame(rows)
+    return pd.DataFrame(rows)
+
+
+def run():
+    df = evaluate()
     ref = pd.read_csv(OUT / "worldrelaybudget16_scores.csv")
     ref = ref[(ref.trigger == "range") & (ref.task == "timely")]
     cols = ["split", "model", "divisor"]
