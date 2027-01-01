@@ -4170,3 +4170,13 @@ At the latest pose through the return, another living opponent had estimated cle
 At least half a second before the return the split was 13/31 versus 50/690. These snapshots use the eventual trader and return time and can precede the first death. At the first death alone the split was 5/26 versus 58/695 and the interval crossed zero. This is retrospective spectator evidence. It cannot establish perception, causation or live forecast performance.
 
 Next sample fixed clocks after the first death for every still eligible helper, including failed returns. Test whether new access predicts a return followed by death against resource and distance controls and a live helper swap. Development only. Validation and confirmation closed. See development/worldrelaycross16_counts.csv.
+
+## Who gets caught before trading?
+
+At the first death, half a second later and one second later, keep active rounds with the killer and at least one helper alive. Respect deaths through each clock, use the latest available pose and retain the original three-second deadline. The eligible episodes fall from 3,158 to 2,971 to 2,773. Of 721 observed returns, 174 have happened by half a second and 342 by one second. Include all eligible helpers even when nobody returns the kill.
+
+At one second, among episodes with multiple surviving helpers, 61 of 191 helpers exposed to another opponent died within the next second without returning the kill. Rotating exposure among live helpers in the same episodes flagged 10 of 191. The paired 95% series bootstrap interval for the extra deaths captured was 35 to 68 across 3,000 draws. Half a second after the first death the corresponding counts were 76 versus 9 of 203. Distance, HP and fighting other enemies could explain these associations.
+
+For the rarer return followed by death within one second, the one-second multi-helper rule found 7 of 35 versus 1 after rotation. That leaves 184 false alarms in 191 flags and a median 12 ticks before the return on hits. At half a second the difference was inconclusive. Frozen exposure and near-aim subsets can change flag counts. Only current versus rotated exposure in all or multi-helper rows guarantees equal budgets. Bootstrap columns compare each row's hit count with the rotated rule in its subset.
+
+Next model competing outcomes including who kills the exposed helper, controlling for HP, range, facing and recent damage. These are spectator diagnostics from estimated geometry. Actual perception and decision value remain unknown. Development only. Validation and confirmation closed. See development/worldrelayland16_counts.csv.
