@@ -4710,3 +4710,13 @@ The earlier step-only result reproduced. Competing opening Brier on held series 
 Weight each player's proximity, sight and alignment by their speed and then test adding the same features weighted by whether they emitted steps. Competing opening Brier worsened from 0.121978 to 0.122262. Minimum-cost same-team swaps preserved step totals but changed 8,424 slots with mean absolute speed differences of 94–101 units/s. Requiring every window to match within 40 units/s reduced mean differences to 11–17 but changed only 254 slots on 125 of 5,197 clocks. Neither control provided clear evidence for emitter identity.
 
 Next test recent step onset against matched movement for predicting a particular opponent's subsequent turn, with range and occlusion controls. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaystride16_scores.csv.
+
+## Do observers turn toward a blocked step emitter?
+
+At 32 ticks before each archived grid clock, select the nearest opposing player at 50–1,200 units with blocked static rays and a horizontal bearing 30–150 degrees off the observer's aim. Both must survive through the grid clock because the historical rays use that roster. Exclude gunfire by either in the previous half second and step reports from the candidate 8–39 ticks earlier. Test whether a step report in the last eight ticks adds information about a reduction of at least 15 degrees in yaw error over the next 32 ticks, with bearing frozen at the forecast. The mirror target reflects that bearing across initial aim.
+
+Of 63,513 observer-clock samples, 1,141 had a recent onset. The unweighted turn rate was 18.32% with an onset versus 12.52% without. On those onset samples the held-series model using movement, bearing, prior rotation, stance, observer flash proxy, side and distance already predicted 18.45%. Adding step onset and its interaction with range predicted 20.75%. The round-weighted Brier difference was +0.000009 with a paired series bootstrap interval spanning zero. Map and team refits disagreed in sign. Mirror turns occurred on 8.59% of onset samples.
+
+Restricting retrospectively to an endpoint still blocked and no subsequent gunfire in the interval left 845 onsets. Observed turns were 15.86% versus 15.87% predicted without the step. Sight between endpoints, sound reception and calls are unknown. This survivor-conditioned development analysis cannot establish an auditory reaction.
+
+Next use exact step timestamps and nominal radius to compare near-boundary turn changes against pre-onset rotation. Spectator analysis only. Validation and confirmation closed. See development/worldrelayonset16_scores.csv.
