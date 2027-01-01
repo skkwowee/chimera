@@ -4738,3 +4738,13 @@ Forward projection improved the summed 27-class Brier from 0.41762 to 0.41103 on
 Freeze the previous range-and-angle policy's first alert per round at the one-in-six training target. Of 258 held-series alerts only 131 contained a qualifying pair. The joint model named 92 correctly versus 93 by original angle, with median lead 44 ticks and 65 at least half a second early. Its top two included 107. The model expected 111 correct first choices, so confidence was high on these selected clocks. No clear improvement over angle in exact first choice across refits.
 
 Next allow the joint model to select its own alert clock using inner-fold thresholds and evaluate calibration and pair coverage. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaychoice16_scores.csv.
+
+## Let the joint forecast choose the clock
+
+Use the maximum pair probability or the sum of the top two to trigger the first alert in each candidate round. Both policies name the highest probability pair. Fit thresholds inside each training set using four series folds. Fit a separate logistic calibration of first-choice correctness against its log odds on the resulting inner calls. Calibration changes confidence only. The previous fixed-clock comparison reproduced.
+
+At the one-in-six training target, held series gave 109 correct pairs in 258 calls for the joint policy versus 93 in 258 for angle. The paired series bootstrap difference was +16 [−2,33]. The joint policy had 76 correct with at least 500 ms lead versus 65. Median correct lead was 45 ticks. On those same joint clocks the angle rule got 82. Map and team refits gained 27 each with 12 and four extra calls respectively. Only 140 joint alerts contained a qualifying opening at 16–192 ticks. Two choices covered 122 of those. Raw confidence implied 139.5 correct first choices, calibrated confidence implied 112.3, and selected-call Brier improved from 0.24966 to 0.23362.
+
+For the five-false-per-100 target, joint held-series alerts caught 77 in 151 with 4.96 false calls per 100 candidate rounds. The map and team rates overshot at 5.63 and 5.43. This is an offline spectator simulation. Neither actual camera visibility nor round-win impact was measured.
+
+Next compare a single player selected by total involvement probability with following an endpoint of the most probable pair. Check whether the camera faces the opening and whether either player survives to trade. Development only. Validation and confirmation closed. See development/worldrelayselect16_scores.csv.
