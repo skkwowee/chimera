@@ -4416,3 +4416,13 @@ Classify the last two distinct shooter discharge ticks in the 32 ticks through t
 The opening killer's side won 85/107 rounds after follow-up damage first versus 38/70 after a return kill first (79.4% vs 54.3%, difference interval +11.0 to +39.2 points). These are descriptive associations from 3,000 series resamples. The two outcomes differ in lethality. Weapon, spacing and exposure may explain the cadence association. Future outcomes cannot enter a forecast at the kill.
 
 Next compare cadence with reciprocal aim error and access at the kill, controlling for shot count and weapon where available. Test whether cadence helps predict any exchange or its direction on held series. Development only. Validation and confirmation closed. See development/worldrelaycadence16_counts.csv.
+
+## Separating shot count from firing cadence
+
+At the opening death tick, check all four surviving opponents of the killer. A direction qualifies if the observer aims within 15 degrees of the other player's torso and has estimated map access without a smoke or flash flag. Codes 0 through 3 denote neither direction, killer only, opponents only and both. Both can involve different opponents. The same_pair, no_access and multi rows are overlapping diagnostics. Exclude one round with no recorded shooter discharge.
+
+With either direction qualifying, 82 of 176 rounds (46.6%) produced follow-up damage or a return kill within 500 ms, versus 95 of 1,572 (6.0%) otherwise. Combining that rule with rapid fire gave 63 hits in 106 calls, covering 63 of 177 exchanges with 0.49 false alarms per 20 rounds. Requiring 250 ms lead left 30 hits in 106 calls, covering 30 of 116 eligible exchanges with 0.87 false alarms per 20. These are exploratory spectator rules. They do not identify who acts next or what players perceived.
+
+The earlier slow comparison included single shots. Restrict to at least two shots, then compare fast and slow gaps within equal shot counts. Weight each cell by the product of group counts divided by their sum. The gap fell to +4.15 percentage points (95% series bootstrap −1.04 to +9.42). Also matching directional code, access, scope and positive ammo left 815 fast and 158 slow cases in shared cells, with +3.74 points (−0.70 to +8.06). Recompute overlap in each of 3,000 resamples. Weapon identity is unavailable. Cadence has no clear independent advantage here.
+
+Next test continuous aim and spacing versus added cadence on held series, including a wrong-player control and separate follow-up and return probabilities. Development only. Validation and confirmation closed. See development/worldrelaytempo16_counts.csv and development/worldrelaytempo16_effects.csv.
