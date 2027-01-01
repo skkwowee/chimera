@@ -5368,3 +5368,13 @@ On 69,548 directed candidates without recent pair damage, 347 qualified across 2
 Of 50 retrospectively ranked series calls, eight were correct with median 773 ms lead, 20 exchanges happened early, three went the other way and 19 had no pair damage. Mean confidence 24.5% exceeded 16% observed. The direct cue model got five right, while the earlier direct geometry baseline also got eight. No live alert recommendation.
 
 Next aggregate competing directions into an unordered fight forecast and evaluate thresholds selected within training series. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeektimerisk16_scores.csv and worldrelaypeektimerisk16_calls.csv.
+
+## Pair alerts at training-selected thresholds
+
+At opening death name at most one opposing pair without firearm damage between them over the last 64 ticks including opening. Score their first subsequent damage in either direction at ticks 32–64, including simultaneous hits. Earlier contact is a miss. There were 348 events among 34,774 eligible pairs in 293 positive rounds. Compare a direct forecast to the probability of avoiding early contact times the conditional probability of later contact. Average directions within each stage.
+
+Select a strict cutoff from three inner series folds within each outer training set. Target one, three or five false alerts per 100 openings, counting abstentions in the denominator. Freeze the cutoff for the outer fold. Series log loss improved from 0.038338 to 0.037136 (paired interval for change −0.001457 to −0.000950). Map and team refits also improved. This did little for alerts.
+
+At the three-false-alert budget, the series timing model got 13 of 71 calls right (18.3%, series bootstrap 9.6–27.3%) versus 37.4% mean confidence. It covered 4.4% of positive rounds with 750 ms median lead. Of 58 misses, 22 exchanges happened early and 36 never occurred within one second. Realized false alerts per 100 were 3.32 series, 3.37 map and 4.06 team. No commentary promotion.
+
+Next test naming one player likely to engage in the next fight rather than the precise pair, with the same nested alert budgets. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekpairalert16_scores.csv and worldrelaypeekpairalert16_calls.csv.
