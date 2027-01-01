@@ -5398,3 +5398,13 @@ Estimate first fresh exchange hazards over ticks 1–15, 16–31, 32–47 and 48
 Series onset log loss fell from 0.107030 direct to 0.104934 (paired change interval −0.003602 to −0.000466). Brier fell from 0.026679 to 0.026101. Both scores improved across map and team refits too. The onset forecast got 16/93 series calls right at the same training budget with 773 ms median lead and 7.3% coverage. Realized false alerts rose to 4.40 per 100 versus 3.37 previously. No claim of doubled recall at equal realized cost.
 
 Next evaluate immediate participant selection for spectator camera cuts separately from advance commentary, requiring estimated opponent exposure before damage. Development only. Validation and confirmation closed. See development/worldrelaypeekonset16_scores.csv and worldrelaypeekonset16_calls.csv.
+
+## Which POV could show the next exchange?
+
+Choose one POV at opening death. Among pairs without recent mutual firearm damage, take the globally first damage within 32 ticks. Credit a participant only when the same opponent passes the opening study's static ray, smoke, flash and 30° aim checks at both final eight-tick samples strictly before damage. The samples are 125 ms apart. They cannot establish continuous visibility, actual rendered frames or camera quality. Of 1,749 openings, 304 had an exchange, 127 offered such a POV, 86 allowed an eight-tick switch delay and 51 passed three consecutive samples.
+
+When selecting at every opening, the series model trained for this view caught 114/127 opportunities versus 65 holding the opener and 95 training for participant identity. It gained 52 and lost three versus holding (series bootstrap net count interval +35 to +64). Map and team refits caught 112 and 113. Swapping teammate emission features still caught 113 in series. Geometry may explain much of this result. Always selecting would change POV 980 times.
+
+At an inner training budget of three false alerts per 100 openings, 77 recommendations included 38 changes. The 23 qualifying views included eight gains and zero losses versus holding at the same openings. Only eleven met the delayed criterion. Mean forecast was 48.4% against 29.9% observed. These estimates assume the camera initially follows the opener and do not measure the cost of departing a useful view. No live deployment.
+
+Next rank switches by expected gain over holding with an explicit delay, and count missed opener action. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekcamcut16_scores.csv and worldrelaypeekcamcut16_calls.csv.
