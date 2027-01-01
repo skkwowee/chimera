@@ -5182,3 +5182,13 @@ Across 373 first-hit windows the full refresh reduced held-series next-pair Brie
 Return-fire Brier fell from 0.137453 to 0.120101. Top 50 series calls caught 32 of 78 reversals with 18 false alarms and 164 ms median successful lead. For teammate hits, 17 of 50 calls were correct versus 44% mean forecast. Teammate Brier changed from 0.104598 to 0.102224 with uncertainty spanning zero. These delayed results do not imply better predictions at opening or improved round-win forecasts.
 
 Next isolate refreshed aim versus sight and measure which players turn toward the attacker before intervening. Opening-clock detached residual comparison remains pending. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekrefresh16_scores.csv and development/worldrelaypeekrefresh16_calls.csv.
+
+## Whose view rotation predicts the next hit?
+
+At first damage, cross the latest available and opening poses with latest and opening view angles. Recompute torso alignment while preserving current estimated sightlines. For the wrong-player control add another live teammate's rotation since opening to each player's own starting view. These demo angles may reflect recoil, tracking or pre-aim. They do not measure attention, intent or a reaction to damage that has just occurred.
+
+On the same 373 windows, held-series next-pair Brier was 0.697647 refreshing only sight, 0.680138 refreshing only aim and 0.672641 refreshing both. With current positions and sight, freezing view angles scored 0.698508 and swapping rotations scored 0.696233. Both controls lost on series, map and team refits. With both sight directions updated, adding only the candidate shooter's alignment scored 0.671563 versus 0.699513 for only the candidate target's alignment. The candidate shooter accounts for most of the improvement.
+
+Adding changes in alignment due to turns, motion and their interaction scored 0.669264. The paired series interval against the simpler refresh crossed zero. The top 50 offline calls identified 34 reversals and, in a separate ranking, 18 teammate interventions. Teammate precision was 36% versus 44.9% mean forecast, with median successful lead 375 ms. Teammate Brier showed no reliable improvement over frozen view. No winner inference from this delayed forecast.
+
+Next test detached residual first-damage probabilities at the opening clock and whether changes in aim after damage help predict unresolved teammate responses. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekturn16_scores.csv and development/worldrelaypeekturn16_calls.csv.
