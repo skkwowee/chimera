@@ -5408,3 +5408,13 @@ When selecting at every opening, the series model trained for this view caught 1
 At an inner training budget of three false alerts per 100 openings, 77 recommendations included 38 changes. The 23 qualifying views included eight gains and zero losses versus holding at the same openings. Only eleven met the delayed criterion. Mean forecast was 48.4% against 29.9% observed. These estimates assume the camera initially follows the opener and do not measure the cost of departing a useful view. No live deployment.
 
 Next rank switches by expected gain over holding with an explicit delay, and count missed opener action. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekcamcut16_scores.csv and worldrelaypeekcamcut16_calls.csv.
+
+## Switching only for an estimated improvement
+
+Retain the opening killer unless a different POV's estimated chance of catching the first fresh exchange after an eight-tick switch delay exceeds the opener's immediate chance by a training-selected margin. Three inner series folds set switch budgets per 100 openings. A budget of 100 still requires positive predicted gain. Apply the delay only to switches when scoring all policies. The shared data loader reproduced both previous tables byte for byte.
+
+At five switches per 100 training openings, series refits switched 98 times across 1,749 test openings. They gained 21 qualifying views and lost one versus holding, increasing the total from 65 to 85. The net gain was 1.14 per 100 openings (paired series bootstrap interval 0.70 to 1.58). Map and team refits scored 85 and 81 with 95 switches each. Median lead on gains was 297 ms from opening, before subtracting 125 ms switch latency. Fourteen series switches missed a view that would qualify without delay.
+
+Ten of the 98 cuts coincided with the opener killing or dying to opposing gunfire in the next half-second. Six of those lacked a qualifying new view. That action may still be visible elsewhere. A separate penalty for leaving such action reduced these conflicts at the three-switch training budget. Swapped emissions remained competitive. These counts describe sampled geometry and omit actual footage quality.
+
+Next score continuing opener action and fresh exchanges together with the same exposure checks. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekcamgain16_scores.csv.
