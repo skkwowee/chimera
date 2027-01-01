@@ -1,0 +1,10 @@
+lane,alignment,candidates,hits
+blocked_all,maintained,91,5
+blocked_all,late,65,6
+blocked_all,off,818,15
+opened,maintained,6,1
+opened,late,1,1
+opened,off,6,2
+other,maintained,7,2
+other,late,9,4
+other,off,8,1
