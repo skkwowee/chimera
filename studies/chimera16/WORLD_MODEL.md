@@ -5012,3 +5012,13 @@ Add indicators for one or more and two or more distinct firing ticks, plus count
 The probability of a first hit by a non-opener without recent fire improved from 0.064291 to 0.062846 Brier. Its team interval crossed zero. Interacting recent fire with aim and sight did not beat counts alone. The interaction model beat rotating the added features among living teammates. Its advantage over excluding the kill tick was uncertain.
 
 Next distinguish fresh access from persistent sight by comparing pre-kill and kill-tick estimates for both candidates. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekburst16_scores.csv.
+
+## How often is the upcoming shooter already exposed to the target?
+
+Recast estimated access in each direction at −32, −16, −8 and zero ticks relative to the opening kill. One entire −8 pose frame was missing. Carry forward the −16 poses for that round, keeping the −8 smoke clock. All current access and alignment features reproduced. Access uses static geometry, smoke and flash estimates. It does not establish that a player saw a target.
+
+Of 373 unique first damage pairs in the following 500 ms, the shooter had estimated access to the target at all four samples in 46 cases, only at the last sample in 29 and at the last plus some earlier samples in 82. Fourteen had earlier access only. In 202 cases no sampled access was present. The last observation precedes the hit. This count cannot identify shots through walls or smoke.
+
+Adding history of access and aim to recent firing counts worsened held-series 41-class Brier from 0.237739 to 0.239321. Conditional identity Brier worsened from 0.481013 to 0.490446 (paired series interval for change +0.00188 to +0.01766). Map and team refits also worsened. Reversing the three prior samples or rotating histories among living teammates gave no evidence for promoting the true history.
+
+Next audit those 202 pairs at intermediate post-opening snapshots strictly before first damage. Use future poses only to score transitions, separate newly opened sightlines from unresolved cases and test pre-kill movement as a predictor. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekfresh16_scores.csv.
