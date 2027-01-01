@@ -8,7 +8,7 @@ from worldrelayland16 import degrees, rays
 from worldrelaystage16 import OUT, choose, controls, fit, main, read, rotate, routes, updates
 
 
-def measure(d, lead, i, m, active, extra, who, response):
+def measure(d, lead, i, m, active, extra, who, response, *, audit=None):
     endpoints = []
     route = routes(d, lead, i, m, active, extra, endpoints=endpoints)
     ((opens, xyz),) = endpoints
@@ -23,11 +23,13 @@ def measure(d, lead, i, m, active, extra, who, response):
     slots = np.arange(10)
     enemies = (now[:, :, 5] > 0) & (slots // 5 == i[a, None] // 5) & (slots != i[a, None])
 
-    def coverage(rows, target, pose):
+    def coverage(rows, target, pose, projected=False):
         wall, smoke = rays(d.iloc[a[rows]].reset_index(drop=True), pose, seconds[rows])
         idx = (np.arange(len(rows)), slice(None), target)
         valid = enemies[rows]
         visible = valid & wall[idx] & ~smoke[idx] & (pose[:, :, 14] < 0.1)
+        if projected and audit is not None:
+            audit(now[rows], pose, target, visible, valid, row, col, opens, a[r], v)
         aim = np.exp(-degrees(pose)[idx] / 16)
         near = np.exp(-np.linalg.norm(pose[:, :, :3] - pose[np.arange(len(rows)), target, None, :3], axis=-1) / 600)
         return np.c_[valid.sum(1) / 4, (near * valid).max(1), visible.any(1), (visible * aim).max(1)]
@@ -36,7 +38,7 @@ def measure(d, lead, i, m, active, extra, who, response):
     row, col = np.where(opens)
     p = now[r[row]].copy()
     p[np.arange(len(p)), v[row], :3] = xyz[row, col]
-    risk = coverage(r[row], v[row], p)
+    risk = coverage(r[row], v[row], p, projected=True)
     threatened = np.zeros_like(opens)
     threatened[row, col] = risk[:, 2] > 0
     pressure = np.zeros_like(opens, float)
