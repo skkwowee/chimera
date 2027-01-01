@@ -4160,3 +4160,13 @@ Cross-fit trade incidence and responder choice inside each outer training fold u
 On held series, winner Brier was .134291 direct, .134299 with trade probability and .134509 with responder features. All full-sample intervals spanned zero across series, maps and teams. Among 2,006 observations with refreshed poses and multiple helpers, responder features hurt on series (+.000407 versus direct, interval +.000071 to +.000778). No reliable transfer beyond the available state. These scores use a later clock and narrower population than the injury study.
 
 Next test whether an opposing teammate covers the likely responder and whether the responder survives after the return. Include early round endings as competing outcomes. Offline development only. Validation and confirmation closed. See development/worldrelayvalue16_scores.csv.
+
+## Opposing cover and the next death
+
+Of 3,158 qualifying first deaths, 721 had a unique-tick firearm return on the killer within three seconds. Within one second of returning, 63 traders died, 648 survived the full second and 10 rounds ended early with no observed trader death. Each return counts once. Risk includes early endings in the denominator.
+
+At the latest pose through the return, another living opponent had estimated clear access to the trader in 50 cases. We check head or torso geometry, smoke and observer flash. Of those 50 traders, 25 died within one second, including 24 killed by firearm by an opponent with that access. Elsewhere 38 of 671 died. The 95% series bootstrap interval for the risk difference was +31 to +56 percentage points across 3,000 draws. Coverage is limited to 25 of 63 deaths and half the flags would be false alarms.
+
+At least half a second before the return the split was 13/31 versus 50/690. These snapshots use the eventual trader and return time and can precede the first death. At the first death alone the split was 5/26 versus 58/695 and the interval crossed zero. This is retrospective spectator evidence. It cannot establish perception, causation or live forecast performance.
+
+Next sample fixed clocks after the first death for every still eligible helper, including failed returns. Test whether new access predicts a return followed by death against resource and distance controls and a live helper swap. Development only. Validation and confirmation closed. See development/worldrelaycross16_counts.csv.
