@@ -5212,3 +5212,13 @@ Use the first cached pose at or after the initial hit as the starting view. The 
 For the specific event of a teammate hitting the original attacker, current Brier was 0.098024 versus 0.101365 helper-frozen. Only the team refit excluded zero. The 50 highest-ranked series calls included 19 of 37 events with 31 false alarms, 38.2% mean forecast and 281 ms median successful lead. This delayed cohort cannot establish that a turn was caused by hearing damage or that an intervention improved round outcomes.
 
 Next separate newly clear helper angles from rotations on already clear angles and measure timing relative to helper shots. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeeklandmark16_scores.csv and development/worldrelaypeeklandmark16_calls.csv.
+
+## Helper angles before the half-second forecast
+
+Within 280 unresolved openings, classify 1,011 live helper-to-attacker pairs by estimated sight at the first sampled pose at or after damage and at tick 32. These are candidate counts, with multiple candidates per opening. Earlier and later samples coincide in 72 openings. Count any gun discharge strictly after first damage through tick 32, regardless of intended target. Future success means the helper damages the original shooter as the next distinct pair by tick 128.
+
+Ten of 24 clear-at-both candidates succeeded, versus 26 of 983 blocked at both endpoints. Only two gained clearance and two lost it, with zero and one successes respectively. The 26 later successes do not imply shots through cover. Sight may change after the forecast. Among 12 candidates with both sampled clearance and a discharge, nine first fired after the first clear sample and three had ambiguous ordering. Sampling every eight ticks can miss brief openings.
+
+Freeze helper alignment one group at a time during fitting and scoring. Current joint Brier was 0.621336 versus 0.624245 freezing clear-at-both and 0.625142 freezing blocked-at-both, with both paired series intervals spanning zero. Freezing all helpers reproduced 0.627485. Neither the firing nor silent subgroup alone showed a clear series gain. The counts table marks turns when the exponential alignment score improves by more than 0.1 at fixed final positions.
+
+Next test future clearance for initially blocked helpers over the longer interval to their first shot, checking available pose coverage first. Development spectator analysis only. No actual perception or causal claim. Validation and confirmation closed. See development/worldrelaypeeklanes16_counts.csv, worldrelaypeeklanes16_scores.csv and worldrelaypeeklanes16_calls.csv.

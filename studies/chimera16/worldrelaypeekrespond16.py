@@ -122,6 +122,7 @@ def run(refresh=None, primary="role", refs=("side", "swap"), prefix="worldrelayp
     for label, df in [("scores", pd.DataFrame(rows)), ("calls", pd.DataFrame(calls))]:
         print(df.to_string(index=False))
         df.to_csv(OUT / f"{prefix}_{label}.csv", index=False, float_format="%.8f")
+    return y, stamp
 
 
 if __name__ == "__main__":
