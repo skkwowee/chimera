@@ -4426,3 +4426,15 @@ With either direction qualifying, 82 of 176 rounds (46.6%) produced follow-up da
 The earlier slow comparison included single shots. Restrict to at least two shots, then compare fast and slow gaps within equal shot counts. Weight each cell by the product of group counts divided by their sum. The gap fell to +4.15 percentage points (95% series bootstrap −1.04 to +9.42). Also matching directional code, access, scope and positive ammo left 815 fast and 158 slow cases in shared cells, with +3.74 points (−0.70 to +8.06). Recompute overlap in each of 3,000 resamples. Weapon identity is unavailable. Cadence has no clear independent advantage here.
 
 Next test continuous aim and spacing versus added cadence on held series, including a wrong-player control and separate follow-up and return probabilities. Development only. Validation and confirmation closed. See development/worldrelaytempo16_counts.csv and development/worldrelaytempo16_effects.csv.
+
+## Who lands the next hit after the opening kill?
+
+Forecast at the death tick in 1,749 development rounds. Compare outgoing firearm damage by the killer against either a lethal return (trade task) or any opposing firearm damage to the killer (damage task) in ticks 1–32. Pool ties and unresolved cases into the third class. For damage, 86 rounds had outgoing damage first and 161 incoming first. Fit three-class linear models on GPU with five series folds, held maps and held team pairs. Remove overlapping series and both held teams where applicable. Intervals resample series 3,000 times.
+
+On held series, adding reciprocal aim and estimated access to spacing, equipment, health, side and shot count reduced damage Brier from 0.22147 to 0.18381 (improvement 0.03766, 95% interval 0.02557 to 0.05103). Replacing only the killer's geometry block with the nearest living teammate's gave 0.22160. The spacing-to-aim improvement persisted on held maps (0.03904) and teams (0.03734). For trades, the corresponding series scores were 0.16621, 0.15055 and 0.16552.
+
+Keep predicted exchange probability fixed and assign direction by the training share. Damage Brier worsened by 0.00353 (0.00087 to 0.00605). The team interval barely crossed zero. Most improvement comes from anticipating contact. Cadence added a small series gain of 0.00150 for damage, uncertain on maps and teams. Weapon identity remains unavailable.
+
+Call the more probable direction if its unconditional probability reaches 25%. For damage the aim model got 88 of 178 right against 85.2 expected, 1.03 false alarms per 20 rounds. Only 33 correct calls gave at least 250 ms warning. For trades it got 28 of 109 against 37.8 expected. These are offline spectator estimates. They do not establish player perception, causal advantage or round-win gains.
+
+Next preserve exchange and direction probabilities while comparing a learned participant distribution with uniform and rotated assignments among the four survivors. Development only. Validation and confirmation closed. See development/worldrelayduel16_scores.csv.
