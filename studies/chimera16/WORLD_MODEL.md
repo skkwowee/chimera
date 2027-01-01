@@ -4498,3 +4498,13 @@ Compare eight refits with support permuted within map, selected site, killer sid
 The previous full opposite-site model reproduced on all three splits. Adding the opposite defender's route proximity to the pressured site changed series loss by −0.00007 with no clear benefit. Straight-line proximity and independently sorted site rankings also failed to isolate a rotation mechanism. These measurements describe positions at the opening death. They cannot establish intent or a causal advantage.
 
 Next test whether opposite-site coverage predicts a subsequent plant there versus continued pressure at the nearer site or no plant. Retain early round endings and keep future labels out of inputs. Development only. Validation and confirmation closed. See development/worldrelayrotation16_scores.csv.
+
+## Does opposite-site support predict where the bomb goes?
+
+At the opening kill, define the nearer site by shortest live attacker route. Among 1,749 rounds, 650 plants were there, 203 were at the other site and 896 rounds had no plant. Assign eventual plants from planter coordinates using the closest 3D site footprint. All planted rounds had positive lead within round end. The largest observed distance to a footprint was 147 units. Plant time and position enter labels only. Inventory identified a live carrier in 1,418 rounds.
+
+Adding the nearest supporting CT's route proximity at both sites to current state, attacker access and carrier routes lowered three-class Brier from 0.52115 to 0.51045 on held series (paired series bootstrap improvement 0.00557 to 0.01559). Improvements were 0.01333 on held maps and 0.01134 on held teams. Exclude the opening killer from CT support. Opposite-site support alone improved the series score by 0.00773. Most of that gain came from estimating nearer-site plants and no plant. Opposite-site binary Brier changed only from 0.09800 to 0.09773.
+
+At 50% unconditional probability the two-site support model got 267 of 394 calls right against 255.6 expected, covering 267 of 853 plants with 1.45 false alarms per 20 rounds and 14.7 seconds median lead. All hits were nearer-site plants. At an exploratory 25% threshold for opposite-site plants, it got 34 of 118 on series and 20 of 99 on maps. This does not establish reliable detection of rotations or fakes, or better round-win prediction.
+
+Next compare the carrier's recent route change with the rest of the attacking group and swapped carrier identity. Keep all no-plant outcomes. Offline spectator use only. Development only. Validation and confirmation closed. See development/worldrelayplant16_scores.csv.
