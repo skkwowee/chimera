@@ -5242,3 +5242,13 @@ Among the 22 matched successes, estimated clearance to the original attacker ros
 Separately at fixed tick 32, use every unresolved opening and only the first gun discharge per player strictly after initial damage through tick 32. Add its recency and helper interactions. Series teammate Brier was 0.098089 versus 0.098024 without this addition and 0.098650 with reassigned shot history. No clear improvement. Future shot times never enter this forecast.
 
 Next distinguish first discharge from the discharge nearest confirmed damage and separate geometric blockage, smoke and flash in the pre-shot audit. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekpreshot16_counts.csv, worldrelaypeekpreshot16_scores.csv and worldrelaypeekpreshot16_calls.csv.
+
+## Discharges on the damage tick and apparent obstruction
+
+All 26 initially blocked successful helpers logged a firearm discharge on the damage tick. Only 11 did so on their first discharge after tick 32. The fresh-injury cache matched 25 by round key, tick, shooter and victim. Its selection requires a unique preplant injury to a victim without opposing firearm damage in the previous 64 ticks. These observations describe selected successes only.
+
+One tick before damage, 23 of 25 had a clear static head or torso ray. Classify in order of geometry, smoke, flash and clear. Two failed geometry, six more triggered estimated smoke, six more had shooter flash_duration at least 0.1 and eleven passed all checks. All eleven were within ten degrees of torso alignment. Static geometry failures numbered ten at 16 ticks before damage and two at eight ticks before. Smoke estimates and the flash field cannot establish what was visible to a player. A same-tick discharge does not uniquely identify the projectile.
+
+At the separate 500 ms forecast, split geometry, estimated smoke and flash for both directions over all 280 unresolved cases. Series joint Brier moved from 0.621336 to 0.617066 (paired interval −0.016602 to +0.008366). Map and team changes were also uncertain. Series teammate Brier moved from 0.098024 to 0.097814. No injury-aligned pose entered the forecasts.
+
+Next audit flash_duration over consecutive samples against flash events and test whether a continuous recovery estimate improves over binary exclusion. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekblocker16_counts.csv, worldrelaypeekblocker16_scores.csv and worldrelaypeekblocker16_calls.csv.

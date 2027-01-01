@@ -1,0 +1,10 @@
+group,lag,total,cached,same_tick_shot,geometry_blocked,smoke,flash,clear,aligned_clear,after_landmark
+all,16,26,25,25,10,3,5,7,6,24
+all,8,26,25,25,2,6,7,10,10,25
+all,1,26,25,25,2,6,6,11,11,25
+first,16,11,10,10,4,1,2,3,2,10
+first,8,11,10,10,0,2,3,5,5,10
+first,1,11,10,10,0,2,2,6,6,10
+later,16,15,15,15,6,2,3,4,4,14
+later,8,15,15,15,2,4,4,5,5,15
+later,1,15,15,15,2,4,4,5,5,15
