@@ -16,7 +16,7 @@ def choose(features, m, event, truth, wt, folds, masks):
 
     z = gpu(features)
     live = gpu(m)
-    choices = np.full((len(masks), len(m), 10), np.nan)
+    choices = np.full((len(masks), len(m), m.shape[1]), np.nan)
     for start in range(0, len(folds), 6):
         block = folds[start : start + 6]
         weights = gpu(np.stack([tr * event * wt for tr, _ in block]))[:, event]
@@ -27,7 +27,7 @@ def choose(features, m, event, truth, wt, folds, masks):
         labels = gpu(truth[event])
         for _ in range(70):
             co = (beta * gpu(masks)).flatten(0, 1)
-            logits = (co @ ze.T).view(len(block), len(masks), -1, 10).masked_fill(live[event] == 0, -1e6)
+            logits = (co @ ze.T).view(len(block), len(masks), -1, m.shape[1]).masked_fill(live[event] == 0, -1e6)
             loss = -(logits.log_softmax(-1) * labels).sum(-1)
             opt.zero_grad()
             ((weights[:, None] * loss).sum() + 0.002 * co.square().sum()).backward()
@@ -35,7 +35,7 @@ def choose(features, m, event, truth, wt, folds, masks):
             torch.cuda.synchronize()
             time.sleep(0.004)
         for h, (_, te) in enumerate(block):
-            logits = ((beta[h] * gpu(masks)) @ z[te].flatten(0, 1).T).view(len(masks), -1, 10)
+            logits = ((beta[h] * gpu(masks)) @ z[te].flatten(0, 1).T).view(len(masks), -1, m.shape[1])
             choices[:, te] = logits.masked_fill(live[te] == 0, -1e6).softmax(-1).detach().cpu().numpy()
     np.testing.assert_allclose(choices.sum(2), 1, atol=1e-6)
     return choices
