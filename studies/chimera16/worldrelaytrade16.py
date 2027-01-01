@@ -107,42 +107,57 @@ def data():
     return d, np.c_[base, support(i)], code, y, lead
 
 
-def train(x, code, y, wt, masks, seed):
+def train(x, code, y, wt, masks, seed, ablate=False):
     torch.manual_seed(seed)
     b = len(masks)
+    count = 7 if ablate else 3
 
     def gpu(v):
         return torch.as_tensor(v, device="cuda", dtype=torch.float32)
 
     x, y = gpu(x), gpu(y)
     target = gpu(np.eye(4)[code])
-    weights = gpu(np.stack([wt * tr for tr, _ in masks])).repeat(3, 1)
+    weights = gpu(np.stack([wt * tr for tr, _ in masks])).repeat(count, 1)
     weights /= weights.sum(1, keepdim=True)
-    aux = gpu([0, 1, 1]).repeat_interleave(b)[:, None]
-    linked = gpu([0, 0, 1]).repeat_interleave(b)[:, None]
+    aux = gpu([0] + [1] * (count - 1)).repeat_interleave(b)[:, None]
+    linked = gpu([0, 0] + [1] * (count - 2)).repeat_interleave(b)[:, None]
+    if ablate:
+        active = gpu([[1, 0, 0], [1, 0, 0], [1, 1, 0], [1, 1, 1]]).repeat_interleave(b, 0)[:, None, :]
     params = []
 
     def layer(n, k):
-        w = torch.nn.Parameter((torch.randn(1, n, k, device="cuda") / np.sqrt(n)).repeat(3 * b, 1, 1))
-        bias = torch.nn.Parameter(torch.zeros(3 * b, 1, k, device="cuda"))
+        w = torch.nn.Parameter((torch.randn(1, n, k, device="cuda") / np.sqrt(n)).repeat(count * b, 1, 1))
+        bias = torch.nn.Parameter(torch.zeros(count * b, 1, k, device="cuda"))
         params.extend([w, bias])
         return lambda h: h @ w + bias
 
     state = layer(x.shape[1], 16)
     event = layer(16, 4)
     winner = layer(16, 1)
-    coef = torch.nn.Parameter(torch.zeros(3 * b, 1, 3, device="cuda"))
+    coef = torch.nn.Parameter(torch.zeros(count * b, 1, 3, device="cuda"))
     params.append(coef)
     opt = torch.optim.AdamW(params, lr=0.025, weight_decay=0.03)
     for step in range(61):
         h = state(x).tanh()
         lp = event(h).log_softmax(-1)
-        w = winner(h).squeeze(-1) + linked * (coef * lp[:, :, 1:].detach().exp()).sum(-1)
+        prob = lp[:, :, 1:].detach().exp()
+        if ablate:
+            p = prob[3 * b :]
+            features = torch.stack([p.sum(-1), p[:, :, 2], p[:, :, 0] - p[:, :, 1]], dim=2)
+            prob = torch.cat([prob[: 3 * b], features * active], dim=0)
+        w = winner(h).squeeze(-1) + linked * (coef * prob).sum(-1)
         if step == 60:
-            return torch.cat([w.sigmoid()[:, :, None], lp.exp()], 2).detach().reshape(3, b, len(y), 5).cpu().numpy()
-        loss = torch.nn.functional.binary_cross_entropy_with_logits(
-            w, y.expand_as(w), reduction="none"
-        ) - 0.35 * aux * (target * lp).sum(2)
+            return torch.cat([w.sigmoid()[:, :, None], lp.exp()], 2).detach().reshape(count, b, len(y), 5).cpu().numpy()
+        event_ll = (target * lp).sum(2)
+        if ablate:
+            # Same logits, but this head only sees whether the original kill occurred.
+            binary = lp[3 * b : 4 * b]
+            merged = torch.where(target[:, 0].bool()[None], binary[:, :, 0], binary[:, :, 1:].logsumexp(-1))
+            event_ll = torch.cat([event_ll[: 3 * b], merged, event_ll[4 * b :]], 0)
+        loss = (
+            torch.nn.functional.binary_cross_entropy_with_logits(w, y.expand_as(w), reduction="none")
+            - 0.35 * aux * event_ll
+        )
         opt.zero_grad()
         (weights * loss).sum().backward()
         opt.step()
@@ -150,7 +165,7 @@ def train(x, code, y, wt, masks, seed):
         time.sleep(0.006)
 
 
-def main():
+def main(evaluate=None):
     d, x, code, y, lead = data()
     groups = np.unique(d.key, return_inverse=True)[1]
     wt = 1 / np.bincount(groups)[groups]
@@ -172,15 +187,18 @@ def main():
                 tr &= names.map(set(names[te].explode()).isdisjoint).to_numpy()
             assert tr.any() and not np.isin(series[te], series[tr]).any()
             masks.append((tr, te))
-        pred = np.full((3, len(y), 5), np.nan)
+        pred = np.full((7 if evaluate else 3, len(y), 5), np.nan)
         rate = np.zeros((len(y), 4))
         for first in range(0, len(masks), 8):
             sub = masks[first : first + 8]
-            out = np.mean([train(x, code, y, wt, sub, seed) for seed in (16, 17, 18)], axis=0)
+            out = np.mean([train(x, code, y, wt, sub, seed, evaluate is not None) for seed in (16, 17, 18)], axis=0)
             for h, (tr, te) in enumerate(sub):
                 pred[:, te] = out[:, h][:, te]
                 rate[te] = np.average(np.eye(4)[code[tr]], axis=0, weights=wt[tr])
         np.testing.assert_allclose(pred[:, :, 1:].sum(2), 1, atol=1e-6)
+        if evaluate is not None:
+            evaluate(split, x, y, pred, wt, series, sample)
+            continue
         for task, ref, p, q, label in [
             ("winner", "direct", pred[2, :, 0], pred[0, :, 0], y),
             ("winner", "aux", pred[2, :, 0], pred[1, :, 0], y),
@@ -226,6 +244,8 @@ def main():
                 )
             )
         print(split, scores[-4], flush=True)
+    if evaluate is not None:
+        return
     for k, rows in [("scores", scores), ("calls", calls)]:
         pd.DataFrame(rows).to_csv(OUT / f"worldrelaytrade16_{k}.csv", index=False)
 
