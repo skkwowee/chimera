@@ -4376,3 +4376,13 @@ With current alignment and access, held series yielded 34 correct names in 115 c
 Require at least 250 ms of warning and only 74 rounds contain a qualifying switch. With its own training threshold the current rule got 12 of 98 calls right, with 15 additional correct names too late and 0.98 false alarms per 20 rounds. Median lead on the 12 hits was 531 ms. Adding the turn term gave 12 of 99. The low alarm rate masks poor precision. These are offline spectator diagnostics only.
 
 Next use the same sequential evaluation on learned joint and staged switch forecasts with thresholds chosen from inner predictions. Development only. Validation and confirmation closed. See development/worldrelaypolicy16_scores.csv.
+
+## Can the shooter’s next target be called in advance?
+
+At 125 ms after injury, exclude 249 opportunities where the shooter already damaged another opponent during that interval. In 7,871 remaining observations across 1,757 rounds, predict the shooter's next firearm damage within one second, through the first death or round end. A joint model scores each live alternative alongside repeat, quiet, tie, death and round end. A staged model first estimates those branches with all switches pooled, then learns recipient choice on switches. Both use alignment, estimated access, proximity, health and demo cues. Five outer series folds use four inner folds to choose first-call thresholds with a training budget of one false alarm per 20 rounds.
+
+Joint round-weighted multiclass Brier was 0.471874. Staging cost 0.000460 (95% paired series bootstrap interval 0.000112 to 0.000852, 3,000 draws). Among 150 observed switches, staging ranked the recipient first 131 times. Rotating probabilities among live alternatives dropped that to 24 while preserving switch probability. This tests identity given a switch. It says little about anticipating one.
+
+Without knowing a switch would occur, staging got 30 of 99 first calls right across 140 switch rounds. The model assigned only 13.1 expected hits to those calls. Joint got 29 of 100. Requiring 250 ms lead and retuning thresholds gave 11 of 88 for staged and 9 of 90 for joint across 74 eligible rounds. The earlier alignment and access rule got 12 of 98. Neither learned model demonstrated a useful warning gain. The CSV expected column always sums full-window probabilities, so compare it only with immediate hits. Lead is median ticks on hits.
+
+Next train separate early and delayed switch outcomes and check calibration under team and map refits. These are offline spectator forecasts. Actual perception and the effect on winning remain untested here. Development only. Validation and confirmation closed. See development/worldrelaybranch16_scores.csv.
