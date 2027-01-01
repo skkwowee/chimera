@@ -1,0 +1,16 @@
+frozen,failed_rays,n,rounds,surviving_finish
+actual,0,124,68,27
+actual,1,0,0,0
+actual,2,0,0,0
+positions,0,48,27,12
+positions,1,56,39,13
+positions,2,20,14,2
+pose,0,29,20,7
+pose,1,66,40,18
+pose,2,29,22,2
+target,0,65,39,10
+target,1,21,13,5
+target,2,38,26,12
+all,0,0,0,0
+all,1,54,31,12
+all,2,70,45,15
