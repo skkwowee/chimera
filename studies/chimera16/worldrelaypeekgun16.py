@@ -8,17 +8,21 @@ import pandas as pd
 from worldrelaypeekclip16 import OUT, choice, fit, inputs, inventory, models
 
 
-def weapons(d):
+def weapons(d, *, previous=False):
+    frame = 0 if previous else 1
+    tick_index = 1 if previous else 4
     items = []
     for h in range(4):
         with np.load(OUT / f"camelliacue-{h}-local.npz") as f:
-            items.append((f["kills"], f["weapon"][:, 1], f["x"][:, 1]))
+            items.append((f["kills"], f["weapon"][:, frame], f["x"][:, frame]))
     keys, names, pose = [np.concatenate(a) for a in zip(*items, strict=True)]
     idx = pd.MultiIndex.from_arrays(keys.T).get_indexer(pd.MultiIndex.from_frame(d[["key", "tick", "k", "v"]]))
     assert (idx >= 0).all()
     for (series, demo), g in d.groupby(["series", "demo"]):
         with np.load(Path(os.environ["BRAUNITE_CACHE"]) / "crocoitefeed" / f"{series}_{demo}.npz") as f:
-            np.testing.assert_array_equal(f["x"][g.row.to_numpy(), 4], pose[idx[g.index]])
+            np.testing.assert_array_equal(f["x"][g.row.to_numpy(), tick_index], pose[idx[g.index]])
+    if previous:
+        assert (pose[idx, :, 5] > 0).all()
     return names[idx]
 
 

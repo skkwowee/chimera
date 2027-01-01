@@ -4992,3 +4992,13 @@ Given 822 qualifying gun kills, adding gun indicators to the movement and cue ba
 In each outer series split fit logistic calibration for correctness of the top directed pair on four inner series folds. Keep null outcomes as misses and preserve the proposed pair. With both roles' inventory at the 50% threshold, expectations moved from 95.11 versus 85 hits to 72.38 versus 70 hits. False calls fell from 64 to 49 while correct calls also fell by 15. Timely hits with 250 ms lead fell from 60 to 48. Binary confidence Brier moved from 0.125654 to 0.125079. No coverage gain established.
 
 Next test active weapon by distance and the change from non-gun to gun in the preceding quarter second, controlling for both roles' current inventory. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekgun16_scores.csv and development/worldrelaypeekgun16_calls.csv.
+
+## Active item changes and range
+
+Verify all ten poses against the second cache at the opening kill and 16 ticks earlier. Among 15,741 surviving slots, 296 went from blank to recognized firearm, 220 from firearm to blank and 12 between distinct recognized guns. Blank includes missing and unrecognized items. These two snapshots cannot establish draw time or exclude changes between observations.
+
+With both candidates' ammo, scope, reload, motion and cue fields fixed, add weapon groups, interactions with exponential range and item changes for both roles. Compare with moving just the change indicators to living teammates. Use the previous directed next-death task and separately the first positive enemy firearm damage within 32 ticks after the opener. The latter had 373 unique eligible pairs. All other rows, including ambiguous first ticks, use the fallback.
+
+Held-series next-kill Brier moved from 0.550810 to 0.551277 with all additions. Immediate damage Brier moved from 0.241769 to 0.239825 with a paired series interval for change of −0.00418 to +0.00015. Given damage, adding item changes to weapon groups improved identity from 0.480941 to 0.479997. The map interval included zero and the complete model did not clearly beat swapped changes. No promotion.
+
+Next test whether recent shots predict immediate damage by separating sustained fire from a new shooter entering the fight. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekrange16_scores.csv.
