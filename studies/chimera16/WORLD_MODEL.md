@@ -5222,3 +5222,13 @@ Ten of 24 clear-at-both candidates succeeded, versus 26 of 983 blocked at both e
 Freeze helper alignment one group at a time during fitting and scoring. Current joint Brier was 0.621336 versus 0.624245 freezing clear-at-both and 0.625142 freezing blocked-at-both, with both paired series intervals spanning zero. Freezing all helpers reproduced 0.627485. Neither the firing nor silent subgroup alone showed a clear series gain. The counts table marks turns when the exponential alignment score improves by more than 0.1 at fixed final positions.
 
 Next test future clearance for initially blocked helpers over the longer interval to their first shot, checking available pose coverage first. Development spectator analysis only. No actual perception or causal claim. Validation and confirmation closed. See development/worldrelaypeeklanes16_counts.csv, worldrelaypeeklanes16_scores.csv and worldrelaypeeklanes16_calls.csv.
+
+## A one-second snapshot misses most later helper openings
+
+Join the exact opening grid to the 280 unresolved cases by round key and verify opening tick, killer, victim, offsets and tick 32 survival. The grid has no intermediate samples between ticks 32, 64 and 128. Use the tick 64 observation only for an audit. From tick 32, extrapolate horizontal movement from ticks 16–32 to ticks 48 and 64, holding smoke, flash and aim fixed. Add projected access in either sample for both directions of each pair.
+
+Of 983 candidate helper pairs blocked at the earlier two endpoints, 911 were still present and alive at tick 64 and 12 had a clear estimated ray. Seven of 26 eventual helper hits had already occurred by tick 64. Of the remaining 19, all were alive and just one had a clear estimated ray at tick 64 before the helper's first recorded gun discharge after tick 32. This sparse grid cannot establish when an angle opened or which opponent a shot targeted.
+
+The forward forecast flagged 29 of 983 candidates, including six of the 26 eventual helper hits. Series joint Brier moved from 0.621336 to 0.619758 with change interval −0.013088 to +0.010985. Teammate Brier worsened numerically from 0.098024 to 0.100159 and also worsened on map and team refits. No promotion.
+
+Next audit the nearest cached pose strictly before helper gunfire using the fresh-shot cache. Report coverage and sampling bias before using any shot-aligned geometry. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekopen64_counts.csv, worldrelaypeekopen64_scores.csv and worldrelaypeekopen64_calls.csv.
