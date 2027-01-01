@@ -4924,3 +4924,13 @@ At 175 cuts and 250 ms, conditional timing reduced late cuts from 26 to 16 but i
 At 175 cuts with 500 ms required, conditional timing improved 488 to 498. Late cuts fell from 47 to 21, misses rose from 73 to 88. Map and team refits gained 12 and seven at comparable budgets, with intervals touching or spanning zero. At 437 cuts coverage fell by two. These retrospective budgets rank within held folds. No general policy upgrade. A participant match does not establish on-screen visibility.
 
 Next test fixed probability margins for switching without ranking future rounds and return to predicting the next casualty from recent damage and gunfire at the selected pair. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeeksetup16_scores.csv.
+
+## Recent gunfire, damage and footstep emissions
+
+For each directed candidate use the most recent firearm shot by each player, then damage between them in each direction, then their most recent footstep emissions. Use the 64 ticks through the opening kill with exponential decay over 24 ticks. At least one surviving player had a recorded step in 1,608 rounds. Surviving opponents had already exchanged or dealt gun damage in 180. This measures recorded activity. Missing reports can resemble silence and no listener is known to have heard a cue.
+
+Held-series 41-class Brier moved from 0.568150 to 0.567224 with shots, 0.564989 adding damage and 0.560506 adding steps. Rotating these signals among live teammates scored 0.566413. The full model beat baseline and rotation on series, map and team refits with paired series bootstrap intervals below zero. Footsteps mainly predicted occurrence (0.174140 to 0.170277). Given one of 822 qualifying kills, the full model gave no clear directed identity gain over baseline. Pair damage improved conditional killer-side Brier over shots alone from 0.209443 to 0.207677, also on map and team refits.
+
+For offline viewpoint selection require predicted involvement after 250 ms to exceed holding the opener by a fixed margin. No ranking across future rounds. At 0.20 the full model cut 245 times with 107 misses, 26 late and 112 timely including 50 with at least one second of lead. Counting holds, 534 timely matches versus 539.53 expected and 448 always staying. These are participant matches and margins imply different cut counts.
+
+Next distinguish step emissions from speed and movement direction, and test whether nearby opponents' emissions add beyond the candidate players' own actions. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekcues16_scores.csv and development/worldrelaypeekcues16_calls.csv.
