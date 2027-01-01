@@ -1,0 +1,7 @@
+group,lag,candidates,fired,cached,live,clear,clear_aligned,after_landmark
+response,16,26,26,22,22,3,2,21
+response,8,26,26,22,22,9,9,22
+response,1,26,26,22,22,10,10,22
+other,16,957,73,55,55,4,3,49
+other,8,957,73,55,55,9,8,52
+other,1,957,73,55,55,9,8,55

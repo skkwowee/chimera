@@ -5232,3 +5232,13 @@ Of 983 candidate helper pairs blocked at the earlier two endpoints, 911 were sti
 The forward forecast flagged 29 of 983 candidates, including six of the 26 eventual helper hits. Series joint Brier moved from 0.621336 to 0.619758 with change interval −0.013088 to +0.010985. Teammate Brier worsened numerically from 0.098024 to 0.100159 and also worsened on map and team refits. No promotion.
 
 Next audit the nearest cached pose strictly before helper gunfire using the fresh-shot cache. Report coverage and sampling bias before using any shot-aligned geometry. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekopen64_counts.csv, worldrelaypeekopen64_scores.csv and worldrelaypeekopen64_calls.csv.
+
+## What the fresh-shot cache can show
+
+In 280 unresolved openings, consider the 983 helper–attacker pairs blocked at both earlier samples. Find each helper's first logged gun discharge after tick 32 through the next distinct damage tick (including ties) or tick 128, whichever comes first. All 26 successful helpers fired, as did 73 of 957 other candidates. The fresh preplant shot cache matched 22 of 26 successes and 55 of 73 others by demo, round key, shooter and tick. It selects discharges after a gap greater than 32 ticks or the first shot. Sustained bursts are underrepresented.
+
+Among the 22 matched successes, estimated clearance to the original attacker rose from 3 at 250 ms before the first discharge to 9 at 125 ms and 10 one tick before. All ten at the last sample were within ten degrees of torso alignment. Among the other 55 cached shots, nine were clear at the last sample. The first discharge may have targeted someone else. Neither missing clearance nor a later hit establishes penetration or intent. One successful helper's earliest sample was at or before tick 32. Shot-aligned observations are descriptive only.
+
+Separately at fixed tick 32, use every unresolved opening and only the first gun discharge per player strictly after initial damage through tick 32. Add its recency and helper interactions. Series teammate Brier was 0.098089 versus 0.098024 without this addition and 0.098650 with reassigned shot history. No clear improvement. Future shot times never enter this forecast.
+
+Next distinguish first discharge from the discharge nearest confirmed damage and separate geometric blockage, smoke and flash in the pre-shot audit. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekpreshot16_counts.csv, worldrelaypeekpreshot16_scores.csv and worldrelaypeekpreshot16_calls.csv.
