@@ -10,7 +10,38 @@ from worldpreaim16 import fit
 from worldrelaytrade16 import OUT, data
 
 
-def main():
+def choose(features, m, event, truth, wt, folds, masks):
+    def gpu(v):
+        return torch.as_tensor(v, dtype=torch.float32, device="cuda")
+
+    z = gpu(features)
+    live = gpu(m)
+    choices = np.full((len(masks), len(m), 10), np.nan)
+    for start in range(0, len(folds), 6):
+        block = folds[start : start + 6]
+        weights = gpu(np.stack([tr * event * wt for tr, _ in block]))[:, event]
+        weights /= weights.sum(1, keepdim=True)
+        beta = torch.nn.Parameter(torch.zeros((len(block), len(masks), features.shape[2]), device="cuda"))
+        opt = torch.optim.Adam([beta], lr=0.12)
+        ze = z[event].flatten(0, 1)
+        labels = gpu(truth[event])
+        for _ in range(70):
+            co = (beta * gpu(masks)).flatten(0, 1)
+            logits = (co @ ze.T).view(len(block), len(masks), -1, 10).masked_fill(live[event] == 0, -1e6)
+            loss = -(logits.log_softmax(-1) * labels).sum(-1)
+            opt.zero_grad()
+            ((weights[:, None] * loss).sum() + 0.002 * co.square().sum()).backward()
+            opt.step()
+            torch.cuda.synchronize()
+            time.sleep(0.004)
+        for h, (_, te) in enumerate(block):
+            logits = ((beta[h] * gpu(masks)) @ z[te].flatten(0, 1).T).view(len(masks), -1, 10)
+            choices[:, te] = logits.masked_fill(live[te] == 0, -1e6).softmax(-1).detach().cpu().numpy()
+    np.testing.assert_allclose(choices.sum(2), 1, atol=1e-6)
+    return choices
+
+
+def main(evaluate=None):
     d, state, code, lead, who, response, m, x, i, j, aim, line, fire, step = data(actors=True)
     event = code == 1
     r = np.arange(len(d))
@@ -46,11 +77,6 @@ def main():
     names = d.pair.str.split("|", regex=False)
     truth = who[:, None] == np.arange(10)
 
-    def gpu(v):
-        return torch.as_tensor(v, dtype=torch.float32, device="cuda")
-
-    z = gpu(features)
-    live = gpu(m)
     scores, calls = [], []
     for split, fold in [
         ("series", series % 5),
@@ -66,28 +92,12 @@ def main():
             assert not np.isin(series[tr], series[te]).any()
             folds.append((tr, te))
         risk = fit(np.c_[np.ones(len(d)), state], event.astype(float), None, series, masks=folds, sample_weight=wt)
-        choices = np.full((3, len(d), 10), np.nan)
-        for start in range(0, len(folds), 6):
-            block = folds[start : start + 6]
-            weights = gpu(np.stack([tr * event * wt for tr, _ in block]))[:, event]
-            weights /= weights.sum(1, keepdim=True)
-            beta = torch.nn.Parameter(torch.zeros((len(block), 3, 14), device="cuda"))
-            opt = torch.optim.Adam([beta], lr=0.12)
-            ze = z[event].flatten(0, 1)
-            labels = gpu(truth[event])
-            for _ in range(70):
-                co = (beta * gpu(masks)).flatten(0, 1)
-                logits = (co @ ze.T).view(len(block), 3, -1, 10).masked_fill(live[event] == 0, -1e6)
-                loss = -(logits.log_softmax(-1) * labels).sum(-1)
-                opt.zero_grad()
-                ((weights[:, None] * loss).sum() + 0.002 * co.square().sum()).backward()
-                opt.step()
-                torch.cuda.synchronize()
-                time.sleep(0.004)
-            for h, (_, te) in enumerate(block):
-                logits = ((beta[h] * gpu(masks)) @ z[te].flatten(0, 1).T).view(3, -1, 10)
-                choices[:, te] = logits.masked_fill(live[te] == 0, -1e6).softmax(-1).detach().cpu().numpy()
-        np.testing.assert_allclose(choices.sum(2), 1, atol=1e-6)
+        choices = choose(features, m, event, truth, wt, folds, masks)
+        if evaluate is not None:
+            evaluate(
+                split, d, state, lead, who, response, m, i, j, features, truth, wt, series, folds, risk, choices[2]
+            )
+            continue
         opts = dict(zip(["range", "angles", "ready"], choices, strict=True))
         opts["swap"] = choices[2, r[:, None], rotate(m)] * m
         opts["uniform"] = m / m.sum(1, keepdims=True)
@@ -133,6 +143,8 @@ def main():
                 )
             )
         print(split, scores[-3], flush=True)
+    if evaluate is not None:
+        return
     for k, rows in [("scores", scores), ("calls", calls)]:
         pd.DataFrame(rows).to_csv(OUT / f"worldrelaywho16_{k}.csv", index=False)
 
