@@ -24,7 +24,10 @@ def nested(z, hit, s, tr, te):
     return p
 
 
-def run():
+def run(*, detached=False):
+    names = [NAMES[0], "stop", "isolate", *NAMES[3:]] if detached else NAMES
+    prefix = "worldrelaypeekdetach16" if detached else "worldrelaypeekskip16"
+    calibration = []
     d, _, s, teams, pair, _, features, i, j, direct = inputs(resources=True)
     win = d.win.to_numpy(copy=True)
     _, bank = models(d, i, j, features["access"])
@@ -37,7 +40,7 @@ def run():
     rows = []
     for split, fold in [("series", s % 5), ("map", d["map"].to_numpy()), ("team", pair)]:
         masks = []
-        pred = np.full((len(NAMES), len(d)), np.nan)
+        pred = np.full((len(names), len(d)), np.nan)
         p = np.full((*pred.shape, 41), np.nan)
         for f in np.unique(fold):
             te = fold == f
@@ -47,17 +50,38 @@ def run():
             assert not np.isin(s[tr], s[te]).any()
             masks.append((tr, te))
             frozen = nested(z, hit, s, tr, te)
-            pred[:, te], p[:, te] = train(direct, z, side, win, hit, tr, te, frozen=frozen)
+            pred[:, te], p[:, te] = train(direct, z, side, win, hit, tr, te, frozen=frozen, detached=detached)
             np.testing.assert_allclose(p[3, te], frozen[te], atol=1e-6)
         assert np.isfinite(pred).all()
         np.testing.assert_allclose(p.sum(2), 1, atol=1e-6)
+        if detached:
+            for name, w, q in zip(names, pred, p, strict=True):
+                if name == "direct":
+                    continue
+                best = q[:, :40].max(1)
+                ids = np.argsort(-best, kind="stable")[:50]
+                correct = (q[ids, :40].argmax(1) == hit[ids]).sum()
+                calibration.append(
+                    dict(
+                        split=split,
+                        model=name,
+                        winner_log=-np.mean(win * np.log(w) + (1 - win) * np.log1p(-w)),
+                        mean_win=w.mean(),
+                        observed=win.mean(),
+                        damage_log=-np.log(q[np.arange(len(d)), hit]).mean(),
+                        correct=correct,
+                        false=50 - correct,
+                        precision=correct / 50,
+                        mean_prob=best[ids].mean(),
+                    )
+                )
         for task, loss in [
             ("winner", (pred - win) ** 2),
             ("damage", ((p - np.eye(41)[hit]) ** 2).sum(2)),
             ("identity_error", p[:, :, :40].argmax(2) != hit),
         ]:
             keep = hit < 40 if task == "identity_error" else np.ones(len(d), bool)
-            err = dict(zip(NAMES, loss.astype(float), strict=True))
+            err = dict(zip(names, loss.astype(float), strict=True))
             comparisons = [
                 ("fixed", "joint"),
                 ("skip_joint", "fixed"),
@@ -75,6 +99,23 @@ def run():
                     "split==@split and label=='hit' and task=='joint' and model=='path' and ref=='end'"
                 ).iloc[0]
                 np.testing.assert_allclose(err["fixed"].mean(), reference.brier, atol=1e-7)
+            if detached:
+                comparisons = [
+                    ("stop", "skip_joint"),
+                    ("stop", "skip_aux"),
+                    ("stop", "fixed"),
+                    ("isolate", "stop"),
+                    ("isolate", "fixed"),
+                ]
+                if task == "winner":
+                    comparisons.extend([("stop", "direct"), ("isolate", "direct")])
+                    previous = pd.read_csv(Path(__file__).parent / "development/worldrelaypeekskip16_scores.csv")
+                    old = previous.query(
+                        "split==@split and task=='winner' and model=='skip_joint' and ref=='direct'"
+                    ).iloc[0]
+                    np.testing.assert_allclose(
+                        [err["skip_joint"].mean(), err["direct"].mean()], [old.loss, old.baseline], atol=1e-6
+                    )
             for name, ref in comparisons:
                 delta = err[name] - err[ref]
                 boot = np.bincount(s, weights=delta * keep)[draws].sum(1) / np.bincount(s, weights=keep)[draws].sum(1)
@@ -94,7 +135,9 @@ def run():
                     )
                 )
         print(pd.DataFrame(rows).query("split==@split").to_string(index=False))
-    pd.DataFrame(rows).to_csv(OUT / "worldrelaypeekskip16_scores.csv", index=False, float_format="%.8f")
+    if detached:
+        pd.DataFrame(calibration).to_csv(OUT / f"{prefix}_calls.csv", index=False, float_format="%.8f")
+    pd.DataFrame(rows).to_csv(OUT / f"{prefix}_scores.csv", index=False, float_format="%.8f")
 
 
 if __name__ == "__main__":

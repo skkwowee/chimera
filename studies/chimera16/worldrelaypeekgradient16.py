@@ -9,7 +9,7 @@ from worldrelaypeekconvert16 import OUT, damage, fit, history, inputs, inventory
 NAMES = ["direct", "aux", "joint", "stop", "isolated"]
 
 
-def train(direct, z, side, win, hit, tr, te, *, frozen=None):
+def train(direct, z, side, win, hit, tr, te, *, frozen=None, detached=False):
     torch.manual_seed(160)
     copies = 3
     n = len(NAMES) if frozen is None else 6
@@ -30,17 +30,18 @@ def train(direct, z, side, win, hit, tr, te, *, frozen=None):
         isolate = flag([0, 0, 0, 0, 1])
     else:
         # direct, auxiliary, joint, fixed linear, residual auxiliary, residual joint
+        # Replace the two neural-only controls to keep CUDA batch shapes matched.
         aux = flag([0, 1, 1, 0, 1, 1])
-        mixture = flag([0, 0, 1, 1, 0, 1])
-        stop = flag([0, 0, 0, 1, 0, 0])
-        isolate = flag([0] * 6)
+        mixture = flag([0, detached, 1, 1, 0, 1])
+        stop = flag([0, detached, detached, 1, 0, 0])
+        isolate = flag([0, 0, detached, 0, 0, 0])
         fixed = flag([0, 0, 0, 1, 0, 0])[:, :, None]
-        skip = flag([0, 0, 0, 1, 1, 1])[:, :, None]
+        skip = flag([0, detached, detached, 1, 1, 1])[:, :, None]
     encoder = init(z.shape[2], 8)
     score = init(8, 1)
     if frozen is not None:
         with torch.no_grad():
-            score[3 * copies :].zero_()
+            score[(1 if detached else 3) * copies :].zero_()
     head = init(direct.shape[1] + 32, 1)
     shifts = torch.zeros(n * copies, 1, 2, device="cuda", requires_grad=True)
     opt = torch.optim.Adam([encoder, score, head, shifts], lr=0.025)

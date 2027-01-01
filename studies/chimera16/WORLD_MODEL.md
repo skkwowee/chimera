@@ -5192,3 +5192,13 @@ On the same 373 windows, held-series next-pair Brier was 0.697647 refreshing onl
 Adding changes in alignment due to turns, motion and their interaction scored 0.669264. The paired series interval against the simpler refresh crossed zero. The top 50 offline calls identified 34 reversals and, in a separate ranking, 18 teammate interventions. Teammate precision was 36% versus 44.9% mean forecast, with median successful lead 375 ms. Teammate Brier showed no reliable improvement over frozen view. No winner inference from this delayed forecast.
 
 Next test detached residual first-damage probabilities at the opening clock and whether changes in aim after damage help predict unresolved teammate responses. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekturn16_scores.csv and development/worldrelaypeekturn16_calls.csv.
+
+## Blocking winner gradients through damage probabilities
+
+Keep the nested linear first-damage forecast and add the neural residual. Stop winner gradients through the resulting probabilities while retaining the winner gradient through pooled player interactions. A separate isolated arm also detaches the pooled context. Keep identical CUDA batch dimensions by replacing two neural-only controls. The direct and joint winner controls reproduced the previous study.
+
+On 1,749 development openings, stopped series damage Brier was 0.227970 versus 0.230905 fixed and 0.230160 jointly trained. Paired series change against fixed was −0.002935 (−0.004660 to −0.001086). Map and team refits also beat fixed. The advantage over joint was uncertain in the team refit. Better aggregate scores did not yield better top 50 calls. Stopped named 42 correctly against 89.1% mean probability, fixed 43 and joint 44.
+
+Series opener-team winner Brier was 0.187566 versus 0.188253 direct, 0.187699 fixed, 0.187532 joint and 0.187712 isolated. The stopped model beat direct across series, map and team refits but did not establish an advantage over fixed or joint. Keep the stopped model for further first-damage research. No independent confirmation or winner promotion.
+
+Next use a later clock for unresolved exchanges to measure whether teammate turns after damage predict intervening gun hits. Compare against stale view and reassigned turns within the same surviving cohort. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekdetach16_scores.csv and development/worldrelaypeekdetach16_calls.csv.
