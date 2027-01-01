@@ -4634,3 +4634,13 @@ Adding forward sight projections to current pair geometry, clock, side and recen
 At 50%, forward projection caught 45 of 126 in 70 calls against 46.1 expected, with 25 false alarms. Current geometry caught 35 in 56 calls with 21 false alarms. Correct calls with at least 250 ms warning rose from 17 to 26, only six gave 500 ms. Naming the attacker caught just 8 of 90 in 19 calls. This supports testing spectator camera cues. No inference about hearing, actual awareness or round value.
 
 Next compare identical alarm budgets and select pairs independently of projection using range and aim. Development only. Validation and confirmation closed. See development/worldrelaywarning16_scores.csv.
+
+## Equal clip budgets before opening damage
+
+On the original 420 triggers, ranking by one-second pair probability at 70 held-series clips gave 46 correct with forward projection versus 40 current. Of those, 25 versus 19 gave at least 250 ms warning. The earlier threshold study reproduced byte for byte.
+
+Remove projection from selection. At each eligible clock select the smallest angular error among opponents within 1,200 units and 15 degrees. This yields 5,197 observations in 1,492 rounds. Weight rounds equally for fitting and Brier. Rank each round's best clock within its held fold and take one sixth of rounds rounded per fold. The maximum uses the whole eligible timeline, so this measures offline replay selection. It cannot establish live warning performance.
+
+Training explicitly for 16–64 ticks of lead yielded 73 timely pairs from 249 held-series clips with forward projection versus 60 current and 58 reversed. This captured 73/127 available timely pairs. Of 249 clips, 32 more caught the pair too late and 144 missed. The model expected 65.4 timely hits. At least half a second of lead rose from 32 to 41. Gains over current were 13, 8 and 9 timely hits on series, map and team refits. Paired series bootstrap intervals on fixed selections were about [5,23], [1,16] and [0,19]. Selection was not rerun within bootstrap draws.
+
+A narrower one-in-21 budget gave 29 timely hits in 72 held-series clips versus 25 current. The model expected 40, indicating overconfidence at the top. Next test a chronological first crossing with thresholds set inside training folds and one alert per round. Development spectator research only. Validation and confirmation closed. See development/worldrelaybudget16_scores.csv.

@@ -7,7 +7,7 @@ from estuarygrid16 import OUT, development, flash, read
 from worldpreaim16 import fit
 
 
-def observations(current_only=False):
+def observations(current_only=False, *, range_grid=False):
     z = read()
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
@@ -23,10 +23,16 @@ def observations(current_only=False):
     possible = line | (projection.max(1) > 0)
     if current_only:
         possible = line
+    if range_grid:
+        pos = z["x"][q, -1, :, :3]
+        team = np.arange(10) // 5
+        possible = (team[:, None] != team[None, :]) & (np.linalg.norm(pos[:, :, None] - pos[:, None], axis=3) <= 1200)
     score = np.where(possible, angle, 999)
     eligible = np.flatnonzero(score.min((1, 2)) <= 15)
     order = eligible[np.argsort(z["tick"][q[eligible]])]
     ids = order[np.unique(z["r"][q[order]], return_index=True)[1]]
+    if range_grid:
+        ids = order
     rows = q[ids]
     d = development()[0].iloc[z["row"][rows]].reset_index(drop=True)
     r = z["r"][rows]
@@ -35,7 +41,9 @@ def observations(current_only=False):
     i, j = np.divmod(score[ids].reshape(n, -1).argmin(1), 10)
     assert (i // 5 != j // 5).all()
     lag = first[r] - z["tick"][rows]
-    assert (lag > 0).all() and len(np.unique(r)) == n
+    assert (lag > 0).all() and (range_grid or len(np.unique(r)) == n)
+    if range_grid:
+        d["key"] = r
     pair = np.zeros(n, bool)
     directed = pair.copy()
     for l, k in enumerate(r):
