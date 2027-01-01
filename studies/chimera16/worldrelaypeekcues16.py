@@ -9,7 +9,7 @@ from worldrelaypeekcost16 import fit
 from worldrelaypeekorder16 import OUT, choice, inputs
 
 
-def cues(d, i, j, z):
+def cues(d, i, j, z, *, emit=False):
     n = len(d)
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
@@ -42,13 +42,14 @@ def cues(d, i, j, z):
         ((step * live) > 0).any(1).sum(),
         (damage[r, i, j] > 0).any(1).sum(),
     )
-    return dict(
+    bank = dict(
         base=z,
         fire=design(i, j, 2),
         damage=design(i, j, 4),
         full=design(i, j, 6),
         swap=design(peer[r, i], peer[r, j], 6),
     )
+    return (bank, shot, step) if emit else bank
 
 
 def run():
