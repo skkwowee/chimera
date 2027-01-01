@@ -4812,3 +4812,11 @@ Fit separate T and CT indicators for conversion, conversion with survival, and t
 Held-series winner Brier moved from 0.221571 with side to 0.221516 with surviving conversion and 0.221522 with net manpower. Both paired series bootstrap intervals included zero. Adding all three signals scored 0.221533 versus 0.221578 direct and worsened map refits. Rotating net scores among living teammates did not reliably separate the forecasts. No promotion.
 
 Next measure whether forecasts discriminate conversions within the realized pair and whether the winner bottleneck comes from uncertainty about who engages or who survives. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaynet16_scores.csv.
+
+## Where teammate support helps
+
+The 777 qualifying clocks above actually represent 777 distinct rounds across 61 series. Use the closest eligible snapshot per round (median 1.5 seconds before damage). Supply the eventual pair and shooter direction retrospectively. Fit CUDA logistic models with side, distance, resource differences and two relative support measures from the earlier snapshot. Support compares closest teammate proximity and best estimated teammate access to the opponent using geometry and aim. Neither establishes what anyone perceived.
+
+For the 470 conversions, 383 attackers survived until three seconds after first damage. Adding support reduced survival Brier from 0.146649 to 0.140055 on held series. The paired 95% series bootstrap interval for the difference was −0.01145 to −0.00125. Map and team refits improved by 0.00575 and 0.00654 with intervals below zero. Rotating both players within their teams scored 0.148984 on held series. Restricting to the 446 kills within one second of damage leaves at least two seconds of exposure and still improves by 0.00844 over omitting support.
+
+Support gave no clear gain for conversion itself (+0.00030) or the combined conversion and survival event (−0.00277). These are exploratory conditional results with future selection. They cannot support live advice, causal claims or a winner upgrade. Next test support at observed kill time with a fixed post-kill horizon and separate killer deaths from unrelated equalizers. Development only, validation and confirmation closed. See development/worldrelayoraclelife16_scores.csv.
