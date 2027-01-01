@@ -40,11 +40,14 @@ def context(bank, x, i, j, line, proj, angle, fire):
     )
 
 
-def choice(x, y, w, masks):
+def choice(x, y, w, masks, *, allowed=None):
     def gpu(v):
         return torch.as_tensor(v, device="cuda", dtype=torch.float64)
 
     z = gpu(x)
+    if allowed is not None:
+        assert allowed[np.arange(len(y)), y].all()
+        offset = gpu(np.where(allowed, 0.0, -np.inf))
     target = gpu(np.eye(x.shape[1])[y])
     pred = np.full((len(y), x.shape[1]), np.nan)
     for tr, te in masks:
@@ -55,8 +58,9 @@ def choice(x, y, w, masks):
         reg = torch.eye(x.shape[-1], device="cuda", dtype=a.dtype) * 2
         reg[0, 0] = reg[-2, -2] = 0.01
         beta = torch.zeros_like(reg[0])
+        constraints = offset[tr] if allowed is not None else 0.0
         for _ in range(40):
-            p = (a @ beta).softmax(1)
+            p = (a @ beta + constraints).softmax(1)
             g = a.flatten(0, 1).T @ ((p - b) * weight[:, None]).flatten() + reg @ beta
             center = a - (p[:, :, None] * a).sum(1, keepdim=True)
             h = center.flatten(0, 1).T @ (center * (p * weight[:, None])[:, :, None]).flatten(0, 1) + reg
@@ -65,7 +69,7 @@ def choice(x, y, w, masks):
             if step.abs().max().item() < 1e-6:
                 break
         assert step.abs().max().item() < 1e-5
-        pred[te] = (z[te] @ beta).softmax(1).cpu().numpy()
+        pred[te] = (z[te] @ beta + (offset[te] if allowed is not None else 0.0)).softmax(1).cpu().numpy()
     np.testing.assert_allclose(pred.sum(1), 1)
     return pred
 
