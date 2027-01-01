@@ -7,7 +7,7 @@ from worldrelaytrade16 import OUT, data, degrees, rays, read
 from worldrelaywait16 import updates
 
 
-def run():
+def run(evaluate=None):
     d, _, _, lead, who, response, m, _, i, j, *_ = data(actors=True)
     active, _ = updates(d, lead, m, i, j)
     r = np.flatnonzero(active)
@@ -47,6 +47,23 @@ def run():
         others = alive & (np.arange(10) // 5 == i[r, None] // 5) & (np.arange(10) != i[r, None])
         wall, smoke = rays(d.iloc[r].reset_index(drop=True), pose, (z["tick"][src] + h - z["start"][src]) / 64)
         clear = wall & ~smoke & (pose[:, :, 14, None] < 0.1)
+        if evaluate is not None:
+            evaluate(
+                clock,
+                d.iloc[r].reset_index(drop=True),
+                lead[r],
+                i[r],
+                pose,
+                helpers,
+                others,
+                clear,
+                death,
+                trader,
+                log,
+                series,
+                sample,
+            )
+            continue
         access = (others[:, :, None] & clear).any(1)
         focus = degrees(pose)[t, :, i[r]] <= 16
         near = np.linalg.norm(pose[:, :, :3] - pose[t, i[r], None, :3], axis=-1) <= 600
@@ -95,6 +112,8 @@ def run():
                         swap_fail_hi=mh,
                     )
                 )
+    if evaluate is not None:
+        return
     out = pd.DataFrame(rows)
     print(out.query("group!='multi'").to_string(index=False))
     out.to_csv(OUT / "worldrelayland16_counts.csv", index=False)
