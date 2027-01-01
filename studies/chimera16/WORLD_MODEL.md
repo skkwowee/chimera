@@ -5152,3 +5152,13 @@ On 1,749 openings, fixed versus matched direct winner Brier was 0.187699 versus 
 The residual joint arm scored 0.187532 versus 0.188168 with residual auxiliary supervision alone. It beat auxiliary on winner Brier across all splits but worsened damage Brier on all three (series 0.230160 versus 0.228017). Its advantage over fixed was uncertain. These repeated development comparisons support keeping the frozen model as a control. They do not establish a causal effect or independent confirmation.
 
 Next block winner gradients through residual pair probabilities and compare against frozen side mass with within-side wrong-player assignments. Test whether ordered identity adds value beyond side when scoring a second exchange. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekskip16_scores.csv.
+
+## The next distinct attacker and victim
+
+From opening death, forecast a unique first enemy gun damage pair within 500 ms followed by a different directed pair strictly later and by two seconds from opening. Ignore repeated hits by the original pair. Reversing the direction counts. Keep missing and ambiguous chains in the null outcome. Among 1,749 openings, 373 had a qualifying first pair, 242 a distinct second pair, including 78 exact reversals. Seven second ticks had multiple distinct new pairs.
+
+Use nested first-hit probabilities as inputs alongside the opening geometry and player features. Compare attacking-side probability totals, individual outgoing and incoming totals, and both directions of the candidate pair. The swap control rotates player assignments among living teammates while preserving both side totals. Only held-out predictions enter evaluation.
+
+Series joint Brier moved from 0.217430 direct to 0.211677 with side totals, 0.211090 with individual totals and 0.210679 with directed pairs. Improvements over direct held across all splits. The small advantage over side totals was uncertain on map and team refits. The swap comparison was inconclusive even on series. Conditional identity Brier moved from 0.904095 direct to 0.866386. Side-level winner transfer scored 0.188712 versus 0.188665 using the direct second-pair forecast.
+
+Only 10 of 50 highest-ranked series calls named the second pair correctly against 37.5% mean probability. Median successful lead was 500 ms. This is too overconfident for named commentary. Next separate reverse fire from teammate intervention and unrelated contacts, then test detached residual probabilities. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeeksecond16_scores.csv and development/worldrelaypeeksecond16_calls.csv.
