@@ -6,7 +6,7 @@ from worldrelaytarget16 import OUT, observations, rotate
 from worldrelaywho16 import choose
 
 
-def run():
+def inputs():
     d, m, x, i, j, aim, clear, fire, step, y, when, early = observations()
     r = np.flatnonzero(~early)
     n = len(r)
@@ -18,7 +18,6 @@ def run():
     groups = np.unique(frame.key, return_inverse=True)[1]
     wt = 1 / np.bincount(groups)[groups]
     s = np.unique(frame.series, return_inverse=True)[1]
-    fold = s % 5
     alt = np.argsort(~other, axis=1)[:, :4]
     ok = other[t[:, None], alt]
     assert ok.sum() == other.sum()
@@ -47,6 +46,15 @@ def run():
     event = code == 0
     identity = (alt == y[r, None]) & ok
     assert event.sum() == 150 and np.array_equal(identity.any(1), event)
+    return frame, groups, wt, s, state, candidates, ok, code, identity, when[r]
+
+
+def run():
+    frame, groups, wt, s, state, candidates, ok, code, identity, when = inputs()
+    n = len(frame)
+    t = np.arange(n)
+    fold = s % 5
+    event = code == 0
     target = np.c_[identity, np.eye(6)[code, 1:]]
     active = np.c_[ok, np.ones((n, 5), bool)]
     gate = (state[:, None, None, :] * np.eye(6)[None, :, :, None]).reshape(n, 6, -1)
@@ -90,7 +98,7 @@ def run():
             prob = q[:, :4].max(1)
             right = identity[t, q[:, :4].argmax(1)]
             for horizon in [1, 16]:
-                success = right & (when[r] >= horizon)
+                success = right & (when >= horizon)
                 threshold = 1.01
                 for level in np.arange(100, 0, -1) / 100:
                     selected = first(train, prob, level)
@@ -113,7 +121,7 @@ def run():
         for horizon in [1, 16]:
             sel = np.asarray(calls[j, horizon], int)
             assert len(np.unique(groups[sel])) == len(sel)
-            hits = sel[correct[sel] & (when[r[sel]] >= horizon)]
+            hits = sel[correct[sel] & (when[sel] >= horizon)]
             rows.append(
                 dict(
                     model=name,
@@ -126,12 +134,12 @@ def run():
                     high=hi,
                     switch=np.average((q.sum(1) - event) ** 2, weights=wt),
                     identified=correct.sum(),
-                    possible=len(np.unique(groups[event & (when[r] >= horizon)])),
+                    possible=len(np.unique(groups[event & (when >= horizon)])),
                     calls=len(sel),
                     hits=len(hits),
                     expected=q[sel].max(1).sum(),
                     false20=20 * (len(sel) - len(hits)) / frame.key.nunique(),
-                    lead=np.median(when[r[hits]]) if hits.size else np.nan,
+                    lead=np.median(when[hits]) if hits.size else np.nan,
                 )
             )
     out = pd.DataFrame(rows)
