@@ -5172,3 +5172,13 @@ The next distinct pair by two seconds from opening reversed the original pair 78
 Held-series joint Brier moved from 0.712133 to 0.705018 with roles, but the paired change interval included zero (−0.018628 to +0.005058). Teammate response Brier worsened from 0.101930 to 0.104598. In separate offline top 50 rankings the role model got 24 reversals and 16 teammate responses correct against mean probabilities of 61.9% and 43.5%. Median successful lead from the first hit was 195 and 383 ms respectively. No reliable gain over role swaps.
 
 Next measure whether updated firing cues and a clear angle past the original victim help identify a teammate response. Keep the delayed forecast separate from the opening-clock detached residual test. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekrespond16_scores.csv and development/worldrelaypeekrespond16_calls.csv.
+
+## Refreshing aim and exposure at first damage
+
+At the end of the first hit tick, refresh both directions of aim, wall rays, smoke and flash using the latest snapshot at or before damage. Pose age was zero to seven ticks (median three). Compare with shot recency over 16 ticks, including or excluding the hit tick. Estimate whether the eye-to-torso line of a possible helper passes within a 16-unit horizontal radius of the living victim at body height. Only four of 35 geometrically clear helper candidates met this screen, too few to evaluate body obstruction. Demo gunfire and estimated sight do not establish what players heard or saw.
+
+Across 373 first-hit windows the full refresh reduced held-series next-pair Brier from 0.705018 to 0.673981 (paired series change −0.045738 to −0.016679). Reassigning refreshed cues to living teammates scored 0.702709. Improvements over both controls held on map and team refits. Updating geometry alone scored 0.672641 and firing alone 0.704414. No clear incremental gain from shots or obstruction.
+
+Return-fire Brier fell from 0.137453 to 0.120101. Top 50 series calls caught 32 of 78 reversals with 18 false alarms and 164 ms median successful lead. For teammate hits, 17 of 50 calls were correct versus 44% mean forecast. Teammate Brier changed from 0.104598 to 0.102224 with uncertainty spanning zero. These delayed results do not imply better predictions at opening or improved round-win forecasts.
+
+Next isolate refreshed aim versus sight and measure which players turn toward the attacker before intervening. Opening-clock detached residual comparison remains pending. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekrefresh16_scores.csv and development/worldrelaypeekrefresh16_calls.csv.

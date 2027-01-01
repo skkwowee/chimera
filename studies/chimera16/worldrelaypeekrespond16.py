@@ -5,7 +5,7 @@ import pandas as pd
 from worldrelaypeeksecond16 import OUT, choice, damage, history, inputs, inventory, models, projections, rotate, second
 
 
-def run():
+def run(refresh=None, primary="role", refs=("side", "swap"), prefix="worldrelaypeekrespond16"):
     d, _, s, teams, pair, _, features, i, j, _ = inputs(resources=True)
     _, bank = models(d, i, j, features["access"])
     _, burst = history(d, i, j, inventory(d, i, j, bank["own"])["full"])
@@ -52,6 +52,8 @@ def run():
         return np.concatenate([z[:, :, :-2], np.pad(np.stack(cols, 2), ((0, 0), (0, 1), (0, 0))), z[:, :, -2:]], 2)
 
     designs = dict(side=design([]), role=design(actual), swap=design(role(peer[r, a], peer[r, b])))
+    if refresh is not None:
+        designs = refresh(d, i, j, lead, live, log, actual, b, designs["role"])
     draws = np.random.default_rng(16).integers(s.max() + 1, size=(3000, s.max() + 1))
     rows = []
     calls = []
@@ -91,8 +93,8 @@ def run():
                         median_ms=np.median(stamp[ok] - lead[ok]) * 1000 / 64,
                     )
                 )
-        for task, err in losses["role"].items():
-            for ref in ["side", "swap"]:
+        for task, err in losses[primary].items():
+            for ref in refs:
                 old = losses[ref][task]
                 delta = err - old
                 boot = np.bincount(s, weights=delta)[draws].sum(1) / np.bincount(s)[draws].sum(1)
@@ -112,7 +114,7 @@ def run():
                 )
     for label, df in [("scores", pd.DataFrame(rows)), ("calls", pd.DataFrame(calls))]:
         print(df.to_string(index=False))
-        df.to_csv(OUT / f"worldrelaypeekrespond16_{label}.csv", index=False, float_format="%.8f")
+        df.to_csv(OUT / f"{prefix}_{label}.csv", index=False, float_format="%.8f")
 
 
 if __name__ == "__main__":
