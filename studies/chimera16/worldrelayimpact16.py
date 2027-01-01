@@ -7,8 +7,8 @@ from worldrelaytrace16 import history
 from worldrelaytrade16 import train
 
 
-def data():
-    d, x, m, clear, angle = inputs()
+def data(observations=None):
+    d, x, m, clear, angle = inputs() if observations is None else observations
     n = len(d)
     t = np.arange(n)
     slots = np.where(m)[1].reshape(n, 4)

@@ -4476,3 +4476,15 @@ Gunfire reduced four-class race Brier from 0.20011 to 0.19637 on held series, 0.
 At the same 25% direction threshold, gunfire gave 102/217 correct calls with 41 at least 250 ms ahead versus 92/200 with 34 early enough. False alarms rose from 1.23 to 1.32 per 20 rounds. Winner Brier worsened slightly from 0.19100 to 0.19149. A logged shot may indicate an ongoing engagement. It does not establish that a player heard or reacted to it.
 
 Next test the value of a predicted return against site isolation using worldsiteaccess16.distances on the opening poses. Compare the killer's route proximity and the nearest supporting CT at the site closest to an attacker, with opposite-site and no-interaction controls. Development only. Validation and confirmation closed. See development/worldrelaycue16_scores.csv.
+
+## Does a lone defender change the value of a predicted trade?
+
+At 1,749 opening deaths, fit GPU ridge logistic models for the killer's side winning. Include current state and selected survivor gunfire. Estimate the chance of incoming damage first followed by a return kill before outgoing damage within 500 ms. For each outer split, obtain training probabilities from inner held series and test probabilities from outer training only. Exclude overlapping series and both held teams on team refits. Use ten times the probability as a feature. Series forecasts summed to 69.5 returns against 70 observed.
+
+Select the site closest by route to any live attacker. Use both leading attackers, the closest CT, nearest CT excluding the killer, and CT killer proximity. Weight CT killer proximity by attacker proximity and one minus supporting CT proximity for the isolation term. All proximity scores decay exponentially over 900 units. Approximate footprints and navigation paths gave 31,416 routed distances out of 31,482 live player-site pairs. Use direct distance on failures. No future plant enters.
+
+Series winner Brier moved from 0.18960 to 0.18874 with return risk alone, a small uncertain gain. With site features and risk it was 0.18847. Adding isolation times return risk worsened it to 0.18854, with similar results on held maps and teams. This does not establish a different trade value for isolated defenders.
+
+Unexpectedly, retaining attacker pressure and measuring CT proximity at the opposite site gave 0.18804 without risk and 0.18734 with it. The latter improved over risk alone by 0.00139 (paired series bootstrap 95% interval −0.00041 to +0.00311). Follow-up comparisons combining both CT sites or averaging them did not consistently improve this. The opposite site contains real rotation information and is an imperfect negative control. These exploratory results cannot establish why the association appears.
+
+Next separate rotation distance from map and side effects by comparing actual distant defenders with matched within-map permutations and independent site rankings. Development only. Validation and confirmation closed. See development/worldrelayanchor16_scores.csv.
