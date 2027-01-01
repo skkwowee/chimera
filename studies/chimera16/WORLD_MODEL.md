@@ -4518,3 +4518,13 @@ Map routing can jump between nodes. Clip changes to ±180 units (988 attacker-si
 At the exploratory 25% opposite-site threshold the group model got 39 of 129 calls right against 39.9 expected, covering 39 of 203 such plants. Current features got 34 of 118. At 50% the group model caught only one opposite-site plant. Earlier reporting referred to 394 calls, of which 267 were correct, out of 853 actual plants.
 
 Next test whether a longer observation window after the opening kill reveals commitment. Keep early plants and round exits explicit and account for lost lead time. Offline spectator analysis only. Development only. Validation and confirmation closed. See development/worldrelaydrift16_scores.csv.
+
+## How quickly does post-kill movement reveal the destination?
+
+At one, two and five seconds after the opening kill, refit on ongoing unplanted rounds. Keep the original site ordering and opening features. Compare updated health and live counts plus the two closest surviving players per team to each site, measured at opening positions or refreshed positions. Opening and +32 tick poses matched across caches for all 1,749 rounds. The frozen control uses the same survivors, health and forecast clock as the refreshed model. No later plant or exit enters its features.
+
+Held-series three-class Brier improved over frozen positions by 0.00217 at one second, 0.00552 at two and 0.01768 at five. At five seconds 10 plants and 25 other round endings had passed. On the remaining 1,714 rounds the score fell from 0.46654 to 0.44886 (95% paired series bootstrap improvement 0.01223 to 0.02271). Updating only attackers gave 0.45291 and only defenders 0.46386. The combined gain was 0.01944 on held maps and 0.01695 on held teams.
+
+At five seconds the 50% site rule got 366 of 500 calls right against 357.9 expected, covering 366 of the original 853 plants. Median remaining lead was 10.25 seconds, with 310 hits at least five seconds ahead and 1.53 false alarms per 20 original rounds. Frozen positions produced 345 hits in 488 calls and 290 with five seconds of warning. Only one refreshed hit was at the opposite site. The improvement measures observable progress toward the nearer site and leaves rotations poorly covered.
+
+Next test whether the actual paths of the survivors add to current positions and whether a cross-fitted plant distribution improves winner prediction at the same clock. Offline spectator estimates only. Development only. Validation and confirmation closed. See development/worldrelaycommit16_scores.csv.
