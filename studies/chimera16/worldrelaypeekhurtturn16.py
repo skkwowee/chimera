@@ -7,7 +7,7 @@ from scipy.spatial.distance import cdist
 from worldrelaypeekorder16 import OUT, choice, inputs
 
 
-def main():
+def cohort():
     d, _, s, teams, pair, _, features, i, j = inputs()
     with np.load(OUT / "exactgrid-local.npz") as f:
         idx = pd.Index(f["r"]).get_indexer(d.key)
@@ -62,6 +62,13 @@ def main():
         [start / 45, np.log1p(dist), speed / 30, (error(pre) - start) / 15, shot[u, b], last[u, b] / 8, vis, k, a < 5]
     )
     series = np.unique(s[u], return_inverse=True)[1]
+    return d, teams, pair, series, u, a, b, z, hit, gain, y, start, error(mid), log, mid
+
+
+def main():
+    d, teams, pair, series, u, a, b, z, hit, gain, y, start, mid_error, _, _ = cohort()
+    k = b == d.k.to_numpy()[u]
+    vis = z[:, 6]
     rows = []
 
     def summary(name, p, q):
@@ -132,7 +139,7 @@ def main():
             masks.append((tr, te))
 
         def fit(extra, masks=masks):
-            design = np.column_stack([np.ones(len(y)), z, extra, (start - error(mid)) / 30, error(mid) / 45])
+            design = np.column_stack([np.ones(len(y)), z, extra, (start - mid_error) / 30, mid_error / 45])
             return choice(np.stack([design * 0, design], 1), y, np.ones(len(y)), masks)[:, 1]
 
         base = fit(hit * 0)

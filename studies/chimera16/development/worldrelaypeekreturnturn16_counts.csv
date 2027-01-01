@@ -1,0 +1,9 @@
+group,n,turns,rounds,post,confirmed
+dead_by16,233,33,73,34,6
+already_firing,313,39,93,178,21
+same_tick_only_prior,10,2,3,8,0
+new_shot,37,7,13,37,11
+quiet,125,16,44,0,0
+quiet_then_during,40,3,15,0,0
+quiet_then_late,5,1,2,0,0
+confirmed,32,6,9,32,32
