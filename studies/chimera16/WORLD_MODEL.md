@@ -4962,3 +4962,13 @@ Held-series winner Brier was 0.187951 for directed geometry, 0.188019 with motio
 On the 444 comparable higher-value rounds, combined inputs scored 0.215285 versus 0.215598 for geometry (paired series interval for change −0.001165 to +0.000511). Map and team differences were also uncertain. Removing footsteps scored 0.215175. There is no clear evidence that better forecasts of whether combat continues translate into better round predictions here.
 
 Next test ammo, reload and scope state at the opening kill for each candidate against live teammate substitutions, focusing on conditional side and follow-up kills. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekparts16_scores.csv.
+
+## Ammo and scope improve directed identity
+
+At the opening kill, 3,243 of 15,741 live player snapshots had nonpositive active weapon ammo, 113 showed reload and 652 showed scope. Missing fields become zero. Nonpositive ammo can reflect equipment being held, so it cannot identify an empty magazine. Weapon class and firing cooldown are unresolved.
+
+Add each candidate's positive ammo flag, ammo capped at 30, reload and scope to the movement and cue model. Held-series 41-class Brier fell from 0.560700 to 0.550810. Positive ammo alone reached 0.552811 and scope alone 0.560762. A one-tick earlier snapshot scored 0.551399. Rotating just these features among living teammates scored 0.561596.
+
+Given 822 qualifying next kills, conditional ordered attacker and victim Brier improved from 0.757110 to 0.745998 (paired series bootstrap change −0.01549 to −0.00676). Map and team refits improved by 0.01228 and 0.01181. The gain extends beyond predicting that a kill occurs. Conditional killer-side error rose slightly from 0.207821 to 0.208501. Gains for the opener's 178 follow-up kills and 270 trades were uncertain against baseline. Round-win Brier moved from 0.187751 to 0.187860. No winner promotion.
+
+Next separate the attacker and victim contributions and measure high-confidence false calls and camera coverage with these fields. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekclip16_scores.csv.
