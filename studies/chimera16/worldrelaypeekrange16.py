@@ -49,7 +49,9 @@ def designs(d, i, j, z):
     )
 
 
-def damage(d, i, j):
+def damage(d, i, j, *, timing=False):
+    lead = np.zeros(len(d), int)
+    tied = np.zeros(len(d), bool)
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
     target = np.full(len(d), 40)
@@ -71,9 +73,13 @@ def damage(d, i, j):
         )
         if good.any():
             first = good & (dt == dt[good].min())
+            lead[u] = dt[good].min()
+            tied[u] = np.unique(a[first] * 10 + b[first]).size > 1
             matches = ((i[u, :, None] == a[first]) & (j[u, :, None] == b[first])).any(1)
             if matches.sum() == 1 and np.unique(a[first] * 10 + b[first]).size == 1:
                 target[u] = matches.argmax()
+    if timing:
+        return target, lead, tied
     print("damage", sum(target < 40))
     return target
 

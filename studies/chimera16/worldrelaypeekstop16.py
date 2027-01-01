@@ -80,6 +80,7 @@ def run(
         ("partial", "base"),
     ),
     filename="worldrelaypeekstop16_scores.csv",
+    observer=None,
 ):
     d, _, s, teams, pair, y, features, i, j, direct = inputs(resources=True)
     n = len(d)
@@ -110,6 +111,8 @@ def run(
             losses = {}
             for key, z in designs.items():
                 pred = choice(z, target, np.ones(n), masks)
+                if observer is not None and label == "hit":
+                    observer(d, i, j, split, key, pred, hit)
                 joint = pred[:, :40]
                 cond = joint / joint.sum(1, keepdims=True)
                 losses[key] = dict(joint=((pred - truth) ** 2).sum(1), identity=((cond - truth[:, :40]) ** 2).sum(1))
