@@ -9,10 +9,10 @@ from worldrelaypeekconvert16 import OUT, damage, fit, history, inputs, inventory
 NAMES = ["direct", "aux", "joint", "stop", "isolated"]
 
 
-def train(direct, z, side, win, hit, tr, te):
+def train(direct, z, side, win, hit, tr, te, *, frozen=None):
     torch.manual_seed(160)
     copies = 3
-    n = len(NAMES)
+    n = len(NAMES) if frozen is None else 6
 
     def gpu(v):
         return torch.as_tensor(v, device="cuda", dtype=torch.float32)
@@ -23,22 +23,41 @@ def train(direct, z, side, win, hit, tr, te):
     def flag(v):
         return gpu(v).repeat_interleave(copies)[:, None].bool()
 
-    aux = flag([0, 1, 1, 1, 1])
-    mixture = flag([0, 0, 1, 1, 1])
-    stop = flag([0, 0, 0, 1, 1])
-    isolate = flag([0, 0, 0, 0, 1])
+    if frozen is None:
+        aux = flag([0, 1, 1, 1, 1])
+        mixture = flag([0, 0, 1, 1, 1])
+        stop = flag([0, 0, 0, 1, 1])
+        isolate = flag([0, 0, 0, 0, 1])
+    else:
+        # direct, auxiliary, joint, fixed linear, residual auxiliary, residual joint
+        aux = flag([0, 1, 1, 0, 1, 1])
+        mixture = flag([0, 0, 1, 1, 0, 1])
+        stop = flag([0, 0, 0, 1, 0, 0])
+        isolate = flag([0] * 6)
+        fixed = flag([0, 0, 0, 1, 0, 0])[:, :, None]
+        skip = flag([0, 0, 0, 1, 1, 1])[:, :, None]
     encoder = init(z.shape[2], 8)
     score = init(8, 1)
+    if frozen is not None:
+        with torch.no_grad():
+            score[3 * copies :].zero_()
     head = init(direct.shape[1] + 32, 1)
     shifts = torch.zeros(n * copies, 1, 2, device="cuda", requires_grad=True)
     opt = torch.optim.Adam([encoder, score, head, shifts], lr=0.025)
 
     def prepare(mask):
-        return gpu(direct[mask]), gpu(z[mask]).flatten(0, 1), gpu(side[mask])
+        return (
+            gpu(direct[mask]),
+            gpu(z[mask]).flatten(0, 1),
+            gpu(side[mask]),
+            None if frozen is None else gpu(np.log(frozen[mask])),
+        )
 
-    def forward(x, a, team):
+    def forward(x, a, team, offset):
         h = torch.tanh(a @ encoder)
         logits = (h @ score).reshape(n * copies, -1, 41)
+        if offset is not None:
+            logits = torch.where(skip, offset + torch.where(fixed, 0.0, logits), logits)
         edge = h.reshape(n * copies, -1, 41, 8)[:, :, :40]
         pooled = []
         for group in [team, 1 - team]:

@@ -5142,3 +5142,13 @@ Encode each of 40 live enemy pairs and the null alternative with a shared eight-
 Series winner Brier was 0.188253 direct, 0.188206 auxiliary, 0.188266 joint, 0.188276 stopped and 0.188367 isolated. No variant clearly beat direct across series, map or team refits. The joint versus stopped series difference was −0.000010 with paired interval −0.000036 to +0.000014.
 
 The isolated model named the correct pair on 56.0% of 373 unique first hits versus 55.2% joint. Its series damage Brier of 0.263721 trails the earlier linear pair choice model's 0.230905. This limits conclusions about transferring high-quality transitions to winning. Next add a linear skip to the directed logits and compare a frozen, fold-fitted linear transition model against the neural branch. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekgradient16_scores.csv.
+
+## Cross-fitted damage forecasts improve the matched winner model
+
+Fit the linear first-damage model inside each outer training fold. Give training rows predictions from four inner series folds and outer test rows predictions from the full outer training set. Freeze those log probabilities or add a zero-initialized neural correction per pair. Keep the winner architecture, three initializations, 40 steps and side-specific averaging from the gradient study. The fixed arm trains the winner head with predicted side mass and no neural damage loss. Its test probabilities reproduced the earlier linear model across all splits.
+
+On 1,749 openings, fixed versus matched direct winner Brier was 0.187699 versus 0.188253 by series, 0.190317 versus 0.190816 by map and 0.189170 versus 0.189644 by team. Paired series intervals for the change excluded zero in all three, with series change −0.000554 (−0.000922 to −0.000155). Conditional attacker–victim accuracy increased from 55.2% with the neural joint model to 64.3% with fixed linear predictions on 373 unique first hits.
+
+The residual joint arm scored 0.187532 versus 0.188168 with residual auxiliary supervision alone. It beat auxiliary on winner Brier across all splits but worsened damage Brier on all three (series 0.230160 versus 0.228017). Its advantage over fixed was uncertain. These repeated development comparisons support keeping the frozen model as a control. They do not establish a causal effect or independent confirmation.
+
+Next block winner gradients through residual pair probabilities and compare against frozen side mass with within-side wrong-player assignments. Test whether ordered identity adds value beyond side when scoring a second exchange. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekskip16_scores.csv.
