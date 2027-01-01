@@ -5348,3 +5348,13 @@ At the first qualifying sample of each of 170 shared triples, trace separate hea
 Separately predict each named attacker's firearm damage to a named enemy within one second of opening, using opening-only overlap flags and interactions with alignment. The series top 50 calls, limited to one per round, were 43 correct with seven false alarms and median lead 203 ms to first damage by that pair. This covers only 7.4% of rounds with damage from an eligible pair. The baseline already achieved the same result. Front overlap worsened series log loss from 0.036637 to 0.036648. Extending rays beyond the target gave negligible change. Keep baseline.
 
 Next separate continued fire from newly engaged pairs in the high-confidence calls and measure coverage with longer lead. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekpressurebody16_counts.csv and worldrelaypeekpressurebody16_scores.csv.
+
+## How much advance warning do the 43 correct calls give?
+
+The earlier series baseline reproduced across splits. In its top 50 directed calls, 19 pairs already exchanged firearm damage during opening−63 through opening inclusive, and 46 had at least one player fire. Of 43 correct, 41 landed before 500 ms. Just one call had no recent pair damage and predicted the first direction of damage at least 500 ms ahead. An actor's discharge does not identify a target.
+
+Fit all eligible directions at the opening and separately rank pairs without recent mutual damage (fresh), then the subset where neither player fired in that window (silent). For any directed damage through tick 64, the series baseline caught 38/50 fresh and 22/50 silent. Gunfire, pair damage and footstep emissions improved fresh log loss across all splits but yielded 36/50 fresh series calls. Hearing and awareness remain unknown.
+
+Train a stricter outcome requiring first firearm damage in that direction in ticks 32–64 and strictly before reverse damage. Early hits remain negatives. In the 50 highest ranked fresh series calls, baseline got eight correct, 17 too early, 24 without the named hit and one with a competing direction or tie. Correct calls covered 8/293 positive rounds with 773 ms median lead. Added cues gave five correct at 34.8% mean forecast. These calls are too unreliable for commentary.
+
+Next model early, late and absent first damage as competing outcomes and check high-score calibration. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekfreshlead16_scores.csv and worldrelaypeekfreshlead16_calls.csv.
