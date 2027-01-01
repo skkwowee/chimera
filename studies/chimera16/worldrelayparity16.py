@@ -6,7 +6,7 @@ from worldrelaychoice16 import fit
 from worldrelaytempo16 import OUT, inputs
 
 
-def cohort(*, details=False):
+def cohort(*, details=False, geometry=None):
     d, x, m, clear, angle = inputs()
     n = len(d)
     t = np.arange(n)
@@ -60,6 +60,8 @@ def cohort(*, details=False):
     teams = d.demo.str.split(r"-m[0-9]+-", regex=True).str[0].str.split("-vs-")
     assert (teams.str.len() == 2).all()
     pair = teams.map(lambda v: "|".join(sorted(v))).to_numpy()
+    if geometry is not None:
+        designs["geometry"] = geometry(x, clear, angle, friends, m)
     if details:
         resources = np.column_stack(
             [(x[:, :, 5:8] * mask[:, :, None]).sum(1) / [100, 100, 5000] for mask in [friends, m]]
