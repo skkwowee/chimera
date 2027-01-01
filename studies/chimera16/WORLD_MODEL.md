@@ -5418,3 +5418,13 @@ At five switches per 100 training openings, series refits switched 98 times acro
 Ten of the 98 cuts coincided with the opener killing or dying to opposing gunfire in the next half-second. Six of those lacked a qualifying new view. That action may still be visible elsewhere. A separate penalty for leaving such action reduced these conflicts at the three-switch training budget. Swapped emissions remained competitive. These counts describe sampled geometry and omit actual footage quality.
 
 Next score continuing opener action and fresh exchanges together with the same exposure checks. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekcamgain16_scores.csv.
+
+## Did cuts lose the opener's next fight?
+
+Score the earliest opposing firearm damage and earliest opposing firearm kill separately in ticks 1–32, including previously engaged pairs. Use the same two pre-event exposure samples and eight-tick delay only for switches. An event qualifies if either participant offers the selected view. Tied pairs share credit at most once per opening. Continuing means at least one tied pair had recent mutual damage. Score the first kill involving the opener separately even if it came later.
+
+Reproducing the previous series policy at five training cuts per 100 openings gave 98 switches. Of ten cuts coinciding with the opener killing or dying, none offered the required two samples from the opener's view. Four did from the replacement view. This cannot exclude disruption of action outside those samples. In team refits one such qualifying opener view was lost.
+
+Across 1,749 openings, 196 had a follow-up kill and 79 allowed qualifying coverage under the assumed initial camera and latency. Series coverage rose from 48 holding to 63 with switches (15 gains, zero losses). Map and team refits reached 63 and 60. Earliest damage coverage rose from 75 to 92 in series (18 gains, one loss). Training directly on all damage, kills or both did not consistently improve the original policy. These scores count sampled visibility proxies, without viewing rendered footage.
+
+Next stress-test at longer switch delays and stricter setup durations. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekcamaction16_scores.csv.

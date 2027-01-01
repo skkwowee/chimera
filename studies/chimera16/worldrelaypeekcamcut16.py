@@ -6,7 +6,7 @@ from worldrelaypeekpairalert16 import OUT, cues, inputs, labels, logistic, thres
 from worldrelaypeekpressure16 import clocks
 
 
-def dataset():
+def dataset(*, details=False):
     d, _, s, teams, pair, _, features, i, j = inputs()
     n = len(d)
     r = np.arange(n)[:, None]
@@ -58,6 +58,24 @@ def dataset():
             2,
         )
 
+    if details:
+        return (
+            d,
+            s,
+            teams,
+            pair,
+            design("full"),
+            truth,
+            delayed,
+            hold,
+            i,
+            j,
+            stamp,
+            ready,
+            membership,
+            bank["full"][:, :40],
+            rev,
+        )
     x = design("full")
     swap = design("swap")
     return d, s, teams, pair, x, swap, truth, delayed, stable, involved, hold, clock, i, j, stamp
