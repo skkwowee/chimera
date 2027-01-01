@@ -4972,3 +4972,13 @@ Add each candidate's positive ammo flag, ammo capped at 30, reload and scope to 
 Given 822 qualifying next kills, conditional ordered attacker and victim Brier improved from 0.757110 to 0.745998 (paired series bootstrap change −0.01549 to −0.00676). Map and team refits improved by 0.01228 and 0.01181. The gain extends beyond predicting that a kill occurs. Conditional killer-side error rose slightly from 0.207821 to 0.208501. Gains for the opener's 178 follow-up kills and 270 trades were uncertain against baseline. Round-win Brier moved from 0.187751 to 0.187860. No winner promotion.
 
 Next separate the attacker and victim contributions and measure high-confidence false calls and camera coverage with these fields. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekclip16_scores.csv.
+
+## Attacker and victim equipment play different predictive roles
+
+For each of 40 possible directed pairs, add the four inventory fields only for the candidate attacker, only for the candidate victim, or for both. Both roles are hypotheses at prediction time. Conditional on 822 qualifying next gun kills, held-series pair Brier moved from 0.757110 to 0.746231 with attacker fields, 0.761025 with victim fields and 0.745998 with both. Attacker-only improved map and team refits by 0.01220 and 0.01170. Its attacker marginal improved from 0.672119 to 0.659700. The extra pair gain from victim fields was uncertain. Inventory can proxy weapon class.
+
+Over all 1,749 rounds, at 50% predicted probability the full model named 149 pairs, 85 correct versus 95.11 expected. Only 60 correct calls allowed 250 ms of setup and nine allowed a second. Baseline had 85 correct in 148 calls. Improved probability scores did not increase correct calls at this threshold.
+
+With 437 retrospective cuts ranked within held folds by expected involvement gain after 250 ms, the full model covered 572 qualifying kills including holds versus 561 baseline. Of those cuts, 184 were timely, 30 late and 223 missed. Map and team refits gained four and nine at their respective budgets, with intervals spanning zero. Camera miss loss counts all rounds without a timely participant match. Expected counts in the calls table refer to timely switches for camera rows and exact ordered matches at any lead for pair rows.
+
+Next check if attacker inventory still helps within similar weapon groups and whether a training-only calibration step reduces high-confidence false calls. Development spectator analysis only. No claim of visible action. Validation and confirmation closed. See development/worldrelaypeekroles16_scores.csv and development/worldrelaypeekroles16_calls.csv.
