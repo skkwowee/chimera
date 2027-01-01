@@ -6,7 +6,7 @@ from worldrelaychoice16 import fit
 from worldrelaytempo16 import OUT, inputs
 
 
-def cohort():
+def cohort(*, details=False):
     d, x, m, clear, angle = inputs()
     n = len(d)
     t = np.arange(n)
@@ -15,6 +15,7 @@ def cohort():
         log = f["events"]
     lead = np.full(n, 999)
     kind = np.zeros(n, int)
+    change = np.zeros(n, int)
     for i, row in enumerate(d.itertuples()):
         lo, hi = np.searchsorted(log[:, 0], [row.key, row.key + 1])
         _, stamp, a, b, gun, evt, _ = log[lo:hi].T
@@ -27,6 +28,8 @@ def cohort():
         if len(ids) != 1:
             continue
         j = ids[0]
+        assert 0 <= b[j] < 10 and b[j] != row.v
+        change[i] = 1 if b[j] // 5 == row.v // 5 else -1
         if (
             gun[j]
             and 0 <= a[j] < 10
@@ -57,6 +60,11 @@ def cohort():
     teams = d.demo.str.split(r"-m[0-9]+-", regex=True).str[0].str.split("-vs-")
     assert (teams.str.len() == 2).all()
     pair = teams.map(lambda v: "|".join(sorted(v))).to_numpy()
+    if details:
+        resources = np.column_stack(
+            [(x[:, :, 5:8] * mask[:, :, None]).sum(1) / [100, 100, 5000] for mask in [friends, m]]
+        )
+        return d, lead, kind, designs, s, teams, pair, resources, change
     return d, lead, kind, designs, s, teams, pair
 
 
