@@ -4292,3 +4292,13 @@ Held-series occurrence log loss fell from 0.405010 to 0.397086. The paired 95% s
 Adding both sets of probes to both heads worsened conditional identity log loss from 0.617994 to 0.620874 and reduced correct first choices from 531 to 527 among 721 trades. Rotating probes among live helpers preserved pooled risk by construction. The occurrence result gives no evidence that the model can identify who will swing more accurately. The helper risk variant was explored after seeing the combined results. These are development estimates only.
 
 Next test whether a second defender covers each helper's projected firing position. Compare safe versus unrestricted openings on named trade and subsequent survival. Keep advice separate from spectator information. Validation and confirmation closed. See development/worldrelaystage16_scores.csv.
+
+## Does another opponent cover the projected peek?
+
+Among 722 helper–killer pairs with a feasible sampled firing position, another living opponent had estimated access to every such position for 68 pairs. A further 35 had both covered and uncovered options. Freeze defenders at the initial sample and check access and aim to the shifted helper. The current-position control includes defender count, nearest distance, access and alignment. All models retain the previous lateral route features in the occurrence head.
+
+In 3,158 episodes there were 721 returns. Within one second 63 traders died, including 62 killed by another opponent. Ten rounds ended before the full second and 648 traders survived the window. Fit separate forecasts for a named return and for a named return with full survival, counting short exits as negatives for the joint event.
+
+Adding endpoint coverage to both heads lowered held-series trade Brier from 0.158100 to 0.157047. The paired 95% series interval for the change was −0.002356 to +0.000292. The joint survival score moved from 0.147849 to 0.147382. Both scores moved in the same direction on map and team refits, with all intervals crossing zero. Swapping endpoint features across live teammates while keeping pooled risk fixed scored 0.157262 for trades. Correct player assignment remains unresolved.
+
+In the top 100 distinct rounds selected offline, the full model got 68 trades right against 77.1 expected and 65 surviving traders against 72.4 expected. Both had median lead 375 ms to the return. These probes describe possible positions from spectator data. Next compare with per-helper unrestricted openings in the choice head and a control that rotates defenders' aim while preserving access. Development only. Validation and confirmation closed. See development/worldrelaysafe16_scores.csv.

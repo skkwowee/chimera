@@ -10,7 +10,7 @@ from worldrelayland16 import OUT, degrees, rays, read, rotate, run
 from worldrelaywho16 import choose
 
 
-def probes(d, pose, r, v, k, seconds, side, access):
+def probes(d, pose, r, v, k, seconds, side, access, *, endpoints=None):
     def probe(slot):
         shifts = np.array([-40, 40, -80, 80])
         moved = np.repeat(pose[r], 4, axis=0)
@@ -35,6 +35,9 @@ def probes(d, pose, r, v, k, seconds, side, access):
                 ok[ind] &= free(scene, start + shift, stop + shift).reshape(-1, 4)
             ok[ind] &= ~free(scene, stop + [0, 0, 18], stop - [0, 0, 24]).reshape(-1, 4)
             del mesh, scene, tri
+
+        if endpoints is not None and slot is v:
+            endpoints.append((ok & line, moved[row, v[:, None], :3]))
 
         def bins(mask):
             return np.c_[mask[:, :2].any(1), mask[:, 2:].any(1)]

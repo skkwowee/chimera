@@ -8,7 +8,7 @@ from worldrelaylane16 import probes
 from worldrelayview16 import OUT, choose, controls, fit, main, read, rotate, updates
 
 
-def routes(d, lead, i, m, active, extra):
+def routes(d, lead, i, m, active, extra, *, endpoints=None):
     z = read()
     a = np.flatnonzero(active)
     src = d.source_row.to_numpy()[a]
@@ -23,7 +23,15 @@ def routes(d, lead, i, m, active, extra):
     side = toward[:, [1, 0, 2]] * [-1, 1, 0]
     side /= np.linalg.norm(side, axis=1, keepdims=True).clip(min=1)
     hf, hl, kf, kl = probes(
-        d.iloc[a].reset_index(drop=True), now, r, v, k, seconds, side, extra[a[r], v, 1].astype(bool)
+        d.iloc[a].reset_index(drop=True),
+        now,
+        r,
+        v,
+        k,
+        seconds,
+        side,
+        extra[a[r], v, 1].astype(bool),
+        endpoints=endpoints,
     )
     out = np.zeros((*m.shape, 12))
     out[a[r], v] = np.c_[hf, kf, hl, kl]
