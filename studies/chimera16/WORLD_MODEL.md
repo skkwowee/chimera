@@ -4748,3 +4748,13 @@ At the one-in-six training target, held series gave 109 correct pairs in 258 cal
 For the five-false-per-100 target, joint held-series alerts caught 77 in 151 with 4.96 false calls per 100 candidate rounds. The map and team rates overshot at 5.63 and 5.43. This is an offline spectator simulation. Neither actual camera visibility nor round-win impact was measured.
 
 Next compare a single player selected by total involvement probability with following an endpoint of the most probable pair. Check whether the camera faces the opening and whether either player survives to trade. Development only. Validation and confirmation closed. See development/worldrelayselect16_scores.csv.
+
+## Which player should a spectator follow?
+
+Freeze the joint model's first calls and sum each player's five opposing pair probabilities, retaining quiet and ambiguous mass. Compare the highest involvement probability with the better aligned endpoint of the top pair, the opposite endpoint and alignment-weighted involvement with or without projected sight. Previous alert and exact pair counts reproduced.
+
+Of 258 held-series alerts, 140 had a qualifying opening within 16–192 ticks. Highest involvement chose a participant 127 times versus 121 for the better aligned endpoint (paired series bootstrap difference 0 to 13). Ninety had at least half a second of lead. Raw confidence implied 160.8 correct, so treat this as a ranking. Participant counts improved by four on map and six on team refits. Only 14 of the 127 faced within 30 degrees of the actual opponent with estimated clear sight at alert time. Actual camera footage at impact remains unverified.
+
+The objective matters. Highest involvement selected the unique opening damager 57 times. Alignment-weighted involvement selected that player 79 times in 122 participant hits. Among those 122, 50 selected players died within three seconds of first damage and seven had a teammate kill their killer by that deadline. Count only strictly later opposing firearm returns after firearm deaths. Such outcomes are retrospective and cannot imply the value of a decision.
+
+Next explicitly model the direction of first damage and test shooter choice against alignment weighting. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypov16_scores.csv.
