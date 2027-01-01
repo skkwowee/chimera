@@ -4784,3 +4784,13 @@ Among 777 clocks with an unambiguous damaging player, 263 opened at ticks 16–6
 Separate direction fits improved delayed log loss from 0.65507 to 0.64806 but worsened immediate loss from 0.60442 to 0.62126. The overall score slipped from 0.63900 to 0.63956. A follow-up model sharing coefficients except for the immediate aim, line and line-weighted aim adjustment reached 0.63795. Gains of 0.00148 on map and 0.00124 on team refits also had paired series bootstrap intervals spanning zero.
 
 The shared model identified 72 opening damagers and 64 exact attacks in 258 alerts versus 72 and 62 pooled. The prior direction report reproduced byte for byte. Next test how well the conditional timing estimates translate into unconditional early pair probabilities against direct short-window alerts. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaydecay16_scores.csv.
+
+## Predicting the opening pair and timing without knowing either
+
+For each of 25 possible pairs multiply its predicted 16–192 tick opening probability by the probability of 16–64 ticks conditional on that pair. Fit timing on all qualifying training pairs including reciprocal hits. Score all 5,197 clocks across 1,492 candidate rounds, assigning residual mass to no qualifying short pair. Compare a direct short model and a constant conditional rate. Only 264 rounds had a qualifying short opportunity.
+
+Held-series joint log loss improved from 0.32427 direct to 0.31409 factored. The loss for whether a qualifying event occurs fell from 0.23248 to 0.22699. The contribution from pair identity fell from 0.09179 to 0.08710. Both components improved on map and team refits too. Paired series bootstrap intervals excluded zero for both components across all three splits. Summed 26-class Brier moved from 0.13891 to 0.13821 with uncertainty spanning zero.
+
+At the one-in-six training target, 88/254 first calls were correct versus 83/242 direct. The model expected 97.7 and only 46 gave half a second of lead. At the lower burden target both got 52 right, with 131 versus 139 alerts. Map refits lost two hits at the larger budget. The probability gain has yet to produce a consistent camera improvement.
+
+Next test whether pair-specific opening timing improves a matched round winner model using nested forecasts. Development spectator analysis only. Validation and confirmation closed. See development/worldrelayshortpair16_scores.csv.
