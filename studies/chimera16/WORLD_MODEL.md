@@ -4586,3 +4586,13 @@ On 666 development triggers, classify four futures by opposing firearm return an
 Held-series winner Brier was 0.16928 direct, 0.17015 auxiliary and 0.17045 weighted at three seconds. The weighted model improved by 0.00084 on team refits but all paired series bootstrap intervals against direct included zero at both horizons. Three-second return calls at 50% caught 287/375 with 119 false alarms across 666 triggers, 288.3 expected hits and median lead 26 ticks. No promotion.
 
 Next test whether the extra kill can be anticipated using exposure of a second opponent and allied cover, controlling for manpower and equipment. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaycost16_scores.csv.
+
+## Who actually dies to the follow-up shot?
+
+Of 168 original killers who scored another firearm kill within three seconds of first sampled contact, 148 first killed the opponent already most closely aligned toward them. This includes 30 of the 38 who were themselves traded in that window. No first follow-up victims tied. Only eight of the other 20 victims had an estimated clear line from the killer at contact. These are retrospective identities conditional on a follow-up kill. The unconditional frequency of killing that aligned opponent first was 148/666.
+
+Add exposure of other opponents to the immediate readiness baseline, then helper counts and ranges on both sides, then the strongest helper alignment overall and beyond 50 degrees from the target's heading. The angle is a geometry proxy. Actual attention is unknown. Only 110 contacts had estimated support lines on either side. Rotating aim errors among living helpers on the same team while retaining access and distance changed 88 inputs.
+
+Held-series follow-up Brier worsened from 0.16748 to 0.16827. At 50%, hits rose from 23 to 25 of 168 but false calls increased from 14 to 18. The full model expected 24.8 hits with median correct lead 24 ticks. Three-second return and winner Brier also worsened slightly. Paired series bootstrap intervals for full versus baseline included zero on series, map and team refits. The rotated control even beat real alignment on map return Brier. Earlier immediate scores reproduced byte for byte.
+
+Next model the competing outcomes of the aligned duel directly, separating third-party interruptions and unresolved fights. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaycover16_scores.csv.
