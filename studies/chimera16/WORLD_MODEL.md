@@ -5302,3 +5302,13 @@ Among the 125 silent cases, 40 had shots by that teammate during the turn window
 Predict the same turn among 485 pairs using only features available by tick 16, conditioning on observer survival through tick 32. Add injury timing and observer fire to the earlier controls. Adding injured teammate pre, same-tick and post flags worsened team Brier from 0.117410 to 0.120089 (paired change interval +0.000705 to +0.004572). Another live ally's flags scored 0.117473. Series top 50 calls had 12 correct out of 64 turns and 38 false alarms, with mean forecast 37.7%. Keep baseline.
 
 Next test shared focus directly by predicting whether two allies damage the same opponent within one second versus a product of individual probabilities. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekreturnturn16_counts.csv and worldrelaypeekreturnturn16_scores.csv.
+
+## Two allies damaging one target
+
+At each of 1,749 opening deaths enumerate 70 unordered live ally pairs with a specified enemy. Count both allies dealing opposing firearm damage to that enemy during ticks 1–64. There were 56 positive triples in 45 rounds, four with simultaneous first hits. Three shooters can generate three positives. This measures shared damage, without assuming coordination or a trade.
+
+Fit individual directed damage probabilities from opening aim, clearance, projected access, distance, resources and roles. Compare their product with logistic models trained directly on shared damage using averaged features and optionally absolute gaps in geometry and access. In series refits the individual model expected 933.1 directed hits versus 934 observed. The product expected 62.5 shared hits versus 56 observed. The joint model expected 55.4. Joint Brier improved from 0.000479 to 0.000453 but log loss worsened from 0.002225 to 0.002563 (paired series bootstrap change +0.000155 to +0.000501). Map and team refits agreed on this tradeoff. The small Brier values reflect extreme rarity across 122,430 triples.
+
+Take one highest-scoring triple per round and rank the top 50. Series product calls averaged 36.1% probability but only seven were correct, covering 7/45 positive rounds with 438 ms median lead to the second hit. Joint calls averaged 16.6% and five were correct. Neither is ready for commentary.
+
+Next calibrate the product inside training folds and test whether target health explains high-confidence errors where a first kill prevents a second hit. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekjointfocus16_scores.csv and worldrelaypeekjointfocus16_calls.csv.
