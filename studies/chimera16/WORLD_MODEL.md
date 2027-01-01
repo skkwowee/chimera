@@ -5428,3 +5428,11 @@ Reproducing the previous series policy at five training cuts per 100 openings ga
 Across 1,749 openings, 196 had a follow-up kill and 79 allowed qualifying coverage under the assumed initial camera and latency. Series coverage rose from 48 holding to 63 with switches (15 gains, zero losses). Map and team refits reached 63 and 60. Earliest damage coverage rose from 75 to 92 in series (18 gains, one loss). Training directly on all damage, kills or both did not consistently improve the original policy. These scores count sampled visibility proxies, without viewing rendered footage.
 
 Next stress-test at longer switch delays and stricter setup durations. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekcamaction16_scores.csv.
+
+## Latency limits the value of switching
+
+Replayed the same 98 series switches with simulated delays of 0, 125 and 250 ms. Holding the opening killer covered 48 follow-up kills under the two-sample exposure criterion. The policy covered 68, 63 and 51 respectively. At 250 ms only 57 were possible even with perfect selection. Map and team refits both reached 50. Refitting for 250 ms achieved 50 series and 49 each for map and team. Original action scores reproduced byte for byte.
+
+Requiring three samples spanning 250 ms reduced series coverage at 125 ms latency to 31 versus 28 holding. A 250 ms delay plus 250 ms setup leaves no strictly pre-event opportunity for the replacement within this half-second horizon. This is a consequence of the measurement window. Without exposure checks, participant-only coverage at 125 ms was 128 versus 113 holding, including three losses and 18 gains. Camera utility depends on actual delay, frame visibility and viewing duration, none measured here.
+
+Next return to round prediction and test whether predicted follow-up exchanges and survival help beyond matched opening state and auxiliary-only controls. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekcamlatency16_scores.csv.
