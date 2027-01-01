@@ -1,0 +1,13 @@
+cutoff,short,group,n,same_tick,linked,helper_first,killer_first
+8,True,all,133,32,11,61,40
+8,True,old_closer,102,22,5,52,25
+8,True,new_closer,31,10,6,9,15
+8,False,all,192,9,40,75,88
+8,False,old_closer,54,7,5,24,18
+8,False,new_closer,138,2,35,51,70
+16,True,all,158,37,14,75,47
+16,True,old_closer,120,25,6,62,29
+16,True,new_closer,38,12,8,13,18
+16,False,all,167,4,37,61,81
+16,False,old_closer,36,4,4,14,14
+16,False,new_closer,131,0,33,47,67

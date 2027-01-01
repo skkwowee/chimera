@@ -4346,3 +4346,13 @@ Helpers who fired first linked damage to the killer in 97 of 289 cases (33.6%). 
 Fit three branches for helper first, killer first and all remaining outcomes using only opening-time inputs. Weight branch-specific predictions by estimated branch probabilities on held data. First-damage Brier on held series was 0.598270 versus 0.593534 direct, with 69 versus 70 correct calls per top 100 distinct rounds. First-discharge conversion Brier was 0.380390 versus 0.381857 direct. Neither task improved reliably across series, maps and teams.
 
 Next separate ongoing bursts from fresh shots using only pre-opening gunfire, and test whether the killer is still oriented toward the fallen player. Development spectator estimates only. Validation and confirmation closed. See development/worldrelaydischarge16_counts.csv and development/worldrelaydischarge16_scores.csv.
+
+## Rapid follow-up shots and the previous target
+
+Among 325 openings where the original killer fired first, 133 followed their preceding shot by at most eight ticks. Only 11 of those 133 discharges linked to damage on the helper within two ticks, versus 40 of 192 after longer gaps. With a 16-tick cutoff the corresponding counts were 14 of 158 and 37 of 167. Shots on the opening tick count as history. The gap to the next shot is retrospective and never enters the forecast.
+
+For 102 of the 133 rapid follow-ups, the killer's aim at opening was closer to the fallen player's last sampled living torso position than to the helper. Five linked damage to the helper, compared with six of the remaining 31. These are small observational groups. A short gap does not establish continuous fire, intended target or recoil state.
+
+On all 662 openings, adding angular separation, recent shot counts and alignment to the previous target scored 0.597448 held-series first-damage Brier versus 0.590545 for precise current aim. Reflecting aim about the helper bearing preserved current angular error and scored 0.597740. Neither map nor team refits showed a clear gain over the current-aim model. For hits at least 250 ms away, the expanded model got 35 of the top 100 calls right against 44 expected.
+
+Next investigate competing targets before death. At the first injury, predict whether the shooter damages the same player again, switches opponents or stops. Retain competing deaths and simultaneous hits. Development spectator estimates only. Validation and confirmation closed. See development/worldrelayswitch16_counts.csv and development/worldrelayswitch16_scores.csv.
