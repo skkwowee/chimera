@@ -27,6 +27,7 @@ def data(*, alternatives=False, binding=None, actors=False):
     d = development()[0].iloc[key].reset_index(drop=True)
     d["key"] = key
     d["clock"] = tick + 8
+    d["source_row"] = np.flatnonzero(keep)
     n = len(d)
     r = np.arange(n)
     helpers = alive & (np.arange(10) // 5 == j[:, None] // 5) & (np.arange(10) != j[:, None])
