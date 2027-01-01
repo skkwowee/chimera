@@ -4096,3 +4096,13 @@ For ten controls, randomly cycle the conditional trade versus survival contrast 
 Series winner Brier was .161564 versus .161749 pooled, .161754 state and .161811 shuffled. Differences versus pooled were −.000185 on series, −.000311 on maps and −.000194 on teams. All nine paired 95% series bootstrap intervals excluded zero. These small gains are exploratory. Refits reuse observations and the intervals omit model selection and retraining uncertainty. Follow-up predictions may encode other state differences.
 
 Next remove helper-specific access and aim or substitute a different living opponent in the forecast model while preserving the final readout's state features. This tests whether the gain depends on the actual matchup. Offline development only. Validation and confirmation closed. See development/worldrelayfreeze16_scores.csv.
+
+## Does support have to cover the original shooter?
+
+worldrelaymatch16.py retrains the nested auxiliary model three ways with matched seeds. Preserve the original duel, labels, team resources and helper gunfire and step summaries. Replace only six support features (range, access, aim, access with aim, recent fire with aligned access and reverse threat) with zeros or compute them for a different living opponent nearest in range to the victim compared with the shooter. No maximum distance mismatch is imposed.
+
+Trade scores use each refit's own probabilities. For the separate winner fit preserve all actual state inputs, the actual auxiliary winner logit, kill probability and residual mass. Replace only the conditional trade versus survival contrast and scale by the original combined mass. Refit the ridge readout for each variant. Actual winner scores reproduced the frozen study within 1e-6 on all splits.
+
+Series trade Brier was .074164 against .078215 wrong and .078472 omitted. Gains near .004 persisted across maps and teams. Series winner Brier was .161564 against .161730 wrong (paired difference interval −.000344 to −.000001) and .161716 omitted (−.000317 to +.000010). Winner differences against both controls excluded zero on maps and teams. The change is small and does not show that specific teammate decisions caused a win. This test changes proximity alongside orientation and access.
+
+Next preserve true range and compare access alone with aim and fire assigned to the correct helper versus a rotated living teammate. Track when only one helper is eligible. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaymatch16_scores.csv.

@@ -8,7 +8,7 @@ import torch
 from worldrelayhit16 import OUT, degrees, development, rays, read
 
 
-def data():
+def data(*, alternatives=False):
     z = read()
     x = z["x"][:, z["off"] == 8][:, 0]
     alive = x[:, :, 5] > 0
@@ -104,7 +104,17 @@ def data():
         (helpers * step).max(1),
     ]
     y = (d.win.to_numpy() == (i < 5)).astype(float)
-    return d, np.c_[base, support(i)], code, y, lead
+    actual = np.c_[base, support(i)]
+    if alternatives:
+        ranges = np.linalg.norm(x[:, :, :3] - x[r, j, None, :3], axis=2)
+        possible = alive & (np.arange(10) // 5 == i[:, None] // 5) & (np.arange(10) != i[:, None])
+        other = np.where(possible, np.abs(ranges - ranges[r, i, None]), np.inf).argmin(1)
+        assert possible[r, other].all()
+        wrong = np.c_[base, support(other)]
+        omitted = actual.copy()
+        omitted[:, -6:] = 0
+        return d, np.stack([actual, wrong, omitted]), code, y, lead
+    return d, actual, code, y, lead
 
 
 def train(x, code, y, wt, masks, seed, ablate=False):
@@ -116,11 +126,18 @@ def train(x, code, y, wt, masks, seed, ablate=False):
         return torch.as_tensor(v, device="cuda", dtype=torch.float32)
 
     x, y = gpu(x), gpu(y)
+    variants = x.ndim == 3
+    if variants:
+        assert not ablate and x.shape[0] == 3
+        x = x.repeat_interleave(b, dim=0)
     target = gpu(np.eye(4)[code])
     weights = gpu(np.stack([wt * tr for tr, _ in masks])).repeat(count, 1)
     weights /= weights.sum(1, keepdim=True)
     aux = gpu([0] + [1] * (count - 1)).repeat_interleave(b)[:, None]
     linked = gpu([0, 0] + [1] * (count - 2)).repeat_interleave(b)[:, None]
+    if variants:
+        aux.fill_(1)
+        linked.zero_()
     if ablate:
         active = gpu([[1, 0, 0], [1, 0, 0], [1, 1, 0], [1, 1, 1]]).repeat_interleave(b, 0)[:, None, :]
     params = []
@@ -131,7 +148,7 @@ def train(x, code, y, wt, masks, seed, ablate=False):
         params.extend([w, bias])
         return lambda h: h @ w + bias
 
-    state = layer(x.shape[1], 16)
+    state = layer(x.shape[-1], 16)
     event = layer(16, 4)
     winner = layer(16, 1)
     coef = torch.nn.Parameter(torch.zeros(count * b, 1, 3, device="cuda"))
