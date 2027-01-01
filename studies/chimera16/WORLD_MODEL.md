@@ -4720,3 +4720,11 @@ Of 63,513 observer-clock samples, 1,141 had a recent onset. The unweighted turn 
 Restricting retrospectively to an endpoint still blocked and no subsequent gunfire in the interval left 845 onsets. Observed turns were 15.86% versus 15.87% predicted without the step. Sight between endpoints, sound reception and calls are unknown. This survivor-conditioned development analysis cannot establish an auditory reaction.
 
 Next use exact step timestamps and nominal radius to compare near-boundary turn changes against pre-onset rotation. Spectator analysis only. Validation and confirmation closed. See development/worldrelayonset16_scores.csv.
+
+## Postplant turns near nominal footstep range
+
+Switch to the exact-tick postplant development sample from steporient16. The archived links use emitter position one tick before the step, observer position at onset, fixed bearing and both players alive through 32 ticks afterward. Use blocked static rays at onset and two preceding samples. Estimate inside minus outside yaw discontinuities at 1,100 units with triangular weights, separate linear distance slopes, and optional adjustment for map, observer side, initial angle, height difference and both speeds. Compare signed rotation over the following 32 ticks with the preceding 32 and subtract the analogous jump at silent control clocks. GPU regressions matched CPU least squares on the original samples.
+
+Within 150 units of the boundary, 2,148 step links and 33,300 silent links across 16 series gave an adjusted difference in rotation change of +1.98 degrees (95% paired series bootstrap −8.58 to +13.00). Widening to 300 units gave −1.15 degrees (−6.90 to +5.08). Restricting to continued sampled obstruction and no nearby-in-time gunfire also reversed sign across bandwidths. The estimates are too imprecise to establish a turn response. Nominal radius does not establish sound reception. Overlapping links and survival selection limit interpretation.
+
+Next return to the opening model and rank all 25 pairs jointly with an explicit no-contact outcome, testing exact identity against the angle-selected baseline. Development spectator research only. Validation and confirmation closed. See development/worldrelayradius16_scores.csv.
