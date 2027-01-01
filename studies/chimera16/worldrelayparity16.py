@@ -6,7 +6,7 @@ from worldrelaychoice16 import fit
 from worldrelaytempo16 import OUT, inputs
 
 
-def run():
+def cohort():
     d, x, m, clear, angle = inputs()
     n = len(d)
     t = np.arange(n)
@@ -57,6 +57,12 @@ def run():
     teams = d.demo.str.split(r"-m[0-9]+-", regex=True).str[0].str.split("-vs-")
     assert (teams.str.len() == 2).all()
     pair = teams.map(lambda v: "|".join(sorted(v))).to_numpy()
+    return d, lead, kind, designs, s, teams, pair
+
+
+def run():
+    d, lead, kind, designs, s, teams, pair = cohort()
+    n = len(d)
     draws = np.random.default_rng(16).integers(s.max() + 1, size=(3000, s.max() + 1))
     rows = []
     for split, fold in [("series", s % 5), ("map", d["map"].to_numpy()), ("team", pair)]:
