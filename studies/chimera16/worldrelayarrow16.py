@@ -23,8 +23,8 @@ def direction(x, y, shooter, w, s, outer):
     return 1 / (1 + np.exp(-np.einsum("npc,nc->np", x, beta)))
 
 
-def run():
-    d, (base, selected, bank), lag, pair, _ = observations(range_grid=True, field=context)
+def evaluate(tracking=None):
+    d, (base, selected, bank), lag, pair, _ = observations(range_grid=True, field=context, tracking=tracking)
     r = d.key.to_numpy()
     t = d.seconds.to_numpy()
     s = np.unique(d.series, return_inverse=True)[1]
@@ -93,7 +93,8 @@ def run():
 
         facing = marginal(values[:, :, None] * align).argmax(1)
         u = np.arange(len(y))
-        for name in ["ratio", "side", "aim", "current", "forward", "reverse", "swap"]:
+        models = ["ratio", "side", "aim", "current", "forward", "reverse", "swap"] if tracking is None else list(bank)
+        for name in models:
             if name == "ratio":
                 p = align[:, :, 0] / align.sum(2)
             elif name in ("aim", "side"):
@@ -108,7 +109,7 @@ def run():
             correct = valid & (best == 2 * y + (shooter >= 5))
             home = p[u, y.clip(max=24)].clip(1e-7, 1 - 1e-7)
             loss = -np.log(np.where(shooter < 5, home, 1 - home))
-            if name == "ratio":
+            if name == models[0]:
                 baseline = loss
             diff = w * valid * (loss - baseline)
             low, high = np.quantile(boot(diff) / boot(w * valid), [0.025, 0.975])
@@ -138,7 +139,11 @@ def run():
                         gain_high=hi,
                     )
                 )
-    df = pd.DataFrame(rows)
+    return pd.DataFrame(rows)
+
+
+def run():
+    df = evaluate()
     old = pd.read_csv(OUT / "worldrelaypov16_scores.csv")
     for k, j in [("calls", "calls"), ("facing", "shooter")]:
         np.testing.assert_array_equal(df[df.model == "forward"][k], old[old.model == "facing"][j])

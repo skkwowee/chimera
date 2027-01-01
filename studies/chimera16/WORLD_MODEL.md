@@ -4768,3 +4768,11 @@ Given the actual pair, held-series weighted direction log loss was 0.6530 for a 
 Across all 258 held-series calls the forward model identified 72 opening damagers against 101.5 expected, with 47 giving half a second of lead. The most probable ordered attack was right 62 times. The earlier alignment-weighted spectator rule picked 79 correct shooters. Its result reproduced. Direction training did not improve the camera selection across refits. These are offline development forecasts and do not establish what was visible.
 
 Next test whether previous line access and angular closing speed distinguish established aim from a brief crossing. Validation and confirmation closed. See development/worldrelayarrow16_scores.csv.
+
+## Did the crosshair move or did the opponent enter it?
+
+Keep the opening probabilities and first alert clocks fixed. Evaluate earlier view angles on current positions to separate angular improvement by rotation from change under frozen orientation. Use 125 and 500 ms histories, clipping signed changes at 30 degrees. Flag an aim hold when both earlier and current angles point within five degrees of the current target. The prior sight feature uses wall and smoke estimates at −32 ticks. It cannot establish continuous visibility. The original direction table reproduced byte for byte.
+
+On 777 unambiguous opening clocks, adding both short and long motion, rotation, hold and prior line features to the forward model worsened conditional direction log loss from 0.63900 to 0.64193 on held series. Loss also worsened by 0.00961 on map and 0.01052 on team refits, with paired series bootstrap intervals excluding zero for those two splits. The short rotation and movement model identified 74 first damagers in 258 series calls, versus 76 with substituted earlier teammate orientation and 79 for the existing alignment-weighted rule.
+
+The full history model named 65 exact attacks versus 62 for forward alone on series. This small count gain does not justify replacing the model given poorer probability estimates. Next test whether an explicit timing split helps, since an aim advantage may expire before a delayed exchange. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaytrack16_scores.csv.
