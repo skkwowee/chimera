@@ -4466,3 +4466,13 @@ On held series, adding history to the auxiliary model lowered race Brier from 0.
 The direct killer-side winner model using current features scored 0.19040 Brier. Adding auxiliary race supervision scored 0.19100 and feeding detached predicted race probabilities to the winner scored 0.19102. With actual histories the corresponding scores were 0.19145, 0.19235 and 0.19239. These are jointly trained heads with identical initializations and held-series evaluation. No realized race label enters the winner inputs. Retain the direct baseline. The short-horizon signal has yet to improve winner prediction.
 
 Next separate movement, turns and emissions in the race model, with paired actual-versus-swapped intervals. Test whether spatial context such as an isolated defender changes the value of a predicted return. Development only. Validation and confirmation closed. See development/worldrelayimpact16_scores.csv.
+
+## Which history cue helps anticipate the next exchange?
+
+Refit the five-seed auxiliary model with each history block alone, retaining current inputs. Compare each with the same block taken from a geometry-matched living teammate. Current and full-history race scores reproduce the previous run within 0.00001. In 1,749 development rounds the clearest single cue was how recently the selected survivor fired during the half-second before the opening death.
+
+Gunfire reduced four-class race Brier from 0.20011 to 0.19637 on held series, 0.20133 to 0.19653 on held maps and 0.20190 to 0.19758 on held teams. The paired series bootstrap interval for the series improvement was 0.00023 to 0.00746. Against swapped gunfire the improvement was 0.00270 with an interval spanning zero on series. Map and team refits favored the correct player with intervals excluding zero. These exploratory intervals share rounds and do not correct for multiple comparisons. Steps alone had little effect. Movement alone increased loss on all splits.
+
+At the same 25% direction threshold, gunfire gave 102/217 correct calls with 41 at least 250 ms ahead versus 92/200 with 34 early enough. False alarms rose from 1.23 to 1.32 per 20 rounds. Winner Brier worsened slightly from 0.19100 to 0.19149. A logged shot may indicate an ongoing engagement. It does not establish that a player heard or reacted to it.
+
+Next test the value of a predicted return against site isolation using worldsiteaccess16.distances on the opening poses. Compare the killer's route proximity and the nearest supporting CT at the site closest to an attacker, with opposite-site and no-interaction controls. Development only. Validation and confirmation closed. See development/worldrelaycue16_scores.csv.
