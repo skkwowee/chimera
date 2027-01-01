@@ -4952,3 +4952,13 @@ For the same 1,749 opening kills, aggregate directed probabilities by which side
 Candidate movement and emissions without the extra neighboring features scored 0.187751 versus 0.188634 direct. The paired series interval for the change was −0.001743 to −0.000003. Map and team refits improved by 0.001258 and 0.000856, with the team interval crossing zero. Predicting the same transitions from the pooled direct features scored 0.188226. The directed advantage over this stronger comparison was uncertain across all refits. Averaging logits instead of probabilities scored 0.188075.
 
 Including nearby opponents' emissions, movement and proximity scored 0.187938. Splitting opener roles scored 0.188030. The best directed next-kill model did not give the lowest winner error. No promotion after these exploratory comparisons. Next test whether candidate movement and emissions help win predictions beyond geometry-only directed forecasts, including comparable loadouts. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekvalue16_scores.csv.
+
+## Which part of the directed forecast affects winner estimates?
+
+Keep the conditional victory model fixed across forecasts. The geometry comparison includes aim, resource, opener, clock and lateral access features. Add 250 and 500 ms motion, or one second of recorded shots, pair damage and footsteps, or both. For two further tests replace only the probability of a qualifying next death or only the conditional probability that the opener's side scores it. All replacements use predictions for held rows. The earlier pooled and combined scores reproduced across splits.
+
+Held-series winner Brier was 0.187951 for directed geometry, 0.188019 with motion, 0.187726 with recorded events and 0.187751 with both. Substituting only the event probability scored 0.187971 and only the conditional side scored 0.187738. The small apparent gain is concentrated in predicting who benefits. Every interval for these comparisons against geometry includes zero.
+
+On the 444 comparable higher-value rounds, combined inputs scored 0.215285 versus 0.215598 for geometry (paired series interval for change −0.001165 to +0.000511). Map and team differences were also uncertain. Removing footsteps scored 0.215175. There is no clear evidence that better forecasts of whether combat continues translate into better round predictions here.
+
+Next test ammo, reload and scope state at the opening kill for each candidate against live teammate substitutions, focusing on conditional side and follow-up kills. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekparts16_scores.csv.
