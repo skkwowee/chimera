@@ -4680,3 +4680,13 @@ Freeze the same forward features at each of 5,197 sampled clocks. For ticks 1–
 Delayed pair Brier improved from 0.053538 to 0.052825 on held series, with a paired series bootstrap difference of −0.001089 to −0.000395. Differences also favored the hazard model on map and team refits with intervals excluding zero. At the one-in-six training target it caught 23/158 possible delayed pairs in 258 alerts versus 18 in 249 direct. Median warning was 107 ticks. Expected hits still exceeded actual hits by 12.7. The tighter false alarm target produced 11 in 79 versus 8 in 73.
 
 Short alerts fell from 72 to 68 correct and wide alerts from 92 to 91 on held series. No opening damage through three seconds was harder to predict (0.169797 versus 0.168023). Keep direct short alerts. Next test whether pressure from the other eight players improves the competing opening and no-event forecasts. Development spectator analysis only. Validation and confirmation closed. See development/worldrelayhazard16_scores.csv.
+
+## Opening pressure beyond the selected pair
+
+At each of 5,197 pre-damage development clocks in 1,492 candidate rounds, keep the selected pair fixed. Of the other 24 opposing pairs, eight share a player with it and sixteen involve neither. Pool peak proximity, alignment, estimated current and projected sight and their alignment products within each group. Add separate fractions of the other eight players emitting gunfire and step cues in the preceding half second. These are spectator demo events. Actual hearing and awareness are unknown. All previous pair-only Brier scores reproduced.
+
+The direct model for an opening by another pair or an ambiguous first tick within three seconds improved from 0.14022 to 0.12488 with geometry and to 0.12217 with emissions. The paired series bootstrap improvement over pair-only inputs was 0.01335 to 0.02283. Map and team refits with emissions scored 0.12254 and 0.12104. No recorded opening within three seconds improved from 0.16802 to 0.15463 on held series.
+
+Pooling all competitors together was nearly as good as separating shared players (0.12490 versus 0.12488). Reversing other-pair motion worsened the geometry result to 0.12828. Rotating alignment scores among teammates had an uncertain effect. The selected pair's wide-window score barely moved (0.07590 to 0.07589). This predicts when the chosen pair may be wrong. It does not identify the alternative pair or demonstrate better winner predictions.
+
+Next isolate gunfire versus step emissions and evaluate chronological camera abstention with a fixed false alert target. Development spectator analysis only. Validation and confirmation closed. See development/worldrelayfield16_scores.csv.
