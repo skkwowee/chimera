@@ -9,7 +9,7 @@ from worldrelaypeekcost16 import fit
 from worldrelaypeekreveal16 import OUT, choice, damage, history, inputs, inventory, models, rays, snapshots
 
 
-def feasible(d, x, v):
+def feasible(d, x, v, *, floor=True):
     out = v.copy()
     for name, ix in d.groupby("map").indices.items():
         tri = np.fromfile(Path.home() / ".awpy" / "tris" / f"de_{name}.tri", dtype="<f4").reshape(-1, 3, 3)
@@ -19,7 +19,7 @@ def feasible(d, x, v):
         r = ix[a]
         start = x[r, i, :3]
         end = start + v[r, i]
-        ok = ~clear(scene, end + [0, 0, 18], end - [0, 0, 24])
+        ok = ~clear(scene, end + [0, 0, 18], end - [0, 0, 24]) if floor else np.ones(len(r), bool)
         for h in [18, 46]:
             ok &= clear(scene, start + [0, 0, h], end + [0, 0, h])
         out[r[~ok], i[~ok]] = 0

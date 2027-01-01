@@ -47,12 +47,17 @@ def projections(d, i, j, z):
     table = pd.DataFrame(rows)
     print(table.to_string(index=False))
     table.to_csv(OUT / "worldrelaypeekstop16_motion.csv", index=False, float_format="%.6f")
+    return projected_features(d, i, j, z, x, names, velocities)
+
+
+def projected_features(d, i, j, z, x, names, velocities):
     n = len(d)
-    future = np.repeat(x[:, None], 5, axis=1)
+    count = len(names)
+    future = np.repeat(x[:, None], count, axis=1)
     future[:, :, :, :3] += velocities
-    frame = d.iloc[np.repeat(np.arange(n), 5)].reset_index(drop=True)
+    frame = d.iloc[np.repeat(np.arange(n), count)].reset_index(drop=True)
     wall, smoke = rays(frame, future.reshape(-1, 10, 15), frame.age.to_numpy())
-    line = (wall & ~smoke).reshape(n, 5, 10, 10) & (x[:, None, :, 14, None] < 0.1)
+    line = (wall & ~smoke).reshape(n, count, 10, 10) & (x[:, None, :, 14, None] < 0.1)
     r = np.arange(n)[:, None]
     result = dict(base=z)
     for index, key in enumerate(names):
@@ -65,12 +70,22 @@ def projections(d, i, j, z):
     return result
 
 
-def run():
+def run(
+    project=projections,
+    comparisons=(
+        ("partial", "freeze"),
+        ("partial", "raw"),
+        ("partial", "half"),
+        ("slow", "raw"),
+        ("partial", "base"),
+    ),
+    filename="worldrelaypeekstop16_scores.csv",
+):
     d, _, s, teams, pair, y, features, i, j, direct = inputs(resources=True)
     n = len(d)
     _, bank = models(d, i, j, features["access"])
     _, burst = history(d, i, j, inventory(d, i, j, bank["own"])["full"])
-    designs = projections(d, i, j, burst["count"])
+    designs = project(d, i, j, burst["count"])
     hit = damage(d, i, j)
     win = d.win.to_numpy(copy=True)
     mapping = np.eye(3)[np.pad(np.where(i // 5 == d.k.to_numpy()[:, None] // 5, 1, 2), ((0, 0), (0, 1)))]
@@ -111,13 +126,7 @@ def run():
             for task in losses["base"]:
                 keep = target < 40 if task == "identity" else np.ones(n, bool)
                 denom = np.bincount(s, weights=keep)[draws].sum(1)
-                for key, ref in [
-                    ("partial", "freeze"),
-                    ("partial", "raw"),
-                    ("partial", "half"),
-                    ("slow", "raw"),
-                    ("partial", "base"),
-                ]:
+                for key, ref in comparisons:
                     err = losses[key][task]
                     delta = err - losses[ref][task]
                     boot = np.bincount(s, weights=delta * keep)[draws].sum(1) / denom
@@ -139,7 +148,7 @@ def run():
                     )
     df = pd.DataFrame(rows)
     print(df.query("split=='series' and (ref=='base' or task=='joint')").to_string(index=False))
-    df.to_csv(OUT / "worldrelaypeekstop16_scores.csv", index=False, float_format="%.8f")
+    df.to_csv(OUT / filename, index=False, float_format="%.8f")
 
 
 if __name__ == "__main__":
