@@ -4548,3 +4548,13 @@ Held-series multiclass Brier went from 0.34756 with opening context and current 
 Shared targeting was sparse. Only 25 rounds had two teammates within 15 degrees of a common accessible opponent. Adding pair features gave 0.27921 damage Brier and changed winner Brier from 0.15635 to 0.15625, similar to rotated headings at 0.15627. The snapshot cannot establish coordination or actual perception. No reliable winner improvement.
 
 Next use a clock triggered by first accessible contact to increase shared-target coverage. Compare immediate pairs with staggered support, matching individual aim and range. Development spectator analysis only. Validation and confirmation closed. See development/worldrelayfocus16_scores.csv.
+
+## Immediate and staggered support after a kill
+
+At preplant firearm deaths, check the kill tick and the next two 125 ms samples for an opponent within 15 degrees of the killer with estimated access through walls, smoke and flash filters. Take the first qualifying sample per round. This is sampled alignment and may include an already active fight. Wait the same 250 ms for all groups before forecasting. Of 666 triggers, 12 reached a plant or round end and 112 others lost the killer before or at the forecast. The 542 retained rounds include mid-round fights. Their results exclude those rapid returns.
+
+Among retained rounds 23 had multiple opponents aligned immediately and 27 gained a different aligned opponent during the wait. The latter can include handoffs. At forecast time 32 had simultaneous alignment. Estimate a firearm return kill within the following second and the opening participant's team outcome, oriented to the killer. Control for reciprocal aim, range, access, recent discharge, manpower, team HP and equipment.
+
+On held series timing and persistence changed return Brier from 0.17123 to 0.17065 (paired series bootstrap difference −0.00402 to +0.00350). At 50% probability it gave 111/157 correct calls against 104.2 expected, covering 111 of 196 returns with median lead 15 ticks. The baseline gave 110/157. Winner Brier moved from 0.15731 to 0.15655 on series but worsened from 0.16507 to 0.16681 on maps. No reliable advantage from these timing features. An initial run without team HP and equipment overstated the series gain.
+
+Next forecast directly at the trigger to retain rapid returns and compare continuous support readiness with the 15-degree rule. Offline spectator estimates only. Development only. Validation and confirmation closed. See development/worldrelaypair16_scores.csv.
