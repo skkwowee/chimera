@@ -5,14 +5,19 @@ import pandas as pd
 from worldrelaypeeksecond16 import OUT, choice, damage, history, inputs, inventory, models, projections, rotate, second
 
 
-def run(refresh=None, primary="role", refs=("side", "swap"), prefix="worldrelaypeekrespond16"):
+def run(refresh=None, primary="role", refs=("side", "swap"), prefix="worldrelaypeekrespond16", *, landmark=None):
     d, _, s, teams, pair, _, features, i, j, _ = inputs(resources=True)
     _, bank = models(d, i, j, features["access"])
     _, burst = history(d, i, j, inventory(d, i, j, bank["own"])["full"])
     z = projections(d, i, j, burst["count"])["path"]
     hit, lead, _ = damage(d, i, j, timing=True)
-    y, stamp = second(d, i, j, hit, lead)
+    y, stamp = second(d, i, j, hit, lead, stamp_ties=landmark is not None)
     take = hit < 40
+    if landmark is not None:
+        assert landmark == 32
+        resolved = (stamp > 0) & (stamp <= landmark)
+        print("already resolved, including ambiguous", sum(resolved), sum(resolved & (y == 40)))
+        take &= ~resolved
     z, i, j, s, pair, hit, lead, y, stamp = [v[take] for v in [z, i, j, s, pair, hit, lead, y, stamp]]
     teams = teams[take].reset_index(drop=True)
     d = d[take].reset_index(drop=True)
@@ -20,13 +25,15 @@ def run(refresh=None, primary="role", refs=("side", "swap"), prefix="worldrelayp
     n = len(d)
     r = np.arange(n)
     a, b = i[r, hit], j[r, hit]
+    clock = lead if landmark is None else np.full(n, landmark)
+    assert (stamp[y < 40] > clock[y < 40]).all()
     live = np.arange(10) != d.v.to_numpy()[:, None]
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
     for u, row in enumerate(d.itertuples()):
         lo, hi = np.searchsorted(log[:, 0], [row.key, row.key + 1])
         _, tick, _, victim, _, kind, _ = log[lo:hi].T
-        dead = (kind == 1) & (tick > row.tick) & (tick <= row.tick + lead[u]) & (victim >= 0) & (victim < 10)
+        dead = (kind == 1) & (tick > row.tick) & (tick <= row.tick + clock[u]) & (victim >= 0) & (victim < 10)
         live[u, victim[dead].astype(int)] = False
     lethal = ~live[r, b]
     allowed = np.pad(live[r[:, None], i] & live[r[:, None], j], ((0, 0), (0, 1)), constant_values=True)
@@ -90,7 +97,7 @@ def run(refresh=None, primary="role", refs=("side", "swap"), prefix="worldrelayp
                         mean_prob=prob[ids].mean(),
                         precision=len(ok) / 50,
                         recall=len(ok) / sum(truth),
-                        median_ms=np.median(stamp[ok] - lead[ok]) * 1000 / 64,
+                        median_ms=np.median(stamp[ok] - clock[ok]) * 1000 / 64,
                     )
                 )
         for task, err in losses[primary].items():

@@ -7,7 +7,7 @@ from worldrelaypeekrole16 import marginal, states
 from worldrelaypeekskip16 import OUT, choice, damage, history, inputs, inventory, models, nested, projections
 
 
-def second(d, i, j, hit, lead):
+def second(d, i, j, hit, lead, *, stamp_ties=False):
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
     y = np.full(len(d), 40)
@@ -36,6 +36,8 @@ def second(d, i, j, hit, lead):
             first = take & (dt == dt[take].min())
             ids = np.unique(a[first] * 10 + b[first])
             if len(ids) > 1:
+                if stamp_ties:
+                    stamp[u] = dt[take].min()
                 ties += 1
                 continue
             (y[u],) = np.flatnonzero(i[u] * 10 + j[u] == ids[0])

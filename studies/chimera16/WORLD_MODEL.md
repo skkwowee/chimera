@@ -5202,3 +5202,13 @@ On 1,749 development openings, stopped series damage Brier was 0.227970 versus 0
 Series opener-team winner Brier was 0.187566 versus 0.188253 direct, 0.187699 fixed, 0.187532 joint and 0.187712 isolated. The stopped model beat direct across series, map and team refits but did not establish an advantage over fixed or joint. Keep the stopped model for further first-damage research. No independent confirmation or winner promotion.
 
 Next use a later clock for unresolved exchanges to measure whether teammate turns after damage predict intervening gun hits. Compare against stale view and reassigned turns within the same surviving cohort. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekdetach16_scores.csv and development/worldrelaypeekdetach16_calls.csv.
+
+## Updating the helper's view after first damage
+
+At 500 ms from opening, 93 of 373 first-hit windows had already produced a distinct second pair, including two tied ticks. Keep the other 280, including repeated damage by the original pair. Mask deaths through tick 32. Forecast the next distinct pair on ticks 33–128, retaining ties and missing events as null. The original victim was dead in 134 cases by the forecast clock.
+
+Use the first cached pose at or after the initial hit as the starting view. The interval to the forecast was 0, 8, 16 or 24 ticks for 72, 71, 68 and 69 cases respectively. Hold current positions, sightlines and survival fixed. Freeze only potential teammates' aim toward the original attacker, or freeze all views, or reassign rotations among living teammates. Current versus helper-frozen series joint Brier was 0.621336 versus 0.627485 (paired change −0.011079 to −0.001623). Map and team refits also favored current helper aim. The comparison against all swapped rotations remained uncertain on series.
+
+For the specific event of a teammate hitting the original attacker, current Brier was 0.098024 versus 0.101365 helper-frozen. Only the team refit excluded zero. The 50 highest-ranked series calls included 19 of 37 events with 31 false alarms, 38.2% mean forecast and 281 ms median successful lead. This delayed cohort cannot establish that a turn was caused by hearing damage or that an intervention improved round outcomes.
+
+Next separate newly clear helper angles from rotations on already clear angles and measure timing relative to helper shots. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeeklandmark16_scores.csv and development/worldrelaypeeklandmark16_calls.csv.
