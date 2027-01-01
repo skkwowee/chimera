@@ -1,0 +1,5 @@
+model,exposed,opener_dead,watcher_dead,eligible,actual,predicted,correct,false
+still,169,13,11,145,44,0,0,0
+forward,169,13,11,145,44,24,20,4
+reverse,169,13,11,145,44,49,18,31
+swap,169,13,11,145,44,43,15,28
