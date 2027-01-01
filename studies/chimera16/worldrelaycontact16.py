@@ -94,7 +94,13 @@ def evaluate(clock, d, lead, i, pose, helpers, others, clear, death, trader, log
 
     if project is not None:
         return project(
-            d.iloc[a[valid]].reset_index(drop=True).assign(contact_index=h[rec][valid]),
+            d.iloc[a[valid]]
+            .reset_index(drop=True)
+            .assign(
+                contact_index=h[rec][valid],
+                contact_tick=(start + delay)[valid],
+                contact_stop=(start + np.minimum(192, np.minimum(stop[a], death[a, v])))[valid],
+            ),
             base[valid],
             current[valid],
             prev[valid],

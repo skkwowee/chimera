@@ -1,0 +1,6 @@
+first,n,converted,multi,helper_first,killer_first,other_first,tie_or_exit_or_silent,median_ticks
+helper,289,97,3,184,54,18,33,8.00000000
+killer,325,51,3,136,128,23,38,6.00000000
+tie,27,0,0,7,14,4,2,7.00000000
+exit,7,0,0,0,0,3,4,
+silent,14,0,0,0,0,0,14,
