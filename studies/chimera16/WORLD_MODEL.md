@@ -4558,3 +4558,13 @@ Among retained rounds 23 had multiple opponents aligned immediately and 27 gaine
 On held series timing and persistence changed return Brier from 0.17123 to 0.17065 (paired series bootstrap difference −0.00402 to +0.00350). At 50% probability it gave 111/157 correct calls against 104.2 expected, covering 111 of 196 returns with median lead 15 ticks. The baseline gave 110/157. Winner Brier moved from 0.15731 to 0.15655 on series but worsened from 0.16507 to 0.16681 on maps. No reliable advantage from these timing features. An initial run without team HP and equipment overstated the series gain.
 
 Next forecast directly at the trigger to retain rapid returns and compare continuous support readiness with the 15-degree rule. Offline spectator estimates only. Development only. Validation and confirmation closed. See development/worldrelaypair16_scores.csv.
+
+## Immediate trade calls at first sampled alignment
+
+Retain all 666 first qualifying contacts per round, including mid-round kills. The immediate model uses only the trigger snapshot and earlier events. Of 300 firearm returns in the following second, 117 occurred through tick 16. Waiting 250 ms left 542 ongoing preplant rounds with the killer alive and 182 returns before the original deadline. The earlier study used a full second after waiting. Its separate results reproduced byte for byte after sharing trigger selection.
+
+Adding the second opponent's alignment as a binary or continuous measure barely changed immediate held-series return Brier from 0.20749. For the best aligned opponent, adding their specific range and the killer's reciprocal alignment scored 0.20359. Adding health, positive ammo, reload and recent discharge as well scored 0.20241 (paired series bootstrap improvement over baseline 0.00155 to 0.00850). Gains persisted on map and team refits. Substituting a living teammate where available scored 0.20901. Positive ammo alone cannot establish readiness to shoot.
+
+At a 50% threshold, the full immediate model caught 175 of 300 returns in 259 calls against 169.4 expected. The baseline caught 164 in 248 calls with the same 84 false alarms. Correct calls with at least 250 ms lead increased from 94 to 102. Waiting yielded 94 hits in 140 calls, only 38 with that much warning. These populations and alarm counts differ. Immediate winner Brier worsened from 0.16708 to 0.16862. No claim of improved round value.
+
+Next isolate range versus reciprocal aim and test whether the killer is occupied with a different opponent at the trigger. Development spectator analysis only. Validation and confirmation closed. See development/worldrelayinstant16_scores.csv.

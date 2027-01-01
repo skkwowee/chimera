@@ -8,7 +8,7 @@ from recoverfield16 import degrees
 from worldpreaim16 import fit
 
 
-def observations():
+def triggers():
     meta = development()[0]
     parts = []
     for (series, demo), ids in meta.groupby(["series", "demo"]).indices.items():
@@ -35,6 +35,11 @@ def observations():
     order = np.lexsort((ix, t, t + h * 8, r))
     eligible = order[ok[order]]
     a = eligible[np.unique(r[eligible], return_index=True)[1]]
+    return meta, r, t, k, end, plant, x, live, clear, aim, aligned, h, a
+
+
+def observations():
+    meta, r, t, k, end, plant, x, live, clear, aim, aligned, h, a = triggers()
     j = h[a] + 2
     b = (end[a] > 8 * j) & (plant[a] > t[a] + 8 * j) & live[a, j, k[a]]
     print("early end or plant", sum((end[a] <= 8 * j) | (plant[a] <= t[a] + 8 * j)))
