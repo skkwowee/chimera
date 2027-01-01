@@ -8,9 +8,9 @@ from worldrelaypeekpath16 import OUT, damage, projections
 from worldrelaypeekstop16 import choice, history, inputs, inventory, models
 
 
-def compete(z, hit, lead, late, masks):
-    early = (lead > 0) & (lead < 16)
-    # Extra early class captures simultaneous or unmatched damage before tick 16.
+def compete(z, hit, lead, late, masks, start=16):
+    early = (lead > 0) & (lead < start)
+    # Extra early class captures simultaneous or unmatched damage before the forecast window.
     first = np.where(early, np.where(hit == 40, 41, hit), 40)
     x = np.insert(z, z.shape[2] - 2, 0, axis=2)
     extra = x[:, 40:41].copy()

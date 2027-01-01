@@ -49,7 +49,7 @@ def designs(d, i, j, z):
     )
 
 
-def damage(d, i, j, *, timing=False):
+def damage(d, i, j, *, timing=False, horizon=32):
     lead = np.zeros(len(d), int)
     tied = np.zeros(len(d), bool)
     with np.load(OUT / "popfire-local.npz") as f:
@@ -61,7 +61,7 @@ def damage(d, i, j, *, timing=False):
         dt = t - row.tick
         good = (
             (dt > 0)
-            & (dt <= 32)
+            & (dt <= horizon)
             & (kind == 0)
             & (hp > 0)
             & (gun == 1)
