@@ -4568,3 +4568,11 @@ Adding the second opponent's alignment as a binary or continuous measure barely 
 At a 50% threshold, the full immediate model caught 175 of 300 returns in 259 calls against 169.4 expected. The baseline caught 164 in 248 calls with the same 84 false alarms. Correct calls with at least 250 ms lead increased from 94 to 102. Waiting yielded 94 hits in 140 calls, only 38 with that much warning. These populations and alarm counts differ. Immediate winner Brier worsened from 0.16708 to 0.16862. No claim of improved round value.
 
 Next isolate range versus reciprocal aim and test whether the killer is occupied with a different opponent at the trigger. Development spectator analysis only. Validation and confirmation closed. See development/worldrelayinstant16_scores.csv.
+
+## Which part of the duel geometry transfers?
+
+On the same 666 development rounds, start with pooled geometry and team state, second alignment and the best aligned opponent's health, ammo flag, reload and recent fire. Adding that opponent's distance to the killer improved one-second firearm return Brier from 0.20625 to 0.20312 on held series. Paired 95% series bootstrap improvement was 0.00074 to 0.00549. Map and team refits improved by 0.00358 and 0.00336. The additional gain from the killer's reciprocal alignment was uncertain on all three splits. Substituting the closest range match among other live rivals where possible (625 rounds) weakened both distance and reciprocal angle results in separate tests, with intervals spanning zero.
+
+Only 36 triggers had another live opponent within 15 degrees of the killer's aim with estimated clear sight. Adding competing alignment scored 0.20121 versus 0.20241 on held series, an uncertain gain with two additional false alarms and one extra hit at 50%. The blocked control worsened Brier. Heading does not establish attention. Adding competing alignment also worsened round winner Brier on all splits, from 0.16862 to 0.16892 on held series. Keep this exploratory and spectator only.
+
+Next compare nested out-of-fold one- and three-second return and teammate survival predictions with matched direct and auxiliary-only round winner heads. Validation and confirmation remain closed. See development/worldrelaydivert16_scores.csv.

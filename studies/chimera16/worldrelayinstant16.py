@@ -6,7 +6,7 @@ from gapfresh16 import rotate
 from worldrelaypair16 import OUT, fit, triggers
 
 
-def readout():
+def readout(extension=None):
     meta, r, t, k, end, plant, x, live, clear, aim, _, h, a = triggers()
     n = len(a)
     assert n == 666 and np.unique(r[a]).size == n
@@ -88,6 +88,22 @@ def readout():
                 * active[:, None]
             )
 
+        if extension is not None and j == 0:
+            return extension(
+                base,
+                second,
+                readiness(best),
+                best,
+                rivals,
+                dist,
+                clear[a, m, actor, :],
+                aim[a, m, actor, :],
+                pos[u, actor],
+                log,
+                r[a],
+                clock,
+                actor,
+            )
         peer = rotate(rivals)[u, best]
         return dict(
             base=base,
