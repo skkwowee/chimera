@@ -43,7 +43,7 @@ def labels(d, home):
     return code, event[:, 0] / 64 - d.age.to_numpy()
 
 
-def build():
+def build(extension=None):
     obs = inputs()
     d, state, real, _, _, _ = data(obs)
     x = obs[1]
@@ -93,13 +93,15 @@ def build():
     )
     masks = np.repeat(flags, [v.shape[1] for v in blocks], axis=1)
     z = np.column_stack(blocks)
+    if extension is not None:
+        z, names, masks = extension(d, x, route, home, c4, z[:, masks[-1].astype(bool)])
     code, lead = labels(d, home)
     print("carried", has.sum(), "classes", np.bincount(code))
     return d, z, names, masks, code, lead
 
 
-def run():
-    d, z, names, masks, code, lead = build()
+def run(extension=None):
+    d, z, names, masks, code, lead = build(extension)
     n = len(d)
     y = np.eye(3)[code]
     features = (z[:, None, None, :] * np.eye(3)[None, :, :, None]).reshape(n, 3, -1)
@@ -126,7 +128,11 @@ def run():
         pred = choose(features, np.ones_like(y, bool), np.ones(n, bool), y, np.ones(n), splits, np.tile(masks, (1, 3)))
         loss = ((pred - y) ** 2).sum(2)
         for j, name in enumerate(names):
-            ref = ["base", "base", "attack", "carrier", "carrier", "carrier", "carrier"][j]
+            ref = (
+                ["base", "base", "attack", "carrier", "carrier", "carrier", "carrier"][j]
+                if extension is None
+                else names[0]
+            )
             diff = loss[j] - loss[names.index(ref)]
             lo, hi = np.quantile(boot(diff) / denom, [0.025, 0.975])
             p = pred[j, :, 1:]
@@ -159,7 +165,8 @@ def run():
                 )
             )
         print(pd.DataFrame(rows[-len(names) :]).to_string(index=False))
-    pd.DataFrame(rows).to_csv(OUT / "worldrelayplant16_scores.csv", index=False, float_format="%.8f")
+    file = "worldrelayplant16_scores.csv" if extension is None else "worldrelaydrift16_scores.csv"
+    pd.DataFrame(rows).to_csv(OUT / file, index=False, float_format="%.8f")
 
 
 if __name__ == "__main__":

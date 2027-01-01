@@ -4508,3 +4508,13 @@ Adding the nearest supporting CT's route proximity at both sites to current stat
 At 50% unconditional probability the two-site support model got 267 of 394 calls right against 255.6 expected, covering 267 of 853 plants with 1.45 false alarms per 20 rounds and 14.7 seconds median lead. All hits were nearer-site plants. At an exploratory 25% threshold for opposite-site plants, it got 34 of 118 on series and 20 of 99 on maps. This does not establish reliable detection of rotations or fakes, or better round-win prediction.
 
 Next compare the carrier's recent route change with the rest of the attacking group and swapped carrier identity. Keep all no-plant outcomes. Offline spectator use only. Development only. Validation and confirmation closed. See development/worldrelayplant16_scores.csv.
+
+## Is the carrier moving with the group?
+
+Freeze both sites at the opening death and measure progress toward each over the preceding half-second. Compare the current carrier with the mean of the other living attackers, their agreement and a swap with the living teammate closest in current two-site proximity. Keep current features fixed and recompute the group after swapping histories. All 1,418 identified carriers had a valid match. Zero the added features in the remaining 331 rounds. We do not know whether the current carrier held C4 throughout the interval.
+
+Map routing can jump between nodes. Clip changes to ±180 units (988 attacker-site changes exceeded this magnitude), and test straight-line group progress separately. Current-state Brier reproduced on all splits. Held-series loss was 0.51045 for current state, 0.51140 with carrier movement, 0.50963 with group movement and 0.50995 with straight-line group movement. The group difference interval was −0.00291 to +0.00120. Agreement scored 0.51031 and swapping scored 0.50954. No reliable gain transferred across series, maps and teams.
+
+At the exploratory 25% opposite-site threshold the group model got 39 of 129 calls right against 39.9 expected, covering 39 of 203 such plants. Current features got 34 of 118. At 50% the group model caught only one opposite-site plant. Earlier reporting referred to 394 calls, of which 267 were correct, out of 853 actual plants.
+
+Next test whether a longer observation window after the opening kill reveals commitment. Keep early plants and round exits explicit and account for lost lead time. Offline spectator analysis only. Development only. Validation and confirmation closed. See development/worldrelaydrift16_scores.csv.
