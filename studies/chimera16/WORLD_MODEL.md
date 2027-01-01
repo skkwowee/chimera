@@ -5124,3 +5124,13 @@ Fit a conditional conversion model on training hits, then evaluate all 40 possib
 Average opener-team win probabilities over first-hit side and predicted lethality. Series winner Brier was 0.188051 versus 0.188634 direct (paired series change −0.001048 to −0.000105). Map and team refits also beat direct. However first-hit side alone scored 0.188061 on series. The incremental change was −0.000010 with interval −0.000133 to +0.000109. One-second conversion scored 0.187930 with similarly uncertain advantage over side alone. The direct winner input is more compact than the pair model. No claim that lethality itself drives the improvement.
 
 Next match the winner head to the rich pair inputs using pooled geometry, weapon and firing features and test auxiliary-only training against explicit transitions. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekconvert16_scores.csv.
+
+## Matched direct and transition winner heads
+
+Give each neural model 16 compact inputs plus 220 training-centered pair summaries. Pool mean and maximum over the 20 directed pairs per attacking side, relative to the opening killer's team. Match four initializations, 16 hidden units and 32 Adam steps. The compact control masks pooled columns. Use five states covering no unique first damage by 500 ms or either side dealing it with or without same-pair conversion by one second. State counts were 1,376, 61, 89, 87 and 136.
+
+Auxiliary training predicts state alongside a direct winner head. The mixture also fits state-specific winner logit offsets and integrates predicted states at evaluation. Shuffles permute states only inside training folds. Neither model gets realized outcomes at inference. This pooled design discards pair identity and differs from the earlier factorized pair model.
+
+Series winner Brier was 0.189240 direct, 0.190026 compact neural and 0.188634 compact ridge. At auxiliary weight 0.5, auxiliary alone scored 0.191704 and mixture 0.191726. The mixture worsened direct by 0.002486 (paired series interval +0.000129 to +0.005003). After seeing this result, reducing the weight to 0.05 gave 0.189501 and 0.189546 respectively. Neither established improvement. True state labels beat shuffled labels on map and team refits at 0.5, but this did not translate into a win over direct. No promotion.
+
+Next preserve pair identity with a shared directed-pair encoder and compare a frozen transition branch against joint gradients. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekmatched16_scores.csv.
