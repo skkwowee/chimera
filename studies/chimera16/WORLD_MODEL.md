@@ -5274,3 +5274,13 @@ For each direction add mean and minimum alignment over ticks 8, 16 and 24 after 
 Among helper pairs failing clearance at all four samples, 5/91 within ten degrees throughout delivered the next distinct damage pair. This occurred for 6/65 aligned at tick 32 but outside ten degrees at least once earlier, and 15/818 outside at tick 32. These are competing candidates with sparse events. Neither sampled alignment nor clearance establishes perception or intent.
 
 Across 280 development exchanges, series joint Brier shifted from 0.621336 to 0.620617 (paired interval −0.006457 to +0.004961). Map and team changes were +0.002350 and +0.000238. The top 50 series teammate calls covered 20/37 events with 30 false alarms, 38.2% mean forecast versus 40% observed and 352 ms median correct lead. Keep the baseline. Next investigate the 15 off-angle cases by comparing later shooter turns against target motion with frozen shooter angles. Spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekaimhistory16_counts.csv, worldrelaypeekaimhistory16_scores.csv and worldrelaypeekaimhistory16_calls.csv.
+
+## Where the last ten degrees came from
+
+All 15 successful off-angle helpers who failed all four sampled clearance checks had matched poses one tick before damage, strictly after the 500 ms forecast. Median time from forecast to damage was 1,016 ms. Median torso error fell from 23.15° to 1.28°. All 15 finished within 10°. Keeping both players' actual movement but freezing the helper's forecast angles left zero within 10°. Changing only angles aligned eight. Changing only target position and crouch aligned two.
+
+Average each component's reduction in angular error over all six orders of updating view angles, shooter position with crouch, and target position with crouch. Rotation contributed most in 14 of 15. This describes selected successes. It cannot establish reaction to a specific cue or whether the target was seen.
+
+Separately use only ticks 16 and 32 for these changes in both directions, scaled by tanh of degrees divided by ten. Component subsets still share interaction effects. Swapping prior rotations across live teammates holds final pose fixed. Series joint Brier over 280 exchanges worsened from 0.621336 to 0.624758 (change interval −0.005738 to +0.012001), versus 0.625119 swapped. Keep baseline.
+
+Next compare turns toward an attacker's initial position after teammate injury versus matched gunfire without injury, including nonresponders. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekaimparts16_counts.csv, worldrelaypeekaimparts16_scores.csv and worldrelaypeekaimparts16_calls.csv.

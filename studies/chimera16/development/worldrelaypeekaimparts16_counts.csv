@@ -1,0 +1,2 @@
+total,cached,same_clock,median_ms,aligned,frozen_angle,turn_only,target_only,needs_turn,median_start,median_end,angle_median_degrees,angle_largest,actor_median_degrees,actor_largest,target_median_degrees,target_largest
+15,15,0,1015.625,15,0,8,2,15,23.146818161010742,1.2832894325256348,21.84377231200536,14,-0.6124964157740274,1,0.7039191722869873,0
