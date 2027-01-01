@@ -8,7 +8,7 @@ import torch
 from worldrelayhit16 import OUT, degrees, development, rays, read
 
 
-def data(*, alternatives=False, binding=None):
+def data(*, alternatives=False, binding=None, actors=False):
     z = read()
     x = z["x"][:, z["off"] == 8][:, 0]
     alive = x[:, :, 5] > 0
@@ -32,6 +32,8 @@ def data(*, alternatives=False, binding=None):
     helpers = alive & (np.arange(10) // 5 == j[:, None] // 5) & (np.arange(10) != j[:, None])
     code = np.zeros(n, int)
     lead = np.full(n, 999)
+    responder = np.full(n, -1)
+    response = np.full(n, 999)
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
     fire = np.zeros((n, 10))
@@ -56,6 +58,9 @@ def data(*, alternatives=False, binding=None):
         if len(killed):
             q = killed[0]
             code[h] = 1 if gun[q] and 0 <= a[q] < 10 and helpers[h, a[q]] and (dead & (dt == dt[q])).sum() == 1 else 3
+            if code[h] == 1:
+                responder[h] = a[q]
+                response[h] = dt[q]
         elif end[h] - 8 >= first + 192:
             code[h] = 2
         else:
@@ -105,6 +110,8 @@ def data(*, alternatives=False, binding=None):
     ]
     y = (d.win.to_numpy() == (i < 5)).astype(float)
     actual = np.c_[base, support(i)]
+    if actors:
+        return d, actual, code, lead, responder, response, helpers, x, i, j, aim, clear, fire, step
     if binding is not None:
         return d, binding(actual, helpers, clear[r, :, i], aim[r, :, i], fire), code, y, lead
     if alternatives:
