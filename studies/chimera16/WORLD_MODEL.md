@@ -4318,3 +4318,13 @@ Of 8,897 initially blocked helper–killer pairs, 754 had a sampled opening with
 For this six-outcome task, adding current alignment to geometry, speed, resources and recent shots and steps reduced held-series multiclass Brier from 0.645059 to 0.593534. Freezing angles at the previous pose while retaining current locations scored 0.619192. The paired 95% series interval for the improvement over frozen angles was 0.013063 to 0.039571. Current aim beat frozen aim on map and team refits as well. Using only the two duelists' angles scored 0.592517. Other defenders' alignment gave no clear additional benefit.
 
 The top 100 distinct rounds ranked offline yielded 70 correct first-damage categories against 75.3 expected and 52 correct without aim. Median lead on hits was only 14 ticks (219 ms). These are conditional spectator forecasts, with no evidence of what players perceived. Next project movement 125 ms forward and backward to test crosshair lead beyond current aim. Retain earlier damage as a competing outcome for a longer warning target. Development only. Validation and confirmation closed. See development/worldrelaycontact16_scores.csv.
+
+## Does projecting the target extend warning time?
+
+At the same 662 sampled openings, extrapolate each duelist's target 125 ms from the two most recent poses and their exact tick spacing. Hold the observer still. Compare with reversed velocity, horizontal rotation by 90 degrees and reflected yaw preserving current angular error. All projections use straight lines without collision modeling. Include a tighter five-degree alignment feature at the current position to control for extra aim resolution.
+
+Held-series six-outcome Brier was 0.593534 originally, 0.590546 with tighter current alignment and 0.591423 adding forward projection. Reflected aim scored 0.591429. Forward projection also trailed tighter current alignment on map and team refits. No reliable gain from extrapolation emerged.
+
+For a quarter second of warning, retain 275 earlier first hits as separate competing categories alongside ties, exits and silence. Score only the three later hit probabilities on every row, including 296 later hits. This Brier has a different scale from the six-outcome score. Forward projection scored 0.355855 versus 0.355721 originally. In the top 100 distinct rounds ranked offline, it gave 34 correct calls against 42.6 expected with median lead 383 ms, compared with 36 correct at baseline.
+
+Next test lateral braking before contact and whether it improves first-hit forecasts beyond current speed and aim. Demo motion alone cannot establish key inputs. Development spectator estimates only. Validation and confirmation closed. See development/worldrelayahead16_scores.csv.

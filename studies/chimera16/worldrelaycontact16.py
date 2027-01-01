@@ -6,7 +6,7 @@ from worldrelayland16 import OUT, degrees, rays, read, run
 from worldrelaywho16 import choose
 
 
-def evaluate(clock, d, lead, i, pose, helpers, others, clear, death, trader, log, series, sample):
+def evaluate(clock, d, lead, i, pose, helpers, others, clear, death, trader, log, series, sample, *, project=None):
     if clock:
         return
     t = np.arange(len(d))
@@ -92,6 +92,22 @@ def evaluate(clock, d, lead, i, pose, helpers, others, clear, death, trader, log
         aim = np.exp(-degrees(p) / 16)
         return np.c_[aim[idx, v, k], aim[idx, k, v] * reverse, (aim[idx, :, v] * other_access).max(1)]
 
+    if project is not None:
+        return project(
+            d.iloc[a[valid]].reset_index(drop=True),
+            base[valid],
+            current[valid],
+            prev[valid],
+            dt[valid],
+            v[valid],
+            k[valid],
+            reverse[valid],
+            align(current)[valid],
+            label[valid],
+            when[valid],
+            series[a[valid]],
+            sample,
+        )
     frozen = current.copy()
     frozen[:, :, 3:5] = prev[:, :, 3:5]
     x = np.c_[base, align(current), align(frozen)][valid]
