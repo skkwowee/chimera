@@ -4488,3 +4488,13 @@ Series winner Brier moved from 0.18960 to 0.18874 with return risk alone, a smal
 Unexpectedly, retaining attacker pressure and measuring CT proximity at the opposite site gave 0.18804 without risk and 0.18734 with it. The latter improved over risk alone by 0.00139 (paired series bootstrap 95% interval −0.00041 to +0.00311). Follow-up comparisons combining both CT sites or averaging them did not consistently improve this. The opposite site contains real rotation information and is an imperfect negative control. These exploratory results cannot establish why the association appears.
 
 Next separate rotation distance from map and side effects by comparing actual distant defenders with matched within-map permutations and independent site rankings. Development only. Validation and confirmation closed. See development/worldrelayanchor16_scores.csv.
+
+## Opposite-site coverage or rotation distance?
+
+Keep cross-fitted return risk and the two nearest attackers' route proximity to the site closest to a live attacker. Add just the nearest surviving CT's proximity to the opposite site, excluding the killer. On held series, killer-side winner Brier fell from 0.18820 to 0.18707. The 95% paired series bootstrap interval for the improvement was −0.00008 to +0.00232. Small gains on held maps and teams also had intervals spanning zero.
+
+Compare eight refits with support permuted within map, selected site, killer side and clock band (before or after 45 seconds), separately inside train and test. Average losses over permutations. Singleton test cells retained their original values in 25 series, 3 map and 128 team observations. Permutation increased loss by 0.00127 on series (0.00012 to 0.00240), 0.00122 on teams (0.00016 to 0.00222) and 0.00071 on maps (−0.00062 to 0.00191). Using support at the pressured site instead gave 0.18824 on series. These are exploratory controls sharing the same rounds.
+
+The previous full opposite-site model reproduced on all three splits. Adding the opposite defender's route proximity to the pressured site changed series loss by −0.00007 with no clear benefit. Straight-line proximity and independently sorted site rankings also failed to isolate a rotation mechanism. These measurements describe positions at the opening death. They cannot establish intent or a causal advantage.
+
+Next test whether opposite-site coverage predicts a subsequent plant there versus continued pressure at the nearer site or no plant. Retain early round endings and keep future labels out of inputs. Development only. Validation and confirmation closed. See development/worldrelayrotation16_scores.csv.
