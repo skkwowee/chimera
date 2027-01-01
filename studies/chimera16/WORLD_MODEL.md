@@ -4690,3 +4690,13 @@ The direct model for an opening by another pair or an ambiguous first tick withi
 Pooling all competitors together was nearly as good as separating shared players (0.12490 versus 0.12488). Reversing other-pair motion worsened the geometry result to 0.12828. Rotating alignment scores among teammates had an uncertain effect. The selected pair's wide-window score barely moved (0.07590 to 0.07589). This predicts when the chosen pair may be wrong. It does not identify the alternative pair or demonstrate better winner predictions.
 
 Next isolate gunfire versus step emissions and evaluate chronological camera abstention with a fixed false alert target. Development spectator analysis only. Validation and confirmation closed. See development/worldrelayfield16_scores.csv.
+
+## Which emissions help, and when should the camera wait?
+
+Keep the chosen pair's own cues and full geometry fixed. Add the fraction of the other eight players with at least one recorded step or firearm discharge in the preceding 32 ticks. For a competing or ambiguous opening within three seconds, held-series Brier moved from 0.124881 to 0.122157 with steps and 0.124875 with gunfire. Step gains persisted on map and team refits with all paired series bootstrap intervals excluding zero. Gunfire added no clear gain over steps. Step counts may proxy movement or round phase. Demo emissions cannot establish hearing.
+
+For 16–192 tick pair forecasts, freeze thresholds from inner series folds. At the one-in-six training target, vetoing clocks where competing risk exceeds pair probability reduced competing or ambiguous calls from 44 to 19 in 258 held-series alerts. Quiet calls rose from 100 to 130 and timely hits fell from 92 to 87. An exploratory ranking score multiplying pair probability by both predicted opening activity and one minus competing risk yielded 94 hits in 253 alerts with 67 at least half a second early. These products rank clocks only. Expected hits use original pair probabilities.
+
+At the five-false-per-100 training target the combined score yielded 69/140 versus 63/131 on series, with 4.76 versus 4.56 false calls per 100 candidate rounds. It caught 69 of 285 available rounds. Map and team gains were three and six hits with varying call counts. The series difference interval included zero. Original pair alerts and geometry and combined cue scores reproduced.
+
+Next distinguish general movement from player-specific steps by controlling speed and rotating emitter identity before weighting by competing sight. Development spectator analysis only. Validation and confirmation closed. See development/worldrelayabstain16_scores.csv and development/worldrelayabstain16_alerts.csv.
