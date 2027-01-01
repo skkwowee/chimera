@@ -4528,3 +4528,13 @@ Held-series three-class Brier improved over frozen positions by 0.00217 at one s
 At five seconds the 50% site rule got 366 of 500 calls right against 357.9 expected, covering 366 of the original 853 plants. Median remaining lead was 10.25 seconds, with 310 hits at least five seconds ahead and 1.53 false alarms per 20 original rounds. Frozen positions produced 345 hits in 488 calls and 290 with five seconds of warning. Only one refreshed hit was at the opposite site. The improvement measures observable progress toward the nearer site and leaves rotations poorly covered.
 
 Next test whether the actual paths of the survivors add to current positions and whether a cross-fitted plant distribution improves winner prediction at the same clock. Offline spectator estimates only. Development only. Validation and confirmation closed. See development/worldrelaycommit16_scores.csv.
+
+## Do individual paths improve the five-second winner forecast?
+
+Keep the same 1,714 ongoing unplanted rounds. Verify opening poses against the original cache and every five-second live mask against recorded deaths. For each survivor, measure changes in route proximity to both sites since the opener and since second two. Weight changes by current proximity and pool by team. Rotate histories among surviving teammates for a control. The baseline includes opening context, current health, counts and the two nearest survivors per team and site.
+
+On held series, direct killer-side winner Brier was 0.156775 with current features, 0.156548 with paths and 0.156846 with swapped histories. The path difference interval was −0.00149 to +0.00120 by paired series bootstrap. Paths increased loss by 0.00077 on held maps and 0.00029 on held teams. This clock has five extra seconds of observations and a different eligible population from opening forecasts.
+
+Fit separate GPU logistic models for plant occurrence and conditional opposite-site destination. Generate winner-training features on inner held series, preserving outer exclusions. Use predicted probabilities signed by killer side. Adding occurrence and destination to the current winner model scored 0.157113 on series. The change remained uncertain across all three splits. The current plant model gave 363 correct site calls out of 496 at 50% with 10.25 seconds median lead. Only two hits were at the opposite site. No reliable winner gain from either paths or these predicted transitions.
+
+Next test live crossfire coverage and synchronized support around the leading attacker at five seconds, controlling for the same survivor positions and routes. Offline spectator research only. Validation and confirmation closed. See development/worldrelayprogress16_scores.csv.
