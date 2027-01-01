@@ -5378,3 +5378,13 @@ Select a strict cutoff from three inner series folds within each outer training 
 At the three-false-alert budget, the series timing model got 13 of 71 calls right (18.3%, series bootstrap 9.6–27.3%) versus 37.4% mean confidence. It covered 4.4% of positive rounds with 750 ms median lead. Of 58 misses, 22 exchanges happened early and 36 never occurred within one second. Realized false alerts per 100 were 3.32 series, 3.37 map and 4.06 team. No commentary promotion.
 
 Next test naming one player likely to engage in the next fight rather than the precise pair, with the same nested alert budgets. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekpairalert16_scores.csv and worldrelaypeekpairalert16_calls.csv.
+
+## Naming a participant in the next fresh exchange
+
+At opening choose at most one surviving player. Take the earliest subsequent opposing firearm damage across all pairs without recent mutual damage before applying the 32–64 tick lead requirement. Credit all participants tied at that earliest tick. Of 1,749 openings, 293 had an earlier fresh hit, 220 qualified (six with multiple pairs) and 1,236 had none by tick 64. This stricter clock changes the endpoint from the preceding pair experiment.
+
+Compare direct pooled opponent features, an opening estimate of no early damage times conditional player participation, and the same timing factor times summed conditional pair scores capped at one. The latter approximates participation because simultaneous pairs may share players. Series log loss fell from 0.107030 direct to 0.105541 with separate timing (paired change interval −0.002633 to −0.000385). Map and team log loss improved too, but series Brier worsened slightly.
+
+At a training budget of three false alerts per 100 openings, the timing model got 8/67 series calls correct with 742 ms median lead and 3.6% coverage. Mean confidence was 42.4% versus 11.9% observed. Among 59 misses, 36 exchanges came early, 20 were absent and three named the wrong participant within the desired window. These counts do not tell us whether early exchanges involved the named player. No commentary promotion.
+
+Next separate early participant accuracy from onset timing and test a round-level time distribution before selecting a player. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekplayeralert16_scores.csv and worldrelaypeekplayeralert16_calls.csv.
