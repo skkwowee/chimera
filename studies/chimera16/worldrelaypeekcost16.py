@@ -11,7 +11,7 @@ from startcover16 import clouds, obscured
 from worldrelayparity16 import OUT, cohort, fit
 
 
-def reach(d, x, visible, angle, friends, m):
+def reach(d, x, visible, angle, friends, m, *, collect=None):
     smoke = clouds(d.assign(seconds=d.age))
     cost = np.full(visible.shape, np.inf)
     valid = (friends[:, :, None] & m[:, None, :]) | (m[:, :, None] & friends[:, None, :])
@@ -44,6 +44,8 @@ def reach(d, x, visible, angle, friends, m):
                 ok &= ~clear(scene, stop + [0, 0, 18], stop - [0, 0, 24])
             else:
                 np.testing.assert_array_equal(ok, visible[r, i, j])
+            if collect is not None:
+                collect(r, i, j, side, shift, ok)
             cost[r, i, j] = np.minimum(cost[r, i, j], np.where(ok, abs(shift), np.inf))
         del mesh, scene, tri
     peer = rotate(friends | m)

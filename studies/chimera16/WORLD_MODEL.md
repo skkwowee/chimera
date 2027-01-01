@@ -4878,3 +4878,13 @@ For each side use the shortest tested displacement giving any observer access an
 With resource, pooled pressure, range and current sight controls, adding first access reduced three-class Brier for the first manpower change within three seconds from 0.506042 to 0.491891. On 444 comparably equipped rounds it reduced 0.534530 to 0.519788 (paired series bootstrap change −0.02654 to −0.00408). Map and team refits on that subset improved by 0.01378 and 0.01240 with intervals below zero. These refits reuse the same development rounds.
 
 Second access slightly worsened the overall transition score. Weighting access by current facing beat rotating live teammates' headings overall but did not clearly beat unweighted access. First access gave no clear round-win gain (0.189060 versus 0.188966). Next split engagement occurrence from which side loses a player and test whether actual pre-kill movement toward the opening adds value. Spectator development only. Validation and confirmation closed. See development/worldrelaypeekcost16_scores.csv.
+
+## Lateral access mainly predicts when the next death happens
+
+Separate the chance of a unique next death within three seconds from which team loses that player conditional on such a death. The access model reproduced previous joint and winner scores on all splits and both equipment groups. Across 1,749 opening kills, adding first lateral access reduced held-series event Brier from 0.189903 to 0.180234 (paired series bootstrap change −0.01309 to −0.00619). On the 444 similarly equipped rounds it improved 0.205692 to 0.195611. Both gains held across map and team refits.
+
+Among 842 unique next deaths, conditional side Brier worsened from 0.220707 to 0.221335 and also worsened across map and team refits. The 205 similarly equipped examples had no clear side gain. Timing explains the useful signal in the earlier joint result.
+
+For currently blocked pairs, project the observer's displacement over the 16 ticks ending at the opening kill onto each feasible lateral shift. Clip positive speed at 200 units per second and discount by shift distance. Take the maximum for each team. Positive values occurred for the opener's side in 258 rounds and opponents in 343. Compare with horizontal speed alone, reversed projection and a different living teammate's velocity. Heading toward a sightline did not reliably beat these controls for joint state or victory. Movement before the kill cannot measure a reaction to it.
+
+Next forecast the losing side from the resources and aim of players facing each other across the shortest opening, with a live teammate substitution. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekdrift16_scores.csv.
