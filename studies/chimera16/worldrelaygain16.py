@@ -59,7 +59,7 @@ def transfer(d, now, helpers, others, x, live, y, wt, series, sample, z, src, of
     print("rotated", sum(wrong != y.argmax(1)), flush=True)
     wrong = gpu(wrong).long()
 
-    def train(seed, model, tr, te, timing=None):
+    def train(seed, model, tr, te, timing=None, *, checkpoints=None):
         torch.manual_seed(seed)
         enc = nn.Sequential(nn.Linear(x.shape[2], 16), nn.SiLU())
         event = nn.Linear(16, 2)
@@ -84,7 +84,8 @@ def transfer(d, now, helpers, others, x, live, y, wt, series, sample, z, src, of
                 pool = pool * 0
             return winner(torch.cat([base[rows], mean, peak, pool], 1)).squeeze(1), logits
 
-        for step in range(60):
+        path = []
+        for step in range(max(checkpoints) if checkpoints else 60):
             score, logits = forward(tr)
             loss = nn.functional.binary_cross_entropy_with_logits(score, outcome[tr], reduction="none")
             if timing is None:
@@ -97,9 +98,14 @@ def transfer(d, now, helpers, others, x, live, y, wt, series, sample, z, src, of
             opt.zero_grad()
             ((weights[tr] * (loss + (0.25 if model != "direct" else 0) * aux)).sum() / weights[tr].sum()).backward()
             opt.step()
+            if checkpoints and step + 1 in checkpoints:
+                with torch.no_grad():
+                    path.append(forward(te)[0].sigmoid())
             if step % 10 == 0:
                 torch.cuda.synchronize()
                 time.sleep(0.005)
+        if checkpoints:
+            return torch.stack(path).cpu().numpy()
         with torch.no_grad():
             score, logits = forward(te)
             return torch.cat([score.sigmoid()[:, None], logits.softmax(1)], 1).cpu().numpy()
