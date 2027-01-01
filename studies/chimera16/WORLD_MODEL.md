@@ -4794,3 +4794,11 @@ Held-series joint log loss improved from 0.32427 direct to 0.31409 factored. The
 At the one-in-six training target, 88/254 first calls were correct versus 83/242 direct. The model expected 97.7 and only 46 gave half a second of lead. At the lower burden target both got 52 right, with 131 versus 139 alerts. Map refits lost two hits at the larger budget. The probability gain has yet to produce a consistent camera improvement.
 
 Next test whether pair-specific opening timing improves a matched round winner model using nested forecasts. Development spectator analysis only. Validation and confirmation closed. See development/worldrelayshortpair16_scores.csv.
+
+## Does predicting opening contact improve round value?
+
+At 5,197 pre-damage clocks in 1,492 development rounds, fit a T winner model with clock, map, team resources and pooled pair differences in resources, aim, lines, emissions and teammate support. Weight rounds equally. For each outer split regenerate training forecasts with four inner series folds confined to the outer training population. Weight the 25 candidate differences by forecast probability of first damage at 16–192 ticks or 16–64 ticks. Include forecast opening mass and signed first-damager side expectation. The short pair Brier reproduced across all splits.
+
+Held-series winner Brier was 0.221578 direct, 0.221571 adding opening mass and side, and 0.222942 adding both full sets of weighted differences. The paired series bootstrap interval for the latter change was +0.000037 to +0.002700. Both windows also hurt on maps and had an uncertain small gain on team refits. Rotating the two endpoints within their teams for weighted differences produced no clear separation. Adding only weighted teammate proximity and supporting aim to the side model worsened all three point estimates. Scaling both feature blocks by 0.25 before ridge fitting reduced the loss on series but still trailed direct.
+
+Keep the direct winner baseline. The next test should distinguish damage that converts to a kill with a surviving attacker from damage immediately neutralized by a trade. Compare a compact predicted net manpower change with side-only first damage. Development spectator analysis only. Validation and confirmation closed. See development/worldrelayworth16_scores.csv.
