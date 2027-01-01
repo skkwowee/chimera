@@ -4356,3 +4356,13 @@ For 102 of the 133 rapid follow-ups, the killer's aim at opening was closer to t
 On all 662 openings, adding angular separation, recent shot counts and alignment to the previous target scored 0.597448 held-series first-damage Brier versus 0.590545 for precise current aim. Reflecting aim about the helper bearing preserved current angular error and scored 0.597740. Neither map nor team refits showed a clear gain over the current-aim model. For hits at least 250 ms away, the expanded model got 35 of the top 100 calls right against 44 expected.
 
 Next investigate competing targets before death. At the first injury, predict whether the shooter damages the same player again, switches opponents or stops. Retain competing deaths and simultaneous hits. Development spectator estimates only. Validation and confirmation closed. See development/worldrelayswitch16_counts.csv and development/worldrelayswitch16_scores.csv.
+
+## Does the shooter switch targets?
+
+Freeze living opponents eight ticks after a fresh injury. Look for the shooter's first subsequent positive firearm damage through the next second, stopping at round end or the first death tick inclusive. Among 8,120 opportunities there were 4,832 repeats, 208 unique switches, 74 multiple-recipient ties, 1,501 death exits, one short round exit and 1,504 quiet windows. Only 150 switches remained after excluding cases where the shooter already damaged another opponent from injury through forecast time.
+
+In those 150 fresh switches, picking the best aligned alternative with estimated access identified 129 recipients. Fall back to closest angular alignment when none has access. Pure alignment identified 123 and nearest distance 99. The paired 95% series bootstrap interval for the accuracy difference against alignment was +1.3 to +7.5 percentage points. These identity counts condition on a switch actually occurring.
+
+Across all 7,871 fresh opportunities rank the alternative's alignment and access score minus the original victim's score. Taking the top 100 distinct rounds offline yielded only 30 correct switches, with median lead 15 ticks (234 ms). The other 70 include 22 repeats. These fixed rules use spectator geometry and damage logs. A change in damage recipient cannot establish deliberate retargeting.
+
+Next compare a joint next-target head against separate repeat, switch and exit probabilities followed by conditional target selection. Retain ties and score switch calls without advance knowledge of a switch. Development only. Validation and confirmation closed. See development/worldrelaytarget16_counts.csv and development/worldrelaytarget16_scores.csv.
