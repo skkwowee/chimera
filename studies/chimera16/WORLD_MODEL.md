@@ -4758,3 +4758,13 @@ Of 258 held-series alerts, 140 had a qualifying opening within 16–192 ticks. H
 The objective matters. Highest involvement selected the unique opening damager 57 times. Alignment-weighted involvement selected that player 79 times in 122 participant hits. Among those 122, 50 selected players died within three seconds of first damage and seven had a teammate kill their killer by that deadline. Count only strictly later opposing firearm returns after firearm deaths. Such outcomes are retrospective and cannot imply the value of a decision.
 
 Next explicitly model the direction of first damage and test shooter choice against alignment weighting. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypov16_scores.csv.
+
+## Who lands the first hit?
+
+Hold pair probability and alert clocks fixed. Learn the probability that the T player hits the CT first from side and differences in alignment, sight, projections and recorded gunfire and step indicators. Use 777 clocks with a unique first damager for direction training. Reserve the smoothed training frequency of reciprocal same-tick damage within each pair's mass (three tied clocks overall). Sum outgoing probabilities by player. Keep quiet and early or ambiguous mass unchanged.
+
+Given the actual pair, held-series weighted direction log loss was 0.6530 for a fitted side prior, 0.6428 for learned alignment, 0.6383 with current geometry and emissions and 0.6390 with forward projections. The raw ratio of alignment scores was overconfident at 1.0071. Table loss intervals compare against that raw ratio. Reversed projection was competitive. Movement extrapolation has little support here beyond its earlier benefit for pair selection.
+
+Across all 258 held-series calls the forward model identified 72 opening damagers against 101.5 expected, with 47 giving half a second of lead. The most probable ordered attack was right 62 times. The earlier alignment-weighted spectator rule picked 79 correct shooters. Its result reproduced. Direction training did not improve the camera selection across refits. These are offline development forecasts and do not establish what was visible.
+
+Next test whether previous line access and angular closing speed distinguish established aim from a brief crossing. Validation and confirmation closed. See development/worldrelayarrow16_scores.csv.
