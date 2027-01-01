@@ -4888,3 +4888,13 @@ Among 842 unique next deaths, conditional side Brier worsened from 0.220707 to 0
 For currently blocked pairs, project the observer's displacement over the 16 ticks ending at the opening kill onto each feasible lateral shift. Clip positive speed at 200 units per second and discount by shift distance. Take the maximum for each team. Positive values occurred for the opener's side in 258 rounds and opponents in 343. Compare with horizontal speed alone, reversed projection and a different living teammate's velocity. Heading toward a sightline did not reliably beat these controls for joint state or victory. Movement before the kill cannot measure a reaction to it.
 
 Next forecast the losing side from the resources and aim of players facing each other across the shortest opening, with a live teammate substitution. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekdrift16_scores.csv.
+
+## Identifying likely opponents from lateral access
+
+Select the living opponents needing the least lateral displacement in either direction for one to gain a sightline. Of 1,749 opening kills, 791 had a qualifying pair within the probes, 291 already had sight and 182 had ties. Average all tied pairs. For the other 958 rounds use zero pair features and retain the same access indicator in the control. Compare against closest 3D opponents on the same eligible rounds.
+
+In a retrospective check, 549 of the 791 rounds had a unique next death from opposing gunfire within three seconds. The selected set contained the actual opponents in 357 cases. With one unit of credit divided equally among tied pairs this gives 296.66/549 (54.0%) versus 190/549 (34.6%) by proximity. This ignores attack direction and conditions on a subsequent gun kill. It does not measure precision on all commentary opportunities.
+
+Add opener-side minus opponent HP, armor, current gear and torso aim alignment for the selected pair. On 842 unique next deaths, conditional losing-side Brier improved from 0.221745 to 0.218677 (paired series bootstrap change −0.00758 to +0.00145). Map and team refits also improved with intervals spanning zero. Replacing resources and headings with live teammates' values scored 0.221543. Joint state Brier moved from 0.489242 to 0.488834 and winner Brier from 0.189382 to 0.189837. No promotion.
+
+Next rank all directed opponents with a no-kill alternative, measuring false calls and lead time on the full cohort. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekduel16_scores.csv.
