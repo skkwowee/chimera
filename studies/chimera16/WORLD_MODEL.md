@@ -4228,3 +4228,11 @@ Adding damage supervision at weight 0.25 lowered development winner Brier from 0
 The decisive control rotated 337 of 340 unique damage labels to another eligible pair during auxiliary training while retaining timing, ties, short exits and silence. True damage Brier worsened from 0.201749 to 0.221972, yet winner Brier was 0.134443. The difference from correct supervision is within uncertainty. The gain over direct prediction could come from timing or regularization. There is no demonstrated winner benefit from learning the correct pair here.
 
 Next separate timing-only supervision from unrelated labels shuffled within training folds and repeat across maps and teams. Development only. Validation and confirmation closed. See development/worldrelaygain16_scores.csv.
+
+## Is timing supervision responsible for the winner gain?
+
+Across 5 series folds, 8 maps and 45 team pairings, refit the same winner network with three seeds. Exclude all test series from training and both test teams in team refits. Collapse the damage loss over candidate pairs, retaining early and late unique hits, early and late ties, short exits and quiet windows. Compare with labels permuted only within each training fold by killer side and living roster counts. Each seed gets a fixed permutation. About 22.2% of labels changed because silence dominates. No stratum had a single row.
+
+On held series, timing-only winner Brier was 0.134448 versus 0.135522 direct, 0.134459 with full pair supervision and 0.134403 shuffled. On maps timing scored 0.136390 versus 0.136810 shuffled. On teams timing scored 0.135798 versus 0.136140 shuffled. All three paired 95% series bootstrap intervals comparing timing and shuffled supervision included zero. Full pair supervision predicted event timing better than timing-only across all splits, yet yielded worse winner Brier on held teams by 0.000499 with interval 0.000141 to 0.000886.
+
+The shuffled task retains roster priors. These results cannot isolate a winner benefit from correct timing labels. Next test whether early stopping the direct network reproduces the apparent benefit and compare against roster-conditioned class frequencies without event labels on individual rows. Development only. Validation and confirmation closed. See development/worldrelaytime16_scores.csv.

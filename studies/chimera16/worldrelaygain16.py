@@ -10,7 +10,7 @@ from torch import nn
 from worldrelaypace16 import OUT, evaluate, motion, run
 
 
-def transfer(d, now, helpers, others, x, live, y, wt, series, sample, z, src, offset):
+def transfer(d, now, helpers, others, x, live, y, wt, series, sample, z, src, offset, *, control=None):
     n = len(d)
     i = z["i"][src]
     own = others.copy()
@@ -59,7 +59,7 @@ def transfer(d, now, helpers, others, x, live, y, wt, series, sample, z, src, of
     print("rotated", sum(wrong != y.argmax(1)), flush=True)
     wrong = gpu(wrong).long()
 
-    def train(seed, model, tr, te):
+    def train(seed, model, tr, te, timing=None):
         torch.manual_seed(seed)
         enc = nn.Sequential(nn.Linear(x.shape[2], 16), nn.SiLU())
         event = nn.Linear(16, 2)
@@ -80,14 +80,20 @@ def transfer(d, now, helpers, others, x, live, y, wt, series, sample, z, src, of
             if model == "independent":
                 p = p.sum(2, keepdim=True) * p.sum(3, keepdim=True) / p.sum((2, 3), keepdim=True).clamp_min(1e-20)
             pool = (p.flatten(2) @ f).flatten(1)
-            if model in ["direct", "auxiliary", "wrong_pair"]:
+            if model not in ["integrated", "independent"]:
                 pool = pool * 0
             return winner(torch.cat([base[rows], mean, peak, pool], 1)).squeeze(1), logits
 
         for step in range(60):
             score, logits = forward(tr)
             loss = nn.functional.binary_cross_entropy_with_logits(score, outcome[tr], reduction="none")
-            aux = nn.functional.cross_entropy(logits, (wrong if model == "wrong_pair" else label)[tr], reduction="none")
+            if timing is None:
+                aux = nn.functional.cross_entropy(
+                    logits, (wrong if model == "wrong_pair" else label)[tr], reduction="none"
+                )
+            else:
+                collapsed = torch.cat([logits[:, :32].reshape(-1, 2, 16).logsumexp(2), logits[:, 32:]], 1)
+                aux = nn.functional.cross_entropy(collapsed, timing, reduction="none")
             opt.zero_grad()
             ((weights[tr] * (loss + (0.25 if model != "direct" else 0) * aux)).sum() / weights[tr].sum()).backward()
             opt.step()
@@ -98,6 +104,8 @@ def transfer(d, now, helpers, others, x, live, y, wt, series, sample, z, src, of
             score, logits = forward(te)
             return torch.cat([score.sigmoid()[:, None], logits.softmax(1)], 1).cpu().numpy()
 
+    if control is not None:
+        return control(train, d, series, win, wt, y, sample, helpers, others, i)
     rows = []
     fold = series % 5
     pred = np.zeros((len(models), n, 37))
