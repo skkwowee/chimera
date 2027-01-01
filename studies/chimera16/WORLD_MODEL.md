@@ -5358,3 +5358,13 @@ Fit all eligible directions at the opening and separately rank pairs without rec
 Train a stricter outcome requiring first firearm damage in that direction in ticks 32–64 and strictly before reverse damage. Early hits remain negatives. In the 50 highest ranked fresh series calls, baseline got eight correct, 17 too early, 24 without the named hit and one with a competing direction or tie. Correct calls covered 8/293 positive rounds with 773 ms median lead. Added cues gave five correct at 34.8% mean forecast. These calls are too unreliable for commentary.
 
 Next model early, late and absent first damage as competing outcomes and check high-score calibration. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekfreshlead16_scores.csv and worldrelaypeekfreshlead16_calls.csv.
+
+## Forecast timing before direction
+
+Use opening features to estimate three probabilities. First, neither player deals firearm damage to the other before tick 32. Second, given that condition, the pair has an untied first hit by tick 64. Third, given such a late exchange, which player hits first. Average timing predictions across directions and enforce complementary direction probabilities. Conditional labels restrict fitting only. Every test pair receives all three predictions at opening. An intermediate model combines the last two stages. Other players' hits do not compete for this pair's endpoint.
+
+On 69,548 directed candidates without recent pair damage, 347 qualified across 293 rounds. With shot, step and damage features, series log loss fell from 0.022786 direct to 0.022290 intermediate and 0.021989 separated (paired bootstrap change versus direct −0.000972 to −0.000616). Map and team changes were −0.000743 and −0.000727. Series Brier fell from 0.004854 to 0.004782. The timing change also helped with swapped emissions and geometry alone. This supports separating timing from direction, with limited evidence for cue attribution.
+
+Of 50 retrospectively ranked series calls, eight were correct with median 773 ms lead, 20 exchanges happened early, three went the other way and 19 had no pair damage. Mean confidence 24.5% exceeded 16% observed. The direct cue model got five right, while the earlier direct geometry baseline also got eight. No live alert recommendation.
+
+Next aggregate competing directions into an unordered fight forecast and evaluate thresholds selected within training series. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeektimerisk16_scores.csv and worldrelaypeektimerisk16_calls.csv.
