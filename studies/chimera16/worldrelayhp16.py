@@ -1,5 +1,8 @@
 """Directed firearm HP loss between helpers and the opponent. Development only."""
 
+import argparse
+import time
+
 import numpy as np
 import pandas as pd
 import torch
@@ -40,7 +43,7 @@ def build(d, now, past, helpers, target, line, cover):
     return c, x, m, amounts / 100, cap / 100
 
 
-def train(c, x, m, y, hp, cap, wt, masks, seed):
+def train(c, x, m, y, hp, cap, wt, masks, seed, joint=False):
     torch.manual_seed(seed)
     n = len(y)
     batch = len(masks)
@@ -68,38 +71,58 @@ def train(c, x, m, y, hp, cap, wt, masks, seed):
     slope = torch.nn.Parameter(torch.zeros(3 * batch, 1, device="cuda"))
     params.append(slope)
 
+    if joint:
+        occurrence = layer(12, 4)
+        offset = tensor([0, -4, -4, -6])
+        category = (hp[:, :, 0] > 0).long() + 2 * (hp[:, :, 1] > 0).long()
+
     def forward(x, m, cap):
         h = torch.tanh(state(c))
         e = torch.tanh(enc(x.reshape(n * 10, -1)).view(-1, n, 10, 12) + h[:, :, None, :])
         pool = (e * m[None, :, :, None]).sum(2) / m.sum(1)[None, :, None]
-        logits = damage(e.flatten(1, 2)).reshape(-1, n, 10, 2) - 4
+        logits = damage(e.flatten(1, 2)).reshape(-1, n, 10, 2) - (0 if joint else 4)
         expected = logits.sigmoid() * cap
+        logp = None
+        if joint:
+            logp = (occurrence(e.flatten(1, 2)).reshape(-1, n, 10, 4) + offset).log_softmax(-1)
+            prob = logp.exp()
+            expected = expected * (prob[:, :, :, 1:3] + prob[:, :, :, 3:4])
         give, take = expected.unbind(-1)
         give = give / give.sum(2, keepdim=True).div(cap[:, :, 0].amax(1)[None, :, None]).clamp_min(1)
         balance = (give - take).sum(2)
         w = winner(torch.cat([h, pool], 2)).squeeze(-1) + use * slope * balance.detach()
-        return logits, w, torch.stack([give, take], -1)
+        return logits, w, torch.stack([give, take], -1), logp
 
     opt = torch.optim.AdamW(params, lr=0.018, weight_decay=0.03)
     for _ in range(45):
-        logits, w, _ = forward(x, m, cap)
-        ce = (torch.nn.functional.softplus(logits) * cap - logits * hp).sum((2, 3))
+        logits, w, _, logp = forward(x, m, cap)
+        severity = torch.nn.functional.softplus(logits) * cap - logits * hp
+        if joint:
+            nll = -logp.gather(3, category[None, :, :, None].expand(len(w), -1, -1, -1)).squeeze(-1)
+            ce = (nll * m).sum(2) + (severity * (hp > 0)).sum((2, 3))
+        else:
+            ce = severity.sum((2, 3))
         loss = torch.nn.functional.binary_cross_entropy_with_logits(w, y.expand_as(w), reduction="none")
         opt.zero_grad()
         ((loss + 0.4 * aux * ce) * weights).sum().backward()
         opt.step()
+        if joint:
+            torch.cuda.synchronize()
+            time.sleep(0.012)
     with torch.no_grad():
-        _, w, est = forward(x, m, cap)
-        _, w2, est2 = forward(x.flip(1), m.flip(1), cap.flip(1))
+        _, w, est, _ = forward(x, m, cap)
+        _, w2, est2, _ = forward(x.flip(1), m.flip(1), cap.flip(1))
         torch.testing.assert_close(est, est2.flip(2), atol=2e-6, rtol=0)
         torch.testing.assert_close(w.sigmoid(), w2.sigmoid(), atol=2e-6, rtol=0)
         return torch.cat([w.sigmoid()[:, :, None], est.flatten(2)], 2).reshape(3, batch, n, 21).cpu().numpy()
 
 
-def main():
+def main(joint=False):
     parts = [observations(race=True, reverse=v, project=build) for v in (False, True)]
     d = pd.concat([p[0] for p in parts], ignore_index=True)
     c, x, m, hp, cap = [np.concatenate(a) for a in zip(*(p[1] for p in parts), strict=True)]
+    if joint:
+        print("pair counts", np.bincount(((hp[:, :, 0] > 0).astype(int) + 2 * (hp[:, :, 1] > 0))[m]), flush=True)
     c[:, [1, 4]] /= 5
     y = (d.win.to_numpy() == d.focal_t.to_numpy()).astype(float)
     groups = np.unique(d.key, return_inverse=True)[1]
@@ -126,7 +149,7 @@ def main():
         mean = np.zeros_like(hp)
         for first in range(0, len(masks), 6):
             sub = masks[first : first + 6]
-            out = np.mean([train(c, x, m, y, hp, cap, wt, sub, seed) for seed in (16, 17, 18)], axis=0)
+            out = np.mean([train(c, x, m, y, hp, cap, wt, sub, seed, joint) for seed in (16, 17, 18)], axis=0)
             for h, (tr, te) in enumerate(sub):
                 pred[:, te] = out[:, h][:, te]
                 w = wt[tr, None, None]
@@ -170,8 +193,11 @@ def main():
 
         compare("net", "integrated", "mean", (net(est) - net(hp)) ** 2, (net(mean) - net(hp)) ** 2)
         print(split, scores[-1], flush=True)
-    pd.DataFrame(scores).to_csv(OUT / "worldrelayhp16_scores.csv", index=False)
+    prefix = "worldrelayjoint16" if joint else "worldrelayhp16"
+    pd.DataFrame(scores).to_csv(OUT / f"{prefix}_scores.csv", index=False)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--joint", action="store_true")
+    main(parser.parse_args().joint)
