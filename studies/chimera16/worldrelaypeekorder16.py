@@ -8,7 +8,7 @@ from worldrelaychoice16 import choice
 from worldrelaypeekcost16 import OUT, cohort, reach
 
 
-def inputs():
+def inputs(*, resources=False):
     d, lead, _, designs, s, teams, pair, r, change = cohort(details=True, geometry=lambda *args: args)
     x, visible, angle, friends, m = designs["geometry"]
     n = len(d)
@@ -61,6 +61,8 @@ def inputs():
     features = dict(
         current=design(x, angle, False), access=design(x, angle, True), swap=design(wrong, degrees(wrong), True)
     )
+    if resources:
+        return d, lead, s, teams, pair, target, features, i, j, np.c_[designs["pool"], r]
     return d, lead, s, teams, pair, target, features, i, j
 
 
