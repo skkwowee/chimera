@@ -4576,3 +4576,13 @@ On the same 666 development rounds, start with pooled geometry and team state, s
 Only 36 triggers had another live opponent within 15 degrees of the killer's aim with estimated clear sight. Adding competing alignment scored 0.20121 versus 0.20241 on held series, an uncertain gain with two additional false alarms and one extra hit at 50%. The blocked control worsened Brier. Heading does not establish attention. Adding competing alignment also worsened round winner Brier on all splits, from 0.16862 to 0.16892 on held series. Keep this exploratory and spectator only.
 
 Next compare nested out-of-fold one- and three-second return and teammate survival predictions with matched direct and auxiliary-only round winner heads. Validation and confirmation remain closed. See development/worldrelaydivert16_scores.csv.
+
+## How expensive was the trade?
+
+In 375 three-second firearm returns from first sampled alignment, the original killer's side won 32/38 rounds when that killer took another opponent down before dying and 148/337 otherwise. The observed 84% versus 44% gap includes initial manpower and equipment differences. Just six one-second returns included an extra kill. These sparse outcomes warrant separate commentary in retrospective spectator review. They cannot establish the effect of a player's choice.
+
+On 666 development triggers, classify four futures by opposing firearm return and extra firearm kill by the original killer. Windows begin at contact. Absence means no logged event in that window within the demo round, including early endings. Full survival is unknown. The script verifies order and reproduces the earlier one-second labels. Eight matched initializations train direct and multitask networks with the same trigger features. Compare the direct winner head, the multitask winner head without transition inputs, and the latter network's conditional win probabilities weighted by predicted branch probabilities. Only training labels select branches during fitting. This uses joint training in each outer fold with no second-stage stack.
+
+Held-series winner Brier was 0.16928 direct, 0.17015 auxiliary and 0.17045 weighted at three seconds. The weighted model improved by 0.00084 on team refits but all paired series bootstrap intervals against direct included zero at both horizons. Three-second return calls at 50% caught 287/375 with 119 false alarms across 666 triggers, 288.3 expected hits and median lead 26 ticks. No promotion.
+
+Next test whether the extra kill can be anticipated using exposure of a second opponent and allied cover, controlling for manpower and equipment. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaycost16_scores.csv.
