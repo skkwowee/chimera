@@ -5094,3 +5094,13 @@ At 250–500 ms, staged series event Brier improved from 0.080215 to 0.072625 an
 Beyond one second, staged joint Brier improved from 0.249260 to 0.240061. Event timing accounted for 0.030562 of 0.041217 log loss improvement. Conditional pair Brier changed by −0.005659 with interval −0.013281 to +0.002666. Pooling did not extend the short-window benefit. Only two of the 50 highest-ranked staged calls were timely and correct in each longer window. Neither is ready for named commentary.
 
 Next test broader forecasts of which side responds and whether the opener comes under fire, using teammate access to the opener and trade timing. Measure calibration and transfer to round victory. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekwindow16_scores.csv and development/worldrelaypeekwindow16_calls.csv.
+
+## Which side lands the next hit?
+
+At the opening kill, forecast the first unique opposing gun damage anywhere within one or two seconds. Sum ordered probabilities for the victim's side responding, the opening killer receiving damage, or that killer dealing damage. Intervening hits by others preclude the latter two outcomes. Tied first pairs stay in the null class. Damage need not be lethal.
+
+Of 175 highest-ranked one-second series reply calls, 125 were correct (71.4% versus 70.5% mean forecast, 37.8% recall). Only 11 correct calls had at least 500 ms lead. In the separate opener-as-target ranking 103 were correct, with nine at least 500 ms early. At two seconds 127 reply calls were correct, 15 with that lead. Motion did not clearly improve one-second reply Brier over no projection or swapped velocities.
+
+Fit the opener team's winner model with the same opening inputs and a training-only outcome indicator. Average conditional probabilities over held-out predicted states. The one-second series winner Brier was 0.188634 direct, 0.188745 with occurrence alone and 0.188016 with side. The side change versus direct ranged from −0.001347 to +0.000121 in paired series resampling. Splitting out the opener as target or as both possible roles scored 0.188064 and 0.188145. Both horizons favored side over direct numerically in series, team and map refits, but all six intervals included zero. No winner promotion or causal inference.
+
+Next test whether the opener escapes all current sightlines within 250 ms and whether predicting partial versus lethal hits helps distinguish damage from actual trades. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekrole16_scores.csv and development/worldrelaypeekrole16_calls.csv.
