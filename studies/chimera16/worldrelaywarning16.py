@@ -47,9 +47,13 @@ def observations(current_only=False, *, range_grid=False, extension=None, field=
     pair = np.zeros(n, bool)
     directed = pair.copy()
     shared = np.full(n, -1, int)
+    opening = np.full(n, -1, int)
     for l, k in enumerate(r):
         lo, hi = np.searchsorted(key, [k, k + 1])
         e = np.flatnonzero(hurt[lo:hi] & (t[lo:hi] == first[k])) + lo
+        pairs = np.unique(np.minimum(a[e], b[e]) * 5 + np.maximum(a[e], b[e]) - 5)
+        if len(pairs) == 1:
+            opening[l] = pairs[0]
         if len(e) == 1:
             p, v = a[e[0]], b[e[0]]
             pair[l] = {p, v} == {i[l], j[l]}
@@ -57,6 +61,7 @@ def observations(current_only=False, *, range_grid=False, extension=None, field=
             shared[l] = len({p, v} & {i[l], j[l]})
     if range_grid:
         d["opening_overlap_label"] = shared
+        d["opening_pair_label"] = opening
         np.testing.assert_array_equal(shared == 2, pair)
     x = z["x"][rows, -1]
     fire = z["emit"][rows, 1] > 0

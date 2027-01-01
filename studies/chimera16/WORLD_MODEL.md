@@ -4728,3 +4728,13 @@ Switch to the exact-tick postplant development sample from steporient16. The arc
 Within 150 units of the boundary, 2,148 step links and 33,300 silent links across 16 series gave an adjusted difference in rotation change of +1.98 degrees (95% paired series bootstrap −8.58 to +13.00). Widening to 300 units gave −1.15 degrees (−6.90 to +5.08). Restricting to continued sampled obstruction and no nearby-in-time gunfire also reversed sign across bandwidths. The estimates are too imprecise to establish a turn response. Nominal radius does not establish sound reception. Overlapping links and survival selection limit interpretation.
 
 Next return to the opening model and rank all 25 pairs jointly with an explicit no-contact outcome, testing exact identity against the angle-selected baseline. Development spectator research only. Validation and confirmation closed. See development/worldrelayradius16_scores.csv.
+
+## A joint forecast over all 25 opposing pairs
+
+Fit a shared conditional logistic model on 5,197 clocks in 1,492 development rounds. Allocate probability across 25 unordered opposing pairs for the first firearm damage at ticks 16–192, one early or ambiguous category, and no opening by 192. Collapse repeated records for the same unordered pair at the first tick. This recovers two opportunities for the original angle-selected pair. There are 780 unique-pair clocks, 82 early or ambiguous and 4,335 quiet.
+
+Forward projection improved the summed 27-class Brier from 0.41762 to 0.41103 on held series. The paired bootstrap interval for the difference was −0.01041 to −0.00287. Map and team refits improved by 0.00598 and 0.00522. Reversing motion erased the gain. Rotating recent gunfire and step indicators among teammates scored 0.41444. Multiclass scores use a different scale from earlier binary scores.
+
+Freeze the previous range-and-angle policy's first alert per round at the one-in-six training target. Of 258 held-series alerts only 131 contained a qualifying pair. The joint model named 92 correctly versus 93 by original angle, with median lead 44 ticks and 65 at least half a second early. Its top two included 107. The model expected 111 correct first choices, so confidence was high on these selected clocks. No clear improvement over angle in exact first choice across refits.
+
+Next allow the joint model to select its own alert clock using inner-fold thresholds and evaluate calibration and pair coverage. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaychoice16_scores.csv.
