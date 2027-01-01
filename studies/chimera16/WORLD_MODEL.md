@@ -5022,3 +5022,13 @@ Of 373 unique first damage pairs in the following 500 ms, the shooter had estima
 Adding history of access and aim to recent firing counts worsened held-series 41-class Brier from 0.237739 to 0.239321. Conditional identity Brier worsened from 0.481013 to 0.490446 (paired series interval for change +0.00188 to +0.01766). Map and team refits also worsened. Reversing the three prior samples or rotating histories among living teammates gave no evidence for promoting the true history.
 
 Next audit those 202 pairs at intermediate post-opening snapshots strictly before first damage. Use future poses only to score transitions, separate newly opened sightlines from unresolved cases and test pre-kill movement as a predictor. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekfresh16_scores.csv.
+
+## Moving into sight after the opening kill
+
+Of 202 first-hit pairs without estimated shooter access through the opening kill, 42 hit within eight ticks, too early for a strictly intermediate sample. For the other 160, check +8, +16 and +24 only when strictly before the hit, with both players alive and the round active. No eligible frames were missing. First sampled access appeared at those clocks in 25, 21 and five cases respectively. The other 109 remain unresolved. Brief exposures, approximation errors and hits without clear sight are possible. These later poses supply labels only.
+
+At the opening kill project every survivor by their own previous 250 ms horizontal displacement capped at 65 units. Hold elevation, stance, flash and smoke fixed. Recast access both ways. Add newly projected sight and its interaction with current aim to the recent shot count model. This straight-line approximation has no movement collision check. Compare with reversing the displacements and assigning those of other living teammates.
+
+Across 1,749 openings, the 41-class first-damage Brier within 500 ms fell from 0.237739 to 0.231746 (paired series change −0.00907 to −0.00289). Reversed scored 0.237247 and swapped 0.237934. Map and team refits beat both controls and baseline. The event-only score improved from 0.090936 to 0.086839. Forecasting specifically the 51 qualifying newly exposed damage pairs improved 0.054414 to 0.050444 but did not clearly beat reverse. These scores do not measure sight alone.
+
+Next separate shooter and target displacement and check collision feasibility, directed identity and three-second winner transfer. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekreveal16_scores.csv.
