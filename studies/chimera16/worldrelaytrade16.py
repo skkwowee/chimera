@@ -8,7 +8,7 @@ import torch
 from worldrelayhit16 import OUT, degrees, development, rays, read
 
 
-def data(*, alternatives=False):
+def data(*, alternatives=False, binding=None):
     z = read()
     x = z["x"][:, z["off"] == 8][:, 0]
     alive = x[:, :, 5] > 0
@@ -105,6 +105,8 @@ def data(*, alternatives=False):
     ]
     y = (d.win.to_numpy() == (i < 5)).astype(float)
     actual = np.c_[base, support(i)]
+    if binding is not None:
+        return d, binding(actual, helpers, clear[r, :, i], aim[r, :, i], fire), code, y, lead
     if alternatives:
         ranges = np.linalg.norm(x[:, :, :3] - x[r, j, None, :3], axis=2)
         possible = alive & (np.arange(10) // 5 == i[:, None] // 5) & (np.arange(10) != i[:, None])
@@ -128,7 +130,8 @@ def train(x, code, y, wt, masks, seed, ablate=False):
     x, y = gpu(x), gpu(y)
     variants = x.ndim == 3
     if variants:
-        assert not ablate and x.shape[0] == 3
+        assert not ablate and x.shape[0] >= 3
+        count = x.shape[0]
         x = x.repeat_interleave(b, dim=0)
     target = gpu(np.eye(4)[code])
     weights = gpu(np.stack([wt * tr for tr, _ in masks])).repeat(count, 1)
