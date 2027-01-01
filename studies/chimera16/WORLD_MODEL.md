@@ -4396,3 +4396,13 @@ Of 76 delayed switches across 74 rounds, recipient ranking identified 67 on held
 At a fixed 5% named probability, take the first call per round. Pooling yielded 9 hits against 6.27 expected in 86 calls, median lead 35 ticks, plus 17 correct names too soon. Explicit timing yielded 3 against 1.25 expected in 21 calls. False alarms fell from 0.88 to 0.20 per 20 rounds as coverage fell from 12% to 4%. On held maps and teams the timed model caught 2 and 4 rounds respectively versus 12 and 10 pooled. These thresholds give unequal call volumes. The small number of hits limits calibration conclusions.
 
 Next test whether another opponent gaining a firing line over the first 125 ms predicts a delayed switch beyond current alignment, with a frozen-position control and matched alarm budgets. Offline spectator analysis only. Estimated access does not establish perception or causal impact on winning. Development only. Validation and confirmation closed. See development/worldrelaylate16_scores.csv.
+
+## Did a new firing line precede a target switch?
+
+Fix the proposed alternative by the earlier alignment and access rule at injury +125 ms. Predict whether that specific opponent receives the shooter's next damage at least 250 ms later within the original one-second window. This binary outcome has 62 positives in 7,871 observations. Its Brier score cannot be compared directly with the earlier multiclass scores. Use five series folds with four inner folds to set first-call thresholds at one false alarm per 20 training rounds.
+
+Add changes in estimated helper-to-shooter access since injury, accounting for map geometry, smoke and observer flash. Controls hold both endpoints at current positions and crouch for the earlier ray test, or rotate the earlier access flags among living helpers. Keep current aim, access and recent gunfire and footstep features fixed.
+
+Current features caught 5 of 74 switch rounds with enough lead in 77 calls. History caught 6 in 76 with 0.80 false alarms per 20 rounds and 38.5 ticks median lead on hits. Its probabilities summed to only 1.97 expected hits. Round-weighted binary Brier increased by 0.00000065 (95% paired series bootstrap interval −0.00000061 to +0.00000184). Fixed positions and rotated history each caught 5. One extra correct warning gives little evidence for using this cue. No transfer claim or player-facing advice follows from these spectator estimates.
+
+Next move to the first kill and test a race between follow-up damage and a teammate's return kill within 500 ms. Check firing cadence beyond aim and access and separate simultaneous events. Development only. Validation and confirmation closed. See development/worldrelayopening16_scores.csv.
