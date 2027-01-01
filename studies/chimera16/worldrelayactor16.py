@@ -57,7 +57,7 @@ def features(d, x, slots, clear, angle):
     )
 
 
-def run():
+def run(history=None):
     d, x, m, clear, angle = inputs()
     n = len(d)
     t = np.arange(n)
@@ -66,6 +66,8 @@ def run():
     z, masks = design(d, x, m, clear, angle)
     feat = features(d, x, slots, clear, angle)
     blocks = np.arange(feat.shape[2])[None, :] < np.array([2, 9, 14])[:, None]
+    if history is not None:
+        feat, blocks, names = history(d, x, slots, feat)
     give, take = damage(d)
     s = np.unique(d.series, return_inverse=True)[1]
     teams = d.demo.map(lambda name: sorted(name.rsplit("-", 2)[0].split("-vs-")))
@@ -102,19 +104,22 @@ def run():
                 axis=2,
             )
             nearest = np.repeat(np.eye(4)[feat[:, :, 0].argmax(1)][:, None, :], 2, axis=1)
-            for name, q in [
+            variants = [
                 ("aim", choice[1]),
                 ("spacing", choice[0]),
                 ("state", choice[2]),
                 ("uniform", np.full_like(choice[1], 0.25)),
                 ("nearest", nearest),
                 ("rotated", np.roll(choice[1], 1, axis=2)),
-            ]:
+            ]
+            if history is not None:
+                variants = list(zip(names, choice, strict=True))
+            for name, q in variants:
                 prob = q * gate[:, :2, None]
                 np.testing.assert_allclose(prob.sum(2), gate[:, :2], atol=1e-6)
                 pred = np.c_[prob.reshape(n, 8), gate[:, 2]]
                 loss = ((truth - pred) ** 2).sum(1)
-                if name == "aim":
+                if name == variants[0][0]:
                     ref = loss
                 diff = loss - ref
                 lo, hi = np.quantile(boot(diff) / boot(np.ones(n)), [0.025, 0.975])
@@ -146,7 +151,8 @@ def run():
                 )
     out = pd.DataFrame(rows)
     print(out[out.split == "series"].to_string(index=False))
-    out.to_csv(OUT / "worldrelayactor16_scores.csv", index=False, float_format="%.8f")
+    file = "worldrelayactor16_scores.csv" if history is None else "worldrelaytrace16_scores.csv"
+    out.to_csv(OUT / file, index=False, float_format="%.8f")
 
 
 if __name__ == "__main__":
