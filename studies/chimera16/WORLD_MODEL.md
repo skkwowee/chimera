@@ -4406,3 +4406,13 @@ Add changes in estimated helper-to-shooter access since injury, accounting for m
 Current features caught 5 of 74 switch rounds with enough lead in 77 calls. History caught 6 in 76 with 0.80 false alarms per 20 rounds and 38.5 ticks median lead on hits. Its probabilities summed to only 1.97 expected hits. Round-weighted binary Brier increased by 0.00000065 (95% paired series bootstrap interval −0.00000061 to +0.00000184). Fixed positions and rotated history each caught 5. One extra correct warning gives little evidence for using this cue. No transfer claim or player-facing advice follows from these spectator estimates.
 
 Next move to the first kill and test a race between follow-up damage and a teammate's return kill within 500 ms. Check firing cadence beyond aim and access and separate simultaneous events. Development only. Validation and confirmation closed. See development/worldrelayopening16_scores.csv.
+
+## What happens in the half-second after the opening kill?
+
+Start at the unique first death of the round in the development preplant gun-kill cache, at least one second after freeze. In ticks 1–32 compare the killer damaging another opponent by firearm with a surviving opponent killing the killer by firearm. Other fights do not stop the clock. Among 1,749 rounds, 107 had follow-up damage first and 70 had a return kill first. There was one tie, one other killer death, and 1,570 with neither. Of the 177 clear outcomes, 116 occurred at least 250 ms after the trigger.
+
+Classify the last two distinct shooter discharge ticks in the 32 ticks through the kill as fast if separated by at most seven ticks. Compare with slower gaps or a single discharge, excluding one missing history. A clear outcome occurred in 141/1,051 fast cases (13.4%) versus 36/697 others (5.2%). The 95% series bootstrap interval for the difference was +6.1 to +10.3 percentage points. Among clear outcomes, the follow-up share was 87/141 versus 20/36 with an inconclusive difference (−11.4 to +24.9 points).
+
+The opening killer's side won 85/107 rounds after follow-up damage first versus 38/70 after a return kill first (79.4% vs 54.3%, difference interval +11.0 to +39.2 points). These are descriptive associations from 3,000 series resamples. The two outcomes differ in lethality. Weapon, spacing and exposure may explain the cadence association. Future outcomes cannot enter a forecast at the kill.
+
+Next compare cadence with reciprocal aim error and access at the kill, controlling for shot count and weapon where available. Test whether cadence helps predict any exchange or its direction on held series. Development only. Validation and confirmation closed. See development/worldrelaycadence16_counts.csv.
