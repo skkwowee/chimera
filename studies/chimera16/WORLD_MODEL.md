@@ -4218,3 +4218,13 @@ Identity scaling lowered conditional log loss from 1.1695 to 1.1366. With origin
 For offline selection take the highest confidence opportunity per round, then 10 or 30 rounds per outer fold. With 50 exact-pair calls the original motion forecast got 15 right against 15.0 expected. Full recalibration got 17 against 19.6 expected. At 150 calls those results were 25 against 34.8 and 24 against 45.3. Even dropping both names and ranking by original late event mass gave only 43 hits in 150 calls with median lead 438 ms. The CSV repeats model-level scores alongside each budget and task. These rankings require the whole round and cannot drive live calls.
 
 Next test whether directed damage forecasts improve round winner prediction against matched direct state and auxiliary-only heads. Keep commentary offline. Development only. Validation and confirmation closed. See development/worldrelaycal16_scores.csv.
+
+## Does damage supervision improve round prediction?
+
+At half a second after the original kill, forecast victory for the killer's side across 2,964 opportunities in 1,471 rounds. Use current manpower, HP updated through the landmark, sampled equipment, side, clock, plant status, killer HP and a shared 16-unit encoder for the eligible damage pairs. Keep all competing exits. Match initialization, 60 updates and winner loss across three seeds and five series-disjoint folds. Average seed probabilities before scoring with equal total weight per round.
+
+Adding damage supervision at weight 0.25 lowered development winner Brier from 0.135522 to 0.134459. The paired 95% series bootstrap interval for the reduction barely cleared zero at 0.000016 to 0.002066. Feeding detached early and late pair probabilities into the winner head as weights on pair features gave 0.134513. Replacing each timing matrix by the product of its own marginals at equal mass gave 0.134488.
+
+The decisive control rotated 337 of 340 unique damage labels to another eligible pair during auxiliary training while retaining timing, ties, short exits and silence. True damage Brier worsened from 0.201749 to 0.221972, yet winner Brier was 0.134443. The difference from correct supervision is within uncertainty. The gain over direct prediction could come from timing or regularization. There is no demonstrated winner benefit from learning the correct pair here.
+
+Next separate timing-only supervision from unrelated labels shuffled within training folds and repeat across maps and teams. Development only. Validation and confirmation closed. See development/worldrelaygain16_scores.csv.

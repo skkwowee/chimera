@@ -9,7 +9,25 @@ from worldrelayduo16 import OUT, choose, degrees, evaluate, read, run
 
 
 def motion(
-    d, lead, clock, pose, helpers, others, r, idx, edge, when, count, truth, end, x, series, sample, *, calibrate=None
+    d,
+    lead,
+    clock,
+    pose,
+    helpers,
+    others,
+    r,
+    idx,
+    edge,
+    when,
+    count,
+    truth,
+    end,
+    x,
+    series,
+    sample,
+    *,
+    calibrate=None,
+    transfer=None,
 ):
     z = read()
     src = d.source_row.to_numpy()[r]
@@ -87,6 +105,22 @@ def motion(
     masks = np.c_[mask, mask, np.ones((len(mask), 6))]
     groups = np.unique(d.key.to_numpy()[r], return_inverse=True)[1]
     wt = 1 / np.bincount(groups)[groups]
+    if transfer is not None:
+        return transfer(
+            d.iloc[r].reset_index(drop=True),
+            now,
+            helpers[r],
+            others[r],
+            joint[:, :, : b + 8],
+            live,
+            y,
+            wt,
+            series,
+            sample,
+            z,
+            src,
+            lead[r] + clock,
+        )
     if calibrate is not None:
         return calibrate(design, valid, y, wt, masks[:2], groups, when, series, sample)
     names = d.pair.iloc[r].str.split("|", regex=False)
