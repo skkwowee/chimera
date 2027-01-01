@@ -5032,3 +5032,11 @@ At the opening kill project every survivor by their own previous 250 ms horizont
 Across 1,749 openings, the 41-class first-damage Brier within 500 ms fell from 0.237739 to 0.231746 (paired series change −0.00907 to −0.00289). Reversed scored 0.237247 and swapped 0.237934. Map and team refits beat both controls and baseline. The event-only score improved from 0.090936 to 0.086839. Forecasting specifically the 51 qualifying newly exposed damage pairs improved 0.054414 to 0.050444 but did not clearly beat reverse. These scores do not measure sight alone.
 
 Next separate shooter and target displacement and check collision feasibility, directed identity and three-second winner transfer. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekreveal16_scores.csv.
+
+## Moving shooter, moving target and clearance
+
+Project 250 ms from the opening kill. For each moving survivor trace horizontal segments at 18 and 46 units above the start and require floor support at the endpoint. Freeze failed projections at origin. This stopped 1,306 of 15,741 live player snapshots. These checks approximate traversability and omit player width, stairs and sliding. For each directed candidate use shooter-only, target-only or joint motion, deriving both sight directions from the same scene. Hold smoke, flash and aim fixed. The unconstrained model reproduced prior immediate damage results.
+
+Held-series 500 ms first-damage Brier was 0.237739 without projection, 0.235585 moving the shooter, 0.236797 moving the target and 0.232583 moving both with clearance checks. Both beat the baseline and reversed movement across all refits. The change versus unconstrained motion (0.231746) was uncertain. Given first damage, ordered identity scored 0.484958 versus 0.481013 baseline.
+
+Three-second directed kill Brier moved from 0.546582 to 0.546354. Marginalizing predicted next-kill sides for opener-team victory moved 0.187917 to 0.187825, with a paired series interval for change of −0.000229 to +0.000026. No winner promotion. Next measure displacement errors on failed projections and test stopping partway instead of freezing. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekwall16_scores.csv.
