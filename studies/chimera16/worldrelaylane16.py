@@ -10,27 +10,7 @@ from worldrelayland16 import OUT, degrees, rays, read, rotate, run
 from worldrelaywho16 import choose
 
 
-def evaluate(clock, d, lead, i, pose, helpers, others, clear, death, trader, log, series, sample):
-    if clock:
-        return
-    n = len(d)
-    t = np.arange(n)
-    r, v = np.where(helpers)
-    k = i[r]
-    z = read()
-    src = d.source_row.to_numpy()
-    ix = np.searchsorted(z["off"], 8 + lead, side="right") - 1
-    h = z["off"][ix]
-    np.testing.assert_array_equal(pose, z["x"][src, ix])
-    prev = z["x"][src, ix - 1]
-    velocity = (pose[:, :, :3] - prev[:, :, :3]) * 64 / (h - z["off"][ix - 1])[:, None, None]
-    seconds = (z["tick"][src] + h - z["start"][src]) / 64
-    toward = pose[r, k, :3] - pose[r, v, :3]
-    dist = np.linalg.norm(toward, axis=1)
-    side = toward[:, [1, 0, 2]] * [-1, 1, 0]
-    side /= np.linalg.norm(side, axis=1, keepdims=True).clip(min=1)
-    access = clear[r, v, k]
-
+def probes(d, pose, r, v, k, seconds, side, access):
     def probe(slot):
         shifts = np.array([-40, 40, -80, 80])
         moved = np.repeat(pose[r], 4, axis=0)
@@ -63,6 +43,31 @@ def evaluate(clock, d, lead, i, pose, helpers, others, clear, death, trader, log
 
     hf, hl = probe(v)
     kf, kl = probe(k)
+    return hf, hl, kf, kl
+
+
+def evaluate(clock, d, lead, i, pose, helpers, others, clear, death, trader, log, series, sample):
+    if clock:
+        return
+    n = len(d)
+    t = np.arange(n)
+    r, v = np.where(helpers)
+    k = i[r]
+    z = read()
+    src = d.source_row.to_numpy()
+    ix = np.searchsorted(z["off"], 8 + lead, side="right") - 1
+    h = z["off"][ix]
+    np.testing.assert_array_equal(pose, z["x"][src, ix])
+    prev = z["x"][src, ix - 1]
+    velocity = (pose[:, :, :3] - prev[:, :, :3]) * 64 / (h - z["off"][ix - 1])[:, None, None]
+    seconds = (z["tick"][src] + h - z["start"][src]) / 64
+    toward = pose[r, k, :3] - pose[r, v, :3]
+    dist = np.linalg.norm(toward, axis=1)
+    side = toward[:, [1, 0, 2]] * [-1, 1, 0]
+    side /= np.linalg.norm(side, axis=1, keepdims=True).clip(min=1)
+    access = clear[r, v, k]
+
+    hf, hl, kf, kl = probes(d, pose, r, v, k, seconds, side, access)
     events = np.zeros((n, 10, 2))
     for a, key in enumerate(d.key):
         lo, hi = np.searchsorted(log[:, 0], [key, key + 1])
