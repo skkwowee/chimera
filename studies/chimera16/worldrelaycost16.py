@@ -20,7 +20,7 @@ def targets(base, second, ready, best, rivals, dist, clear, angle, killer, log, 
     return np.c_[base, second, ready], np.array(rows).T
 
 
-def train(x, y, label, tr, te):
+def train(x, y, label, tr, te, *, contest=False):
     # Identical initializations across direct, auxiliary and conditional heads.
     torch.manual_seed(160)
     a = x[tr]
@@ -30,6 +30,8 @@ def train(x, y, label, tr, te):
 
     def weight(m, n):
         w = torch.randn(16, m, n, device=x.device) * (0.5 / m**0.5)
+        if contest:
+            w = torch.cat([w, w[:8]], 0)
         params.append(w.requires_grad_())
         return w
 
@@ -37,7 +39,7 @@ def train(x, y, label, tr, te):
     out = weight(17, 9)
     with torch.no_grad():
         for v in params:
-            v[8:].copy_(v[:8])
+            v[8:16].copy_(v[:8])
     opt = torch.optim.Adam(params, lr=0.025)
 
     def forward(u):
@@ -46,18 +48,37 @@ def train(x, y, label, tr, te):
 
     for _ in range(45):
         q = forward(a)
-        main = F.binary_cross_entropy_with_logits(q[:, :, 0], b.expand(16, -1), reduction="none")
+        main = F.binary_cross_entropy_with_logits(q[:, :, 0], b.expand(q.shape[0], -1), reduction="none")
         aux = -(q[:, :, 1:5].log_softmax(2) * z).sum(2)
-        cond = F.binary_cross_entropy_with_logits((q[:, :, 5:] * z).sum(2), b.expand(16, -1), reduction="none")
+        cond = F.binary_cross_entropy_with_logits((q[:, :, 5:] * z).sum(2), b.expand(q.shape[0], -1), reduction="none")
         loss = main.clone()
         loss[8:] += 0.5 * (aux[8:] + cond[8:])
+        if contest:
+            loss[16:] = main[16:] + 0.5 * aux[16:]
         opt.zero_grad()
         loss.mean(1).sum().backward()
         opt.step()
     with torch.no_grad():
         q = forward(x[te])
+        if contest:
+            aux_only = q[16:, :, 0].sigmoid().mean(0)
+            q = q[:16]
         branch = q[8:, :, 1:5].softmax(2)
         mix = (branch * q[8:, :, 5:].sigmoid()).sum(2)
+        if contest:
+            return (
+                torch.vstack(
+                    [
+                        q[:8, :, 0].sigmoid().mean(0),
+                        aux_only,
+                        q[8:, :, 0].sigmoid().mean(0),
+                        mix.mean(0),
+                        branch.mean(0).T,
+                    ]
+                )
+                .cpu()
+                .numpy()
+            )
         return (
             torch.stack(
                 [

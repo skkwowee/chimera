@@ -4596,3 +4596,13 @@ Add exposure of other opponents to the immediate readiness baseline, then helper
 Held-series follow-up Brier worsened from 0.16748 to 0.16827. At 50%, hits rose from 23 to 25 of 168 but false calls increased from 14 to 18. The full model expected 24.8 hits with median correct lead 24 ticks. Three-second return and winner Brier also worsened slightly. Paired series bootstrap intervals for full versus baseline included zero on series, map and team refits. The rotated control even beat real alignment on map return Brier. Earlier immediate scores reproduced byte for byte.
 
 Next model the competing outcomes of the aligned duel directly, separating third-party interruptions and unresolved fights. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaycover16_scores.csv.
+
+## Predicting which duelist takes damage first
+
+At first aligned contact, find the first positive damage event within one second and separately the first death within three seconds affecting either the killer or the best aligned responder. For each horizon classify a direct firearm event in either direction, another outcome (including outside intervention, non-gun events and multiple records at the first tick), or no recorded event. Six damage triggers had tied records and no deaths tied. Earlier round endings can shorten observation.
+
+Across 666 development rounds, the original side won 134/151 when the killer directly eliminated the responder first and 133/302 in the reverse case. Another 94 first deaths fell outside the direct firearm branches and 119 windows had no death of either duelist. These are observed associations.
+
+Use eight matched initializations for direct winner, auxiliary-only winner (shared representation with event prediction), joint winner (also trained on conditional outcomes), and probability-weighted conditional winner. First damage auxiliary training improved winner Brier by 0.000335 on held series, 0.000271 on maps and 0.000298 on teams. All paired 95% series bootstrap intervals included zero. First death auxiliary training worsened all three. Weighting by predicted death outcomes scored 0.17111 versus 0.16928 direct on held series. The preceding cost study reproduced byte for byte.
+
+At 50%, 190/283 responder elimination calls were correct versus 192 expected, covering 190/302 events with 93 false alarms. Median correct lead was 23 ticks and 120 gave at least 250 ms warning. Damage calls gave just 11 ticks median lead. Next isolate damage timing and attacker identity using earlier shots and prior HP loss with shuffled auxiliary labels. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaycontest16_scores.csv.
