@@ -42,6 +42,11 @@ def project(frame, base, now, prev, dt, v, k, reverse, aim, label, when, s, samp
     mask[1:, -10:-8] = 1
     for j in range(2, 6):
         mask[j, x.shape[1] - 10 + 2 * (j - 1) : x.shape[1] - 8 + 2 * (j - 1)] = 1
+    score(frame, x, names, mask, label, when, s, sample, "worldrelayahead16", "forward")
+
+
+def score(frame, x, names, mask, label, when, s, sample, prefix, reference):
+    n = len(frame)
     groups = np.unique(frame.key, return_inverse=True)[1]
     wt = 1 / np.bincount(groups)[groups]
     teams = frame.pair.str.split("|", regex=False)
@@ -81,7 +86,7 @@ def project(frame, base, now, prev, dt, v, k, reverse, aim, label, when, s, samp
                 ref = prior.query("split==@split and model=='all'").brier.iloc[0]
                 np.testing.assert_allclose(np.average(loss[0], weights=wt), ref, atol=1e-6)
             for name, p, err in zip(names, pred, loss, strict=True):
-                diff = err - loss[2]
+                diff = err - loss[names.index(reference)]
                 lo, hi = np.quantile(boot(diff) / boot(1), [0.025, 0.975])
                 prob = p[:, :3].max(1)
                 order = np.argsort(-prob)
@@ -95,7 +100,7 @@ def project(frame, base, now, prev, dt, v, k, reverse, aim, label, when, s, samp
                         n=n,
                         events=target[:, :3].sum(),
                         brier=np.average(err, weights=wt),
-                        minus_forward=np.average(diff, weights=wt),
+                        **{"minus_" + reference: np.average(diff, weights=wt)},
                         low=lo,
                         high=hi,
                         expected=prob[calls].sum(),
@@ -105,7 +110,7 @@ def project(frame, base, now, prev, dt, v, k, reverse, aim, label, when, s, samp
                 )
     out = pd.DataFrame(rows)
     print(out.query("split=='series' or model in ['tight','forward']").to_string(index=False))
-    out.to_csv(OUT / "worldrelayahead16_scores.csv", index=False, float_format="%.8f")
+    out.to_csv(OUT / f"{prefix}_scores.csv", index=False, float_format="%.8f")
 
 
 if __name__ == "__main__":

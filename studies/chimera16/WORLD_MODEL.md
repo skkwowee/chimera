@@ -4328,3 +4328,11 @@ Held-series six-outcome Brier was 0.593534 originally, 0.590546 with tighter cur
 For a quarter second of warning, retain 275 earlier first hits as separate competing categories alongside ties, exits and silence. Score only the three later hit probabilities on every row, including 296 later hits. This Brier has a different scale from the six-outcome score. Forward projection scored 0.355855 versus 0.355721 originally. In the top 100 distinct rounds ranked offline, it gave 34 correct calls against 42.6 expected with median lead 383 ms, compared with 36 correct at baseline.
 
 Next test lateral braking before contact and whether it improves first-hit forecasts beyond current speed and aim. Demo motion alone cannot establish key inputs. Development spectator estimates only. Validation and confirmation closed. See development/worldrelayahead16_scores.csv.
+
+## Slowing down before contact
+
+At the 662 eligible openings, project the two preceding displacement intervals onto the same horizontal axis perpendicular to the duel. Use actual sample gaps of 8, 16 or 32 ticks. Compare lateral speed loss, reversal and a drop from above 100 to below 50 units per second against a control including latest lateral speed, direction, crouch, ammo availability, reload, scope, sampling gaps and aim. The threshold fired for 25 helpers and 18 killers. This is a coarse motion proxy. Demo positions cannot establish counter-strafe inputs.
+
+Adding braking worsened first-damage Brier from 0.590334 to 0.593010 on held series. It also worsened map and team refits by 0.003510 and 0.006485, with both paired 95% series intervals excluding zero. Rotating braking features among live teammates scored 0.590669 on held series. The additional movement history gave no reliable improvement on hits at least 250 ms away. In the top 100 offline rounds, braking yielded 32 correct delayed calls against 47.1 expected, versus 36 correct with the original current-aim model.
+
+Retain the simpler reference. Next test whether the first firearm discharge after opening separates first-shot opportunity from first-hit conversion, including misses and competing shots. Keep actual future shots out of opening-time predictors. Development only. Validation and confirmation closed. See development/worldrelaybrake16_scores.csv.
