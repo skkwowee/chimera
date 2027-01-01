@@ -5322,3 +5322,13 @@ The health model reduced series log loss from 0.002225 to 0.002098 (paired serie
 For the original series top 50, average predicted probability fell from 36.1% to 17.9% against 14% observed. Of 43 false alarms, 29 had one named attacker hit. In 21 the target died within one second, including 17 on the same tick as the first named hit. Death timing was used only for retrospective scoring. Reranking with health gave six correct and 44 false alarms versus seven correct originally. Better probabilities do not justify commentary alerts.
 
 Next test simultaneous pressure with a single finisher, measuring shared access and survival separately from double damage. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekfocuscal16_scores.csv and worldrelaypeekfocuscal16_calls.csv.
+
+## Shared angles with a single finisher
+
+At ticks 8, 16, 24 and 32 after opening death require both live allies to have a static ray to the same live opponent, no estimated smoke obstruction, flash field below 0.1 and torso error under 30° simultaneously. This approximates access. It cannot establish visibility, communication or coordinated action. All 1,749 rounds reached tick 64.
+
+Of 170 qualifying triples in 85 rounds, 46 already shared access at opening. In 54 triples one of the two allies subsequently killed the target with a firearm by tick 64. Both allies survived through tick 64 in 40 of those triples across 30 rounds. Only 12 of the 40 had both allies damage the target during ticks 1–64. Requiring double damage would miss 28, though this does not establish that the second ally contributed.
+
+Add horizontal angular separation from the target, its interaction with weaker aim alignment and distance between allies to the opening joint model. Series log loss for a surviving finish improved from 0.001888 to 0.001845 (paired change interval −0.000074 to −0.000013). Team log loss improved too, but the map interval crossed zero and series Brier worsened slightly. Both series top 50 lists caught eight of 30 positive rounds with 42 false alarms and 336 ms median lead. No commentary promotion.
+
+Next isolate newly shared angles by freezing ally positions and replaying target motion. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekpressure16_scores.csv and worldrelaypeekpressure16_counts.csv.
