@@ -5,6 +5,26 @@ import pandas as pd
 from worldrelaypeekpairalert16 import OUT, conditional, cues, inputs, labels, logistic, summarize, threshold
 
 
+def onset(context, player, clock, truth, masks, slots):
+    # Fit conditional hazards only among rounds still eligible at each boundary.
+    survival = np.ones((len(clock), 1))
+    bins = []
+    for start, end in [(1, 15), (16, 31), (32, 47), (48, 64)]:
+        event = (clock >= start) & (clock <= end)
+        hazard = conditional(context, event[:, None], masks, clock[:, None] >= start)
+        bins.append(survival * hazard)
+        survival = survival * (1 - hazard)
+    np.testing.assert_allclose(sum(bins) + survival, 1)
+    mass = bins[2] + bins[3]
+    identity = conditional(player, truth, masks, np.broadcast_to(truth.any(1)[:, None], truth.shape))
+    # One participant per side is an approximation for simultaneous pairs.
+    normalized = np.zeros_like(identity)
+    for side in [0, 1]:
+        part = identity * (slots // 5 == side)
+        normalized += part / part.sum(1, keepdims=True)
+    return mass * identity, mass * normalized
+
+
 def main():
     d, _, s, teams, pair, _, features, i, j = inputs()
     r = np.arange(len(d))[:, None]
@@ -20,10 +40,13 @@ def main():
     early = clock < 32
     late = (clock >= 32) & (clock <= 64)
     next_pair = (first == clock[:, None]) & late[:, None]
+    early_pair = (first == clock[:, None]) & early[:, None]
     live = np.arange(10) != d.v.to_numpy()[:, None]
     slots = np.where(live)[1].reshape(len(d), 9)
     membership = i[:, None, :] == slots[:, :, None]
     assert (membership.sum(1) == 1).all()
+    immediate = (membership & early_pair[:, None, :]).any(2)
+    assert np.array_equal(immediate.any(1), early)
     truth = (membership & next_pair[:, None, :]).any(2)
     assert (truth.any(1) == late).all() and (truth[late].sum(1) >= 2).all()
     print(
@@ -56,7 +79,7 @@ def main():
     rows = []
     calls = []
     for name, fold in [("series", s % 5), ("map", d["map"].to_numpy()), ("team", pair)]:
-        probs = {key: np.zeros_like(truth, dtype=float) for key in ["player", "timing", "pair_sum"]}
+        probs = {key: np.zeros_like(truth, dtype=float) for key in ["player", "timing", "pair_sum", "onset", "side"]}
         fired = {(key, b): np.zeros(len(s), bool) for key in probs for b in [1, 3, 5]}
         for f in np.unique(fold):
             te = fold == f
@@ -83,7 +106,14 @@ def main():
             edge = (edge + edge[np.arange(len(edge))[:, None], rev[keep]]) / 2
             total = np.einsum("npe,ne->np", membership[keep], edge * fresh[keep])
             summed = survive * np.minimum(total, 1)
-            for key, p in [("player", direct), ("timing", timing), ("pair_sum", summed)]:
+            hazard, side = onset(context[keep], player[keep], clock[keep], truth[keep], masks, slots[keep])
+            for key, p in [
+                ("player", direct),
+                ("timing", timing),
+                ("pair_sum", summed),
+                ("onset", hazard),
+                ("side", side),
+            ]:
                 p = np.where(count[keep] > 0, p, 0)
                 probs[key][te] = p[test]
                 score = p[train].max(1)
@@ -115,11 +145,20 @@ def main():
                 active = fired[key, b]
                 out = summarize(s, draws, p, truth, np.broadcast_to(clock[:, None], truth.shape), active)
                 out["wrong_player"] = out["false"] - out["early"] - out["absent"]
+                same = active & immediate[np.arange(len(s)), p.argmax(1)]
+                out["early_same"] = same.sum()
+                out["early_other"] = out["early"] - same.sum()
+                out["early_same_ms"] = np.median(clock[same]) * 1000 / 64 if same.any() else np.nan
                 calls.append(dict(split=name, model=key, budget=b, **out))
     print(pd.DataFrame(rows).to_string(index=False))
     print(pd.DataFrame(calls).query("budget==3").to_string(index=False))
-    pd.DataFrame(rows).to_csv(OUT / "worldrelaypeekplayeralert16_scores.csv", index=False)
-    pd.DataFrame(calls).to_csv(OUT / "worldrelaypeekplayeralert16_calls.csv", index=False)
+    for data, kind in [(rows, "scores"), (calls, "calls")]:
+        table = pd.DataFrame(data)
+        original = table[table.model.isin(["player", "timing", "pair_sum"])]
+        original.drop(columns=["early_same", "early_other", "early_same_ms"], errors="ignore").to_csv(
+            OUT / f"worldrelaypeekplayeralert16_{kind}.csv", index=False
+        )
+        table.to_csv(OUT / f"worldrelaypeekonset16_{kind}.csv", index=False)
 
 
 if __name__ == "__main__":

@@ -5388,3 +5388,13 @@ Compare direct pooled opponent features, an opening estimate of no early damage 
 At a training budget of three false alerts per 100 openings, the timing model got 8/67 series calls correct with 742 ms median lead and 3.6% coverage. Mean confidence was 42.4% versus 11.9% observed. Among 59 misses, 36 exchanges came early, 20 were absent and three named the wrong participant within the desired window. These counts do not tell us whether early exchanges involved the named player. No commentary promotion.
 
 Next separate early participant accuracy from onset timing and test a round-level time distribution before selecting a player. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekplayeralert16_scores.csv and worldrelaypeekplayeralert16_calls.csv.
+
+## Correct participant, early exchange
+
+The preceding timing model named an actual participant in 32 of its 36 early exchanges at the three-false-alert training budget. Median lead among those 32 was 305 ms. This is a selected subset of 67 calls. Only eight of the 67 met the original 500–1,000 ms timing and identity requirement. Both previous aggregate tables reproduced byte for byte.
+
+Estimate first fresh exchange hazards over ticks 1–15, 16–31, 32–47 and 48–64 conditional on reaching each bin. Multiply the total probability of the last two bins by player participation conditional on that window. A second version normalizes to one participant per side, an approximation for simultaneous pairs. All predictions use only opening inputs.
+
+Series onset log loss fell from 0.107030 direct to 0.104934 (paired change interval −0.003602 to −0.000466). Brier fell from 0.026679 to 0.026101. Both scores improved across map and team refits too. The onset forecast got 16/93 series calls right at the same training budget with 773 ms median lead and 7.3% coverage. Realized false alerts rose to 4.40 per 100 versus 3.37 previously. No claim of doubled recall at equal realized cost.
+
+Next evaluate immediate participant selection for spectator camera cuts separately from advance commentary, requiring estimated opponent exposure before damage. Development only. Validation and confirmation closed. See development/worldrelaypeekonset16_scores.csv and worldrelaypeekonset16_calls.csv.
