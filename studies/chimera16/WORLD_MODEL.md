@@ -4198,3 +4198,13 @@ Destroying only the pairing while preserving each attacker's and victim's predic
 The highest-ranked pair was correct in 254 of 340 unique events. At 30% probability, 144 calls yielded 77 hits against 80.2 expected, 67 false alarms and median warning of just 125 ms on hits. Adding recent gunfire and footsteps to the base improved series Brier by 0.000627 with uncertainty spanning zero and the sign reversed on maps. Cue timing remains inconclusive. These are spectator forecasts. Demo events cannot establish what a player heard.
 
 Next test a minimum quarter-second lead with earlier hits retained as competing outcomes. Compare changes in aim and movement against shuffled live players before testing winner transfer. Development only. Validation and confirmation closed. See development/worldrelayduo16_scores.csv.
+
+## A quarter second of warning
+
+At the same half-second landmark, predict the first damaging pair in ticks 1–15 or 16–64. Keep all 2,964 opportunities. The GPU softmax resolves 89 early and 251 later unique events, 6 early and 2 later ties, 21 short round exits and 2,595 full quiet windows. Score only the 16 later pair probabilities, with zero targets for competing outcomes. This score has a different scale from the previous full multiclass score.
+
+Use the last two available poses to estimate approach, speed and projected alignment after 125 ms of movement or turning. Rotations of these changes among live attackers or among live helpers preserve current poses and eligibility. Refit all variants with identical recent demo cues.
+
+On held series the added motion and turn features reduced round-weighted later-pair Brier from 0.081686 to 0.081024. The paired 95% series bootstrap interval for improvement was 0.000163 to 0.001177. Map refits improved by 0.000626. The team refit improved by 0.000472 with an interval spanning zero. Giving every variant the same predicted total probability of a later unique event reduced the series gain to 0.000265 with uncertainty spanning zero. The static baseline ranked the correct pair first more often, 168 versus 163 of 251.
+
+At a 15% threshold the motion model issued 175 calls with 29 hits versus 39.4 expected and median lead 375 ms on hits. The 146 false alarms make this unsuitable for commentary. Next separate event timing from conditional identity with nested calibration and a matched call budget. Development spectator forecasts only. Validation and confirmation closed. See development/worldrelaypace16_scores.csv.

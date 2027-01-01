@@ -7,7 +7,7 @@ from worldrelaytrade16 import read
 from worldrelaywho16 import choose
 
 
-def evaluate(clock, d, lead, i, pose, helpers, others, clear, death, trader, log, series, sample):
+def evaluate(clock, d, lead, i, pose, helpers, others, clear, death, trader, log, series, sample, *, delayed=None):
     if clock != 32:
         return
     tick = d.clock.to_numpy() + lead + clock
@@ -70,6 +70,25 @@ def evaluate(clock, d, lead, i, pose, helpers, others, clear, death, trader, log
         *both(pose[:, :, 7] / 5000),
     ]
     x = np.stack(base + [item for z in cues for item in both(z)], axis=-1)
+    if delayed is not None:
+        return delayed(
+            d,
+            lead,
+            clock,
+            pose,
+            helpers,
+            others,
+            r,
+            idx,
+            edge,
+            when,
+            count,
+            truth,
+            end,
+            x[:, :, :, :-4],
+            series[r],
+            sample,
+        )
     design = np.zeros((len(r), 18, x.shape[-1] + 2))
     design[:, :16, 2:] = x.reshape(len(r), 16, -1)
     design[:, 16, 0] = 4
