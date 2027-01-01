@@ -4366,3 +4366,13 @@ In those 150 fresh switches, picking the best aligned alternative with estimated
 Across all 7,871 fresh opportunities rank the alternative's alignment and access score minus the original victim's score. Taking the top 100 distinct rounds offline yielded only 30 correct switches, with median lead 15 ticks (234 ms). The other 70 include 22 repeats. These fixed rules use spectator geometry and damage logs. A change in damage recipient cannot establish deliberate retargeting.
 
 Next compare a joint next-target head against separate repeat, switch and exit probabilities followed by conditional target selection. Retain ties and score switch calls without advance knowledge of a switch. Development only. Validation and confirmation closed. See development/worldrelaytarget16_counts.csv and development/worldrelaytarget16_scores.csv.
+
+## One switch call per round
+
+Use 7,871 fresh opportunities across 1,757 rounds. Rank the best alternative by current alignment and estimated access, falling back to angular alignment. Compare its score with the original victim's. Also add the 125 ms change in alignment margin due to turning alone, its reverse, or the combined change including movement. For each development fold, lower a threshold on training rounds until the next step would exceed one false alarm per 20 rounds. Freeze the threshold and take only the first qualifying opportunity in each held round.
+
+With current alignment and access, held series yielded 34 correct names in 115 calls. That covered 34 of 140 switch rounds at 0.92 false alarms per 20 rounds. Adding the turn term yielded 27 in 112. Current alignment also led on map and team splits for this immediate task.
+
+Require at least 250 ms of warning and only 74 rounds contain a qualifying switch. With its own training threshold the current rule got 12 of 98 calls right, with 15 additional correct names too late and 0.98 false alarms per 20 rounds. Median lead on the 12 hits was 531 ms. Adding the turn term gave 12 of 99. The low alarm rate masks poor precision. These are offline spectator diagnostics only.
+
+Next use the same sequential evaluation on learned joint and staged switch forecasts with thresholds chosen from inner predictions. Development only. Validation and confirmation closed. See development/worldrelaypolicy16_scores.csv.
