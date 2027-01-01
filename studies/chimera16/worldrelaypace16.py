@@ -8,7 +8,9 @@ from gapfresh16 import rotate
 from worldrelayduo16 import OUT, choose, degrees, evaluate, read, run
 
 
-def motion(d, lead, clock, pose, helpers, others, r, idx, edge, when, count, truth, end, x, series, sample):
+def motion(
+    d, lead, clock, pose, helpers, others, r, idx, edge, when, count, truth, end, x, series, sample, *, calibrate=None
+):
     z = read()
     src = d.source_row.to_numpy()[r]
     now = pose[r]
@@ -85,6 +87,8 @@ def motion(d, lead, clock, pose, helpers, others, r, idx, edge, when, count, tru
     masks = np.c_[mask, mask, np.ones((len(mask), 6))]
     groups = np.unique(d.key.to_numpy()[r], return_inverse=True)[1]
     wt = 1 / np.bincount(groups)[groups]
+    if calibrate is not None:
+        return calibrate(design, valid, y, wt, masks[:2], groups, when, series, sample)
     names = d.pair.iloc[r].str.split("|", regex=False)
     rows = []
     for split, fold in [

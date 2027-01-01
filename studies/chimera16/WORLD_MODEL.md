@@ -4208,3 +4208,13 @@ Use the last two available poses to estimate approach, speed and projected align
 On held series the added motion and turn features reduced round-weighted later-pair Brier from 0.081686 to 0.081024. The paired 95% series bootstrap interval for improvement was 0.000163 to 0.001177. Map refits improved by 0.000626. The team refit improved by 0.000472 with an interval spanning zero. Giving every variant the same predicted total probability of a later unique event reduced the series gain to 0.000265 with uncertainty spanning zero. The static baseline ranked the correct pair first more often, 168 versus 163 of 251.
 
 At a 15% threshold the motion model issued 175 calls with 29 hits versus 39.4 expected and median lead 375 ms on hits. The 146 false alarms make this unsuitable for commentary. Next separate event timing from conditional identity with nested calibration and a matched call budget. Development spectator forecasts only. Validation and confirmation closed. See development/worldrelaypace16_scores.csv.
+
+## Can calibration rescue delayed calls?
+
+Repeat the five held-series folds with four inner series folds for each training partition. Fit a regularized logistic recalibration of late unique-event probability using its log odds, conditional pair concentration and predicted early unique-event mass. Independently temperature-scale pair identity on inner unique late events. All 2,964 episodes remain in the timing task. The conditional identity score covers 251 unique late events.
+
+Identity scaling lowered conditional log loss from 1.1695 to 1.1366. With original timing, pair Brier changed from 0.081024 to 0.080996. The paired 95% series bootstrap interval for the change was −0.000322 to +0.000274. Recalibrating timing as well gave 0.081337 and increased overconfidence at the larger call budget. Keep the original motion forecast as the reference.
+
+For offline selection take the highest confidence opportunity per round, then 10 or 30 rounds per outer fold. With 50 exact-pair calls the original motion forecast got 15 right against 15.0 expected. Full recalibration got 17 against 19.6 expected. At 150 calls those results were 25 against 34.8 and 24 against 45.3. Even dropping both names and ranking by original late event mass gave only 43 hits in 150 calls with median lead 438 ms. The CSV repeats model-level scores alongside each budget and task. These rankings require the whole round and cannot drive live calls.
+
+Next test whether directed damage forecasts improve round winner prediction against matched direct state and auxiliary-only heads. Keep commentary offline. Development only. Validation and confirmation closed. See development/worldrelaycal16_scores.csv.
