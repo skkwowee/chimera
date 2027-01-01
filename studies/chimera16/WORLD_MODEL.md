@@ -5312,3 +5312,13 @@ Fit individual directed damage probabilities from opening aim, clearance, projec
 Take one highest-scoring triple per round and rank the top 50. Series product calls averaged 36.1% probability but only seven were correct, covering 7/45 positive rounds with 438 ms median lead to the second hit. Joint calls averaged 16.6% and five were correct. Neither is ready for commentary.
 
 Next calibrate the product inside training folds and test whether target health explains high-confidence errors where a first kill prevents a second hit. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekjointfocus16_scores.csv and worldrelaypeekjointfocus16_calls.csv.
+
+## Calibrating shared damage under early target deaths
+
+Inside each outer training set generate three series-disjoint folds of individual hit predictions. Fit a logistic recalibration on their product using log odds, separate log probability and negative log complement (beta features), or those two terms plus opening target health. Refit the individual model on all outer training rounds for the test predictions. Original product log losses reproduced across series, map and team splits.
+
+The health model reduced series log loss from 0.002225 to 0.002098 (paired series bootstrap change −0.000245 to −0.000024) and Brier from 0.000479 to 0.000433. Both metrics also improved versus product on map and team refits. Beta features alone reached 0.002120 series log loss. Most improvement came from recalibration. These are exploratory comparisons on the same 56 positive triples.
+
+For the original series top 50, average predicted probability fell from 36.1% to 17.9% against 14% observed. Of 43 false alarms, 29 had one named attacker hit. In 21 the target died within one second, including 17 on the same tick as the first named hit. Death timing was used only for retrospective scoring. Reranking with health gave six correct and 44 false alarms versus seven correct originally. Better probabilities do not justify commentary alerts.
+
+Next test simultaneous pressure with a single finisher, measuring shared access and survival separately from double damage. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekfocuscal16_scores.csv and worldrelaypeekfocuscal16_calls.csv.
