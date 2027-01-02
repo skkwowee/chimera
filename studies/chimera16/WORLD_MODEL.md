@@ -5600,3 +5600,11 @@ With aim, distance, displacement, scope and wall geometry held in the model, add
 For shots within five degrees, match each candidate hit to a no-damage shot from another round on the same map and scope state, using joint normalized distance within one (.5 degree, 200 units range, 10 units displacement). Controls may repeat. The utility model ranked 4,561 of 7,121 hits higher versus 4,496 baseline. Within smoke-only cases this fell from 279 to 275 of 419. Weapon identity is missing. These are spectator estimates and cannot prove impairment.
 
 Next test relative crosshair velocity and stopping before discharge against frozen and reversed motion, then check whether accuracy estimates transfer to the next fight. Development only. Validation and confirmation closed. See development/worldrelaypeekshotaccuracy16_counts.csv and development/worldrelaypeekshotaccuracy16_scores.csv.
+
+## Does the direction of crosshair movement matter?
+
+Run worldrelaypeekshotaccuracy16.py with --motion. One additional incomplete history leaves 35,647 development discharges. Compare horizontal displacement rates over ticks −16 to −8 and −8 to −1. Project wrapped yaw and pitch error relative to the same candidate one tick forward from −1 using the last seven ticks. Hold the candidate fixed. Controls reverse the relative change or freeze shooter view while keeping bearing motion. These measures cannot establish counter-strafe inputs or intent.
+
+On held series the utility model scored 0.100397 Brier, movement speed and braking 0.100101, tracking alone 0.099736 and both 0.099432. Forward projection reached 0.099129 versus reverse 0.099448 and frozen 0.099461. Paired series bootstrap intervals favored forward over each control on series, map and team refits. Forward ranked 4,623 of 7,121 matched hits above no-damage shots versus 4,561 baseline and 4,636 tracking alone. This modest gain is conditional on known firing and offers only one tick of lead.
+
+Next move the forecast back to −8 and −16 ticks to measure whether relative aim helps before final alignment. Development spectator estimates only. Validation and confirmation closed. See development/worldrelaypeekshotspeed16_counts.csv, worldrelaypeekshotspeed16_scores.csv and worldrelaypeekshotspeed16_contrasts.csv.

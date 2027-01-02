@@ -1,5 +1,7 @@
 """Predict same-tick damage to the pre-shot crosshair candidate after a firing gap."""
 
+import argparse
+
 import numpy as np
 import pandas as pd
 from crocoiteonairraw16 import OFF, OUT, ROOT, development
@@ -8,16 +10,16 @@ from recoverfield16 import degrees
 from worldrelaypeekjointfocus16 import logistic
 
 
-def sample():
+def sample(*, motion=False):
     meta = development()[0]
     parts = []
-    ix = np.searchsorted(OFF, [-8, -1])
-    np.testing.assert_array_equal(OFF[ix], [-8, -1])
+    ix = np.searchsorted(OFF, [-16, -8, -1])
+    np.testing.assert_array_equal(OFF[ix], [-16, -8, -1])
     for name in sorted((meta.series.astype(str) + "/" + meta.demo).unique()):
         with np.load(ROOT / (name.replace("/", "_") + ".npz")) as f:
             parts.append((f["r"], f["i"], f["t"], f["x"][:, ix]))
     key, i, t, poses = [np.concatenate(v) for v in zip(*parts)]
-    old, x = poses.transpose(1, 0, 2, 3)
+    pre, old, x = poses.transpose(1, 0, 2, 3)
     r = np.arange(len(i))
     valid = (x[:, :, 5] > 0) & (np.arange(10) // 5 != i[:, None] // 5)
     err = np.where(valid, degrees(x)[r, i], np.inf)
@@ -52,11 +54,54 @@ def sample():
         hit=hit,
         anyhit=anyhit,
     )
+    if motion:
+        keep &= (pre[r, i, 5] > 0) & (old[r, j, 5] > 0)
+        print("complete history", keep.sum())
+
+        def velocity(u, v, k, ticks):
+            return (v[r, k, :2] - u[r, k, :2]) * 64 / ticks
+
+        prior = velocity(pre, old, i, 8)
+        current = velocity(old, x, i, 7)
+
+        def norm(z):
+            return np.linalg.norm(z, axis=1)
+
+        def wrap(z):
+            return (z + 180) % 360 - 180
+
+        def offset(p):
+            delta = p[r, j, :3] - p[r, i, :3]
+            delta[:, 2] += 45 - 14 * p[r, j, 11] - (64 - 18 * p[r, i, 11])
+            bearing = np.rad2deg(
+                np.stack([np.arctan2(delta[:, 1], delta[:, 0]), -np.arctan2(delta[:, 2], norm(delta[:, :2]))], 1)
+            )
+            return wrap(bearing - p[r, i, 3:5])
+
+        error = offset(x)
+        change = wrap(error - offset(old)) / 7
+        yaw = wrap(x[r, i, 3:5] - old[r, i, 3:5]) / 7
+        d = d.assign(
+            prior_speed=norm(prior),
+            current_speed=norm(current),
+            brake=norm(prior) - norm(current),
+            target_speed=norm(velocity(old, x, j, 7)),
+            tracking=norm(change),
+            rotation=norm(yaw),
+            ahead=norm(wrap(error + change)),
+            reverse=norm(wrap(error - change)),
+            frozen=norm(wrap(error + change + yaw)),
+            previous=degrees(old)[r, i, j],
+        )
     return d.loc[keep].reset_index(drop=True)
 
 
 def main():
-    d = sample()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--motion", action="store_true")
+    motion = parser.parse_args().motion
+    stem = "worldrelaypeekshotspeed16" if motion else "worldrelaypeekshotaccuracy16"
+    d = sample(motion=motion)
     s = np.unique(d.series, return_inverse=True)[1]
     teams = d.demo.str.split(r"-m[0-9]+-", regex=True).str[0].str.split("-vs-")
     assert (teams.str.len() == 2).all()
@@ -72,6 +117,14 @@ def main():
         ("flash", d.line & blind),
         ("wall", wall),
     ]
+    if motion:
+        groups = [
+            groups[0],
+            groups[1],
+            ("braking", (d.brake >= 80) & (d.current_speed < 80)),
+            ("slow", (d.prior_speed < 80) & (d.current_speed < 80)),
+            ("fast", d.current_speed >= 80),
+        ]
     counts = []
     for label, m in groups:
         for cap in [180, 5, 1]:
@@ -87,7 +140,7 @@ def main():
                 )
             )
     table = pd.DataFrame(counts)
-    table.to_csv(OUT / "worldrelaypeekshotaccuracy16_counts.csv", index=False)
+    table.to_csv(OUT / f"{stem}_counts.csv", index=False)
     print(table.to_string(index=False))
     focus = np.exp(-d.error / 2)
     base = np.c_[
@@ -102,6 +155,30 @@ def main():
         focus * wall,
     ]
     designs = dict(base=base, utility=np.c_[base, d.smoke, blind, d.smoke * focus, blind * focus])
+    if motion:
+        base = designs["utility"]
+        stop = np.c_[
+            d.brake.clip(-250, 250) / 250,
+            d.current_speed.clip(0, 250) / 250,
+            d.target_speed.clip(0, 250) / 250,
+            (d.current_speed < 80),
+            focus * d.brake.clip(-250, 250) / 250,
+        ]
+        track = np.c_[np.exp(-d.previous / 4), np.exp(-d.tracking), np.exp(-d.rotation)]
+        common = np.c_[base, stop, track]
+
+        def extrapolate(error):
+            return np.c_[common, np.exp(-error / 2), np.exp(-error / 0.5)]
+
+        designs = dict(
+            base=base,
+            stop=np.c_[base, stop],
+            track=np.c_[base, track],
+            combined=common,
+            forward=extrapolate(d.ahead),
+            reverse=extrapolate(d.reverse),
+            frozen=extrapolate(d.frozen),
+        )
     matches = {}
     for label, m in groups:
         # Match within map and scope on alignment, range and displacement.
@@ -119,6 +196,7 @@ def main():
                 if cost.min() <= 1:
                     pairs.append((h, controls.index[cost.argmin()]))
         matches[label] = np.asarray(pairs, int).reshape(-1, 2).T
+    contrasts = []
     rows = []
     size = s.max() + 1
     draws = np.random.default_rng(16).integers(size, size=(3000, size))
@@ -130,9 +208,11 @@ def main():
             if name == "team":
                 tr &= teams.map(set(teams[te].explode()).isdisjoint).to_numpy()
             masks.append((tr, te))
+        losses = {}
         for model, z in designs.items():
             p = logistic(z[:, None, :], y[:, None], masks)[:, 0]
             loss = (p - y) ** 2
+            losses[model] = loss
             if model == "base":
                 ref = loss
             for label, m in groups:
@@ -155,9 +235,26 @@ def main():
                         logloss=-np.log(np.where(y[m], p[m], 1 - p[m])).mean(),
                     )
                 )
+        if motion:
+            for reference in ["combined", "reverse", "frozen"]:
+                diff = losses["forward"] - losses[reference]
+                boot = np.bincount(s, diff, minlength=size)[draws].sum(1) / np.bincount(s, minlength=size)[draws].sum(1)
+                contrasts.append(
+                    dict(
+                        split=name,
+                        reference=reference,
+                        delta=diff.mean(),
+                        lo=np.quantile(boot, 0.025),
+                        hi=np.quantile(boot, 0.975),
+                    )
+                )
+    if motion:
+        contrast = pd.DataFrame(contrasts)
+        print(contrast.to_string(index=False))
+        contrast.to_csv(OUT / f"{stem}_contrasts.csv", index=False)
     table = pd.DataFrame(rows)
-    print(table[table.model == "utility"].round(6).to_string(index=False))
-    table.to_csv(OUT / "worldrelaypeekshotaccuracy16_scores.csv", index=False)
+    print(table[table.group == "all"].round(6).to_string(index=False))
+    table.to_csv(OUT / f"{stem}_scores.csv", index=False)
 
 
 if __name__ == "__main__":
