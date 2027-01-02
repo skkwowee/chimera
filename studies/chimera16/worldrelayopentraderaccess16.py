@@ -7,7 +7,7 @@ from worldchaincarrier16 import distances, possession
 from worldrelayopentraderrace16 import OUT, inputs, logistic
 
 
-def access():
+def access(*, history=False):
     d, side, state, _, _ = inputs(64)
     r = d.index.to_numpy()
     with np.load(OUT / "exactgrid-local.npz") as f:
@@ -20,11 +20,13 @@ def access():
     live = x[:, :, 5] > 0
     assert not (c4 & ~live).any()
     has = c4.any(1)
+    eligible = end >= 32
     plant = np.zeros(len(d), bool)
     for (series, demo), ids in d.groupby(["series", "demo"]).indices.items():
         stamps = np.load(DEST / "clock_local" / f"{series}_{demo}.npy")[d["round"].to_numpy()[ids] - 1, 0]
         lag = stamps - clock[ids] * 64
         assert (lag[np.isfinite(lag)] > 0).all()
+        eligible[ids] &= ~(lag <= 32)
         plant[ids] = (lag <= 640) & (lag <= end[ids])
     route, line = distances(d, x)
     row = np.arange(len(d))
@@ -48,6 +50,8 @@ def access():
 
     base = np.c_[state, clock / 60, has, route[:, :5].max((1, 2)), route[:, 5:].max((1, 2))]
     print("carried,plants,T loss,plants after T loss", has.sum(), plant.sum(), side.sum(), plant[side].sum())
+    if history:
+        return d, side, base, plant, route, c4, eligible, ix
     return (
         d,
         side,
