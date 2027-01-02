@@ -1,0 +1,6 @@
+group,rounds,wins,trades,exposed,deaths,trade_wins
+none,1543,1095,116,12,31,59
+nonlethal,96,72,49,5,13,31
+lethal,34,22,28,3,3,17
+clear,20,12,20,20,16,12
+blocked,199,110,199,0,34,110
