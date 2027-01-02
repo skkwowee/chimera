@@ -6,7 +6,7 @@ from worldrelayopentraderactor16 import participants
 from worldrelayopentraderclock16 import OUT, choice, collapse, data, degrees
 
 
-def sample():
+def sample(*, competing=False):
     d, z, _, _, t, u, w = data(0, details=True)
     with np.load(OUT / "exactgrid-local.npz") as f:
         idx = pd.Index(f["r"]).get_indexer(d.kill_row)
@@ -26,6 +26,7 @@ def sample():
         e = f["events"]
     label = np.zeros_like(u, bool)
     early = np.zeros_like(u, float)
+    immediate = np.zeros_like(early)
     repeat = np.zeros(n, bool)
     lag = np.zeros(n, int)
     for j, (key, tick) in enumerate(zip(d.kill_row, t)):
@@ -57,6 +58,10 @@ def sample():
         lag[j] = when - tick
         at = late & (stamp == when)
         ids = np.unique(src[at] * 10 + dst[at])
+        if competing and lag[j] < 80:
+            mask = np.isin(10 * u[j] + w[j], ids)
+            assert mask.sum() == len(ids)
+            immediate[j] = mask / mask.sum()
         if len(ids) == 1:
             label[j] = 10 * u[j] + w[j] == ids.item()
             assert label[j].sum() == 1
@@ -72,7 +77,10 @@ def sample():
     live = hp > 0
     assert (live[r, u] & live[r, w])[label].all()
     label &= (~repeat & (lag >= 80))[:, None]
-    return d, label, lag, history, u, w, z, live, current, previous
+    result = d, label, lag, history, u, w, z, live, current, previous
+    if competing:
+        return (*result, immediate[eligible], repeat)
+    return result
 
 
 def main():
