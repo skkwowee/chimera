@@ -5,7 +5,8 @@ import pandas as pd
 from worldrelaypeekshotgate16 import OUT, logistic, sample
 
 
-def labels(d, actors):
+def labels(d, actors, *, edges=False):
+    stamps = np.full((len(actors), 10), 999)
     result = np.zeros((len(actors), 7), int)
     with np.load(OUT / "popfire-local.npz") as f:
         log = f["events"]
@@ -23,6 +24,7 @@ def labels(d, actors):
             burst = times[: cut[0] + 1] if len(cut) else times
             opposing = mine & (dst >= 0) & (dst < 10) & (src // 5 != dst // 5) & np.isin(dt, burst)
             hit = opposing & (kind == 0) & (hp > 0)
+            np.minimum.at(stamps[l], dst[hit], dt[hit])
             result[l] = [
                 len(burst),
                 hp[hit].sum(),
@@ -32,6 +34,8 @@ def labels(d, actors):
                 dt[hit].min(initial=999),
                 dt[opposing & (kind == 1)].min(initial=999),
             ]
+    if edges:
+        return stamps
     return result.T
 
 

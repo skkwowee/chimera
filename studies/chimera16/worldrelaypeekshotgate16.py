@@ -70,6 +70,8 @@ def sample(*, details=False):
         age < 999,
         (clear[u, a] & opponents).sum(1),
     ]
+    if details == "pairs":
+        return d, s, teams, pair, u, z, age, a, np.c_[design["pool"], resources], x, clear, theta, opponents
     if details:
         return d, s, teams, pair, u, z, age, a, np.c_[design["pool"], resources]
     return d, s, teams, pair, u, z, age, first, damage, landed, same
