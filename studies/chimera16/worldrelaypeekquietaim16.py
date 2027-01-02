@@ -7,8 +7,8 @@ from worldrelaychoice16 import choice
 from worldrelayparity16 import OUT, cohort
 
 
-def main():
-    d, lead, _, design, s, teams, pair, _, _ = cohort(details=True, geometry=lambda *args: args)
+def prepare():
+    d, lead, next_kind, design, s, teams, pair, resources, _ = cohort(details=True, geometry=lambda *args: args)
     _, _, _, _, helpers = design["geometry"]
     with np.load(OUT / "exactgrid-local.npz") as f:
         idx = pd.Index(f["r"]).get_indexer(d.key)
@@ -77,6 +77,16 @@ def main():
         swap=view(now) + [np.roll(a, 1, axis=1) for a in turn],
     )
     allowed = np.c_[quiet, np.ones(len(y), bool)]
+    trade = ((next_kind == 1) & (lead <= 128))[take]
+    state = np.c_[design["pool"][take], resources[take]]
+    return d, s, teams, pair, maps, base, models, allowed, y, trade, state, gain, now, old, first, when
+
+
+def main():
+    d, s, teams, pair, maps, base, models, allowed, y, _, _, gain, now, old, first, when = prepare()
+    r = np.arange(len(d))
+    quiet = allowed[:, :4]
+    one = base[0]
     counts = []
     for label, m in [
         ("all", quiet),
