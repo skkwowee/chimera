@@ -7,7 +7,7 @@ from worldrelayopentraderduo16 import collapse
 from worldrelayopentraderrace16 import degrees, development
 
 
-def data(h):
+def data(h, *, details=False):
     with np.load(OUT / "exactgrid-local.npz") as f:
         row, t, k, v = [f[c] for c in ("r", "tick", "killer", "victim")]
         ix = np.flatnonzero(f["offsets"] == h).item()
@@ -87,6 +87,8 @@ def data(h):
             first[j] = 10 * u[j] + w[j] == ids.item()
             assert first[j].sum() == 1
             lag[j] = at - stamp - h
+    if details:
+        return d, z, first, lag, t, u, w
     return d, z, first, lag
 
 
