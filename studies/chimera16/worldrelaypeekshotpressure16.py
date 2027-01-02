@@ -1,5 +1,6 @@
 """At a fresh shot, test prior aligned teammate shots and target movement behind geometry."""
 
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -8,7 +9,46 @@ from sight16 import TriangleMesh, clear, rtcore_scene
 from worldrelaypeekshotaccuracy16 import OFF, OUT, ROOT, degrees, development, logistic, sample
 
 
+def route_grid(scene, origin, eye, targets):
+    angles = np.arange(8) * np.pi / 4
+    direction = np.stack([np.cos(angles), np.sin(angles), np.zeros_like(angles)], 1).astype("f")
+    side = direction[:, [1, 0, 2]] * [-1, 1, 0]
+    step = direction[:, None] * np.arange(20, 121, 20)[None, :, None]
+    dest = origin[:, None, None, :] + step
+
+    def test(start, end):
+        return clear(scene, np.broadcast_to(start, dest.shape).reshape(-1, 3), end.reshape(-1, 3)).reshape(
+            dest.shape[:-1]
+        )
+
+    hidden = ~(
+        test(eye[:, None, None, :], targets[:, None, None, 0, :] + step)
+        | test(eye[:, None, None, :], targets[:, None, None, 1, :] + step)
+    )
+    valid = ~test(dest + [0, 0, 18], dest - [0, 0, 24])
+    for width in [-12, 0, 12]:
+        for height in [18, 46]:
+            shift = side[:, None] * width + [0, 0, height]
+            valid &= test(origin[:, None, None, :] + shift, dest + shift)
+    return hidden, hidden & np.logical_and.accumulate(valid, axis=2)
+
+
+def route_features(mask, delta):
+    dist = np.where(mask, np.arange(20, 121, 20), 999).min(2)
+    angles = np.arange(8) * np.pi / 4
+    unit = np.stack([np.cos(angles), np.sin(angles)], 1)
+    toward = (delta[:, :2] @ unit.T) / 27
+    access = np.where(dist < 999, np.exp(-dist / 60), 0)
+    return np.c_[
+        access.max(1), access.mean(1), (access * toward.clip(0, 1)).max(1), (access * (-toward).clip(0, 1)).max(1)
+    ]
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--routes", action="store_true")
+    routes = parser.parse_args().routes
+    stem = "worldrelaypeekshotroute16" if routes else "worldrelaypeekshotpressure16"
     allshots = sample()
     meta = development()[0]
     parts = []
@@ -52,11 +92,15 @@ def main():
 
     points = np.stack(endpoints(x) + endpoints(x, velocity) + endpoints(end), 1)
     rays = np.zeros((len(d), 6), bool)
+    hidden = np.zeros((len(d), 8, 6), bool)
+    feasible = hidden.copy()
     for name, g in d.groupby("map").indices.items():
         tri = np.fromfile(Path.home() / ".awpy" / "tris" / f"de_{name}.tri", dtype="<f4").reshape(-1, 3, 3)
         scene = rtcore_scene.EmbreeScene()
         mesh = TriangleMesh(scene, tri)
         rays[g] = clear(scene, np.repeat(eye[g], 6, axis=0), points[g].reshape(-1, 3)).reshape(-1, 6)
+        if routes:
+            hidden[g], feasible[g] = route_grid(scene, x[g, b[g], :3], eye[g], points[g, :2])
         del mesh, scene, tri
     assert rays[:, :2].any(1).all()
     projected = ~rays[:, 2:4].any(1)
@@ -65,7 +109,7 @@ def main():
     cover = alive & ~rays[:, 4:].any(1)
     dead = valid & ~alive
     counts = []
-    for label, m in [
+    groups = [
         ("all", r >= 0),
         ("solo", ~any_peer),
         ("different", any_peer & ~shared),
@@ -73,7 +117,18 @@ def main():
         ("shared_no_prior_hit", shared & ~peer_hit),
         ("shared_no_current_hit", shared & ~d.hit.to_numpy()),
         ("shared_no_either", shared & ~peer_hit & ~d.hit.to_numpy()),
-    ]:
+    ]
+    if routes:
+        dist = np.where(feasible, np.arange(20, 121, 20), 999).min((1, 2))
+        groups = [
+            ("all", r >= 0),
+            ("near", dist <= 40),
+            ("middle", (dist > 40) & (dist <= 80)),
+            ("far", (dist > 80) & (dist <= 120)),
+            ("no_route", dist == 999),
+            ("unchecked_only", (dist == 999) & hidden.any((1, 2))),
+        ]
+    for label, m in groups:
         counts.append(
             dict(
                 group=label,
@@ -89,7 +144,7 @@ def main():
         )
     table = pd.DataFrame(counts)
     print(table.to_string(index=False))
-    table.to_csv(OUT / "worldrelaypeekshotpressure16_counts.csv", index=False)
+    table.to_csv(OUT / f"{stem}_counts.csv", index=False)
     base = np.c_[
         np.ones(len(d)),
         d.error / 5,
@@ -105,6 +160,19 @@ def main():
         a < 5,
         any_peer,
     ]
+    designs = dict(base=base, shared=np.c_[base, shared], damage=np.c_[base, shared, peer_hit])
+    if routes:
+        checked = route_features(feasible, delta)
+        unchecked = route_features(hidden, delta)
+        designs = dict(
+            base=base,
+            unchecked=np.c_[base, unchecked],
+            combined=np.c_[base, unchecked, checked],
+            distance=np.c_[base, checked[:, :2]],
+            toward=np.c_[base, checked[:, :3]],
+            away=np.c_[base, checked[:, [0, 1, 3]]],
+            both=np.c_[base, checked],
+        )
     s = np.unique(d.series, return_inverse=True)[1]
     teams = d.demo.str.split(r"-m[0-9]+-", regex=True).str[0].str.split("-vs-")
     assert (teams.str.len() == 2).all()
@@ -121,11 +189,7 @@ def main():
                 tr &= teams.map(set(teams[te].explode()).isdisjoint).to_numpy()
             masks.append((tr, te))
         for task, y in [("cover", cover), ("death", dead)]:
-            for model, z in [
-                ("base", base),
-                ("shared", np.c_[base, shared]),
-                ("damage", np.c_[base, shared, peer_hit]),
-            ]:
+            for model, z in designs.items():
                 p = logistic(z[:, None, :], y[:, None], masks)[:, 0]
                 loss = (p - y) ** 2
                 if model == "base":
@@ -150,7 +214,7 @@ def main():
                 )
     table = pd.DataFrame(rows)
     print(table.round(7).to_string(index=False))
-    table.to_csv(OUT / "worldrelaypeekshotpressure16_scores.csv", index=False)
+    table.to_csv(OUT / f"{stem}_scores.csv", index=False)
 
 
 if __name__ == "__main__":
