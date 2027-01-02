@@ -47,13 +47,18 @@ def route_features(mask, delta):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--routes", action="store_true")
-    routes = parser.parse_args().routes
+    parser.add_argument("--returning", action="store_true")
+    args = parser.parse_args()
+    returning = args.returning
+    routes = args.routes or returning
     stem = "worldrelaypeekshotroute16" if routes else "worldrelaypeekshotpressure16"
+    if returning:
+        stem = "worldrelaypeekshotreturn16"
     allshots = sample()
     meta = development()[0]
     parts = []
-    ix = np.searchsorted(OFF, [-8, -1, 32])
-    np.testing.assert_array_equal(OFF[ix], [-8, -1, 32])
+    ix = np.searchsorted(OFF, [-16, -8, -1, 16, 32])
+    np.testing.assert_array_equal(OFF[ix], [-16, -8, -1, 16, 32])
     for name in sorted((meta.series.astype(str) + "/" + meta.demo).unique()):
         with np.load(ROOT / (name.replace("/", "_") + ".npz")) as f:
             parts.append((f["r"], f["i"], f["t"], f["remaining"], f["x"][:, ix]))
@@ -65,7 +70,7 @@ def main():
     b = d.candidate.to_numpy()
     tick = t[ids]
     r = np.arange(len(d))
-    old, x, end = poses[ids].transpose(1, 0, 2, 3)
+    earlier, old, x, mid, end = poses[ids].transpose(1, 0, 2, 3)
     assert (old[r, b, 5] > 0).all()
     prior = np.zeros((len(d), 3), bool)
     for g in d.groupby("key").indices.values():
@@ -90,15 +95,17 @@ def main():
         body[:, 2] += 45 - 14 * duck
         return [head, body]
 
-    points = np.stack(endpoints(x) + endpoints(x, velocity) + endpoints(end), 1)
-    rays = np.zeros((len(d), 6), bool)
+    points = np.stack(
+        endpoints(x) + endpoints(x, velocity) + endpoints(end) + endpoints(earlier) + endpoints(old) + endpoints(mid), 1
+    )
+    rays = np.zeros((len(d), 12), bool)
     hidden = np.zeros((len(d), 8, 6), bool)
     feasible = hidden.copy()
     for name, g in d.groupby("map").indices.items():
         tri = np.fromfile(Path.home() / ".awpy" / "tris" / f"de_{name}.tri", dtype="<f4").reshape(-1, 3, 3)
         scene = rtcore_scene.EmbreeScene()
         mesh = TriangleMesh(scene, tri)
-        rays[g] = clear(scene, np.repeat(eye[g], 6, axis=0), points[g].reshape(-1, 3)).reshape(-1, 6)
+        rays[g] = clear(scene, np.repeat(eye[g], 12, axis=0), points[g].reshape(-1, 3)).reshape(-1, 12)
         if routes:
             hidden[g], feasible[g] = route_grid(scene, x[g, b[g], :3], eye[g], points[g, :2])
         del mesh, scene, tri
@@ -106,7 +113,7 @@ def main():
     projected = ~rays[:, 2:4].any(1)
     valid = remaining[ids] >= 32
     alive = valid & (end[r, b, 5] > 0)
-    cover = alive & ~rays[:, 4:].any(1)
+    cover = alive & ~rays[:, 4:6].any(1)
     dead = valid & ~alive
     counts = []
     groups = [
@@ -128,6 +135,28 @@ def main():
             ("no_route", dist == 999),
             ("unchecked_only", (dist == 999) & hidden.any((1, 2))),
         ]
+    if returning:
+        assert (earlier[r, b, 5] > 0).all()
+        start = x[r, b, :2]
+        pre = (old[r, b, :2] - earlier[r, b, :2]) * 7 / 8
+        norm = np.linalg.norm(delta[:, :2], axis=1)
+        heading = delta[:, :2] / norm[:, None].clip(min=1)
+        prior_signed = (pre * heading).sum(1)
+        prior_speed = np.linalg.norm(pre, axis=1)
+        brake = prior_signed - norm
+        moving = norm >= 8
+        leaving = ~rays[:, 6:8].any(1) | ~rays[:, 8:10].any(1)
+        back = ((end[r, b, :2] - start) * heading).sum(1) <= -12
+        reverse = cover & moving & back
+        held = reverse & (mid[r, b, 5] > 0) & ~rays[:, 10:12].any(1)
+        groups = [
+            ("all", r >= 0),
+            ("moving", moving),
+            ("leaving", leaving & moving),
+            ("braking", leaving & moving & (brake >= 4)),
+            ("not_braking", leaving & moving & (brake < 4)),
+            ("already_exposed", ~leaving & moving),
+        ]
     for label, m in groups:
         counts.append(
             dict(
@@ -140,6 +169,7 @@ def main():
                 dead=dead[m].sum(),
                 short=(~valid & m).sum(),
                 hit=d.hit[m].sum(),
+                **(dict(reversal=reverse[m].sum(), held=held[m].sum()) if returning else {}),
             )
         )
     table = pd.DataFrame(counts)
@@ -173,6 +203,18 @@ def main():
             away=np.c_[base, checked[:, [0, 1, 3]]],
             both=np.c_[base, checked],
         )
+    tasks = [("cover", cover), ("death", dead)]
+    if returning:
+        current = designs["combined"]
+        timing = np.c_[prior_speed / 25, brake / 25, prior_signed / 25, brake >= 4]
+        history = np.c_[leaving, ~rays[:, 8:10].any(1), leaving * norm / 25]
+        designs = dict(
+            base=current,
+            brake=np.c_[current, timing],
+            history=np.c_[current, history],
+            both=np.c_[current, timing, history],
+        )
+        tasks.extend([("reverse", reverse), ("held", held)])
     s = np.unique(d.series, return_inverse=True)[1]
     teams = d.demo.str.split(r"-m[0-9]+-", regex=True).str[0].str.split("-vs-")
     assert (teams.str.len() == 2).all()
@@ -188,9 +230,11 @@ def main():
             if name == "team":
                 tr &= teams.map(set(teams[te].explode()).isdisjoint).to_numpy()
             masks.append((tr, te))
-        for task, y in [("cover", cover), ("death", dead)]:
+        for task, y in tasks:
             for model, z in designs.items():
                 p = logistic(z[:, None, :], y[:, None], masks)[:, 0]
+                if task in ("reverse", "held"):
+                    p[~moving] = 0
                 loss = (p - y) ** 2
                 if model == "base":
                     ref = loss
