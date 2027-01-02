@@ -10,11 +10,13 @@ from recoverfield16 import degrees
 from worldrelaypeekjointfocus16 import logistic
 
 
-def sample(*, motion=False):
+def sample(*, motion=False, lead=1):
     meta = development()[0]
     parts = []
-    ix = np.searchsorted(OFF, [-16, -8, -1])
-    np.testing.assert_array_equal(OFF[ix], [-16, -8, -1])
+    offsets = {1: [-16, -8, -1], 8: [-32, -16, -8], 16: [-48, -32, -16]}[lead]
+    earlier, span = map(int, np.diff(offsets))
+    ix = np.searchsorted(OFF, offsets)
+    np.testing.assert_array_equal(OFF[ix], offsets)
     for name in sorted((meta.series.astype(str) + "/" + meta.demo).unique()):
         with np.load(ROOT / (name.replace("/", "_") + ".npz")) as f:
             parts.append((f["r"], f["i"], f["t"], f["x"][:, ix]))
@@ -28,7 +30,7 @@ def sample(*, motion=False):
     with np.load(FILE) as f:
         for field, col in [("r", key), ("i", i), ("t", t)]:
             np.testing.assert_array_equal(f[field], col)
-        k = np.flatnonzero(f["off"] == -1).item()
+        k = np.flatnonzero(f["off"] == -lead).item()
         line = f["view"][r, k, i, j]
         smoke = f["veil"][r, k, i, j]
     with np.load(OUT / "popfire-local.npz") as f:
@@ -48,6 +50,8 @@ def sample(*, motion=False):
         speed=np.linalg.norm(x[r, i, :3] - old[r, i, :3], axis=1),
         scope=x[r, i, 10],
         key=key,
+        shot_id=r,
+        candidate=j,
         flash=x[r, i, 14],
         line=line,
         smoke=smoke,
@@ -61,8 +65,8 @@ def sample(*, motion=False):
         def velocity(u, v, k, ticks):
             return (v[r, k, :2] - u[r, k, :2]) * 64 / ticks
 
-        prior = velocity(pre, old, i, 8)
-        current = velocity(old, x, i, 7)
+        prior = velocity(pre, old, i, earlier)
+        current = velocity(old, x, i, span)
 
         def norm(z):
             return np.linalg.norm(z, axis=1)
@@ -79,21 +83,64 @@ def sample(*, motion=False):
             return wrap(bearing - p[r, i, 3:5])
 
         error = offset(x)
-        change = wrap(error - offset(old)) / 7
-        yaw = wrap(x[r, i, 3:5] - old[r, i, 3:5]) / 7
+        change = wrap(error - offset(old)) / span
+        yaw = wrap(x[r, i, 3:5] - old[r, i, 3:5]) / span
         d = d.assign(
             prior_speed=norm(prior),
             current_speed=norm(current),
             brake=norm(prior) - norm(current),
-            target_speed=norm(velocity(old, x, j, 7)),
+            target_speed=norm(velocity(old, x, j, span)),
             tracking=norm(change),
             rotation=norm(yaw),
-            ahead=norm(wrap(error + change)),
-            reverse=norm(wrap(error - change)),
-            frozen=norm(wrap(error + change + yaw)),
+            ahead=norm(wrap(error + lead * change)),
+            reverse=norm(wrap(error - lead * change)),
+            frozen=norm(wrap(error + lead * change + lead * yaw)),
             previous=degrees(old)[r, i, j],
         )
     return d.loc[keep].reset_index(drop=True)
+
+
+def features(d, motion):
+    wall = ~(d.line | d.smoke)
+    blind = d.flash >= 0.1
+    focus = np.exp(-d.error / 2)
+    base = np.c_[
+        np.ones(len(d)),
+        focus,
+        np.exp(-d.error / 8),
+        np.exp(-d.error / 0.5),
+        np.log1p(d.distance / 100),
+        d.speed.clip(0, 40) / 25,
+        d.scope,
+        wall,
+        focus * wall,
+    ]
+    designs = dict(base=base, utility=np.c_[base, d.smoke, blind, d.smoke * focus, blind * focus])
+    if motion:
+        base = designs["utility"]
+        stop = np.c_[
+            d.brake.clip(-250, 250) / 250,
+            d.current_speed.clip(0, 250) / 250,
+            d.target_speed.clip(0, 250) / 250,
+            (d.current_speed < 80),
+            focus * d.brake.clip(-250, 250) / 250,
+        ]
+        track = np.c_[np.exp(-d.previous / 4), np.exp(-d.tracking), np.exp(-d.rotation)]
+        common = np.c_[base, stop, track]
+
+        def extrapolate(error):
+            return np.c_[common, np.exp(-error / 2), np.exp(-error / 0.5)]
+
+        designs = dict(
+            base=base,
+            stop=np.c_[base, stop],
+            track=np.c_[base, track],
+            combined=common,
+            forward=extrapolate(d.ahead),
+            reverse=extrapolate(d.reverse),
+            frozen=extrapolate(d.frozen),
+        )
+    return designs
 
 
 def main():
@@ -142,43 +189,7 @@ def main():
     table = pd.DataFrame(counts)
     table.to_csv(OUT / f"{stem}_counts.csv", index=False)
     print(table.to_string(index=False))
-    focus = np.exp(-d.error / 2)
-    base = np.c_[
-        np.ones(len(y)),
-        focus,
-        np.exp(-d.error / 8),
-        np.exp(-d.error / 0.5),
-        np.log1p(d.distance / 100),
-        d.speed.clip(0, 40) / 25,
-        d.scope,
-        wall,
-        focus * wall,
-    ]
-    designs = dict(base=base, utility=np.c_[base, d.smoke, blind, d.smoke * focus, blind * focus])
-    if motion:
-        base = designs["utility"]
-        stop = np.c_[
-            d.brake.clip(-250, 250) / 250,
-            d.current_speed.clip(0, 250) / 250,
-            d.target_speed.clip(0, 250) / 250,
-            (d.current_speed < 80),
-            focus * d.brake.clip(-250, 250) / 250,
-        ]
-        track = np.c_[np.exp(-d.previous / 4), np.exp(-d.tracking), np.exp(-d.rotation)]
-        common = np.c_[base, stop, track]
-
-        def extrapolate(error):
-            return np.c_[common, np.exp(-error / 2), np.exp(-error / 0.5)]
-
-        designs = dict(
-            base=base,
-            stop=np.c_[base, stop],
-            track=np.c_[base, track],
-            combined=common,
-            forward=extrapolate(d.ahead),
-            reverse=extrapolate(d.reverse),
-            frozen=extrapolate(d.frozen),
-        )
+    designs = features(d, motion)
     matches = {}
     for label, m in groups:
         # Match within map and scope on alignment, range and displacement.
@@ -188,10 +199,10 @@ def main():
             if controls.empty:
                 continue
             cols = ["error", "distance", "speed"]
-            features = controls[cols].to_numpy()
+            match_features = controls[cols].to_numpy()
             keys = controls.key.to_numpy()
             for h in g.index[g.hit]:
-                cost = (((features - d.loc[h, cols].to_numpy(float)) / [0.5, 200, 10]) ** 2).sum(1)
+                cost = (((match_features - d.loc[h, cols].to_numpy(float)) / [0.5, 200, 10]) ** 2).sum(1)
                 cost[keys == d.key.iloc[h]] = np.inf
                 if cost.min() <= 1:
                     pairs.append((h, controls.index[cost.argmin()]))

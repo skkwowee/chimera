@@ -5608,3 +5608,11 @@ Run worldrelaypeekshotaccuracy16.py with --motion. One additional incomplete his
 On held series the utility model scored 0.100397 Brier, movement speed and braking 0.100101, tracking alone 0.099736 and both 0.099432. Forward projection reached 0.099129 versus reverse 0.099448 and frozen 0.099461. Paired series bootstrap intervals favored forward over each control on series, map and team refits. Forward ranked 4,623 of 7,121 matched hits above no-damage shots versus 4,561 baseline and 4,636 tracking alone. This modest gain is conditional on known firing and offers only one tick of lead.
 
 Next move the forecast back to −8 and −16 ticks to measure whether relative aim helps before final alignment. Development spectator estimates only. Validation and confirmation closed. See development/worldrelaypeekshotspeed16_counts.csv, worldrelaypeekshotspeed16_scores.csv and worldrelaypeekshotspeed16_contrasts.csv.
+
+## How early can aim predict damage given a future discharge?
+
+Recompute live candidates, geometry and motion at each clock for 35,644 common development discharges. Of 7,539 shots damaging an opponent, the closest crosshair candidate took damage in 7,414 cases at −1 tick, 6,996 at −8 and 6,844 at −16. The candidate changed between −16 and −1 on 4,013 shots. This can reflect movement or a change in who is alive.
+
+For the fixed any-hit label, held-series forward Brier was 0.101327 at 16 ms, 0.133013 at 125 ms and 0.142612 at 250 ms. At 125 ms this beat the utility baseline by 0.001619 and frozen view by 0.000380. At 250 ms the advantage over frozen view was uncertain. At 125 ms the top 500 averaged 74.7% forecast with 376 hits and 124 false calls, covering only 5% of hits. At 16 ms the top 500 were overconfident at 95% forecast versus 83.6% observed.
+
+All tests assume a future shot. Next sample all living shooters at a fixed opening clock, including no-fire windows, and compare fire probability times conditional accuracy against direct damage prediction. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekshotlead16_counts.csv and development/worldrelaypeekshotlead16_scores.csv.
