@@ -1,0 +1,7 @@
+group,pairs,rounds,hit_opener,help_before_death,help_only,help_then_hit,hit_then_help,simultaneous,death_tie,help_after_death
+all,6996,1749,306,183,171,3,9,0,1,18
+exposed,201,169,105,21,12,3,6,0,0,7
+both,30,25,10,13,10,2,1,0,0,1
+enemy_only,171,147,95,8,2,1,5,0,0,6
+ally_only,96,86,3,40,40,0,0,0,0,1
+neither,6699,1747,198,122,119,0,3,0,1,10
