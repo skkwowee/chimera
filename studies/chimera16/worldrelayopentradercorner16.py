@@ -8,10 +8,10 @@ from crocoiteonairray16 import TriangleMesh, clear, eye, rtcore_scene
 from worldrelayopentraderveil16 import OUT, choice, visibility
 
 
-def project(d, x, u, v, blocked):
+def project(d, x, u, v, blocked, *, past=16):
     with np.load(OUT / "exactgrid-local.npz") as f:
         rows = np.searchsorted(f["r"], d.kill_row)
-        h = np.flatnonzero(f["offsets"] == 16).item()
+        h = np.flatnonzero(f["offsets"] == past).item()
         old = f["x"][rows, h]
         valid = f["present"][rows, h] & (old[:, :, 5] > 0)
     delta = x[:, :, :3] - old[:, :, :3]
