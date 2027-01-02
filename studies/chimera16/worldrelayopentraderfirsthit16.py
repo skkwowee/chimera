@@ -5,7 +5,7 @@ import pandas as pd
 from worldrelayopentraderexposure16 import OUT, logistic, sight
 
 
-def main():
+def sample():
     d, side, base, arms, x, k, _, _, u, v, r, line, clear, aim = sight()
     n = len(d)
     now = np.c_[base, arms["motion"] * (2 * side.astype(float) - 1)[:, None]]
@@ -84,6 +84,12 @@ def main():
         resources=controls, aligned=np.c_[controls, pool(mask * aim)], opener=np.c_[controls, pool(opener * score)]
     )
     y = d.win.to_numpy() == side
+    return d, y, bank, edge, first, other, lag, aim
+
+
+def main():
+    d, y, bank, edge, first, other, lag, _ = sample()
+    n = len(d)
     s = np.unique(d.series, return_inverse=True)[1]
     teams = d.demo.str.split(r"-m[0-9]+-", regex=True).str[0].str.split("-vs-")
     pair = teams.map(lambda a: "|".join(sorted(a))).to_numpy()
