@@ -5,7 +5,7 @@ import pandas as pd
 from worldrelaypeekshotcontrol16 import FILE, OUT, degrees, logistic, prepare
 
 
-def main():
+def cohort():
     d, fired, moving, base, cover, valid, key, t, a, b, x, now, mid, end, heading, norm, projected, raw = prepare(
         injury=True
     )
@@ -71,6 +71,12 @@ def main():
     ]
     designs = dict(base=state, pressure=np.c_[state, pressure], angles=np.c_[state, pressure, angles])
     event = key * 10 + b
+    return d, designs, event, y, lag, clear, wide, turn
+
+
+def main():
+    d, designs, event, y, lag, clear, wide, turn = cohort()
+    r = np.arange(len(d))
     counts = []
     for name, m in [
         ("all", r >= 0),
