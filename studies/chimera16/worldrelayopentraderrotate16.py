@@ -5,7 +5,7 @@ import pandas as pd
 from worldrelayopentraderaccess16 import OUT, access, distances, logistic
 
 
-def main():
+def landmark():
     d, side, base, plant, route, c4, eligible, ix = access(history=True)
     with np.load(OUT / "exactgrid-local.npz") as f:
         off = np.searchsorted(f["offsets"], [-32, 0, 32])
@@ -59,6 +59,11 @@ def main():
         opposite=np.c_[static, select(start), prior, contrary],
         swap=np.c_[static, select(start), prior, swapped],
     )
+    return d, side, base, plant, poses, arms
+
+
+def main():
+    d, side, base, plant, _, arms = landmark()
     s = np.unique(d.series, return_inverse=True)[1]
     teams = d.demo.str.split(r"-m[0-9]+-", regex=True).str[0].str.split("-vs-")
     pair = teams.map(lambda a: "|".join(sorted(a))).to_numpy()
