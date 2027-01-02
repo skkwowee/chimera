@@ -1,12 +1,34 @@
 """First enemy to damage the trader within two seconds, or no hit."""
 
+import argparse
+
 import numpy as np
 import pandas as pd
 from worldrelaychoice16 import choice
 from worldrelaypeektraderescape16 import OUT, data, degrees, feasible, rays, rotate, timing
 
 
+def history(d, lead, log, trader, actors, offset):
+    shot = np.zeros(actors.shape)
+    hit = np.zeros_like(shot)
+    for u, row in enumerate(d.itertuples()):
+        lo, hi = np.searchsorted(log[:, 0], [row.key, row.key + 1])
+        _, tick, a, b, gun, kind, hp = log[lo:hi].T
+        age = row.tick + lead[u] - tick - offset
+        for j, actor in enumerate(actors[u]):
+            valid = (age >= 0) & (age < 32) & (a == actor) & (gun == 1)
+            for output, mask in [(shot, kind == 2), (hit, (kind == 0) & (b == trader[u]) & (hp > 0))]:
+                lag = age[valid & mask]
+                if lag.size:
+                    output[u, j] = np.exp(-lag.min() / 16)
+    return shot, hit
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--fire", action="store_true")
+    fire = parser.parse_args().fire
+    stem = "worldrelaypeektraderfire16" if fire else "worldrelaypeektraderactor16"
     d, lead, s, teams, pair, _, trader, _, old, x = data()
     _, injury, prior = timing(d, lead, trader)
     r = np.arange(len(d))
@@ -95,6 +117,45 @@ def main():
                 new_actor_first=(selected & event & new[r, y.clip(max=3)]).sum(),
             )
         )
+    models = {"current": []}
+    if fire:
+        recent, damage = history(d, lead, log, trader, actors, 0)
+        models.update(
+            shot=[recent],
+            damage=[damage],
+            both=[recent, damage],
+            strict=list(history(d, lead, log, trader, actors, 1)),
+            stale=list(history(d, lead, log, trader, actors, 32)),
+            swap=[np.roll(z, 1, axis=1) for z in (recent, damage)],
+        )
+        distance = np.linalg.norm(x[i, actors, :3] - x[i, t, :3], axis=2)
+        comparable = (
+            sight[:, :, None]
+            & sight[:, None, :]
+            & ~np.eye(4, dtype=bool)
+            & (np.abs(distance[:, :, None] - distance[:, None, :]) <= 250)
+        )
+        shared = sight.sum(1) >= 2
+        counts = []
+        for group, m in groups + [
+            ("shared", shared),
+            ("similar", comparable.any((1, 2))),
+            ("live_fire", (recent > 0).any(1)),
+        ]:
+            e = m & event
+            counts.append(
+                dict(
+                    group=group,
+                    n=m.sum(),
+                    hits=e.sum(),
+                    first_fired=(recent[e, y[e]] > 0).sum(),
+                    repeat_hit=(damage[e, y[e]] > 0).sum(),
+                    silent_first=(recent[e, y[e]] == 0).sum(),
+                )
+            )
+    else:
+        for k, label in enumerate(["forward", "reverse", "swap"], 1):
+            models[label] = [a.astype(float) - b for a, b in zip(access(k), access(0))]
     size = s.max() + 1
     draws = np.random.default_rng(16).integers(size, size=(3000, size))
     for name, fold in [("series", s % 5), ("map", d["map"].to_numpy()), ("team", pair)]:
@@ -105,13 +166,12 @@ def main():
             if name == "team":
                 tr &= teams.map(set(teams[te].explode()).isdisjoint).to_numpy()
             masks.append((tr, te))
-        for k, model in enumerate(["current", "forward", "reverse", "swap"]):
-            extra = [a.astype(float) - b for a, b in zip(access(k), access(0))] if k else []
+        for model, extra in models.items():
             z = np.pad(np.stack(base + extra + [ones * 0, ones * 0], 2), ((0, 0), (0, 1), (0, 0)))
             z[:, 4, -2] = 1
             p = choice(z, y, np.ones(len(d)), masks)
             loss = ((p - np.eye(5)[y]) ** 2).sum(1)
-            if k == 0:
+            if model == "current":
                 ref = loss
             pick = p[:, :4].argmax(1)
             conf = p[r, pick]
@@ -139,6 +199,14 @@ def main():
                         identity=ident,
                         joint=joint,
                         actor_correct=correct[m].sum(),
+                        **(
+                            dict(
+                                shared_correct=correct[m & shared].sum(),
+                                silent_correct=(correct[m] & (recent[m, y[m].clip(max=3)] == 0)).sum(),
+                            )
+                            if fire
+                            else {}
+                        ),
                         top20_correct=len(good),
                         false_calls=20 - len(good),
                         forecast=conf[top].mean(),
@@ -148,7 +216,7 @@ def main():
                 )
     for suffix, rows in [("counts", counts), ("scores", scores)]:
         table = pd.DataFrame(rows)
-        table.to_csv(OUT / f"worldrelaypeektraderactor16_{suffix}.csv", index=False)
+        table.to_csv(OUT / f"{stem}_{suffix}.csv", index=False)
         print(table.round(5).to_string(index=False))
 
 

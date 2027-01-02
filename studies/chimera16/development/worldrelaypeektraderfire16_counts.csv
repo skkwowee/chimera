@@ -1,0 +1,6 @@
+group,n,hits,first_fired,repeat_hit,silent_first
+all,219,65,21,5,44
+no_recent_hit,162,42,8,0,34
+shared,2,1,1,0,0
+similar,1,1,1,0,0
+live_fire,56,28,21,5,7
