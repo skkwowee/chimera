@@ -5436,3 +5436,13 @@ Replayed the same 98 series switches with simulated delays of 0, 125 and 250 ms.
 Requiring three samples spanning 250 ms reduced series coverage at 125 ms latency to 31 versus 28 holding. A 250 ms delay plus 250 ms setup leaves no strictly pre-event opportunity for the replacement within this half-second horizon. This is a consequence of the measurement window. Without exposure checks, participant-only coverage at 125 ms was 128 versus 113 holding, including three losses and 18 gains. Camera utility depends on actual delay, frame visibility and viewing duration, none measured here.
 
 Next return to round prediction and test whether predicted follow-up exchanges and survival help beyond matched opening state and auxiliary-only controls. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekcamlatency16_scores.csv.
+
+## Survival after the opening killer is traded
+
+At the opening death forecast five outcomes for the next death within two seconds. State 0 includes no death, simultaneous deaths and nonqualifying causes. State 1 is an opposing firearm kill by the opening side. State 2 is the other team killing a different player. States 3 and 4 are the opener being killed by an enemy who then survives or dies within two more seconds, respectively. No trade window ended prematurely. Later deaths include all causes.
+
+In 219 trades the opening side won 85/169 (50.3%) when the trader survived and 37/50 (74.0%) when the trader died. This is a retrospective association. Neither intent nor the causal effect of preserving the trader is identified.
+
+Reuse the matched pooled pair network with four initializations, 32 steps and identical opening inputs. Training uses observed state labels, while held-out winner predictions average over predicted states. Series Brier was 0.189240 direct, 0.191167 auxiliary only and 0.191133 mixture at weight 0.5. Mixture minus direct was +0.001893 (paired interval −0.000292 to +0.004192). At weight 0.05 the mixture scored 0.189531. Map and team refits also failed to establish improvement. Keep the prior winner control.
+
+Next estimate trader survival in a separate cross-fitted transition model and measure state predictability before feeding probabilities to the winner. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeektraderlife16_counts.csv and worldrelaypeektraderlife16_scores.csv.
