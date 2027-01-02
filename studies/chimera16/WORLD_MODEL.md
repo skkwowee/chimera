@@ -5446,3 +5446,13 @@ In 219 trades the opening side won 85/169 (50.3%) when the trader survived and 3
 Reuse the matched pooled pair network with four initializations, 32 steps and identical opening inputs. Training uses observed state labels, while held-out winner predictions average over predicted states. Series Brier was 0.189240 direct, 0.191167 auxiliary only and 0.191133 mixture at weight 0.5. Mixture minus direct was +0.001893 (paired interval −0.000292 to +0.004192). At weight 0.05 the mixture scored 0.189531. Map and team refits also failed to establish improvement. Keep the prior winner control.
 
 Next estimate trader survival in a separate cross-fitted transition model and measure state predictability before feeding probabilities to the winner. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeektraderlife16_counts.csv and worldrelaypeektraderlife16_scores.csv.
+
+## Does the identity of the trader predict survival?
+
+At opening, score all four possible traders against the opener. For each, predict death within two seconds of a hypothetical successful trade using resources, pair geometry and maximum incoming threats from the four other enemies. Train this conditional model only on actual traders. Evaluate it on the 219 observed trades. Use a cyclic shift across the four live candidates as a wrong-player control.
+
+Series death Brier was 0.169306 versus 0.177251 for the training rate and 0.185502 with shifted identities (paired change versus shifted −0.016196, interval −0.029531 to −0.004142). Map Brier of 0.179679 trailed its training rate of 0.178428. Team Brier of 0.172084 beat its rate but uncertainty included zero. The identity result needs replication.
+
+For winner prediction, four inner series folds supply training probabilities. Outer test rows use forecasts from the full outer training set. Sum candidate-specific trade probabilities times conditional death risk without using observed trader identity. Across 1,749 openings series Brier was 0.188634 direct, 0.188444 with predicted next-kill states and 0.188455 adding trader risk. The added term slightly worsened all three split estimates. No promotion.
+
+Next update the forecast at the trade itself to test whether newly observed cover and exposure improve survival prediction over the opening estimate. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeektraderstack16_scores.csv.
