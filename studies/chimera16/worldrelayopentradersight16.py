@@ -5,7 +5,7 @@ import pandas as pd
 from worldrelaypeekshotcontrol16 import OUT, degrees, development, logistic
 
 
-def main():
+def cohort():
     with np.load(OUT / "exactgrid-local.npz") as f:
         r, t, k, v = [f[c] for c in ["r", "tick", "killer", "victim"]]
         ix = np.flatnonzero(f["offsets"] == -1).item()
@@ -58,6 +58,12 @@ def main():
     hit, fire, step, y = np.array(records).transpose(1, 0, 2)
     print("trades", y.sum())
     assert (y.sum(1) <= 1).all()
+    return r, idx, k, peers, z, hit, fire, step, y
+
+
+def main():
+    r, _, _, _, z, hit, fire, step, y = cohort()
+    i = np.arange(len(r))[:, None]
     d = development()[0].iloc[r]
     s = np.unique(d.series, return_inverse=True)[1]
     teams = d.demo.str.split(r"-m[0-9]+-", regex=True).str[0].str.split("-vs-")
