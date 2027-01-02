@@ -6,7 +6,7 @@ from worldrelayopentraderrotate16 import OUT, landmark, logistic
 from worldrelaypeekshotcontrol16 import degrees
 
 
-def main():
+def sight():
     d, side, base, _, poses, arms = landmark()
     x = poses[:, 2]
     n = len(d)
@@ -34,6 +34,12 @@ def main():
     assert line.shape == (n, 40, 5)
     clear = line[:, :, -1] & (x[r, u, 14] < 0.1)
     aim = np.exp(-angles[r, u, v] / 10)
+    return d, side, base, arms, x, k, a, b, u, v, r, line, clear, aim
+
+
+def main():
+    d, side, base, arms, x, _, a, b, u, v, r, line, clear, aim = sight()
+    n = len(d)
     dist = np.linalg.norm(x[r, u, :3] - x[r, v, :3], axis=2)
     fresh = clear & ~line[:, :, :-1].any(2)
     persistent = clear & line.all(2)
