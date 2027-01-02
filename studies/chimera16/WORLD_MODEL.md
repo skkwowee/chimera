@@ -5456,3 +5456,11 @@ Series death Brier was 0.169306 versus 0.177251 for the training rate and 0.1855
 For winner prediction, four inner series folds supply training probabilities. Outer test rows use forecasts from the full outer training set. Sum candidate-specific trade probabilities times conditional death risk without using observed trader identity. Across 1,749 openings series Brier was 0.188634 direct, 0.188444 with predicted next-kill states and 0.188455 adding trader risk. The added term slightly worsened all three split estimates. No promotion.
 
 Next update the forecast at the trade itself to test whether newly observed cover and exposure improve survival prediction over the opening estimate. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeektraderstack16_scores.csv.
+
+## Updating exposure when the trader kills the opener
+
+Matched all 219 trades to the exact death tick and verified eight survivors. Predict whether the trader dies within two seconds. Current resources include HP, armor and elapsed time to trade. Incoming exposure summarizes the four remaining opponents' distances, torso alignment and head or torso rays filtered by smoke and flash estimates. Sixteen of 20 traders with at least one passing ray died versus 34 of 199 without one. These estimates do not establish perception, intention or causality.
+
+The original conditional opening scores reproduced across splits. Updating resources alone moved series Brier from 0.169306 to 0.167505. Adding exposure reached 0.138598 versus 0.167925 with a live teammate's exposure (paired change interval −0.044963 to −0.013510). A compact trade-time model using only current resources and exposure scored 0.136003 series, 0.138418 map and 0.132576 team, versus opening 0.169306, 0.179679 and 0.172084. Its top 30 series risks caught 19 of 50 deaths with 11 false alarms and mean forecast 54.3%. The later forecast benefits from additional observations. These results concern post-trade survival only.
+
+Next separate immediate counterfire from deaths with meaningful lead and test whether projected movement toward cover improves the compact model. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeektraderupdate16_scores.csv and worldrelaypeektraderupdate16_counts.csv.
