@@ -6,7 +6,7 @@ from worldrelayopentraderactor16 import participants
 from worldrelayopentraderclock16 import OUT, choice, collapse, data, degrees
 
 
-def main():
+def sample():
     d, z, _, _, t, u, w = data(0, details=True)
     with np.load(OUT / "exactgrid-local.npz") as f:
         idx = pd.Index(f["r"]).get_indexer(d.kill_row)
@@ -72,6 +72,14 @@ def main():
     live = hp > 0
     assert (live[r, u] & live[r, w])[label].all()
     label &= (~repeat & (lag >= 80))[:, None]
+    return d, label, lag, history, u, w, z, live, current, previous
+
+
+def main():
+    d, label, lag, history, u, w, z, live, current, previous = sample()
+    n = len(d)
+    row = np.arange(n)
+    r = row[:, None]
     outcome = label.any(1)
     print(n, outcome.sum())
     actual = participants(collapse(label)) > 0
@@ -112,7 +120,7 @@ def main():
                 tr &= teams.map(set(teams[te].explode()).isdisjoint).to_numpy()
             masks.append((tr, te))
 
-        sample = draws.integers(s.max() + 1, size=(3000, s.max() + 1))
+        boots = draws.integers(s.max() + 1, size=(3000, s.max() + 1))
 
         for model, x in dict(history=base, geometry=geo, turn=motion).items():
             p = choice(x, label, masks)[:, :40]
@@ -123,7 +131,7 @@ def main():
             brier = (risk - outcome) ** 2
             if model == "history":
                 ref = loss
-            boot = np.bincount(s, loss - ref)[sample].sum(1) / np.bincount(s)[sample].sum(1)
+            boot = np.bincount(s, loss - ref)[boots].sum(1) / np.bincount(s)[boots].sum(1)
             for policy, score in dict(pressure=risk, participant=players.max(1), duel=pairs.max(1)).items():
                 top = np.argsort(-score)[:100]
                 hit = actual[row, players.argmax(1)]
