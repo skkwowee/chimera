@@ -1,0 +1,8 @@
+group,pairs,hits,matched,clear_last,clear_any,clear_after32
+all,26265,71,68,42,48,43
+wall,26055,63,60,40,46,41
+smoke_only,174,7,7,2,2,2
+flash_only,36,1,1,0,0,0
+transient,29,1,1,1,1,1
+at32,112,30,30,25,30,25
+never_sampled,26124,40,37,16,17,17

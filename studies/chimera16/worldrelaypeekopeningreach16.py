@@ -8,8 +8,7 @@ from worldrelaypeekjointfocus16 import logistic
 from worldrelaypeekwall16 import feasible
 
 
-def main():
-    stem = "worldrelaypeekopeningreach16"
+def prepare():
     d, _, _, design, s, teams, pair, resources, _ = cohort(details=True, geometry=lambda *args: args)
     x, clear, theta, friends, enemy = design["geometry"]
     angle = np.exp(-theta / 20)
@@ -63,6 +62,12 @@ def main():
     )
     view = np.stack([sight, aim, sight * aim], 2)
 
+    return d, s, teams, pair, x, live, r, a, b, idx, stamp, late, quiet, sight, aim, basic, view, helpers, enemy
+
+
+def main():
+    stem = "worldrelaypeekopeningreach16"
+    d, s, teams, pair, x, live, r, a, b, idx, stamp, late, quiet, sight, aim, basic, view, helpers, enemy = prepare()
     with np.load(OUT / "exactgrid-local.npz") as f:
         pos = pd.Index(f["r"]).get_indexer(d.key)
         assert (pos >= 0).all()
