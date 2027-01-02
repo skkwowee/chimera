@@ -5590,3 +5590,13 @@ At opening, measure the longest segment inside any single smoke ellipsoid for ea
 Adding depth and flash history to binary screens reduced sampled ray Brier from 0.004418 to 0.004380 on series refits. Map and team gains also excluded zero in paired series intervals. Both versions got 13 of 30 series calls right. This measures changes in the same geometric proxy. Delayed damage worsened slightly on each split. Seven of eight delayed utility-screened positives had a same-map, same-screen control from another round within a joint range and angle tolerance (250 units and 15 degrees). Controls may repeat and include players who never fired. Both versions ranked five of seven positives higher on series refits.
 
 Next condition on actual firearm discharge and compare damage with no damage at matched range and alignment, assigning candidate targets before consulting hits. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekopeningutility16_counts.csv and development/worldrelaypeekopeningutility16_scores.csv.
+
+## Conditional accuracy on recorded discharges
+
+Use preplant gun discharges after a gap over 32 ticks per shooter. Three lacked a usable shooter history or live opponent. Before consulting damage, choose the live enemy nearest the shooter’s crosshair by torso angle one tick before firing. Of 35,648 discharges, 7,416 damaged that candidate on the recorded tick, 125 damaged another enemy only and 28,107 had no same-tick opposing gun damage. This is conditional on a shot and cannot identify intent or guarantee a miss.
+
+With aim, distance, displacement, scope and wall geometry held in the model, adding smoke and flash flags plus aim interactions reduced series Brier from 0.100722 to 0.100394. Map and team change intervals also excluded zero. Among 2,244 smoke-only cases, predicted mean fell from 27.5% to 23.2% against 22.7% observed. The smoke-only Brier interval crosses zero.
+
+For shots within five degrees, match each candidate hit to a no-damage shot from another round on the same map and scope state, using joint normalized distance within one (.5 degree, 200 units range, 10 units displacement). Controls may repeat. The utility model ranked 4,561 of 7,121 hits higher versus 4,496 baseline. Within smoke-only cases this fell from 279 to 275 of 419. Weapon identity is missing. These are spectator estimates and cannot prove impairment.
+
+Next test relative crosshair velocity and stopping before discharge against frozen and reversed motion, then check whether accuracy estimates transfer to the next fight. Development only. Validation and confirmation closed. See development/worldrelaypeekshotaccuracy16_counts.csv and development/worldrelaypeekshotaccuracy16_scores.csv.
