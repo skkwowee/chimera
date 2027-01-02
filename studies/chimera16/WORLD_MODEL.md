@@ -5474,3 +5474,13 @@ Project the preceding 16 ticks of horizontal motion another 250 ms, capped at 65
 Adding projected exposure changes for both sides moved series Brier from 0.136003 to 0.131640 (paired change interval −0.009454 to +0.000804), with uncertain improvements on map and team refits too. Moving only the trader scored 0.135873 versus 0.134559 reversed. For deaths at 500–2,000 ms with earlier deaths retained as negatives, projecting both sides barely changed series Brier and worsened map Brier.
 
 Next isolate enemy motion and test whether it forecasts first incoming damage among previously uninjured traders. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeektraderescape16_scores.csv and worldrelaypeektraderescape16_counts.csv.
+
+## Projecting opponents alone after a trade
+
+Hold the trader fixed, project each surviving opponent's horizontal displacement for 250 ms with path checks, and compare against reversed motion and a cyclic swap among live teammates before checking feasibility. Baseline includes trader speed and incoming opposing gun damage in ticks −31 through 0. Prior escape aggregates reproduced byte for byte.
+
+For death within two seconds, series Brier improved from 0.132264 to 0.128111 (paired change interval −0.008467 to −0.000626). Reversed and swapped forecasts scored 0.133641 and 0.132573. Projecting both sides scored 0.128143. Team Brier improved from 0.129141 to 0.123842. The map interval crossed zero. Of the top 30 series risks, 21 died with 609 ms median lead.
+
+Within the 162 trades free of recent incoming gun damage, 42 took a hit within two seconds. Projection opened a new line for only four traders and three took damage. Series injury Brier moved from 0.175798 to 0.174768 with uncertainty spanning zero. For first hits at 500–2,000 ms, retaining early hits as misses, enemy projection worsened all three split estimates. The top 30 series scores caught five of 32 delayed hits. A survival gain does not demonstrate advance warning before injury.
+
+Next test whether the enemy projected to gain access actually deals the first hit, using individual opponents instead of pooled maxima. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeektraderincoming16_counts.csv and worldrelaypeektraderincoming16_scores.csv.

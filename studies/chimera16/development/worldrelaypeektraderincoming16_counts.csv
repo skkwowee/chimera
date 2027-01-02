@@ -1,0 +1,8 @@
+prior,current,projected,n,injury,late,death
+False,False,False,149,32,28,17
+False,False,True,4,3,2,3
+False,True,False,1,1,1,0
+False,True,True,8,6,1,6
+True,False,False,45,12,8,13
+True,False,True,1,1,0,1
+True,True,True,11,10,5,10

@@ -4,6 +4,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from gapfresh16 import rotate
 from worldrelaypeektraderupdate16 import OUT, data, degrees, logistic, rays
 from worldrelaypeekwall16 import feasible
 
@@ -39,13 +40,28 @@ def main():
     forward = feasible(d, x, v)
     backward = feasible(d, x, -v)
     actor = np.arange(10) == trader[:, None]
-    moves = np.stack([v * 0, forward * actor[:, :, None], forward, backward * actor[:, :, None]], 1)
-    future = np.repeat(x[:, None], 4, axis=1)
+    peer = rotate(x[:, :, 5] > 0)
+    assert (peer[enemy] != np.where(enemy)[1]).all()
+    shuffled = feasible(d, x, v[r[:, None], peer])
+    moves = np.stack(
+        [
+            v * 0,
+            forward * actor[:, :, None],
+            forward,
+            backward * actor[:, :, None],
+            forward * enemy[:, :, None],
+            backward * enemy[:, :, None],
+            shuffled * enemy[:, :, None],
+        ],
+        1,
+    )
+    width = moves.shape[1]
+    future = np.repeat(x[:, None], width, axis=1)
     future[:, :, :, :3] += moves
-    frame = d.iloc[np.repeat(r, 4)].reset_index(drop=True)
+    frame = d.iloc[np.repeat(r, width)].reset_index(drop=True)
     poses = future.reshape(-1, 10, 15)
-    wall, smoke = rays(frame, poses, np.repeat(d.age.to_numpy() + lead / 64, 4))
-    clear = (wall & ~smoke & (poses[:, :, 14, None] < 0.1)).reshape(len(d), 4, 10, 10)
+    wall, smoke = rays(frame, poses, np.repeat(d.age.to_numpy() + lead / 64, width))
+    clear = (wall & ~smoke & (poses[:, :, 14, None] < 0.1)).reshape(len(d), width, 10, 10)
     angle = np.exp(-degrees(poses) / 20).reshape(clear.shape)
 
     def access(k):
@@ -61,6 +77,11 @@ def main():
     designs = dict(compact=base, speed=np.c_[base, speed])
     for k, key in enumerate(["escape", "both", "reverse"], 1):
         designs[key] = np.c_[base, speed, (access(k) - now)[:, :3]]
+    incoming = {"base": np.c_[base, speed, prior]}
+    for k, key in [(1, "trader"), (2, "both"), (4, "enemy"), (5, "backward"), (6, "swap")]:
+        incoming[key] = np.c_[incoming["base"], (access(k) - now)[:, :3]]
+    projected = access(4)[:, 0] > 0
+    extra = []
     exposed = now[:, 0] > 0
     escaped = access(1)[:, 0] == 0
     rows = []
@@ -100,6 +121,54 @@ def main():
             if name == "team":
                 tr &= teams.map(set(teams[te].explode()).isdisjoint).to_numpy()
             masks.append((tr, te))
+        for task, target, sample in [
+            ("death", y, np.ones_like(y)),
+            ("injury", injury <= 128, ~prior),
+            ("late_injury", (injury >= 32) & (injury <= 128), ~prior),
+        ]:
+            estimates = {}
+            for key, z in incoming.items():
+                pred = logistic(z[:, None, :], target[:, None], [(tr & sample, te) for tr, te in masks])[:, 0]
+                estimates[key] = pred
+            for key, refkey in [
+                ("trader", "base"),
+                ("both", "base"),
+                ("enemy", "base"),
+                ("enemy", "backward"),
+                ("enemy", "swap"),
+                ("enemy", "both"),
+            ]:
+                p = estimates[key]
+                loss = (p - target) ** 2
+                baseline = (estimates[refkey] - target) ** 2
+                delta = (loss - baseline) * sample
+                boot = np.bincount(s, weights=delta, minlength=size)[draws].sum(1) / np.bincount(
+                    s, weights=sample, minlength=size
+                )[draws].sum(1)
+                top = np.argsort(-np.where(sample, p, -1))[:30]
+                ok = top[target[top]]
+                assert sample[top].all()
+                extra.append(
+                    dict(
+                        split=name,
+                        task=task,
+                        model=key,
+                        ref=refkey,
+                        n=sample.sum(),
+                        events=target[sample].sum(),
+                        brier=loss[sample].mean(),
+                        baseline=baseline[sample].mean(),
+                        delta=delta[sample].mean(),
+                        low=np.quantile(boot, 0.025),
+                        high=np.quantile(boot, 0.975),
+                        correct30=len(ok),
+                        false30=30 - len(ok),
+                        mean30=p[top].mean(),
+                        median_ms=np.median((death if task == "death" else injury)[ok]) * 1000 / 64
+                        if len(ok)
+                        else np.nan,
+                    )
+                )
         for task, target in [("all", y), ("late", y & (death >= 32))]:
             for key, z in designs.items():
                 p = logistic(z[:, None, :], target[:, None], masks)[:, 0]
@@ -131,9 +200,31 @@ def main():
                         mean30=p[top].mean(),
                     )
                 )
+    summary = (
+        pd.DataFrame(
+            dict(
+                prior=prior,
+                current=exposed,
+                projected=projected,
+                injury=injury <= 128,
+                late=(injury >= 32) & (injury <= 128),
+                death=y,
+            )
+        )
+        .groupby(["prior", "current", "projected"])
+        .agg(n=("death", "size"), injury=("injury", "sum"), late=("late", "sum"), death=("death", "sum"))
+    )
+    print(summary)
+    print(
+        pd.DataFrame(extra)
+        .query("model=='enemy' and (ref=='base' or (task=='injury' and split=='series'))")
+        .to_string(index=False)
+    )
+    summary.to_csv(OUT / "worldrelaypeektraderincoming16_counts.csv")
+    pd.DataFrame(extra).to_csv(OUT / "worldrelaypeektraderincoming16_scores.csv", index=False)
     for key, values in [("scores", rows), ("counts", counts)]:
         table = pd.DataFrame(values)
-        print(table.to_string(index=False))
+
         table.to_csv(OUT / f"worldrelaypeektraderescape16_{key}.csv", index=False)
 
 
