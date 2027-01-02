@@ -5798,3 +5798,11 @@ At +500 ms use the same route progress, current line counts and flash-filtered l
 Series winner Brier was 0.181311 with geometry, 0.181993 adding unrestricted aim, and 0.179754 adding alignment along clear lines. Masking the strongest shooter's aim interactions erased the gain (0.181321), while masking a random live teammate of that shooter preserved it (0.179748). Sparse exposure makes this removal test partly mechanical. Only the alignment feature is masked.
 
 Restricting alignment to pairs involving the opening killer gave 0.181381. Pairs excluding that killer gave 0.179165 and beat geometry across all three refits. The series difference against all aligned pairs remained uncertain. Next check whether these other duels predict the actual next damage and whether the pattern survives controls for remaining HP and equipment of those involved. Exploratory spectator development only. Validation and confirmation closed. See development/worldrelayopentraderalignment16_scores.csv.
+
+## First damage outside the opening killer's duel
+
+At +500 ms score all surviving pairs. Find the first opposing firearm damage in ticks 33–64 before filtering by identity. Of 1,255 openings, 263 had one distinct first pair and nine had simultaneous pairs. Keep ties and no-hit cases as negatives. Of the 263, 112 excluded the opening killer. For those candidate pairs compare estimated sight, distance, HP, equipment and shooter readiness with the same inputs plus both directions of clear aim.
+
+Series pair Brier fell from 0.002569 to 0.002460, with paired intervals below zero across series, maps and teams. The top 100 retrospective calls named 41 exact directed pairs versus 29, covering 36.6% of the 112. Median correct lead was 125 ms and mean predicted probability only 22.6% against 41% observed. Conditional pair loss fell from 2.747 to 2.606 bits per qualifying hit after normalizing over the 32 non-opener candidates. Winner Brier with exposed-player resource controls improved from 0.180842 to 0.179694 but only the map interval excluded zero.
+
+Next model competition among all directed pairs and no unique damage for calibration. Development spectator analysis only. No causal or perception claims. Validation and confirmation closed. See development/worldrelayopentraderfirsthit16_scores.csv.
