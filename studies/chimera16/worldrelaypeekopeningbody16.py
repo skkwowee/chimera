@@ -8,7 +8,7 @@ from sight16 import TriangleMesh, clear, rtcore_scene
 from worldrelaypeekopeningreach16 import OUT, logistic, prepare, rays
 
 
-def body(d, x, a, b, clock):
+def body(d, x, a, b, clock, *, depth_only=False):
     i = np.arange(len(d))[:, None]
     eye = x[i, a, :3].copy()
     eye[:, :, 2] += 64 - 18 * x[i, a, 11]
@@ -25,13 +25,14 @@ def body(d, x, a, b, clock):
     ends = np.stack([center, head, center + side, center - side, low, low + side * 0.6, low - side * 0.6], 2)
     start = np.broadcast_to(eye[:, :, None, :], ends.shape)
     wall = np.zeros(ends.shape[:-1], bool)
-    for name, g in d.groupby("map").indices.items():
+    for name, g in [] if depth_only else d.groupby("map").indices.items():
         tri = np.fromfile(Path.home() / ".awpy" / "tris" / f"de_{name}.tri", dtype="<f4").reshape(-1, 3, 3)
         scene = rtcore_scene.EmbreeScene()
         mesh = TriangleMesh(scene, tri)
         wall[g] = clear(scene, start[g].reshape(-1, 3), ends[g].reshape(-1, 3)).reshape(wall[g].shape)
         del mesh, scene, tri
     smoke = np.zeros_like(wall)
+    depth = np.zeros_like(wall, dtype=float)
     scale = np.array([144, 144, 100])
     delta = ends - start
     for (series, demo), g in d.groupby(["series", "demo"]).indices.items():
@@ -59,8 +60,20 @@ def body(d, x, a, b, clock):
                     continue
                 ray = delta[row] / scale
                 offset = (np.asarray(xyz) + [0, 0, 60] - start[row]) / scale
+                if depth_only:
+                    norm = (ray**2).sum(-1).clip(min=1e-12)
+                    along = (offset * ray).sum(-1) / norm
+                    gap = 1 - ((offset - along[..., None] * ray) ** 2).sum(-1)
+                    half = np.sqrt(gap.clip(min=0) / norm)
+                    length = ((along + half).clip(0, 1) - (along - half).clip(0, 1)) * np.linalg.norm(
+                        delta[row], axis=-1
+                    )
+                    depth[row] = np.maximum(depth[row], length)
+                    continue
                 frac = ((offset * ray).sum(-1) / (ray**2).sum(-1).clip(min=1e-12)).clip(0, 1)
                 smoke[row] |= ((offset - frac[..., None] * ray) ** 2).sum(-1) <= 1
+    if depth_only:
+        return depth
     yaw, pitch = np.deg2rad(x[i, a, 3:5]).transpose(2, 0, 1)
     look = np.stack([np.cos(yaw) * np.cos(pitch), np.sin(yaw) * np.cos(pitch), -np.sin(pitch)], 2)
     dot = (look[:, :, None] * delta).sum(-1) / np.linalg.norm(delta, axis=3).clip(min=1)
