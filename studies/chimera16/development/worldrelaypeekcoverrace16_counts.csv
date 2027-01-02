@@ -1,0 +1,8 @@
+group,pairs,rounds,help_first,attack_first,ties,no_hit
+all,876,219,18,40,0,818
+exposed,22,20,0,15,0,7
+both,4,4,0,4,0,0
+exposed_only,18,17,0,11,0,7
+helper_only,15,14,4,2,0,9
+neither,839,219,14,23,0,802
+both_aim,3,3,0,3,0,0
