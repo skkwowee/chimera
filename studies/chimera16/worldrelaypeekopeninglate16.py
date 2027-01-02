@@ -1,12 +1,60 @@
 """Predict the first helper and enemy pair with 500–1000 ms warning."""
 
+import argparse
+
 import numpy as np
 import pandas as pd
 from worldrelayparity16 import OUT, cohort
 from worldrelaypeekjointfocus16 import logistic
 
 
+def project(d, x, helpers, enemy, a, b, view):
+    from recoverfield16 import degrees, rays
+    from worldrelaypeekwall16 import feasible
+
+    with np.load(OUT / "exactgrid-local.npz") as f:
+        pos = pd.Index(f["r"]).get_indexer(d.key)
+        assert (pos >= 0).all()
+        np.testing.assert_array_equal(f["tick"][pos], d.tick)
+        j = int(np.flatnonzero(f["offsets"] == -16).item())
+        old = f["x"][pos, j]
+    v = x[:, :, :3] - old[:, :, :3]
+    v[:, :, 2] = 0
+    v[(old[:, :, 5] <= 0) | (x[:, :, 5] <= 0)] = 0
+    v *= np.minimum(1, 65 / np.linalg.norm(v, axis=2, keepdims=True).clip(min=1))
+    forward = feasible(d, x, v)
+    wrong = v.copy()
+    wrong[helpers] = np.roll(v[helpers].reshape(-1, 4, 3), 1, axis=1).reshape(-1, 3)
+    moves = dict(
+        helper=forward * helpers[:, :, None],
+        enemy=forward * enemy[:, :, None],
+        both=forward,
+        reverse=feasible(d, x, -v),
+        swap=feasible(d, x, wrong),
+    )
+    n = len(d)
+    width = len(moves)
+    frame = d.iloc[np.repeat(np.arange(n), width)].reset_index(drop=True)
+    future = np.repeat(x[:, None], width, axis=1)
+    future[:, :, :, :3] += np.stack(list(moves.values()), axis=1)
+    poses = future.reshape(-1, 10, 15)
+    wall, smoke = rays(frame, poses, frame.age.to_numpy())
+    clear = (wall & ~smoke & (poses[:, :, 14, None] < 0.1)).reshape(n, width, 10, 10)
+    aim = np.exp(-degrees(poses) / 20).reshape(clear.shape)
+    r = np.arange(n)[:, None]
+    result = {}
+    for k, key in enumerate(moves):
+        line = clear[r, k, a, b]
+        focus = aim[r, k, a, b]
+        result[key] = np.stack([line, focus, line * focus], 2) - view
+    return result
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--motion", action="store_true")
+    motion = parser.parse_args().motion
+    stem = "worldrelaypeekopeningmove16" if motion else "worldrelaypeekopeninglate16"
     d, _, _, design, s, teams, pair, resources, _ = cohort(details=True, geometry=lambda *args: args)
     x, clear, theta, friends, enemy = design["geometry"]
     angle = np.exp(-theta / 20)
@@ -66,9 +114,6 @@ def main():
                 late_rounds=(late & m).any(1).sum(),
             )
         )
-    table = pd.DataFrame(counts)
-    print(table.to_string(index=False))
-    table.to_csv(OUT / "worldrelaypeekopeninglate16_counts.csv", index=False)
     state = np.repeat(np.c_[design["pool"], resources][:, None, :], 16, axis=1)
     basic = np.concatenate(
         [
@@ -83,6 +128,41 @@ def main():
     models = dict(
         base=basic, current=np.concatenate([basic, view], 2), swap=np.concatenate([basic, np.roll(view, 4, axis=1)], 2)
     )
+    tasks = [("any", first), ("late", late), ("quiet_late", late & quiet)]
+    if motion:
+        delta = project(d, x, helpers, enemy, a, b, view)
+        eligible = quiet & ~sight
+        assert (eligible & late).sum() == 71
+        h = delta["helper"][:, :, 0] > 0
+        v = delta["enemy"][:, :, 0] > 0
+        both = delta["both"][:, :, 0] > 0
+        counts = []
+        for label, m in [
+            ("screened", eligible),
+            ("helper_only", h & ~v),
+            ("enemy_only", v & ~h),
+            ("either", h & v),
+            ("combined_only", both & ~h & ~v),
+            ("combined", both),
+            ("reverse", delta["reverse"][:, :, 0] > 0),
+            ("swap", delta["swap"][:, :, 0] > 0),
+        ]:
+            sel = m & eligible
+            counts.append(
+                dict(
+                    group=label,
+                    pairs=sel.sum(),
+                    rounds=sel.any(1).sum(),
+                    early=(sel & first & ~late).sum(),
+                    late=(sel & late).sum(),
+                )
+            )
+        base = models["current"]
+        models = {"base": base, **{key: np.concatenate([base, val], 2) for key, val in delta.items()}}
+        tasks = [("quiet_late", late & quiet), ("screened", late & eligible)]
+    table = pd.DataFrame(counts)
+    print(table.to_string(index=False))
+    table.to_csv(OUT / f"{stem}_counts.csv", index=False)
     size = s.max() + 1
     draws = np.random.default_rng(16).integers(size, size=(3000, size))
     rows = []
@@ -96,11 +176,13 @@ def main():
             if name == "team":
                 tr &= teams.map(set(teams[te].explode()).isdisjoint).to_numpy()
             masks.append((tr, te))
-        for task, target in [("any", first), ("late", late), ("quiet_late", late & quiet)]:
+        for task, target in tasks:
             for model, z in models.items():
                 p = logistic(z, target, masks)
                 if task == "quiet_late":
                     p[~quiet] = 0
+                if task == "screened":
+                    p[~eligible] = 0
                 loss = ((p - target) ** 2).mean(1)
                 if model == "base":
                     ref = loss
@@ -127,7 +209,7 @@ def main():
                 )
     table = pd.DataFrame(rows)
     print(table.round(7).to_string(index=False))
-    table.to_csv(OUT / "worldrelaypeekopeninglate16_scores.csv", index=False)
+    table.to_csv(OUT / f"{stem}_scores.csv", index=False)
 
 
 if __name__ == "__main__":

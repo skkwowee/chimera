@@ -1,0 +1,9 @@
+group,pairs,rounds,early,late
+screened,26265,1749,33,71
+helper_only,16,15,4,4
+enemy_only,26,22,3,2
+either,3,3,1,0
+combined_only,9,9,1,1
+combined,45,40,8,6
+reverse,8,8,0,0
+swap,38,33,6,1
