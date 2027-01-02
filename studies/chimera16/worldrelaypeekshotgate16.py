@@ -6,8 +6,8 @@ from worldrelayparity16 import OUT, cohort
 from worldrelaypeekjointfocus16 import logistic
 
 
-def sample():
-    d, _, _, design, s, teams, pair, _, _ = cohort(details=True, geometry=lambda *args: args)
+def sample(*, details=False):
+    d, _, _, design, s, teams, pair, resources, _ = cohort(details=True, geometry=lambda *args: args)
     x, clear, theta, friends, enemy = design["geometry"]
     live = friends | enemy
     u, a = np.where(live)
@@ -70,6 +70,8 @@ def sample():
         age < 999,
         (clear[u, a] & opponents).sum(1),
     ]
+    if details:
+        return d, s, teams, pair, u, z, age, a, np.c_[design["pool"], resources]
     return d, s, teams, pair, u, z, age, first, damage, landed, same
 
 
