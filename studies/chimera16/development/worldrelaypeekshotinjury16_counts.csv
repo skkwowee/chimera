@@ -1,0 +1,5 @@
+group,n,moving,early_reverse,cover,reverse,later_death,short
+lethal_tick,2015,1121,0,0,0,0,197
+unhurt,8325,5011,441,1955,185,2146,396
+aligned_hit,2921,1712,145,447,39,1355,164
+other_hit,149,72,11,35,8,92,5

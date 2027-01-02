@@ -20,11 +20,11 @@ from worldrelaypeekshotpressure16 import (
 )
 
 
-def main():
+def prepare(*, injury=False):
     meta = development()[0]
     parts = []
-    ix = np.searchsorted(OFF, [-16, -8, -1, 16, 32])
-    np.testing.assert_array_equal(OFF[ix], [-16, -8, -1, 16, 32])
+    ix = np.searchsorted(OFF, [-16, -8, -1, 0, 16, 32])
+    np.testing.assert_array_equal(OFF[ix], [-16, -8, -1, 0, 16, 32])
     for name in sorted((meta.series.astype(str) + "/" + meta.demo).unique()):
         with np.load(ROOT / (name.replace("/", "_") + ".npz")) as f:
             parts.append((f["r"], f["i"], f["t"], f["remaining"], f["x"][:, ix]))
@@ -62,7 +62,7 @@ def main():
     ids, a, b, fired = [v[keep] for v in (ids, a, b, fired)]
     d = meta.iloc[key[ids]].reset_index(drop=True)
     r = np.arange(len(ids))
-    earlier, old, x, mid, end = poses[ids].transpose(1, 0, 2, 3)
+    earlier, old, x, now, mid, end = poses[ids].transpose(1, 0, 2, 3)
     routes = True
     eye = x[r, a, :3].copy()
     eye[:, 2] += 64 - 18 * x[r, a, 11]
@@ -114,6 +114,47 @@ def main():
     features = np.c_[
         error / 5, np.log1p(distance / 100), norm / 25, brake / 25, checked[:, 0], raw[:, 0], x[r, b, 5] / 100
     ]
+    base = np.c_[
+        np.ones(len(d)),
+        features,
+        checked[:, 1:],
+        raw[:, 1:],
+        projected,
+        leaving,
+        x[r, a, 8].clip(0, 30) / 30,
+        x[r, a, 9:11],
+        x[r, b, 6] / 100,
+        x[r, b, 14] >= 0.1,
+        np.exp(-theta[ids, b, a] / 15),
+        a < 5,
+        np.linalg.norm(x[r, a, :3] - old[r, a, :3], axis=1) / 25,
+    ]
+    if injury:
+        return (
+            d,
+            fired,
+            moving,
+            base,
+            cover,
+            valid,
+            key[ids],
+            t[ids],
+            a,
+            b,
+            x,
+            now,
+            mid,
+            end,
+            heading,
+            norm,
+            projected,
+            raw,
+        )
+    return d, fired, moving, leaving, features, key, ids, cover, reverse, dead, valid, base
+
+
+def main():
+    d, fired, moving, leaving, features, key, ids, cover, reverse, dead, valid, base = prepare()
     matches = []
     for g in d.groupby("map").indices.values():
         for h in g[fired[g] & moving[g] & leaving[g]]:
@@ -162,21 +203,6 @@ def main():
     table = pd.DataFrame(balance)
     print(table.to_string(index=False))
     table.to_csv(OUT / "worldrelaypeekshotcontrol16_balance.csv", index=False)
-    base = np.c_[
-        np.ones(len(d)),
-        features,
-        checked[:, 1:],
-        raw[:, 1:],
-        projected,
-        leaving,
-        x[r, a, 8].clip(0, 30) / 30,
-        x[r, a, 9:11],
-        x[r, b, 6] / 100,
-        x[r, b, 14] >= 0.1,
-        np.exp(-theta[ids, b, a] / 15),
-        a < 5,
-        np.linalg.norm(x[r, a, :3] - old[r, a, :3], axis=1) / 25,
-    ]
     designs = dict(base=base, fire=np.c_[base, fired])
     tasks = [("cover", cover), ("death", dead), ("reverse", reverse)]
     s = np.unique(d.series, return_inverse=True)[1]
