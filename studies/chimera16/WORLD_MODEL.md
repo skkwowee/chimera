@@ -5574,3 +5574,11 @@ Among 71 delayed hits from quiet screened pairs, 30 had a clear ray 500 ms after
 Opening obstruction counts prioritize wall, then smoke, then flash when screens overlap. Of the 71 delayed hits these accounted for 63, seven and one respectively. Adding individual obstruction flags and aim interactions to opening features improved prediction of a clear ray at any of the three future samples. Series Brier fell from 0.004569 to 0.004418 with paired bootstrap change interval −0.000216 to −0.000097. Map and team intervals also favored the flags. Correct top 30 series calls rose from seven to 13, versus six rotating flags and interactions among helpers. Delayed damage remained at two correct calls with no reliable Brier gain.
 
 Next test multiple target body points and pre-hit aim for the unresolved 20. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekopeningtrace16_counts.csv and development/worldrelaypeekopeningtrace16_scores.csv.
+
+## What blocks the 20 unresolved hits?
+
+Probe head, torso, two lateral torso offsets and three lower points. Each endpoint gets its own static wall ray, smoke ellipsoid and angular error. The original head-or-torso wall result and torso smoke flag reproduce exactly. These are approximate locations, without actual hitboxes or rendered visibility.
+
+Among the 20 unresolved hits, only one gained a clear sample across ticks −16, −8 and −1 relative to damage. One tick before damage all 20 shooters aimed within five degrees of some point. Three had all rays blocked by geometry, 11 more lost every remaining ray to the smoke proxy and the last six failed the flash-duration threshold. This ordered breakdown cannot identify actual blindness, penetration or perception. The sample is selected on future hits and alignment here does not measure predictive precision.
+
+At opening, extra body rays moved held-series sampled sight Brier from 0.004418 to 0.004408 with an interval spanning zero. Delayed damage remained at two correct series calls in 30. Next test continuous smoke intersection depth and flash timing against the binary screens, with matched misses and frozen geometry. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekopeningbody16_counts.csv and development/worldrelaypeekopeningbody16_scores.csv.
