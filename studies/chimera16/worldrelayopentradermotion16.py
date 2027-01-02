@@ -5,7 +5,7 @@ import pandas as pd
 from worldrelayopentradersight16 import OUT, cohort, development, logistic
 
 
-def main():
+def movement():
     r, idx, k, peers, z, hit, fire, step, y = cohort()
     with np.load(OUT / "riebeckite_local/crocoitefeedray-sight-local.npz") as f:
         h = np.flatnonzero(f["hs"] == 0).item()
@@ -37,6 +37,12 @@ def main():
     print("silent trades", y[silent].sum(), "hidden", (y & ~now).sum())
     forward, reverse = moves[:, :, 0], moves[:, :, 1]
     assert forward.any() and reverse.any()
+    return r, k, peers, x, base, forward, reverse, silent, now, y
+
+
+def main():
+    r, _, _, _, base, forward, reverse, silent, now, y = movement()
+    i = np.arange(len(r))[:, None]
     d = development()[0].iloc[r]
     s = np.unique(d.series, return_inverse=True)[1]
     teams = d.demo.str.split(r"-m[0-9]+-", regex=True).str[0].str.split("-vs-")
