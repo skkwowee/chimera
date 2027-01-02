@@ -5,11 +5,10 @@ import pandas as pd
 from worldrelayopentraderclock16 import OUT, choice, collapse, data
 
 
-def main():
+def contact():
     d, z, first, lag, t, u, w = data(16, details=True)
     target = collapse(first)
     n = len(d)
-    row = np.arange(n)
     with np.load(OUT / "popfire-local.npz") as f:
         e = f["events"]
     hit = np.zeros_like(target)
@@ -44,6 +43,12 @@ def main():
         (target & ~active).sum(),
     )
     context = np.dstack([z, np.tile(active, (1, 2)), np.tile(hit, (1, 2))])
+    return d, z, first, lag, target, truth, gap, early, timely, active, context
+
+
+def main():
+    d, z, first, lag, target, truth, gap, early, timely, active, context = contact()
+    row = np.arange(len(d))
     draws = np.random.default_rng(16)
     out = []
     s = np.unique(d.series, return_inverse=True)[1]
