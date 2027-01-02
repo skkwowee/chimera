@@ -1,0 +1,8 @@
+group,n,rounds,projected,cover,unexpected_cover,dead,short,hit
+all,12396,1767,2051,2092,1209,4797,745,5106
+solo,11861,1767,1947,1986,1153,4548,721,4900
+different,174,146,37,29,13,71,5,81
+shared,361,299,67,77,43,178,19,125
+shared_no_prior_hit,263,228,49,61,34,115,18,86
+shared_no_current_hit,236,200,51,64,37,90,10,0
+shared_no_either,177,156,39,49,28,59,9,0
