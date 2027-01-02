@@ -1,0 +1,6 @@
+group,pairs,hits,early,late,late_rounds
+all,27984,183,92,91,85
+recent_exchange,80,29,25,4,4
+fired_only,1572,31,19,12,11
+quiet,26332,123,48,75,70
+quiet_screened,26265,104,33,71,66

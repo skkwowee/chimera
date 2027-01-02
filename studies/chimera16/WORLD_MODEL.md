@@ -5540,3 +5540,13 @@ At 1,749 opening kills, score each surviving enemy over the next second. Among 6
 Adding enemy-specific helper sight and aim to pooled coverage and enemy-to-opener geometry reduced series Brier from 0.025054 to 0.021782 (paired series interval for change −0.004485 to −0.002079). Map and team refits also improved. Rotating assignments across enemies reached 0.024774. Of 30 highest series forecasts, 17 were correct versus four pooled and six rotated. The model averaged 64% predicted with 13 false calls, 9.3% coverage and 141 ms median correct lead. The narrower early label also requires a hit before any incoming damage from that enemy and includes helper-only hits.
 
 Only 30 pairs had both incoming exposure and an ally ray to that enemy. Death and round predictions did not reliably beat rotated coverage. Next isolate ongoing duels using prior pair damage and firing, then measure new hits with at least 500 ms lead. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekopeningcover16_counts.csv and development/worldrelaypeekopeningcover16_scores.csv.
+
+## How much warning is available for a named helper and target?
+
+At the opening kill, score 16 live helper–enemy pairs per round. Identify the first helper to damage each enemy within one second while the opener remains alive. There were no tied helpers. Early hits remain competing negatives for the 500–1,000 ms target. Quiet means no logged firearm discharge by the helper and no firearm damage exchanged by this pair in ticks −31 through 0. This does not prove a fresh engagement.
+
+Of 183 first hits, 91 had at least 500 ms lead. Of those, 75 involved quiet pairs and 71 of those lacked a clear helper ray after wall, smoke and flash screening. Among pairs with recent damage, 25 of 29 first hits were early.
+
+Allowing one named forecast per round, the top 30 held-series forecasts for any lead got 20 right with just 62.5 ms median correct warning. Requiring 500 ms gave one correct. A separate quiet delayed model got four correct, 26 false calls, 12.4% mean forecast, 5.3% event coverage and 641 ms median correct lead. Adding helper aim and sight reduced quiet delayed Brier from 0.002642 to 0.002599 across all candidate pairs, with improvement on map and team refits too. Rotating these features among helpers erased the gain. The false alarm rate rules out confident commentary.
+
+Next test whether moving toward a clear angle explains the many screened delayed hits, with reversed and wrong-helper motion controls. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeekopeninglate16_counts.csv and development/worldrelaypeekopeninglate16_scores.csv.
