@@ -7,7 +7,7 @@ from worldrelayopentraderexposure16 import sight
 from worldrelaypeekshotcontrol16 import degrees
 
 
-def main():
+def visibility():
     d, _, _, edge, first, other, lag, aim = sample()
     unique = first.any(1)
     truth = np.c_[first, ~unique]
@@ -29,6 +29,11 @@ def main():
     prior = line[:, :, :-1].any(2)
     groups = dict(clear=clear, flash=view & flash, smoke=veil, recent=blocked & prior, unseen=blocked & ~prior)
     assert (np.stack(list(groups.values())).sum(0) == 1).all()
+    return d, edge, first, lag, aim, unique, truth, x, a, b, u, v, r, clear, flash, veil, blocked, prior, groups
+
+
+def main():
+    d, edge, first, lag, aim, unique, truth, x, a, b, u, v, r, clear, flash, veil, blocked, prior, groups = visibility()
     counts = []
     for key, mask in {**groups, "any_flash": flash}.items():
         hit = first & mask
