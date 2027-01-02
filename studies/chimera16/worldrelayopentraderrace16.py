@@ -7,7 +7,7 @@ from worldrelayopentradermotion16 import OUT, development, logistic, movement
 from worldrelaypeekshotcontrol16 import degrees
 
 
-def labels(r, k):
+def labels(r, k, horizon=64):
     with np.load(OUT / "popfire-local.npz") as f:
         e = f["events"]
     dead = e[e[:, 5] == 1]
@@ -18,7 +18,7 @@ def labels(r, k):
         order = np.argsort(tick, kind="stable")
         tick, src, dst = tick[order], src[order], dst[order]
         assert src[0] == opener and (tick == tick[0]).sum() == 1
-        if len(tick) == 1 or tick[1] - tick[0] > 64:
+        if len(tick) == 1 or tick[1] - tick[0] > horizon:
             code = 0
         elif (tick == tick[1]).sum() > 1:
             code = 5
@@ -68,7 +68,7 @@ def fit(features, y, outcome, tr, seed):
         return h.cpu().numpy(), p.cpu().numpy()
 
 
-def main():
+def inputs(horizon=64):
     r, k, peers, x, base, forward, _, _, _, trade = movement()
     z = np.dstack([base, forward])
     side = peers[:, 0] < 5
@@ -93,9 +93,15 @@ def main():
     direct = np.c_[
         direct, np.exp(-aim / 10).max(1), aim.min(1) / 180, x[i[:, 0], k, 8].clip(0, 50) / 30, x[i[:, 0], k, 9]
     ]
-    outcome = labels(r, k)
-    assert (trade[outcome == 1].sum(1) == 1).all()
+    outcome = labels(r, k, horizon)
+    if horizon == 64:
+        assert (trade[outcome == 1].sum(1) == 1).all()
     d = development()[0].iloc[r]
+    return d, side, state, direct, outcome
+
+
+def main():
+    d, side, state, direct, outcome = inputs()
     s = np.unique(d.series, return_inverse=True)[1]
     teams = d.demo.str.split(r"-m[0-9]+-", regex=True).str[0].str.split("-vs-")
     pair = teams.map(lambda a: "|".join(sorted(a))).to_numpy()
