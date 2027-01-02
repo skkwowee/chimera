@@ -1,0 +1,11 @@
+group,n,deaths,under250,at_least500,prior_hits,clean500,median_ms
+all,219,50,4,39,24,16,867.1875
+exposed,20,16,2,11,10,1,578.125
+projected_clear,2,2,0,1,1,0,953.125
+still_exposed,18,14,2,10,9,1,578.125
+new_exposure,3,2,0,2,0,1,1351.5625
+compact,30,19,2,14,13,2,609.375
+speed,30,18,2,13,12,2,617.1875
+escape,30,18,2,13,12,2,617.1875
+both,30,20,2,14,12,2,617.1875
+reverse,30,19,2,14,12,3,625.0

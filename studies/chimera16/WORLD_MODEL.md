@@ -5464,3 +5464,13 @@ Matched all 219 trades to the exact death tick and verified eight survivors. Pre
 The original conditional opening scores reproduced across splits. Updating resources alone moved series Brier from 0.169306 to 0.167505. Adding exposure reached 0.138598 versus 0.167925 with a live teammate's exposure (paired change interval −0.044963 to −0.013510). A compact trade-time model using only current resources and exposure scored 0.136003 series, 0.138418 map and 0.132576 team, versus opening 0.169306, 0.179679 and 0.172084. Its top 30 series risks caught 19 of 50 deaths with 11 false alarms and mean forecast 54.3%. The later forecast benefits from additional observations. These results concern post-trade survival only.
 
 Next separate immediate counterfire from deaths with meaningful lead and test whether projected movement toward cover improves the compact model. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeektraderupdate16_scores.csv and worldrelaypeektraderupdate16_counts.csv.
+
+## How early is the trader survival warning?
+
+Among 50 deaths, 39 occurred at least 500 ms after the trade. Sixteen also had no opposing firearm damage to the trader from 31 ticks before the trade through 31 ticks afterward. The compact model's top 30 series risks identified 19 deaths, 14 at least 500 ms away. Thirteen of the 19 had already taken recent gun damage. Only two met the stricter damage-free window. This retrospective ranking offers little evidence of advance warning before harm.
+
+Project the preceding 16 ticks of horizontal motion another 250 ms, capped at 65 units with static path and endpoint support checks. Keep angles, smoke and flash at trade time. Only two of 20 exposed traders were projected to clear every line by moving alone. Both died. This tiny group cannot establish whether moving to cover helps.
+
+Adding projected exposure changes for both sides moved series Brier from 0.136003 to 0.131640 (paired change interval −0.009454 to +0.000804), with uncertain improvements on map and team refits too. Moving only the trader scored 0.135873 versus 0.134559 reversed. For deaths at 500–2,000 ms with earlier deaths retained as negatives, projecting both sides barely changed series Brier and worsened map Brier.
+
+Next isolate enemy motion and test whether it forecasts first incoming damage among previously uninjured traders. Development spectator analysis only. Validation and confirmation closed. See development/worldrelaypeektraderescape16_scores.csv and worldrelaypeektraderescape16_counts.csv.
